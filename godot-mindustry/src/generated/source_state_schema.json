@@ -399874,6 +399874,704 @@
       },
       "runtime_proof": "/root/C08PacketsConnectPacketGetPriorityProof",
       "rule": "Source-backed Packets.ConnectPacket.getPriority() state."
+    },
+    "source_json_io_write_value_state_input": {
+      "status": "active",
+      "owner": "SourceJsonIOState.source_json_io_write_value_state",
+      "source_slice": "N2868",
+      "keys": {
+        "value_is_mappable": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "            if(value instanceof MappableContent c){",
+          "rule": "instanceof MappableContent branch.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_write_value_state"
+          ]
+        },
+        "value_name": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                    getWriter().value(c.name);",
+          "rule": "c.name written via writer.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_write_value_state"
+          ]
+        },
+        "value": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                super.writeValue(value, knownType, elementType);",
+          "rule": "Value passed to super on else leg.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_write_value_state"
+          ]
+        },
+        "known_type": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                super.writeValue(value, knownType, elementType);",
+          "rule": "knownType forwarded to super.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_write_value_state"
+          ]
+        },
+        "element_type": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                super.writeValue(value, knownType, elementType);",
+          "rule": "elementType forwarded to super.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_write_value_state"
+          ]
+        },
+        "writer_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                }catch(IOException e){",
+          "rule": "Writer value() IOException leg.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_write_value_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08JsonIOWriteValueProof",
+      "rule": "Source-backed JsonIO.writeValue(Object,Class,Class) [json_io_write_value] state from JsonIO.java."
+    },
+    "source_json_io_write_value_state_result": {
+      "status": "active",
+      "owner": "SourceJsonIOState.source_json_io_write_value_state",
+      "source_slice": "N2868",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                    getWriter().value(c.name);",
+          "rule": "Writer ops or single super op.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_write_value_state"
+          ]
+        },
+        "written": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                    getWriter().value(c.name);",
+          "rule": "Name written on MappableContent leg, else null.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_write_value_state"
+          ]
+        },
+        "error": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                    throw new RuntimeException(e);",
+          "rule": "RuntimeException wrapping IOException.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_write_value_state"
+          ]
+        },
+        "completed": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                    getWriter().value(c.name);",
+          "rule": "False only on writer throw.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_write_value_state"
+          ]
+        },
+        "super_called": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                super.writeValue(value, knownType, elementType);",
+          "rule": "True only on else leg.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_write_value_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08JsonIOWriteValueProof",
+      "rule": "Source-backed JsonIO.writeValue(Object,Class,Class) [json_io_write_value] state from JsonIO.java."
+    },
+    "source_json_io_convert_to_string_state_input": {
+      "status": "active",
+      "owner": "SourceJsonIOState.source_json_io_convert_to_string_state",
+      "source_slice": "N2868",
+      "keys": {
+        "object_is_mappable": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "            if(object instanceof MappableContent c) return c.name;",
+          "rule": "instanceof branch.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_convert_to_string_state"
+          ]
+        },
+        "object_name": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "            if(object instanceof MappableContent c) return c.name;",
+          "rule": "c.name returned verbatim.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_convert_to_string_state"
+          ]
+        },
+        "object": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "            return super.convertToString(object);",
+          "rule": "Object forwarded to super.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_convert_to_string_state"
+          ]
+        },
+        "super_result": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "            return super.convertToString(object);",
+          "rule": "Super callee result descriptor.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_convert_to_string_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08JsonIOConvertToStringProof",
+      "rule": "Source-backed JsonIO.convertToString(Object) [json_io_convert_to_string] state from JsonIO.java."
+    },
+    "source_json_io_convert_to_string_state_result": {
+      "status": "active",
+      "owner": "SourceJsonIOState.source_json_io_convert_to_string_state",
+      "source_slice": "N2868",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "            return super.convertToString(object);",
+          "rule": "Empty on name leg, super op otherwise.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_convert_to_string_state"
+          ]
+        },
+        "result": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "            if(object instanceof MappableContent c) return c.name;",
+          "rule": "Name or super result.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_convert_to_string_state"
+          ]
+        },
+        "super_called": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "            return super.convertToString(object);",
+          "rule": "False on MappableContent leg.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_convert_to_string_state"
+          ]
+        },
+        "completed": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "            return super.convertToString(object);",
+          "rule": "Always completes in descriptor frame.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_convert_to_string_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08JsonIOConvertToStringProof",
+      "rule": "Source-backed JsonIO.convertToString(Object) [json_io_convert_to_string] state from JsonIO.java."
+    },
+    "source_json_io_resolve_class_state_input": {
+      "status": "active",
+      "owner": "SourceJsonIOState.source_json_io_resolve_class_state",
+      "source_slice": "N2868",
+      "keys": {
+        "class_name": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "            Class<T> result = super.resolveClass(className);",
+          "rule": "Class name forwarded to super.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_resolve_class_state"
+          ]
+        },
+        "super_result": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "            Class<T> result = super.resolveClass(className);",
+          "rule": "Super resolved class descriptor; null NPEs in isAssignableFrom.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_resolve_class_state"
+          ]
+        },
+        "serializable": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "            if(Serializable.class.isAssignableFrom(result) || JsonSerializable.class.isAssignableFrom(result)){",
+          "rule": "Serializable assignable leg.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_resolve_class_state"
+          ]
+        },
+        "json_serializable": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "            if(Serializable.class.isAssignableFrom(result) || JsonSerializable.class.isAssignableFrom(result)){",
+          "rule": "JsonSerializable leg, short-circuit second.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_resolve_class_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08JsonIOResolveClassProof",
+      "rule": "Source-backed JsonIO.resolveClass(String) [json_io_resolve_class] state from JsonIO.java."
+    },
+    "source_json_io_resolve_class_state_result": {
+      "status": "active",
+      "owner": "SourceJsonIOState.source_json_io_resolve_class_state",
+      "source_slice": "N2868",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "            Class<T> result = super.resolveClass(className);",
+          "rule": "Single super resolve op.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_resolve_class_state"
+          ]
+        },
+        "result": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                return result;",
+          "rule": "Resolved class when allowed, else null.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_resolve_class_state"
+          ]
+        },
+        "error": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "            throw new SerializationException(\"Class deserialization not allowed: \" + result);",
+          "rule": "SerializationException or NullPointerException.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_resolve_class_state"
+          ]
+        },
+        "message": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "            throw new SerializationException(\"Class deserialization not allowed: \" + result);",
+          "rule": "Exact throw message.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_resolve_class_state"
+          ]
+        },
+        "completed": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                return result;",
+          "rule": "True when class allowed.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_resolve_class_state"
+          ]
+        },
+        "json_serializable_evaluated": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "            if(Serializable.class.isAssignableFrom(result) || JsonSerializable.class.isAssignableFrom(result)){",
+          "rule": "Short-circuit evaluated flag.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_resolve_class_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08JsonIOResolveClassProof",
+      "rule": "Source-backed JsonIO.resolveClass(String) [json_io_resolve_class] state from JsonIO.java."
+    },
+    "source_json_io_custom_json_new_instance_state_input": {
+      "status": "active",
+      "owner": "SourceJsonIOState.source_json_io_custom_json_new_instance_state",
+      "source_slice": "N2868",
+      "keys": {
+        "base_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "            if(baseObject == null || baseObject.getClass() != type){",
+          "rule": "baseObject non-null leg.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_custom_json_new_instance_state"
+          ]
+        },
+        "base_class": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "            if(baseObject == null || baseObject.getClass() != type){",
+          "rule": "baseObject.getClass() descriptor.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_custom_json_new_instance_state"
+          ]
+        },
+        "type": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "            if(baseObject == null || baseObject.getClass() != type){",
+          "rule": "Requested type.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_custom_json_new_instance_state"
+          ]
+        },
+        "base_object": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "            return baseObject;",
+          "rule": "Base object returned on exact class match.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_custom_json_new_instance_state"
+          ]
+        },
+        "super_result": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                return super.newInstance(type);",
+          "rule": "Super newInstance callee result.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_custom_json_new_instance_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08JsonIOCustomJsonNewInstanceProof",
+      "rule": "Source-backed JsonIO.CustomJson.newInstance(Class) [json_io_custom_json_new_instance] state from JsonIO.java."
+    },
+    "source_json_io_custom_json_new_instance_state_result": {
+      "status": "active",
+      "owner": "SourceJsonIOState.source_json_io_custom_json_new_instance_state",
+      "source_slice": "N2868",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                return super.newInstance(type);",
+          "rule": "Super op or empty on base leg.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_custom_json_new_instance_state"
+          ]
+        },
+        "result": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "            return baseObject;",
+          "rule": "Base object or super result.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_custom_json_new_instance_state"
+          ]
+        },
+        "base_class_evaluated": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "            if(baseObject == null || baseObject.getClass() != type){",
+          "rule": "Short-circuit: class checked only when base present.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_custom_json_new_instance_state"
+          ]
+        },
+        "completed": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "            return baseObject;",
+          "rule": "Always completes in descriptor frame.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_custom_json_new_instance_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08JsonIOCustomJsonNewInstanceProof",
+      "rule": "Source-backed JsonIO.CustomJson.newInstance(Class) [json_io_custom_json_new_instance] state from JsonIO.java."
+    },
+    "source_json_io_serializer_color_read_state_input": {
+      "status": "active",
+      "owner": "SourceJsonIOState.source_json_io_serializer_color_read_state",
+      "source_slice": "N2868",
+      "keys": {
+        "is_string": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                if(jsonData.isString()){",
+          "rule": "JsonValue string branch.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_color_read_state"
+          ]
+        },
+        "as_string": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                    return Color.valueOf(jsonData.asString());",
+          "rule": "asString evaluated only on string leg.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_color_read_state"
+          ]
+        },
+        "value_of_result": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                    return Color.valueOf(jsonData.asString());",
+          "rule": "Color.valueOf callee result.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_color_read_state"
+          ]
+        },
+        "fields_result": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                json.readFields(out, jsonData);",
+          "rule": "Out color after readFields descriptor.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_color_read_state"
+          ]
+        },
+        "type": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "            public Color read(Json json, JsonValue jsonData, Class type){",
+          "rule": "type unused.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_color_read_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08JsonIOSerializerColorReadProof",
+      "rule": "Source-backed JsonIO.read(Json,JsonValue,Class) [json_io_serializer_color_read] state from JsonIO.java."
+    },
+    "source_json_io_serializer_color_read_state_result": {
+      "status": "active",
+      "owner": "SourceJsonIOState.source_json_io_serializer_color_read_state",
+      "source_slice": "N2868",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                json.readFields(out, jsonData);",
+          "rule": "valueOf op or new+readFields ops.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_color_read_state"
+          ]
+        },
+        "result": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                return out;",
+          "rule": "Parsed color descriptor.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_color_read_state"
+          ]
+        },
+        "as_string_evaluated": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                    return Color.valueOf(jsonData.asString());",
+          "rule": "True only on string leg.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_color_read_state"
+          ]
+        },
+        "completed": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                return out;",
+          "rule": "Always completes in descriptor frame.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_color_read_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08JsonIOSerializerColorReadProof",
+      "rule": "Source-backed JsonIO.read(Json,JsonValue,Class) [json_io_serializer_color_read] state from JsonIO.java."
+    },
+    "source_json_io_serializer_sector_read_state_input": {
+      "status": "active",
+      "owner": "SourceJsonIOState.source_json_io_serializer_sector_read_state",
+      "source_slice": "N2868",
+      "keys": {
+        "as_string": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                String name = jsonData.asString();",
+          "rule": "Sector name string; null NPEs on lastIndexOf.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_sector_read_state"
+          ]
+        },
+        "planet_result": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                return Vars.content.<Planet>getByName(ContentType.planet, name.substring(0, idx)).sectors.get(Integer.parseInt(name.substring(idx + 1)));",
+          "rule": "getByName planet result; null NPEs before parseInt.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_sector_read_state"
+          ]
+        },
+        "sectors_size": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                return Vars.content.<Planet>getByName(ContentType.planet, name.substring(0, idx)).sectors.get(Integer.parseInt(name.substring(idx + 1)));",
+          "rule": "sectors Seq size for get bounds.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_sector_read_state"
+          ]
+        },
+        "sector_result": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                return Vars.content.<Planet>getByName(ContentType.planet, name.substring(0, idx)).sectors.get(Integer.parseInt(name.substring(idx + 1)));",
+          "rule": "sectors.get callee result.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_sector_read_state"
+          ]
+        },
+        "type": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "            public Sector read(Json json, JsonValue jsonData, Class type){",
+          "rule": "type unused.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_sector_read_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08JsonIOSerializerSectorReadProof",
+      "rule": "Source-backed JsonIO.read(Json,JsonValue,Class) [json_io_serializer_sector_read] state from JsonIO.java."
+    },
+    "source_json_io_serializer_sector_read_state_result": {
+      "status": "active",
+      "owner": "SourceJsonIOState.source_json_io_serializer_sector_read_state",
+      "source_slice": "N2868",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                String name = jsonData.asString();",
+          "rule": "Ordered lookup ops up to throw point.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_sector_read_state"
+          ]
+        },
+        "result": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                return Vars.content.<Planet>getByName(ContentType.planet, name.substring(0, idx)).sectors.get(Integer.parseInt(name.substring(idx + 1)));",
+          "rule": "Sector descriptor or null on throw.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_sector_read_state"
+          ]
+        },
+        "planet_name": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                return Vars.content.<Planet>getByName(ContentType.planet, name.substring(0, idx)).sectors.get(Integer.parseInt(name.substring(idx + 1)));",
+          "rule": "Substring before last dash.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_sector_read_state"
+          ]
+        },
+        "sector_id": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                return Vars.content.<Planet>getByName(ContentType.planet, name.substring(0, idx)).sectors.get(Integer.parseInt(name.substring(idx + 1)));",
+          "rule": "Parsed id or null before parse.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_sector_read_state"
+          ]
+        },
+        "error": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                String name = jsonData.asString();",
+          "rule": "NPE/StringIndexOutOfBounds/NumberFormat/IndexOutOfBounds legs.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_sector_read_state"
+          ]
+        },
+        "completed": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                String name = jsonData.asString();",
+          "rule": "True only on successful get.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_sector_read_state"
+          ]
+        },
+        "parse_evaluated": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                return Vars.content.<Planet>getByName(ContentType.planet, name.substring(0, idx)).sectors.get(Integer.parseInt(name.substring(idx + 1)));",
+          "rule": "Receiver planet evaluated before parseInt argument.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_sector_read_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08JsonIOSerializerSectorReadProof",
+      "rule": "Source-backed JsonIO.read(Json,JsonValue,Class) [json_io_serializer_sector_read] state from JsonIO.java."
     }
   },
   "version": 1

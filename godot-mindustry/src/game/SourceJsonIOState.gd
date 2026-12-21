@@ -8,6 +8,34 @@ class_name SourceJsonIOState
 # results (toJson/fromJson/readValue/prettyPrint bytes) arrive as descriptors.
 # JsonIO.copy(T) is twin-register (original owner N2505). Java order below.
 
+# JsonIO anon Json overrides B1 (N2868, C8-42 SLOT-B1, frame F2):
+# MappableContent name legs, super delegates, resolveClass allowlist throw.
+
+# JsonIO.writeValue(Object,Class,Class) -- stem json_io_write_value.
+static func source_json_io_write_value_state(value_is_mappable: bool, value_name: Variant, value: Variant, known_type: Variant, element_type: Variant, writer_throws: bool) -> Dictionary:
+	if value_is_mappable:
+		if writer_throws:
+			return {"ops": [["get_writer"], ["writer_value", value_name]], "written": null, "error": "RuntimeException", "completed": false, "super_called": false}
+		return {"ops": [["get_writer"], ["writer_value", value_name]], "written": value_name, "error": "", "completed": true, "super_called": false}
+	return {"ops": [["super_write_value", value, known_type, element_type]], "written": null, "error": "", "completed": true, "super_called": true}
+
+# JsonIO.convertToString(Object) -- stem json_io_convert_to_string.
+static func source_json_io_convert_to_string_state(object_is_mappable: bool, object_name: Variant, object: Variant, super_result: Variant) -> Dictionary:
+	if object_is_mappable:
+		return {"ops": [], "result": object_name, "super_called": false, "completed": true}
+	return {"ops": [["super_convert_to_string", object]], "result": super_result, "super_called": true, "completed": true}
+
+# JsonIO.resolveClass(String) -- stem json_io_resolve_class.
+static func source_json_io_resolve_class_state(name: Variant, super_result: Variant, serializable: bool, json_serializable: bool) -> Dictionary:
+	var ops: Array = [["super_resolve_class", name]]
+	if super_result == null:
+		return {"ops": ops, "result": null, "error": "NullPointerException", "message": "", "completed": false, "json_serializable_evaluated": false}
+	if serializable:
+		return {"ops": ops, "result": super_result, "error": "", "message": "", "completed": true, "json_serializable_evaluated": false}
+	if json_serializable:
+		return {"ops": ops, "result": super_result, "error": "", "message": "", "completed": true, "json_serializable_evaluated": true}
+	return {"ops": ops, "result": null, "error": "SerializationException", "message": "Class deserialization not allowed: " + str(super_result), "completed": false, "json_serializable_evaluated": true}
+
 # JsonIO.writeBytes(Object,Class<?>,DataOutputStream) -- stem json_io_write_bytes.
 static func source_json_io_write_bytes_state(value: Variant, value_class: String, element_type: Variant, output: String, written: String) -> Dictionary:
 	var known_type: Variant = null if value == null else value_class
@@ -84,12 +112,58 @@ static func source_json_io_serializer_color_write_state(object_present: bool, ob
 		return {"ops": [], "written": null, "error": "NullPointerException", "completed": false}
 	return {"ops": [["write_value", object_to_string]], "written": object_to_string, "error": "", "completed": true}
 
+# JsonIO.read(Json,JsonValue,Class) [json_io_serializer_color_read] -- stem json_io_serializer_color_read.
+static func source_json_io_serializer_color_read_state(is_string: bool, as_string: Variant, value_of_result: Variant, fields_result: Variant, type: Variant) -> Dictionary:
+	if is_string:
+		return {"ops": [["color_value_of", as_string]], "result": value_of_result, "as_string_evaluated": true, "completed": true}
+	return {"ops": [["new_color"], ["read_fields"]], "result": fields_result, "as_string_evaluated": false, "completed": true}
+
 # JsonIO.write(Json,Sector,Class) [json_io_serializer_sector_write] -- stem json_io_serializer_sector_write.
 static func source_json_io_serializer_sector_write_state(object_present: bool, planet_present: bool, planet_name: Variant, sector_id: int, known_type: Variant) -> Dictionary:
 	if not object_present or not planet_present:
 		return {"ops": [], "written": null, "error": "NullPointerException", "completed": false}
 	var written: String = str(planet_name) + "-" + str(sector_id)
 	return {"ops": [["write_value", written]], "written": written, "error": "", "completed": true}
+
+# JsonIO.read(Json,JsonValue,Class) [json_io_serializer_sector_read] -- stem json_io_serializer_sector_read.
+static func source_json_io_serializer_sector_read_state(as_string: Variant, planet_result: Variant, sectors_size: int, sector_result: Variant, type: Variant) -> Dictionary:
+	var ops: Array = [["as_string"]]
+	if as_string == null:
+		return {"ops": ops, "result": null, "planet_name": null, "sector_id": null, "error": "NullPointerException", "completed": false, "parse_evaluated": false}
+	var name: String = str(as_string)
+	var idx: int = name.rfind("-")
+	ops.append(["last_index_of", "-"])
+	if idx < 0:
+		return {"ops": ops, "result": null, "planet_name": null, "sector_id": null, "error": "StringIndexOutOfBoundsException", "completed": false, "parse_evaluated": false}
+	var planet_name: String = name.substr(0, idx)
+	var id_text: String = name.substr(idx + 1)
+	ops.append(["substring_planet", planet_name])
+	ops.append(["get_by_name", "planet", planet_name])
+	if planet_result == null:
+		return {"ops": ops, "result": null, "planet_name": planet_name, "sector_id": null, "error": "NullPointerException", "completed": false, "parse_evaluated": false}
+	ops.append(["parse_int", id_text])
+	var digits: String = id_text
+	var negative: bool = false
+	if digits.begins_with("+") or digits.begins_with("-"):
+		negative = digits.begins_with("-")
+		digits = digits.substr(1)
+	var valid: bool = not digits.is_empty()
+	for i in digits.length():
+		if digits[i] < "0" or digits[i] > "9":
+			valid = false
+	var sector_id: int = 0
+	if valid:
+		var magnitude: int = digits.to_int()
+		if magnitude > 2147483648 or (magnitude == 2147483648 and not negative):
+			valid = false
+		else:
+			sector_id = -magnitude if negative else magnitude
+	if not valid:
+		return {"ops": ops, "result": null, "planet_name": planet_name, "sector_id": null, "error": "NumberFormatException", "completed": false, "parse_evaluated": true}
+	ops.append(["sectors_get", sector_id])
+	if sector_id < 0 or sector_id >= sectors_size:
+		return {"ops": ops, "result": null, "planet_name": planet_name, "sector_id": sector_id, "error": "IndexOutOfBoundsException", "completed": false, "parse_evaluated": true}
+	return {"ops": ops, "result": sector_result, "planet_name": planet_name, "sector_id": sector_id, "error": "", "completed": true, "parse_evaluated": true}
 
 # JsonIO.write(Json,SectorPreset,Class) [json_io_serializer_sector_preset_write] -- stem json_io_serializer_sector_preset_write.
 static func source_json_io_serializer_sector_preset_write_state(object_present: bool, object_name: Variant, known_type: Variant) -> Dictionary:
@@ -181,3 +255,11 @@ static func source_json_io_custom_json_from_json_state(type: String, json_text: 
 # JsonIO.CustomJson.fromBaseJson(Class<T>,T,String) -- stem json_io_custom_json_from_base_json.
 static func source_json_io_custom_json_from_base_json_state(type: String, base: Variant, json_text: Variant, parsed: Variant) -> Dictionary:
 	return {"ops": [["set_base_object", base], ["parse", "JsonReader", json_text], ["read_value", type, null]], "base_object": base, "result": parsed, "completed": true}
+
+# JsonIO.CustomJson.newInstance(Class) -- stem json_io_custom_json_new_instance.
+static func source_json_io_custom_json_new_instance_state(base_present: bool, base_class: Variant, type: Variant, base_object: Variant, super_result: Variant) -> Dictionary:
+	if not base_present:
+		return {"ops": [["super_new_instance", type]], "result": super_result, "base_class_evaluated": false, "completed": true}
+	if base_class != type:
+		return {"ops": [["super_new_instance", type]], "result": super_result, "base_class_evaluated": true, "completed": true}
+	return {"ops": [], "result": base_object, "base_class_evaluated": true, "completed": true}
