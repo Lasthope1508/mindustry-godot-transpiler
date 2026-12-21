@@ -160746,6 +160746,362 @@
       "runtime_proof": "/root/C08PayloadSeqAddAmountProof; /root/C08UnitTypeGetDependenciesProof; /root/C08UnitTypeInitPathTypeProof; /root/C08PlanetGetRotationProof; /root/C08StatusEffectAffinityProof; /root/C08StatusEffectApplyTransitionProof",
       "rule": "Source-backed N2871 bundled descriptor state.",
       "return_type": "Dictionary"
+    },
+    "SourceGenerateFilterState.source_distort_filter_apply_state": {
+      "status": "active",
+      "source_slice": "N2872",
+      "java_source": "core/src/mindustry/maps/filters/DistortFilter.java",
+      "source_method": "DistortFilter.apply(GenerateInput)",
+      "params": [
+        {
+          "name": "in_block",
+          "type": "String",
+          "schema": "source_distort_filter_apply_state_input.in_block"
+        },
+        {
+          "name": "in_floor",
+          "type": "String",
+          "schema": "source_distort_filter_apply_state_input.in_floor"
+        },
+        {
+          "name": "in_overlay",
+          "type": "String",
+          "schema": "source_distort_filter_apply_state_input.in_overlay"
+        },
+        {
+          "name": "in_block_synthetic",
+          "type": "bool",
+          "schema": "source_distort_filter_apply_state_input.in_block_synthetic"
+        },
+        {
+          "name": "in_x",
+          "type": "int",
+          "schema": "source_distort_filter_apply_state_input.in_x"
+        },
+        {
+          "name": "in_y",
+          "type": "int",
+          "schema": "source_distort_filter_apply_state_input.in_y"
+        },
+        {
+          "name": "scl",
+          "type": "float",
+          "schema": "source_distort_filter_apply_state_input.scl"
+        },
+        {
+          "name": "mag",
+          "type": "float",
+          "schema": "source_distort_filter_apply_state_input.mag"
+        },
+        {
+          "name": "noise_x",
+          "type": "float",
+          "schema": "source_distort_filter_apply_state_input.noise_x"
+        },
+        {
+          "name": "noise_y",
+          "type": "float",
+          "schema": "source_distort_filter_apply_state_input.noise_y"
+        },
+        {
+          "name": "width",
+          "type": "int",
+          "schema": "source_distort_filter_apply_state_input.width"
+        },
+        {
+          "name": "height",
+          "type": "int",
+          "schema": "source_distort_filter_apply_state_input.height"
+        },
+        {
+          "name": "grid",
+          "type": "Dictionary",
+          "schema": "source_distort_filter_apply_state_input.grid"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "block",
+        "floor",
+        "overlay",
+        "sample_x",
+        "sample_y",
+        "tile_x",
+        "tile_y",
+        "block_replaced",
+        "in_block_synthetic_evaluated",
+        "ops"
+      ],
+      "tests": [
+        "test_c08_distort_filter_apply_registration",
+        "test_all_c08_distort_filter_apply_input_evidence_is_exact",
+        "test_distort_filter_apply_state",
+        "test_reference_graph_and_actual_c08_distort_filter_apply"
+      ],
+      "runtime_proof": "/root/C08DistortFilterApplyProof",
+      "rule": "Source-backed DistortFilter.apply(GenerateInput) state."
+    },
+    "SourceGenerateFilterState.source_mirror_filter_mirror_state": {
+      "status": "active",
+      "source_slice": "N2872",
+      "java_source": "core/src/mindustry/maps/filters/MirrorFilter.java",
+      "source_method": "MirrorFilter.mirror(int,int,Vec2,float,float,float,float)",
+      "params": [
+        {
+          "name": "width",
+          "type": "int",
+          "schema": "source_mirror_filter_mirror_state_input.width"
+        },
+        {
+          "name": "height",
+          "type": "int",
+          "schema": "source_mirror_filter_mirror_state_input.height"
+        },
+        {
+          "name": "px",
+          "type": "float",
+          "schema": "source_mirror_filter_mirror_state_input.px"
+        },
+        {
+          "name": "py",
+          "type": "float",
+          "schema": "source_mirror_filter_mirror_state_input.py"
+        },
+        {
+          "name": "angle",
+          "type": "int",
+          "schema": "source_mirror_filter_mirror_state_input.angle"
+        },
+        {
+          "name": "rotate",
+          "type": "bool",
+          "schema": "source_mirror_filter_mirror_state_input.rotate"
+        },
+        {
+          "name": "x0",
+          "type": "float",
+          "schema": "source_mirror_filter_mirror_state_input.x0"
+        },
+        {
+          "name": "y0",
+          "type": "float",
+          "schema": "source_mirror_filter_mirror_state_input.y0"
+        },
+        {
+          "name": "x1",
+          "type": "float",
+          "schema": "source_mirror_filter_mirror_state_input.x1"
+        },
+        {
+          "name": "y1",
+          "type": "float",
+          "schema": "source_mirror_filter_mirror_state_input.y1"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "p",
+        "rotational",
+        "a",
+        "b",
+        "angle_evaluated"
+      ],
+      "tests": [
+        "test_c08_mirror_filter_mirror_registration",
+        "test_all_c08_mirror_filter_mirror_input_evidence_is_exact",
+        "test_mirror_filter_mirror_state",
+        "test_reference_graph_and_actual_c08_mirror_filter_mirror"
+      ],
+      "runtime_proof": "/root/C08MirrorFilterMirrorProof",
+      "rule": "Source-backed MirrorFilter.mirror(int,int,Vec2,float,float,float,float) state."
+    },
+    "SourceGenerateFilterState.source_mirror_filter_clip_half_line_state": {
+      "status": "active",
+      "source_slice": "N2872",
+      "java_source": "core/src/mindustry/maps/filters/MirrorFilter.java",
+      "source_method": "MirrorFilter.clipHalfLine(Vec2,float,float,float,float)",
+      "params": [
+        {
+          "name": "vx",
+          "type": "float",
+          "schema": "source_mirror_filter_clip_half_line_state_input.vx"
+        },
+        {
+          "name": "vy",
+          "type": "float",
+          "schema": "source_mirror_filter_clip_half_line_state_input.vy"
+        },
+        {
+          "name": "xmin",
+          "type": "float",
+          "schema": "source_mirror_filter_clip_half_line_state_input.xmin"
+        },
+        {
+          "name": "ymin",
+          "type": "float",
+          "schema": "source_mirror_filter_clip_half_line_state_input.ymin"
+        },
+        {
+          "name": "xmax",
+          "type": "float",
+          "schema": "source_mirror_filter_clip_half_line_state_input.xmax"
+        },
+        {
+          "name": "ymax",
+          "type": "float",
+          "schema": "source_mirror_filter_clip_half_line_state_input.ymax"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "v",
+        "scale",
+        "x_ratio",
+        "y_ratio"
+      ],
+      "tests": [
+        "test_c08_mirror_filter_clip_half_line_registration",
+        "test_all_c08_mirror_filter_clip_half_line_input_evidence_is_exact",
+        "test_mirror_filter_clip_half_line_state",
+        "test_reference_graph_and_actual_c08_mirror_filter_clip_half_line"
+      ],
+      "runtime_proof": "/root/C08MirrorFilterClipHalfLineProof",
+      "rule": "Source-backed MirrorFilter.clipHalfLine(Vec2,float,float,float,float) state."
+    },
+    "SourceGenerateFilterState.source_scatter_filter_apply_state": {
+      "status": "active",
+      "source_slice": "N2872",
+      "java_source": "core/src/mindustry/maps/filters/ScatterFilter.java",
+      "source_method": "ScatterFilter.apply(GenerateInput)",
+      "params": [
+        {
+          "name": "in_block",
+          "type": "String",
+          "schema": "source_scatter_filter_apply_state_input.in_block"
+        },
+        {
+          "name": "in_floor",
+          "type": "String",
+          "schema": "source_scatter_filter_apply_state_input.in_floor"
+        },
+        {
+          "name": "in_overlay",
+          "type": "String",
+          "schema": "source_scatter_filter_apply_state_input.in_overlay"
+        },
+        {
+          "name": "block",
+          "type": "String",
+          "schema": "source_scatter_filter_apply_state_input.block"
+        },
+        {
+          "name": "floor",
+          "type": "String",
+          "schema": "source_scatter_filter_apply_state_input.floor"
+        },
+        {
+          "name": "flooronto",
+          "type": "String",
+          "schema": "source_scatter_filter_apply_state_input.flooronto"
+        },
+        {
+          "name": "block_is_overlay",
+          "type": "bool",
+          "schema": "source_scatter_filter_apply_state_input.block_is_overlay"
+        },
+        {
+          "name": "chance_value",
+          "type": "float",
+          "schema": "source_scatter_filter_apply_state_input.chance_value"
+        },
+        {
+          "name": "chance",
+          "type": "float",
+          "schema": "source_scatter_filter_apply_state_input.chance"
+        },
+        {
+          "name": "in_x",
+          "type": "int",
+          "schema": "source_scatter_filter_apply_state_input.in_x"
+        },
+        {
+          "name": "in_y",
+          "type": "int",
+          "schema": "source_scatter_filter_apply_state_input.in_y"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "block",
+        "floor",
+        "overlay",
+        "block_branch",
+        "floor_replaced",
+        "chance_evaluated_first",
+        "chance_evaluated_second",
+        "ops"
+      ],
+      "tests": [
+        "test_c08_scatter_filter_apply_registration",
+        "test_all_c08_scatter_filter_apply_input_evidence_is_exact",
+        "test_scatter_filter_apply_state",
+        "test_reference_graph_and_actual_c08_scatter_filter_apply"
+      ],
+      "runtime_proof": "/root/C08ScatterFilterApplyProof",
+      "rule": "Source-backed ScatterFilter.apply(GenerateInput) state."
+    },
+    "SourcePlanetGeneratorState.source_serpulo_planet_generator_get_color_state": {
+      "status": "active",
+      "source_slice": "N2872",
+      "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+      "source_method": "SerpuloPlanetGenerator.getColor(Vec3,Color)",
+      "params": [
+        {
+          "name": "position",
+          "type": "Vector3",
+          "schema": "source_serpulo_planet_generator_get_color_state_input.position"
+        },
+        {
+          "name": "block",
+          "type": "String",
+          "schema": "source_serpulo_planet_generator_get_color_state_input.block"
+        },
+        {
+          "name": "map_color",
+          "type": "Color",
+          "schema": "source_serpulo_planet_generator_get_color_state_input.map_color"
+        },
+        {
+          "name": "albedo",
+          "type": "float",
+          "schema": "source_serpulo_planet_generator_get_color_state_input.albedo"
+        },
+        {
+          "name": "sand_map_color",
+          "type": "Color",
+          "schema": "source_serpulo_planet_generator_get_color_state_input.sand_map_color"
+        },
+        {
+          "name": "sand_albedo",
+          "type": "float",
+          "schema": "source_serpulo_planet_generator_get_color_state_input.sand_albedo"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "block",
+        "color",
+        "swapped",
+        "ops"
+      ],
+      "tests": [
+        "test_c08_serpulo_planet_generator_get_color_registration",
+        "test_all_c08_serpulo_planet_generator_get_color_input_evidence_is_exact",
+        "test_serpulo_planet_generator_get_color_state",
+        "test_reference_graph_and_actual_c08_serpulo_planet_generator_get_color"
+      ],
+      "runtime_proof": "/root/C08SerpuloPlanetGeneratorGetColorProof",
+      "rule": "Source-backed SerpuloPlanetGenerator.getColor(Vec3,Color) state."
     }
   },
   "policy": {

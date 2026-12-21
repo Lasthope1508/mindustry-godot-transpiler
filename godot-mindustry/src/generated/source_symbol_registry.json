@@ -362425,6 +362425,1238 @@
         "test_reference_graph_and_actual_c08_payload_seq_add_amount"
       ],
       "runtime_proof": "/root/C08PayloadSeqAddAmountProof"
+    },
+    "source_distort_filter_apply_state_input.in_block": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_distort_filter_apply_state",
+      "godot_symbol": "source_distort_filter_apply_state_input.in_block",
+      "java_source": "core/src/mindustry/maps/filters/DistortFilter.java",
+      "java_method": "DistortFilter.apply(GenerateInput)",
+      "java_expr": "    public void apply(GenerateInput in){",
+      "rule": "Input block name.",
+      "tests": [
+        "test_c08_distort_filter_apply_registration",
+        "test_all_c08_distort_filter_apply_input_evidence_is_exact",
+        "test_distort_filter_apply_state",
+        "test_reference_graph_and_actual_c08_distort_filter_apply"
+      ],
+      "runtime_proof": "/root/C08DistortFilterApplyProof"
+    },
+    "source_distort_filter_apply_state_input.in_floor": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_distort_filter_apply_state",
+      "godot_symbol": "source_distort_filter_apply_state_input.in_floor",
+      "java_source": "core/src/mindustry/maps/filters/DistortFilter.java",
+      "java_method": "DistortFilter.apply(GenerateInput)",
+      "java_expr": "    public void apply(GenerateInput in){",
+      "rule": "Input floor name.",
+      "tests": [
+        "test_c08_distort_filter_apply_registration",
+        "test_all_c08_distort_filter_apply_input_evidence_is_exact",
+        "test_distort_filter_apply_state",
+        "test_reference_graph_and_actual_c08_distort_filter_apply"
+      ],
+      "runtime_proof": "/root/C08DistortFilterApplyProof"
+    },
+    "source_distort_filter_apply_state_input.in_overlay": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_distort_filter_apply_state",
+      "godot_symbol": "source_distort_filter_apply_state_input.in_overlay",
+      "java_source": "core/src/mindustry/maps/filters/DistortFilter.java",
+      "java_method": "DistortFilter.apply(GenerateInput)",
+      "java_expr": "    public void apply(GenerateInput in){",
+      "rule": "Input overlay name.",
+      "tests": [
+        "test_c08_distort_filter_apply_registration",
+        "test_all_c08_distort_filter_apply_input_evidence_is_exact",
+        "test_distort_filter_apply_state",
+        "test_reference_graph_and_actual_c08_distort_filter_apply"
+      ],
+      "runtime_proof": "/root/C08DistortFilterApplyProof"
+    },
+    "source_distort_filter_apply_state_input.in_block_synthetic": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_distort_filter_apply_state",
+      "godot_symbol": "source_distort_filter_apply_state_input.in_block_synthetic",
+      "java_source": "core/src/mindustry/maps/filters/DistortFilter.java",
+      "java_method": "DistortFilter.apply(GenerateInput)",
+      "java_expr": "        if(!tile.block().synthetic() && !in.block.synthetic()) in.block = tile.block();",
+      "rule": "in.block.synthetic() precomputed; only evaluated when tile block is not synthetic.",
+      "tests": [
+        "test_c08_distort_filter_apply_registration",
+        "test_all_c08_distort_filter_apply_input_evidence_is_exact",
+        "test_distort_filter_apply_state",
+        "test_reference_graph_and_actual_c08_distort_filter_apply"
+      ],
+      "runtime_proof": "/root/C08DistortFilterApplyProof"
+    },
+    "source_distort_filter_apply_state_input.in_x": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_distort_filter_apply_state",
+      "godot_symbol": "source_distort_filter_apply_state_input.in_x",
+      "java_source": "core/src/mindustry/maps/filters/DistortFilter.java",
+      "java_method": "DistortFilter.apply(GenerateInput)",
+      "java_expr": "        Tile tile = in.tile(in.x + noise(in, scl, mag) - mag / 2f, in.y + noise(1, in, scl, mag) - mag / 2f);",
+      "rule": "Input x.",
+      "tests": [
+        "test_c08_distort_filter_apply_registration",
+        "test_all_c08_distort_filter_apply_input_evidence_is_exact",
+        "test_distort_filter_apply_state",
+        "test_reference_graph_and_actual_c08_distort_filter_apply"
+      ],
+      "runtime_proof": "/root/C08DistortFilterApplyProof"
+    },
+    "source_distort_filter_apply_state_input.in_y": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_distort_filter_apply_state",
+      "godot_symbol": "source_distort_filter_apply_state_input.in_y",
+      "java_source": "core/src/mindustry/maps/filters/DistortFilter.java",
+      "java_method": "DistortFilter.apply(GenerateInput)",
+      "java_expr": "        Tile tile = in.tile(in.x + noise(in, scl, mag) - mag / 2f, in.y + noise(1, in, scl, mag) - mag / 2f);",
+      "rule": "Input y.",
+      "tests": [
+        "test_c08_distort_filter_apply_registration",
+        "test_all_c08_distort_filter_apply_input_evidence_is_exact",
+        "test_distort_filter_apply_state",
+        "test_reference_graph_and_actual_c08_distort_filter_apply"
+      ],
+      "runtime_proof": "/root/C08DistortFilterApplyProof"
+    },
+    "source_distort_filter_apply_state_input.scl": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_distort_filter_apply_state",
+      "godot_symbol": "source_distort_filter_apply_state_input.scl",
+      "java_source": "core/src/mindustry/maps/filters/DistortFilter.java",
+      "java_method": "DistortFilter.apply(GenerateInput)",
+      "java_expr": "        Tile tile = in.tile(in.x + noise(in, scl, mag) - mag / 2f, in.y + noise(1, in, scl, mag) - mag / 2f);",
+      "rule": "Noise scale field.",
+      "tests": [
+        "test_c08_distort_filter_apply_registration",
+        "test_all_c08_distort_filter_apply_input_evidence_is_exact",
+        "test_distort_filter_apply_state",
+        "test_reference_graph_and_actual_c08_distort_filter_apply"
+      ],
+      "runtime_proof": "/root/C08DistortFilterApplyProof"
+    },
+    "source_distort_filter_apply_state_input.mag": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_distort_filter_apply_state",
+      "godot_symbol": "source_distort_filter_apply_state_input.mag",
+      "java_source": "core/src/mindustry/maps/filters/DistortFilter.java",
+      "java_method": "DistortFilter.apply(GenerateInput)",
+      "java_expr": "        Tile tile = in.tile(in.x + noise(in, scl, mag) - mag / 2f, in.y + noise(1, in, scl, mag) - mag / 2f);",
+      "rule": "Noise magnitude field; half is subtracted on both axes.",
+      "tests": [
+        "test_c08_distort_filter_apply_registration",
+        "test_all_c08_distort_filter_apply_input_evidence_is_exact",
+        "test_distort_filter_apply_state",
+        "test_reference_graph_and_actual_c08_distort_filter_apply"
+      ],
+      "runtime_proof": "/root/C08DistortFilterApplyProof"
+    },
+    "source_distort_filter_apply_state_input.noise_x": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_distort_filter_apply_state",
+      "godot_symbol": "source_distort_filter_apply_state_input.noise_x",
+      "java_source": "core/src/mindustry/maps/filters/DistortFilter.java",
+      "java_method": "DistortFilter.apply(GenerateInput)",
+      "java_expr": "        Tile tile = in.tile(in.x + noise(in, scl, mag) - mag / 2f, in.y + noise(1, in, scl, mag) - mag / 2f);",
+      "rule": "Precomputed noise(in, scl, mag) result (seed offset 0).",
+      "tests": [
+        "test_c08_distort_filter_apply_registration",
+        "test_all_c08_distort_filter_apply_input_evidence_is_exact",
+        "test_distort_filter_apply_state",
+        "test_reference_graph_and_actual_c08_distort_filter_apply"
+      ],
+      "runtime_proof": "/root/C08DistortFilterApplyProof"
+    },
+    "source_distort_filter_apply_state_input.noise_y": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_distort_filter_apply_state",
+      "godot_symbol": "source_distort_filter_apply_state_input.noise_y",
+      "java_source": "core/src/mindustry/maps/filters/DistortFilter.java",
+      "java_method": "DistortFilter.apply(GenerateInput)",
+      "java_expr": "        Tile tile = in.tile(in.x + noise(in, scl, mag) - mag / 2f, in.y + noise(1, in, scl, mag) - mag / 2f);",
+      "rule": "Precomputed noise(1, in, scl, mag) result (seed offset 1).",
+      "tests": [
+        "test_c08_distort_filter_apply_registration",
+        "test_all_c08_distort_filter_apply_input_evidence_is_exact",
+        "test_distort_filter_apply_state",
+        "test_reference_graph_and_actual_c08_distort_filter_apply"
+      ],
+      "runtime_proof": "/root/C08DistortFilterApplyProof"
+    },
+    "source_distort_filter_apply_state_input.width": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_distort_filter_apply_state",
+      "godot_symbol": "source_distort_filter_apply_state_input.width",
+      "java_source": "core/src/mindustry/maps/filters/DistortFilter.java",
+      "java_method": "DistortFilter.apply(GenerateInput)",
+      "java_expr": "        Tile tile = in.tile(in.x + noise(in, scl, mag) - mag / 2f, in.y + noise(1, in, scl, mag) - mag / 2f);",
+      "rule": "Map width for GenerateInput.tile clamping.",
+      "tests": [
+        "test_c08_distort_filter_apply_registration",
+        "test_all_c08_distort_filter_apply_input_evidence_is_exact",
+        "test_distort_filter_apply_state",
+        "test_reference_graph_and_actual_c08_distort_filter_apply"
+      ],
+      "runtime_proof": "/root/C08DistortFilterApplyProof"
+    },
+    "source_distort_filter_apply_state_input.height": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_distort_filter_apply_state",
+      "godot_symbol": "source_distort_filter_apply_state_input.height",
+      "java_source": "core/src/mindustry/maps/filters/DistortFilter.java",
+      "java_method": "DistortFilter.apply(GenerateInput)",
+      "java_expr": "        Tile tile = in.tile(in.x + noise(in, scl, mag) - mag / 2f, in.y + noise(1, in, scl, mag) - mag / 2f);",
+      "rule": "Map height for GenerateInput.tile clamping.",
+      "tests": [
+        "test_c08_distort_filter_apply_registration",
+        "test_all_c08_distort_filter_apply_input_evidence_is_exact",
+        "test_distort_filter_apply_state",
+        "test_reference_graph_and_actual_c08_distort_filter_apply"
+      ],
+      "runtime_proof": "/root/C08DistortFilterApplyProof"
+    },
+    "source_distort_filter_apply_state_input.grid": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_distort_filter_apply_state",
+      "godot_symbol": "source_distort_filter_apply_state_input.grid",
+      "java_source": "core/src/mindustry/maps/filters/DistortFilter.java",
+      "java_method": "DistortFilter.apply(GenerateInput)",
+      "java_expr": "        Tile tile = in.tile(in.x + noise(in, scl, mag) - mag / 2f, in.y + noise(1, in, scl, mag) - mag / 2f);",
+      "rule": "Tiles keyed x,y with block/floor/overlay/block_synthetic; clamping already mirrors GenerateInput.tile.",
+      "tests": [
+        "test_c08_distort_filter_apply_registration",
+        "test_all_c08_distort_filter_apply_input_evidence_is_exact",
+        "test_distort_filter_apply_state",
+        "test_reference_graph_and_actual_c08_distort_filter_apply"
+      ],
+      "runtime_proof": "/root/C08DistortFilterApplyProof"
+    },
+    "source_distort_filter_apply_state_result.block": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_distort_filter_apply_state",
+      "godot_symbol": "source_distort_filter_apply_state_result.block",
+      "java_source": "core/src/mindustry/maps/filters/DistortFilter.java",
+      "java_method": "DistortFilter.apply(GenerateInput)",
+      "java_expr": "        if(!tile.block().synthetic() && !in.block.synthetic()) in.block = tile.block();",
+      "rule": "Block after the synthetic guard.",
+      "tests": [
+        "test_c08_distort_filter_apply_registration",
+        "test_all_c08_distort_filter_apply_input_evidence_is_exact",
+        "test_distort_filter_apply_state",
+        "test_reference_graph_and_actual_c08_distort_filter_apply"
+      ],
+      "runtime_proof": "/root/C08DistortFilterApplyProof"
+    },
+    "source_distort_filter_apply_state_result.floor": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_distort_filter_apply_state",
+      "godot_symbol": "source_distort_filter_apply_state_result.floor",
+      "java_source": "core/src/mindustry/maps/filters/DistortFilter.java",
+      "java_method": "DistortFilter.apply(GenerateInput)",
+      "java_expr": "        in.floor = tile.floor();",
+      "rule": "Floor always copied from the sampled tile.",
+      "tests": [
+        "test_c08_distort_filter_apply_registration",
+        "test_all_c08_distort_filter_apply_input_evidence_is_exact",
+        "test_distort_filter_apply_state",
+        "test_reference_graph_and_actual_c08_distort_filter_apply"
+      ],
+      "runtime_proof": "/root/C08DistortFilterApplyProof"
+    },
+    "source_distort_filter_apply_state_result.overlay": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_distort_filter_apply_state",
+      "godot_symbol": "source_distort_filter_apply_state_result.overlay",
+      "java_source": "core/src/mindustry/maps/filters/DistortFilter.java",
+      "java_method": "DistortFilter.apply(GenerateInput)",
+      "java_expr": "        in.overlay = tile.overlay();",
+      "rule": "Overlay always copied from the sampled tile.",
+      "tests": [
+        "test_c08_distort_filter_apply_registration",
+        "test_all_c08_distort_filter_apply_input_evidence_is_exact",
+        "test_distort_filter_apply_state",
+        "test_reference_graph_and_actual_c08_distort_filter_apply"
+      ],
+      "runtime_proof": "/root/C08DistortFilterApplyProof"
+    },
+    "source_distort_filter_apply_state_result.sample_x": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_distort_filter_apply_state",
+      "godot_symbol": "source_distort_filter_apply_state_result.sample_x",
+      "java_source": "core/src/mindustry/maps/filters/DistortFilter.java",
+      "java_method": "DistortFilter.apply(GenerateInput)",
+      "java_expr": "        Tile tile = in.tile(in.x + noise(in, scl, mag) - mag / 2f, in.y + noise(1, in, scl, mag) - mag / 2f);",
+      "rule": "Float sample x before truncation/clamping.",
+      "tests": [
+        "test_c08_distort_filter_apply_registration",
+        "test_all_c08_distort_filter_apply_input_evidence_is_exact",
+        "test_distort_filter_apply_state",
+        "test_reference_graph_and_actual_c08_distort_filter_apply"
+      ],
+      "runtime_proof": "/root/C08DistortFilterApplyProof"
+    },
+    "source_distort_filter_apply_state_result.sample_y": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_distort_filter_apply_state",
+      "godot_symbol": "source_distort_filter_apply_state_result.sample_y",
+      "java_source": "core/src/mindustry/maps/filters/DistortFilter.java",
+      "java_method": "DistortFilter.apply(GenerateInput)",
+      "java_expr": "        Tile tile = in.tile(in.x + noise(in, scl, mag) - mag / 2f, in.y + noise(1, in, scl, mag) - mag / 2f);",
+      "rule": "Float sample y before truncation/clamping.",
+      "tests": [
+        "test_c08_distort_filter_apply_registration",
+        "test_all_c08_distort_filter_apply_input_evidence_is_exact",
+        "test_distort_filter_apply_state",
+        "test_reference_graph_and_actual_c08_distort_filter_apply"
+      ],
+      "runtime_proof": "/root/C08DistortFilterApplyProof"
+    },
+    "source_distort_filter_apply_state_result.tile_x": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_distort_filter_apply_state",
+      "godot_symbol": "source_distort_filter_apply_state_result.tile_x",
+      "java_source": "core/src/mindustry/maps/filters/DistortFilter.java",
+      "java_method": "DistortFilter.apply(GenerateInput)",
+      "java_expr": "        Tile tile = in.tile(in.x + noise(in, scl, mag) - mag / 2f, in.y + noise(1, in, scl, mag) - mag / 2f);",
+      "rule": "Truncated then clamped tile x.",
+      "tests": [
+        "test_c08_distort_filter_apply_registration",
+        "test_all_c08_distort_filter_apply_input_evidence_is_exact",
+        "test_distort_filter_apply_state",
+        "test_reference_graph_and_actual_c08_distort_filter_apply"
+      ],
+      "runtime_proof": "/root/C08DistortFilterApplyProof"
+    },
+    "source_distort_filter_apply_state_result.tile_y": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_distort_filter_apply_state",
+      "godot_symbol": "source_distort_filter_apply_state_result.tile_y",
+      "java_source": "core/src/mindustry/maps/filters/DistortFilter.java",
+      "java_method": "DistortFilter.apply(GenerateInput)",
+      "java_expr": "        Tile tile = in.tile(in.x + noise(in, scl, mag) - mag / 2f, in.y + noise(1, in, scl, mag) - mag / 2f);",
+      "rule": "Truncated then clamped tile y.",
+      "tests": [
+        "test_c08_distort_filter_apply_registration",
+        "test_all_c08_distort_filter_apply_input_evidence_is_exact",
+        "test_distort_filter_apply_state",
+        "test_reference_graph_and_actual_c08_distort_filter_apply"
+      ],
+      "runtime_proof": "/root/C08DistortFilterApplyProof"
+    },
+    "source_distort_filter_apply_state_result.block_replaced": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_distort_filter_apply_state",
+      "godot_symbol": "source_distort_filter_apply_state_result.block_replaced",
+      "java_source": "core/src/mindustry/maps/filters/DistortFilter.java",
+      "java_method": "DistortFilter.apply(GenerateInput)",
+      "java_expr": "        if(!tile.block().synthetic() && !in.block.synthetic()) in.block = tile.block();",
+      "rule": "Whether in.block was overwritten.",
+      "tests": [
+        "test_c08_distort_filter_apply_registration",
+        "test_all_c08_distort_filter_apply_input_evidence_is_exact",
+        "test_distort_filter_apply_state",
+        "test_reference_graph_and_actual_c08_distort_filter_apply"
+      ],
+      "runtime_proof": "/root/C08DistortFilterApplyProof"
+    },
+    "source_distort_filter_apply_state_result.in_block_synthetic_evaluated": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_distort_filter_apply_state",
+      "godot_symbol": "source_distort_filter_apply_state_result.in_block_synthetic_evaluated",
+      "java_source": "core/src/mindustry/maps/filters/DistortFilter.java",
+      "java_method": "DistortFilter.apply(GenerateInput)",
+      "java_expr": "        if(!tile.block().synthetic() && !in.block.synthetic()) in.block = tile.block();",
+      "rule": "Short-circuit: false when tile block is synthetic.",
+      "tests": [
+        "test_c08_distort_filter_apply_registration",
+        "test_all_c08_distort_filter_apply_input_evidence_is_exact",
+        "test_distort_filter_apply_state",
+        "test_reference_graph_and_actual_c08_distort_filter_apply"
+      ],
+      "runtime_proof": "/root/C08DistortFilterApplyProof"
+    },
+    "source_distort_filter_apply_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_distort_filter_apply_state",
+      "godot_symbol": "source_distort_filter_apply_state_result.ops",
+      "java_source": "core/src/mindustry/maps/filters/DistortFilter.java",
+      "java_method": "DistortFilter.apply(GenerateInput)",
+      "java_expr": "        Tile tile = in.tile(in.x + noise(in, scl, mag) - mag / 2f, in.y + noise(1, in, scl, mag) - mag / 2f);",
+      "rule": "Noise ops in Java order: seed offset 0 then 1.",
+      "tests": [
+        "test_c08_distort_filter_apply_registration",
+        "test_all_c08_distort_filter_apply_input_evidence_is_exact",
+        "test_distort_filter_apply_state",
+        "test_reference_graph_and_actual_c08_distort_filter_apply"
+      ],
+      "runtime_proof": "/root/C08DistortFilterApplyProof"
+    },
+    "source_mirror_filter_mirror_state_input.width": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_mirror_filter_mirror_state",
+      "godot_symbol": "source_mirror_filter_mirror_state_input.width",
+      "java_source": "core/src/mindustry/maps/filters/MirrorFilter.java",
+      "java_method": "MirrorFilter.mirror(int,int,Vec2,float,float,float,float)",
+      "java_expr": "    void mirror(int width, int height, Vec2 p, float x0, float y0, float x1, float y1){",
+      "rule": "Map width.",
+      "tests": [
+        "test_c08_mirror_filter_mirror_registration",
+        "test_all_c08_mirror_filter_mirror_input_evidence_is_exact",
+        "test_mirror_filter_mirror_state",
+        "test_reference_graph_and_actual_c08_mirror_filter_mirror"
+      ],
+      "runtime_proof": "/root/C08MirrorFilterMirrorProof"
+    },
+    "source_mirror_filter_mirror_state_input.height": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_mirror_filter_mirror_state",
+      "godot_symbol": "source_mirror_filter_mirror_state_input.height",
+      "java_source": "core/src/mindustry/maps/filters/MirrorFilter.java",
+      "java_method": "MirrorFilter.mirror(int,int,Vec2,float,float,float,float)",
+      "java_expr": "    void mirror(int width, int height, Vec2 p, float x0, float y0, float x1, float y1){",
+      "rule": "Map height.",
+      "tests": [
+        "test_c08_mirror_filter_mirror_registration",
+        "test_all_c08_mirror_filter_mirror_input_evidence_is_exact",
+        "test_mirror_filter_mirror_state",
+        "test_reference_graph_and_actual_c08_mirror_filter_mirror"
+      ],
+      "runtime_proof": "/root/C08MirrorFilterMirrorProof"
+    },
+    "source_mirror_filter_mirror_state_input.px": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_mirror_filter_mirror_state",
+      "godot_symbol": "source_mirror_filter_mirror_state_input.px",
+      "java_source": "core/src/mindustry/maps/filters/MirrorFilter.java",
+      "java_method": "MirrorFilter.mirror(int,int,Vec2,float,float,float,float)",
+      "java_expr": "            p.x = width - p.x - 1;",
+      "rule": "Point x, mutated in Java.",
+      "tests": [
+        "test_c08_mirror_filter_mirror_registration",
+        "test_all_c08_mirror_filter_mirror_input_evidence_is_exact",
+        "test_mirror_filter_mirror_state",
+        "test_reference_graph_and_actual_c08_mirror_filter_mirror"
+      ],
+      "runtime_proof": "/root/C08MirrorFilterMirrorProof"
+    },
+    "source_mirror_filter_mirror_state_input.py": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_mirror_filter_mirror_state",
+      "godot_symbol": "source_mirror_filter_mirror_state_input.py",
+      "java_source": "core/src/mindustry/maps/filters/MirrorFilter.java",
+      "java_method": "MirrorFilter.mirror(int,int,Vec2,float,float,float,float)",
+      "java_expr": "            p.y = height - p.y - 1;",
+      "rule": "Point y, mutated in Java.",
+      "tests": [
+        "test_c08_mirror_filter_mirror_registration",
+        "test_all_c08_mirror_filter_mirror_input_evidence_is_exact",
+        "test_mirror_filter_mirror_state",
+        "test_reference_graph_and_actual_c08_mirror_filter_mirror"
+      ],
+      "runtime_proof": "/root/C08MirrorFilterMirrorProof"
+    },
+    "source_mirror_filter_mirror_state_input.angle": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_mirror_filter_mirror_state",
+      "godot_symbol": "source_mirror_filter_mirror_state_input.angle",
+      "java_source": "core/src/mindustry/maps/filters/MirrorFilter.java",
+      "java_method": "MirrorFilter.mirror(int,int,Vec2,float,float,float,float)",
+      "java_expr": "        if((width != height && angle % 90 != 0) || rotate){",
+      "rule": "Angle field; Java int remainder keeps dividend sign.",
+      "tests": [
+        "test_c08_mirror_filter_mirror_registration",
+        "test_all_c08_mirror_filter_mirror_input_evidence_is_exact",
+        "test_mirror_filter_mirror_state",
+        "test_reference_graph_and_actual_c08_mirror_filter_mirror"
+      ],
+      "runtime_proof": "/root/C08MirrorFilterMirrorProof"
+    },
+    "source_mirror_filter_mirror_state_input.rotate": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_mirror_filter_mirror_state",
+      "godot_symbol": "source_mirror_filter_mirror_state_input.rotate",
+      "java_source": "core/src/mindustry/maps/filters/MirrorFilter.java",
+      "java_method": "MirrorFilter.mirror(int,int,Vec2,float,float,float,float)",
+      "java_expr": "        if((width != height && angle % 90 != 0) || rotate){",
+      "rule": "Rotate field forcing rotational symmetry.",
+      "tests": [
+        "test_c08_mirror_filter_mirror_registration",
+        "test_all_c08_mirror_filter_mirror_input_evidence_is_exact",
+        "test_mirror_filter_mirror_state",
+        "test_reference_graph_and_actual_c08_mirror_filter_mirror"
+      ],
+      "runtime_proof": "/root/C08MirrorFilterMirrorProof"
+    },
+    "source_mirror_filter_mirror_state_input.x0": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_mirror_filter_mirror_state",
+      "godot_symbol": "source_mirror_filter_mirror_state_input.x0",
+      "java_source": "core/src/mindustry/maps/filters/MirrorFilter.java",
+      "java_method": "MirrorFilter.mirror(int,int,Vec2,float,float,float,float)",
+      "java_expr": "            float dx = x1 - x0;",
+      "rule": "Mirror line start x.",
+      "tests": [
+        "test_c08_mirror_filter_mirror_registration",
+        "test_all_c08_mirror_filter_mirror_input_evidence_is_exact",
+        "test_mirror_filter_mirror_state",
+        "test_reference_graph_and_actual_c08_mirror_filter_mirror"
+      ],
+      "runtime_proof": "/root/C08MirrorFilterMirrorProof"
+    },
+    "source_mirror_filter_mirror_state_input.y0": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_mirror_filter_mirror_state",
+      "godot_symbol": "source_mirror_filter_mirror_state_input.y0",
+      "java_source": "core/src/mindustry/maps/filters/MirrorFilter.java",
+      "java_method": "MirrorFilter.mirror(int,int,Vec2,float,float,float,float)",
+      "java_expr": "            float dy = y1 - y0;",
+      "rule": "Mirror line start y.",
+      "tests": [
+        "test_c08_mirror_filter_mirror_registration",
+        "test_all_c08_mirror_filter_mirror_input_evidence_is_exact",
+        "test_mirror_filter_mirror_state",
+        "test_reference_graph_and_actual_c08_mirror_filter_mirror"
+      ],
+      "runtime_proof": "/root/C08MirrorFilterMirrorProof"
+    },
+    "source_mirror_filter_mirror_state_input.x1": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_mirror_filter_mirror_state",
+      "godot_symbol": "source_mirror_filter_mirror_state_input.x1",
+      "java_source": "core/src/mindustry/maps/filters/MirrorFilter.java",
+      "java_method": "MirrorFilter.mirror(int,int,Vec2,float,float,float,float)",
+      "java_expr": "            float dx = x1 - x0;",
+      "rule": "Mirror line end x.",
+      "tests": [
+        "test_c08_mirror_filter_mirror_registration",
+        "test_all_c08_mirror_filter_mirror_input_evidence_is_exact",
+        "test_mirror_filter_mirror_state",
+        "test_reference_graph_and_actual_c08_mirror_filter_mirror"
+      ],
+      "runtime_proof": "/root/C08MirrorFilterMirrorProof"
+    },
+    "source_mirror_filter_mirror_state_input.y1": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_mirror_filter_mirror_state",
+      "godot_symbol": "source_mirror_filter_mirror_state_input.y1",
+      "java_source": "core/src/mindustry/maps/filters/MirrorFilter.java",
+      "java_method": "MirrorFilter.mirror(int,int,Vec2,float,float,float,float)",
+      "java_expr": "            float dy = y1 - y0;",
+      "rule": "Mirror line end y.",
+      "tests": [
+        "test_c08_mirror_filter_mirror_registration",
+        "test_all_c08_mirror_filter_mirror_input_evidence_is_exact",
+        "test_mirror_filter_mirror_state",
+        "test_reference_graph_and_actual_c08_mirror_filter_mirror"
+      ],
+      "runtime_proof": "/root/C08MirrorFilterMirrorProof"
+    },
+    "source_mirror_filter_mirror_state_result.p": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_mirror_filter_mirror_state",
+      "godot_symbol": "source_mirror_filter_mirror_state_result.p",
+      "java_source": "core/src/mindustry/maps/filters/MirrorFilter.java",
+      "java_method": "MirrorFilter.mirror(int,int,Vec2,float,float,float,float)",
+      "java_expr": "            p.set((a * (p.x - x0) + b * (p.y - y0) + x0), (b * (p.x - x0) - a * (p.y - y0) + y0));",
+      "rule": "Mirrored point; both components computed from the old point.",
+      "tests": [
+        "test_c08_mirror_filter_mirror_registration",
+        "test_all_c08_mirror_filter_mirror_input_evidence_is_exact",
+        "test_mirror_filter_mirror_state",
+        "test_reference_graph_and_actual_c08_mirror_filter_mirror"
+      ],
+      "runtime_proof": "/root/C08MirrorFilterMirrorProof"
+    },
+    "source_mirror_filter_mirror_state_result.rotational": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_mirror_filter_mirror_state",
+      "godot_symbol": "source_mirror_filter_mirror_state_result.rotational",
+      "java_source": "core/src/mindustry/maps/filters/MirrorFilter.java",
+      "java_method": "MirrorFilter.mirror(int,int,Vec2,float,float,float,float)",
+      "java_expr": "        if((width != height && angle % 90 != 0) || rotate){",
+      "rule": "Whether the rotational special case fired.",
+      "tests": [
+        "test_c08_mirror_filter_mirror_registration",
+        "test_all_c08_mirror_filter_mirror_input_evidence_is_exact",
+        "test_mirror_filter_mirror_state",
+        "test_reference_graph_and_actual_c08_mirror_filter_mirror"
+      ],
+      "runtime_proof": "/root/C08MirrorFilterMirrorProof"
+    },
+    "source_mirror_filter_mirror_state_result.a": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_mirror_filter_mirror_state",
+      "godot_symbol": "source_mirror_filter_mirror_state_result.a",
+      "java_source": "core/src/mindustry/maps/filters/MirrorFilter.java",
+      "java_method": "MirrorFilter.mirror(int,int,Vec2,float,float,float,float)",
+      "java_expr": "            float a = (dx * dx - dy * dy) / (dx * dx + dy * dy);",
+      "rule": "Reflection coefficient a, null on the rotational leg.",
+      "tests": [
+        "test_c08_mirror_filter_mirror_registration",
+        "test_all_c08_mirror_filter_mirror_input_evidence_is_exact",
+        "test_mirror_filter_mirror_state",
+        "test_reference_graph_and_actual_c08_mirror_filter_mirror"
+      ],
+      "runtime_proof": "/root/C08MirrorFilterMirrorProof"
+    },
+    "source_mirror_filter_mirror_state_result.b": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_mirror_filter_mirror_state",
+      "godot_symbol": "source_mirror_filter_mirror_state_result.b",
+      "java_source": "core/src/mindustry/maps/filters/MirrorFilter.java",
+      "java_method": "MirrorFilter.mirror(int,int,Vec2,float,float,float,float)",
+      "java_expr": "            float b = 2 * dx * dy / (dx * dx + dy * dy);",
+      "rule": "Reflection coefficient b, null on the rotational leg.",
+      "tests": [
+        "test_c08_mirror_filter_mirror_registration",
+        "test_all_c08_mirror_filter_mirror_input_evidence_is_exact",
+        "test_mirror_filter_mirror_state",
+        "test_reference_graph_and_actual_c08_mirror_filter_mirror"
+      ],
+      "runtime_proof": "/root/C08MirrorFilterMirrorProof"
+    },
+    "source_mirror_filter_mirror_state_result.angle_evaluated": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_mirror_filter_mirror_state",
+      "godot_symbol": "source_mirror_filter_mirror_state_result.angle_evaluated",
+      "java_source": "core/src/mindustry/maps/filters/MirrorFilter.java",
+      "java_method": "MirrorFilter.mirror(int,int,Vec2,float,float,float,float)",
+      "java_expr": "        if((width != height && angle % 90 != 0) || rotate){",
+      "rule": "Short-circuit: angle remainder only when width != height.",
+      "tests": [
+        "test_c08_mirror_filter_mirror_registration",
+        "test_all_c08_mirror_filter_mirror_input_evidence_is_exact",
+        "test_mirror_filter_mirror_state",
+        "test_reference_graph_and_actual_c08_mirror_filter_mirror"
+      ],
+      "runtime_proof": "/root/C08MirrorFilterMirrorProof"
+    },
+    "source_mirror_filter_clip_half_line_state_input.vx": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_mirror_filter_clip_half_line_state",
+      "godot_symbol": "source_mirror_filter_clip_half_line_state_input.vx",
+      "java_source": "core/src/mindustry/maps/filters/MirrorFilter.java",
+      "java_method": "MirrorFilter.clipHalfLine(Vec2,float,float,float,float)",
+      "java_expr": "    void clipHalfLine(Vec2 v, float xmin, float ymin, float xmax, float ymax){",
+      "rule": "Vector x, scaled in Java.",
+      "tests": [
+        "test_c08_mirror_filter_clip_half_line_registration",
+        "test_all_c08_mirror_filter_clip_half_line_input_evidence_is_exact",
+        "test_mirror_filter_clip_half_line_state",
+        "test_reference_graph_and_actual_c08_mirror_filter_clip_half_line"
+      ],
+      "runtime_proof": "/root/C08MirrorFilterClipHalfLineProof"
+    },
+    "source_mirror_filter_clip_half_line_state_input.vy": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_mirror_filter_clip_half_line_state",
+      "godot_symbol": "source_mirror_filter_clip_half_line_state_input.vy",
+      "java_source": "core/src/mindustry/maps/filters/MirrorFilter.java",
+      "java_method": "MirrorFilter.clipHalfLine(Vec2,float,float,float,float)",
+      "java_expr": "    void clipHalfLine(Vec2 v, float xmin, float ymin, float xmax, float ymax){",
+      "rule": "Vector y, scaled in Java.",
+      "tests": [
+        "test_c08_mirror_filter_clip_half_line_registration",
+        "test_all_c08_mirror_filter_clip_half_line_input_evidence_is_exact",
+        "test_mirror_filter_clip_half_line_state",
+        "test_reference_graph_and_actual_c08_mirror_filter_clip_half_line"
+      ],
+      "runtime_proof": "/root/C08MirrorFilterClipHalfLineProof"
+    },
+    "source_mirror_filter_clip_half_line_state_input.xmin": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_mirror_filter_clip_half_line_state",
+      "godot_symbol": "source_mirror_filter_clip_half_line_state_input.xmin",
+      "java_source": "core/src/mindustry/maps/filters/MirrorFilter.java",
+      "java_method": "MirrorFilter.clipHalfLine(Vec2,float,float,float,float)",
+      "java_expr": "        v.scl(1f / Math.max(Math.abs(v.x < 0 ? v.x / xmin : v.x / xmax), Math.abs(v.y < 0 ? v.y / ymin : v.y / ymax)));",
+      "rule": "Left bound, used only when vx < 0.",
+      "tests": [
+        "test_c08_mirror_filter_clip_half_line_registration",
+        "test_all_c08_mirror_filter_clip_half_line_input_evidence_is_exact",
+        "test_mirror_filter_clip_half_line_state",
+        "test_reference_graph_and_actual_c08_mirror_filter_clip_half_line"
+      ],
+      "runtime_proof": "/root/C08MirrorFilterClipHalfLineProof"
+    },
+    "source_mirror_filter_clip_half_line_state_input.ymin": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_mirror_filter_clip_half_line_state",
+      "godot_symbol": "source_mirror_filter_clip_half_line_state_input.ymin",
+      "java_source": "core/src/mindustry/maps/filters/MirrorFilter.java",
+      "java_method": "MirrorFilter.clipHalfLine(Vec2,float,float,float,float)",
+      "java_expr": "        v.scl(1f / Math.max(Math.abs(v.x < 0 ? v.x / xmin : v.x / xmax), Math.abs(v.y < 0 ? v.y / ymin : v.y / ymax)));",
+      "rule": "Bottom bound, used only when vy < 0.",
+      "tests": [
+        "test_c08_mirror_filter_clip_half_line_registration",
+        "test_all_c08_mirror_filter_clip_half_line_input_evidence_is_exact",
+        "test_mirror_filter_clip_half_line_state",
+        "test_reference_graph_and_actual_c08_mirror_filter_clip_half_line"
+      ],
+      "runtime_proof": "/root/C08MirrorFilterClipHalfLineProof"
+    },
+    "source_mirror_filter_clip_half_line_state_input.xmax": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_mirror_filter_clip_half_line_state",
+      "godot_symbol": "source_mirror_filter_clip_half_line_state_input.xmax",
+      "java_source": "core/src/mindustry/maps/filters/MirrorFilter.java",
+      "java_method": "MirrorFilter.clipHalfLine(Vec2,float,float,float,float)",
+      "java_expr": "        v.scl(1f / Math.max(Math.abs(v.x < 0 ? v.x / xmin : v.x / xmax), Math.abs(v.y < 0 ? v.y / ymin : v.y / ymax)));",
+      "rule": "Right bound, used when vx >= 0.",
+      "tests": [
+        "test_c08_mirror_filter_clip_half_line_registration",
+        "test_all_c08_mirror_filter_clip_half_line_input_evidence_is_exact",
+        "test_mirror_filter_clip_half_line_state",
+        "test_reference_graph_and_actual_c08_mirror_filter_clip_half_line"
+      ],
+      "runtime_proof": "/root/C08MirrorFilterClipHalfLineProof"
+    },
+    "source_mirror_filter_clip_half_line_state_input.ymax": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_mirror_filter_clip_half_line_state",
+      "godot_symbol": "source_mirror_filter_clip_half_line_state_input.ymax",
+      "java_source": "core/src/mindustry/maps/filters/MirrorFilter.java",
+      "java_method": "MirrorFilter.clipHalfLine(Vec2,float,float,float,float)",
+      "java_expr": "        v.scl(1f / Math.max(Math.abs(v.x < 0 ? v.x / xmin : v.x / xmax), Math.abs(v.y < 0 ? v.y / ymin : v.y / ymax)));",
+      "rule": "Top bound, used when vy >= 0.",
+      "tests": [
+        "test_c08_mirror_filter_clip_half_line_registration",
+        "test_all_c08_mirror_filter_clip_half_line_input_evidence_is_exact",
+        "test_mirror_filter_clip_half_line_state",
+        "test_reference_graph_and_actual_c08_mirror_filter_clip_half_line"
+      ],
+      "runtime_proof": "/root/C08MirrorFilterClipHalfLineProof"
+    },
+    "source_mirror_filter_clip_half_line_state_result.v": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_mirror_filter_clip_half_line_state",
+      "godot_symbol": "source_mirror_filter_clip_half_line_state_result.v",
+      "java_source": "core/src/mindustry/maps/filters/MirrorFilter.java",
+      "java_method": "MirrorFilter.clipHalfLine(Vec2,float,float,float,float)",
+      "java_expr": "        v.scl(1f / Math.max(Math.abs(v.x < 0 ? v.x / xmin : v.x / xmax), Math.abs(v.y < 0 ? v.y / ymin : v.y / ymax)));",
+      "rule": "Scaled vector meeting the clipping rectangle.",
+      "tests": [
+        "test_c08_mirror_filter_clip_half_line_registration",
+        "test_all_c08_mirror_filter_clip_half_line_input_evidence_is_exact",
+        "test_mirror_filter_clip_half_line_state",
+        "test_reference_graph_and_actual_c08_mirror_filter_clip_half_line"
+      ],
+      "runtime_proof": "/root/C08MirrorFilterClipHalfLineProof"
+    },
+    "source_mirror_filter_clip_half_line_state_result.scale": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_mirror_filter_clip_half_line_state",
+      "godot_symbol": "source_mirror_filter_clip_half_line_state_result.scale",
+      "java_source": "core/src/mindustry/maps/filters/MirrorFilter.java",
+      "java_method": "MirrorFilter.clipHalfLine(Vec2,float,float,float,float)",
+      "java_expr": "        v.scl(1f / Math.max(Math.abs(v.x < 0 ? v.x / xmin : v.x / xmax), Math.abs(v.y < 0 ? v.y / ymin : v.y / ymax)));",
+      "rule": "Reciprocal of the max absolute ratio; Math.max NaN propagates.",
+      "tests": [
+        "test_c08_mirror_filter_clip_half_line_registration",
+        "test_all_c08_mirror_filter_clip_half_line_input_evidence_is_exact",
+        "test_mirror_filter_clip_half_line_state",
+        "test_reference_graph_and_actual_c08_mirror_filter_clip_half_line"
+      ],
+      "runtime_proof": "/root/C08MirrorFilterClipHalfLineProof"
+    },
+    "source_mirror_filter_clip_half_line_state_result.x_ratio": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_mirror_filter_clip_half_line_state",
+      "godot_symbol": "source_mirror_filter_clip_half_line_state_result.x_ratio",
+      "java_source": "core/src/mindustry/maps/filters/MirrorFilter.java",
+      "java_method": "MirrorFilter.clipHalfLine(Vec2,float,float,float,float)",
+      "java_expr": "        v.scl(1f / Math.max(Math.abs(v.x < 0 ? v.x / xmin : v.x / xmax), Math.abs(v.y < 0 ? v.y / ymin : v.y / ymax)));",
+      "rule": "Signed x ratio before abs.",
+      "tests": [
+        "test_c08_mirror_filter_clip_half_line_registration",
+        "test_all_c08_mirror_filter_clip_half_line_input_evidence_is_exact",
+        "test_mirror_filter_clip_half_line_state",
+        "test_reference_graph_and_actual_c08_mirror_filter_clip_half_line"
+      ],
+      "runtime_proof": "/root/C08MirrorFilterClipHalfLineProof"
+    },
+    "source_mirror_filter_clip_half_line_state_result.y_ratio": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_mirror_filter_clip_half_line_state",
+      "godot_symbol": "source_mirror_filter_clip_half_line_state_result.y_ratio",
+      "java_source": "core/src/mindustry/maps/filters/MirrorFilter.java",
+      "java_method": "MirrorFilter.clipHalfLine(Vec2,float,float,float,float)",
+      "java_expr": "        v.scl(1f / Math.max(Math.abs(v.x < 0 ? v.x / xmin : v.x / xmax), Math.abs(v.y < 0 ? v.y / ymin : v.y / ymax)));",
+      "rule": "Signed y ratio before abs.",
+      "tests": [
+        "test_c08_mirror_filter_clip_half_line_registration",
+        "test_all_c08_mirror_filter_clip_half_line_input_evidence_is_exact",
+        "test_mirror_filter_clip_half_line_state",
+        "test_reference_graph_and_actual_c08_mirror_filter_clip_half_line"
+      ],
+      "runtime_proof": "/root/C08MirrorFilterClipHalfLineProof"
+    },
+    "source_scatter_filter_apply_state_input.in_block": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_scatter_filter_apply_state",
+      "godot_symbol": "source_scatter_filter_apply_state_input.in_block",
+      "java_source": "core/src/mindustry/maps/filters/ScatterFilter.java",
+      "java_method": "ScatterFilter.apply(GenerateInput)",
+      "java_expr": "    public void apply(GenerateInput in){",
+      "rule": "Input block name.",
+      "tests": [
+        "test_c08_scatter_filter_apply_registration",
+        "test_all_c08_scatter_filter_apply_input_evidence_is_exact",
+        "test_scatter_filter_apply_state",
+        "test_reference_graph_and_actual_c08_scatter_filter_apply"
+      ],
+      "runtime_proof": "/root/C08ScatterFilterApplyProof"
+    },
+    "source_scatter_filter_apply_state_input.in_floor": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_scatter_filter_apply_state",
+      "godot_symbol": "source_scatter_filter_apply_state_input.in_floor",
+      "java_source": "core/src/mindustry/maps/filters/ScatterFilter.java",
+      "java_method": "ScatterFilter.apply(GenerateInput)",
+      "java_expr": "    public void apply(GenerateInput in){",
+      "rule": "Input floor name.",
+      "tests": [
+        "test_c08_scatter_filter_apply_registration",
+        "test_all_c08_scatter_filter_apply_input_evidence_is_exact",
+        "test_scatter_filter_apply_state",
+        "test_reference_graph_and_actual_c08_scatter_filter_apply"
+      ],
+      "runtime_proof": "/root/C08ScatterFilterApplyProof"
+    },
+    "source_scatter_filter_apply_state_input.in_overlay": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_scatter_filter_apply_state",
+      "godot_symbol": "source_scatter_filter_apply_state_input.in_overlay",
+      "java_source": "core/src/mindustry/maps/filters/ScatterFilter.java",
+      "java_method": "ScatterFilter.apply(GenerateInput)",
+      "java_expr": "    public void apply(GenerateInput in){",
+      "rule": "Input overlay name.",
+      "tests": [
+        "test_c08_scatter_filter_apply_registration",
+        "test_all_c08_scatter_filter_apply_input_evidence_is_exact",
+        "test_scatter_filter_apply_state",
+        "test_reference_graph_and_actual_c08_scatter_filter_apply"
+      ],
+      "runtime_proof": "/root/C08ScatterFilterApplyProof"
+    },
+    "source_scatter_filter_apply_state_input.block": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_scatter_filter_apply_state",
+      "godot_symbol": "source_scatter_filter_apply_state_input.block",
+      "java_source": "core/src/mindustry/maps/filters/ScatterFilter.java",
+      "java_method": "ScatterFilter.apply(GenerateInput)",
+      "java_expr": "        if(block != Blocks.air && (in.floor == flooronto || flooronto == Blocks.air) && in.block == Blocks.air && chance(in.x, in.y) <= chance){",
+      "rule": "Configured block name.",
+      "tests": [
+        "test_c08_scatter_filter_apply_registration",
+        "test_all_c08_scatter_filter_apply_input_evidence_is_exact",
+        "test_scatter_filter_apply_state",
+        "test_reference_graph_and_actual_c08_scatter_filter_apply"
+      ],
+      "runtime_proof": "/root/C08ScatterFilterApplyProof"
+    },
+    "source_scatter_filter_apply_state_input.floor": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_scatter_filter_apply_state",
+      "godot_symbol": "source_scatter_filter_apply_state_input.floor",
+      "java_source": "core/src/mindustry/maps/filters/ScatterFilter.java",
+      "java_method": "ScatterFilter.apply(GenerateInput)",
+      "java_expr": "        if(floor != Blocks.air && (in.floor == flooronto || flooronto == Blocks.air) && chance(in.x, in.y) <= chance){",
+      "rule": "Configured floor name.",
+      "tests": [
+        "test_c08_scatter_filter_apply_registration",
+        "test_all_c08_scatter_filter_apply_input_evidence_is_exact",
+        "test_scatter_filter_apply_state",
+        "test_reference_graph_and_actual_c08_scatter_filter_apply"
+      ],
+      "runtime_proof": "/root/C08ScatterFilterApplyProof"
+    },
+    "source_scatter_filter_apply_state_input.flooronto": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_scatter_filter_apply_state",
+      "godot_symbol": "source_scatter_filter_apply_state_input.flooronto",
+      "java_source": "core/src/mindustry/maps/filters/ScatterFilter.java",
+      "java_method": "ScatterFilter.apply(GenerateInput)",
+      "java_expr": "        if(block != Blocks.air && (in.floor == flooronto || flooronto == Blocks.air) && in.block == Blocks.air && chance(in.x, in.y) <= chance){",
+      "rule": "Required floor name, air means any.",
+      "tests": [
+        "test_c08_scatter_filter_apply_registration",
+        "test_all_c08_scatter_filter_apply_input_evidence_is_exact",
+        "test_scatter_filter_apply_state",
+        "test_reference_graph_and_actual_c08_scatter_filter_apply"
+      ],
+      "runtime_proof": "/root/C08ScatterFilterApplyProof"
+    },
+    "source_scatter_filter_apply_state_input.block_is_overlay": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_scatter_filter_apply_state",
+      "godot_symbol": "source_scatter_filter_apply_state_input.block_is_overlay",
+      "java_source": "core/src/mindustry/maps/filters/ScatterFilter.java",
+      "java_method": "ScatterFilter.apply(GenerateInput)",
+      "java_expr": "            if(!block.isOverlay()){",
+      "rule": "block.isOverlay() precomputed.",
+      "tests": [
+        "test_c08_scatter_filter_apply_registration",
+        "test_all_c08_scatter_filter_apply_input_evidence_is_exact",
+        "test_scatter_filter_apply_state",
+        "test_reference_graph_and_actual_c08_scatter_filter_apply"
+      ],
+      "runtime_proof": "/root/C08ScatterFilterApplyProof"
+    },
+    "source_scatter_filter_apply_state_input.chance_value": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_scatter_filter_apply_state",
+      "godot_symbol": "source_scatter_filter_apply_state_input.chance_value",
+      "java_source": "core/src/mindustry/maps/filters/ScatterFilter.java",
+      "java_method": "ScatterFilter.apply(GenerateInput)",
+      "java_expr": "        if(block != Blocks.air && (in.floor == flooronto || flooronto == Blocks.air) && in.block == Blocks.air && chance(in.x, in.y) <= chance){",
+      "rule": "Precomputed chance(in.x, in.y) result, same value on both calls.",
+      "tests": [
+        "test_c08_scatter_filter_apply_registration",
+        "test_all_c08_scatter_filter_apply_input_evidence_is_exact",
+        "test_scatter_filter_apply_state",
+        "test_reference_graph_and_actual_c08_scatter_filter_apply"
+      ],
+      "runtime_proof": "/root/C08ScatterFilterApplyProof"
+    },
+    "source_scatter_filter_apply_state_input.chance": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_scatter_filter_apply_state",
+      "godot_symbol": "source_scatter_filter_apply_state_input.chance",
+      "java_source": "core/src/mindustry/maps/filters/ScatterFilter.java",
+      "java_method": "ScatterFilter.apply(GenerateInput)",
+      "java_expr": "        if(block != Blocks.air && (in.floor == flooronto || flooronto == Blocks.air) && in.block == Blocks.air && chance(in.x, in.y) <= chance){",
+      "rule": "Configured chance field; comparison is <=.",
+      "tests": [
+        "test_c08_scatter_filter_apply_registration",
+        "test_all_c08_scatter_filter_apply_input_evidence_is_exact",
+        "test_scatter_filter_apply_state",
+        "test_reference_graph_and_actual_c08_scatter_filter_apply"
+      ],
+      "runtime_proof": "/root/C08ScatterFilterApplyProof"
+    },
+    "source_scatter_filter_apply_state_input.in_x": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_scatter_filter_apply_state",
+      "godot_symbol": "source_scatter_filter_apply_state_input.in_x",
+      "java_source": "core/src/mindustry/maps/filters/ScatterFilter.java",
+      "java_method": "ScatterFilter.apply(GenerateInput)",
+      "java_expr": "        if(block != Blocks.air && (in.floor == flooronto || flooronto == Blocks.air) && in.block == Blocks.air && chance(in.x, in.y) <= chance){",
+      "rule": "Input x for chance.",
+      "tests": [
+        "test_c08_scatter_filter_apply_registration",
+        "test_all_c08_scatter_filter_apply_input_evidence_is_exact",
+        "test_scatter_filter_apply_state",
+        "test_reference_graph_and_actual_c08_scatter_filter_apply"
+      ],
+      "runtime_proof": "/root/C08ScatterFilterApplyProof"
+    },
+    "source_scatter_filter_apply_state_input.in_y": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_scatter_filter_apply_state",
+      "godot_symbol": "source_scatter_filter_apply_state_input.in_y",
+      "java_source": "core/src/mindustry/maps/filters/ScatterFilter.java",
+      "java_method": "ScatterFilter.apply(GenerateInput)",
+      "java_expr": "        if(block != Blocks.air && (in.floor == flooronto || flooronto == Blocks.air) && in.block == Blocks.air && chance(in.x, in.y) <= chance){",
+      "rule": "Input y for chance.",
+      "tests": [
+        "test_c08_scatter_filter_apply_registration",
+        "test_all_c08_scatter_filter_apply_input_evidence_is_exact",
+        "test_scatter_filter_apply_state",
+        "test_reference_graph_and_actual_c08_scatter_filter_apply"
+      ],
+      "runtime_proof": "/root/C08ScatterFilterApplyProof"
+    },
+    "source_scatter_filter_apply_state_result.block": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_scatter_filter_apply_state",
+      "godot_symbol": "source_scatter_filter_apply_state_result.block",
+      "java_source": "core/src/mindustry/maps/filters/ScatterFilter.java",
+      "java_method": "ScatterFilter.apply(GenerateInput)",
+      "java_expr": "                in.block = block;",
+      "rule": "Block after the first leg.",
+      "tests": [
+        "test_c08_scatter_filter_apply_registration",
+        "test_all_c08_scatter_filter_apply_input_evidence_is_exact",
+        "test_scatter_filter_apply_state",
+        "test_reference_graph_and_actual_c08_scatter_filter_apply"
+      ],
+      "runtime_proof": "/root/C08ScatterFilterApplyProof"
+    },
+    "source_scatter_filter_apply_state_result.floor": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_scatter_filter_apply_state",
+      "godot_symbol": "source_scatter_filter_apply_state_result.floor",
+      "java_source": "core/src/mindustry/maps/filters/ScatterFilter.java",
+      "java_method": "ScatterFilter.apply(GenerateInput)",
+      "java_expr": "            in.floor = floor;",
+      "rule": "Floor after the second leg.",
+      "tests": [
+        "test_c08_scatter_filter_apply_registration",
+        "test_all_c08_scatter_filter_apply_input_evidence_is_exact",
+        "test_scatter_filter_apply_state",
+        "test_reference_graph_and_actual_c08_scatter_filter_apply"
+      ],
+      "runtime_proof": "/root/C08ScatterFilterApplyProof"
+    },
+    "source_scatter_filter_apply_state_result.overlay": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_scatter_filter_apply_state",
+      "godot_symbol": "source_scatter_filter_apply_state_result.overlay",
+      "java_source": "core/src/mindustry/maps/filters/ScatterFilter.java",
+      "java_method": "ScatterFilter.apply(GenerateInput)",
+      "java_expr": "                in.overlay = block;",
+      "rule": "Overlay after the first leg.",
+      "tests": [
+        "test_c08_scatter_filter_apply_registration",
+        "test_all_c08_scatter_filter_apply_input_evidence_is_exact",
+        "test_scatter_filter_apply_state",
+        "test_reference_graph_and_actual_c08_scatter_filter_apply"
+      ],
+      "runtime_proof": "/root/C08ScatterFilterApplyProof"
+    },
+    "source_scatter_filter_apply_state_result.block_branch": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_scatter_filter_apply_state",
+      "godot_symbol": "source_scatter_filter_apply_state_result.block_branch",
+      "java_source": "core/src/mindustry/maps/filters/ScatterFilter.java",
+      "java_method": "ScatterFilter.apply(GenerateInput)",
+      "java_expr": "            if(!block.isOverlay()){",
+      "rule": "none, block or overlay routing of the first leg.",
+      "tests": [
+        "test_c08_scatter_filter_apply_registration",
+        "test_all_c08_scatter_filter_apply_input_evidence_is_exact",
+        "test_scatter_filter_apply_state",
+        "test_reference_graph_and_actual_c08_scatter_filter_apply"
+      ],
+      "runtime_proof": "/root/C08ScatterFilterApplyProof"
+    },
+    "source_scatter_filter_apply_state_result.floor_replaced": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_scatter_filter_apply_state",
+      "godot_symbol": "source_scatter_filter_apply_state_result.floor_replaced",
+      "java_source": "core/src/mindustry/maps/filters/ScatterFilter.java",
+      "java_method": "ScatterFilter.apply(GenerateInput)",
+      "java_expr": "            in.floor = floor;",
+      "rule": "Whether the second leg replaced the floor.",
+      "tests": [
+        "test_c08_scatter_filter_apply_registration",
+        "test_all_c08_scatter_filter_apply_input_evidence_is_exact",
+        "test_scatter_filter_apply_state",
+        "test_reference_graph_and_actual_c08_scatter_filter_apply"
+      ],
+      "runtime_proof": "/root/C08ScatterFilterApplyProof"
+    },
+    "source_scatter_filter_apply_state_result.chance_evaluated_first": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_scatter_filter_apply_state",
+      "godot_symbol": "source_scatter_filter_apply_state_result.chance_evaluated_first",
+      "java_source": "core/src/mindustry/maps/filters/ScatterFilter.java",
+      "java_method": "ScatterFilter.apply(GenerateInput)",
+      "java_expr": "        if(block != Blocks.air && (in.floor == flooronto || flooronto == Blocks.air) && in.block == Blocks.air && chance(in.x, in.y) <= chance){",
+      "rule": "Short-circuit: chance only after block/flooronto/input-block guards pass.",
+      "tests": [
+        "test_c08_scatter_filter_apply_registration",
+        "test_all_c08_scatter_filter_apply_input_evidence_is_exact",
+        "test_scatter_filter_apply_state",
+        "test_reference_graph_and_actual_c08_scatter_filter_apply"
+      ],
+      "runtime_proof": "/root/C08ScatterFilterApplyProof"
+    },
+    "source_scatter_filter_apply_state_result.chance_evaluated_second": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_scatter_filter_apply_state",
+      "godot_symbol": "source_scatter_filter_apply_state_result.chance_evaluated_second",
+      "java_source": "core/src/mindustry/maps/filters/ScatterFilter.java",
+      "java_method": "ScatterFilter.apply(GenerateInput)",
+      "java_expr": "        if(floor != Blocks.air && (in.floor == flooronto || flooronto == Blocks.air) && chance(in.x, in.y) <= chance){",
+      "rule": "Short-circuit: chance only after floor/flooronto guards pass.",
+      "tests": [
+        "test_c08_scatter_filter_apply_registration",
+        "test_all_c08_scatter_filter_apply_input_evidence_is_exact",
+        "test_scatter_filter_apply_state",
+        "test_reference_graph_and_actual_c08_scatter_filter_apply"
+      ],
+      "runtime_proof": "/root/C08ScatterFilterApplyProof"
+    },
+    "source_scatter_filter_apply_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_scatter_filter_apply_state",
+      "godot_symbol": "source_scatter_filter_apply_state_result.ops",
+      "java_source": "core/src/mindustry/maps/filters/ScatterFilter.java",
+      "java_method": "ScatterFilter.apply(GenerateInput)",
+      "java_expr": "        if(block != Blocks.air && (in.floor == flooronto || flooronto == Blocks.air) && in.block == Blocks.air && chance(in.x, in.y) <= chance){",
+      "rule": "Chance ops actually evaluated, in Java order.",
+      "tests": [
+        "test_c08_scatter_filter_apply_registration",
+        "test_all_c08_scatter_filter_apply_input_evidence_is_exact",
+        "test_scatter_filter_apply_state",
+        "test_reference_graph_and_actual_c08_scatter_filter_apply"
+      ],
+      "runtime_proof": "/root/C08ScatterFilterApplyProof"
+    },
+    "source_serpulo_planet_generator_get_color_state_input.position": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_serpulo_planet_generator_get_color_state",
+      "godot_symbol": "source_serpulo_planet_generator_get_color_state_input.position",
+      "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+      "java_method": "SerpuloPlanetGenerator.getColor(Vec3,Color)",
+      "java_expr": "    public void getColor(Vec3 position, Color out){",
+      "rule": "Planet position passed to getBlock.",
+      "tests": [
+        "test_c08_serpulo_planet_generator_get_color_registration",
+        "test_all_c08_serpulo_planet_generator_get_color_input_evidence_is_exact",
+        "test_serpulo_planet_generator_get_color_state",
+        "test_reference_graph_and_actual_c08_serpulo_planet_generator_get_color"
+      ],
+      "runtime_proof": "/root/C08SerpuloPlanetGeneratorGetColorProof"
+    },
+    "source_serpulo_planet_generator_get_color_state_input.block": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_serpulo_planet_generator_get_color_state",
+      "godot_symbol": "source_serpulo_planet_generator_get_color_state_input.block",
+      "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+      "java_method": "SerpuloPlanetGenerator.getColor(Vec3,Color)",
+      "java_expr": "        Block block = getBlock(position, true);",
+      "rule": "Precomputed getBlock(position, true) result name.",
+      "tests": [
+        "test_c08_serpulo_planet_generator_get_color_registration",
+        "test_all_c08_serpulo_planet_generator_get_color_input_evidence_is_exact",
+        "test_serpulo_planet_generator_get_color_state",
+        "test_reference_graph_and_actual_c08_serpulo_planet_generator_get_color"
+      ],
+      "runtime_proof": "/root/C08SerpuloPlanetGeneratorGetColorProof"
+    },
+    "source_serpulo_planet_generator_get_color_state_input.map_color": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_serpulo_planet_generator_get_color_state",
+      "godot_symbol": "source_serpulo_planet_generator_get_color_state_input.map_color",
+      "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+      "java_method": "SerpuloPlanetGenerator.getColor(Vec3,Color)",
+      "java_expr": "        out.set(block.mapColor).a(1f - block.albedo);",
+      "rule": "Block map color, whole Color.",
+      "tests": [
+        "test_c08_serpulo_planet_generator_get_color_registration",
+        "test_all_c08_serpulo_planet_generator_get_color_input_evidence_is_exact",
+        "test_serpulo_planet_generator_get_color_state",
+        "test_reference_graph_and_actual_c08_serpulo_planet_generator_get_color"
+      ],
+      "runtime_proof": "/root/C08SerpuloPlanetGeneratorGetColorProof"
+    },
+    "source_serpulo_planet_generator_get_color_state_input.albedo": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_serpulo_planet_generator_get_color_state",
+      "godot_symbol": "source_serpulo_planet_generator_get_color_state_input.albedo",
+      "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+      "java_method": "SerpuloPlanetGenerator.getColor(Vec3,Color)",
+      "java_expr": "        out.set(block.mapColor).a(1f - block.albedo);",
+      "rule": "Block albedo.",
+      "tests": [
+        "test_c08_serpulo_planet_generator_get_color_registration",
+        "test_all_c08_serpulo_planet_generator_get_color_input_evidence_is_exact",
+        "test_serpulo_planet_generator_get_color_state",
+        "test_reference_graph_and_actual_c08_serpulo_planet_generator_get_color"
+      ],
+      "runtime_proof": "/root/C08SerpuloPlanetGeneratorGetColorProof"
+    },
+    "source_serpulo_planet_generator_get_color_state_input.sand_map_color": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_serpulo_planet_generator_get_color_state",
+      "godot_symbol": "source_serpulo_planet_generator_get_color_state_input.sand_map_color",
+      "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+      "java_method": "SerpuloPlanetGenerator.getColor(Vec3,Color)",
+      "java_expr": "        if(block == Blocks.salt) block = Blocks.sand;",
+      "rule": "Sand map color used after the salt swap.",
+      "tests": [
+        "test_c08_serpulo_planet_generator_get_color_registration",
+        "test_all_c08_serpulo_planet_generator_get_color_input_evidence_is_exact",
+        "test_serpulo_planet_generator_get_color_state",
+        "test_reference_graph_and_actual_c08_serpulo_planet_generator_get_color"
+      ],
+      "runtime_proof": "/root/C08SerpuloPlanetGeneratorGetColorProof"
+    },
+    "source_serpulo_planet_generator_get_color_state_input.sand_albedo": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_serpulo_planet_generator_get_color_state",
+      "godot_symbol": "source_serpulo_planet_generator_get_color_state_input.sand_albedo",
+      "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+      "java_method": "SerpuloPlanetGenerator.getColor(Vec3,Color)",
+      "java_expr": "        if(block == Blocks.salt) block = Blocks.sand;",
+      "rule": "Sand albedo used after the salt swap.",
+      "tests": [
+        "test_c08_serpulo_planet_generator_get_color_registration",
+        "test_all_c08_serpulo_planet_generator_get_color_input_evidence_is_exact",
+        "test_serpulo_planet_generator_get_color_state",
+        "test_reference_graph_and_actual_c08_serpulo_planet_generator_get_color"
+      ],
+      "runtime_proof": "/root/C08SerpuloPlanetGeneratorGetColorProof"
+    },
+    "source_serpulo_planet_generator_get_color_state_result.block": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_serpulo_planet_generator_get_color_state",
+      "godot_symbol": "source_serpulo_planet_generator_get_color_state_result.block",
+      "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+      "java_method": "SerpuloPlanetGenerator.getColor(Vec3,Color)",
+      "java_expr": "        if(block == Blocks.salt) block = Blocks.sand;",
+      "rule": "Effective block after the salt-to-sand swap.",
+      "tests": [
+        "test_c08_serpulo_planet_generator_get_color_registration",
+        "test_all_c08_serpulo_planet_generator_get_color_input_evidence_is_exact",
+        "test_serpulo_planet_generator_get_color_state",
+        "test_reference_graph_and_actual_c08_serpulo_planet_generator_get_color"
+      ],
+      "runtime_proof": "/root/C08SerpuloPlanetGeneratorGetColorProof"
+    },
+    "source_serpulo_planet_generator_get_color_state_result.color": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_serpulo_planet_generator_get_color_state",
+      "godot_symbol": "source_serpulo_planet_generator_get_color_state_result.color",
+      "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+      "java_method": "SerpuloPlanetGenerator.getColor(Vec3,Color)",
+      "java_expr": "        out.set(block.mapColor).a(1f - block.albedo);",
+      "rule": "Out color: map RGB with alpha 1 - albedo.",
+      "tests": [
+        "test_c08_serpulo_planet_generator_get_color_registration",
+        "test_all_c08_serpulo_planet_generator_get_color_input_evidence_is_exact",
+        "test_serpulo_planet_generator_get_color_state",
+        "test_reference_graph_and_actual_c08_serpulo_planet_generator_get_color"
+      ],
+      "runtime_proof": "/root/C08SerpuloPlanetGeneratorGetColorProof"
+    },
+    "source_serpulo_planet_generator_get_color_state_result.swapped": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_serpulo_planet_generator_get_color_state",
+      "godot_symbol": "source_serpulo_planet_generator_get_color_state_result.swapped",
+      "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+      "java_method": "SerpuloPlanetGenerator.getColor(Vec3,Color)",
+      "java_expr": "        if(block == Blocks.salt) block = Blocks.sand;",
+      "rule": "Whether salt was replaced with sand.",
+      "tests": [
+        "test_c08_serpulo_planet_generator_get_color_registration",
+        "test_all_c08_serpulo_planet_generator_get_color_input_evidence_is_exact",
+        "test_serpulo_planet_generator_get_color_state",
+        "test_reference_graph_and_actual_c08_serpulo_planet_generator_get_color"
+      ],
+      "runtime_proof": "/root/C08SerpuloPlanetGeneratorGetColorProof"
+    },
+    "source_serpulo_planet_generator_get_color_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_serpulo_planet_generator_get_color_state",
+      "godot_symbol": "source_serpulo_planet_generator_get_color_state_result.ops",
+      "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+      "java_method": "SerpuloPlanetGenerator.getColor(Vec3,Color)",
+      "java_expr": "        Block block = getBlock(position, true);",
+      "rule": "getBlock op with visualOnly true pinned.",
+      "tests": [
+        "test_c08_serpulo_planet_generator_get_color_registration",
+        "test_all_c08_serpulo_planet_generator_get_color_input_evidence_is_exact",
+        "test_serpulo_planet_generator_get_color_state",
+        "test_reference_graph_and_actual_c08_serpulo_planet_generator_get_color"
+      ],
+      "runtime_proof": "/root/C08SerpuloPlanetGeneratorGetColorProof"
     }
   },
   "version": 1

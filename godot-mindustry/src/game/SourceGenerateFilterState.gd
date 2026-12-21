@@ -1152,6 +1152,94 @@ static func _mirror_filter_clip_half_line(vx: float, vy: float, xmin: float, ymi
 	var s: float = 1.0 / maxf(absf((vx / xmin) if vx < 0.0 else (vx / xmax)), absf((vy / ymin) if vy < 0.0 else (vy / ymax)))
 	return Vector2(vx * s, vy * s)
 
+# DistortFilter.apply(GenerateInput) (N2872,
+# DistortFilter.java:29-35): twin-register
+# owner N2670 (generic apply decl not
+# re-claimed). Noise results precomputed
+# (seed offsets 0 then 1); sample truncates
+# toward zero then clamps like
+# GenerateInput.tile; floor/overlay always
+# copy, block only when neither synthetic.
+static func source_distort_filter_apply_state(in_block: String, in_floor: String, in_overlay: String, in_block_synthetic: bool, in_x: int, in_y: int, scl: float, mag: float, noise_x: float, noise_y: float, width: int, height: int, grid: Dictionary) -> Dictionary:
+	var sample_x: float = _generate_filter_f32(float(in_x) + noise_x - mag / 2.0)
+	var sample_y: float = _generate_filter_f32(float(in_y) + noise_y - mag / 2.0)
+	var tile_x: int = clampi(int(sample_x), 0, width - 1)
+	var tile_y: int = clampi(int(sample_y), 0, height - 1)
+	var tile: Dictionary = grid.get("%d,%d" % [tile_x, tile_y], {})
+	var evaluated: bool = not bool(tile.get("block_synthetic", false))
+	var replaced: bool = evaluated and not in_block_synthetic
+	return {"block": String(tile.get("block", in_block)) if replaced else in_block, "floor": String(tile.get("floor", in_floor)), "overlay": String(tile.get("overlay", in_overlay)), "sample_x": sample_x, "sample_y": sample_y, "tile_x": tile_x, "tile_y": tile_y, "block_replaced": replaced, "in_block_synthetic_evaluated": evaluated, "ops": [["noise", 0, scl, mag], ["noise", 1, scl, mag]]}
+
+# MirrorFilter.mirror (N2872,
+# MirrorFilter.java:76-90): twin-register
+# owner N2670 (body lines not re-claimed;
+# it was inlined into apply there).
+# Rotational leg first, angle remainder
+# short-circuits on square maps; reflection
+# coefficients a/b, both components from
+# the old point.
+static func source_mirror_filter_mirror_state(width: int, height: int, px: float, py: float, angle: int, rotate: bool, x0: float, y0: float, x1: float, y1: float) -> Dictionary:
+	var angle_evaluated: bool = width != height
+	var rotational: bool = (angle_evaluated and angle % 90 != 0) or rotate
+	if rotational:
+		return {"p": Vector2(float(width) - px - 1.0, float(height) - py - 1.0), "rotational": true, "a": null, "b": null, "angle_evaluated": angle_evaluated}
+	var dx: float = x1 - x0
+	var dy: float = y1 - y0
+	var denom: float = dx * dx + dy * dy
+	var a: float = _generate_filter_f32((dx * dx - dy * dy) / denom)
+	var b: float = _generate_filter_f32(2.0 * dx * dy / denom)
+	var mx: float = a * (px - x0) + b * (py - y0) + x0
+	var my: float = b * (px - x0) - a * (py - y0) + y0
+	return {"p": Vector2(mx, my), "rotational": false, "a": a, "b": b, "angle_evaluated": angle_evaluated}
+
+# MirrorFilter.clipHalfLine (N2872,
+# MirrorFilter.java:96-99): twin-register
+# owner N2670 (decl + scl line not
+# re-claimed; plain helper rides above).
+# Sign-selected bounds, abs ratios,
+# Math.max NaN propagation, reciprocal.
+static func source_mirror_filter_clip_half_line_state(vx: float, vy: float, xmin: float, ymin: float, xmax: float, ymax: float) -> Dictionary:
+	var x_ratio: float = (vx / xmin) if vx < 0.0 else (vx / xmax)
+	var y_ratio: float = (vy / ymin) if vy < 0.0 else (vy / ymax)
+	var ax: float = absf(x_ratio)
+	var ay: float = absf(y_ratio)
+	var m: float = NAN if is_nan(ax) or is_nan(ay) else maxf(ax, ay)
+	var scale: float = 1.0 / m
+	return {"v": Vector2(vx * scale, vy * scale), "scale": scale, "x_ratio": x_ratio, "y_ratio": y_ratio}
+
+# ScatterFilter.apply(GenerateInput) (N2872,
+# ScatterFilter.java:29-42): twin-register
+# owner N2670 (generic apply decl not
+# re-claimed). Two independent legs, full
+# short-circuit chance ops; floor leg has
+# no input-block guard.
+static func source_scatter_filter_apply_state(in_block: String, in_floor: String, in_overlay: String, block: String, floor: String, flooronto: String, block_is_overlay: bool, chance_value: float, chance: float, in_x: int, in_y: int) -> Dictionary:
+	var out_block: String = in_block
+	var out_floor: String = in_floor
+	var out_overlay: String = in_overlay
+	var branch: String = "none"
+	var floor_replaced: bool = false
+	var chance_first: bool = false
+	var chance_second: bool = false
+	var ops: Array = []
+	if block != "air" and (in_floor == flooronto or flooronto == "air") and in_block == "air":
+		chance_first = true
+		ops.append(["chance", in_x, in_y])
+		if chance_value <= chance:
+			if not block_is_overlay:
+				out_block = block
+				branch = "block"
+			else:
+				out_overlay = block
+				branch = "overlay"
+	if floor != "air" and (in_floor == flooronto or flooronto == "air"):
+		chance_second = true
+		ops.append(["chance", in_x, in_y])
+		if chance_value <= chance:
+			out_floor = floor
+			floor_replaced = true
+	return {"block": out_block, "floor": out_floor, "overlay": out_overlay, "block_branch": branch, "floor_replaced": floor_replaced, "chance_evaluated_first": chance_first, "chance_evaluated_second": chance_second, "ops": ops}
+
 # OreFilter.apply(GenerateInput) (N2748, OreFilter.java:32-38):
 #     public void apply(GenerateInput in){
 #         float noise = noise(in.x, in.y + in.x * tilt, scl, 1f, octaves, falloff);

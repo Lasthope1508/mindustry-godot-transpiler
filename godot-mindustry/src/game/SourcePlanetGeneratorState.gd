@@ -837,6 +837,20 @@ static func source_serpulo_planet_generator_get_height_state(raw_height: float, 
 	var height: float = NAN if is_nan(raw_height) or is_nan(water) else maxf(raw_height, water)
 	return {"height": height}
 
+# SerpuloPlanetGenerator.getColor (N2872,
+# SerpuloPlanetGenerator.java:133-138):
+# twin-register owner N2787 (decl + out.set
+# line not re-claimed). Salt swaps to sand
+# before map color/albedo read; alpha is
+# 1 - albedo. Between getHeight (Java 127)
+# and getEmissiveColor (Java 141).
+static func source_serpulo_planet_generator_get_color_state(position: Vector3, block: String, map_color: Color, albedo: float, sand_map_color: Color, sand_albedo: float) -> Dictionary:
+	var swapped: bool = block == "salt"
+	var effective_block: String = "sand" if swapped else block
+	var effective_color: Color = sand_map_color if swapped else map_color
+	var effective_albedo: float = sand_albedo if swapped else albedo
+	return {"block": effective_block, "color": Color(effective_color.r, effective_color.g, effective_color.b, 1.0 - effective_albedo), "swapped": swapped, "ops": [["get_block", position, true]]}
+
 # SerpuloPlanetGenerator.getEmissiveColor (N2833,
 # SerpuloPlanetGenerator.java:141-179): sector scan
 # enemy-uncaptured vs else-if base, light scale cap

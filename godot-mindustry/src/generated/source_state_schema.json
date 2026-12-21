@@ -402240,6 +402240,866 @@
       },
       "runtime_proof": "/root/C08PayloadSeqAddAmountProof",
       "rule": "Source-backed PayloadSeq.add(UnlockableContent,int) state."
+    },
+    "source_distort_filter_apply_state_input": {
+      "status": "active",
+      "owner": "SourceGenerateFilterState.source_distort_filter_apply_state",
+      "source_slice": "N2872",
+      "keys": {
+        "in_block": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/DistortFilter.java",
+          "java_expr": "    public void apply(GenerateInput in){",
+          "rule": "Input block name.",
+          "used_by": [
+            "SourceGenerateFilterState.source_distort_filter_apply_state"
+          ]
+        },
+        "in_floor": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/DistortFilter.java",
+          "java_expr": "    public void apply(GenerateInput in){",
+          "rule": "Input floor name.",
+          "used_by": [
+            "SourceGenerateFilterState.source_distort_filter_apply_state"
+          ]
+        },
+        "in_overlay": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/DistortFilter.java",
+          "java_expr": "    public void apply(GenerateInput in){",
+          "rule": "Input overlay name.",
+          "used_by": [
+            "SourceGenerateFilterState.source_distort_filter_apply_state"
+          ]
+        },
+        "in_block_synthetic": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/DistortFilter.java",
+          "java_expr": "        if(!tile.block().synthetic() && !in.block.synthetic()) in.block = tile.block();",
+          "rule": "in.block.synthetic() precomputed; only evaluated when tile block is not synthetic.",
+          "used_by": [
+            "SourceGenerateFilterState.source_distort_filter_apply_state"
+          ]
+        },
+        "in_x": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/DistortFilter.java",
+          "java_expr": "        Tile tile = in.tile(in.x + noise(in, scl, mag) - mag / 2f, in.y + noise(1, in, scl, mag) - mag / 2f);",
+          "rule": "Input x.",
+          "used_by": [
+            "SourceGenerateFilterState.source_distort_filter_apply_state"
+          ]
+        },
+        "in_y": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/DistortFilter.java",
+          "java_expr": "        Tile tile = in.tile(in.x + noise(in, scl, mag) - mag / 2f, in.y + noise(1, in, scl, mag) - mag / 2f);",
+          "rule": "Input y.",
+          "used_by": [
+            "SourceGenerateFilterState.source_distort_filter_apply_state"
+          ]
+        },
+        "scl": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/DistortFilter.java",
+          "java_expr": "        Tile tile = in.tile(in.x + noise(in, scl, mag) - mag / 2f, in.y + noise(1, in, scl, mag) - mag / 2f);",
+          "rule": "Noise scale field.",
+          "used_by": [
+            "SourceGenerateFilterState.source_distort_filter_apply_state"
+          ]
+        },
+        "mag": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/DistortFilter.java",
+          "java_expr": "        Tile tile = in.tile(in.x + noise(in, scl, mag) - mag / 2f, in.y + noise(1, in, scl, mag) - mag / 2f);",
+          "rule": "Noise magnitude field; half is subtracted on both axes.",
+          "used_by": [
+            "SourceGenerateFilterState.source_distort_filter_apply_state"
+          ]
+        },
+        "noise_x": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/DistortFilter.java",
+          "java_expr": "        Tile tile = in.tile(in.x + noise(in, scl, mag) - mag / 2f, in.y + noise(1, in, scl, mag) - mag / 2f);",
+          "rule": "Precomputed noise(in, scl, mag) result (seed offset 0).",
+          "used_by": [
+            "SourceGenerateFilterState.source_distort_filter_apply_state"
+          ]
+        },
+        "noise_y": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/DistortFilter.java",
+          "java_expr": "        Tile tile = in.tile(in.x + noise(in, scl, mag) - mag / 2f, in.y + noise(1, in, scl, mag) - mag / 2f);",
+          "rule": "Precomputed noise(1, in, scl, mag) result (seed offset 1).",
+          "used_by": [
+            "SourceGenerateFilterState.source_distort_filter_apply_state"
+          ]
+        },
+        "width": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/DistortFilter.java",
+          "java_expr": "        Tile tile = in.tile(in.x + noise(in, scl, mag) - mag / 2f, in.y + noise(1, in, scl, mag) - mag / 2f);",
+          "rule": "Map width for GenerateInput.tile clamping.",
+          "used_by": [
+            "SourceGenerateFilterState.source_distort_filter_apply_state"
+          ]
+        },
+        "height": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/DistortFilter.java",
+          "java_expr": "        Tile tile = in.tile(in.x + noise(in, scl, mag) - mag / 2f, in.y + noise(1, in, scl, mag) - mag / 2f);",
+          "rule": "Map height for GenerateInput.tile clamping.",
+          "used_by": [
+            "SourceGenerateFilterState.source_distort_filter_apply_state"
+          ]
+        },
+        "grid": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/DistortFilter.java",
+          "java_expr": "        Tile tile = in.tile(in.x + noise(in, scl, mag) - mag / 2f, in.y + noise(1, in, scl, mag) - mag / 2f);",
+          "rule": "Tiles keyed x,y with block/floor/overlay/block_synthetic; clamping already mirrors GenerateInput.tile.",
+          "used_by": [
+            "SourceGenerateFilterState.source_distort_filter_apply_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DistortFilterApplyProof",
+      "rule": "Source-backed DistortFilter.apply(GenerateInput) state."
+    },
+    "source_distort_filter_apply_state_result": {
+      "status": "active",
+      "owner": "SourceGenerateFilterState.source_distort_filter_apply_state",
+      "source_slice": "N2872",
+      "keys": {
+        "block": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/DistortFilter.java",
+          "java_expr": "        if(!tile.block().synthetic() && !in.block.synthetic()) in.block = tile.block();",
+          "rule": "Block after the synthetic guard.",
+          "used_by": [
+            "SourceGenerateFilterState.source_distort_filter_apply_state"
+          ]
+        },
+        "floor": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/DistortFilter.java",
+          "java_expr": "        in.floor = tile.floor();",
+          "rule": "Floor always copied from the sampled tile.",
+          "used_by": [
+            "SourceGenerateFilterState.source_distort_filter_apply_state"
+          ]
+        },
+        "overlay": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/DistortFilter.java",
+          "java_expr": "        in.overlay = tile.overlay();",
+          "rule": "Overlay always copied from the sampled tile.",
+          "used_by": [
+            "SourceGenerateFilterState.source_distort_filter_apply_state"
+          ]
+        },
+        "sample_x": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/DistortFilter.java",
+          "java_expr": "        Tile tile = in.tile(in.x + noise(in, scl, mag) - mag / 2f, in.y + noise(1, in, scl, mag) - mag / 2f);",
+          "rule": "Float sample x before truncation/clamping.",
+          "used_by": [
+            "SourceGenerateFilterState.source_distort_filter_apply_state"
+          ]
+        },
+        "sample_y": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/DistortFilter.java",
+          "java_expr": "        Tile tile = in.tile(in.x + noise(in, scl, mag) - mag / 2f, in.y + noise(1, in, scl, mag) - mag / 2f);",
+          "rule": "Float sample y before truncation/clamping.",
+          "used_by": [
+            "SourceGenerateFilterState.source_distort_filter_apply_state"
+          ]
+        },
+        "tile_x": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/DistortFilter.java",
+          "java_expr": "        Tile tile = in.tile(in.x + noise(in, scl, mag) - mag / 2f, in.y + noise(1, in, scl, mag) - mag / 2f);",
+          "rule": "Truncated then clamped tile x.",
+          "used_by": [
+            "SourceGenerateFilterState.source_distort_filter_apply_state"
+          ]
+        },
+        "tile_y": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/DistortFilter.java",
+          "java_expr": "        Tile tile = in.tile(in.x + noise(in, scl, mag) - mag / 2f, in.y + noise(1, in, scl, mag) - mag / 2f);",
+          "rule": "Truncated then clamped tile y.",
+          "used_by": [
+            "SourceGenerateFilterState.source_distort_filter_apply_state"
+          ]
+        },
+        "block_replaced": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/DistortFilter.java",
+          "java_expr": "        if(!tile.block().synthetic() && !in.block.synthetic()) in.block = tile.block();",
+          "rule": "Whether in.block was overwritten.",
+          "used_by": [
+            "SourceGenerateFilterState.source_distort_filter_apply_state"
+          ]
+        },
+        "in_block_synthetic_evaluated": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/DistortFilter.java",
+          "java_expr": "        if(!tile.block().synthetic() && !in.block.synthetic()) in.block = tile.block();",
+          "rule": "Short-circuit: false when tile block is synthetic.",
+          "used_by": [
+            "SourceGenerateFilterState.source_distort_filter_apply_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/DistortFilter.java",
+          "java_expr": "        Tile tile = in.tile(in.x + noise(in, scl, mag) - mag / 2f, in.y + noise(1, in, scl, mag) - mag / 2f);",
+          "rule": "Noise ops in Java order: seed offset 0 then 1.",
+          "used_by": [
+            "SourceGenerateFilterState.source_distort_filter_apply_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DistortFilterApplyProof",
+      "rule": "Source-backed DistortFilter.apply(GenerateInput) state."
+    },
+    "source_mirror_filter_mirror_state_input": {
+      "status": "active",
+      "owner": "SourceGenerateFilterState.source_mirror_filter_mirror_state",
+      "source_slice": "N2872",
+      "keys": {
+        "width": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/MirrorFilter.java",
+          "java_expr": "    void mirror(int width, int height, Vec2 p, float x0, float y0, float x1, float y1){",
+          "rule": "Map width.",
+          "used_by": [
+            "SourceGenerateFilterState.source_mirror_filter_mirror_state"
+          ]
+        },
+        "height": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/MirrorFilter.java",
+          "java_expr": "    void mirror(int width, int height, Vec2 p, float x0, float y0, float x1, float y1){",
+          "rule": "Map height.",
+          "used_by": [
+            "SourceGenerateFilterState.source_mirror_filter_mirror_state"
+          ]
+        },
+        "px": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/MirrorFilter.java",
+          "java_expr": "            p.x = width - p.x - 1;",
+          "rule": "Point x, mutated in Java.",
+          "used_by": [
+            "SourceGenerateFilterState.source_mirror_filter_mirror_state"
+          ]
+        },
+        "py": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/MirrorFilter.java",
+          "java_expr": "            p.y = height - p.y - 1;",
+          "rule": "Point y, mutated in Java.",
+          "used_by": [
+            "SourceGenerateFilterState.source_mirror_filter_mirror_state"
+          ]
+        },
+        "angle": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/MirrorFilter.java",
+          "java_expr": "        if((width != height && angle % 90 != 0) || rotate){",
+          "rule": "Angle field; Java int remainder keeps dividend sign.",
+          "used_by": [
+            "SourceGenerateFilterState.source_mirror_filter_mirror_state"
+          ]
+        },
+        "rotate": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/MirrorFilter.java",
+          "java_expr": "        if((width != height && angle % 90 != 0) || rotate){",
+          "rule": "Rotate field forcing rotational symmetry.",
+          "used_by": [
+            "SourceGenerateFilterState.source_mirror_filter_mirror_state"
+          ]
+        },
+        "x0": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/MirrorFilter.java",
+          "java_expr": "            float dx = x1 - x0;",
+          "rule": "Mirror line start x.",
+          "used_by": [
+            "SourceGenerateFilterState.source_mirror_filter_mirror_state"
+          ]
+        },
+        "y0": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/MirrorFilter.java",
+          "java_expr": "            float dy = y1 - y0;",
+          "rule": "Mirror line start y.",
+          "used_by": [
+            "SourceGenerateFilterState.source_mirror_filter_mirror_state"
+          ]
+        },
+        "x1": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/MirrorFilter.java",
+          "java_expr": "            float dx = x1 - x0;",
+          "rule": "Mirror line end x.",
+          "used_by": [
+            "SourceGenerateFilterState.source_mirror_filter_mirror_state"
+          ]
+        },
+        "y1": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/MirrorFilter.java",
+          "java_expr": "            float dy = y1 - y0;",
+          "rule": "Mirror line end y.",
+          "used_by": [
+            "SourceGenerateFilterState.source_mirror_filter_mirror_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MirrorFilterMirrorProof",
+      "rule": "Source-backed MirrorFilter.mirror(int,int,Vec2,float,float,float,float) state."
+    },
+    "source_mirror_filter_mirror_state_result": {
+      "status": "active",
+      "owner": "SourceGenerateFilterState.source_mirror_filter_mirror_state",
+      "source_slice": "N2872",
+      "keys": {
+        "p": {
+          "type": "Vector2",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/MirrorFilter.java",
+          "java_expr": "            p.set((a * (p.x - x0) + b * (p.y - y0) + x0), (b * (p.x - x0) - a * (p.y - y0) + y0));",
+          "rule": "Mirrored point; both components computed from the old point.",
+          "used_by": [
+            "SourceGenerateFilterState.source_mirror_filter_mirror_state"
+          ]
+        },
+        "rotational": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/MirrorFilter.java",
+          "java_expr": "        if((width != height && angle % 90 != 0) || rotate){",
+          "rule": "Whether the rotational special case fired.",
+          "used_by": [
+            "SourceGenerateFilterState.source_mirror_filter_mirror_state"
+          ]
+        },
+        "a": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/MirrorFilter.java",
+          "java_expr": "            float a = (dx * dx - dy * dy) / (dx * dx + dy * dy);",
+          "rule": "Reflection coefficient a, null on the rotational leg.",
+          "used_by": [
+            "SourceGenerateFilterState.source_mirror_filter_mirror_state"
+          ]
+        },
+        "b": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/MirrorFilter.java",
+          "java_expr": "            float b = 2 * dx * dy / (dx * dx + dy * dy);",
+          "rule": "Reflection coefficient b, null on the rotational leg.",
+          "used_by": [
+            "SourceGenerateFilterState.source_mirror_filter_mirror_state"
+          ]
+        },
+        "angle_evaluated": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/MirrorFilter.java",
+          "java_expr": "        if((width != height && angle % 90 != 0) || rotate){",
+          "rule": "Short-circuit: angle remainder only when width != height.",
+          "used_by": [
+            "SourceGenerateFilterState.source_mirror_filter_mirror_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MirrorFilterMirrorProof",
+      "rule": "Source-backed MirrorFilter.mirror(int,int,Vec2,float,float,float,float) state."
+    },
+    "source_mirror_filter_clip_half_line_state_input": {
+      "status": "active",
+      "owner": "SourceGenerateFilterState.source_mirror_filter_clip_half_line_state",
+      "source_slice": "N2872",
+      "keys": {
+        "vx": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/MirrorFilter.java",
+          "java_expr": "    void clipHalfLine(Vec2 v, float xmin, float ymin, float xmax, float ymax){",
+          "rule": "Vector x, scaled in Java.",
+          "used_by": [
+            "SourceGenerateFilterState.source_mirror_filter_clip_half_line_state"
+          ]
+        },
+        "vy": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/MirrorFilter.java",
+          "java_expr": "    void clipHalfLine(Vec2 v, float xmin, float ymin, float xmax, float ymax){",
+          "rule": "Vector y, scaled in Java.",
+          "used_by": [
+            "SourceGenerateFilterState.source_mirror_filter_clip_half_line_state"
+          ]
+        },
+        "xmin": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/MirrorFilter.java",
+          "java_expr": "        v.scl(1f / Math.max(Math.abs(v.x < 0 ? v.x / xmin : v.x / xmax), Math.abs(v.y < 0 ? v.y / ymin : v.y / ymax)));",
+          "rule": "Left bound, used only when vx < 0.",
+          "used_by": [
+            "SourceGenerateFilterState.source_mirror_filter_clip_half_line_state"
+          ]
+        },
+        "ymin": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/MirrorFilter.java",
+          "java_expr": "        v.scl(1f / Math.max(Math.abs(v.x < 0 ? v.x / xmin : v.x / xmax), Math.abs(v.y < 0 ? v.y / ymin : v.y / ymax)));",
+          "rule": "Bottom bound, used only when vy < 0.",
+          "used_by": [
+            "SourceGenerateFilterState.source_mirror_filter_clip_half_line_state"
+          ]
+        },
+        "xmax": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/MirrorFilter.java",
+          "java_expr": "        v.scl(1f / Math.max(Math.abs(v.x < 0 ? v.x / xmin : v.x / xmax), Math.abs(v.y < 0 ? v.y / ymin : v.y / ymax)));",
+          "rule": "Right bound, used when vx >= 0.",
+          "used_by": [
+            "SourceGenerateFilterState.source_mirror_filter_clip_half_line_state"
+          ]
+        },
+        "ymax": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/MirrorFilter.java",
+          "java_expr": "        v.scl(1f / Math.max(Math.abs(v.x < 0 ? v.x / xmin : v.x / xmax), Math.abs(v.y < 0 ? v.y / ymin : v.y / ymax)));",
+          "rule": "Top bound, used when vy >= 0.",
+          "used_by": [
+            "SourceGenerateFilterState.source_mirror_filter_clip_half_line_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MirrorFilterClipHalfLineProof",
+      "rule": "Source-backed MirrorFilter.clipHalfLine(Vec2,float,float,float,float) state."
+    },
+    "source_mirror_filter_clip_half_line_state_result": {
+      "status": "active",
+      "owner": "SourceGenerateFilterState.source_mirror_filter_clip_half_line_state",
+      "source_slice": "N2872",
+      "keys": {
+        "v": {
+          "type": "Vector2",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/MirrorFilter.java",
+          "java_expr": "        v.scl(1f / Math.max(Math.abs(v.x < 0 ? v.x / xmin : v.x / xmax), Math.abs(v.y < 0 ? v.y / ymin : v.y / ymax)));",
+          "rule": "Scaled vector meeting the clipping rectangle.",
+          "used_by": [
+            "SourceGenerateFilterState.source_mirror_filter_clip_half_line_state"
+          ]
+        },
+        "scale": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/MirrorFilter.java",
+          "java_expr": "        v.scl(1f / Math.max(Math.abs(v.x < 0 ? v.x / xmin : v.x / xmax), Math.abs(v.y < 0 ? v.y / ymin : v.y / ymax)));",
+          "rule": "Reciprocal of the max absolute ratio; Math.max NaN propagates.",
+          "used_by": [
+            "SourceGenerateFilterState.source_mirror_filter_clip_half_line_state"
+          ]
+        },
+        "x_ratio": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/MirrorFilter.java",
+          "java_expr": "        v.scl(1f / Math.max(Math.abs(v.x < 0 ? v.x / xmin : v.x / xmax), Math.abs(v.y < 0 ? v.y / ymin : v.y / ymax)));",
+          "rule": "Signed x ratio before abs.",
+          "used_by": [
+            "SourceGenerateFilterState.source_mirror_filter_clip_half_line_state"
+          ]
+        },
+        "y_ratio": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/MirrorFilter.java",
+          "java_expr": "        v.scl(1f / Math.max(Math.abs(v.x < 0 ? v.x / xmin : v.x / xmax), Math.abs(v.y < 0 ? v.y / ymin : v.y / ymax)));",
+          "rule": "Signed y ratio before abs.",
+          "used_by": [
+            "SourceGenerateFilterState.source_mirror_filter_clip_half_line_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MirrorFilterClipHalfLineProof",
+      "rule": "Source-backed MirrorFilter.clipHalfLine(Vec2,float,float,float,float) state."
+    },
+    "source_scatter_filter_apply_state_input": {
+      "status": "active",
+      "owner": "SourceGenerateFilterState.source_scatter_filter_apply_state",
+      "source_slice": "N2872",
+      "keys": {
+        "in_block": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/ScatterFilter.java",
+          "java_expr": "    public void apply(GenerateInput in){",
+          "rule": "Input block name.",
+          "used_by": [
+            "SourceGenerateFilterState.source_scatter_filter_apply_state"
+          ]
+        },
+        "in_floor": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/ScatterFilter.java",
+          "java_expr": "    public void apply(GenerateInput in){",
+          "rule": "Input floor name.",
+          "used_by": [
+            "SourceGenerateFilterState.source_scatter_filter_apply_state"
+          ]
+        },
+        "in_overlay": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/ScatterFilter.java",
+          "java_expr": "    public void apply(GenerateInput in){",
+          "rule": "Input overlay name.",
+          "used_by": [
+            "SourceGenerateFilterState.source_scatter_filter_apply_state"
+          ]
+        },
+        "block": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/ScatterFilter.java",
+          "java_expr": "        if(block != Blocks.air && (in.floor == flooronto || flooronto == Blocks.air) && in.block == Blocks.air && chance(in.x, in.y) <= chance){",
+          "rule": "Configured block name.",
+          "used_by": [
+            "SourceGenerateFilterState.source_scatter_filter_apply_state"
+          ]
+        },
+        "floor": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/ScatterFilter.java",
+          "java_expr": "        if(floor != Blocks.air && (in.floor == flooronto || flooronto == Blocks.air) && chance(in.x, in.y) <= chance){",
+          "rule": "Configured floor name.",
+          "used_by": [
+            "SourceGenerateFilterState.source_scatter_filter_apply_state"
+          ]
+        },
+        "flooronto": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/ScatterFilter.java",
+          "java_expr": "        if(block != Blocks.air && (in.floor == flooronto || flooronto == Blocks.air) && in.block == Blocks.air && chance(in.x, in.y) <= chance){",
+          "rule": "Required floor name, air means any.",
+          "used_by": [
+            "SourceGenerateFilterState.source_scatter_filter_apply_state"
+          ]
+        },
+        "block_is_overlay": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/ScatterFilter.java",
+          "java_expr": "            if(!block.isOverlay()){",
+          "rule": "block.isOverlay() precomputed.",
+          "used_by": [
+            "SourceGenerateFilterState.source_scatter_filter_apply_state"
+          ]
+        },
+        "chance_value": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/ScatterFilter.java",
+          "java_expr": "        if(block != Blocks.air && (in.floor == flooronto || flooronto == Blocks.air) && in.block == Blocks.air && chance(in.x, in.y) <= chance){",
+          "rule": "Precomputed chance(in.x, in.y) result, same value on both calls.",
+          "used_by": [
+            "SourceGenerateFilterState.source_scatter_filter_apply_state"
+          ]
+        },
+        "chance": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/ScatterFilter.java",
+          "java_expr": "        if(block != Blocks.air && (in.floor == flooronto || flooronto == Blocks.air) && in.block == Blocks.air && chance(in.x, in.y) <= chance){",
+          "rule": "Configured chance field; comparison is <=.",
+          "used_by": [
+            "SourceGenerateFilterState.source_scatter_filter_apply_state"
+          ]
+        },
+        "in_x": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/ScatterFilter.java",
+          "java_expr": "        if(block != Blocks.air && (in.floor == flooronto || flooronto == Blocks.air) && in.block == Blocks.air && chance(in.x, in.y) <= chance){",
+          "rule": "Input x for chance.",
+          "used_by": [
+            "SourceGenerateFilterState.source_scatter_filter_apply_state"
+          ]
+        },
+        "in_y": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/ScatterFilter.java",
+          "java_expr": "        if(block != Blocks.air && (in.floor == flooronto || flooronto == Blocks.air) && in.block == Blocks.air && chance(in.x, in.y) <= chance){",
+          "rule": "Input y for chance.",
+          "used_by": [
+            "SourceGenerateFilterState.source_scatter_filter_apply_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ScatterFilterApplyProof",
+      "rule": "Source-backed ScatterFilter.apply(GenerateInput) state."
+    },
+    "source_scatter_filter_apply_state_result": {
+      "status": "active",
+      "owner": "SourceGenerateFilterState.source_scatter_filter_apply_state",
+      "source_slice": "N2872",
+      "keys": {
+        "block": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/ScatterFilter.java",
+          "java_expr": "                in.block = block;",
+          "rule": "Block after the first leg.",
+          "used_by": [
+            "SourceGenerateFilterState.source_scatter_filter_apply_state"
+          ]
+        },
+        "floor": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/ScatterFilter.java",
+          "java_expr": "            in.floor = floor;",
+          "rule": "Floor after the second leg.",
+          "used_by": [
+            "SourceGenerateFilterState.source_scatter_filter_apply_state"
+          ]
+        },
+        "overlay": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/ScatterFilter.java",
+          "java_expr": "                in.overlay = block;",
+          "rule": "Overlay after the first leg.",
+          "used_by": [
+            "SourceGenerateFilterState.source_scatter_filter_apply_state"
+          ]
+        },
+        "block_branch": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/ScatterFilter.java",
+          "java_expr": "            if(!block.isOverlay()){",
+          "rule": "none, block or overlay routing of the first leg.",
+          "used_by": [
+            "SourceGenerateFilterState.source_scatter_filter_apply_state"
+          ]
+        },
+        "floor_replaced": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/ScatterFilter.java",
+          "java_expr": "            in.floor = floor;",
+          "rule": "Whether the second leg replaced the floor.",
+          "used_by": [
+            "SourceGenerateFilterState.source_scatter_filter_apply_state"
+          ]
+        },
+        "chance_evaluated_first": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/ScatterFilter.java",
+          "java_expr": "        if(block != Blocks.air && (in.floor == flooronto || flooronto == Blocks.air) && in.block == Blocks.air && chance(in.x, in.y) <= chance){",
+          "rule": "Short-circuit: chance only after block/flooronto/input-block guards pass.",
+          "used_by": [
+            "SourceGenerateFilterState.source_scatter_filter_apply_state"
+          ]
+        },
+        "chance_evaluated_second": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/ScatterFilter.java",
+          "java_expr": "        if(floor != Blocks.air && (in.floor == flooronto || flooronto == Blocks.air) && chance(in.x, in.y) <= chance){",
+          "rule": "Short-circuit: chance only after floor/flooronto guards pass.",
+          "used_by": [
+            "SourceGenerateFilterState.source_scatter_filter_apply_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/ScatterFilter.java",
+          "java_expr": "        if(block != Blocks.air && (in.floor == flooronto || flooronto == Blocks.air) && in.block == Blocks.air && chance(in.x, in.y) <= chance){",
+          "rule": "Chance ops actually evaluated, in Java order.",
+          "used_by": [
+            "SourceGenerateFilterState.source_scatter_filter_apply_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ScatterFilterApplyProof",
+      "rule": "Source-backed ScatterFilter.apply(GenerateInput) state."
+    },
+    "source_serpulo_planet_generator_get_color_state_input": {
+      "status": "active",
+      "owner": "SourcePlanetGeneratorState.source_serpulo_planet_generator_get_color_state",
+      "source_slice": "N2872",
+      "keys": {
+        "position": {
+          "type": "Vector3",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+          "java_expr": "    public void getColor(Vec3 position, Color out){",
+          "rule": "Planet position passed to getBlock.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_serpulo_planet_generator_get_color_state"
+          ]
+        },
+        "block": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+          "java_expr": "        Block block = getBlock(position, true);",
+          "rule": "Precomputed getBlock(position, true) result name.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_serpulo_planet_generator_get_color_state"
+          ]
+        },
+        "map_color": {
+          "type": "Color",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+          "java_expr": "        out.set(block.mapColor).a(1f - block.albedo);",
+          "rule": "Block map color, whole Color.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_serpulo_planet_generator_get_color_state"
+          ]
+        },
+        "albedo": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+          "java_expr": "        out.set(block.mapColor).a(1f - block.albedo);",
+          "rule": "Block albedo.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_serpulo_planet_generator_get_color_state"
+          ]
+        },
+        "sand_map_color": {
+          "type": "Color",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+          "java_expr": "        if(block == Blocks.salt) block = Blocks.sand;",
+          "rule": "Sand map color used after the salt swap.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_serpulo_planet_generator_get_color_state"
+          ]
+        },
+        "sand_albedo": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+          "java_expr": "        if(block == Blocks.salt) block = Blocks.sand;",
+          "rule": "Sand albedo used after the salt swap.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_serpulo_planet_generator_get_color_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SerpuloPlanetGeneratorGetColorProof",
+      "rule": "Source-backed SerpuloPlanetGenerator.getColor(Vec3,Color) state."
+    },
+    "source_serpulo_planet_generator_get_color_state_result": {
+      "status": "active",
+      "owner": "SourcePlanetGeneratorState.source_serpulo_planet_generator_get_color_state",
+      "source_slice": "N2872",
+      "keys": {
+        "block": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+          "java_expr": "        if(block == Blocks.salt) block = Blocks.sand;",
+          "rule": "Effective block after the salt-to-sand swap.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_serpulo_planet_generator_get_color_state"
+          ]
+        },
+        "color": {
+          "type": "Color",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+          "java_expr": "        out.set(block.mapColor).a(1f - block.albedo);",
+          "rule": "Out color: map RGB with alpha 1 - albedo.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_serpulo_planet_generator_get_color_state"
+          ]
+        },
+        "swapped": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+          "java_expr": "        if(block == Blocks.salt) block = Blocks.sand;",
+          "rule": "Whether salt was replaced with sand.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_serpulo_planet_generator_get_color_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+          "java_expr": "        Block block = getBlock(position, true);",
+          "rule": "getBlock op with visualOnly true pinned.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_serpulo_planet_generator_get_color_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SerpuloPlanetGeneratorGetColorProof",
+      "rule": "Source-backed SerpuloPlanetGenerator.getColor(Vec3,Color) state."
     }
   },
   "version": 1
