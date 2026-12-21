@@ -402,6 +402,16 @@ static func source_status_effect_on_removed_state(unit: Variant) -> Dictionary:
 	return {"ops": [], "unit": unit}
 
 
+# StatusEffect.trans(StatusEffect,TransitionHandler)
+# (N2864, StatusEffect.java:175-177): descriptor put into
+# transitions, overwriting any existing handler for the
+# effect; null effect/handler are stored as-is.
+static func source_status_effect_trans_state(transitions: Dictionary, effect: Variant, handler: Variant) -> Dictionary:
+	var new_transitions: Dictionary = transitions.duplicate()
+	var overwritten: bool = transitions.has(effect)
+	new_transitions[effect] = handler
+	return {"transitions": new_transitions, "ops": [["put", effect, handler]], "overwritten": overwritten}
+
 # StatusEffect.opposite(StatusEffect...) (N2816,
 # StatusEffect.java:185-190): registers both directions
 # per vararg in Java order -- handleOpposite(other) then
@@ -1208,6 +1218,13 @@ static func source_item_sense_state(sensor: String, color_double_bits: float, lo
 		return {"sense": float(logic_id)}
 	return {"sense": NAN}
 
+# Item.senseObject(LAccess) (N2864, Item.java:156-159): twin-register
+# via original owner N1365 (approved 2026-12-21); the name
+# sensor returns the name field, every other sensor the
+# noSensed sentinel by identity.
+static func source_item_sense_object_state(sensor: String, content_name: Variant, no_sensed: Variant) -> Dictionary:
+	return {"sense_object": content_name if sensor == "name" else no_sensed}
+
 # Item.getAllOres() (N2645, Item.java:162-163):
 #     public static Seq<Item> getAllOres(){
 #         return content.blocks().select(b -> b instanceof OreBlock).map(b -> b.itemDrop);
@@ -1238,6 +1255,13 @@ static func source_liquid_sense_state(sensor: String, color_double_bits: float, 
 	if sensor == "id":
 		return {"sense": float(logic_id)}
 	return {"sense": NAN}
+
+# Liquid.senseObject(LAccess) (N2864, Liquid.java:178-181): twin-register
+# via original owner N1365 (approved 2026-12-21); the name
+# sensor returns the name field, every other sensor the
+# noSensed sentinel by identity.
+static func source_liquid_sense_object_state(sensor: String, content_name: Variant, no_sensed: Variant) -> Dictionary:
+	return {"sense_object": content_name if sensor == "name" else no_sensed}
 
 # Liquid.toString() (N2584, Liquid.java:184-186):
 #     public String toString(){
@@ -2018,6 +2042,93 @@ static func source_payload_seq_is_empty_state(total: int) -> Dictionary:
 static func source_payload_seq_any_state(total: int) -> Dictionary:
 	return {"any": total > 0}
 
+# PayloadSeq.add(UnlockableContent) (N2864,
+# PayloadSeq.java:26-28): delegate add(block, 1); the add
+# callee leg is modeled in descriptor form only (its own
+# slice is later): null block is a no-op, a repeat content
+# merges into its first entry, total grows by 1 with Java
+# int wraparound.
+static func source_payload_seq_add_block_state(entries: Array, total: int, block: Variant) -> Dictionary:
+	var new_entries: Array = entries.duplicate(true)
+	var new_total: int = total
+	if block != null:
+		var merged: bool = false
+		for entry in new_entries:
+			if entry.get("content") == block:
+				entry["amount"] = wrapi(int(entry.get("amount", 0)) + 1, -2147483648, 2147483648)
+				merged = true
+				break
+		if not merged:
+			new_entries.append({"content": block, "amount": 1})
+		new_total = wrapi(total + 1, -2147483648, 2147483648)
+	return {"entries": new_entries, "total": new_total, "ops": [["add", block, 1]]}
+
+# PayloadSeq.remove(UnlockableContent) (N2864,
+# PayloadSeq.java:36-38): delegate add(block, -1); zero and
+# negative entries stay in the map, total may go negative.
+static func source_payload_seq_remove_block_state(entries: Array, total: int, block: Variant) -> Dictionary:
+	var new_entries: Array = entries.duplicate(true)
+	var new_total: int = total
+	if block != null:
+		var merged: bool = false
+		for entry in new_entries:
+			if entry.get("content") == block:
+				entry["amount"] = wrapi(int(entry.get("amount", 0)) - 1, -2147483648, 2147483648)
+				merged = true
+				break
+		if not merged:
+			new_entries.append({"content": block, "amount": -1})
+		new_total = wrapi(total - 1, -2147483648, 2147483648)
+	return {"entries": new_entries, "total": new_total, "ops": [["add", block, -1]]}
+
+# PayloadSeq.remove(UnlockableContent,int) (N2864,
+# PayloadSeq.java:40-42): twin-register via original owner
+# N2130 (approved 2026-12-21); delegate add(block, -amount)
+# with Java int negation wraparound (amount -2147483648
+# negates to itself).
+static func source_payload_seq_remove_amount_state(entries: Array, total: int, block: Variant, amount: int) -> Dictionary:
+	var delta: int = wrapi(-amount, -2147483648, 2147483648)
+	var new_entries: Array = entries.duplicate(true)
+	var new_total: int = total
+	if block != null:
+		var merged: bool = false
+		for entry in new_entries:
+			if entry.get("content") == block:
+				entry["amount"] = wrapi(int(entry.get("amount", 0)) + delta, -2147483648, 2147483648)
+				merged = true
+				break
+		if not merged:
+			new_entries.append({"content": block, "amount": delta})
+		new_total = wrapi(total + delta, -2147483648, 2147483648)
+	return {"entries": new_entries, "total": new_total, "ops": [["add", block, delta]]}
+
+# PayloadSeq.remove(Seq<PayloadStack>) (N2864,
+# PayloadSeq.java:44-46): stacks.each in Seq order, each
+# leg remove(b.item, b.amount); null stacks throws at
+# stacks.each before any leg, null item legs are no-ops.
+static func source_payload_seq_remove_seq_state(entries: Array, total: int, stacks: Variant) -> Dictionary:
+	if stacks == null:
+		return {"entries": entries.duplicate(true), "total": total, "ops": [], "error": "NullPointerException: Cannot invoke each because stacks is null"}
+	var new_entries: Array = entries.duplicate(true)
+	var new_total: int = total
+	var ops: Array = []
+	for stack in stacks:
+		var item: Variant = stack.get("item") if stack is Dictionary else null
+		var amount: int = int(stack.get("amount", 0)) if stack is Dictionary else 0
+		ops.append(["remove", item, amount])
+		if item == null:
+			continue
+		var merged: bool = false
+		for entry in new_entries:
+			if entry.get("content") == item:
+				entry["amount"] = wrapi(int(entry.get("amount", 0)) - amount, -2147483648, 2147483648)
+				merged = true
+				break
+		if not merged:
+			new_entries.append({"content": item, "amount": wrapi(-amount, -2147483648, 2147483648)})
+		new_total = wrapi(new_total - amount, -2147483648, 2147483648)
+	return {"entries": new_entries, "total": new_total, "ops": ops, "error": ""}
+
 # PayloadSeq.removeAll(Boolf) (N2724, PayloadSeq.java:49-59):
 # iterator removal of every entry the predicate
 # accepts, total dropping by each removed amount.
@@ -2037,6 +2148,12 @@ static func source_payload_seq_remove_all_state(entries: Array, total: int, pred
 		else:
 			kept.append(entries[i].duplicate())
 	return {"entries": kept, "total": new_total, "removed": removed}
+
+# PayloadSeq.clear() (N2864, PayloadSeq.java:61-64):
+# twin-register via original owner N2130 (approved
+# 2026-12-21); entries empty and total reset to exactly 0.
+static func source_payload_seq_clear_state(entries: Array, total: int) -> Dictionary:
+	return {"entries": [], "total": 0, "ops": [["clear"]]}
 
 # PayloadSeq.get(UnlockableContent) (N2609, PayloadSeq.java:66-68):
 #     public int get(UnlockableContent block){
@@ -2589,6 +2706,13 @@ static func source_item_seq_read_state(item_names: Array, json_values: Dictionar
 	return {"values": values, "total": total}
 
 
+# ItemSeq.toString() (N2864, ItemSeq.java:162-164): frame
+# F2 JsonIO-string (approved 2026-12-21) -- JsonIO.write
+# leg evaluated before JsonIO.print, both callee results
+# arrive as descriptors.
+static func source_item_seq_to_string_state(write_text: String, pretty_text: String) -> Dictionary:
+	return {"ops": [["write", "ItemSeq"], ["pretty_print", write_text]], "result": pretty_text}
+
 # ItemSeq.iterator() (N2701, ItemSeq.java:167-169):
 #     public Iterator<ItemStack> iterator(){
 #         return toSeq().iterator();
@@ -2620,6 +2744,15 @@ static func source_planet_save_rules_state(planet_name: String, campaign_rules: 
 # and loadStats (263) in Java order.
 static func source_planet_load_rules_state(planet_name: String, campaign_rules: Dictionary, loaded_rules: Dictionary) -> Dictionary:
 	return {"campaign_rules": loaded_rules, "ops": [{"op": "get_json", "key": planet_name + "-campaign-rules"}]}
+
+# Planet.stats() (N2864, Planet.java:259-261): frame F3
+# dictionary (approved 2026-12-21) -- the parent
+# campaignStats by identity when statParent is present,
+# own campaignStats otherwise.
+static func source_planet_stats_state(stat_parent: Variant, parent_stats: Dictionary, campaign_stats: Dictionary) -> Dictionary:
+	if stat_parent != null:
+		return {"stats": parent_stats, "from_parent": true}
+	return {"stats": campaign_stats, "from_parent": false}
 
 # Planet.loadStats() (N2775, Planet.java:263-268):
 # only a null statParent loads own stats (key

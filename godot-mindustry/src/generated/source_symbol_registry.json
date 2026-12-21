@@ -356585,6 +356585,934 @@
         "test_reference_graph_and_actual_c08_type_io_read_object_safe_flag"
       ],
       "runtime_proof": "/root/C08TypeIOReadObjectSafeFlagProof"
+    },
+    "source_payload_seq_add_block_state_input.entries": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_payload_seq_add_block_state",
+      "godot_symbol": "source_payload_seq_add_block_state_input.entries",
+      "java_source": "core/src/mindustry/type/PayloadSeq.java",
+      "java_method": "PayloadSeq.add(UnlockableContent)",
+      "java_expr": "    public void add(UnlockableContent block){",
+      "rule": "Payload entries in map order as content/amount dicts.",
+      "tests": [
+        "test_c08_payload_seq_add_block_registration",
+        "test_all_c08_payload_seq_add_block_input_evidence_is_exact",
+        "test_payload_seq_add_block_state",
+        "test_reference_graph_and_actual_c08_payload_seq_add_block"
+      ],
+      "runtime_proof": "/root/C08PayloadSeqAddBlockProof"
+    },
+    "source_payload_seq_add_block_state_input.total": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_payload_seq_add_block_state",
+      "godot_symbol": "source_payload_seq_add_block_state_input.total",
+      "java_source": "core/src/mindustry/type/PayloadSeq.java",
+      "java_method": "PayloadSeq.add(UnlockableContent)",
+      "java_expr": "        add(block, 1);",
+      "rule": "Current total before the add leg.",
+      "tests": [
+        "test_c08_payload_seq_add_block_registration",
+        "test_all_c08_payload_seq_add_block_input_evidence_is_exact",
+        "test_payload_seq_add_block_state",
+        "test_reference_graph_and_actual_c08_payload_seq_add_block"
+      ],
+      "runtime_proof": "/root/C08PayloadSeqAddBlockProof"
+    },
+    "source_payload_seq_add_block_state_input.block": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_payload_seq_add_block_state",
+      "godot_symbol": "source_payload_seq_add_block_state_input.block",
+      "java_source": "core/src/mindustry/type/PayloadSeq.java",
+      "java_method": "PayloadSeq.add(UnlockableContent)",
+      "java_expr": "        add(block, 1);",
+      "rule": "Content to add; null is a no-op in the add callee leg.",
+      "tests": [
+        "test_c08_payload_seq_add_block_registration",
+        "test_all_c08_payload_seq_add_block_input_evidence_is_exact",
+        "test_payload_seq_add_block_state",
+        "test_reference_graph_and_actual_c08_payload_seq_add_block"
+      ],
+      "runtime_proof": "/root/C08PayloadSeqAddBlockProof"
+    },
+    "source_payload_seq_add_block_state_result.entries": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_payload_seq_add_block_state",
+      "godot_symbol": "source_payload_seq_add_block_state_result.entries",
+      "java_source": "core/src/mindustry/type/PayloadSeq.java",
+      "java_method": "PayloadSeq.add(UnlockableContent)",
+      "java_expr": "        add(block, 1);",
+      "rule": "Entries after the add(block, 1) leg.",
+      "tests": [
+        "test_c08_payload_seq_add_block_registration",
+        "test_all_c08_payload_seq_add_block_input_evidence_is_exact",
+        "test_payload_seq_add_block_state",
+        "test_reference_graph_and_actual_c08_payload_seq_add_block"
+      ],
+      "runtime_proof": "/root/C08PayloadSeqAddBlockProof"
+    },
+    "source_payload_seq_add_block_state_result.total": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_payload_seq_add_block_state",
+      "godot_symbol": "source_payload_seq_add_block_state_result.total",
+      "java_source": "core/src/mindustry/type/PayloadSeq.java",
+      "java_method": "PayloadSeq.add(UnlockableContent)",
+      "java_expr": "        add(block, 1);",
+      "rule": "Total after the add leg.",
+      "tests": [
+        "test_c08_payload_seq_add_block_registration",
+        "test_all_c08_payload_seq_add_block_input_evidence_is_exact",
+        "test_payload_seq_add_block_state",
+        "test_reference_graph_and_actual_c08_payload_seq_add_block"
+      ],
+      "runtime_proof": "/root/C08PayloadSeqAddBlockProof"
+    },
+    "source_payload_seq_add_block_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_payload_seq_add_block_state",
+      "godot_symbol": "source_payload_seq_add_block_state_result.ops",
+      "java_source": "core/src/mindustry/type/PayloadSeq.java",
+      "java_method": "PayloadSeq.add(UnlockableContent)",
+      "java_expr": "        add(block, 1);",
+      "rule": "The single add delegate op with amount 1.",
+      "tests": [
+        "test_c08_payload_seq_add_block_registration",
+        "test_all_c08_payload_seq_add_block_input_evidence_is_exact",
+        "test_payload_seq_add_block_state",
+        "test_reference_graph_and_actual_c08_payload_seq_add_block"
+      ],
+      "runtime_proof": "/root/C08PayloadSeqAddBlockProof"
+    },
+    "source_item_sense_object_state_input.sensor": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_sense_object_state",
+      "godot_symbol": "source_item_sense_object_state_input.sensor",
+      "java_source": "core/src/mindustry/type/Item.java",
+      "java_method": "Item.senseObject(LAccess)",
+      "java_expr": "    public Object senseObject(LAccess sensor){",
+      "rule": "Sensor enum name; only name is handled.",
+      "tests": [
+        "test_c08_item_sense_object_registration",
+        "test_all_c08_item_sense_object_input_evidence_is_exact",
+        "test_item_sense_object_state",
+        "test_reference_graph_and_actual_c08_item_sense_object"
+      ],
+      "runtime_proof": "/root/C08ItemSenseObjectProof"
+    },
+    "source_item_sense_object_state_input.content_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_sense_object_state",
+      "godot_symbol": "source_item_sense_object_state_input.content_name",
+      "java_source": "core/src/mindustry/type/Item.java",
+      "java_method": "Item.senseObject(LAccess)",
+      "java_expr": "        if(sensor == LAccess.name) return name;",
+      "rule": "The name field returned for the name sensor.",
+      "tests": [
+        "test_c08_item_sense_object_registration",
+        "test_all_c08_item_sense_object_input_evidence_is_exact",
+        "test_item_sense_object_state",
+        "test_reference_graph_and_actual_c08_item_sense_object"
+      ],
+      "runtime_proof": "/root/C08ItemSenseObjectProof"
+    },
+    "source_item_sense_object_state_input.no_sensed": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_sense_object_state",
+      "godot_symbol": "source_item_sense_object_state_input.no_sensed",
+      "java_source": "core/src/mindustry/type/Item.java",
+      "java_method": "Item.senseObject(LAccess)",
+      "java_expr": "        return noSensed;",
+      "rule": "The noSensed sentinel returned for every other sensor.",
+      "tests": [
+        "test_c08_item_sense_object_registration",
+        "test_all_c08_item_sense_object_input_evidence_is_exact",
+        "test_item_sense_object_state",
+        "test_reference_graph_and_actual_c08_item_sense_object"
+      ],
+      "runtime_proof": "/root/C08ItemSenseObjectProof"
+    },
+    "source_item_sense_object_state_result.sense_object": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_sense_object_state",
+      "godot_symbol": "source_item_sense_object_state_result.sense_object",
+      "java_source": "core/src/mindustry/type/Item.java",
+      "java_method": "Item.senseObject(LAccess)",
+      "java_expr": "        if(sensor == LAccess.name) return name;",
+      "rule": "content_name for the name sensor, the no_sensed sentinel otherwise.",
+      "tests": [
+        "test_c08_item_sense_object_registration",
+        "test_all_c08_item_sense_object_input_evidence_is_exact",
+        "test_item_sense_object_state",
+        "test_reference_graph_and_actual_c08_item_sense_object"
+      ],
+      "runtime_proof": "/root/C08ItemSenseObjectProof"
+    },
+    "source_liquid_sense_object_state_input.sensor": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_liquid_sense_object_state",
+      "godot_symbol": "source_liquid_sense_object_state_input.sensor",
+      "java_source": "core/src/mindustry/type/Liquid.java",
+      "java_method": "Liquid.senseObject(LAccess)",
+      "java_expr": "    public Object senseObject(LAccess sensor){",
+      "rule": "Sensor enum name; only name is handled.",
+      "tests": [
+        "test_c08_liquid_sense_object_registration",
+        "test_all_c08_liquid_sense_object_input_evidence_is_exact",
+        "test_liquid_sense_object_state",
+        "test_reference_graph_and_actual_c08_liquid_sense_object"
+      ],
+      "runtime_proof": "/root/C08LiquidSenseObjectProof"
+    },
+    "source_liquid_sense_object_state_input.content_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_liquid_sense_object_state",
+      "godot_symbol": "source_liquid_sense_object_state_input.content_name",
+      "java_source": "core/src/mindustry/type/Liquid.java",
+      "java_method": "Liquid.senseObject(LAccess)",
+      "java_expr": "        if(sensor == LAccess.name) return name;",
+      "rule": "The name field returned for the name sensor.",
+      "tests": [
+        "test_c08_liquid_sense_object_registration",
+        "test_all_c08_liquid_sense_object_input_evidence_is_exact",
+        "test_liquid_sense_object_state",
+        "test_reference_graph_and_actual_c08_liquid_sense_object"
+      ],
+      "runtime_proof": "/root/C08LiquidSenseObjectProof"
+    },
+    "source_liquid_sense_object_state_input.no_sensed": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_liquid_sense_object_state",
+      "godot_symbol": "source_liquid_sense_object_state_input.no_sensed",
+      "java_source": "core/src/mindustry/type/Liquid.java",
+      "java_method": "Liquid.senseObject(LAccess)",
+      "java_expr": "        return noSensed;",
+      "rule": "The noSensed sentinel returned for every other sensor.",
+      "tests": [
+        "test_c08_liquid_sense_object_registration",
+        "test_all_c08_liquid_sense_object_input_evidence_is_exact",
+        "test_liquid_sense_object_state",
+        "test_reference_graph_and_actual_c08_liquid_sense_object"
+      ],
+      "runtime_proof": "/root/C08LiquidSenseObjectProof"
+    },
+    "source_liquid_sense_object_state_result.sense_object": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_liquid_sense_object_state",
+      "godot_symbol": "source_liquid_sense_object_state_result.sense_object",
+      "java_source": "core/src/mindustry/type/Liquid.java",
+      "java_method": "Liquid.senseObject(LAccess)",
+      "java_expr": "        if(sensor == LAccess.name) return name;",
+      "rule": "content_name for the name sensor, the no_sensed sentinel otherwise.",
+      "tests": [
+        "test_c08_liquid_sense_object_registration",
+        "test_all_c08_liquid_sense_object_input_evidence_is_exact",
+        "test_liquid_sense_object_state",
+        "test_reference_graph_and_actual_c08_liquid_sense_object"
+      ],
+      "runtime_proof": "/root/C08LiquidSenseObjectProof"
+    },
+    "source_unit_type_sense_object_state_input.sensor": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_sense_object_state",
+      "godot_symbol": "source_unit_type_sense_object_state_input.sensor",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.senseObject(LAccess)",
+      "java_expr": "    public Object senseObject(LAccess sensor){",
+      "rule": "Sensor enum name; only name is handled.",
+      "tests": [
+        "test_c08_unit_type_sense_object_registration",
+        "test_all_c08_unit_type_sense_object_input_evidence_is_exact",
+        "test_unit_type_sense_object_state",
+        "test_reference_graph_and_actual_c08_unit_type_sense_object"
+      ],
+      "runtime_proof": "/root/C08UnitTypeSenseObjectProof"
+    },
+    "source_unit_type_sense_object_state_input.content_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_sense_object_state",
+      "godot_symbol": "source_unit_type_sense_object_state_input.content_name",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.senseObject(LAccess)",
+      "java_expr": "        if(sensor == LAccess.name) return name;",
+      "rule": "The name field returned for the name sensor.",
+      "tests": [
+        "test_c08_unit_type_sense_object_registration",
+        "test_all_c08_unit_type_sense_object_input_evidence_is_exact",
+        "test_unit_type_sense_object_state",
+        "test_reference_graph_and_actual_c08_unit_type_sense_object"
+      ],
+      "runtime_proof": "/root/C08UnitTypeSenseObjectProof"
+    },
+    "source_unit_type_sense_object_state_input.no_sensed": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_sense_object_state",
+      "godot_symbol": "source_unit_type_sense_object_state_input.no_sensed",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.senseObject(LAccess)",
+      "java_expr": "        return noSensed;",
+      "rule": "The noSensed sentinel returned for every other sensor.",
+      "tests": [
+        "test_c08_unit_type_sense_object_registration",
+        "test_all_c08_unit_type_sense_object_input_evidence_is_exact",
+        "test_unit_type_sense_object_state",
+        "test_reference_graph_and_actual_c08_unit_type_sense_object"
+      ],
+      "runtime_proof": "/root/C08UnitTypeSenseObjectProof"
+    },
+    "source_unit_type_sense_object_state_result.sense_object": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_sense_object_state",
+      "godot_symbol": "source_unit_type_sense_object_state_result.sense_object",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.senseObject(LAccess)",
+      "java_expr": "        if(sensor == LAccess.name) return name;",
+      "rule": "content_name for the name sensor, the no_sensed sentinel otherwise.",
+      "tests": [
+        "test_c08_unit_type_sense_object_registration",
+        "test_all_c08_unit_type_sense_object_input_evidence_is_exact",
+        "test_unit_type_sense_object_state",
+        "test_reference_graph_and_actual_c08_unit_type_sense_object"
+      ],
+      "runtime_proof": "/root/C08UnitTypeSenseObjectProof"
+    },
+    "source_payload_seq_clear_state_input.entries": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_payload_seq_clear_state",
+      "godot_symbol": "source_payload_seq_clear_state_input.entries",
+      "java_source": "core/src/mindustry/type/PayloadSeq.java",
+      "java_method": "PayloadSeq.clear()",
+      "java_expr": "    public void clear(){",
+      "rule": "Payload entries before clearing.",
+      "tests": [
+        "test_c08_payload_seq_clear_registration",
+        "test_all_c08_payload_seq_clear_input_evidence_is_exact",
+        "test_payload_seq_clear_state",
+        "test_reference_graph_and_actual_c08_payload_seq_clear"
+      ],
+      "runtime_proof": "/root/C08PayloadSeqClearProof"
+    },
+    "source_payload_seq_clear_state_input.total": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_payload_seq_clear_state",
+      "godot_symbol": "source_payload_seq_clear_state_input.total",
+      "java_source": "core/src/mindustry/type/PayloadSeq.java",
+      "java_method": "PayloadSeq.clear()",
+      "java_expr": "        total = 0;",
+      "rule": "Total before clearing; reset to 0.",
+      "tests": [
+        "test_c08_payload_seq_clear_registration",
+        "test_all_c08_payload_seq_clear_input_evidence_is_exact",
+        "test_payload_seq_clear_state",
+        "test_reference_graph_and_actual_c08_payload_seq_clear"
+      ],
+      "runtime_proof": "/root/C08PayloadSeqClearProof"
+    },
+    "source_payload_seq_clear_state_result.entries": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_payload_seq_clear_state",
+      "godot_symbol": "source_payload_seq_clear_state_result.entries",
+      "java_source": "core/src/mindustry/type/PayloadSeq.java",
+      "java_method": "PayloadSeq.clear()",
+      "java_expr": "        payloads.clear();",
+      "rule": "Empty entries after clear.",
+      "tests": [
+        "test_c08_payload_seq_clear_registration",
+        "test_all_c08_payload_seq_clear_input_evidence_is_exact",
+        "test_payload_seq_clear_state",
+        "test_reference_graph_and_actual_c08_payload_seq_clear"
+      ],
+      "runtime_proof": "/root/C08PayloadSeqClearProof"
+    },
+    "source_payload_seq_clear_state_result.total": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_payload_seq_clear_state",
+      "godot_symbol": "source_payload_seq_clear_state_result.total",
+      "java_source": "core/src/mindustry/type/PayloadSeq.java",
+      "java_method": "PayloadSeq.clear()",
+      "java_expr": "        total = 0;",
+      "rule": "Total reset to exactly 0.",
+      "tests": [
+        "test_c08_payload_seq_clear_registration",
+        "test_all_c08_payload_seq_clear_input_evidence_is_exact",
+        "test_payload_seq_clear_state",
+        "test_reference_graph_and_actual_c08_payload_seq_clear"
+      ],
+      "runtime_proof": "/root/C08PayloadSeqClearProof"
+    },
+    "source_payload_seq_clear_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_payload_seq_clear_state",
+      "godot_symbol": "source_payload_seq_clear_state_result.ops",
+      "java_source": "core/src/mindustry/type/PayloadSeq.java",
+      "java_method": "PayloadSeq.clear()",
+      "java_expr": "        payloads.clear();",
+      "rule": "The clear op.",
+      "tests": [
+        "test_c08_payload_seq_clear_registration",
+        "test_all_c08_payload_seq_clear_input_evidence_is_exact",
+        "test_payload_seq_clear_state",
+        "test_reference_graph_and_actual_c08_payload_seq_clear"
+      ],
+      "runtime_proof": "/root/C08PayloadSeqClearProof"
+    },
+    "source_payload_seq_remove_seq_state_input.entries": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_payload_seq_remove_seq_state",
+      "godot_symbol": "source_payload_seq_remove_seq_state_input.entries",
+      "java_source": "core/src/mindustry/type/PayloadSeq.java",
+      "java_method": "PayloadSeq.remove(Seq<PayloadStack>)",
+      "java_expr": "    public void remove(Seq<PayloadStack> stacks){",
+      "rule": "Payload entries in map order.",
+      "tests": [
+        "test_c08_payload_seq_remove_seq_registration",
+        "test_all_c08_payload_seq_remove_seq_input_evidence_is_exact",
+        "test_payload_seq_remove_seq_state",
+        "test_reference_graph_and_actual_c08_payload_seq_remove_seq"
+      ],
+      "runtime_proof": "/root/C08PayloadSeqRemoveSeqProof"
+    },
+    "source_payload_seq_remove_seq_state_input.total": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_payload_seq_remove_seq_state",
+      "godot_symbol": "source_payload_seq_remove_seq_state_input.total",
+      "java_source": "core/src/mindustry/type/PayloadSeq.java",
+      "java_method": "PayloadSeq.remove(Seq<PayloadStack>)",
+      "java_expr": "        stacks.each(b -> remove(b.item, b.amount));",
+      "rule": "Current total.",
+      "tests": [
+        "test_c08_payload_seq_remove_seq_registration",
+        "test_all_c08_payload_seq_remove_seq_input_evidence_is_exact",
+        "test_payload_seq_remove_seq_state",
+        "test_reference_graph_and_actual_c08_payload_seq_remove_seq"
+      ],
+      "runtime_proof": "/root/C08PayloadSeqRemoveSeqProof"
+    },
+    "source_payload_seq_remove_seq_state_input.stacks": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_payload_seq_remove_seq_state",
+      "godot_symbol": "source_payload_seq_remove_seq_state_input.stacks",
+      "java_source": "core/src/mindustry/type/PayloadSeq.java",
+      "java_method": "PayloadSeq.remove(Seq<PayloadStack>)",
+      "java_expr": "        stacks.each(b -> remove(b.item, b.amount));",
+      "rule": "Stack dicts in Seq order; null throws at stacks.each.",
+      "tests": [
+        "test_c08_payload_seq_remove_seq_registration",
+        "test_all_c08_payload_seq_remove_seq_input_evidence_is_exact",
+        "test_payload_seq_remove_seq_state",
+        "test_reference_graph_and_actual_c08_payload_seq_remove_seq"
+      ],
+      "runtime_proof": "/root/C08PayloadSeqRemoveSeqProof"
+    },
+    "source_payload_seq_remove_seq_state_result.entries": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_payload_seq_remove_seq_state",
+      "godot_symbol": "source_payload_seq_remove_seq_state_result.entries",
+      "java_source": "core/src/mindustry/type/PayloadSeq.java",
+      "java_method": "PayloadSeq.remove(Seq<PayloadStack>)",
+      "java_expr": "        stacks.each(b -> remove(b.item, b.amount));",
+      "rule": "Entries after each remove leg in order.",
+      "tests": [
+        "test_c08_payload_seq_remove_seq_registration",
+        "test_all_c08_payload_seq_remove_seq_input_evidence_is_exact",
+        "test_payload_seq_remove_seq_state",
+        "test_reference_graph_and_actual_c08_payload_seq_remove_seq"
+      ],
+      "runtime_proof": "/root/C08PayloadSeqRemoveSeqProof"
+    },
+    "source_payload_seq_remove_seq_state_result.total": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_payload_seq_remove_seq_state",
+      "godot_symbol": "source_payload_seq_remove_seq_state_result.total",
+      "java_source": "core/src/mindustry/type/PayloadSeq.java",
+      "java_method": "PayloadSeq.remove(Seq<PayloadStack>)",
+      "java_expr": "        stacks.each(b -> remove(b.item, b.amount));",
+      "rule": "Total after all remove legs.",
+      "tests": [
+        "test_c08_payload_seq_remove_seq_registration",
+        "test_all_c08_payload_seq_remove_seq_input_evidence_is_exact",
+        "test_payload_seq_remove_seq_state",
+        "test_reference_graph_and_actual_c08_payload_seq_remove_seq"
+      ],
+      "runtime_proof": "/root/C08PayloadSeqRemoveSeqProof"
+    },
+    "source_payload_seq_remove_seq_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_payload_seq_remove_seq_state",
+      "godot_symbol": "source_payload_seq_remove_seq_state_result.ops",
+      "java_source": "core/src/mindustry/type/PayloadSeq.java",
+      "java_method": "PayloadSeq.remove(Seq<PayloadStack>)",
+      "java_expr": "        stacks.each(b -> remove(b.item, b.amount));",
+      "rule": "One remove op per stack, in Seq order.",
+      "tests": [
+        "test_c08_payload_seq_remove_seq_registration",
+        "test_all_c08_payload_seq_remove_seq_input_evidence_is_exact",
+        "test_payload_seq_remove_seq_state",
+        "test_reference_graph_and_actual_c08_payload_seq_remove_seq"
+      ],
+      "runtime_proof": "/root/C08PayloadSeqRemoveSeqProof"
+    },
+    "source_payload_seq_remove_seq_state_result.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_payload_seq_remove_seq_state",
+      "godot_symbol": "source_payload_seq_remove_seq_state_result.error",
+      "java_source": "core/src/mindustry/type/PayloadSeq.java",
+      "java_method": "PayloadSeq.remove(Seq<PayloadStack>)",
+      "java_expr": "        stacks.each(b -> remove(b.item, b.amount));",
+      "rule": "Empty, or NullPointerException for null stacks.",
+      "tests": [
+        "test_c08_payload_seq_remove_seq_registration",
+        "test_all_c08_payload_seq_remove_seq_input_evidence_is_exact",
+        "test_payload_seq_remove_seq_state",
+        "test_reference_graph_and_actual_c08_payload_seq_remove_seq"
+      ],
+      "runtime_proof": "/root/C08PayloadSeqRemoveSeqProof"
+    },
+    "source_payload_seq_remove_block_state_input.entries": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_payload_seq_remove_block_state",
+      "godot_symbol": "source_payload_seq_remove_block_state_input.entries",
+      "java_source": "core/src/mindustry/type/PayloadSeq.java",
+      "java_method": "PayloadSeq.remove(UnlockableContent)",
+      "java_expr": "    public void remove(UnlockableContent block){",
+      "rule": "Payload entries in map order.",
+      "tests": [
+        "test_c08_payload_seq_remove_block_registration",
+        "test_all_c08_payload_seq_remove_block_input_evidence_is_exact",
+        "test_payload_seq_remove_block_state",
+        "test_reference_graph_and_actual_c08_payload_seq_remove_block"
+      ],
+      "runtime_proof": "/root/C08PayloadSeqRemoveBlockProof"
+    },
+    "source_payload_seq_remove_block_state_input.total": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_payload_seq_remove_block_state",
+      "godot_symbol": "source_payload_seq_remove_block_state_input.total",
+      "java_source": "core/src/mindustry/type/PayloadSeq.java",
+      "java_method": "PayloadSeq.remove(UnlockableContent)",
+      "java_expr": "        add(block, -1);",
+      "rule": "Current total.",
+      "tests": [
+        "test_c08_payload_seq_remove_block_registration",
+        "test_all_c08_payload_seq_remove_block_input_evidence_is_exact",
+        "test_payload_seq_remove_block_state",
+        "test_reference_graph_and_actual_c08_payload_seq_remove_block"
+      ],
+      "runtime_proof": "/root/C08PayloadSeqRemoveBlockProof"
+    },
+    "source_payload_seq_remove_block_state_input.block": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_payload_seq_remove_block_state",
+      "godot_symbol": "source_payload_seq_remove_block_state_input.block",
+      "java_source": "core/src/mindustry/type/PayloadSeq.java",
+      "java_method": "PayloadSeq.remove(UnlockableContent)",
+      "java_expr": "        add(block, -1);",
+      "rule": "Content to remove one of; null is a no-op in the add leg.",
+      "tests": [
+        "test_c08_payload_seq_remove_block_registration",
+        "test_all_c08_payload_seq_remove_block_input_evidence_is_exact",
+        "test_payload_seq_remove_block_state",
+        "test_reference_graph_and_actual_c08_payload_seq_remove_block"
+      ],
+      "runtime_proof": "/root/C08PayloadSeqRemoveBlockProof"
+    },
+    "source_payload_seq_remove_block_state_result.entries": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_payload_seq_remove_block_state",
+      "godot_symbol": "source_payload_seq_remove_block_state_result.entries",
+      "java_source": "core/src/mindustry/type/PayloadSeq.java",
+      "java_method": "PayloadSeq.remove(UnlockableContent)",
+      "java_expr": "        add(block, -1);",
+      "rule": "Entries after the add(block, -1) leg; zero/negative entries stay.",
+      "tests": [
+        "test_c08_payload_seq_remove_block_registration",
+        "test_all_c08_payload_seq_remove_block_input_evidence_is_exact",
+        "test_payload_seq_remove_block_state",
+        "test_reference_graph_and_actual_c08_payload_seq_remove_block"
+      ],
+      "runtime_proof": "/root/C08PayloadSeqRemoveBlockProof"
+    },
+    "source_payload_seq_remove_block_state_result.total": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_payload_seq_remove_block_state",
+      "godot_symbol": "source_payload_seq_remove_block_state_result.total",
+      "java_source": "core/src/mindustry/type/PayloadSeq.java",
+      "java_method": "PayloadSeq.remove(UnlockableContent)",
+      "java_expr": "        add(block, -1);",
+      "rule": "Total after the leg, may go negative.",
+      "tests": [
+        "test_c08_payload_seq_remove_block_registration",
+        "test_all_c08_payload_seq_remove_block_input_evidence_is_exact",
+        "test_payload_seq_remove_block_state",
+        "test_reference_graph_and_actual_c08_payload_seq_remove_block"
+      ],
+      "runtime_proof": "/root/C08PayloadSeqRemoveBlockProof"
+    },
+    "source_payload_seq_remove_block_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_payload_seq_remove_block_state",
+      "godot_symbol": "source_payload_seq_remove_block_state_result.ops",
+      "java_source": "core/src/mindustry/type/PayloadSeq.java",
+      "java_method": "PayloadSeq.remove(UnlockableContent)",
+      "java_expr": "        add(block, -1);",
+      "rule": "The single add delegate op with amount -1.",
+      "tests": [
+        "test_c08_payload_seq_remove_block_registration",
+        "test_all_c08_payload_seq_remove_block_input_evidence_is_exact",
+        "test_payload_seq_remove_block_state",
+        "test_reference_graph_and_actual_c08_payload_seq_remove_block"
+      ],
+      "runtime_proof": "/root/C08PayloadSeqRemoveBlockProof"
+    },
+    "source_payload_seq_remove_amount_state_input.entries": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_payload_seq_remove_amount_state",
+      "godot_symbol": "source_payload_seq_remove_amount_state_input.entries",
+      "java_source": "core/src/mindustry/type/PayloadSeq.java",
+      "java_method": "PayloadSeq.remove(UnlockableContent,int)",
+      "java_expr": "    public void remove(UnlockableContent block, int amount){",
+      "rule": "Payload entries in map order.",
+      "tests": [
+        "test_c08_payload_seq_remove_amount_registration",
+        "test_all_c08_payload_seq_remove_amount_input_evidence_is_exact",
+        "test_payload_seq_remove_amount_state",
+        "test_reference_graph_and_actual_c08_payload_seq_remove_amount"
+      ],
+      "runtime_proof": "/root/C08PayloadSeqRemoveAmountProof"
+    },
+    "source_payload_seq_remove_amount_state_input.total": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_payload_seq_remove_amount_state",
+      "godot_symbol": "source_payload_seq_remove_amount_state_input.total",
+      "java_source": "core/src/mindustry/type/PayloadSeq.java",
+      "java_method": "PayloadSeq.remove(UnlockableContent,int)",
+      "java_expr": "        add(block, -amount);",
+      "rule": "Current total.",
+      "tests": [
+        "test_c08_payload_seq_remove_amount_registration",
+        "test_all_c08_payload_seq_remove_amount_input_evidence_is_exact",
+        "test_payload_seq_remove_amount_state",
+        "test_reference_graph_and_actual_c08_payload_seq_remove_amount"
+      ],
+      "runtime_proof": "/root/C08PayloadSeqRemoveAmountProof"
+    },
+    "source_payload_seq_remove_amount_state_input.block": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_payload_seq_remove_amount_state",
+      "godot_symbol": "source_payload_seq_remove_amount_state_input.block",
+      "java_source": "core/src/mindustry/type/PayloadSeq.java",
+      "java_method": "PayloadSeq.remove(UnlockableContent,int)",
+      "java_expr": "        add(block, -amount);",
+      "rule": "Content to remove; null is a no-op in the add leg.",
+      "tests": [
+        "test_c08_payload_seq_remove_amount_registration",
+        "test_all_c08_payload_seq_remove_amount_input_evidence_is_exact",
+        "test_payload_seq_remove_amount_state",
+        "test_reference_graph_and_actual_c08_payload_seq_remove_amount"
+      ],
+      "runtime_proof": "/root/C08PayloadSeqRemoveAmountProof"
+    },
+    "source_payload_seq_remove_amount_state_input.amount": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_payload_seq_remove_amount_state",
+      "godot_symbol": "source_payload_seq_remove_amount_state_input.amount",
+      "java_source": "core/src/mindustry/type/PayloadSeq.java",
+      "java_method": "PayloadSeq.remove(UnlockableContent,int)",
+      "java_expr": "        add(block, -amount);",
+      "rule": "Amount negated with Java int wraparound before the add leg.",
+      "tests": [
+        "test_c08_payload_seq_remove_amount_registration",
+        "test_all_c08_payload_seq_remove_amount_input_evidence_is_exact",
+        "test_payload_seq_remove_amount_state",
+        "test_reference_graph_and_actual_c08_payload_seq_remove_amount"
+      ],
+      "runtime_proof": "/root/C08PayloadSeqRemoveAmountProof"
+    },
+    "source_payload_seq_remove_amount_state_result.entries": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_payload_seq_remove_amount_state",
+      "godot_symbol": "source_payload_seq_remove_amount_state_result.entries",
+      "java_source": "core/src/mindustry/type/PayloadSeq.java",
+      "java_method": "PayloadSeq.remove(UnlockableContent,int)",
+      "java_expr": "        add(block, -amount);",
+      "rule": "Entries after the add(block, -amount) leg.",
+      "tests": [
+        "test_c08_payload_seq_remove_amount_registration",
+        "test_all_c08_payload_seq_remove_amount_input_evidence_is_exact",
+        "test_payload_seq_remove_amount_state",
+        "test_reference_graph_and_actual_c08_payload_seq_remove_amount"
+      ],
+      "runtime_proof": "/root/C08PayloadSeqRemoveAmountProof"
+    },
+    "source_payload_seq_remove_amount_state_result.total": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_payload_seq_remove_amount_state",
+      "godot_symbol": "source_payload_seq_remove_amount_state_result.total",
+      "java_source": "core/src/mindustry/type/PayloadSeq.java",
+      "java_method": "PayloadSeq.remove(UnlockableContent,int)",
+      "java_expr": "        add(block, -amount);",
+      "rule": "Total after the leg.",
+      "tests": [
+        "test_c08_payload_seq_remove_amount_registration",
+        "test_all_c08_payload_seq_remove_amount_input_evidence_is_exact",
+        "test_payload_seq_remove_amount_state",
+        "test_reference_graph_and_actual_c08_payload_seq_remove_amount"
+      ],
+      "runtime_proof": "/root/C08PayloadSeqRemoveAmountProof"
+    },
+    "source_payload_seq_remove_amount_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_payload_seq_remove_amount_state",
+      "godot_symbol": "source_payload_seq_remove_amount_state_result.ops",
+      "java_source": "core/src/mindustry/type/PayloadSeq.java",
+      "java_method": "PayloadSeq.remove(UnlockableContent,int)",
+      "java_expr": "        add(block, -amount);",
+      "rule": "The single add delegate op with the negated amount.",
+      "tests": [
+        "test_c08_payload_seq_remove_amount_registration",
+        "test_all_c08_payload_seq_remove_amount_input_evidence_is_exact",
+        "test_payload_seq_remove_amount_state",
+        "test_reference_graph_and_actual_c08_payload_seq_remove_amount"
+      ],
+      "runtime_proof": "/root/C08PayloadSeqRemoveAmountProof"
+    },
+    "source_item_seq_to_string_state_input.write_text": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_seq_to_string_state",
+      "godot_symbol": "source_item_seq_to_string_state_input.write_text",
+      "java_source": "core/src/mindustry/type/ItemSeq.java",
+      "java_method": "ItemSeq.toString()",
+      "java_expr": "        return JsonIO.print(JsonIO.write(this));",
+      "rule": "Precomputed JsonIO.write(this) JSON text (F2 callee result).",
+      "tests": [
+        "test_c08_item_seq_to_string_registration",
+        "test_all_c08_item_seq_to_string_input_evidence_is_exact",
+        "test_item_seq_to_string_state",
+        "test_reference_graph_and_actual_c08_item_seq_to_string"
+      ],
+      "runtime_proof": "/root/C08ItemSeqToStringProof"
+    },
+    "source_item_seq_to_string_state_input.pretty_text": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_seq_to_string_state",
+      "godot_symbol": "source_item_seq_to_string_state_input.pretty_text",
+      "java_source": "core/src/mindustry/type/ItemSeq.java",
+      "java_method": "ItemSeq.toString()",
+      "java_expr": "        return JsonIO.print(JsonIO.write(this));",
+      "rule": "Precomputed JsonIO.print(write_text) result (F2 callee result).",
+      "tests": [
+        "test_c08_item_seq_to_string_registration",
+        "test_all_c08_item_seq_to_string_input_evidence_is_exact",
+        "test_item_seq_to_string_state",
+        "test_reference_graph_and_actual_c08_item_seq_to_string"
+      ],
+      "runtime_proof": "/root/C08ItemSeqToStringProof"
+    },
+    "source_item_seq_to_string_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_seq_to_string_state",
+      "godot_symbol": "source_item_seq_to_string_state_result.ops",
+      "java_source": "core/src/mindustry/type/ItemSeq.java",
+      "java_method": "ItemSeq.toString()",
+      "java_expr": "        return JsonIO.print(JsonIO.write(this));",
+      "rule": "Write leg evaluated before the print leg.",
+      "tests": [
+        "test_c08_item_seq_to_string_registration",
+        "test_all_c08_item_seq_to_string_input_evidence_is_exact",
+        "test_item_seq_to_string_state",
+        "test_reference_graph_and_actual_c08_item_seq_to_string"
+      ],
+      "runtime_proof": "/root/C08ItemSeqToStringProof"
+    },
+    "source_item_seq_to_string_state_result.result": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_seq_to_string_state",
+      "godot_symbol": "source_item_seq_to_string_state_result.result",
+      "java_source": "core/src/mindustry/type/ItemSeq.java",
+      "java_method": "ItemSeq.toString()",
+      "java_expr": "        return JsonIO.print(JsonIO.write(this));",
+      "rule": "The pretty-printed JSON string.",
+      "tests": [
+        "test_c08_item_seq_to_string_registration",
+        "test_all_c08_item_seq_to_string_input_evidence_is_exact",
+        "test_item_seq_to_string_state",
+        "test_reference_graph_and_actual_c08_item_seq_to_string"
+      ],
+      "runtime_proof": "/root/C08ItemSeqToStringProof"
+    },
+    "source_planet_stats_state_input.stat_parent": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_stats_state",
+      "godot_symbol": "source_planet_stats_state_input.stat_parent",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.stats()",
+      "java_expr": "        return statParent != null ? statParent.campaignStats : campaignStats;",
+      "rule": "Stat parent descriptor, or null for own stats.",
+      "tests": [
+        "test_c08_planet_stats_registration",
+        "test_all_c08_planet_stats_input_evidence_is_exact",
+        "test_planet_stats_state",
+        "test_reference_graph_and_actual_c08_planet_stats"
+      ],
+      "runtime_proof": "/root/C08PlanetStatsProof"
+    },
+    "source_planet_stats_state_input.parent_stats": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_stats_state",
+      "godot_symbol": "source_planet_stats_state_input.parent_stats",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.stats()",
+      "java_expr": "        return statParent != null ? statParent.campaignStats : campaignStats;",
+      "rule": "Parent campaignStats descriptor (F3 dictionary), returned by identity.",
+      "tests": [
+        "test_c08_planet_stats_registration",
+        "test_all_c08_planet_stats_input_evidence_is_exact",
+        "test_planet_stats_state",
+        "test_reference_graph_and_actual_c08_planet_stats"
+      ],
+      "runtime_proof": "/root/C08PlanetStatsProof"
+    },
+    "source_planet_stats_state_input.campaign_stats": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_stats_state",
+      "godot_symbol": "source_planet_stats_state_input.campaign_stats",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.stats()",
+      "java_expr": "        return statParent != null ? statParent.campaignStats : campaignStats;",
+      "rule": "Own campaignStats descriptor (F3 dictionary), returned by identity.",
+      "tests": [
+        "test_c08_planet_stats_registration",
+        "test_all_c08_planet_stats_input_evidence_is_exact",
+        "test_planet_stats_state",
+        "test_reference_graph_and_actual_c08_planet_stats"
+      ],
+      "runtime_proof": "/root/C08PlanetStatsProof"
+    },
+    "source_planet_stats_state_result.stats": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_stats_state",
+      "godot_symbol": "source_planet_stats_state_result.stats",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.stats()",
+      "java_expr": "        return statParent != null ? statParent.campaignStats : campaignStats;",
+      "rule": "Parent stats when statParent is present, own stats otherwise.",
+      "tests": [
+        "test_c08_planet_stats_registration",
+        "test_all_c08_planet_stats_input_evidence_is_exact",
+        "test_planet_stats_state",
+        "test_reference_graph_and_actual_c08_planet_stats"
+      ],
+      "runtime_proof": "/root/C08PlanetStatsProof"
+    },
+    "source_planet_stats_state_result.from_parent": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_stats_state",
+      "godot_symbol": "source_planet_stats_state_result.from_parent",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.stats()",
+      "java_expr": "        return statParent != null ? statParent.campaignStats : campaignStats;",
+      "rule": "True exactly when the parent leg is taken.",
+      "tests": [
+        "test_c08_planet_stats_registration",
+        "test_all_c08_planet_stats_input_evidence_is_exact",
+        "test_planet_stats_state",
+        "test_reference_graph_and_actual_c08_planet_stats"
+      ],
+      "runtime_proof": "/root/C08PlanetStatsProof"
+    },
+    "source_status_effect_trans_state_input.transitions": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_status_effect_trans_state",
+      "godot_symbol": "source_status_effect_trans_state_input.transitions",
+      "java_source": "core/src/mindustry/type/StatusEffect.java",
+      "java_method": "StatusEffect.trans(StatusEffect,TransitionHandler)",
+      "java_expr": "        transitions.put(effect, handler);",
+      "rule": "Current transitions map descriptor.",
+      "tests": [
+        "test_c08_status_effect_trans_registration",
+        "test_all_c08_status_effect_trans_input_evidence_is_exact",
+        "test_status_effect_trans_state",
+        "test_reference_graph_and_actual_c08_status_effect_trans"
+      ],
+      "runtime_proof": "/root/C08StatusEffectTransProof"
+    },
+    "source_status_effect_trans_state_input.effect": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_status_effect_trans_state",
+      "godot_symbol": "source_status_effect_trans_state_input.effect",
+      "java_source": "core/src/mindustry/type/StatusEffect.java",
+      "java_method": "StatusEffect.trans(StatusEffect,TransitionHandler)",
+      "java_expr": "        transitions.put(effect, handler);",
+      "rule": "Effect key put into transitions.",
+      "tests": [
+        "test_c08_status_effect_trans_registration",
+        "test_all_c08_status_effect_trans_input_evidence_is_exact",
+        "test_status_effect_trans_state",
+        "test_reference_graph_and_actual_c08_status_effect_trans"
+      ],
+      "runtime_proof": "/root/C08StatusEffectTransProof"
+    },
+    "source_status_effect_trans_state_input.handler": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_status_effect_trans_state",
+      "godot_symbol": "source_status_effect_trans_state_input.handler",
+      "java_source": "core/src/mindustry/type/StatusEffect.java",
+      "java_method": "StatusEffect.trans(StatusEffect,TransitionHandler)",
+      "java_expr": "        transitions.put(effect, handler);",
+      "rule": "Transition handler descriptor stored for the effect.",
+      "tests": [
+        "test_c08_status_effect_trans_registration",
+        "test_all_c08_status_effect_trans_input_evidence_is_exact",
+        "test_status_effect_trans_state",
+        "test_reference_graph_and_actual_c08_status_effect_trans"
+      ],
+      "runtime_proof": "/root/C08StatusEffectTransProof"
+    },
+    "source_status_effect_trans_state_result.transitions": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_status_effect_trans_state",
+      "godot_symbol": "source_status_effect_trans_state_result.transitions",
+      "java_source": "core/src/mindustry/type/StatusEffect.java",
+      "java_method": "StatusEffect.trans(StatusEffect,TransitionHandler)",
+      "java_expr": "        transitions.put(effect, handler);",
+      "rule": "Transitions after the put; an existing handler is overwritten.",
+      "tests": [
+        "test_c08_status_effect_trans_registration",
+        "test_all_c08_status_effect_trans_input_evidence_is_exact",
+        "test_status_effect_trans_state",
+        "test_reference_graph_and_actual_c08_status_effect_trans"
+      ],
+      "runtime_proof": "/root/C08StatusEffectTransProof"
+    },
+    "source_status_effect_trans_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_status_effect_trans_state",
+      "godot_symbol": "source_status_effect_trans_state_result.ops",
+      "java_source": "core/src/mindustry/type/StatusEffect.java",
+      "java_method": "StatusEffect.trans(StatusEffect,TransitionHandler)",
+      "java_expr": "        transitions.put(effect, handler);",
+      "rule": "The single put op.",
+      "tests": [
+        "test_c08_status_effect_trans_registration",
+        "test_all_c08_status_effect_trans_input_evidence_is_exact",
+        "test_status_effect_trans_state",
+        "test_reference_graph_and_actual_c08_status_effect_trans"
+      ],
+      "runtime_proof": "/root/C08StatusEffectTransProof"
+    },
+    "source_status_effect_trans_state_result.overwritten": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_status_effect_trans_state",
+      "godot_symbol": "source_status_effect_trans_state_result.overwritten",
+      "java_source": "core/src/mindustry/type/StatusEffect.java",
+      "java_method": "StatusEffect.trans(StatusEffect,TransitionHandler)",
+      "java_expr": "        transitions.put(effect, handler);",
+      "rule": "True when a handler already existed for the effect.",
+      "tests": [
+        "test_c08_status_effect_trans_registration",
+        "test_all_c08_status_effect_trans_input_evidence_is_exact",
+        "test_status_effect_trans_state",
+        "test_reference_graph_and_actual_c08_status_effect_trans"
+      ],
+      "runtime_proof": "/root/C08StatusEffectTransProof"
     }
   },
   "version": 1

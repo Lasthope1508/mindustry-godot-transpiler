@@ -158001,6 +158001,647 @@
       ],
       "runtime_proof": "/root/C08TypeIOReadObjectSafeFlagProof",
       "rule": "Source-backed TypeIO.readObject(Reads,boolean,ContentMapper,boolean) state from JsonIO.java."
+    },
+    "SourceContentRegistryRuntimeState.source_payload_seq_add_block_state": {
+      "status": "active",
+      "source_slice": "N2864",
+      "java_source": "core/src/mindustry/type/PayloadSeq.java",
+      "source_method": "PayloadSeq.add(UnlockableContent)",
+      "params": [
+        {
+          "name": "entries",
+          "type": "Array",
+          "schema": "source_payload_seq_add_block_state_input.entries"
+        },
+        {
+          "name": "total",
+          "type": "int",
+          "schema": "source_payload_seq_add_block_state_input.total"
+        },
+        {
+          "name": "block",
+          "type": "Variant",
+          "schema": "source_payload_seq_add_block_state_input.block"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "entries",
+        "total",
+        "ops"
+      ],
+      "tests": [
+        "test_c08_payload_seq_add_block_registration",
+        "test_all_c08_payload_seq_add_block_input_evidence_is_exact",
+        "test_payload_seq_add_block_state",
+        "test_reference_graph_and_actual_c08_payload_seq_add_block"
+      ],
+      "runtime_proof": "/root/C08PayloadSeqAddBlockProof",
+      "rule": "Source-backed PayloadSeq.add(UnlockableContent) state."
+    },
+    "SourceContentRegistryRuntimeState.source_item_sense_object_state": {
+      "status": "active",
+      "source_slice": "N2864",
+      "java_source": "core/src/mindustry/type/Item.java",
+      "source_method": "Item.senseObject(LAccess)",
+      "params": [
+        {
+          "name": "sensor",
+          "type": "String",
+          "schema": "source_item_sense_object_state_input.sensor"
+        },
+        {
+          "name": "content_name",
+          "type": "Variant",
+          "schema": "source_item_sense_object_state_input.content_name"
+        },
+        {
+          "name": "no_sensed",
+          "type": "Variant",
+          "schema": "source_item_sense_object_state_input.no_sensed"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "sense_object"
+      ],
+      "tests": [
+        "test_c08_item_sense_object_registration",
+        "test_all_c08_item_sense_object_input_evidence_is_exact",
+        "test_item_sense_object_state",
+        "test_reference_graph_and_actual_c08_item_sense_object"
+      ],
+      "runtime_proof": "/root/C08ItemSenseObjectProof",
+      "rule": "Source-backed Item.senseObject(LAccess) state."
+    },
+    "SourceContentRegistryRuntimeState.source_liquid_sense_object_state": {
+      "status": "active",
+      "source_slice": "N2864",
+      "java_source": "core/src/mindustry/type/Liquid.java",
+      "source_method": "Liquid.senseObject(LAccess)",
+      "params": [
+        {
+          "name": "sensor",
+          "type": "String",
+          "schema": "source_liquid_sense_object_state_input.sensor"
+        },
+        {
+          "name": "content_name",
+          "type": "Variant",
+          "schema": "source_liquid_sense_object_state_input.content_name"
+        },
+        {
+          "name": "no_sensed",
+          "type": "Variant",
+          "schema": "source_liquid_sense_object_state_input.no_sensed"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "sense_object"
+      ],
+      "tests": [
+        "test_c08_liquid_sense_object_registration",
+        "test_all_c08_liquid_sense_object_input_evidence_is_exact",
+        "test_liquid_sense_object_state",
+        "test_reference_graph_and_actual_c08_liquid_sense_object"
+      ],
+      "runtime_proof": "/root/C08LiquidSenseObjectProof",
+      "rule": "Source-backed Liquid.senseObject(LAccess) state."
+    },
+    "SourceUnitTypeState.source_unit_type_sense_object_state": {
+      "status": "active",
+      "source_slice": "N2864",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "source_method": "UnitType.senseObject(LAccess)",
+      "params": [
+        {
+          "name": "sensor",
+          "type": "String",
+          "schema": "source_unit_type_sense_object_state_input.sensor"
+        },
+        {
+          "name": "content_name",
+          "type": "Variant",
+          "schema": "source_unit_type_sense_object_state_input.content_name"
+        },
+        {
+          "name": "no_sensed",
+          "type": "Variant",
+          "schema": "source_unit_type_sense_object_state_input.no_sensed"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "sense_object"
+      ],
+      "tests": [
+        "test_c08_unit_type_sense_object_registration",
+        "test_all_c08_unit_type_sense_object_input_evidence_is_exact",
+        "test_unit_type_sense_object_state",
+        "test_reference_graph_and_actual_c08_unit_type_sense_object"
+      ],
+      "runtime_proof": "/root/C08UnitTypeSenseObjectProof",
+      "rule": "Source-backed UnitType.senseObject(LAccess) state."
+    },
+    "SourceContentRegistryRuntimeState.source_payload_seq_clear_state": {
+      "status": "active",
+      "source_slice": "N2864",
+      "java_source": "core/src/mindustry/type/PayloadSeq.java",
+      "source_method": "PayloadSeq.clear()",
+      "params": [
+        {
+          "name": "entries",
+          "type": "Array",
+          "schema": "source_payload_seq_clear_state_input.entries"
+        },
+        {
+          "name": "total",
+          "type": "int",
+          "schema": "source_payload_seq_clear_state_input.total"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "entries",
+        "total",
+        "ops"
+      ],
+      "tests": [
+        "test_c08_payload_seq_clear_registration",
+        "test_all_c08_payload_seq_clear_input_evidence_is_exact",
+        "test_payload_seq_clear_state",
+        "test_reference_graph_and_actual_c08_payload_seq_clear"
+      ],
+      "runtime_proof": "/root/C08PayloadSeqClearProof",
+      "rule": "Source-backed PayloadSeq.clear() state."
+    },
+    "SourceContentRegistryRuntimeState.source_payload_seq_remove_seq_state": {
+      "status": "active",
+      "source_slice": "N2864",
+      "java_source": "core/src/mindustry/type/PayloadSeq.java",
+      "source_method": "PayloadSeq.remove(Seq<PayloadStack>)",
+      "params": [
+        {
+          "name": "entries",
+          "type": "Array",
+          "schema": "source_payload_seq_remove_seq_state_input.entries"
+        },
+        {
+          "name": "total",
+          "type": "int",
+          "schema": "source_payload_seq_remove_seq_state_input.total"
+        },
+        {
+          "name": "stacks",
+          "type": "Variant",
+          "schema": "source_payload_seq_remove_seq_state_input.stacks"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "entries",
+        "total",
+        "ops",
+        "error"
+      ],
+      "tests": [
+        "test_c08_payload_seq_remove_seq_registration",
+        "test_all_c08_payload_seq_remove_seq_input_evidence_is_exact",
+        "test_payload_seq_remove_seq_state",
+        "test_reference_graph_and_actual_c08_payload_seq_remove_seq"
+      ],
+      "runtime_proof": "/root/C08PayloadSeqRemoveSeqProof",
+      "rule": "Source-backed PayloadSeq.remove(Seq<PayloadStack>) state."
+    },
+    "SourceContentRegistryRuntimeState.source_payload_seq_remove_block_state": {
+      "status": "active",
+      "source_slice": "N2864",
+      "java_source": "core/src/mindustry/type/PayloadSeq.java",
+      "source_method": "PayloadSeq.remove(UnlockableContent)",
+      "params": [
+        {
+          "name": "entries",
+          "type": "Array",
+          "schema": "source_payload_seq_remove_block_state_input.entries"
+        },
+        {
+          "name": "total",
+          "type": "int",
+          "schema": "source_payload_seq_remove_block_state_input.total"
+        },
+        {
+          "name": "block",
+          "type": "Variant",
+          "schema": "source_payload_seq_remove_block_state_input.block"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "entries",
+        "total",
+        "ops"
+      ],
+      "tests": [
+        "test_c08_payload_seq_remove_block_registration",
+        "test_all_c08_payload_seq_remove_block_input_evidence_is_exact",
+        "test_payload_seq_remove_block_state",
+        "test_reference_graph_and_actual_c08_payload_seq_remove_block"
+      ],
+      "runtime_proof": "/root/C08PayloadSeqRemoveBlockProof",
+      "rule": "Source-backed PayloadSeq.remove(UnlockableContent) state."
+    },
+    "SourceContentRegistryRuntimeState.source_payload_seq_remove_amount_state": {
+      "status": "active",
+      "source_slice": "N2864",
+      "java_source": "core/src/mindustry/type/PayloadSeq.java",
+      "source_method": "PayloadSeq.remove(UnlockableContent,int)",
+      "params": [
+        {
+          "name": "entries",
+          "type": "Array",
+          "schema": "source_payload_seq_remove_amount_state_input.entries"
+        },
+        {
+          "name": "total",
+          "type": "int",
+          "schema": "source_payload_seq_remove_amount_state_input.total"
+        },
+        {
+          "name": "block",
+          "type": "Variant",
+          "schema": "source_payload_seq_remove_amount_state_input.block"
+        },
+        {
+          "name": "amount",
+          "type": "int",
+          "schema": "source_payload_seq_remove_amount_state_input.amount"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "entries",
+        "total",
+        "ops"
+      ],
+      "tests": [
+        "test_c08_payload_seq_remove_amount_registration",
+        "test_all_c08_payload_seq_remove_amount_input_evidence_is_exact",
+        "test_payload_seq_remove_amount_state",
+        "test_reference_graph_and_actual_c08_payload_seq_remove_amount"
+      ],
+      "runtime_proof": "/root/C08PayloadSeqRemoveAmountProof",
+      "rule": "Source-backed PayloadSeq.remove(UnlockableContent,int) state."
+    },
+    "SourceContentRegistryRuntimeState.source_item_seq_to_string_state": {
+      "status": "active",
+      "source_slice": "N2864",
+      "java_source": "core/src/mindustry/type/ItemSeq.java",
+      "source_method": "ItemSeq.toString()",
+      "params": [
+        {
+          "name": "write_text",
+          "type": "String",
+          "schema": "source_item_seq_to_string_state_input.write_text"
+        },
+        {
+          "name": "pretty_text",
+          "type": "String",
+          "schema": "source_item_seq_to_string_state_input.pretty_text"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "result"
+      ],
+      "tests": [
+        "test_c08_item_seq_to_string_registration",
+        "test_all_c08_item_seq_to_string_input_evidence_is_exact",
+        "test_item_seq_to_string_state",
+        "test_reference_graph_and_actual_c08_item_seq_to_string"
+      ],
+      "runtime_proof": "/root/C08ItemSeqToStringProof",
+      "rule": "Source-backed ItemSeq.toString() state."
+    },
+    "SourceContentRegistryRuntimeState.source_planet_stats_state": {
+      "status": "active",
+      "source_slice": "N2864",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "source_method": "Planet.stats()",
+      "params": [
+        {
+          "name": "stat_parent",
+          "type": "Variant",
+          "schema": "source_planet_stats_state_input.stat_parent"
+        },
+        {
+          "name": "parent_stats",
+          "type": "Dictionary",
+          "schema": "source_planet_stats_state_input.parent_stats"
+        },
+        {
+          "name": "campaign_stats",
+          "type": "Dictionary",
+          "schema": "source_planet_stats_state_input.campaign_stats"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "stats",
+        "from_parent"
+      ],
+      "tests": [
+        "test_c08_planet_stats_registration",
+        "test_all_c08_planet_stats_input_evidence_is_exact",
+        "test_planet_stats_state",
+        "test_reference_graph_and_actual_c08_planet_stats"
+      ],
+      "runtime_proof": "/root/C08PlanetStatsProof",
+      "rule": "Source-backed Planet.stats() state."
+    },
+    "SourceContentRegistryRuntimeState.source_status_effect_trans_state": {
+      "status": "active",
+      "source_slice": "N2864",
+      "java_source": "core/src/mindustry/type/StatusEffect.java",
+      "source_method": "StatusEffect.trans(StatusEffect,TransitionHandler)",
+      "params": [
+        {
+          "name": "transitions",
+          "type": "Dictionary",
+          "schema": "source_status_effect_trans_state_input.transitions"
+        },
+        {
+          "name": "effect",
+          "type": "Variant",
+          "schema": "source_status_effect_trans_state_input.effect"
+        },
+        {
+          "name": "handler",
+          "type": "Variant",
+          "schema": "source_status_effect_trans_state_input.handler"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "transitions",
+        "ops",
+        "overwritten"
+      ],
+      "tests": [
+        "test_c08_status_effect_trans_registration",
+        "test_all_c08_status_effect_trans_input_evidence_is_exact",
+        "test_status_effect_trans_state",
+        "test_reference_graph_and_actual_c08_status_effect_trans"
+      ],
+      "runtime_proof": "/root/C08StatusEffectTransProof",
+      "rule": "Source-backed StatusEffect.trans(StatusEffect,TransitionHandler) state."
+    },
+    "SourceContentRegistryRuntimeState.source_item_sense_object_state; SourceContentRegistryRuntimeState.source_liquid_sense_object_state; SourceUnitTypeState.source_unit_type_sense_object_state; SourceContentRegistryRuntimeState.source_payload_seq_add_block_state; SourceContentRegistryRuntimeState.source_payload_seq_clear_state; SourceContentRegistryRuntimeState.source_payload_seq_remove_seq_state; SourceContentRegistryRuntimeState.source_payload_seq_remove_block_state; SourceContentRegistryRuntimeState.source_payload_seq_remove_amount_state; SourceContentRegistryRuntimeState.source_item_seq_to_string_state; SourceContentRegistryRuntimeState.source_planet_stats_state; SourceContentRegistryRuntimeState.source_status_effect_trans_state": {
+      "canonical_contract": "source_api_contracts.SourceContentRegistryRuntimeState.source_item_sense_object_state; SourceContentRegistryRuntimeState.source_liquid_sense_object_state; SourceUnitTypeState.source_unit_type_sense_object_state; SourceContentRegistryRuntimeState.source_payload_seq_add_block_state; SourceContentRegistryRuntimeState.source_payload_seq_clear_state; SourceContentRegistryRuntimeState.source_payload_seq_remove_seq_state; SourceContentRegistryRuntimeState.source_payload_seq_remove_block_state; SourceContentRegistryRuntimeState.source_payload_seq_remove_amount_state; SourceContentRegistryRuntimeState.source_item_seq_to_string_state; SourceContentRegistryRuntimeState.source_planet_stats_state; SourceContentRegistryRuntimeState.source_status_effect_trans_state",
+      "status": "active",
+      "source_slice": "N2864",
+      "java_source": "core/src/mindustry/type/Item.java; core/src/mindustry/type/Liquid.java; core/src/mindustry/type/UnitType.java; core/src/mindustry/type/PayloadSeq.java; core/src/mindustry/type/ItemSeq.java; core/src/mindustry/type/Planet.java; core/src/mindustry/type/StatusEffect.java",
+      "source_method": "Item.senseObject(LAccess); Liquid.senseObject(LAccess); UnitType.senseObject(LAccess); PayloadSeq.add(UnlockableContent); PayloadSeq.clear(); PayloadSeq.remove(Seq<PayloadStack>); PayloadSeq.remove(UnlockableContent); PayloadSeq.remove(UnlockableContent,int); ItemSeq.toString(); Planet.stats(); StatusEffect.trans(StatusEffect,TransitionHandler)",
+      "params": [
+        {
+          "name": "sensor",
+          "type": "String",
+          "schema": "source_item_sense_object_state_input.sensor"
+        },
+        {
+          "name": "content_name",
+          "type": "Variant",
+          "schema": "source_item_sense_object_state_input.content_name"
+        },
+        {
+          "name": "no_sensed",
+          "type": "Variant",
+          "schema": "source_item_sense_object_state_input.no_sensed"
+        },
+        {
+          "name": "sensor",
+          "type": "String",
+          "schema": "source_liquid_sense_object_state_input.sensor"
+        },
+        {
+          "name": "content_name",
+          "type": "Variant",
+          "schema": "source_liquid_sense_object_state_input.content_name"
+        },
+        {
+          "name": "no_sensed",
+          "type": "Variant",
+          "schema": "source_liquid_sense_object_state_input.no_sensed"
+        },
+        {
+          "name": "sensor",
+          "type": "String",
+          "schema": "source_unit_type_sense_object_state_input.sensor"
+        },
+        {
+          "name": "content_name",
+          "type": "Variant",
+          "schema": "source_unit_type_sense_object_state_input.content_name"
+        },
+        {
+          "name": "no_sensed",
+          "type": "Variant",
+          "schema": "source_unit_type_sense_object_state_input.no_sensed"
+        },
+        {
+          "name": "entries",
+          "type": "Array",
+          "schema": "source_payload_seq_add_block_state_input.entries"
+        },
+        {
+          "name": "total",
+          "type": "int",
+          "schema": "source_payload_seq_add_block_state_input.total"
+        },
+        {
+          "name": "block",
+          "type": "Variant",
+          "schema": "source_payload_seq_add_block_state_input.block"
+        },
+        {
+          "name": "entries",
+          "type": "Array",
+          "schema": "source_payload_seq_clear_state_input.entries"
+        },
+        {
+          "name": "total",
+          "type": "int",
+          "schema": "source_payload_seq_clear_state_input.total"
+        },
+        {
+          "name": "entries",
+          "type": "Array",
+          "schema": "source_payload_seq_remove_seq_state_input.entries"
+        },
+        {
+          "name": "total",
+          "type": "int",
+          "schema": "source_payload_seq_remove_seq_state_input.total"
+        },
+        {
+          "name": "stacks",
+          "type": "Variant",
+          "schema": "source_payload_seq_remove_seq_state_input.stacks"
+        },
+        {
+          "name": "entries",
+          "type": "Array",
+          "schema": "source_payload_seq_remove_block_state_input.entries"
+        },
+        {
+          "name": "total",
+          "type": "int",
+          "schema": "source_payload_seq_remove_block_state_input.total"
+        },
+        {
+          "name": "block",
+          "type": "Variant",
+          "schema": "source_payload_seq_remove_block_state_input.block"
+        },
+        {
+          "name": "entries",
+          "type": "Array",
+          "schema": "source_payload_seq_remove_amount_state_input.entries"
+        },
+        {
+          "name": "total",
+          "type": "int",
+          "schema": "source_payload_seq_remove_amount_state_input.total"
+        },
+        {
+          "name": "block",
+          "type": "Variant",
+          "schema": "source_payload_seq_remove_amount_state_input.block"
+        },
+        {
+          "name": "amount",
+          "type": "int",
+          "schema": "source_payload_seq_remove_amount_state_input.amount"
+        },
+        {
+          "name": "write_text",
+          "type": "String",
+          "schema": "source_item_seq_to_string_state_input.write_text"
+        },
+        {
+          "name": "pretty_text",
+          "type": "String",
+          "schema": "source_item_seq_to_string_state_input.pretty_text"
+        },
+        {
+          "name": "stat_parent",
+          "type": "Variant",
+          "schema": "source_planet_stats_state_input.stat_parent"
+        },
+        {
+          "name": "parent_stats",
+          "type": "Dictionary",
+          "schema": "source_planet_stats_state_input.parent_stats"
+        },
+        {
+          "name": "campaign_stats",
+          "type": "Dictionary",
+          "schema": "source_planet_stats_state_input.campaign_stats"
+        },
+        {
+          "name": "transitions",
+          "type": "Dictionary",
+          "schema": "source_status_effect_trans_state_input.transitions"
+        },
+        {
+          "name": "effect",
+          "type": "Variant",
+          "schema": "source_status_effect_trans_state_input.effect"
+        },
+        {
+          "name": "handler",
+          "type": "Variant",
+          "schema": "source_status_effect_trans_state_input.handler"
+        }
+      ],
+      "return_keys": [
+        "sense_object",
+        "sense_object",
+        "sense_object",
+        "entries",
+        "total",
+        "ops",
+        "entries",
+        "total",
+        "ops",
+        "entries",
+        "total",
+        "ops",
+        "error",
+        "entries",
+        "total",
+        "ops",
+        "entries",
+        "total",
+        "ops",
+        "ops",
+        "result",
+        "stats",
+        "from_parent",
+        "transitions",
+        "ops",
+        "overwritten"
+      ],
+      "tests": [
+        "test_c08_item_sense_object_registration",
+        "test_all_c08_item_sense_object_input_evidence_is_exact",
+        "test_item_sense_object_state",
+        "test_reference_graph_and_actual_c08_item_sense_object",
+        "test_c08_liquid_sense_object_registration",
+        "test_all_c08_liquid_sense_object_input_evidence_is_exact",
+        "test_liquid_sense_object_state",
+        "test_reference_graph_and_actual_c08_liquid_sense_object",
+        "test_c08_unit_type_sense_object_registration",
+        "test_all_c08_unit_type_sense_object_input_evidence_is_exact",
+        "test_unit_type_sense_object_state",
+        "test_reference_graph_and_actual_c08_unit_type_sense_object",
+        "test_c08_payload_seq_add_block_registration",
+        "test_all_c08_payload_seq_add_block_input_evidence_is_exact",
+        "test_payload_seq_add_block_state",
+        "test_reference_graph_and_actual_c08_payload_seq_add_block",
+        "test_c08_payload_seq_clear_registration",
+        "test_all_c08_payload_seq_clear_input_evidence_is_exact",
+        "test_payload_seq_clear_state",
+        "test_reference_graph_and_actual_c08_payload_seq_clear",
+        "test_c08_payload_seq_remove_seq_registration",
+        "test_all_c08_payload_seq_remove_seq_input_evidence_is_exact",
+        "test_payload_seq_remove_seq_state",
+        "test_reference_graph_and_actual_c08_payload_seq_remove_seq",
+        "test_c08_payload_seq_remove_block_registration",
+        "test_all_c08_payload_seq_remove_block_input_evidence_is_exact",
+        "test_payload_seq_remove_block_state",
+        "test_reference_graph_and_actual_c08_payload_seq_remove_block",
+        "test_c08_payload_seq_remove_amount_registration",
+        "test_all_c08_payload_seq_remove_amount_input_evidence_is_exact",
+        "test_payload_seq_remove_amount_state",
+        "test_reference_graph_and_actual_c08_payload_seq_remove_amount",
+        "test_c08_item_seq_to_string_registration",
+        "test_all_c08_item_seq_to_string_input_evidence_is_exact",
+        "test_item_seq_to_string_state",
+        "test_reference_graph_and_actual_c08_item_seq_to_string",
+        "test_c08_planet_stats_registration",
+        "test_all_c08_planet_stats_input_evidence_is_exact",
+        "test_planet_stats_state",
+        "test_reference_graph_and_actual_c08_planet_stats",
+        "test_c08_status_effect_trans_registration",
+        "test_all_c08_status_effect_trans_input_evidence_is_exact",
+        "test_status_effect_trans_state",
+        "test_reference_graph_and_actual_c08_status_effect_trans"
+      ],
+      "runtime_proof": "/root/C08ItemSenseObjectProof; /root/C08LiquidSenseObjectProof; /root/C08UnitTypeSenseObjectProof; /root/C08PayloadSeqAddBlockProof; /root/C08PayloadSeqClearProof; /root/C08PayloadSeqRemoveSeqProof; /root/C08PayloadSeqRemoveBlockProof; /root/C08PayloadSeqRemoveAmountProof; /root/C08ItemSeqToStringProof; /root/C08PlanetStatsProof; /root/C08StatusEffectTransProof",
+      "rule": "Source-backed N2864 bundled descriptor state.",
+      "return_type": "Dictionary"
     }
   },
   "policy": {

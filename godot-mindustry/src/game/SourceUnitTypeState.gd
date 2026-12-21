@@ -898,6 +898,13 @@ static func source_unit_type_sense_state(sensor: String, health: float, armor: f
 		_:
 			return {"sense": NAN}
 
+# UnitType.senseObject(LAccess) (N2864, UnitType.java:1448-1451): twin-register
+# via original owner N1365 (approved 2026-12-21); the name
+# sensor returns the name field, every other sensor the
+# noSensed sentinel by identity.
+static func source_unit_type_sense_object_state(sensor: String, content_name: Variant, no_sensed: Variant) -> Dictionary:
+	return {"sense_object": content_name if sensor == "name" else no_sensed}
+
 # UnitType.setEnginesMirror(UnitEngine...) (N2687,
 # UnitType.java:1459-1469): appends each base engine
 # as-is, then its copy with x negated and rotation

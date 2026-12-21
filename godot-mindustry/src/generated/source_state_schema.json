@@ -397510,6 +397510,784 @@
       },
       "runtime_proof": "/root/C08TypeIOReadObjectSafeFlagProof",
       "rule": "Source-backed TypeIO.readObject(Reads,boolean,ContentMapper,boolean) state from JsonIO.java."
+    },
+    "source_payload_seq_add_block_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_payload_seq_add_block_state",
+      "source_slice": "N2864",
+      "keys": {
+        "entries": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/PayloadSeq.java",
+          "java_expr": "    public void add(UnlockableContent block){",
+          "rule": "Payload entries in map order as content/amount dicts.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_payload_seq_add_block_state"
+          ]
+        },
+        "total": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/PayloadSeq.java",
+          "java_expr": "        add(block, 1);",
+          "rule": "Current total before the add leg.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_payload_seq_add_block_state"
+          ]
+        },
+        "block": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/PayloadSeq.java",
+          "java_expr": "        add(block, 1);",
+          "rule": "Content to add; null is a no-op in the add callee leg.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_payload_seq_add_block_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PayloadSeqAddBlockProof",
+      "rule": "Source-backed PayloadSeq.add(UnlockableContent) state."
+    },
+    "source_payload_seq_add_block_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_payload_seq_add_block_state",
+      "source_slice": "N2864",
+      "keys": {
+        "entries": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/PayloadSeq.java",
+          "java_expr": "        add(block, 1);",
+          "rule": "Entries after the add(block, 1) leg.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_payload_seq_add_block_state"
+          ]
+        },
+        "total": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/PayloadSeq.java",
+          "java_expr": "        add(block, 1);",
+          "rule": "Total after the add leg.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_payload_seq_add_block_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/PayloadSeq.java",
+          "java_expr": "        add(block, 1);",
+          "rule": "The single add delegate op with amount 1.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_payload_seq_add_block_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PayloadSeqAddBlockProof",
+      "rule": "Source-backed PayloadSeq.add(UnlockableContent) state."
+    },
+    "source_item_sense_object_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_item_sense_object_state",
+      "source_slice": "N2864",
+      "keys": {
+        "sensor": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Item.java",
+          "java_expr": "    public Object senseObject(LAccess sensor){",
+          "rule": "Sensor enum name; only name is handled.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_item_sense_object_state"
+          ]
+        },
+        "content_name": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Item.java",
+          "java_expr": "        if(sensor == LAccess.name) return name;",
+          "rule": "The name field returned for the name sensor.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_item_sense_object_state"
+          ]
+        },
+        "no_sensed": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Item.java",
+          "java_expr": "        return noSensed;",
+          "rule": "The noSensed sentinel returned for every other sensor.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_item_sense_object_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ItemSenseObjectProof",
+      "rule": "Source-backed Item.senseObject(LAccess) state."
+    },
+    "source_item_sense_object_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_item_sense_object_state",
+      "source_slice": "N2864",
+      "keys": {
+        "sense_object": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Item.java",
+          "java_expr": "        if(sensor == LAccess.name) return name;",
+          "rule": "content_name for the name sensor, the no_sensed sentinel otherwise.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_item_sense_object_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ItemSenseObjectProof",
+      "rule": "Source-backed Item.senseObject(LAccess) state."
+    },
+    "source_liquid_sense_object_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_liquid_sense_object_state",
+      "source_slice": "N2864",
+      "keys": {
+        "sensor": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Liquid.java",
+          "java_expr": "    public Object senseObject(LAccess sensor){",
+          "rule": "Sensor enum name; only name is handled.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_liquid_sense_object_state"
+          ]
+        },
+        "content_name": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Liquid.java",
+          "java_expr": "        if(sensor == LAccess.name) return name;",
+          "rule": "The name field returned for the name sensor.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_liquid_sense_object_state"
+          ]
+        },
+        "no_sensed": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Liquid.java",
+          "java_expr": "        return noSensed;",
+          "rule": "The noSensed sentinel returned for every other sensor.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_liquid_sense_object_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08LiquidSenseObjectProof",
+      "rule": "Source-backed Liquid.senseObject(LAccess) state."
+    },
+    "source_liquid_sense_object_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_liquid_sense_object_state",
+      "source_slice": "N2864",
+      "keys": {
+        "sense_object": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Liquid.java",
+          "java_expr": "        if(sensor == LAccess.name) return name;",
+          "rule": "content_name for the name sensor, the no_sensed sentinel otherwise.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_liquid_sense_object_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08LiquidSenseObjectProof",
+      "rule": "Source-backed Liquid.senseObject(LAccess) state."
+    },
+    "source_unit_type_sense_object_state_input": {
+      "status": "active",
+      "owner": "SourceUnitTypeState.source_unit_type_sense_object_state",
+      "source_slice": "N2864",
+      "keys": {
+        "sensor": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "    public Object senseObject(LAccess sensor){",
+          "rule": "Sensor enum name; only name is handled.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_sense_object_state"
+          ]
+        },
+        "content_name": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        if(sensor == LAccess.name) return name;",
+          "rule": "The name field returned for the name sensor.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_sense_object_state"
+          ]
+        },
+        "no_sensed": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        return noSensed;",
+          "rule": "The noSensed sentinel returned for every other sensor.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_sense_object_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UnitTypeSenseObjectProof",
+      "rule": "Source-backed UnitType.senseObject(LAccess) state."
+    },
+    "source_unit_type_sense_object_state_result": {
+      "status": "active",
+      "owner": "SourceUnitTypeState.source_unit_type_sense_object_state",
+      "source_slice": "N2864",
+      "keys": {
+        "sense_object": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        if(sensor == LAccess.name) return name;",
+          "rule": "content_name for the name sensor, the no_sensed sentinel otherwise.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_sense_object_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UnitTypeSenseObjectProof",
+      "rule": "Source-backed UnitType.senseObject(LAccess) state."
+    },
+    "source_payload_seq_clear_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_payload_seq_clear_state",
+      "source_slice": "N2864",
+      "keys": {
+        "entries": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/PayloadSeq.java",
+          "java_expr": "    public void clear(){",
+          "rule": "Payload entries before clearing.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_payload_seq_clear_state"
+          ]
+        },
+        "total": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/PayloadSeq.java",
+          "java_expr": "        total = 0;",
+          "rule": "Total before clearing; reset to 0.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_payload_seq_clear_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PayloadSeqClearProof",
+      "rule": "Source-backed PayloadSeq.clear() state."
+    },
+    "source_payload_seq_clear_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_payload_seq_clear_state",
+      "source_slice": "N2864",
+      "keys": {
+        "entries": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/PayloadSeq.java",
+          "java_expr": "        payloads.clear();",
+          "rule": "Empty entries after clear.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_payload_seq_clear_state"
+          ]
+        },
+        "total": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/PayloadSeq.java",
+          "java_expr": "        total = 0;",
+          "rule": "Total reset to exactly 0.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_payload_seq_clear_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/PayloadSeq.java",
+          "java_expr": "        payloads.clear();",
+          "rule": "The clear op.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_payload_seq_clear_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PayloadSeqClearProof",
+      "rule": "Source-backed PayloadSeq.clear() state."
+    },
+    "source_payload_seq_remove_seq_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_payload_seq_remove_seq_state",
+      "source_slice": "N2864",
+      "keys": {
+        "entries": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/PayloadSeq.java",
+          "java_expr": "    public void remove(Seq<PayloadStack> stacks){",
+          "rule": "Payload entries in map order.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_payload_seq_remove_seq_state"
+          ]
+        },
+        "total": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/PayloadSeq.java",
+          "java_expr": "        stacks.each(b -> remove(b.item, b.amount));",
+          "rule": "Current total.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_payload_seq_remove_seq_state"
+          ]
+        },
+        "stacks": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/PayloadSeq.java",
+          "java_expr": "        stacks.each(b -> remove(b.item, b.amount));",
+          "rule": "Stack dicts in Seq order; null throws at stacks.each.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_payload_seq_remove_seq_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PayloadSeqRemoveSeqProof",
+      "rule": "Source-backed PayloadSeq.remove(Seq<PayloadStack>) state."
+    },
+    "source_payload_seq_remove_seq_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_payload_seq_remove_seq_state",
+      "source_slice": "N2864",
+      "keys": {
+        "entries": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/PayloadSeq.java",
+          "java_expr": "        stacks.each(b -> remove(b.item, b.amount));",
+          "rule": "Entries after each remove leg in order.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_payload_seq_remove_seq_state"
+          ]
+        },
+        "total": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/PayloadSeq.java",
+          "java_expr": "        stacks.each(b -> remove(b.item, b.amount));",
+          "rule": "Total after all remove legs.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_payload_seq_remove_seq_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/PayloadSeq.java",
+          "java_expr": "        stacks.each(b -> remove(b.item, b.amount));",
+          "rule": "One remove op per stack, in Seq order.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_payload_seq_remove_seq_state"
+          ]
+        },
+        "error": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/PayloadSeq.java",
+          "java_expr": "        stacks.each(b -> remove(b.item, b.amount));",
+          "rule": "Empty, or NullPointerException for null stacks.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_payload_seq_remove_seq_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PayloadSeqRemoveSeqProof",
+      "rule": "Source-backed PayloadSeq.remove(Seq<PayloadStack>) state."
+    },
+    "source_payload_seq_remove_block_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_payload_seq_remove_block_state",
+      "source_slice": "N2864",
+      "keys": {
+        "entries": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/PayloadSeq.java",
+          "java_expr": "    public void remove(UnlockableContent block){",
+          "rule": "Payload entries in map order.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_payload_seq_remove_block_state"
+          ]
+        },
+        "total": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/PayloadSeq.java",
+          "java_expr": "        add(block, -1);",
+          "rule": "Current total.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_payload_seq_remove_block_state"
+          ]
+        },
+        "block": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/PayloadSeq.java",
+          "java_expr": "        add(block, -1);",
+          "rule": "Content to remove one of; null is a no-op in the add leg.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_payload_seq_remove_block_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PayloadSeqRemoveBlockProof",
+      "rule": "Source-backed PayloadSeq.remove(UnlockableContent) state."
+    },
+    "source_payload_seq_remove_block_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_payload_seq_remove_block_state",
+      "source_slice": "N2864",
+      "keys": {
+        "entries": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/PayloadSeq.java",
+          "java_expr": "        add(block, -1);",
+          "rule": "Entries after the add(block, -1) leg; zero/negative entries stay.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_payload_seq_remove_block_state"
+          ]
+        },
+        "total": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/PayloadSeq.java",
+          "java_expr": "        add(block, -1);",
+          "rule": "Total after the leg, may go negative.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_payload_seq_remove_block_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/PayloadSeq.java",
+          "java_expr": "        add(block, -1);",
+          "rule": "The single add delegate op with amount -1.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_payload_seq_remove_block_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PayloadSeqRemoveBlockProof",
+      "rule": "Source-backed PayloadSeq.remove(UnlockableContent) state."
+    },
+    "source_payload_seq_remove_amount_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_payload_seq_remove_amount_state",
+      "source_slice": "N2864",
+      "keys": {
+        "entries": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/PayloadSeq.java",
+          "java_expr": "    public void remove(UnlockableContent block, int amount){",
+          "rule": "Payload entries in map order.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_payload_seq_remove_amount_state"
+          ]
+        },
+        "total": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/PayloadSeq.java",
+          "java_expr": "        add(block, -amount);",
+          "rule": "Current total.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_payload_seq_remove_amount_state"
+          ]
+        },
+        "block": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/PayloadSeq.java",
+          "java_expr": "        add(block, -amount);",
+          "rule": "Content to remove; null is a no-op in the add leg.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_payload_seq_remove_amount_state"
+          ]
+        },
+        "amount": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/PayloadSeq.java",
+          "java_expr": "        add(block, -amount);",
+          "rule": "Amount negated with Java int wraparound before the add leg.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_payload_seq_remove_amount_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PayloadSeqRemoveAmountProof",
+      "rule": "Source-backed PayloadSeq.remove(UnlockableContent,int) state."
+    },
+    "source_payload_seq_remove_amount_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_payload_seq_remove_amount_state",
+      "source_slice": "N2864",
+      "keys": {
+        "entries": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/PayloadSeq.java",
+          "java_expr": "        add(block, -amount);",
+          "rule": "Entries after the add(block, -amount) leg.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_payload_seq_remove_amount_state"
+          ]
+        },
+        "total": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/PayloadSeq.java",
+          "java_expr": "        add(block, -amount);",
+          "rule": "Total after the leg.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_payload_seq_remove_amount_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/PayloadSeq.java",
+          "java_expr": "        add(block, -amount);",
+          "rule": "The single add delegate op with the negated amount.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_payload_seq_remove_amount_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PayloadSeqRemoveAmountProof",
+      "rule": "Source-backed PayloadSeq.remove(UnlockableContent,int) state."
+    },
+    "source_item_seq_to_string_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_item_seq_to_string_state",
+      "source_slice": "N2864",
+      "keys": {
+        "write_text": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/ItemSeq.java",
+          "java_expr": "        return JsonIO.print(JsonIO.write(this));",
+          "rule": "Precomputed JsonIO.write(this) JSON text (F2 callee result).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_item_seq_to_string_state"
+          ]
+        },
+        "pretty_text": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/ItemSeq.java",
+          "java_expr": "        return JsonIO.print(JsonIO.write(this));",
+          "rule": "Precomputed JsonIO.print(write_text) result (F2 callee result).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_item_seq_to_string_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ItemSeqToStringProof",
+      "rule": "Source-backed ItemSeq.toString() state."
+    },
+    "source_item_seq_to_string_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_item_seq_to_string_state",
+      "source_slice": "N2864",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/ItemSeq.java",
+          "java_expr": "        return JsonIO.print(JsonIO.write(this));",
+          "rule": "Write leg evaluated before the print leg.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_item_seq_to_string_state"
+          ]
+        },
+        "result": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/ItemSeq.java",
+          "java_expr": "        return JsonIO.print(JsonIO.write(this));",
+          "rule": "The pretty-printed JSON string.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_item_seq_to_string_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ItemSeqToStringProof",
+      "rule": "Source-backed ItemSeq.toString() state."
+    },
+    "source_planet_stats_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_planet_stats_state",
+      "source_slice": "N2864",
+      "keys": {
+        "stat_parent": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        return statParent != null ? statParent.campaignStats : campaignStats;",
+          "rule": "Stat parent descriptor, or null for own stats.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_stats_state"
+          ]
+        },
+        "parent_stats": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        return statParent != null ? statParent.campaignStats : campaignStats;",
+          "rule": "Parent campaignStats descriptor (F3 dictionary), returned by identity.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_stats_state"
+          ]
+        },
+        "campaign_stats": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        return statParent != null ? statParent.campaignStats : campaignStats;",
+          "rule": "Own campaignStats descriptor (F3 dictionary), returned by identity.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_stats_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PlanetStatsProof",
+      "rule": "Source-backed Planet.stats() state."
+    },
+    "source_planet_stats_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_planet_stats_state",
+      "source_slice": "N2864",
+      "keys": {
+        "stats": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        return statParent != null ? statParent.campaignStats : campaignStats;",
+          "rule": "Parent stats when statParent is present, own stats otherwise.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_stats_state"
+          ]
+        },
+        "from_parent": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        return statParent != null ? statParent.campaignStats : campaignStats;",
+          "rule": "True exactly when the parent leg is taken.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_stats_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PlanetStatsProof",
+      "rule": "Source-backed Planet.stats() state."
+    },
+    "source_status_effect_trans_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_status_effect_trans_state",
+      "source_slice": "N2864",
+      "keys": {
+        "transitions": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/StatusEffect.java",
+          "java_expr": "        transitions.put(effect, handler);",
+          "rule": "Current transitions map descriptor.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_status_effect_trans_state"
+          ]
+        },
+        "effect": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/StatusEffect.java",
+          "java_expr": "        transitions.put(effect, handler);",
+          "rule": "Effect key put into transitions.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_status_effect_trans_state"
+          ]
+        },
+        "handler": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/StatusEffect.java",
+          "java_expr": "        transitions.put(effect, handler);",
+          "rule": "Transition handler descriptor stored for the effect.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_status_effect_trans_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08StatusEffectTransProof",
+      "rule": "Source-backed StatusEffect.trans(StatusEffect,TransitionHandler) state."
+    },
+    "source_status_effect_trans_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_status_effect_trans_state",
+      "source_slice": "N2864",
+      "keys": {
+        "transitions": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/StatusEffect.java",
+          "java_expr": "        transitions.put(effect, handler);",
+          "rule": "Transitions after the put; an existing handler is overwritten.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_status_effect_trans_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/StatusEffect.java",
+          "java_expr": "        transitions.put(effect, handler);",
+          "rule": "The single put op.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_status_effect_trans_state"
+          ]
+        },
+        "overwritten": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/StatusEffect.java",
+          "java_expr": "        transitions.put(effect, handler);",
+          "rule": "True when a handler already existed for the effect.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_status_effect_trans_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08StatusEffectTransProof",
+      "rule": "Source-backed StatusEffect.trans(StatusEffect,TransitionHandler) state."
     }
   },
   "version": 1
