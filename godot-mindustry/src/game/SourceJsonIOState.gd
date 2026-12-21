@@ -181,6 +181,13 @@ static func source_json_io_serializer_liquid_write_state(object_present: bool, o
 		return {"ops": [], "written": null, "error": "NullPointerException", "completed": false}
 	return {"ops": [["write_value", object_name]], "written": object_name, "error": "", "completed": true}
 
+# JsonIO.read(Json,JsonValue,Class) [json_io_serializer_liquid_read] -- stem json_io_serializer_liquid_read.
+static func source_json_io_serializer_liquid_read_state(as_string: Variant, lookup_result: Variant, water_result: Variant, type: Variant) -> Dictionary:
+	if as_string == null:
+		return {"ops": [["as_string"]], "result": water_result, "completed": true, "lookup_evaluated": false, "as_string_calls": 1}
+	var result: Variant = water_result if lookup_result == null else lookup_result
+	return {"ops": [["as_string"], ["as_string"], ["get_by_name", "liquid", as_string]], "result": result, "completed": true, "lookup_evaluated": true, "as_string_calls": 2}
+
 # JsonIO.write(Json,Attribute,Class) [json_io_serializer_attribute_write] -- stem json_io_serializer_attribute_write.
 static func source_json_io_serializer_attribute_write_state(object_present: bool, object_name: Variant, known_type: Variant) -> Dictionary:
 	if not object_present:
@@ -196,6 +203,13 @@ static func source_json_io_serializer_item_write_state(object_present: bool, obj
 	if not object_present:
 		return {"ops": [], "written": null, "error": "NullPointerException", "completed": false}
 	return {"ops": [["write_value", object_name]], "written": object_name, "error": "", "completed": true}
+
+# JsonIO.read(Json,JsonValue,Class) [json_io_serializer_item_read] -- stem json_io_serializer_item_read.
+static func source_json_io_serializer_item_read_state(as_string: Variant, lookup_result: Variant, copper_result: Variant, type: Variant) -> Dictionary:
+	if as_string == null:
+		return {"ops": [["as_string"]], "result": copper_result, "completed": true, "lookup_evaluated": false, "as_string_calls": 1}
+	var result: Variant = copper_result if lookup_result == null else lookup_result
+	return {"ops": [["as_string"], ["as_string"], ["get_by_name", "item", as_string]], "result": result, "completed": true, "lookup_evaluated": true, "as_string_calls": 2}
 
 # JsonIO serializer anon family A3 (N2863, C8-42 SLOT-A3, frame F2):
 # Team id write/read, name writes, Weather read, ItemStack read order,
@@ -217,11 +231,29 @@ static func source_json_io_serializer_block_write_state(object_present: bool, ob
 		return {"ops": [], "written": null, "error": "NullPointerException", "completed": false}
 	return {"ops": [["write_value", object_name]], "written": object_name, "error": "", "completed": true}
 
+# JsonIO.read(Json,JsonValue,Class) [json_io_serializer_block_read] -- stem json_io_serializer_block_read.
+static func source_json_io_serializer_block_read_state(as_string: Variant, lookup_result: Variant, fallback_result: Variant, fallback_lookup_result: Variant, air_result: Variant, type: Variant) -> Dictionary:
+	var ops: Array = [["as_string"], ["get_by_name", "block", as_string]]
+	if lookup_result != null:
+		return {"ops": ops, "result": lookup_result, "completed": true, "fallback_evaluated": false, "as_string_calls": 1}
+	ops.append(["as_string"])
+	ops.append(["fallback_get", as_string, ""])
+	ops.append(["get_by_name", "block", fallback_result])
+	var result: Variant = air_result if fallback_lookup_result == null else fallback_lookup_result
+	return {"ops": ops, "result": result, "completed": true, "fallback_evaluated": true, "as_string_calls": 2}
+
 # JsonIO.write(Json,Planet,Class) [json_io_serializer_planet_write] -- stem json_io_serializer_planet_write.
 static func source_json_io_serializer_planet_write_state(object_present: bool, object_name: Variant, known_type: Variant) -> Dictionary:
 	if not object_present:
 		return {"ops": [], "written": null, "error": "NullPointerException", "completed": false}
 	return {"ops": [["write_value", object_name]], "written": object_name, "error": "", "completed": true}
+
+# JsonIO.read(Json,JsonValue,Class) [json_io_serializer_planet_read] -- stem json_io_serializer_planet_read.
+static func source_json_io_serializer_planet_read_state(as_string: Variant, lookup_result: Variant, serpulo_result: Variant, type: Variant) -> Dictionary:
+	if as_string == null:
+		return {"ops": [["as_string"]], "result": null, "completed": true, "lookup_evaluated": false, "as_string_calls": 1}
+	var result: Variant = serpulo_result if lookup_result == null else lookup_result
+	return {"ops": [["as_string"], ["as_string"], ["get_by_name", "planet", as_string]], "result": result, "completed": true, "lookup_evaluated": true, "as_string_calls": 2}
 
 # JsonIO.write(Json,Weather,Class) [json_io_serializer_weather_write] -- stem json_io_serializer_weather_write.
 static func source_json_io_serializer_weather_write_state(object_present: bool, object_name: Variant, known_type: Variant) -> Dictionary:
@@ -239,6 +271,13 @@ static func source_json_io_serializer_unit_type_write_state(object_present: bool
 		return {"ops": [], "written": null, "error": "NullPointerException", "completed": false}
 	return {"ops": [["write_value", object_name]], "written": object_name, "error": "", "completed": true}
 
+# JsonIO.read(Json,JsonValue,Class) [json_io_serializer_unit_type_read] -- stem json_io_serializer_unit_type_read.
+static func source_json_io_serializer_unit_type_read_state(as_string: Variant, lookup_result: Variant, dagger_result: Variant, type: Variant) -> Dictionary:
+	if as_string == null:
+		return {"ops": [["as_string"]], "result": dagger_result, "completed": true, "lookup_evaluated": false, "as_string_calls": 1}
+	var result: Variant = dagger_result if lookup_result == null else lookup_result
+	return {"ops": [["as_string"], ["as_string"], ["get_by_name", "unit", as_string]], "result": result, "completed": true, "lookup_evaluated": true, "as_string_calls": 2}
+
 # JsonIO.read(Json,JsonValue,Class) [json_io_serializer_item_stack_read] -- stem json_io_serializer_item_stack_read.
 static func source_json_io_serializer_item_stack_read_state(item_result: Variant, amount: int, type: Variant) -> Dictionary:
 	return {"ops": [["get_serializer", "Item"], ["serializer_read", "item"], ["get_int", "amount"], ["new_item_stack", item_result, amount]], "result": {"type": "ItemStack", "item": item_result, "amount": amount}, "completed": true}
@@ -247,6 +286,13 @@ static func source_json_io_serializer_item_stack_read_state(item_result: Variant
 static func source_json_io_serializer_unlockable_content_write_state(object_present: bool, object_name: Variant, known_type: Variant) -> Dictionary:
 	var written: Variant = object_name if object_present else null
 	return {"ops": [["write_value", written]], "written": written, "error": "", "completed": true}
+
+# JsonIO.read(Json,JsonValue,Class) [json_io_serializer_unlockable_content_read] -- stem json_io_serializer_unlockable_content_read.
+static func source_json_io_serializer_unlockable_content_read_state(is_null: bool, as_string: Variant, by_name_result: Variant, by_name_is_unlockable: bool, type: Variant) -> Dictionary:
+	if is_null:
+		return {"ops": [], "result": null, "completed": true, "as_string_evaluated": false, "by_name_evaluated": false}
+	var result: Variant = by_name_result if by_name_is_unlockable else null
+	return {"ops": [["as_string"], ["by_name", as_string]], "result": result, "completed": true, "as_string_evaluated": true, "by_name_evaluated": true}
 
 # JsonIO.CustomJson.fromJson(Class<T>,String) -- stem json_io_custom_json_from_json.
 static func source_json_io_custom_json_from_json_state(type: String, json_text: Variant, parsed: Variant) -> Dictionary:

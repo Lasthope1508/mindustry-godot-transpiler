@@ -400572,6 +400572,684 @@
       },
       "runtime_proof": "/root/C08JsonIOSerializerSectorReadProof",
       "rule": "Source-backed JsonIO.read(Json,JsonValue,Class) [json_io_serializer_sector_read] state from JsonIO.java."
+    },
+    "source_json_io_serializer_liquid_read_state_input": {
+      "status": "active",
+      "owner": "SourceJsonIOState.source_json_io_serializer_liquid_read_state",
+      "source_slice": "N2869",
+      "keys": {
+        "as_string": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                if(jsonData.asString() == null) return Liquids.water;",
+          "rule": "asString result; null returns water without lookup.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_liquid_read_state"
+          ]
+        },
+        "lookup_result": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                Liquid i = Vars.content.getByName(ContentType.liquid, jsonData.asString());",
+          "rule": "getByName liquid result; null falls back to water.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_liquid_read_state"
+          ]
+        },
+        "water_result": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                if(jsonData.asString() == null) return Liquids.water;",
+          "rule": "Liquids.water descriptor.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_liquid_read_state"
+          ]
+        },
+        "type": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "            public Liquid read(Json json, JsonValue jsonData, Class type){",
+          "rule": "type unused.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_liquid_read_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08JsonIOSerializerLiquidReadProof",
+      "rule": "Source-backed JsonIO.read(Json,JsonValue,Class) [json_io_serializer_liquid_read] state from JsonIO.java."
+    },
+    "source_json_io_serializer_liquid_read_state_result": {
+      "status": "active",
+      "owner": "SourceJsonIOState.source_json_io_serializer_liquid_read_state",
+      "source_slice": "N2869",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                Liquid i = Vars.content.getByName(ContentType.liquid, jsonData.asString());",
+          "rule": "Ordered asString/getByName ops.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_liquid_read_state"
+          ]
+        },
+        "result": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                return i == null ? Liquids.water : i;",
+          "rule": "Lookup identity or water.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_liquid_read_state"
+          ]
+        },
+        "completed": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                return i == null ? Liquids.water : i;",
+          "rule": "Always true in descriptor frame.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_liquid_read_state"
+          ]
+        },
+        "lookup_evaluated": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                Liquid i = Vars.content.getByName(ContentType.liquid, jsonData.asString());",
+          "rule": "False on null short-circuit.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_liquid_read_state"
+          ]
+        },
+        "as_string_calls": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                Liquid i = Vars.content.getByName(ContentType.liquid, jsonData.asString());",
+          "rule": "asString called once on null, twice otherwise.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_liquid_read_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08JsonIOSerializerLiquidReadProof",
+      "rule": "Source-backed JsonIO.read(Json,JsonValue,Class) [json_io_serializer_liquid_read] state from JsonIO.java."
+    },
+    "source_json_io_serializer_item_read_state_input": {
+      "status": "active",
+      "owner": "SourceJsonIOState.source_json_io_serializer_item_read_state",
+      "source_slice": "N2869",
+      "keys": {
+        "as_string": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                if(jsonData.asString() == null) return Items.copper;",
+          "rule": "asString result; null returns copper without lookup.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_item_read_state"
+          ]
+        },
+        "lookup_result": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                Item i = Vars.content.getByName(ContentType.item, jsonData.asString());",
+          "rule": "getByName item result; null falls back to copper.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_item_read_state"
+          ]
+        },
+        "copper_result": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                if(jsonData.asString() == null) return Items.copper;",
+          "rule": "Items.copper descriptor.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_item_read_state"
+          ]
+        },
+        "type": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "            public Item read(Json json, JsonValue jsonData, Class type){",
+          "rule": "type unused.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_item_read_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08JsonIOSerializerItemReadProof",
+      "rule": "Source-backed JsonIO.read(Json,JsonValue,Class) [json_io_serializer_item_read] state from JsonIO.java."
+    },
+    "source_json_io_serializer_item_read_state_result": {
+      "status": "active",
+      "owner": "SourceJsonIOState.source_json_io_serializer_item_read_state",
+      "source_slice": "N2869",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                Item i = Vars.content.getByName(ContentType.item, jsonData.asString());",
+          "rule": "Ordered asString/getByName ops.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_item_read_state"
+          ]
+        },
+        "result": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                return i == null ? Items.copper : i;",
+          "rule": "Lookup identity or copper.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_item_read_state"
+          ]
+        },
+        "completed": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                return i == null ? Items.copper : i;",
+          "rule": "Always true in descriptor frame.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_item_read_state"
+          ]
+        },
+        "lookup_evaluated": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                Item i = Vars.content.getByName(ContentType.item, jsonData.asString());",
+          "rule": "False on null short-circuit.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_item_read_state"
+          ]
+        },
+        "as_string_calls": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                Item i = Vars.content.getByName(ContentType.item, jsonData.asString());",
+          "rule": "asString called once on null, twice otherwise.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_item_read_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08JsonIOSerializerItemReadProof",
+      "rule": "Source-backed JsonIO.read(Json,JsonValue,Class) [json_io_serializer_item_read] state from JsonIO.java."
+    },
+    "source_json_io_serializer_block_read_state_input": {
+      "status": "active",
+      "owner": "SourceJsonIOState.source_json_io_serializer_block_read_state",
+      "source_slice": "N2869",
+      "keys": {
+        "as_string": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                Block block = Vars.content.getByName(ContentType.block, jsonData.asString());",
+          "rule": "asString result; no null guard in Java.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_block_read_state"
+          ]
+        },
+        "lookup_result": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                Block block = Vars.content.getByName(ContentType.block, jsonData.asString());",
+          "rule": "First getByName block result.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_block_read_state"
+          ]
+        },
+        "fallback_result": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                if(block == null) block = Vars.content.getByName(ContentType.block, SaveVersion.fallback.get(jsonData.asString(), \"\"));",
+          "rule": "SaveVersion.fallback.get(name, \"\") result.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_block_read_state"
+          ]
+        },
+        "fallback_lookup_result": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                if(block == null) block = Vars.content.getByName(ContentType.block, SaveVersion.fallback.get(jsonData.asString(), \"\"));",
+          "rule": "Second getByName block result via fallback name.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_block_read_state"
+          ]
+        },
+        "air_result": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                return block == null ? Blocks.air : block;",
+          "rule": "Blocks.air descriptor.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_block_read_state"
+          ]
+        },
+        "type": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "            public Block read(Json json, JsonValue jsonData, Class type){",
+          "rule": "type unused.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_block_read_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08JsonIOSerializerBlockReadProof",
+      "rule": "Source-backed JsonIO.read(Json,JsonValue,Class) [json_io_serializer_block_read] state from JsonIO.java."
+    },
+    "source_json_io_serializer_block_read_state_result": {
+      "status": "active",
+      "owner": "SourceJsonIOState.source_json_io_serializer_block_read_state",
+      "source_slice": "N2869",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                if(block == null) block = Vars.content.getByName(ContentType.block, SaveVersion.fallback.get(jsonData.asString(), \"\"));",
+          "rule": "Ordered lookup/fallback ops.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_block_read_state"
+          ]
+        },
+        "result": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                return block == null ? Blocks.air : block;",
+          "rule": "Lookup, fallback lookup, or air.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_block_read_state"
+          ]
+        },
+        "completed": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                return block == null ? Blocks.air : block;",
+          "rule": "Always true in descriptor frame.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_block_read_state"
+          ]
+        },
+        "fallback_evaluated": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                if(block == null) block = Vars.content.getByName(ContentType.block, SaveVersion.fallback.get(jsonData.asString(), \"\"));",
+          "rule": "False when first lookup hits.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_block_read_state"
+          ]
+        },
+        "as_string_calls": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                if(block == null) block = Vars.content.getByName(ContentType.block, SaveVersion.fallback.get(jsonData.asString(), \"\"));",
+          "rule": "asString once on hit, twice on miss.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_block_read_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08JsonIOSerializerBlockReadProof",
+      "rule": "Source-backed JsonIO.read(Json,JsonValue,Class) [json_io_serializer_block_read] state from JsonIO.java."
+    },
+    "source_json_io_serializer_planet_read_state_input": {
+      "status": "active",
+      "owner": "SourceJsonIOState.source_json_io_serializer_planet_read_state",
+      "source_slice": "N2869",
+      "keys": {
+        "as_string": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                if(jsonData.asString() == null){",
+          "rule": "asString result; null returns null, not serpulo.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_planet_read_state"
+          ]
+        },
+        "lookup_result": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                Planet block = Vars.content.getByName(ContentType.planet, jsonData.asString());",
+          "rule": "getByName planet result; null falls back to serpulo.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_planet_read_state"
+          ]
+        },
+        "serpulo_result": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                return block == null ? Planets.serpulo : block;",
+          "rule": "Planets.serpulo descriptor.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_planet_read_state"
+          ]
+        },
+        "type": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "            public Planet read(Json json, JsonValue jsonData, Class type){",
+          "rule": "type unused.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_planet_read_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08JsonIOSerializerPlanetReadProof",
+      "rule": "Source-backed JsonIO.read(Json,JsonValue,Class) [json_io_serializer_planet_read] state from JsonIO.java."
+    },
+    "source_json_io_serializer_planet_read_state_result": {
+      "status": "active",
+      "owner": "SourceJsonIOState.source_json_io_serializer_planet_read_state",
+      "source_slice": "N2869",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                Planet block = Vars.content.getByName(ContentType.planet, jsonData.asString());",
+          "rule": "Ordered asString/getByName ops.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_planet_read_state"
+          ]
+        },
+        "result": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                return block == null ? Planets.serpulo : block;",
+          "rule": "Null on null input, lookup identity, or serpulo.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_planet_read_state"
+          ]
+        },
+        "completed": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                return block == null ? Planets.serpulo : block;",
+          "rule": "Always true in descriptor frame.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_planet_read_state"
+          ]
+        },
+        "lookup_evaluated": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                Planet block = Vars.content.getByName(ContentType.planet, jsonData.asString());",
+          "rule": "False on null short-circuit.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_planet_read_state"
+          ]
+        },
+        "as_string_calls": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                Planet block = Vars.content.getByName(ContentType.planet, jsonData.asString());",
+          "rule": "asString called once on null, twice otherwise.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_planet_read_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08JsonIOSerializerPlanetReadProof",
+      "rule": "Source-backed JsonIO.read(Json,JsonValue,Class) [json_io_serializer_planet_read] state from JsonIO.java."
+    },
+    "source_json_io_serializer_unit_type_read_state_input": {
+      "status": "active",
+      "owner": "SourceJsonIOState.source_json_io_serializer_unit_type_read_state",
+      "source_slice": "N2869",
+      "keys": {
+        "as_string": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                if(jsonData.asString() == null) return UnitTypes.dagger;",
+          "rule": "asString result; null returns dagger without lookup.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_unit_type_read_state"
+          ]
+        },
+        "lookup_result": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                UnitType u = Vars.content.getByName(ContentType.unit, jsonData.asString());",
+          "rule": "getByName unit result; null falls back to dagger.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_unit_type_read_state"
+          ]
+        },
+        "dagger_result": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                if(jsonData.asString() == null) return UnitTypes.dagger;",
+          "rule": "UnitTypes.dagger descriptor.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_unit_type_read_state"
+          ]
+        },
+        "type": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "            public UnitType read(Json json, JsonValue jsonData, Class type){",
+          "rule": "type unused.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_unit_type_read_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08JsonIOSerializerUnitTypeReadProof",
+      "rule": "Source-backed JsonIO.read(Json,JsonValue,Class) [json_io_serializer_unit_type_read] state from JsonIO.java."
+    },
+    "source_json_io_serializer_unit_type_read_state_result": {
+      "status": "active",
+      "owner": "SourceJsonIOState.source_json_io_serializer_unit_type_read_state",
+      "source_slice": "N2869",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                UnitType u = Vars.content.getByName(ContentType.unit, jsonData.asString());",
+          "rule": "Ordered asString/getByName ops.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_unit_type_read_state"
+          ]
+        },
+        "result": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                return u == null ? UnitTypes.dagger : u;",
+          "rule": "Lookup identity or dagger.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_unit_type_read_state"
+          ]
+        },
+        "completed": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                return u == null ? UnitTypes.dagger : u;",
+          "rule": "Always true in descriptor frame.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_unit_type_read_state"
+          ]
+        },
+        "lookup_evaluated": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                UnitType u = Vars.content.getByName(ContentType.unit, jsonData.asString());",
+          "rule": "False on null short-circuit.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_unit_type_read_state"
+          ]
+        },
+        "as_string_calls": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                UnitType u = Vars.content.getByName(ContentType.unit, jsonData.asString());",
+          "rule": "asString called once on null, twice otherwise.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_unit_type_read_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08JsonIOSerializerUnitTypeReadProof",
+      "rule": "Source-backed JsonIO.read(Json,JsonValue,Class) [json_io_serializer_unit_type_read] state from JsonIO.java."
+    },
+    "source_json_io_serializer_unlockable_content_read_state_input": {
+      "status": "active",
+      "owner": "SourceJsonIOState.source_json_io_serializer_unlockable_content_read_state",
+      "source_slice": "N2869",
+      "keys": {
+        "is_null": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                if(jsonData.isNull()) return null;",
+          "rule": "jsonData.isNull(); true returns null before asString.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_unlockable_content_read_state"
+          ]
+        },
+        "as_string": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                String str = jsonData.asString();",
+          "rule": "asString result passed to byName.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_unlockable_content_read_state"
+          ]
+        },
+        "by_name_result": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                var map = Vars.content.byName(str);",
+          "rule": "Vars.content.byName(str) result.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_unlockable_content_read_state"
+          ]
+        },
+        "by_name_is_unlockable": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                return map instanceof UnlockableContent u ? u : null;",
+          "rule": "instanceof UnlockableContent check.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_unlockable_content_read_state"
+          ]
+        },
+        "type": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "            public UnlockableContent read(Json json, JsonValue jsonData, Class type){",
+          "rule": "type unused.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_unlockable_content_read_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08JsonIOSerializerUnlockableContentReadProof",
+      "rule": "Source-backed JsonIO.read(Json,JsonValue,Class) [json_io_serializer_unlockable_content_read] state from JsonIO.java."
+    },
+    "source_json_io_serializer_unlockable_content_read_state_result": {
+      "status": "active",
+      "owner": "SourceJsonIOState.source_json_io_serializer_unlockable_content_read_state",
+      "source_slice": "N2869",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                var map = Vars.content.byName(str);",
+          "rule": "Ordered asString/byName ops; empty on isNull.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_unlockable_content_read_state"
+          ]
+        },
+        "result": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                return map instanceof UnlockableContent u ? u : null;",
+          "rule": "byName identity if unlockable, else null.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_unlockable_content_read_state"
+          ]
+        },
+        "completed": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                return map instanceof UnlockableContent u ? u : null;",
+          "rule": "Always true in descriptor frame.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_unlockable_content_read_state"
+          ]
+        },
+        "as_string_evaluated": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                String str = jsonData.asString();",
+          "rule": "False on isNull short-circuit.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_unlockable_content_read_state"
+          ]
+        },
+        "by_name_evaluated": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                var map = Vars.content.byName(str);",
+          "rule": "False on isNull short-circuit.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_unlockable_content_read_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08JsonIOSerializerUnlockableContentReadProof",
+      "rule": "Source-backed JsonIO.read(Json,JsonValue,Class) [json_io_serializer_unlockable_content_read] state from JsonIO.java."
     }
   },
   "version": 1
