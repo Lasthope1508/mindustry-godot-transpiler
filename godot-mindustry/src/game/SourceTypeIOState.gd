@@ -24,6 +24,30 @@ class_name SourceTypeIOState
 # supplies their resolved values. Function
 # order follows the Java order (417 -> 1221).
 
+# TypeIO.readObject delegate family (N2863, C8-42 SLOT-A3, frame F1):
+# five overload delegates to the 5-arg readObject; exact Java arguments
+# pinned as ops, callee result descriptor. Java order, before writeMounts.
+
+# TypeIO.readObject(Reads) -- stem type_io_read_object.
+static func source_type_io_read_object_state(read_stream: Variant, result: Variant) -> Dictionary:
+	return {"ops": [["read_object_boxed", read_stream, false]], "result": result, "completed": true}
+
+# TypeIO.readObjectBoxed(Reads,boolean) -- stem type_io_read_object_boxed.
+static func source_type_io_read_object_boxed_state(read_stream: Variant, box: bool, result: Variant) -> Dictionary:
+	return {"ops": [["read_object", read_stream, box, null]], "result": result, "completed": true}
+
+# TypeIO.readObject(Reads,boolean,ContentMapper) -- stem type_io_read_object_mapper.
+static func source_type_io_read_object_mapper_state(read_stream: Variant, box: bool, mapper: Variant, result: Variant) -> Dictionary:
+	return {"ops": [["read_object", read_stream, box, mapper, false]], "result": result, "completed": true}
+
+# TypeIO.readObjectSafe(Reads) -- stem type_io_read_object_safe.
+static func source_type_io_read_object_safe_state(read_stream: Variant, result: Variant) -> Dictionary:
+	return {"ops": [["read_object", read_stream, false, null, true]], "result": result, "completed": true}
+
+# TypeIO.readObject(Reads,boolean,ContentMapper,boolean) -- stem type_io_read_object_safe_flag.
+static func source_type_io_read_object_safe_flag_state(read_stream: Variant, box: bool, mapper: Variant, safe: bool, result: Variant) -> Dictionary:
+	return {"ops": [["read_object", read_stream, box, mapper, safe, true]], "result": result, "completed": true}
+
 # TypeIO.writeMounts (N2731, TypeIO.java:279-287):
 # public static void writeMounts(Writes writes, WeaponMount[] mounts){
 # writes.b(mounts.length);
