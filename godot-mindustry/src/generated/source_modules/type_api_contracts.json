@@ -11058,6 +11058,90 @@
       "rule": "Source-backed UnitType.getTotalRequirements()/UnitType.getRequirements(UnitType[], float[]) state from UnitType.java (N2662 bundled).",
       "return_type": "Dictionary"
     },
+    "SourceUnitTypeState.source_unit_type_init_state": {
+      "canonical_contract": "source_api_contracts.SourceUnitTypeState.source_unit_type_init_state",
+      "status": "active",
+      "source_slice": "N2881",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "source_method": "UnitType.init()",
+      "params": [
+        {
+          "name": "type_desc",
+          "type": "Dictionary",
+          "schema": "source_unit_type_init_state_input.type_desc"
+        },
+        {
+          "name": "weapons",
+          "type": "Array",
+          "schema": "source_unit_type_init_state_input.weapons"
+        },
+        {
+          "name": "abilities",
+          "type": "Array",
+          "schema": "source_unit_type_init_state_input.abilities"
+        },
+        {
+          "name": "commands",
+          "type": "Array",
+          "schema": "source_unit_type_init_state_input.commands"
+        },
+        {
+          "name": "stances",
+          "type": "Array",
+          "schema": "source_unit_type_init_state_input.stances"
+        },
+        {
+          "name": "engines",
+          "type": "Array",
+          "schema": "source_unit_type_init_state_input.engines"
+        }
+      ],
+      "return_keys": [
+        "ops",
+        "allow_leg_step",
+        "naval",
+        "can_drown",
+        "emit_walk_sound",
+        "omni_movement",
+        "immunities_added",
+        "shadow_elevation",
+        "env_enabled",
+        "death_sound",
+        "wreck_sound",
+        "light_radius",
+        "auto_find_target",
+        "flying_layer",
+        "clip_size",
+        "single_target",
+        "item_capacity",
+        "range",
+        "max_range",
+        "fog_radius",
+        "mech_stride",
+        "segment_spacing",
+        "aim_dst",
+        "step_shake",
+        "mech_step_particles",
+        "engines",
+        "tread_effect",
+        "mine_beam_offset",
+        "weapons",
+        "can_heal",
+        "can_attack",
+        "commands",
+        "default_command",
+        "stances"
+      ],
+      "tests": [
+        "test_c08_unit_type_init_registration",
+        "test_all_c08_unit_type_init_input_evidence_is_exact",
+        "test_unit_type_init_state",
+        "test_reference_graph_and_actual_c08_unit_type_init"
+      ],
+      "runtime_proof": "/root/C08UnitTypeInitProof",
+      "rule": "Source-backed UnitType.init() state.",
+      "return_type": "Dictionary"
+    },
     "SourceUnitTypeState.source_unit_type_set_stats_state; SourceUnitTypeState.source_unit_type_load_state; SourceUnitTypeState.source_unit_type_get_regions_to_outline_state; SourceContentRegistryRuntimeState.source_particle_weather_load_state; SourceContentRegistryRuntimeState.source_particle_weather_update_state; SourceContentRegistryRuntimeState.source_rain_weather_load_state": {
       "canonical_contract": "source_api_contracts.SourceUnitTypeState.source_unit_type_set_stats_state; SourceUnitTypeState.source_unit_type_load_state; SourceUnitTypeState.source_unit_type_get_regions_to_outline_state; SourceContentRegistryRuntimeState.source_particle_weather_load_state; SourceContentRegistryRuntimeState.source_particle_weather_update_state; SourceContentRegistryRuntimeState.source_rain_weather_load_state",
       "status": "active",

@@ -404226,6 +404226,424 @@
       },
       "runtime_proof": "/root/C08ShortChunkSaveVersionReadWorldEntitiesProof",
       "rule": "Source-backed ShortChunkSaveVersion.readWorldEntities(DataInput,Prov[]) state from ShortChunkSaveVersion.java."
+    },
+    "source_unit_type_init_state_input": {
+      "status": "active",
+      "owner": "SourceUnitTypeState.source_unit_type_init_state",
+      "source_slice": "N2881",
+      "keys": {
+        "type_desc": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        Unit example = constructor.get();",
+          "rule": "Field values plus example instanceof flags.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_init_state"
+          ]
+        },
+        "weapons": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        for(Weapon w : weapons){",
+          "rule": "Weapons with precomputed range() and bullet flags.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_init_state"
+          ]
+        },
+        "abilities": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        for(Ability ab : abilities){",
+          "rule": "Ability names, init in order.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_init_state"
+          ]
+        },
+        "commands": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        if(commands.size == 0){",
+          "rule": "Preset commands; defaults only when empty.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_init_state"
+          ]
+        },
+        "stances": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        if(stances.size == 0){",
+          "rule": "Preset stances; defaults only when empty.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_init_state"
+          ]
+        },
+        "engines": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "            engines.add(new UnitEngine(0f, -engineOffset, engineSize, -90f));",
+          "rule": "Preset engines; default engine appended when engineSize > 0.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_init_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UnitTypeInitProof",
+      "rule": "Source-backed UnitType.init() state."
+    },
+    "source_unit_type_init_state_result": {
+      "status": "active",
+      "owner": "SourceUnitTypeState.source_unit_type_init_state",
+      "source_slice": "N2881",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        super.init();",
+          "rule": "Ops in Java order, estimateDps and sample last.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_init_state"
+          ]
+        },
+        "allow_leg_step": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        allowLegStep = example instanceof Legsc || example instanceof Crawlc;",
+          "rule": "Leg or crawl example.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_init_state"
+          ]
+        },
+        "naval": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "            naval = true;",
+          "rule": "Water preset forces naval.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_init_state"
+          ]
+        },
+        "can_drown": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "            canDrown = false;",
+          "rule": "Water preset clears canDrown.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_init_state"
+          ]
+        },
+        "emit_walk_sound": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "            emitWalkSound = false;",
+          "rule": "Water preset clears emitWalkSound.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_init_state"
+          ]
+        },
+        "omni_movement": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "            omniMovement = false;",
+          "rule": "Water preset clears omniMovement.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_init_state"
+          ]
+        },
+        "immunities_added": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "            immunities.add(StatusEffects.wet);",
+          "rule": "Wet immunity added by water preset.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_init_state"
+          ]
+        },
+        "shadow_elevation": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "                shadowElevation = 0.11f;",
+          "rule": "Negative shadow elevation defaults to 0.11 in water preset.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_init_state"
+          ]
+        },
+        "env_enabled": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "            envEnabled |= Env.space;",
+          "rule": "Flying adds Env.space (2).",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_init_state"
+          ]
+        },
+        "death_sound": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        if(deathSound == Sounds.unset){",
+          "rule": "Unset death sound by hitSize tiers 12/22.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_init_state"
+          ]
+        },
+        "wreck_sound": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "            wreckSound = hitSize >= 22f ? Sounds.wreckFallBig : Sounds.wreckFall;",
+          "rule": "Unset wreck sound by hitSize 22.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_init_state"
+          ]
+        },
+        "light_radius": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "            lightRadius = Math.max(60f, hitSize * 2.3f);",
+          "rule": "-1 light radius defaults.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_init_state"
+          ]
+        },
+        "auto_find_target": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "            autoFindTarget = !weapons.contains(w -> w.shootStatus.speedMultiplier < 0.99f) || alwaysShootWhenMoving;",
+          "rule": "Slowing shoot status disables auto-find unless alwaysShootWhenMoving.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_init_state"
+          ]
+        },
+        "flying_layer": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        if(flyingLayer < 0) flyingLayer = lowAltitude ? Layer.flyingUnitLow : Layer.flyingUnit;",
+          "rule": "Negative flying layer defaults 90 low / 115.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_init_state"
+          ]
+        },
+        "clip_size": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        clipSize = Math.max(clipSize, lightRadius * 1.1f);",
+          "rule": "Clip size at least lightRadius * 1.1.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_init_state"
+          ]
+        },
+        "single_target": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        singleTarget |= weapons.size <= 1 && !forceMultiTarget;",
+          "rule": "Pre-mirror weapon count decides.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_init_state"
+          ]
+        },
+        "item_capacity": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "            itemCapacity = Math.max(Mathf.round((int)(hitSize * 4f), 10), 10);",
+          "rule": "Negative capacity defaults, round truncates to step 10.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_init_state"
+          ]
+        },
+        "range": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "            range = Float.MAX_VALUE;",
+          "rule": "Min attack-weapon range minus margin 4, mineRange fallback.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_init_state"
+          ]
+        },
+        "max_range": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "                maxRange = Math.max(maxRange, weapon.range() - margin);",
+          "rule": "Max attack-weapon range minus margin 4, mineRange fallback.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_init_state"
+          ]
+        },
+        "fog_radius": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "            fogRadius = Math.max(58f * 3f, hitSize * 2f) / 8f;",
+          "rule": "Negative fog radius defaults.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_init_state"
+          ]
+        },
+        "mech_stride": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "            mechStride = 4f + (hitSize -8f)/2.1f;",
+          "rule": "Negative mech stride defaults.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_init_state"
+          ]
+        },
+        "segment_spacing": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "            segmentSpacing = hitSize;",
+          "rule": "Negative segment spacing defaults to hitSize.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_init_state"
+          ]
+        },
+        "aim_dst": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "            aimDst = weapons.contains(w -> !w.rotate) ? hitSize * 2f : hitSize / 2f;",
+          "rule": "Fixed weapon doubles aim distance.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_init_state"
+          ]
+        },
+        "step_shake": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "            stepShake = Mathf.round((hitSize - 11f) / 9f);",
+          "rule": "Negative step shake defaults via Mathf.round.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_init_state"
+          ]
+        },
+        "mech_step_particles": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "            mechStepParticles = hitSize > 15f;",
+          "rule": "Only set inside the stepShake default branch.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_init_state"
+          ]
+        },
+        "engines": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "            engines.add(new UnitEngine(0f, -engineOffset, engineSize, -90f));",
+          "rule": "Default engine descriptor appended when engineSize > 0.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_init_state"
+          ]
+        },
+        "tread_effect": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        if(treadEffect == null){",
+          "rule": "Null tread effect becomes lifetime 50 layer debris descriptor.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_init_state"
+          ]
+        },
+        "mine_beam_offset": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        if(mineBeamOffset == Float.NEGATIVE_INFINITY) mineBeamOffset = hitSize / 2;",
+          "rule": "Negative-infinity offset defaults to hitSize / 2.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_init_state"
+          ]
+        },
+        "weapons": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "                w.otherSide = mapped.size - 1;",
+          "rule": "Mapped weapons with mirror copies, doubled reload/recoil.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_init_state"
+          ]
+        },
+        "can_heal": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        canHeal = weapons.contains(w -> w.bullet.heals());",
+          "rule": "Any healing bullet after mapping.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_init_state"
+          ]
+        },
+        "can_attack": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        canAttack = weapons.contains(w -> !w.noAttack);",
+          "rule": "Any attacking weapon after mapping.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_init_state"
+          ]
+        },
+        "commands": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "            commands.add(UnitCommand.moveCommand);",
+          "rule": "Default commands; boost+flying legs can duplicate.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_init_state"
+          ]
+        },
+        "default_command": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "            defaultCommand = commands.first();",
+          "rule": "Null default becomes first command.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_init_state"
+          ]
+        },
+        "stances": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "                stances.addAll(UnitStance.stop, UnitStance.holdFire, UnitStance.pursueTarget, UnitStance.patrol);",
+          "rule": "Default stances by canAttack/flying/canBoost.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_init_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UnitTypeInitProof",
+      "rule": "Source-backed UnitType.init() state."
     }
   },
   "version": 1

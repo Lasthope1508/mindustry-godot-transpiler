@@ -1108,6 +1108,7 @@ nhãn slot — số thật cấp lúc spawn từ allocations.json.
 - [ ] N2871 `C08PayloadSeqAddAmountProof`/`C08UnitTypeGetDependenciesProof`/`C08UnitTypeInitPathTypeProof`/`C08PlanetGetRotationProof`/`C08StatusEffectAffinityProof`/`C08StatusEffectApplyTransitionProof` — Linux GREEN 2026-12-22 (8 key each). First commit: 94609ad6.
 - [ ] N2872 `C08DistortFilterApplyProof`/`C08MirrorFilterMirrorProof`/`C08MirrorFilterClipHalfLineProof`/`C08ScatterFilterApplyProof`/`C08SerpuloPlanetGeneratorGetColorProof` — Linux GREEN 2026-12-22 (8 key each). First commit: f40e274a.
 - [ ] N2873 `C08GenerateFilterCopyProof`/`C08LogicFilterOptionsProof`/`C08MapsWriteWavesProof`/`C08ContentAssetCompareToProof` — Linux GREEN 2026-12-22 (8 key each). First commit: 5a2cb966.
+- [ ] N2881 `C08UnitTypeInitProof` — Linux GREEN 2026-12-22 (8 key each). First commit: 40ab4fc1.
 - [ ] N2880 `C08ShortChunkSaveVersionReadWorldEntitiesProof` — Linux GREEN 2026-12-22 (8 key each). First commit: f83234ae.
 - [ ] N2879 `C08Save12ReadDataPatchesProof` — Linux GREEN 2026-12-22 (8 key each). First commit: 9d466de5.
 - [ ] N2878 `C08Save11ReadDataPatchesProof` — Linux GREEN 2026-12-22 (8 key each). First commit: 5b05e4c8.

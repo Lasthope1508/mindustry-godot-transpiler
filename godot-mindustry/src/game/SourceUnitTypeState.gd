@@ -899,6 +899,188 @@ static func source_unit_type_init_path_type_state(flowfield_path_type: int, path
 		path_cost_id = 0
 	return {"flowfield_path_type": new_flowfield, "path_cost": new_path_cost, "path_cost_id": path_cost_id, "flowfield_evaluated": flowfield_evaluated, "path_cost_evaluated": path_cost_evaluated}
 
+# UnitType.init() (N2881, UnitType.java:913-1130):
+# twin-register via original owner N2800 (approved
+# 2026-12-21); descriptor frame: type_desc carries the
+# field values plus example instanceof flags, weapons
+# carry precomputed range() and bullet flags. Ops run
+# in Java order; defaults only fill unset (-1 / unset
+# sound / null) fields, the water preset runs before
+# initPathType, singleTarget uses the pre-mirror weapon
+# count, mirror copies double reload and recoilTime
+# after the recoil default, boost+flying command legs
+# can add duplicates, estimateDps and the sample
+# constructor run last.
+static func source_unit_type_init_state(type_desc: Dictionary, weapons: Array, abilities: Array, commands: Array, stances: Array, engines: Array) -> Dictionary:
+	var ops: Array = [{"op": "super_init"}, {"op": "constructor_get"}, {"op": "check_entity_mapping"}]
+	var hit_size: float = float(type_desc.get("hit_size", 6.0))
+	var allow_leg_step: bool = (type_desc.get("example_is_legs") == true) or (type_desc.get("example_is_crawl") == true)
+	var naval: bool = (type_desc.get("naval") == true)
+	var can_drown: bool = (type_desc.get("can_drown", true) == true)
+	var emit_walk_sound: bool = (type_desc.get("emit_walk_sound", true) == true)
+	var omni_movement: bool = (type_desc.get("omni_movement", true) == true)
+	var immunities_added: Array = []
+	var shadow_elevation: float = float(type_desc.get("shadow_elevation", -1.0))
+	if type_desc.get("example_is_water_move") or type_desc.get("example_is_water_crawl"):
+		naval = true
+		can_drown = false
+		emit_walk_sound = false
+		omni_movement = false
+		immunities_added.append("StatusEffects.wet")
+		if shadow_elevation < 0.0:
+			shadow_elevation = 0.11
+	ops.append({"op": "init_path_type"})
+	var flying: bool = (type_desc.get("flying") == true)
+	var env_enabled: int = int(type_desc.get("env_enabled", 1))
+	if flying:
+		env_enabled = env_enabled | 2
+	var death_sound: Variant = type_desc.get("death_sound", "Sounds.unset")
+	if death_sound == "Sounds.unset":
+		death_sound = "Sounds.unitExplode1" if hit_size < 12.0 else "Sounds.unitExplode2" if hit_size < 22.0 else "Sounds.unitExplode3"
+	var wreck_sound: Variant = type_desc.get("wreck_sound", "Sounds.unset")
+	if wreck_sound == "Sounds.unset":
+		wreck_sound = "Sounds.wreckFallBig" if hit_size >= 22.0 else "Sounds.wreckFall"
+	var light_radius: float = float(type_desc.get("light_radius", -1.0))
+	if light_radius == -1.0:
+		light_radius = maxf(60.0, hit_size * 2.3)
+	var auto_find_target: bool = (type_desc.get("auto_find_target", true) == true)
+	if auto_find_target:
+		var slows: bool = false
+		for weapon in weapons:
+			if float(weapon.get("shoot_status_speed_multiplier", 1.0)) < 0.99:
+				slows = true
+		auto_find_target = not slows or (type_desc.get("always_shoot_when_moving") == true)
+	var flying_layer: float = float(type_desc.get("flying_layer", -1.0))
+	if flying_layer < 0.0:
+		flying_layer = 90.0 if type_desc.get("low_altitude") else 115.0
+	var clip_size: float = maxf(float(type_desc.get("clip_size", -1.0)), light_radius * 1.1)
+	var single_target: bool = (type_desc.get("single_target") == true) or (weapons.size() <= 1 and not type_desc.get("force_multi_target"))
+	var item_capacity: int = int(type_desc.get("item_capacity", -1))
+	if item_capacity < 0:
+		item_capacity = maxi((int(hit_size * 4.0) / 10) * 10, 10)
+	var margin: float = 4.0
+	var range_value: float = float(type_desc.get("range", -1.0))
+	var max_range: float = float(type_desc.get("max_range", -1.0))
+	if range_value < 0.0:
+		range_value = INF
+		for weapon in weapons:
+			if not weapon.get("use_attack_range", true):
+				continue
+			range_value = minf(range_value, float(weapon.get("range", 0.0)) - margin)
+			max_range = maxf(max_range, float(weapon.get("range", 0.0)) - margin)
+	if max_range < 0.0:
+		max_range = maxf(0.0, range_value)
+		for weapon in weapons:
+			if not weapon.get("use_attack_range", true):
+				continue
+			max_range = maxf(max_range, float(weapon.get("range", 0.0)) - margin)
+	var fog_radius: float = float(type_desc.get("fog_radius", -1.0))
+	if fog_radius < 0.0:
+		fog_radius = maxf(58.0 * 3.0, hit_size * 2.0) / 8.0
+	var has_attack_range: bool = false
+	for weapon in weapons:
+		if weapon.get("use_attack_range", true):
+			has_attack_range = true
+	if not has_attack_range:
+		if range_value < 0.0 or range_value == INF:
+			range_value = float(type_desc.get("mine_range", 70.0))
+		if max_range < 0.0 or max_range == INF:
+			max_range = float(type_desc.get("mine_range", 70.0))
+	var mech_stride: float = float(type_desc.get("mech_stride", -1.0))
+	if mech_stride < 0.0:
+		mech_stride = 4.0 + (hit_size - 8.0) / 2.1
+	var segment_spacing: float = float(type_desc.get("segment_spacing", -1.0))
+	if segment_spacing < 0.0:
+		segment_spacing = hit_size
+	var aim_dst: float = float(type_desc.get("aim_dst", -1.0))
+	if aim_dst < 0.0:
+		var any_fixed: bool = false
+		for weapon in weapons:
+			if not weapon.get("rotate", true):
+				any_fixed = true
+		aim_dst = hit_size * 2.0 if any_fixed else hit_size / 2.0
+	var step_shake: float = float(type_desc.get("step_shake", -1.0))
+	var mech_step_particles: bool = (type_desc.get("mech_step_particles") == true)
+	if step_shake < 0.0:
+		step_shake = float(int((hit_size - 11.0) / 9.0 + 16384.5) - 16384)
+		mech_step_particles = hit_size > 15.0
+	var out_engines: Array = engines.duplicate()
+	if float(type_desc.get("engine_size", 0.0)) > 0.0:
+		out_engines.append({"x": 0.0, "y": -float(type_desc.get("engine_offset", 0.0)), "radius": float(type_desc.get("engine_size")), "rotation": -90.0})
+	var tread_effect: Variant = type_desc.get("tread_effect")
+	if tread_effect == null:
+		tread_effect = {"lifetime": 50.0, "layer": 20.0}
+	var mine_beam_offset: float = float(type_desc.get("mine_beam_offset", -INF))
+	if mine_beam_offset == -INF:
+		mine_beam_offset = hit_size / 2.0
+	for ability in abilities:
+		ops.append({"op": "ability_init", "ability": ability})
+	var mapped: Array = []
+	for weapon in weapons:
+		var entry: Dictionary = weapon.duplicate()
+		if float(entry.get("recoil_time", -1.0)) < 0.0:
+			entry["recoil_time"] = float(entry.get("reload", 0.0))
+		mapped.append(entry)
+		if entry.get("mirror"):
+			var copy: Dictionary = entry.duplicate()
+			copy["flipped"] = true
+			mapped.append(copy)
+			entry["recoil_time"] = float(entry.get("recoil_time")) * 2.0
+			copy["recoil_time"] = float(copy.get("recoil_time")) * 2.0
+			entry["reload"] = float(entry.get("reload", 0.0)) * 2.0
+			copy["reload"] = float(copy.get("reload", 0.0)) * 2.0
+			entry["other_side"] = mapped.size() - 1
+			copy["other_side"] = mapped.size() - 2
+	for i in range(mapped.size()):
+		ops.append({"op": "weapon_init", "index": i})
+	var can_heal: bool = false
+	var can_attack: bool = false
+	for weapon in mapped:
+		if weapon.get("bullet_heals"):
+			can_heal = true
+		if not weapon.get("no_attack"):
+			can_attack = true
+	var out_commands: Array = commands.duplicate()
+	if out_commands.size() == 0:
+		out_commands.append("UnitCommand.moveCommand")
+		if type_desc.get("allowed_in_payloads"):
+			out_commands.append("UnitCommand.enterPayloadCommand")
+		if type_desc.get("can_boost"):
+			if float(type_desc.get("build_speed", -1.0)) > 0.0:
+				out_commands.append("UnitCommand.rebuildCommand")
+				out_commands.append("UnitCommand.assistCommand")
+			if int(type_desc.get("mine_tier", 0)) > 0:
+				out_commands.append("UnitCommand.mineCommand")
+		if flying:
+			if can_heal:
+				out_commands.append("UnitCommand.repairCommand")
+			if float(type_desc.get("build_speed", -1.0)) > 0.0:
+				out_commands.append("UnitCommand.rebuildCommand")
+				out_commands.append("UnitCommand.assistCommand")
+			if int(type_desc.get("mine_tier", 0)) > 0:
+				out_commands.append("UnitCommand.mineCommand")
+			if type_desc.get("example_is_payload"):
+				out_commands.append("UnitCommand.loadUnitsCommand")
+				out_commands.append("UnitCommand.loadBlocksCommand")
+				out_commands.append("UnitCommand.unloadPayloadCommand")
+				out_commands.append("UnitCommand.loopPayloadCommand")
+	var default_command: Variant = type_desc.get("default_command")
+	if default_command == null and out_commands.size() > 0:
+		default_command = out_commands[0]
+	var out_stances: Array = stances.duplicate()
+	if out_stances.size() == 0:
+		if can_attack:
+			out_stances.append_array(["UnitStance.stop", "UnitStance.holdFire", "UnitStance.pursueTarget", "UnitStance.patrol"])
+			if not flying:
+				out_stances.append("UnitStance.ram")
+			if type_desc.get("can_boost"):
+				out_stances.append("UnitStance.boost")
+		else:
+			out_stances.append_array(["UnitStance.stop", "UnitStance.patrol"])
+	ops.append({"op": "estimate_dps"})
+	ops.append({"op": "sample_constructor_get"})
+	return {"ops": ops, "allow_leg_step": allow_leg_step, "naval": naval, "can_drown": can_drown, "emit_walk_sound": emit_walk_sound, "omni_movement": omni_movement, "immunities_added": immunities_added, "shadow_elevation": shadow_elevation, "env_enabled": env_enabled, "death_sound": death_sound, "wreck_sound": wreck_sound, "light_radius": light_radius, "auto_find_target": auto_find_target, "flying_layer": flying_layer, "clip_size": clip_size, "single_target": single_target, "item_capacity": item_capacity, "range": range_value, "max_range": max_range, "fog_radius": fog_radius, "mech_stride": mech_stride, "segment_spacing": segment_spacing, "aim_dst": aim_dst, "step_shake": step_shake, "mech_step_particles": mech_step_particles, "engines": out_engines, "tread_effect": tread_effect, "mine_beam_offset": mine_beam_offset, "weapons": mapped, "can_heal": can_heal, "can_attack": can_attack, "commands": out_commands, "default_command": default_command, "stances": out_stances}
+
 # tick call site.
 static func source_unit_type_research_requirements_state(cached_requirements: Variant, stacks: Variant, research_cost_multiplier: float, super_requirements: Variant) -> Dictionary:
 	if cached_requirements != null:

@@ -365113,6 +365113,646 @@
         "test_reference_graph_and_actual_c08_short_chunk_save_version_read_world_entities"
       ],
       "runtime_proof": "/root/C08ShortChunkSaveVersionReadWorldEntitiesProof"
+    },
+    "source_unit_type_init_state_input.type_desc": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_init_state",
+      "godot_symbol": "source_unit_type_init_state_input.type_desc",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.init()",
+      "java_expr": "        Unit example = constructor.get();",
+      "rule": "Field values plus example instanceof flags.",
+      "tests": [
+        "test_c08_unit_type_init_registration",
+        "test_all_c08_unit_type_init_input_evidence_is_exact",
+        "test_unit_type_init_state",
+        "test_reference_graph_and_actual_c08_unit_type_init"
+      ],
+      "runtime_proof": "/root/C08UnitTypeInitProof"
+    },
+    "source_unit_type_init_state_input.weapons": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_init_state",
+      "godot_symbol": "source_unit_type_init_state_input.weapons",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.init()",
+      "java_expr": "        for(Weapon w : weapons){",
+      "rule": "Weapons with precomputed range() and bullet flags.",
+      "tests": [
+        "test_c08_unit_type_init_registration",
+        "test_all_c08_unit_type_init_input_evidence_is_exact",
+        "test_unit_type_init_state",
+        "test_reference_graph_and_actual_c08_unit_type_init"
+      ],
+      "runtime_proof": "/root/C08UnitTypeInitProof"
+    },
+    "source_unit_type_init_state_input.abilities": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_init_state",
+      "godot_symbol": "source_unit_type_init_state_input.abilities",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.init()",
+      "java_expr": "        for(Ability ab : abilities){",
+      "rule": "Ability names, init in order.",
+      "tests": [
+        "test_c08_unit_type_init_registration",
+        "test_all_c08_unit_type_init_input_evidence_is_exact",
+        "test_unit_type_init_state",
+        "test_reference_graph_and_actual_c08_unit_type_init"
+      ],
+      "runtime_proof": "/root/C08UnitTypeInitProof"
+    },
+    "source_unit_type_init_state_input.commands": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_init_state",
+      "godot_symbol": "source_unit_type_init_state_input.commands",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.init()",
+      "java_expr": "        if(commands.size == 0){",
+      "rule": "Preset commands; defaults only when empty.",
+      "tests": [
+        "test_c08_unit_type_init_registration",
+        "test_all_c08_unit_type_init_input_evidence_is_exact",
+        "test_unit_type_init_state",
+        "test_reference_graph_and_actual_c08_unit_type_init"
+      ],
+      "runtime_proof": "/root/C08UnitTypeInitProof"
+    },
+    "source_unit_type_init_state_input.stances": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_init_state",
+      "godot_symbol": "source_unit_type_init_state_input.stances",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.init()",
+      "java_expr": "        if(stances.size == 0){",
+      "rule": "Preset stances; defaults only when empty.",
+      "tests": [
+        "test_c08_unit_type_init_registration",
+        "test_all_c08_unit_type_init_input_evidence_is_exact",
+        "test_unit_type_init_state",
+        "test_reference_graph_and_actual_c08_unit_type_init"
+      ],
+      "runtime_proof": "/root/C08UnitTypeInitProof"
+    },
+    "source_unit_type_init_state_input.engines": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_init_state",
+      "godot_symbol": "source_unit_type_init_state_input.engines",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.init()",
+      "java_expr": "            engines.add(new UnitEngine(0f, -engineOffset, engineSize, -90f));",
+      "rule": "Preset engines; default engine appended when engineSize > 0.",
+      "tests": [
+        "test_c08_unit_type_init_registration",
+        "test_all_c08_unit_type_init_input_evidence_is_exact",
+        "test_unit_type_init_state",
+        "test_reference_graph_and_actual_c08_unit_type_init"
+      ],
+      "runtime_proof": "/root/C08UnitTypeInitProof"
+    },
+    "source_unit_type_init_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_init_state",
+      "godot_symbol": "source_unit_type_init_state_result.ops",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.init()",
+      "java_expr": "        super.init();",
+      "rule": "Ops in Java order, estimateDps and sample last.",
+      "tests": [
+        "test_c08_unit_type_init_registration",
+        "test_all_c08_unit_type_init_input_evidence_is_exact",
+        "test_unit_type_init_state",
+        "test_reference_graph_and_actual_c08_unit_type_init"
+      ],
+      "runtime_proof": "/root/C08UnitTypeInitProof"
+    },
+    "source_unit_type_init_state_result.allow_leg_step": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_init_state",
+      "godot_symbol": "source_unit_type_init_state_result.allow_leg_step",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.init()",
+      "java_expr": "        allowLegStep = example instanceof Legsc || example instanceof Crawlc;",
+      "rule": "Leg or crawl example.",
+      "tests": [
+        "test_c08_unit_type_init_registration",
+        "test_all_c08_unit_type_init_input_evidence_is_exact",
+        "test_unit_type_init_state",
+        "test_reference_graph_and_actual_c08_unit_type_init"
+      ],
+      "runtime_proof": "/root/C08UnitTypeInitProof"
+    },
+    "source_unit_type_init_state_result.naval": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_init_state",
+      "godot_symbol": "source_unit_type_init_state_result.naval",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.init()",
+      "java_expr": "            naval = true;",
+      "rule": "Water preset forces naval.",
+      "tests": [
+        "test_c08_unit_type_init_registration",
+        "test_all_c08_unit_type_init_input_evidence_is_exact",
+        "test_unit_type_init_state",
+        "test_reference_graph_and_actual_c08_unit_type_init"
+      ],
+      "runtime_proof": "/root/C08UnitTypeInitProof"
+    },
+    "source_unit_type_init_state_result.can_drown": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_init_state",
+      "godot_symbol": "source_unit_type_init_state_result.can_drown",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.init()",
+      "java_expr": "            canDrown = false;",
+      "rule": "Water preset clears canDrown.",
+      "tests": [
+        "test_c08_unit_type_init_registration",
+        "test_all_c08_unit_type_init_input_evidence_is_exact",
+        "test_unit_type_init_state",
+        "test_reference_graph_and_actual_c08_unit_type_init"
+      ],
+      "runtime_proof": "/root/C08UnitTypeInitProof"
+    },
+    "source_unit_type_init_state_result.emit_walk_sound": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_init_state",
+      "godot_symbol": "source_unit_type_init_state_result.emit_walk_sound",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.init()",
+      "java_expr": "            emitWalkSound = false;",
+      "rule": "Water preset clears emitWalkSound.",
+      "tests": [
+        "test_c08_unit_type_init_registration",
+        "test_all_c08_unit_type_init_input_evidence_is_exact",
+        "test_unit_type_init_state",
+        "test_reference_graph_and_actual_c08_unit_type_init"
+      ],
+      "runtime_proof": "/root/C08UnitTypeInitProof"
+    },
+    "source_unit_type_init_state_result.omni_movement": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_init_state",
+      "godot_symbol": "source_unit_type_init_state_result.omni_movement",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.init()",
+      "java_expr": "            omniMovement = false;",
+      "rule": "Water preset clears omniMovement.",
+      "tests": [
+        "test_c08_unit_type_init_registration",
+        "test_all_c08_unit_type_init_input_evidence_is_exact",
+        "test_unit_type_init_state",
+        "test_reference_graph_and_actual_c08_unit_type_init"
+      ],
+      "runtime_proof": "/root/C08UnitTypeInitProof"
+    },
+    "source_unit_type_init_state_result.immunities_added": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_init_state",
+      "godot_symbol": "source_unit_type_init_state_result.immunities_added",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.init()",
+      "java_expr": "            immunities.add(StatusEffects.wet);",
+      "rule": "Wet immunity added by water preset.",
+      "tests": [
+        "test_c08_unit_type_init_registration",
+        "test_all_c08_unit_type_init_input_evidence_is_exact",
+        "test_unit_type_init_state",
+        "test_reference_graph_and_actual_c08_unit_type_init"
+      ],
+      "runtime_proof": "/root/C08UnitTypeInitProof"
+    },
+    "source_unit_type_init_state_result.shadow_elevation": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_init_state",
+      "godot_symbol": "source_unit_type_init_state_result.shadow_elevation",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.init()",
+      "java_expr": "                shadowElevation = 0.11f;",
+      "rule": "Negative shadow elevation defaults to 0.11 in water preset.",
+      "tests": [
+        "test_c08_unit_type_init_registration",
+        "test_all_c08_unit_type_init_input_evidence_is_exact",
+        "test_unit_type_init_state",
+        "test_reference_graph_and_actual_c08_unit_type_init"
+      ],
+      "runtime_proof": "/root/C08UnitTypeInitProof"
+    },
+    "source_unit_type_init_state_result.env_enabled": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_init_state",
+      "godot_symbol": "source_unit_type_init_state_result.env_enabled",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.init()",
+      "java_expr": "            envEnabled |= Env.space;",
+      "rule": "Flying adds Env.space (2).",
+      "tests": [
+        "test_c08_unit_type_init_registration",
+        "test_all_c08_unit_type_init_input_evidence_is_exact",
+        "test_unit_type_init_state",
+        "test_reference_graph_and_actual_c08_unit_type_init"
+      ],
+      "runtime_proof": "/root/C08UnitTypeInitProof"
+    },
+    "source_unit_type_init_state_result.death_sound": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_init_state",
+      "godot_symbol": "source_unit_type_init_state_result.death_sound",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.init()",
+      "java_expr": "        if(deathSound == Sounds.unset){",
+      "rule": "Unset death sound by hitSize tiers 12/22.",
+      "tests": [
+        "test_c08_unit_type_init_registration",
+        "test_all_c08_unit_type_init_input_evidence_is_exact",
+        "test_unit_type_init_state",
+        "test_reference_graph_and_actual_c08_unit_type_init"
+      ],
+      "runtime_proof": "/root/C08UnitTypeInitProof"
+    },
+    "source_unit_type_init_state_result.wreck_sound": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_init_state",
+      "godot_symbol": "source_unit_type_init_state_result.wreck_sound",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.init()",
+      "java_expr": "            wreckSound = hitSize >= 22f ? Sounds.wreckFallBig : Sounds.wreckFall;",
+      "rule": "Unset wreck sound by hitSize 22.",
+      "tests": [
+        "test_c08_unit_type_init_registration",
+        "test_all_c08_unit_type_init_input_evidence_is_exact",
+        "test_unit_type_init_state",
+        "test_reference_graph_and_actual_c08_unit_type_init"
+      ],
+      "runtime_proof": "/root/C08UnitTypeInitProof"
+    },
+    "source_unit_type_init_state_result.light_radius": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_init_state",
+      "godot_symbol": "source_unit_type_init_state_result.light_radius",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.init()",
+      "java_expr": "            lightRadius = Math.max(60f, hitSize * 2.3f);",
+      "rule": "-1 light radius defaults.",
+      "tests": [
+        "test_c08_unit_type_init_registration",
+        "test_all_c08_unit_type_init_input_evidence_is_exact",
+        "test_unit_type_init_state",
+        "test_reference_graph_and_actual_c08_unit_type_init"
+      ],
+      "runtime_proof": "/root/C08UnitTypeInitProof"
+    },
+    "source_unit_type_init_state_result.auto_find_target": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_init_state",
+      "godot_symbol": "source_unit_type_init_state_result.auto_find_target",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.init()",
+      "java_expr": "            autoFindTarget = !weapons.contains(w -> w.shootStatus.speedMultiplier < 0.99f) || alwaysShootWhenMoving;",
+      "rule": "Slowing shoot status disables auto-find unless alwaysShootWhenMoving.",
+      "tests": [
+        "test_c08_unit_type_init_registration",
+        "test_all_c08_unit_type_init_input_evidence_is_exact",
+        "test_unit_type_init_state",
+        "test_reference_graph_and_actual_c08_unit_type_init"
+      ],
+      "runtime_proof": "/root/C08UnitTypeInitProof"
+    },
+    "source_unit_type_init_state_result.flying_layer": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_init_state",
+      "godot_symbol": "source_unit_type_init_state_result.flying_layer",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.init()",
+      "java_expr": "        if(flyingLayer < 0) flyingLayer = lowAltitude ? Layer.flyingUnitLow : Layer.flyingUnit;",
+      "rule": "Negative flying layer defaults 90 low / 115.",
+      "tests": [
+        "test_c08_unit_type_init_registration",
+        "test_all_c08_unit_type_init_input_evidence_is_exact",
+        "test_unit_type_init_state",
+        "test_reference_graph_and_actual_c08_unit_type_init"
+      ],
+      "runtime_proof": "/root/C08UnitTypeInitProof"
+    },
+    "source_unit_type_init_state_result.clip_size": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_init_state",
+      "godot_symbol": "source_unit_type_init_state_result.clip_size",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.init()",
+      "java_expr": "        clipSize = Math.max(clipSize, lightRadius * 1.1f);",
+      "rule": "Clip size at least lightRadius * 1.1.",
+      "tests": [
+        "test_c08_unit_type_init_registration",
+        "test_all_c08_unit_type_init_input_evidence_is_exact",
+        "test_unit_type_init_state",
+        "test_reference_graph_and_actual_c08_unit_type_init"
+      ],
+      "runtime_proof": "/root/C08UnitTypeInitProof"
+    },
+    "source_unit_type_init_state_result.single_target": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_init_state",
+      "godot_symbol": "source_unit_type_init_state_result.single_target",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.init()",
+      "java_expr": "        singleTarget |= weapons.size <= 1 && !forceMultiTarget;",
+      "rule": "Pre-mirror weapon count decides.",
+      "tests": [
+        "test_c08_unit_type_init_registration",
+        "test_all_c08_unit_type_init_input_evidence_is_exact",
+        "test_unit_type_init_state",
+        "test_reference_graph_and_actual_c08_unit_type_init"
+      ],
+      "runtime_proof": "/root/C08UnitTypeInitProof"
+    },
+    "source_unit_type_init_state_result.item_capacity": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_init_state",
+      "godot_symbol": "source_unit_type_init_state_result.item_capacity",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.init()",
+      "java_expr": "            itemCapacity = Math.max(Mathf.round((int)(hitSize * 4f), 10), 10);",
+      "rule": "Negative capacity defaults, round truncates to step 10.",
+      "tests": [
+        "test_c08_unit_type_init_registration",
+        "test_all_c08_unit_type_init_input_evidence_is_exact",
+        "test_unit_type_init_state",
+        "test_reference_graph_and_actual_c08_unit_type_init"
+      ],
+      "runtime_proof": "/root/C08UnitTypeInitProof"
+    },
+    "source_unit_type_init_state_result.range": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_init_state",
+      "godot_symbol": "source_unit_type_init_state_result.range",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.init()",
+      "java_expr": "            range = Float.MAX_VALUE;",
+      "rule": "Min attack-weapon range minus margin 4, mineRange fallback.",
+      "tests": [
+        "test_c08_unit_type_init_registration",
+        "test_all_c08_unit_type_init_input_evidence_is_exact",
+        "test_unit_type_init_state",
+        "test_reference_graph_and_actual_c08_unit_type_init"
+      ],
+      "runtime_proof": "/root/C08UnitTypeInitProof"
+    },
+    "source_unit_type_init_state_result.max_range": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_init_state",
+      "godot_symbol": "source_unit_type_init_state_result.max_range",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.init()",
+      "java_expr": "                maxRange = Math.max(maxRange, weapon.range() - margin);",
+      "rule": "Max attack-weapon range minus margin 4, mineRange fallback.",
+      "tests": [
+        "test_c08_unit_type_init_registration",
+        "test_all_c08_unit_type_init_input_evidence_is_exact",
+        "test_unit_type_init_state",
+        "test_reference_graph_and_actual_c08_unit_type_init"
+      ],
+      "runtime_proof": "/root/C08UnitTypeInitProof"
+    },
+    "source_unit_type_init_state_result.fog_radius": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_init_state",
+      "godot_symbol": "source_unit_type_init_state_result.fog_radius",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.init()",
+      "java_expr": "            fogRadius = Math.max(58f * 3f, hitSize * 2f) / 8f;",
+      "rule": "Negative fog radius defaults.",
+      "tests": [
+        "test_c08_unit_type_init_registration",
+        "test_all_c08_unit_type_init_input_evidence_is_exact",
+        "test_unit_type_init_state",
+        "test_reference_graph_and_actual_c08_unit_type_init"
+      ],
+      "runtime_proof": "/root/C08UnitTypeInitProof"
+    },
+    "source_unit_type_init_state_result.mech_stride": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_init_state",
+      "godot_symbol": "source_unit_type_init_state_result.mech_stride",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.init()",
+      "java_expr": "            mechStride = 4f + (hitSize -8f)/2.1f;",
+      "rule": "Negative mech stride defaults.",
+      "tests": [
+        "test_c08_unit_type_init_registration",
+        "test_all_c08_unit_type_init_input_evidence_is_exact",
+        "test_unit_type_init_state",
+        "test_reference_graph_and_actual_c08_unit_type_init"
+      ],
+      "runtime_proof": "/root/C08UnitTypeInitProof"
+    },
+    "source_unit_type_init_state_result.segment_spacing": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_init_state",
+      "godot_symbol": "source_unit_type_init_state_result.segment_spacing",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.init()",
+      "java_expr": "            segmentSpacing = hitSize;",
+      "rule": "Negative segment spacing defaults to hitSize.",
+      "tests": [
+        "test_c08_unit_type_init_registration",
+        "test_all_c08_unit_type_init_input_evidence_is_exact",
+        "test_unit_type_init_state",
+        "test_reference_graph_and_actual_c08_unit_type_init"
+      ],
+      "runtime_proof": "/root/C08UnitTypeInitProof"
+    },
+    "source_unit_type_init_state_result.aim_dst": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_init_state",
+      "godot_symbol": "source_unit_type_init_state_result.aim_dst",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.init()",
+      "java_expr": "            aimDst = weapons.contains(w -> !w.rotate) ? hitSize * 2f : hitSize / 2f;",
+      "rule": "Fixed weapon doubles aim distance.",
+      "tests": [
+        "test_c08_unit_type_init_registration",
+        "test_all_c08_unit_type_init_input_evidence_is_exact",
+        "test_unit_type_init_state",
+        "test_reference_graph_and_actual_c08_unit_type_init"
+      ],
+      "runtime_proof": "/root/C08UnitTypeInitProof"
+    },
+    "source_unit_type_init_state_result.step_shake": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_init_state",
+      "godot_symbol": "source_unit_type_init_state_result.step_shake",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.init()",
+      "java_expr": "            stepShake = Mathf.round((hitSize - 11f) / 9f);",
+      "rule": "Negative step shake defaults via Mathf.round.",
+      "tests": [
+        "test_c08_unit_type_init_registration",
+        "test_all_c08_unit_type_init_input_evidence_is_exact",
+        "test_unit_type_init_state",
+        "test_reference_graph_and_actual_c08_unit_type_init"
+      ],
+      "runtime_proof": "/root/C08UnitTypeInitProof"
+    },
+    "source_unit_type_init_state_result.mech_step_particles": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_init_state",
+      "godot_symbol": "source_unit_type_init_state_result.mech_step_particles",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.init()",
+      "java_expr": "            mechStepParticles = hitSize > 15f;",
+      "rule": "Only set inside the stepShake default branch.",
+      "tests": [
+        "test_c08_unit_type_init_registration",
+        "test_all_c08_unit_type_init_input_evidence_is_exact",
+        "test_unit_type_init_state",
+        "test_reference_graph_and_actual_c08_unit_type_init"
+      ],
+      "runtime_proof": "/root/C08UnitTypeInitProof"
+    },
+    "source_unit_type_init_state_result.engines": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_init_state",
+      "godot_symbol": "source_unit_type_init_state_result.engines",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.init()",
+      "java_expr": "            engines.add(new UnitEngine(0f, -engineOffset, engineSize, -90f));",
+      "rule": "Default engine descriptor appended when engineSize > 0.",
+      "tests": [
+        "test_c08_unit_type_init_registration",
+        "test_all_c08_unit_type_init_input_evidence_is_exact",
+        "test_unit_type_init_state",
+        "test_reference_graph_and_actual_c08_unit_type_init"
+      ],
+      "runtime_proof": "/root/C08UnitTypeInitProof"
+    },
+    "source_unit_type_init_state_result.tread_effect": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_init_state",
+      "godot_symbol": "source_unit_type_init_state_result.tread_effect",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.init()",
+      "java_expr": "        if(treadEffect == null){",
+      "rule": "Null tread effect becomes lifetime 50 layer debris descriptor.",
+      "tests": [
+        "test_c08_unit_type_init_registration",
+        "test_all_c08_unit_type_init_input_evidence_is_exact",
+        "test_unit_type_init_state",
+        "test_reference_graph_and_actual_c08_unit_type_init"
+      ],
+      "runtime_proof": "/root/C08UnitTypeInitProof"
+    },
+    "source_unit_type_init_state_result.mine_beam_offset": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_init_state",
+      "godot_symbol": "source_unit_type_init_state_result.mine_beam_offset",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.init()",
+      "java_expr": "        if(mineBeamOffset == Float.NEGATIVE_INFINITY) mineBeamOffset = hitSize / 2;",
+      "rule": "Negative-infinity offset defaults to hitSize / 2.",
+      "tests": [
+        "test_c08_unit_type_init_registration",
+        "test_all_c08_unit_type_init_input_evidence_is_exact",
+        "test_unit_type_init_state",
+        "test_reference_graph_and_actual_c08_unit_type_init"
+      ],
+      "runtime_proof": "/root/C08UnitTypeInitProof"
+    },
+    "source_unit_type_init_state_result.weapons": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_init_state",
+      "godot_symbol": "source_unit_type_init_state_result.weapons",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.init()",
+      "java_expr": "                w.otherSide = mapped.size - 1;",
+      "rule": "Mapped weapons with mirror copies, doubled reload/recoil.",
+      "tests": [
+        "test_c08_unit_type_init_registration",
+        "test_all_c08_unit_type_init_input_evidence_is_exact",
+        "test_unit_type_init_state",
+        "test_reference_graph_and_actual_c08_unit_type_init"
+      ],
+      "runtime_proof": "/root/C08UnitTypeInitProof"
+    },
+    "source_unit_type_init_state_result.can_heal": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_init_state",
+      "godot_symbol": "source_unit_type_init_state_result.can_heal",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.init()",
+      "java_expr": "        canHeal = weapons.contains(w -> w.bullet.heals());",
+      "rule": "Any healing bullet after mapping.",
+      "tests": [
+        "test_c08_unit_type_init_registration",
+        "test_all_c08_unit_type_init_input_evidence_is_exact",
+        "test_unit_type_init_state",
+        "test_reference_graph_and_actual_c08_unit_type_init"
+      ],
+      "runtime_proof": "/root/C08UnitTypeInitProof"
+    },
+    "source_unit_type_init_state_result.can_attack": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_init_state",
+      "godot_symbol": "source_unit_type_init_state_result.can_attack",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.init()",
+      "java_expr": "        canAttack = weapons.contains(w -> !w.noAttack);",
+      "rule": "Any attacking weapon after mapping.",
+      "tests": [
+        "test_c08_unit_type_init_registration",
+        "test_all_c08_unit_type_init_input_evidence_is_exact",
+        "test_unit_type_init_state",
+        "test_reference_graph_and_actual_c08_unit_type_init"
+      ],
+      "runtime_proof": "/root/C08UnitTypeInitProof"
+    },
+    "source_unit_type_init_state_result.commands": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_init_state",
+      "godot_symbol": "source_unit_type_init_state_result.commands",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.init()",
+      "java_expr": "            commands.add(UnitCommand.moveCommand);",
+      "rule": "Default commands; boost+flying legs can duplicate.",
+      "tests": [
+        "test_c08_unit_type_init_registration",
+        "test_all_c08_unit_type_init_input_evidence_is_exact",
+        "test_unit_type_init_state",
+        "test_reference_graph_and_actual_c08_unit_type_init"
+      ],
+      "runtime_proof": "/root/C08UnitTypeInitProof"
+    },
+    "source_unit_type_init_state_result.default_command": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_init_state",
+      "godot_symbol": "source_unit_type_init_state_result.default_command",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.init()",
+      "java_expr": "            defaultCommand = commands.first();",
+      "rule": "Null default becomes first command.",
+      "tests": [
+        "test_c08_unit_type_init_registration",
+        "test_all_c08_unit_type_init_input_evidence_is_exact",
+        "test_unit_type_init_state",
+        "test_reference_graph_and_actual_c08_unit_type_init"
+      ],
+      "runtime_proof": "/root/C08UnitTypeInitProof"
+    },
+    "source_unit_type_init_state_result.stances": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_init_state",
+      "godot_symbol": "source_unit_type_init_state_result.stances",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.init()",
+      "java_expr": "                stances.addAll(UnitStance.stop, UnitStance.holdFire, UnitStance.pursueTarget, UnitStance.patrol);",
+      "rule": "Default stances by canAttack/flying/canBoost.",
+      "tests": [
+        "test_c08_unit_type_init_registration",
+        "test_all_c08_unit_type_init_input_evidence_is_exact",
+        "test_unit_type_init_state",
+        "test_reference_graph_and_actual_c08_unit_type_init"
+      ],
+      "runtime_proof": "/root/C08UnitTypeInitProof"
     }
   },
   "version": 1
