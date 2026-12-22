@@ -327,6 +327,85 @@ static func source_json_io_serializer_unlockable_content_read_state(is_null: boo
 	var result: Variant = by_name_result if by_name_is_unlockable else null
 	return {"ops": [["as_string"], ["by_name", as_string]], "result": result, "completed": true, "as_string_evaluated": true, "by_name_evaluated": true}
 
+# JsonIO MapObjectives serializer pair (N2875, C8-42 SLOT-C2, frame F2):
+# array frame, anonymous superclass leg, parents indexOf, editorPos pack;
+# read two iterations, lowercase class-tag early return discarding added
+# objectives, editorPos short unpack, parent bounds filter.
+
+# JsonIO.write(Json,MapObjectives,Class) [json_io_serializer_map_objectives_write] -- stem json_io_serializer_map_objectives_write.
+static func source_json_io_serializer_map_objectives_write_state(exec_present: bool, objectives: Array, known_type: Variant) -> Dictionary:
+	var ops: Array = [["write_array_start"]]
+	if not exec_present:
+		return {"ops": ops, "written": null, "error": "NullPointerException", "completed": false}
+	var ids: Array = []
+	for objective in objectives:
+		ids.append(objective.get("id"))
+	var written: Array = []
+	for objective in objectives:
+		if not objective.get("present", true):
+			return {"ops": ops, "written": written, "error": "NullPointerException", "completed": false}
+		var used_class: Variant = objective.get("superclass_label") if objective.get("anonymous", false) else objective.get("class_label")
+		ops.append(["write_object_start", used_class, null])
+		ops.append(["write_fields", objective.get("fields")])
+		ops.append(["write_array_start", "parents"])
+		var parent_indices: Array = []
+		for parent_id in objective.get("parent_ids", []):
+			var index: int = ids.find(parent_id)
+			parent_indices.append(index)
+			ops.append(["write_value", index])
+		ops.append(["write_array_end"])
+		var editor_x: int = wrapi(int(objective.get("editor_x", 0)), -32768, 32768)
+		var editor_y: int = wrapi(int(objective.get("editor_y", 0)), -32768, 32768)
+		var editor_pos: int = (editor_x << 16) | (editor_y & 0xFFFF)
+		ops.append(["write_value", "editorPos", editor_pos])
+		ops.append(["write_object_end"])
+		written.append({"class_label": used_class, "fields": objective.get("fields"), "parents": parent_indices, "editor_pos": editor_pos})
+	ops.append(["write_array_end"])
+	return {"ops": ops, "written": written, "error": "", "completed": true}
+
+# JsonIO.read(Json,JsonValue,Class) [json_io_serializer_map_objectives_read] -- stem json_io_serializer_map_objectives_read.
+static func source_json_io_serializer_map_objectives_read_state(data_present: bool, values: Array, type: Variant) -> Dictionary:
+	var ops: Array = [["new_map_objectives"]]
+	if not data_present:
+		return {"ops": ops, "result": null, "error": "NullPointerException", "completed": false, "early_return": false}
+	var objectives: Array = []
+	for value in values:
+		if value.get("has_class", false):
+			var class_string: Variant = value.get("class_string")
+			if class_string == null:
+				return {"ops": ops, "result": null, "error": "NullPointerException", "completed": false, "early_return": false}
+			if str(class_string).is_empty():
+				return {"ops": ops, "result": null, "error": "StringIndexOutOfBoundsException", "completed": false, "early_return": false}
+			if str(class_string)[0] >= "a" and str(class_string)[0] <= "z":
+				ops.append(["new_map_objectives"])
+				return {"ops": ops, "result": {"type": "MapObjectives", "objectives": []}, "error": "", "completed": true, "early_return": true}
+		ops.append(["read_value", "MapObjective"])
+		var objective: Variant = value.get("read_result")
+		var editor_x: Variant = null
+		var editor_y: Variant = null
+		if value.get("has_editor_pos", false):
+			ops.append(["get_int", "editorPos"])
+			if objective == null:
+				return {"ops": ops, "result": null, "error": "NullPointerException", "completed": false, "early_return": false}
+			var pos: int = int(value.get("editor_pos", 0))
+			editor_x = wrapi(pos >> 16, -32768, 32768)
+			editor_y = wrapi(pos, -32768, 32768)
+		ops.append(["all_add", objective])
+		if objective == null:
+			return {"ops": ops, "result": null, "error": "NullPointerException", "completed": false, "early_return": false}
+		ops.append(["validate", objective])
+		objectives.append({"objective": objective, "editor_x": editor_x, "editor_y": editor_y, "parents": []})
+	for i in values.size():
+		var value: Dictionary = values[i]
+		if not value.get("parents_present", true):
+			return {"ops": ops, "result": null, "error": "NullPointerException", "completed": false, "early_return": false}
+		for parent_value in value.get("parents", []):
+			var val: int = int(parent_value)
+			if val >= 0 and val < objectives.size():
+				objectives[i]["parents"].append(val)
+				ops.append(["parents_add", i, val])
+	return {"ops": ops, "result": {"type": "MapObjectives", "objectives": objectives}, "error": "", "completed": true, "early_return": false}
+
 # JsonIO.CustomJson.fromJson(Class<T>,String) -- stem json_io_custom_json_from_json.
 static func source_json_io_custom_json_from_json_state(type: String, json_text: Variant, parsed: Variant) -> Dictionary:
 	return {"ops": [["from_base_json", type, null, json_text]], "base": null, "result": parsed, "completed": true}

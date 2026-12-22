@@ -364265,6 +364265,246 @@
         "test_reference_graph_and_actual_c08_json_io_apply"
       ],
       "runtime_proof": "/root/C08JsonIOApplyProof"
+    },
+    "source_json_io_serializer_map_objectives_write_state_input.exec_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_serializer_map_objectives_write_state",
+      "godot_symbol": "source_json_io_serializer_map_objectives_write_state_input.exec_present",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.write(Json,MapObjectives,Class)",
+      "java_expr": "                for(var obj : exec){",
+      "rule": "False derefs exec after writeArrayStart, NPE.",
+      "tests": [
+        "test_c08_json_io_serializer_map_objectives_write_registration",
+        "test_all_c08_json_io_serializer_map_objectives_write_input_evidence_is_exact",
+        "test_json_io_serializer_map_objectives_write_state",
+        "test_reference_graph_and_actual_c08_json_io_serializer_map_objectives_write"
+      ],
+      "runtime_proof": "/root/C08JsonIOSerializerMapObjectivesWriteProof"
+    },
+    "source_json_io_serializer_map_objectives_write_state_input.objectives": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_serializer_map_objectives_write_state",
+      "godot_symbol": "source_json_io_serializer_map_objectives_write_state_input.objectives",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.write(Json,MapObjectives,Class)",
+      "java_expr": "                for(var obj : exec){",
+      "rule": "Objective descriptors in exec order: id/class/anonymous/fields/parent ids/editor legs.",
+      "tests": [
+        "test_c08_json_io_serializer_map_objectives_write_registration",
+        "test_all_c08_json_io_serializer_map_objectives_write_input_evidence_is_exact",
+        "test_json_io_serializer_map_objectives_write_state",
+        "test_reference_graph_and_actual_c08_json_io_serializer_map_objectives_write"
+      ],
+      "runtime_proof": "/root/C08JsonIOSerializerMapObjectivesWriteProof"
+    },
+    "source_json_io_serializer_map_objectives_write_state_input.known_type": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_serializer_map_objectives_write_state",
+      "godot_symbol": "source_json_io_serializer_map_objectives_write_state_input.known_type",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.write(Json,MapObjectives,Class)",
+      "java_expr": "            public void write(Json json, MapObjectives exec, Class knownType){",
+      "rule": "knownType unused.",
+      "tests": [
+        "test_c08_json_io_serializer_map_objectives_write_registration",
+        "test_all_c08_json_io_serializer_map_objectives_write_input_evidence_is_exact",
+        "test_json_io_serializer_map_objectives_write_state",
+        "test_reference_graph_and_actual_c08_json_io_serializer_map_objectives_write"
+      ],
+      "runtime_proof": "/root/C08JsonIOSerializerMapObjectivesWriteProof"
+    },
+    "source_json_io_serializer_map_objectives_write_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_serializer_map_objectives_write_state",
+      "godot_symbol": "source_json_io_serializer_map_objectives_write_state_result.ops",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.write(Json,MapObjectives,Class)",
+      "java_expr": "                    json.writeObjectEnd();",
+      "rule": "Ordered array/object/fields/parents/editorPos ops.",
+      "tests": [
+        "test_c08_json_io_serializer_map_objectives_write_registration",
+        "test_all_c08_json_io_serializer_map_objectives_write_input_evidence_is_exact",
+        "test_json_io_serializer_map_objectives_write_state",
+        "test_reference_graph_and_actual_c08_json_io_serializer_map_objectives_write"
+      ],
+      "runtime_proof": "/root/C08JsonIOSerializerMapObjectivesWriteProof"
+    },
+    "source_json_io_serializer_map_objectives_write_state_result.written": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_serializer_map_objectives_write_state",
+      "godot_symbol": "source_json_io_serializer_map_objectives_write_state_result.written",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.write(Json,MapObjectives,Class)",
+      "java_expr": "                    json.writeValue(\"editorPos\", Point2.pack(obj.editorX, obj.editorY));",
+      "rule": "Written objective descriptors, partial on null objective, null on null exec.",
+      "tests": [
+        "test_c08_json_io_serializer_map_objectives_write_registration",
+        "test_all_c08_json_io_serializer_map_objectives_write_input_evidence_is_exact",
+        "test_json_io_serializer_map_objectives_write_state",
+        "test_reference_graph_and_actual_c08_json_io_serializer_map_objectives_write"
+      ],
+      "runtime_proof": "/root/C08JsonIOSerializerMapObjectivesWriteProof"
+    },
+    "source_json_io_serializer_map_objectives_write_state_result.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_serializer_map_objectives_write_state",
+      "godot_symbol": "source_json_io_serializer_map_objectives_write_state_result.error",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.write(Json,MapObjectives,Class)",
+      "java_expr": "                for(var obj : exec){",
+      "rule": "NullPointerException on null exec/objective, else empty.",
+      "tests": [
+        "test_c08_json_io_serializer_map_objectives_write_registration",
+        "test_all_c08_json_io_serializer_map_objectives_write_input_evidence_is_exact",
+        "test_json_io_serializer_map_objectives_write_state",
+        "test_reference_graph_and_actual_c08_json_io_serializer_map_objectives_write"
+      ],
+      "runtime_proof": "/root/C08JsonIOSerializerMapObjectivesWriteProof"
+    },
+    "source_json_io_serializer_map_objectives_write_state_result.completed": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_serializer_map_objectives_write_state",
+      "godot_symbol": "source_json_io_serializer_map_objectives_write_state_result.completed",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.write(Json,MapObjectives,Class)",
+      "java_expr": "                    json.writeObjectEnd();",
+      "rule": "False on NPE legs.",
+      "tests": [
+        "test_c08_json_io_serializer_map_objectives_write_registration",
+        "test_all_c08_json_io_serializer_map_objectives_write_input_evidence_is_exact",
+        "test_json_io_serializer_map_objectives_write_state",
+        "test_reference_graph_and_actual_c08_json_io_serializer_map_objectives_write"
+      ],
+      "runtime_proof": "/root/C08JsonIOSerializerMapObjectivesWriteProof"
+    },
+    "source_json_io_serializer_map_objectives_read_state_input.data_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_serializer_map_objectives_read_state",
+      "godot_symbol": "source_json_io_serializer_map_objectives_read_state_input.data_present",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.read(Json,JsonValue,Class)",
+      "java_expr": "                for(var value = data.child; value != null; value = value.next){",
+      "rule": "False derefs data.child after new MapObjectives, NPE.",
+      "tests": [
+        "test_c08_json_io_serializer_map_objectives_read_registration",
+        "test_all_c08_json_io_serializer_map_objectives_read_input_evidence_is_exact",
+        "test_json_io_serializer_map_objectives_read_state",
+        "test_reference_graph_and_actual_c08_json_io_serializer_map_objectives_read"
+      ],
+      "runtime_proof": "/root/C08JsonIOSerializerMapObjectivesReadProof"
+    },
+    "source_json_io_serializer_map_objectives_read_state_input.values": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_serializer_map_objectives_read_state",
+      "godot_symbol": "source_json_io_serializer_map_objectives_read_state_input.values",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.read(Json,JsonValue,Class)",
+      "java_expr": "                for(var value = data.child; value != null; value = value.next){",
+      "rule": "JsonValue child descriptors in order: class tag/read result/editorPos/parents.",
+      "tests": [
+        "test_c08_json_io_serializer_map_objectives_read_registration",
+        "test_all_c08_json_io_serializer_map_objectives_read_input_evidence_is_exact",
+        "test_json_io_serializer_map_objectives_read_state",
+        "test_reference_graph_and_actual_c08_json_io_serializer_map_objectives_read"
+      ],
+      "runtime_proof": "/root/C08JsonIOSerializerMapObjectivesReadProof"
+    },
+    "source_json_io_serializer_map_objectives_read_state_input.type": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_serializer_map_objectives_read_state",
+      "godot_symbol": "source_json_io_serializer_map_objectives_read_state_input.type",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.read(Json,JsonValue,Class)",
+      "java_expr": "            public MapObjectives read(Json json, JsonValue data, Class type){",
+      "rule": "type unused.",
+      "tests": [
+        "test_c08_json_io_serializer_map_objectives_read_registration",
+        "test_all_c08_json_io_serializer_map_objectives_read_input_evidence_is_exact",
+        "test_json_io_serializer_map_objectives_read_state",
+        "test_reference_graph_and_actual_c08_json_io_serializer_map_objectives_read"
+      ],
+      "runtime_proof": "/root/C08JsonIOSerializerMapObjectivesReadProof"
+    },
+    "source_json_io_serializer_map_objectives_read_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_serializer_map_objectives_read_state",
+      "godot_symbol": "source_json_io_serializer_map_objectives_read_state_result.ops",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.read(Json,JsonValue,Class)",
+      "java_expr": "                return exec;",
+      "rule": "Ordered new/read_value/get_int/all_add/validate/parents_add ops.",
+      "tests": [
+        "test_c08_json_io_serializer_map_objectives_read_registration",
+        "test_all_c08_json_io_serializer_map_objectives_read_input_evidence_is_exact",
+        "test_json_io_serializer_map_objectives_read_state",
+        "test_reference_graph_and_actual_c08_json_io_serializer_map_objectives_read"
+      ],
+      "runtime_proof": "/root/C08JsonIOSerializerMapObjectivesReadProof"
+    },
+    "source_json_io_serializer_map_objectives_read_state_result.result": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_serializer_map_objectives_read_state",
+      "godot_symbol": "source_json_io_serializer_map_objectives_read_state_result.result",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.read(Json,JsonValue,Class)",
+      "java_expr": "                return exec;",
+      "rule": "MapObjectives descriptor, empty on lowercase early return, null on throw legs.",
+      "tests": [
+        "test_c08_json_io_serializer_map_objectives_read_registration",
+        "test_all_c08_json_io_serializer_map_objectives_read_input_evidence_is_exact",
+        "test_json_io_serializer_map_objectives_read_state",
+        "test_reference_graph_and_actual_c08_json_io_serializer_map_objectives_read"
+      ],
+      "runtime_proof": "/root/C08JsonIOSerializerMapObjectivesReadProof"
+    },
+    "source_json_io_serializer_map_objectives_read_state_result.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_serializer_map_objectives_read_state",
+      "godot_symbol": "source_json_io_serializer_map_objectives_read_state_result.error",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.read(Json,JsonValue,Class)",
+      "java_expr": "                    obj.validate();",
+      "rule": "Exception name on throw legs, else empty.",
+      "tests": [
+        "test_c08_json_io_serializer_map_objectives_read_registration",
+        "test_all_c08_json_io_serializer_map_objectives_read_input_evidence_is_exact",
+        "test_json_io_serializer_map_objectives_read_state",
+        "test_reference_graph_and_actual_c08_json_io_serializer_map_objectives_read"
+      ],
+      "runtime_proof": "/root/C08JsonIOSerializerMapObjectivesReadProof"
+    },
+    "source_json_io_serializer_map_objectives_read_state_result.completed": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_serializer_map_objectives_read_state",
+      "godot_symbol": "source_json_io_serializer_map_objectives_read_state_result.completed",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.read(Json,JsonValue,Class)",
+      "java_expr": "                return exec;",
+      "rule": "False on throw legs.",
+      "tests": [
+        "test_c08_json_io_serializer_map_objectives_read_registration",
+        "test_all_c08_json_io_serializer_map_objectives_read_input_evidence_is_exact",
+        "test_json_io_serializer_map_objectives_read_state",
+        "test_reference_graph_and_actual_c08_json_io_serializer_map_objectives_read"
+      ],
+      "runtime_proof": "/root/C08JsonIOSerializerMapObjectivesReadProof"
+    },
+    "source_json_io_serializer_map_objectives_read_state_result.early_return": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_serializer_map_objectives_read_state",
+      "godot_symbol": "source_json_io_serializer_map_objectives_read_state_result.early_return",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.read(Json,JsonValue,Class)",
+      "java_expr": "                        return new MapObjectives();",
+      "rule": "True only on lowercase class-tag early return.",
+      "tests": [
+        "test_c08_json_io_serializer_map_objectives_read_registration",
+        "test_all_c08_json_io_serializer_map_objectives_read_input_evidence_is_exact",
+        "test_json_io_serializer_map_objectives_read_state",
+        "test_reference_graph_and_actual_c08_json_io_serializer_map_objectives_read"
+      ],
+      "runtime_proof": "/root/C08JsonIOSerializerMapObjectivesReadProof"
     }
   },
   "version": 1

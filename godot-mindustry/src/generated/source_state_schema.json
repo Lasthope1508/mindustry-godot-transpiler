@@ -403570,6 +403570,192 @@
       },
       "runtime_proof": "/root/C08JsonIOApplyProof",
       "rule": "Source-backed JsonIO.apply(Json) state from JsonIO.java."
+    },
+    "source_json_io_serializer_map_objectives_write_state_input": {
+      "status": "active",
+      "owner": "SourceJsonIOState.source_json_io_serializer_map_objectives_write_state",
+      "source_slice": "N2875",
+      "keys": {
+        "exec_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                for(var obj : exec){",
+          "rule": "False derefs exec after writeArrayStart, NPE.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_map_objectives_write_state"
+          ]
+        },
+        "objectives": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                for(var obj : exec){",
+          "rule": "Objective descriptors in exec order: id/class/anonymous/fields/parent ids/editor legs.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_map_objectives_write_state"
+          ]
+        },
+        "known_type": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "            public void write(Json json, MapObjectives exec, Class knownType){",
+          "rule": "knownType unused.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_map_objectives_write_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08JsonIOSerializerMapObjectivesWriteProof",
+      "rule": "Source-backed JsonIO.write(Json,MapObjectives,Class) [json_io_serializer_map_objectives_write] state."
+    },
+    "source_json_io_serializer_map_objectives_write_state_result": {
+      "status": "active",
+      "owner": "SourceJsonIOState.source_json_io_serializer_map_objectives_write_state",
+      "source_slice": "N2875",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                    json.writeObjectEnd();",
+          "rule": "Ordered array/object/fields/parents/editorPos ops.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_map_objectives_write_state"
+          ]
+        },
+        "written": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                    json.writeValue(\"editorPos\", Point2.pack(obj.editorX, obj.editorY));",
+          "rule": "Written objective descriptors, partial on null objective, null on null exec.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_map_objectives_write_state"
+          ]
+        },
+        "error": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                for(var obj : exec){",
+          "rule": "NullPointerException on null exec/objective, else empty.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_map_objectives_write_state"
+          ]
+        },
+        "completed": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                    json.writeObjectEnd();",
+          "rule": "False on NPE legs.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_map_objectives_write_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08JsonIOSerializerMapObjectivesWriteProof",
+      "rule": "Source-backed JsonIO.write(Json,MapObjectives,Class) [json_io_serializer_map_objectives_write] state."
+    },
+    "source_json_io_serializer_map_objectives_read_state_input": {
+      "status": "active",
+      "owner": "SourceJsonIOState.source_json_io_serializer_map_objectives_read_state",
+      "source_slice": "N2875",
+      "keys": {
+        "data_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                for(var value = data.child; value != null; value = value.next){",
+          "rule": "False derefs data.child after new MapObjectives, NPE.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_map_objectives_read_state"
+          ]
+        },
+        "values": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                for(var value = data.child; value != null; value = value.next){",
+          "rule": "JsonValue child descriptors in order: class tag/read result/editorPos/parents.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_map_objectives_read_state"
+          ]
+        },
+        "type": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "            public MapObjectives read(Json json, JsonValue data, Class type){",
+          "rule": "type unused.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_map_objectives_read_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08JsonIOSerializerMapObjectivesReadProof",
+      "rule": "Source-backed JsonIO.read(Json,JsonValue,Class) [json_io_serializer_map_objectives_read] state."
+    },
+    "source_json_io_serializer_map_objectives_read_state_result": {
+      "status": "active",
+      "owner": "SourceJsonIOState.source_json_io_serializer_map_objectives_read_state",
+      "source_slice": "N2875",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                return exec;",
+          "rule": "Ordered new/read_value/get_int/all_add/validate/parents_add ops.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_map_objectives_read_state"
+          ]
+        },
+        "result": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                return exec;",
+          "rule": "MapObjectives descriptor, empty on lowercase early return, null on throw legs.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_map_objectives_read_state"
+          ]
+        },
+        "error": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                    obj.validate();",
+          "rule": "Exception name on throw legs, else empty.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_map_objectives_read_state"
+          ]
+        },
+        "completed": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                return exec;",
+          "rule": "False on throw legs.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_map_objectives_read_state"
+          ]
+        },
+        "early_return": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                        return new MapObjectives();",
+          "rule": "True only on lowercase class-tag early return.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_map_objectives_read_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08JsonIOSerializerMapObjectivesReadProof",
+      "rule": "Source-backed JsonIO.read(Json,JsonValue,Class) [json_io_serializer_map_objectives_read] state."
     }
   },
   "version": 1

@@ -161303,6 +161303,83 @@
       ],
       "runtime_proof": "/root/C08JsonIOApplyProof",
       "rule": "Source-backed JsonIO.apply(Json) state from JsonIO.java."
+    },
+    "SourceJsonIOState.source_json_io_serializer_map_objectives_write_state": {
+      "status": "active",
+      "source_slice": "N2875",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "source_method": "JsonIO.write(Json,MapObjectives,Class)",
+      "params": [
+        {
+          "name": "exec_present",
+          "type": "bool",
+          "schema": "source_json_io_serializer_map_objectives_write_state_input.exec_present"
+        },
+        {
+          "name": "objectives",
+          "type": "Array",
+          "schema": "source_json_io_serializer_map_objectives_write_state_input.objectives"
+        },
+        {
+          "name": "known_type",
+          "type": "Variant",
+          "schema": "source_json_io_serializer_map_objectives_write_state_input.known_type"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "written",
+        "error",
+        "completed"
+      ],
+      "tests": [
+        "test_c08_json_io_serializer_map_objectives_write_registration",
+        "test_all_c08_json_io_serializer_map_objectives_write_input_evidence_is_exact",
+        "test_json_io_serializer_map_objectives_write_state",
+        "test_reference_graph_and_actual_c08_json_io_serializer_map_objectives_write"
+      ],
+      "runtime_proof": "/root/C08JsonIOSerializerMapObjectivesWriteProof",
+      "rule": "Source-backed JsonIO.write(Json,MapObjectives,Class) [json_io_serializer_map_objectives_write] state."
+    },
+    "SourceJsonIOState.source_json_io_serializer_map_objectives_read_state": {
+      "status": "active",
+      "source_slice": "N2875",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "source_method": "JsonIO.read(Json,JsonValue,Class)",
+      "params": [
+        {
+          "name": "data_present",
+          "type": "bool",
+          "schema": "source_json_io_serializer_map_objectives_read_state_input.data_present"
+        },
+        {
+          "name": "values",
+          "type": "Array",
+          "schema": "source_json_io_serializer_map_objectives_read_state_input.values"
+        },
+        {
+          "name": "type",
+          "type": "Variant",
+          "schema": "source_json_io_serializer_map_objectives_read_state_input.type"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "result",
+        "error",
+        "completed",
+        "early_return"
+      ],
+      "tests": [
+        "test_c08_json_io_serializer_map_objectives_read_registration",
+        "test_all_c08_json_io_serializer_map_objectives_read_input_evidence_is_exact",
+        "test_json_io_serializer_map_objectives_read_state",
+        "test_reference_graph_and_actual_c08_json_io_serializer_map_objectives_read"
+      ],
+      "runtime_proof": "/root/C08JsonIOSerializerMapObjectivesReadProof",
+      "rule": "Source-backed JsonIO.read(Json,JsonValue,Class) [json_io_serializer_map_objectives_read] state."
     }
   },
   "policy": {
