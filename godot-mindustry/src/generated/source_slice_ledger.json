@@ -165996,6 +165996,77 @@
         "Frame F5 approved 2026-12-21 (draft C8-42 SLOT-C7 part 1): difficulty plus arc Rand state seed0/seed1 plus attack/airOnly/naval flags in, SpawnGroup descriptors in Java order plus final Rand state and nextLong call count out. Arc Rand ported bit-exact: xorshift128+ nextLong, nextDouble (>>>11 * 2^-53), nextFloat (>>>40 * 2^-24), nextLong(bound) rejection sampling, inclusive random(min,max) with min>=max returning min without consuming, chance via nextDouble. Species chance rolls (0.5 quad/antumbra, 0.1 quad/eclipse) are consumed before airOnly/naval filtering; Structs.random consumes even for a single species row; the 0.05 tier chance roll is only consumed once curTier reaches 3 (short-circuit) and curTier is capped back to 3, so bosses never come from progression; extra-group unitAmount 3/(int)scaling is 0 at tier 3; final shift subtracts from begin and end including never ends. The 3 delegate overloads are N2866 call frames, not re-claimed; only generic body lines (closing braces, return out;) were already exact_exprs of earlier slices and are not claimed here.",
         "FREE-check at HEAD 9a919859: java_method Waves.generate(float,Rand,boolean,boolean,boolean) 0-hit, prefix Waves.generate( hits only N2866 delegates, decl+body pair unowned, registry stem and GD symbol source_waves_generate_full_state 0-hit, planned files absent, N2882 free, ledger 2345 / registry 23319 before slice. Canonical-only (game/ source), mirror contracts untouched."
       ]
+    },
+    "N2883": {
+      "status": "done",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_class": "mindustry.game.Schematics",
+      "java_method": "Schematics.rotated(Schematic,boolean)",
+      "godot_owner": "SourceSchematicState.source_schematics_rotated_state",
+      "exact_exprs": [
+        "    private static Schematic rotated(Schematic input, boolean counter){",
+        "        int direction = Mathf.sign(counter);",
+        "        Schematic schem = input == tmpSchem ? tmpSchem2 : tmpSchem;",
+        "        schem.width = input.width;",
+        "        schem.height = input.height;",
+        "        Pools.freeAll(schem.tiles);",
+        "        schem.tiles.clear();",
+        "        for(Stile tile : input.tiles){",
+        "            schem.tiles.add(Pools.obtain(Stile.class, Stile::new).set(tile));",
+        "        int ox = schem.width/2, oy = schem.height/2;",
+        "        schem.tiles.each(req -> {",
+        "            req.config = BuildPlan.pointConfig(req.block, req.config, p -> {",
+        "                int cx = p.x, cy = p.y;",
+        "                int lx = cx;",
+        "                if(direction >= 0){",
+        "                    cx = -cy;",
+        "                    cy = lx;",
+        "                    cx = cy;",
+        "                    cy = -lx;",
+        "                p.set(cx, cy);",
+        "            //rotate actual plan, centered on its multiblock position",
+        "            float wx = (req.x - ox) * tilesize + req.block.offset, wy = (req.y - oy) * tilesize + req.block.offset;",
+        "            float x = wx;",
+        "            if(direction >= 0){",
+        "                wx = -wy;",
+        "                wy = x;",
+        "                wx = wy;",
+        "                wy = -x;",
+        "            req.x = (short)(World.toTile(wx - req.block.offset) + ox);",
+        "            req.y = (short)(World.toTile(wy - req.block.offset) + oy);",
+        "            req.rotation = (byte)Mathf.mod(req.rotation + direction, 4);",
+        "        //assign flipped values, since it's rotated",
+        "        schem.width = input.height;",
+        "        schem.height = input.width;",
+        "        return schem;"
+      ],
+      "source_symbols": [
+        "source_schematics_rotated_state_input.input_present",
+        "source_schematics_rotated_state_input.input_is_tmp",
+        "source_schematics_rotated_state_input.width",
+        "source_schematics_rotated_state_input.height",
+        "source_schematics_rotated_state_input.tiles",
+        "source_schematics_rotated_state_input.counter",
+        "source_schematics_rotated_state_result.target",
+        "source_schematics_rotated_state_result.direction",
+        "source_schematics_rotated_state_result.width",
+        "source_schematics_rotated_state_result.height",
+        "source_schematics_rotated_state_result.tiles",
+        "source_schematics_rotated_state_result.ops",
+        "source_schematics_rotated_state_result.error"
+      ],
+      "tests": [
+        "test_c08_schematics_rotated_registration",
+        "test_all_c08_schematics_rotated_input_evidence_is_exact",
+        "test_schematics_rotated_state",
+        "test_reference_graph_and_actual_c08_schematics_rotated"
+      ],
+      "runtime_proof": "/root/C08SchematicsRotatedProof",
+      "deferred_exprs": [
+        "Schematics.rotated(Schematic,boolean) Windows Godot proof -- debt in GOAL.md section 5: the N2883 proof runs headless on Linux here and waits for a Windows Godot run.",
+        "Frame F6 approved 2026-12-21 (draft C8-42 SLOT-C7 part 2): schematic descriptor plus counter flag in, rotated descriptor out. BuildPlan.pointConfig semantics: Point2 and Point2[] configs are copied and rotated around the origin (counter (-y,x), clockwise (y,-x)); LogicBlock byte[] configs are handed as precomputed link positions and rotated the same way (compress/decompress stays in the frame; malformed logic data returns the original config in Java and is handed as a passthrough kind); base Block.pointConfig returns config unchanged, and a null block with a non-point config also passes through. Target schematic is tmpSchem2 only when input is tmpSchem, otherwise tmpSchem (input tmpSchem2 also yields tmpSchem); target tiles are freed and cleared before copying. Center ox/oy use truncating integer division; plan rotation uses tilesize 8 plus block offset (0 or 4 for even size), World.toTile is Math.round(coord/8), x/y wrap to short, rotation is Mathf.mod(rotation+direction,4) so -1 clockwise becomes 2. Width/height swap only after all tiles; a null block throws after its config rotated, keeping partial tiles and unswapped size; null input throws at input.width before freeAll. Schematics.rotate (N2826) ported only the chaining descriptor frame, not this body; only generic closing-brace lines were already exact_exprs of earlier slices and are not claimed here.",
+        "FREE-check at HEAD ceebbecc: java_method Schematics.rotated(Schematic,boolean) 0-hit, prefix Schematics.rotated( 0-hit, decl+body pair unowned, registry stem and GD symbol source_schematics_rotated_state 0-hit, planned files absent, N2883 free, ledger 2346 / registry 23333 before slice. Canonical-only (game/ source), mirror contracts untouched."
+      ]
     }
   },
   "version": 1

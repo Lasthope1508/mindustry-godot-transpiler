@@ -365977,6 +365977,214 @@
         "test_reference_graph_and_actual_c08_waves_generate_full"
       ],
       "runtime_proof": "/root/C08WavesGenerateFullProof"
+    },
+    "source_schematics_rotated_state_input.input_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_rotated_state",
+      "godot_symbol": "source_schematics_rotated_state_input.input_present",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.rotated(Schematic,boolean)",
+      "java_expr": "        schem.width = input.width;",
+      "rule": "False models a null input schematic.",
+      "tests": [
+        "test_c08_schematics_rotated_registration",
+        "test_all_c08_schematics_rotated_input_evidence_is_exact",
+        "test_schematics_rotated_state",
+        "test_reference_graph_and_actual_c08_schematics_rotated"
+      ],
+      "runtime_proof": "/root/C08SchematicsRotatedProof"
+    },
+    "source_schematics_rotated_state_input.input_is_tmp": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_rotated_state",
+      "godot_symbol": "source_schematics_rotated_state_input.input_is_tmp",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.rotated(Schematic,boolean)",
+      "java_expr": "        Schematic schem = input == tmpSchem ? tmpSchem2 : tmpSchem;",
+      "rule": "True only when input is tmpSchem itself.",
+      "tests": [
+        "test_c08_schematics_rotated_registration",
+        "test_all_c08_schematics_rotated_input_evidence_is_exact",
+        "test_schematics_rotated_state",
+        "test_reference_graph_and_actual_c08_schematics_rotated"
+      ],
+      "runtime_proof": "/root/C08SchematicsRotatedProof"
+    },
+    "source_schematics_rotated_state_input.width": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_rotated_state",
+      "godot_symbol": "source_schematics_rotated_state_input.width",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.rotated(Schematic,boolean)",
+      "java_expr": "        int ox = schem.width/2, oy = schem.height/2;",
+      "rule": "Input width; center uses truncating division.",
+      "tests": [
+        "test_c08_schematics_rotated_registration",
+        "test_all_c08_schematics_rotated_input_evidence_is_exact",
+        "test_schematics_rotated_state",
+        "test_reference_graph_and_actual_c08_schematics_rotated"
+      ],
+      "runtime_proof": "/root/C08SchematicsRotatedProof"
+    },
+    "source_schematics_rotated_state_input.height": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_rotated_state",
+      "godot_symbol": "source_schematics_rotated_state_input.height",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.rotated(Schematic,boolean)",
+      "java_expr": "        schem.height = input.height;",
+      "rule": "Input height.",
+      "tests": [
+        "test_c08_schematics_rotated_registration",
+        "test_all_c08_schematics_rotated_input_evidence_is_exact",
+        "test_schematics_rotated_state",
+        "test_reference_graph_and_actual_c08_schematics_rotated"
+      ],
+      "runtime_proof": "/root/C08SchematicsRotatedProof"
+    },
+    "source_schematics_rotated_state_input.tiles": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_rotated_state",
+      "godot_symbol": "source_schematics_rotated_state_input.tiles",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.rotated(Schematic,boolean)",
+      "java_expr": "        for(Stile tile : input.tiles){",
+      "rule": "Tile descriptors: block, offset, x, y, config_kind, config, rotation.",
+      "tests": [
+        "test_c08_schematics_rotated_registration",
+        "test_all_c08_schematics_rotated_input_evidence_is_exact",
+        "test_schematics_rotated_state",
+        "test_reference_graph_and_actual_c08_schematics_rotated"
+      ],
+      "runtime_proof": "/root/C08SchematicsRotatedProof"
+    },
+    "source_schematics_rotated_state_input.counter": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_rotated_state",
+      "godot_symbol": "source_schematics_rotated_state_input.counter",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.rotated(Schematic,boolean)",
+      "java_expr": "        int direction = Mathf.sign(counter);",
+      "rule": "True rotates counterclockwise, direction +1.",
+      "tests": [
+        "test_c08_schematics_rotated_registration",
+        "test_all_c08_schematics_rotated_input_evidence_is_exact",
+        "test_schematics_rotated_state",
+        "test_reference_graph_and_actual_c08_schematics_rotated"
+      ],
+      "runtime_proof": "/root/C08SchematicsRotatedProof"
+    },
+    "source_schematics_rotated_state_result.target": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_rotated_state",
+      "godot_symbol": "source_schematics_rotated_state_result.target",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.rotated(Schematic,boolean)",
+      "java_expr": "        Pools.freeAll(schem.tiles);",
+      "rule": "tmpSchem2 when input is tmpSchem, else tmpSchem.",
+      "tests": [
+        "test_c08_schematics_rotated_registration",
+        "test_all_c08_schematics_rotated_input_evidence_is_exact",
+        "test_schematics_rotated_state",
+        "test_reference_graph_and_actual_c08_schematics_rotated"
+      ],
+      "runtime_proof": "/root/C08SchematicsRotatedProof"
+    },
+    "source_schematics_rotated_state_result.direction": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_rotated_state",
+      "godot_symbol": "source_schematics_rotated_state_result.direction",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.rotated(Schematic,boolean)",
+      "java_expr": "                if(direction >= 0){",
+      "rule": "Mathf.sign(counter): +1 or -1.",
+      "tests": [
+        "test_c08_schematics_rotated_registration",
+        "test_all_c08_schematics_rotated_input_evidence_is_exact",
+        "test_schematics_rotated_state",
+        "test_reference_graph_and_actual_c08_schematics_rotated"
+      ],
+      "runtime_proof": "/root/C08SchematicsRotatedProof"
+    },
+    "source_schematics_rotated_state_result.width": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_rotated_state",
+      "godot_symbol": "source_schematics_rotated_state_result.width",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.rotated(Schematic,boolean)",
+      "java_expr": "        schem.width = input.height;",
+      "rule": "Swapped width, unswapped on throw.",
+      "tests": [
+        "test_c08_schematics_rotated_registration",
+        "test_all_c08_schematics_rotated_input_evidence_is_exact",
+        "test_schematics_rotated_state",
+        "test_reference_graph_and_actual_c08_schematics_rotated"
+      ],
+      "runtime_proof": "/root/C08SchematicsRotatedProof"
+    },
+    "source_schematics_rotated_state_result.height": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_rotated_state",
+      "godot_symbol": "source_schematics_rotated_state_result.height",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.rotated(Schematic,boolean)",
+      "java_expr": "        schem.height = input.width;",
+      "rule": "Swapped height, unswapped on throw.",
+      "tests": [
+        "test_c08_schematics_rotated_registration",
+        "test_all_c08_schematics_rotated_input_evidence_is_exact",
+        "test_schematics_rotated_state",
+        "test_reference_graph_and_actual_c08_schematics_rotated"
+      ],
+      "runtime_proof": "/root/C08SchematicsRotatedProof"
+    },
+    "source_schematics_rotated_state_result.tiles": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_rotated_state",
+      "godot_symbol": "source_schematics_rotated_state_result.tiles",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.rotated(Schematic,boolean)",
+      "java_expr": "            schem.tiles.add(Pools.obtain(Stile.class, Stile::new).set(tile));",
+      "rule": "Copied tiles rotated in Java order, partial on throw.",
+      "tests": [
+        "test_c08_schematics_rotated_registration",
+        "test_all_c08_schematics_rotated_input_evidence_is_exact",
+        "test_schematics_rotated_state",
+        "test_reference_graph_and_actual_c08_schematics_rotated"
+      ],
+      "runtime_proof": "/root/C08SchematicsRotatedProof"
+    },
+    "source_schematics_rotated_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_rotated_state",
+      "godot_symbol": "source_schematics_rotated_state_result.ops",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.rotated(Schematic,boolean)",
+      "java_expr": "        schem.tiles.clear();",
+      "rule": "free_all then clear on the target, before copying.",
+      "tests": [
+        "test_c08_schematics_rotated_registration",
+        "test_all_c08_schematics_rotated_input_evidence_is_exact",
+        "test_schematics_rotated_state",
+        "test_reference_graph_and_actual_c08_schematics_rotated"
+      ],
+      "runtime_proof": "/root/C08SchematicsRotatedProof"
+    },
+    "source_schematics_rotated_state_result.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_rotated_state",
+      "godot_symbol": "source_schematics_rotated_state_result.error",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.rotated(Schematic,boolean)",
+      "java_expr": "            req.rotation = (byte)Mathf.mod(req.rotation + direction, 4);",
+      "rule": "NullPointerException name or null.",
+      "tests": [
+        "test_c08_schematics_rotated_registration",
+        "test_all_c08_schematics_rotated_input_evidence_is_exact",
+        "test_schematics_rotated_state",
+        "test_reference_graph_and_actual_c08_schematics_rotated"
+      ],
+      "runtime_proof": "/root/C08SchematicsRotatedProof"
     }
   },
   "version": 1

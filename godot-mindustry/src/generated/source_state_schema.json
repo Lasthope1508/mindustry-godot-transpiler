@@ -404802,6 +404802,154 @@
       },
       "runtime_proof": "/root/C08WavesGenerateFullProof",
       "rule": "Source-backed Waves.generate(float,Rand,boolean,boolean,boolean) state."
+    },
+    "source_schematics_rotated_state_input": {
+      "status": "active",
+      "owner": "SourceSchematicState.source_schematics_rotated_state",
+      "source_slice": "N2883",
+      "keys": {
+        "input_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "        schem.width = input.width;",
+          "rule": "False models a null input schematic.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_rotated_state"
+          ]
+        },
+        "input_is_tmp": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "        Schematic schem = input == tmpSchem ? tmpSchem2 : tmpSchem;",
+          "rule": "True only when input is tmpSchem itself.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_rotated_state"
+          ]
+        },
+        "width": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "        int ox = schem.width/2, oy = schem.height/2;",
+          "rule": "Input width; center uses truncating division.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_rotated_state"
+          ]
+        },
+        "height": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "        schem.height = input.height;",
+          "rule": "Input height.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_rotated_state"
+          ]
+        },
+        "tiles": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "        for(Stile tile : input.tiles){",
+          "rule": "Tile descriptors: block, offset, x, y, config_kind, config, rotation.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_rotated_state"
+          ]
+        },
+        "counter": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "        int direction = Mathf.sign(counter);",
+          "rule": "True rotates counterclockwise, direction +1.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_rotated_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SchematicsRotatedProof",
+      "rule": "Source-backed Schematics.rotated(Schematic,boolean) state."
+    },
+    "source_schematics_rotated_state_result": {
+      "status": "active",
+      "owner": "SourceSchematicState.source_schematics_rotated_state",
+      "source_slice": "N2883",
+      "keys": {
+        "target": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "        Pools.freeAll(schem.tiles);",
+          "rule": "tmpSchem2 when input is tmpSchem, else tmpSchem.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_rotated_state"
+          ]
+        },
+        "direction": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "                if(direction >= 0){",
+          "rule": "Mathf.sign(counter): +1 or -1.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_rotated_state"
+          ]
+        },
+        "width": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "        schem.width = input.height;",
+          "rule": "Swapped width, unswapped on throw.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_rotated_state"
+          ]
+        },
+        "height": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "        schem.height = input.width;",
+          "rule": "Swapped height, unswapped on throw.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_rotated_state"
+          ]
+        },
+        "tiles": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "            schem.tiles.add(Pools.obtain(Stile.class, Stile::new).set(tile));",
+          "rule": "Copied tiles rotated in Java order, partial on throw.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_rotated_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "        schem.tiles.clear();",
+          "rule": "free_all then clear on the target, before copying.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_rotated_state"
+          ]
+        },
+        "error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "            req.rotation = (byte)Mathf.mod(req.rotation + direction, 4);",
+          "rule": "NullPointerException name or null.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_rotated_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SchematicsRotatedProof",
+      "rule": "Source-backed Schematics.rotated(Schematic,boolean) state."
     }
   },
   "version": 1

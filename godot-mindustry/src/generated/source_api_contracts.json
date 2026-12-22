@@ -161709,6 +161709,62 @@
       ],
       "runtime_proof": "/root/C08WavesGenerateFullProof",
       "rule": "Source-backed Waves.generate(float,Rand,boolean,boolean,boolean) state."
+    },
+    "SourceSchematicState.source_schematics_rotated_state": {
+      "status": "active",
+      "source_slice": "N2883",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "source_method": "Schematics.rotated(Schematic,boolean)",
+      "params": [
+        {
+          "name": "input_present",
+          "type": "bool",
+          "schema": "source_schematics_rotated_state_input.input_present"
+        },
+        {
+          "name": "input_is_tmp",
+          "type": "bool",
+          "schema": "source_schematics_rotated_state_input.input_is_tmp"
+        },
+        {
+          "name": "width",
+          "type": "int",
+          "schema": "source_schematics_rotated_state_input.width"
+        },
+        {
+          "name": "height",
+          "type": "int",
+          "schema": "source_schematics_rotated_state_input.height"
+        },
+        {
+          "name": "tiles",
+          "type": "Array",
+          "schema": "source_schematics_rotated_state_input.tiles"
+        },
+        {
+          "name": "counter",
+          "type": "bool",
+          "schema": "source_schematics_rotated_state_input.counter"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "target",
+        "direction",
+        "width",
+        "height",
+        "tiles",
+        "ops",
+        "error"
+      ],
+      "tests": [
+        "test_c08_schematics_rotated_registration",
+        "test_all_c08_schematics_rotated_input_evidence_is_exact",
+        "test_schematics_rotated_state",
+        "test_reference_graph_and_actual_c08_schematics_rotated"
+      ],
+      "runtime_proof": "/root/C08SchematicsRotatedProof",
+      "rule": "Source-backed Schematics.rotated(Schematic,boolean) state."
     }
   },
   "policy": {

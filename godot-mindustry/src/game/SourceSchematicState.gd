@@ -1026,3 +1026,73 @@ static func source_schematics_rotate_state(input: Variant, times: int, rotated_r
 		ops.append(["rotated", sign])
 		current = rotated_results[i]
 	return {"schematic": current, "ops": ops, "sign": sign, "rotations": rotations}
+
+# Schematics.rotated(Schematic, boolean)
+# (Schematics.java:695-743, N2883, frame F6):
+# direction is sign(counter); the target is the
+# other tmp schematic; tiles are copied, point
+# configs rotate around the origin, plans rotate
+# around the integer center with the block offset,
+# rotation mods by 4, width and height swap last.
+# A null block throws after its config rotated,
+# leaving partial tiles and unswapped size. After
+# rotate (685), Java order.
+static func source_schematics_rotated_state(input_present: bool, input_is_tmp: bool, width: int, height: int, tiles: Array, counter: bool) -> Dictionary:
+	var direction: int = 1 if counter else -1
+	var target: String = "tmpSchem2" if input_is_tmp else "tmpSchem"
+	if not input_present:
+		return {"target": target, "direction": direction, "width": 0, "height": 0, "tiles": [], "ops": [], "error": "NullPointerException"}
+	var ops: Array = [["free_all", target], ["clear", target]]
+	var out_tiles: Array = []
+	for tile in tiles:
+		out_tiles.append(tile.duplicate(true))
+	var ox: int = int(width / 2.0)
+	var oy: int = int(height / 2.0)
+	for req in out_tiles:
+		req["config"] = _rotated_point_config(req, direction)
+		if req.get("offset") == null:
+			return {"target": target, "direction": direction, "width": width, "height": height, "tiles": out_tiles, "ops": ops, "error": "NullPointerException"}
+		var offset: float = float(req.get("offset"))
+		var wx: float = (int(req.get("x")) - ox) * 8.0 + offset
+		var wy: float = (int(req.get("y")) - oy) * 8.0 + offset
+		var lx: float = wx
+		if direction >= 0:
+			wx = -wy
+			wy = lx
+		else:
+			wx = wy
+			wy = -lx
+		req["x"] = wrapi(int(floor((wx - offset) / 8.0 + 0.5)) + ox, -32768, 32768)
+		req["y"] = wrapi(int(floor((wy - offset) / 8.0 + 0.5)) + oy, -32768, 32768)
+		req["rotation"] = posmod(int(req.get("rotation")) + direction, 4)
+	return {"target": target, "direction": direction, "width": height, "height": width, "tiles": out_tiles, "ops": ops, "error": null}
+
+
+static func _rotated_point_config(req: Dictionary, direction: int) -> Variant:
+	var kind: String = str(req.get("config_kind"))
+	var config: Variant = req.get("config")
+	match kind:
+		"point":
+			return _rotated_point(config, direction)
+		"points":
+			var result: Array = []
+			for p in config:
+				result.append(_rotated_point(p, direction))
+			return result
+		"logic_links":
+			if req.get("block") == null:
+				return config
+			var links: Array = []
+			for link in config:
+				var rotated: Array = _rotated_point([link[0], link[1]], direction)
+				links.append([rotated[0], rotated[1], link[2]])
+			return links
+	return config
+
+
+static func _rotated_point(p: Array, direction: int) -> Array:
+	var cx: int = int(p[0])
+	var cy: int = int(p[1])
+	if direction >= 0:
+		return [-cy, cx]
+	return [cy, -cx]
