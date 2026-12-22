@@ -1501,6 +1501,48 @@ static func source_save11_read_state(context: Variant, throws_at: String, error:
 	ops.append(["set_temporary_mapper", null])
 	return {"ops": ops, "mapper_cleared": true, "error": "", "completed": true}
 
+# Save11.readDataPatches(DataInput)
+# (Save11.java:43-57, N2878, twin-register
+# qua owner goc N2791): old simplified
+# string-only patches; unsigned byte amount,
+# per patch int len, byte[len] readFully,
+# PatchAsset from the UTF-8 string; then fire
+# DataPatchLoadEvent and state.data.load, in
+# that order, only when the loop completes.
+# Negative len throws NegativeArraySize, short
+# stream throws EOF; partial assets are kept
+# and neither fire nor load runs. Frame:
+# stream-descriptor.
+static func source_save11_read_data_patches_state(amount: int, entries: Array) -> Dictionary:
+	var amount_count: int = wrapi(amount, 0, 256)
+	var ops: Array = [["read_unsigned_byte", amount_count]]
+	var assets: Array = []
+	for i in amount_count:
+		if i >= entries.size():
+			return {"ops": ops, "assets": assets, "count": assets.size(), "error": "EOFException", "thrown": true, "completed": false}
+		var entry: Dictionary = entries[i]
+		var length: int = wrapi(int(entry.get("len", 0)), -2147483648, 2147483648)
+		ops.append(["read_int", length])
+		if length < 0:
+			return {"ops": ops, "assets": assets, "count": assets.size(), "error": "NegativeArraySizeException: " + str(length), "thrown": true, "completed": false}
+		var bytes_in: Array = entry.get("bytes", [])
+		if bytes_in.size() < length:
+			ops.append(["read_fully", length])
+			return {"ops": ops, "assets": assets, "count": assets.size(), "error": "EOFException", "thrown": true, "completed": false}
+		var used: PackedByteArray = PackedByteArray()
+		var used_arr: Array = []
+		for j in length:
+			var byte_value: int = wrapi(int(bytes_in[j]), 0, 256)
+			used.append(byte_value)
+			used_arr.append(byte_value)
+		ops.append(["read_fully", used_arr])
+		var text: String = used.get_string_from_utf8()
+		assets.append(text)
+		ops.append(["add_patch_asset", text])
+	ops.append(["fire_data_patch_load", assets])
+	ops.append(["data_load", assets])
+	return {"ops": ops, "assets": assets, "count": assets.size(), "error": "", "thrown": false, "completed": true}
+
 # LegacySaveVersion.readMap
 # (LegacySaveVersion.java:19-105, N2859,
 # twin-register qua owner goc N2821): unsigned

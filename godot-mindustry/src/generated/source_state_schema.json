@@ -403882,6 +403882,104 @@
       },
       "runtime_proof": "/root/C08TypeIOReadObjectFullProof",
       "rule": "Source-backed TypeIO.readObject(Reads, boolean, ContentMapper, boolean, boolean) state from TypeIO.java."
+    },
+    "source_save11_read_data_patches_state_input": {
+      "status": "active",
+      "owner": "SourceSaveIOState.source_save11_read_data_patches_state",
+      "source_slice": "N2878",
+      "keys": {
+        "amount": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/versions/Save11.java",
+          "java_expr": "        int amount = stream.readUnsignedByte();",
+          "rule": "stream.readUnsignedByte() patch count, narrowed to unsigned byte 0..255.",
+          "used_by": [
+            "SourceSaveIOState.source_save11_read_data_patches_state"
+          ]
+        },
+        "entries": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/versions/Save11.java",
+          "java_expr": "            int len = stream.readInt();",
+          "rule": "Per patch {len, bytes}: int len then byte[len] readFully; missing entry is EOF at readInt, short bytes is EOF in readFully.",
+          "used_by": [
+            "SourceSaveIOState.source_save11_read_data_patches_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08Save11ReadDataPatchesProof",
+      "rule": "Source-backed Save11.readDataPatches(DataInput) state from Save11.java."
+    },
+    "source_save11_read_data_patches_state_result": {
+      "status": "active",
+      "owner": "SourceSaveIOState.source_save11_read_data_patches_state",
+      "source_slice": "N2878",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/versions/Save11.java",
+          "java_expr": "        Events.fire(new DataPatchLoadEvent(assets));",
+          "rule": "Stream reads, PatchAsset adds, fire and data load legs in Java evaluation order.",
+          "used_by": [
+            "SourceSaveIOState.source_save11_read_data_patches_state"
+          ]
+        },
+        "assets": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/versions/Save11.java",
+          "java_expr": "            assets.add(new PatchAsset(new String(bytes, Strings.utf8)));",
+          "rule": "PatchAsset patch texts decoded UTF-8 in read order; partial list kept on throw.",
+          "used_by": [
+            "SourceSaveIOState.source_save11_read_data_patches_state"
+          ]
+        },
+        "count": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/versions/Save11.java",
+          "java_expr": "        int amount = stream.readUnsignedByte();",
+          "rule": "Assets added so far; equals amount on completion.",
+          "used_by": [
+            "SourceSaveIOState.source_save11_read_data_patches_state"
+          ]
+        },
+        "error": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/versions/Save11.java",
+          "java_expr": "            byte[] bytes = new byte[len];",
+          "rule": "Empty on completion; NegativeArraySizeException for negative len, EOFException for short stream.",
+          "used_by": [
+            "SourceSaveIOState.source_save11_read_data_patches_state"
+          ]
+        },
+        "thrown": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/versions/Save11.java",
+          "java_expr": "            stream.readFully(bytes);",
+          "rule": "True when NegativeArraySize or EOF aborts the loop before fire/load.",
+          "used_by": [
+            "SourceSaveIOState.source_save11_read_data_patches_state"
+          ]
+        },
+        "completed": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/versions/Save11.java",
+          "java_expr": "        state.data.load(assets);",
+          "rule": "True only when the loop, fire and data load all complete.",
+          "used_by": [
+            "SourceSaveIOState.source_save11_read_data_patches_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08Save11ReadDataPatchesProof",
+      "rule": "Source-backed Save11.readDataPatches(DataInput) state from Save11.java."
     }
   },
   "version": 1
