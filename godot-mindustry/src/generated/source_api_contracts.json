@@ -162175,6 +162175,49 @@
       ],
       "runtime_proof": "/root/C08TeamEntriesLoadProof",
       "rule": "Source-backed TeamEntries.load() state."
+    },
+    "SourceContentRegistryRuntimeState.source_blocks_load_state": {
+      "status": "active",
+      "source_slice": "N2886",
+      "java_source": "core/src/mindustry/content/Blocks.java",
+      "source_method": "Blocks.load()",
+      "params": [
+        {
+          "name": "throw_at",
+          "type": "int",
+          "schema": "source_blocks_load_state_input.throw_at"
+        },
+        {
+          "name": "error",
+          "type": "Object",
+          "schema": "source_blocks_load_state_input.error"
+        },
+        {
+          "name": "max_block_size",
+          "type": "int",
+          "schema": "source_blocks_load_state_input.max_block_size"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "assignments",
+        "content_names",
+        "types",
+        "regions",
+        "construct_blocks",
+        "legacy",
+        "throws",
+        "error",
+        "completed"
+      ],
+      "tests": [
+        "test_c08_blocks_load_registration",
+        "test_all_c08_blocks_load_input_evidence_is_exact",
+        "test_blocks_load_state",
+        "test_reference_graph_and_actual_c08_blocks_load"
+      ],
+      "runtime_proof": "/root/C08BlocksLoadProof",
+      "rule": "Source-backed Blocks.load() state."
     }
   },
   "policy": {

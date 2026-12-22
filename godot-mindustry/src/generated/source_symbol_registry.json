@@ -366729,6 +366729,198 @@
         "test_reference_graph_and_actual_c08_team_entries_load"
       ],
       "runtime_proof": "/root/C08TeamEntriesLoadProof"
+    },
+    "source_blocks_load_state_input.throw_at": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_blocks_load_state",
+      "godot_symbol": "source_blocks_load_state_input.throw_at",
+      "java_source": "core/src/mindustry/content/Blocks.java",
+      "java_method": "Blocks.load()",
+      "java_expr": "    public static void load(){",
+      "rule": "Source-backed Blocks.load() input throw_at.",
+      "tests": [
+        "test_c08_blocks_load_registration",
+        "test_all_c08_blocks_load_input_evidence_is_exact",
+        "test_blocks_load_state",
+        "test_reference_graph_and_actual_c08_blocks_load"
+      ],
+      "runtime_proof": "/root/C08BlocksLoadProof"
+    },
+    "source_blocks_load_state_input.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_blocks_load_state",
+      "godot_symbol": "source_blocks_load_state_input.error",
+      "java_source": "core/src/mindustry/content/Blocks.java",
+      "java_method": "Blocks.load()",
+      "java_expr": "    public static void load(){",
+      "rule": "Source-backed Blocks.load() input error.",
+      "tests": [
+        "test_c08_blocks_load_registration",
+        "test_all_c08_blocks_load_input_evidence_is_exact",
+        "test_blocks_load_state",
+        "test_reference_graph_and_actual_c08_blocks_load"
+      ],
+      "runtime_proof": "/root/C08BlocksLoadProof"
+    },
+    "source_blocks_load_state_input.max_block_size": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_blocks_load_state",
+      "godot_symbol": "source_blocks_load_state_input.max_block_size",
+      "java_source": "core/src/mindustry/content/Blocks.java",
+      "java_method": "Blocks.load()",
+      "java_expr": "        for(int i = 1; i <= Vars.maxBlockSize; i++){",
+      "rule": "Source-backed Blocks.load() input max_block_size.",
+      "tests": [
+        "test_c08_blocks_load_registration",
+        "test_all_c08_blocks_load_input_evidence_is_exact",
+        "test_blocks_load_state",
+        "test_reference_graph_and_actual_c08_blocks_load"
+      ],
+      "runtime_proof": "/root/C08BlocksLoadProof"
+    },
+    "source_blocks_load_state_result.assignments": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_blocks_load_state",
+      "godot_symbol": "source_blocks_load_state_result.assignments",
+      "java_source": "core/src/mindustry/content/Blocks.java",
+      "java_method": "Blocks.load()",
+      "java_expr": "        air = new AirBlock(\"air\");",
+      "rule": "Source-backed Blocks.load() output assignments.",
+      "tests": [
+        "test_c08_blocks_load_registration",
+        "test_all_c08_blocks_load_input_evidence_is_exact",
+        "test_blocks_load_state",
+        "test_reference_graph_and_actual_c08_blocks_load"
+      ],
+      "runtime_proof": "/root/C08BlocksLoadProof"
+    },
+    "source_blocks_load_state_result.content_names": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_blocks_load_state",
+      "godot_symbol": "source_blocks_load_state_result.content_names",
+      "java_source": "core/src/mindustry/content/Blocks.java",
+      "java_method": "Blocks.load()",
+      "java_expr": "        message = new MessageBlock(\"message\"){{",
+      "rule": "Source-backed Blocks.load() output content_names.",
+      "tests": [
+        "test_c08_blocks_load_registration",
+        "test_all_c08_blocks_load_input_evidence_is_exact",
+        "test_blocks_load_state",
+        "test_reference_graph_and_actual_c08_blocks_load"
+      ],
+      "runtime_proof": "/root/C08BlocksLoadProof"
+    },
+    "source_blocks_load_state_result.types": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_blocks_load_state",
+      "godot_symbol": "source_blocks_load_state_result.types",
+      "java_source": "core/src/mindustry/content/Blocks.java",
+      "java_method": "Blocks.load()",
+      "java_expr": "        duo = new ItemTurret(\"duo\"){{",
+      "rule": "Source-backed Blocks.load() output types.",
+      "tests": [
+        "test_c08_blocks_load_registration",
+        "test_all_c08_blocks_load_input_evidence_is_exact",
+        "test_blocks_load_state",
+        "test_reference_graph_and_actual_c08_blocks_load"
+      ],
+      "runtime_proof": "/root/C08BlocksLoadProof"
+    },
+    "source_blocks_load_state_result.regions": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_blocks_load_state",
+      "godot_symbol": "source_blocks_load_state_result.regions",
+      "java_source": "core/src/mindustry/content/Blocks.java",
+      "java_method": "Blocks.load()",
+      "java_expr": "        //region environment",
+      "rule": "Source-backed Blocks.load() output regions.",
+      "tests": [
+        "test_c08_blocks_load_registration",
+        "test_all_c08_blocks_load_input_evidence_is_exact",
+        "test_blocks_load_state",
+        "test_reference_graph_and_actual_c08_blocks_load"
+      ],
+      "runtime_proof": "/root/C08BlocksLoadProof"
+    },
+    "source_blocks_load_state_result.construct_blocks": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_blocks_load_state",
+      "godot_symbol": "source_blocks_load_state_result.construct_blocks",
+      "java_source": "core/src/mindustry/content/Blocks.java",
+      "java_method": "Blocks.load()",
+      "java_expr": "            new ConstructBlock(i);",
+      "rule": "Source-backed Blocks.load() output construct_blocks.",
+      "tests": [
+        "test_c08_blocks_load_registration",
+        "test_all_c08_blocks_load_input_evidence_is_exact",
+        "test_blocks_load_state",
+        "test_reference_graph_and_actual_c08_blocks_load"
+      ],
+      "runtime_proof": "/root/C08BlocksLoadProof"
+    },
+    "source_blocks_load_state_result.legacy": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_blocks_load_state",
+      "godot_symbol": "source_blocks_load_state_result.legacy",
+      "java_source": "core/src/mindustry/content/Blocks.java",
+      "java_method": "Blocks.load()",
+      "java_expr": "        new LegacyMechPad(\"legacy-mech-pad\");",
+      "rule": "Source-backed Blocks.load() output legacy.",
+      "tests": [
+        "test_c08_blocks_load_registration",
+        "test_all_c08_blocks_load_input_evidence_is_exact",
+        "test_blocks_load_state",
+        "test_reference_graph_and_actual_c08_blocks_load"
+      ],
+      "runtime_proof": "/root/C08BlocksLoadProof"
+    },
+    "source_blocks_load_state_result.throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_blocks_load_state",
+      "godot_symbol": "source_blocks_load_state_result.throws",
+      "java_source": "core/src/mindustry/content/Blocks.java",
+      "java_method": "Blocks.load()",
+      "java_expr": "    public static void load(){",
+      "rule": "Source-backed Blocks.load() output throws.",
+      "tests": [
+        "test_c08_blocks_load_registration",
+        "test_all_c08_blocks_load_input_evidence_is_exact",
+        "test_blocks_load_state",
+        "test_reference_graph_and_actual_c08_blocks_load"
+      ],
+      "runtime_proof": "/root/C08BlocksLoadProof"
+    },
+    "source_blocks_load_state_result.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_blocks_load_state",
+      "godot_symbol": "source_blocks_load_state_result.error",
+      "java_source": "core/src/mindustry/content/Blocks.java",
+      "java_method": "Blocks.load()",
+      "java_expr": "    public static void load(){",
+      "rule": "Source-backed Blocks.load() output error.",
+      "tests": [
+        "test_c08_blocks_load_registration",
+        "test_all_c08_blocks_load_input_evidence_is_exact",
+        "test_blocks_load_state",
+        "test_reference_graph_and_actual_c08_blocks_load"
+      ],
+      "runtime_proof": "/root/C08BlocksLoadProof"
+    },
+    "source_blocks_load_state_result.completed": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_blocks_load_state",
+      "godot_symbol": "source_blocks_load_state_result.completed",
+      "java_source": "core/src/mindustry/content/Blocks.java",
+      "java_method": "Blocks.load()",
+      "java_expr": "    public static void load(){",
+      "rule": "Source-backed Blocks.load() output completed.",
+      "tests": [
+        "test_c08_blocks_load_registration",
+        "test_all_c08_blocks_load_input_evidence_is_exact",
+        "test_blocks_load_state",
+        "test_reference_graph_and_actual_c08_blocks_load"
+      ],
+      "runtime_proof": "/root/C08BlocksLoadProof"
     }
   },
   "version": 1

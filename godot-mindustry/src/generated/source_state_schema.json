@@ -405443,6 +405443,144 @@
       },
       "runtime_proof": "/root/C08TeamEntriesLoadProof",
       "rule": "Source-backed TeamEntries.load() state."
+    },
+    "source_blocks_load_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_blocks_load_state",
+      "source_slice": "N2886",
+      "keys": {
+        "throw_at": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/Blocks.java",
+          "java_expr": "    public static void load(){",
+          "rule": "Source-backed Blocks.load() input throw_at.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_blocks_load_state"
+          ]
+        },
+        "error": {
+          "type": "Object",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/Blocks.java",
+          "java_expr": "    public static void load(){",
+          "rule": "Source-backed Blocks.load() input error.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_blocks_load_state"
+          ]
+        },
+        "max_block_size": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/Blocks.java",
+          "java_expr": "        for(int i = 1; i <= Vars.maxBlockSize; i++){",
+          "rule": "Source-backed Blocks.load() input max_block_size.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_blocks_load_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08BlocksLoadProof",
+      "rule": "Source-backed Blocks.load() state."
+    },
+    "source_blocks_load_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_blocks_load_state",
+      "source_slice": "N2886",
+      "keys": {
+        "assignments": {
+          "type": "Seq",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/Blocks.java",
+          "java_expr": "        air = new AirBlock(\"air\");",
+          "rule": "Source-backed Blocks.load() output assignments.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_blocks_load_state"
+          ]
+        },
+        "content_names": {
+          "type": "Seq",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/Blocks.java",
+          "java_expr": "        message = new MessageBlock(\"message\"){{",
+          "rule": "Source-backed Blocks.load() output content_names.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_blocks_load_state"
+          ]
+        },
+        "types": {
+          "type": "Seq",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/Blocks.java",
+          "java_expr": "        duo = new ItemTurret(\"duo\"){{",
+          "rule": "Source-backed Blocks.load() output types.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_blocks_load_state"
+          ]
+        },
+        "regions": {
+          "type": "Seq",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/Blocks.java",
+          "java_expr": "        //region environment",
+          "rule": "Source-backed Blocks.load() output regions.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_blocks_load_state"
+          ]
+        },
+        "construct_blocks": {
+          "type": "Seq",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/Blocks.java",
+          "java_expr": "            new ConstructBlock(i);",
+          "rule": "Source-backed Blocks.load() output construct_blocks.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_blocks_load_state"
+          ]
+        },
+        "legacy": {
+          "type": "Seq",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/Blocks.java",
+          "java_expr": "        new LegacyMechPad(\"legacy-mech-pad\");",
+          "rule": "Source-backed Blocks.load() output legacy.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_blocks_load_state"
+          ]
+        },
+        "throws": {
+          "type": "boolean",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/Blocks.java",
+          "java_expr": "    public static void load(){",
+          "rule": "Source-backed Blocks.load() output throws.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_blocks_load_state"
+          ]
+        },
+        "error": {
+          "type": "Object",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/Blocks.java",
+          "java_expr": "    public static void load(){",
+          "rule": "Source-backed Blocks.load() output error.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_blocks_load_state"
+          ]
+        },
+        "completed": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/Blocks.java",
+          "java_expr": "    public static void load(){",
+          "rule": "Source-backed Blocks.load() output completed.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_blocks_load_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08BlocksLoadProof",
+      "rule": "Source-backed Blocks.load() state."
     }
   },
   "version": 1
