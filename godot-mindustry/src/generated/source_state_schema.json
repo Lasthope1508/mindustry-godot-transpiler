@@ -403980,6 +403980,134 @@
       },
       "runtime_proof": "/root/C08Save11ReadDataPatchesProof",
       "rule": "Source-backed Save11.readDataPatches(DataInput) state from Save11.java."
+    },
+    "source_save12_read_data_patches_state_input": {
+      "status": "active",
+      "owner": "SourceSaveIOState.source_save12_read_data_patches_state",
+      "source_slice": "N2879",
+      "keys": {
+        "version": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/versions/Save12.java",
+          "java_expr": "        stream.readInt(); //version - ignored for now",
+          "rule": "Version int read first and ignored.",
+          "used_by": [
+            "SourceSaveIOState.source_save12_read_data_patches_state"
+          ]
+        },
+        "patch_amount": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/versions/Save12.java",
+          "java_expr": "        int patchAmount = stream.readInt();",
+          "rule": "Patch count int; negative skips the patch loop.",
+          "used_by": [
+            "SourceSaveIOState.source_save12_read_data_patches_state"
+          ]
+        },
+        "patch_entries": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/versions/Save12.java",
+          "java_expr": "            int len = stream.readInt();",
+          "rule": "Per patch {len, bytes}: int len then byte[len] readFully; missing entry is EOF at readInt, short bytes is EOF in readFully.",
+          "used_by": [
+            "SourceSaveIOState.source_save12_read_data_patches_state"
+          ]
+        },
+        "image_amount": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/versions/Save12.java",
+          "java_expr": "        int imageAmount = stream.readInt();",
+          "rule": "Image count int read after the patch loop; negative skips the image loop.",
+          "used_by": [
+            "SourceSaveIOState.source_save12_read_data_patches_state"
+          ]
+        },
+        "image_entries": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/versions/Save12.java",
+          "java_expr": "            String name = stream.readUTF();",
+          "rule": "Per image {name, width, height, len, bytes}: UTF name, width/height shorts ignored, byte[readInt] readFully; missing entry is EOF at readUTF.",
+          "used_by": [
+            "SourceSaveIOState.source_save12_read_data_patches_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08Save12ReadDataPatchesProof",
+      "rule": "Source-backed Save12.readDataPatches(DataInput) state from Save12.java."
+    },
+    "source_save12_read_data_patches_state_result": {
+      "status": "active",
+      "owner": "SourceSaveIOState.source_save12_read_data_patches_state",
+      "source_slice": "N2879",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/versions/Save12.java",
+          "java_expr": "        Events.fire(new DataPatchLoadEvent(assets));",
+          "rule": "Stream reads, asset adds, fire and data load legs in Java evaluation order.",
+          "used_by": [
+            "SourceSaveIOState.source_save12_read_data_patches_state"
+          ]
+        },
+        "assets": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/versions/Save12.java",
+          "java_expr": "            assets.add(new ImageAsset(name, assetCache.add(bytes)));",
+          "rule": "Patch texts then [name, bytes] image pairs in read order; partial list kept on throw.",
+          "used_by": [
+            "SourceSaveIOState.source_save12_read_data_patches_state"
+          ]
+        },
+        "count": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/versions/Save12.java",
+          "java_expr": "        Seq<DataAsset> assets = new Seq<>();",
+          "rule": "Assets added so far across both loops.",
+          "used_by": [
+            "SourceSaveIOState.source_save12_read_data_patches_state"
+          ]
+        },
+        "error": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/versions/Save12.java",
+          "java_expr": "            byte[] bytes = new byte[stream.readInt()];",
+          "rule": "Empty on completion; NegativeArraySizeException for negative len, EOFException for short stream.",
+          "used_by": [
+            "SourceSaveIOState.source_save12_read_data_patches_state"
+          ]
+        },
+        "thrown": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/versions/Save12.java",
+          "java_expr": "            stream.readFully(bytes);",
+          "rule": "True when NegativeArraySize or EOF aborts either loop before fire/load.",
+          "used_by": [
+            "SourceSaveIOState.source_save12_read_data_patches_state"
+          ]
+        },
+        "completed": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/versions/Save12.java",
+          "java_expr": "        state.data.load(assets);",
+          "rule": "True only when both loops, fire and data load all complete.",
+          "used_by": [
+            "SourceSaveIOState.source_save12_read_data_patches_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08Save12ReadDataPatchesProof",
+      "rule": "Source-backed Save12.readDataPatches(DataInput) state from Save12.java."
     }
   },
   "version": 1

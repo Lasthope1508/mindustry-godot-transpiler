@@ -165741,6 +165741,53 @@
         "Frame: stream-descriptor (precedent N2791): unsigned byte amount (wrap 0..255), per patch int len (negative throws NegativeArraySizeException before readFully), byte[len] readFully (short stream throws EOFException, asset not added), PatchAsset from UTF-8 string (malformed bytes become U+FFFD, PatchAsset path is a random UUID so assets carry patch texts only); fire DataPatchLoadEvent then state.data.load only when the loop completes, partial assets kept on throw with no fire/load.",
         "CANONICAL-ONLY slice (io/ has no /type/ segment): no mirror contract is created in the type JSONs for N2878."
       ]
+    },
+    "N2879": {
+      "status": "done",
+      "java_source": "core/src/mindustry/io/versions/Save12.java",
+      "java_class": "mindustry.io.versions.Save12",
+      "java_method": "Save12.readDataPatches(DataInput)",
+      "godot_owner": "SourceSaveIOState.source_save12_read_data_patches_state",
+      "exact_exprs": [
+        "        Seq<DataAsset> assets = new Seq<>();",
+        "        int patchAmount = stream.readInt();",
+        "        for(int i = 0; i < patchAmount; i++){",
+        "            int len = stream.readInt();",
+        "            byte[] bytes = new byte[len];",
+        "            stream.readFully(bytes);",
+        "        int imageAmount = stream.readInt();",
+        "        for(int i = 0; i < imageAmount; i++){",
+        "            //width/height ignored",
+        "            stream.readShort();",
+        "            byte[] bytes = new byte[stream.readInt()];",
+        "            assets.add(new ImageAsset(name, assetCache.add(bytes)));"
+      ],
+      "source_symbols": [
+        "source_save12_read_data_patches_state_input.version",
+        "source_save12_read_data_patches_state_input.patch_amount",
+        "source_save12_read_data_patches_state_input.patch_entries",
+        "source_save12_read_data_patches_state_input.image_amount",
+        "source_save12_read_data_patches_state_input.image_entries",
+        "source_save12_read_data_patches_state_result.ops",
+        "source_save12_read_data_patches_state_result.assets",
+        "source_save12_read_data_patches_state_result.count",
+        "source_save12_read_data_patches_state_result.error",
+        "source_save12_read_data_patches_state_result.thrown",
+        "source_save12_read_data_patches_state_result.completed"
+      ],
+      "tests": [
+        "test_c08_save12_read_data_patches_registration",
+        "test_all_c08_save12_read_data_patches_input_evidence_is_exact",
+        "test_save12_read_data_patches_state",
+        "test_reference_graph_and_actual_c08_save12_read_data_patches"
+      ],
+      "runtime_proof": "/root/C08Save12ReadDataPatchesProof",
+      "deferred_exprs": [
+        "Save12.readDataPatches(DataInput) Windows Godot proof -- debt in GOAL.md section 5: the N2879 proof runs headless on Linux here and waits for a Windows Godot run.",
+        "twin-register approved by Lasthope 2026-12-21 (draft C8-42 SLOT-C4): decl + version readInt + Events.fire + state.data.load lines are exact_exprs of original owner N2791, PatchAsset add line of N2878, String name = stream.readUTF(); line of N2778; none are re-claimed in N2879, only the distinctive Save12 loop/image lines are claimed. FREE-check at HEAD ca89715c: java_method Save12.readDataPatches( 0-hit, registry stem and GD symbol 0-hit, planned files absent, N2879 free, no shorthand-ported GD function.",
+        "Frame: stream-descriptor (precedent N2791/N2878): version int read and ignored, patchAmount/imageAmount int counts (negative counts skip their loop, still fire/load), per patch int len (negative throws NegativeArraySizeException) + byte[len] readFully (short stream throws EOFException) + PatchAsset UTF-8 text (malformed becomes U+FFFD, path is a random UUID so texts only), per image UTF name + width/height shorts read and ignored + byte[readInt] (negative throws after the read) + readFully + ImageAsset [name, bytes] (assetCache path deferred); fire then data load only when both loops complete, partial assets kept on throw with no fire/load.",
+        "CANONICAL-ONLY slice (io/ has no /type/ segment): no mirror contract is created in the type JSONs for N2879."
+      ]
     }
   },
   "version": 1

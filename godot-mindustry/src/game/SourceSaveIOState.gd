@@ -1543,6 +1543,76 @@ static func source_save11_read_data_patches_state(amount: int, entries: Array) -
 	ops.append(["data_load", assets])
 	return {"ops": ops, "assets": assets, "count": assets.size(), "error": "", "thrown": false, "completed": true}
 
+# Save12.readDataPatches (Save12.java:22-49,
+# N2879, twin-register qua owner goc N2791):
+# version int read and ignored, patch loop
+# (int len, byte[len] readFully, PatchAsset
+# from the UTF-8 string), then image loop
+# (UTF name, width/height shorts read and
+# ignored, byte[readInt] readFully, ImageAsset
+# over the cached bytes); then fire
+# DataPatchLoadEvent and state.data.load, in
+# that order, only when both loops complete.
+# Negative counts skip their loop; negative
+# len throws NegativeArraySize, short stream
+# throws EOF; partial assets are kept and
+# neither fire nor load runs. Frame:
+# stream-descriptor.
+static func source_save12_read_data_patches_state(version: int, patch_amount: int, patch_entries: Array, image_amount: int, image_entries: Array) -> Dictionary:
+	var ops: Array = [["read_int_version", wrapi(version, -2147483648, 2147483648)]]
+	var assets: Array = []
+	var patches: int = wrapi(patch_amount, -2147483648, 2147483648)
+	ops.append(["read_int_patch_amount", patches])
+	for i in maxi(patches, 0):
+		if i >= patch_entries.size():
+			return {"ops": ops, "assets": assets, "count": assets.size(), "error": "EOFException", "thrown": true, "completed": false}
+		var entry: Dictionary = patch_entries[i]
+		var length: int = wrapi(int(entry.get("len", 0)), -2147483648, 2147483648)
+		ops.append(["read_int", length])
+		if length < 0:
+			return {"ops": ops, "assets": assets, "count": assets.size(), "error": "NegativeArraySizeException: " + str(length), "thrown": true, "completed": false}
+		var bytes_in: Array = entry.get("bytes", [])
+		if bytes_in.size() < length:
+			ops.append(["read_fully", length])
+			return {"ops": ops, "assets": assets, "count": assets.size(), "error": "EOFException", "thrown": true, "completed": false}
+		var used: PackedByteArray = PackedByteArray()
+		var used_arr: Array = []
+		for j in length:
+			var byte_value: int = wrapi(int(bytes_in[j]), 0, 256)
+			used.append(byte_value)
+			used_arr.append(byte_value)
+		ops.append(["read_fully", used_arr])
+		var text: String = used.get_string_from_utf8()
+		assets.append(text)
+		ops.append(["add_patch_asset", text])
+	var images: int = wrapi(image_amount, -2147483648, 2147483648)
+	ops.append(["read_int_image_amount", images])
+	for i in maxi(images, 0):
+		if i >= image_entries.size():
+			return {"ops": ops, "assets": assets, "count": assets.size(), "error": "EOFException", "thrown": true, "completed": false}
+		var entry: Dictionary = image_entries[i]
+		var image_name: String = str(entry.get("name", ""))
+		ops.append(["read_utf", image_name])
+		ops.append(["read_short", wrapi(int(entry.get("width", 0)), -32768, 32768)])
+		ops.append(["read_short", wrapi(int(entry.get("height", 0)), -32768, 32768)])
+		var length: int = wrapi(int(entry.get("len", 0)), -2147483648, 2147483648)
+		ops.append(["read_int", length])
+		if length < 0:
+			return {"ops": ops, "assets": assets, "count": assets.size(), "error": "NegativeArraySizeException: " + str(length), "thrown": true, "completed": false}
+		var bytes_in: Array = entry.get("bytes", [])
+		if bytes_in.size() < length:
+			ops.append(["read_fully", length])
+			return {"ops": ops, "assets": assets, "count": assets.size(), "error": "EOFException", "thrown": true, "completed": false}
+		var used_arr: Array = []
+		for j in length:
+			used_arr.append(wrapi(int(bytes_in[j]), 0, 256))
+		ops.append(["read_fully", used_arr])
+		assets.append([image_name, used_arr])
+		ops.append(["add_image_asset", image_name, used_arr])
+	ops.append(["fire_data_patch_load", assets])
+	ops.append(["data_load", assets])
+	return {"ops": ops, "assets": assets, "count": assets.size(), "error": "", "thrown": false, "completed": true}
+
 # LegacySaveVersion.readMap
 # (LegacySaveVersion.java:19-105, N2859,
 # twin-register qua owner goc N2821): unsigned

@@ -161470,6 +161470,56 @@
       ],
       "runtime_proof": "/root/C08Save11ReadDataPatchesProof",
       "rule": "Source-backed Save11.readDataPatches(DataInput) state from Save11.java."
+    },
+    "SourceSaveIOState.source_save12_read_data_patches_state": {
+      "status": "active",
+      "source_slice": "N2879",
+      "java_source": "core/src/mindustry/io/versions/Save12.java",
+      "source_method": "Save12.readDataPatches(DataInput)",
+      "params": [
+        {
+          "name": "version",
+          "type": "int",
+          "schema": "source_save12_read_data_patches_state_input.version"
+        },
+        {
+          "name": "patch_amount",
+          "type": "int",
+          "schema": "source_save12_read_data_patches_state_input.patch_amount"
+        },
+        {
+          "name": "patch_entries",
+          "type": "Array",
+          "schema": "source_save12_read_data_patches_state_input.patch_entries"
+        },
+        {
+          "name": "image_amount",
+          "type": "int",
+          "schema": "source_save12_read_data_patches_state_input.image_amount"
+        },
+        {
+          "name": "image_entries",
+          "type": "Array",
+          "schema": "source_save12_read_data_patches_state_input.image_entries"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "assets",
+        "count",
+        "error",
+        "thrown",
+        "completed"
+      ],
+      "tests": [
+        "test_c08_save12_read_data_patches_registration",
+        "test_all_c08_save12_read_data_patches_input_evidence_is_exact",
+        "test_save12_read_data_patches_state",
+        "test_reference_graph_and_actual_c08_save12_read_data_patches"
+      ],
+      "runtime_proof": "/root/C08Save12ReadDataPatchesProof",
+      "rule": "Source-backed Save12.readDataPatches(DataInput) state from Save12.java."
     }
   },
   "policy": {

@@ -364777,6 +364777,182 @@
         "test_reference_graph_and_actual_c08_save11_read_data_patches"
       ],
       "runtime_proof": "/root/C08Save11ReadDataPatchesProof"
+    },
+    "source_save12_read_data_patches_state_input.version": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save12_read_data_patches_state",
+      "godot_symbol": "source_save12_read_data_patches_state_input.version",
+      "java_source": "core/src/mindustry/io/versions/Save12.java",
+      "java_method": "Save12.readDataPatches(DataInput)",
+      "java_expr": "        stream.readInt(); //version - ignored for now",
+      "rule": "Version int read first and ignored.",
+      "tests": [
+        "test_c08_save12_read_data_patches_registration",
+        "test_all_c08_save12_read_data_patches_input_evidence_is_exact",
+        "test_save12_read_data_patches_state",
+        "test_reference_graph_and_actual_c08_save12_read_data_patches"
+      ],
+      "runtime_proof": "/root/C08Save12ReadDataPatchesProof"
+    },
+    "source_save12_read_data_patches_state_input.patch_amount": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save12_read_data_patches_state",
+      "godot_symbol": "source_save12_read_data_patches_state_input.patch_amount",
+      "java_source": "core/src/mindustry/io/versions/Save12.java",
+      "java_method": "Save12.readDataPatches(DataInput)",
+      "java_expr": "        int patchAmount = stream.readInt();",
+      "rule": "Patch count int; negative skips the patch loop.",
+      "tests": [
+        "test_c08_save12_read_data_patches_registration",
+        "test_all_c08_save12_read_data_patches_input_evidence_is_exact",
+        "test_save12_read_data_patches_state",
+        "test_reference_graph_and_actual_c08_save12_read_data_patches"
+      ],
+      "runtime_proof": "/root/C08Save12ReadDataPatchesProof"
+    },
+    "source_save12_read_data_patches_state_input.patch_entries": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save12_read_data_patches_state",
+      "godot_symbol": "source_save12_read_data_patches_state_input.patch_entries",
+      "java_source": "core/src/mindustry/io/versions/Save12.java",
+      "java_method": "Save12.readDataPatches(DataInput)",
+      "java_expr": "            int len = stream.readInt();",
+      "rule": "Per patch {len, bytes}: int len then byte[len] readFully; missing entry is EOF at readInt, short bytes is EOF in readFully.",
+      "tests": [
+        "test_c08_save12_read_data_patches_registration",
+        "test_all_c08_save12_read_data_patches_input_evidence_is_exact",
+        "test_save12_read_data_patches_state",
+        "test_reference_graph_and_actual_c08_save12_read_data_patches"
+      ],
+      "runtime_proof": "/root/C08Save12ReadDataPatchesProof"
+    },
+    "source_save12_read_data_patches_state_input.image_amount": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save12_read_data_patches_state",
+      "godot_symbol": "source_save12_read_data_patches_state_input.image_amount",
+      "java_source": "core/src/mindustry/io/versions/Save12.java",
+      "java_method": "Save12.readDataPatches(DataInput)",
+      "java_expr": "        int imageAmount = stream.readInt();",
+      "rule": "Image count int read after the patch loop; negative skips the image loop.",
+      "tests": [
+        "test_c08_save12_read_data_patches_registration",
+        "test_all_c08_save12_read_data_patches_input_evidence_is_exact",
+        "test_save12_read_data_patches_state",
+        "test_reference_graph_and_actual_c08_save12_read_data_patches"
+      ],
+      "runtime_proof": "/root/C08Save12ReadDataPatchesProof"
+    },
+    "source_save12_read_data_patches_state_input.image_entries": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save12_read_data_patches_state",
+      "godot_symbol": "source_save12_read_data_patches_state_input.image_entries",
+      "java_source": "core/src/mindustry/io/versions/Save12.java",
+      "java_method": "Save12.readDataPatches(DataInput)",
+      "java_expr": "            String name = stream.readUTF();",
+      "rule": "Per image {name, width, height, len, bytes}: UTF name, width/height shorts ignored, byte[readInt] readFully; missing entry is EOF at readUTF.",
+      "tests": [
+        "test_c08_save12_read_data_patches_registration",
+        "test_all_c08_save12_read_data_patches_input_evidence_is_exact",
+        "test_save12_read_data_patches_state",
+        "test_reference_graph_and_actual_c08_save12_read_data_patches"
+      ],
+      "runtime_proof": "/root/C08Save12ReadDataPatchesProof"
+    },
+    "source_save12_read_data_patches_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save12_read_data_patches_state",
+      "godot_symbol": "source_save12_read_data_patches_state_result.ops",
+      "java_source": "core/src/mindustry/io/versions/Save12.java",
+      "java_method": "Save12.readDataPatches(DataInput)",
+      "java_expr": "        Events.fire(new DataPatchLoadEvent(assets));",
+      "rule": "Stream reads, asset adds, fire and data load legs in Java evaluation order.",
+      "tests": [
+        "test_c08_save12_read_data_patches_registration",
+        "test_all_c08_save12_read_data_patches_input_evidence_is_exact",
+        "test_save12_read_data_patches_state",
+        "test_reference_graph_and_actual_c08_save12_read_data_patches"
+      ],
+      "runtime_proof": "/root/C08Save12ReadDataPatchesProof"
+    },
+    "source_save12_read_data_patches_state_result.assets": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save12_read_data_patches_state",
+      "godot_symbol": "source_save12_read_data_patches_state_result.assets",
+      "java_source": "core/src/mindustry/io/versions/Save12.java",
+      "java_method": "Save12.readDataPatches(DataInput)",
+      "java_expr": "            assets.add(new ImageAsset(name, assetCache.add(bytes)));",
+      "rule": "Patch texts then [name, bytes] image pairs in read order; partial list kept on throw.",
+      "tests": [
+        "test_c08_save12_read_data_patches_registration",
+        "test_all_c08_save12_read_data_patches_input_evidence_is_exact",
+        "test_save12_read_data_patches_state",
+        "test_reference_graph_and_actual_c08_save12_read_data_patches"
+      ],
+      "runtime_proof": "/root/C08Save12ReadDataPatchesProof"
+    },
+    "source_save12_read_data_patches_state_result.count": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save12_read_data_patches_state",
+      "godot_symbol": "source_save12_read_data_patches_state_result.count",
+      "java_source": "core/src/mindustry/io/versions/Save12.java",
+      "java_method": "Save12.readDataPatches(DataInput)",
+      "java_expr": "        Seq<DataAsset> assets = new Seq<>();",
+      "rule": "Assets added so far across both loops.",
+      "tests": [
+        "test_c08_save12_read_data_patches_registration",
+        "test_all_c08_save12_read_data_patches_input_evidence_is_exact",
+        "test_save12_read_data_patches_state",
+        "test_reference_graph_and_actual_c08_save12_read_data_patches"
+      ],
+      "runtime_proof": "/root/C08Save12ReadDataPatchesProof"
+    },
+    "source_save12_read_data_patches_state_result.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save12_read_data_patches_state",
+      "godot_symbol": "source_save12_read_data_patches_state_result.error",
+      "java_source": "core/src/mindustry/io/versions/Save12.java",
+      "java_method": "Save12.readDataPatches(DataInput)",
+      "java_expr": "            byte[] bytes = new byte[stream.readInt()];",
+      "rule": "Empty on completion; NegativeArraySizeException for negative len, EOFException for short stream.",
+      "tests": [
+        "test_c08_save12_read_data_patches_registration",
+        "test_all_c08_save12_read_data_patches_input_evidence_is_exact",
+        "test_save12_read_data_patches_state",
+        "test_reference_graph_and_actual_c08_save12_read_data_patches"
+      ],
+      "runtime_proof": "/root/C08Save12ReadDataPatchesProof"
+    },
+    "source_save12_read_data_patches_state_result.thrown": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save12_read_data_patches_state",
+      "godot_symbol": "source_save12_read_data_patches_state_result.thrown",
+      "java_source": "core/src/mindustry/io/versions/Save12.java",
+      "java_method": "Save12.readDataPatches(DataInput)",
+      "java_expr": "            stream.readFully(bytes);",
+      "rule": "True when NegativeArraySize or EOF aborts either loop before fire/load.",
+      "tests": [
+        "test_c08_save12_read_data_patches_registration",
+        "test_all_c08_save12_read_data_patches_input_evidence_is_exact",
+        "test_save12_read_data_patches_state",
+        "test_reference_graph_and_actual_c08_save12_read_data_patches"
+      ],
+      "runtime_proof": "/root/C08Save12ReadDataPatchesProof"
+    },
+    "source_save12_read_data_patches_state_result.completed": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save12_read_data_patches_state",
+      "godot_symbol": "source_save12_read_data_patches_state_result.completed",
+      "java_source": "core/src/mindustry/io/versions/Save12.java",
+      "java_method": "Save12.readDataPatches(DataInput)",
+      "java_expr": "        state.data.load(assets);",
+      "rule": "True only when both loops, fire and data load all complete.",
+      "tests": [
+        "test_c08_save12_read_data_patches_registration",
+        "test_all_c08_save12_read_data_patches_input_evidence_is_exact",
+        "test_save12_read_data_patches_state",
+        "test_reference_graph_and_actual_c08_save12_read_data_patches"
+      ],
+      "runtime_proof": "/root/C08Save12ReadDataPatchesProof"
     }
   },
   "version": 1
