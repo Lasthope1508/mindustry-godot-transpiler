@@ -366185,6 +366185,422 @@
         "test_reference_graph_and_actual_c08_schematics_rotated"
       ],
       "runtime_proof": "/root/C08SchematicsRotatedProof"
+    },
+    "source_rules_unit_crash_damage_state_input.rules_state": {
+      "status": "source-backed",
+      "godot_owner": "SourceRulesRuntimeState.source_rules_unit_crash_damage_state",
+      "godot_symbol": "source_rules_unit_crash_damage_state_input.rules_state",
+      "java_source": "core/src/mindustry/game/Rules.java",
+      "java_method": "Rules.unitCrashDamage(Team)",
+      "java_expr": "    public float unitCrashDamage(Team team){",
+      "rule": "Rules descriptor with multipliers and per-team rules.",
+      "tests": [
+        "test_c08_rules_unit_crash_damage_registration",
+        "test_all_c08_rules_unit_crash_damage_input_evidence_is_exact",
+        "test_rules_unit_crash_damage_state",
+        "test_reference_graph_and_actual_c08_rules_unit_crash_damage"
+      ],
+      "runtime_proof": "/root/C08RulesUnitCrashDamageProof"
+    },
+    "source_rules_unit_crash_damage_state_input.team_id": {
+      "status": "source-backed",
+      "godot_owner": "SourceRulesRuntimeState.source_rules_unit_crash_damage_state",
+      "godot_symbol": "source_rules_unit_crash_damage_state_input.team_id",
+      "java_source": "core/src/mindustry/game/Rules.java",
+      "java_method": "Rules.unitCrashDamage(Team)",
+      "java_expr": "        return unitDamage(team) * unitCrashDamageMultiplier * teams.get(team).unitCrashDamageMultiplier;",
+      "rule": "Team whose crash damage multiplier applies.",
+      "tests": [
+        "test_c08_rules_unit_crash_damage_registration",
+        "test_all_c08_rules_unit_crash_damage_input_evidence_is_exact",
+        "test_rules_unit_crash_damage_state",
+        "test_reference_graph_and_actual_c08_rules_unit_crash_damage"
+      ],
+      "runtime_proof": "/root/C08RulesUnitCrashDamageProof"
+    },
+    "source_rules_unit_crash_damage_state_result.unit_crash_damage": {
+      "status": "source-backed",
+      "godot_owner": "SourceRulesRuntimeState.source_rules_unit_crash_damage_state",
+      "godot_symbol": "source_rules_unit_crash_damage_state_result.unit_crash_damage",
+      "java_source": "core/src/mindustry/game/Rules.java",
+      "java_method": "Rules.unitCrashDamage(Team)",
+      "java_expr": "        return unitDamage(team) * unitCrashDamageMultiplier * teams.get(team).unitCrashDamageMultiplier;",
+      "rule": "unitDamage(team) * global * team crash multipliers, float32 left to right.",
+      "tests": [
+        "test_c08_rules_unit_crash_damage_registration",
+        "test_all_c08_rules_unit_crash_damage_input_evidence_is_exact",
+        "test_rules_unit_crash_damage_state",
+        "test_reference_graph_and_actual_c08_rules_unit_crash_damage"
+      ],
+      "runtime_proof": "/root/C08RulesUnitCrashDamageProof"
+    },
+    "source_rules_unit_crash_damage_state_result.unit_damage": {
+      "status": "source-backed",
+      "godot_owner": "SourceRulesRuntimeState.source_rules_unit_crash_damage_state",
+      "godot_symbol": "source_rules_unit_crash_damage_state_result.unit_damage",
+      "java_source": "core/src/mindustry/game/Rules.java",
+      "java_method": "Rules.unitCrashDamage(Team)",
+      "java_expr": "        return unitDamage(team) * unitCrashDamageMultiplier * teams.get(team).unitCrashDamageMultiplier;",
+      "rule": "The unitDamage(team) callee leg.",
+      "tests": [
+        "test_c08_rules_unit_crash_damage_registration",
+        "test_all_c08_rules_unit_crash_damage_input_evidence_is_exact",
+        "test_rules_unit_crash_damage_state",
+        "test_reference_graph_and_actual_c08_rules_unit_crash_damage"
+      ],
+      "runtime_proof": "/root/C08RulesUnitCrashDamageProof"
+    },
+    "source_payload_seq_total_state_input.total": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_payload_seq_total_state",
+      "godot_symbol": "source_payload_seq_total_state_input.total",
+      "java_source": "core/src/mindustry/type/PayloadSeq.java",
+      "java_method": "PayloadSeq.total()",
+      "java_expr": "        return total;",
+      "rule": "Precomputed payload total field.",
+      "tests": [
+        "test_c08_payload_seq_total_registration",
+        "test_all_c08_payload_seq_total_input_evidence_is_exact",
+        "test_payload_seq_total_state",
+        "test_reference_graph_and_actual_c08_payload_seq_total"
+      ],
+      "runtime_proof": "/root/C08PayloadSeqTotalProof"
+    },
+    "source_payload_seq_total_state_result.total": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_payload_seq_total_state",
+      "godot_symbol": "source_payload_seq_total_state_result.total",
+      "java_source": "core/src/mindustry/type/PayloadSeq.java",
+      "java_method": "PayloadSeq.total()",
+      "java_expr": "        return total;",
+      "rule": "The total field verbatim, may be negative after a short remove.",
+      "tests": [
+        "test_c08_payload_seq_total_registration",
+        "test_all_c08_payload_seq_total_input_evidence_is_exact",
+        "test_payload_seq_total_state",
+        "test_reference_graph_and_actual_c08_payload_seq_total"
+      ],
+      "runtime_proof": "/root/C08PayloadSeqTotalProof"
+    },
+    "source_world_conv_state_input.coord": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_conv_state",
+      "godot_symbol": "source_world_conv_state_input.coord",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.conv(float)",
+      "java_expr": "    public static float conv(float coord){",
+      "rule": "World coordinate.",
+      "tests": [
+        "test_c08_world_conv_registration",
+        "test_all_c08_world_conv_input_evidence_is_exact",
+        "test_world_conv_state",
+        "test_reference_graph_and_actual_c08_world_conv"
+      ],
+      "runtime_proof": "/root/C08WorldConvProof"
+    },
+    "source_world_conv_state_input.tilesize": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_conv_state",
+      "godot_symbol": "source_world_conv_state_input.tilesize",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.conv(float)",
+      "java_expr": "        return coord / tilesize;",
+      "rule": "Vars.tilesize frame input, not hard-coded.",
+      "tests": [
+        "test_c08_world_conv_registration",
+        "test_all_c08_world_conv_input_evidence_is_exact",
+        "test_world_conv_state",
+        "test_reference_graph_and_actual_c08_world_conv"
+      ],
+      "runtime_proof": "/root/C08WorldConvProof"
+    },
+    "source_world_conv_state_result.tile_coord": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_conv_state",
+      "godot_symbol": "source_world_conv_state_result.tile_coord",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.conv(float)",
+      "java_expr": "        return coord / tilesize;",
+      "rule": "Tile coordinate, whole numbers at tile centers.",
+      "tests": [
+        "test_c08_world_conv_registration",
+        "test_all_c08_world_conv_input_evidence_is_exact",
+        "test_world_conv_state",
+        "test_reference_graph_and_actual_c08_world_conv"
+      ],
+      "runtime_proof": "/root/C08WorldConvProof"
+    },
+    "source_world_to_tile_state_input.coord": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_to_tile_state",
+      "godot_symbol": "source_world_to_tile_state_input.coord",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.toTile(float)",
+      "java_expr": "    public static int toTile(float coord){",
+      "rule": "World coordinate.",
+      "tests": [
+        "test_c08_world_to_tile_registration",
+        "test_all_c08_world_to_tile_input_evidence_is_exact",
+        "test_world_to_tile_state",
+        "test_reference_graph_and_actual_c08_world_to_tile"
+      ],
+      "runtime_proof": "/root/C08WorldToTileProof"
+    },
+    "source_world_to_tile_state_input.tilesize": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_to_tile_state",
+      "godot_symbol": "source_world_to_tile_state_input.tilesize",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.toTile(float)",
+      "java_expr": "        return Math.round(coord / tilesize);",
+      "rule": "Vars.tilesize frame input, not hard-coded.",
+      "tests": [
+        "test_c08_world_to_tile_registration",
+        "test_all_c08_world_to_tile_input_evidence_is_exact",
+        "test_world_to_tile_state",
+        "test_reference_graph_and_actual_c08_world_to_tile"
+      ],
+      "runtime_proof": "/root/C08WorldToTileProof"
+    },
+    "source_world_to_tile_state_result.tile": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_to_tile_state",
+      "godot_symbol": "source_world_to_tile_state_result.tile",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.toTile(float)",
+      "java_expr": "        return Math.round(coord / tilesize);",
+      "rule": "Nearest tile index, Java Math.round = floor(v + 0.5).",
+      "tests": [
+        "test_c08_world_to_tile_registration",
+        "test_all_c08_world_to_tile_input_evidence_is_exact",
+        "test_world_to_tile_state",
+        "test_reference_graph_and_actual_c08_world_to_tile"
+      ],
+      "runtime_proof": "/root/C08WorldToTileProof"
+    },
+    "source_unit_type_supports_env_state_input.env_enabled": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_supports_env_state",
+      "godot_symbol": "source_unit_type_supports_env_state_input.env_enabled",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.supportsEnv(int)",
+      "java_expr": "    public boolean supportsEnv(int env){",
+      "rule": "Enabled environment bitmask.",
+      "tests": [
+        "test_c08_unit_type_supports_env_registration",
+        "test_all_c08_unit_type_supports_env_input_evidence_is_exact",
+        "test_unit_type_supports_env_state",
+        "test_reference_graph_and_actual_c08_unit_type_supports_env"
+      ],
+      "runtime_proof": "/root/C08UnitTypeSupportsEnvProof"
+    },
+    "source_unit_type_supports_env_state_input.env_disabled": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_supports_env_state",
+      "godot_symbol": "source_unit_type_supports_env_state_input.env_disabled",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.supportsEnv(int)",
+      "java_expr": "return (envEnabled & env) != 0 && (envDisabled & env) == 0 && (envRequired == 0 || (envRequired & env) == envRequired);",
+      "rule": "Disabled environment bitmask.",
+      "tests": [
+        "test_c08_unit_type_supports_env_registration",
+        "test_all_c08_unit_type_supports_env_input_evidence_is_exact",
+        "test_unit_type_supports_env_state",
+        "test_reference_graph_and_actual_c08_unit_type_supports_env"
+      ],
+      "runtime_proof": "/root/C08UnitTypeSupportsEnvProof"
+    },
+    "source_unit_type_supports_env_state_input.env_required": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_supports_env_state",
+      "godot_symbol": "source_unit_type_supports_env_state_input.env_required",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.supportsEnv(int)",
+      "java_expr": "return (envEnabled & env) != 0 && (envDisabled & env) == 0 && (envRequired == 0 || (envRequired & env) == envRequired);",
+      "rule": "Required environment bitmask.",
+      "tests": [
+        "test_c08_unit_type_supports_env_registration",
+        "test_all_c08_unit_type_supports_env_input_evidence_is_exact",
+        "test_unit_type_supports_env_state",
+        "test_reference_graph_and_actual_c08_unit_type_supports_env"
+      ],
+      "runtime_proof": "/root/C08UnitTypeSupportsEnvProof"
+    },
+    "source_unit_type_supports_env_state_input.env": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_supports_env_state",
+      "godot_symbol": "source_unit_type_supports_env_state_input.env",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.supportsEnv(int)",
+      "java_expr": "return (envEnabled & env) != 0 && (envDisabled & env) == 0 && (envRequired == 0 || (envRequired & env) == envRequired);",
+      "rule": "Environment being tested.",
+      "tests": [
+        "test_c08_unit_type_supports_env_registration",
+        "test_all_c08_unit_type_supports_env_input_evidence_is_exact",
+        "test_unit_type_supports_env_state",
+        "test_reference_graph_and_actual_c08_unit_type_supports_env"
+      ],
+      "runtime_proof": "/root/C08UnitTypeSupportsEnvProof"
+    },
+    "source_unit_type_supports_env_state_result.supports_env": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_supports_env_state",
+      "godot_symbol": "source_unit_type_supports_env_state_result.supports_env",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.supportsEnv(int)",
+      "java_expr": "return (envEnabled & env) != 0 && (envDisabled & env) == 0 && (envRequired == 0 || (envRequired & env) == envRequired);",
+      "rule": "Three-leg bitmask result.",
+      "tests": [
+        "test_c08_unit_type_supports_env_registration",
+        "test_all_c08_unit_type_supports_env_input_evidence_is_exact",
+        "test_unit_type_supports_env_state",
+        "test_reference_graph_and_actual_c08_unit_type_supports_env"
+      ],
+      "runtime_proof": "/root/C08UnitTypeSupportsEnvProof"
+    },
+    "source_unit_type_supports_env_state_result.checks": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_supports_env_state",
+      "godot_symbol": "source_unit_type_supports_env_state_result.checks",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.supportsEnv(int)",
+      "java_expr": "return (envEnabled & env) != 0 && (envDisabled & env) == 0 && (envRequired == 0 || (envRequired & env) == envRequired);",
+      "rule": "Legs actually evaluated, Java short-circuit order.",
+      "tests": [
+        "test_c08_unit_type_supports_env_registration",
+        "test_all_c08_unit_type_supports_env_input_evidence_is_exact",
+        "test_unit_type_supports_env_state",
+        "test_reference_graph_and_actual_c08_unit_type_supports_env"
+      ],
+      "runtime_proof": "/root/C08UnitTypeSupportsEnvProof"
+    },
+    "source_unit_type_is_banned_state_input.banned": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_is_banned_state",
+      "godot_symbol": "source_unit_type_is_banned_state_input.banned",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.isBanned()",
+      "java_expr": "        return state.rules.isBanned(this);",
+      "rule": "Precomputed state.rules.isBanned(this) callee result.",
+      "tests": [
+        "test_c08_unit_type_is_banned_registration",
+        "test_all_c08_unit_type_is_banned_input_evidence_is_exact",
+        "test_unit_type_is_banned_state",
+        "test_reference_graph_and_actual_c08_unit_type_is_banned"
+      ],
+      "runtime_proof": "/root/C08UnitTypeIsBannedProof"
+    },
+    "source_unit_type_is_banned_state_input.self_unit": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_is_banned_state",
+      "godot_symbol": "source_unit_type_is_banned_state_input.self_unit",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.isBanned()",
+      "java_expr": "    public boolean isBanned(){",
+      "rule": "This unit type, passed to the callee.",
+      "tests": [
+        "test_c08_unit_type_is_banned_registration",
+        "test_all_c08_unit_type_is_banned_input_evidence_is_exact",
+        "test_unit_type_is_banned_state",
+        "test_reference_graph_and_actual_c08_unit_type_is_banned"
+      ],
+      "runtime_proof": "/root/C08UnitTypeIsBannedProof"
+    },
+    "source_unit_type_is_banned_state_result.is_banned": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_is_banned_state",
+      "godot_symbol": "source_unit_type_is_banned_state_result.is_banned",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.isBanned()",
+      "java_expr": "        return state.rules.isBanned(this);",
+      "rule": "Callee result verbatim.",
+      "tests": [
+        "test_c08_unit_type_is_banned_registration",
+        "test_all_c08_unit_type_is_banned_input_evidence_is_exact",
+        "test_unit_type_is_banned_state",
+        "test_reference_graph_and_actual_c08_unit_type_is_banned"
+      ],
+      "runtime_proof": "/root/C08UnitTypeIsBannedProof"
+    },
+    "source_unit_type_is_banned_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_is_banned_state",
+      "godot_symbol": "source_unit_type_is_banned_state_result.ops",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.isBanned()",
+      "java_expr": "        return state.rules.isBanned(this);",
+      "rule": "The isBanned callee op with this.",
+      "tests": [
+        "test_c08_unit_type_is_banned_registration",
+        "test_all_c08_unit_type_is_banned_input_evidence_is_exact",
+        "test_unit_type_is_banned_state",
+        "test_reference_graph_and_actual_c08_unit_type_is_banned"
+      ],
+      "runtime_proof": "/root/C08UnitTypeIsBannedProof"
+    },
+    "source_team_data_active_state_input.team_data": {
+      "status": "source-backed",
+      "godot_owner": "SourceTeamsRuntimeState.source_team_data_active_state",
+      "godot_symbol": "source_team_data_active_state_input.team_data",
+      "java_source": "core/src/mindustry/game/Teams.java",
+      "java_method": "TeamData.active()",
+      "java_expr": "        public boolean active(){",
+      "rule": "TeamData descriptor with cores/buildings/units arrays.",
+      "tests": [
+        "test_c08_team_data_active_registration",
+        "test_all_c08_team_data_active_input_evidence_is_exact",
+        "test_team_data_active_state",
+        "test_reference_graph_and_actual_c08_team_data_active"
+      ],
+      "runtime_proof": "/root/C08TeamDataActiveProof"
+    },
+    "source_team_data_active_state_input.team_id": {
+      "status": "source-backed",
+      "godot_owner": "SourceTeamsRuntimeState.source_team_data_active_state",
+      "godot_symbol": "source_team_data_active_state_input.team_id",
+      "java_source": "core/src/mindustry/game/Teams.java",
+      "java_method": "TeamData.active()",
+      "java_expr": "return (team == state.rules.waveTeam && state.rules.waves) || cores.size > 0 || buildings.size > 0 || (team == Team.neoplastic && units.size > 0);",
+      "rule": "This team id; neoplastic is 6.",
+      "tests": [
+        "test_c08_team_data_active_registration",
+        "test_all_c08_team_data_active_input_evidence_is_exact",
+        "test_team_data_active_state",
+        "test_reference_graph_and_actual_c08_team_data_active"
+      ],
+      "runtime_proof": "/root/C08TeamDataActiveProof"
+    },
+    "source_team_data_active_state_input.rules": {
+      "status": "source-backed",
+      "godot_owner": "SourceTeamsRuntimeState.source_team_data_active_state",
+      "godot_symbol": "source_team_data_active_state_input.rules",
+      "java_source": "core/src/mindustry/game/Teams.java",
+      "java_method": "TeamData.active()",
+      "java_expr": "return (team == state.rules.waveTeam && state.rules.waves) || cores.size > 0 || buildings.size > 0 || (team == Team.neoplastic && units.size > 0);",
+      "rule": "Rules descriptor with wave_team and waves.",
+      "tests": [
+        "test_c08_team_data_active_registration",
+        "test_all_c08_team_data_active_input_evidence_is_exact",
+        "test_team_data_active_state",
+        "test_reference_graph_and_actual_c08_team_data_active"
+      ],
+      "runtime_proof": "/root/C08TeamDataActiveProof"
+    },
+    "source_team_data_active_state_result.active": {
+      "status": "source-backed",
+      "godot_owner": "SourceTeamsRuntimeState.source_team_data_active_state",
+      "godot_symbol": "source_team_data_active_state_result.active",
+      "java_source": "core/src/mindustry/game/Teams.java",
+      "java_method": "TeamData.active()",
+      "java_expr": "return (team == state.rules.waveTeam && state.rules.waves) || cores.size > 0 || buildings.size > 0 || (team == Team.neoplastic && units.size > 0);",
+      "rule": "Four-branch active result via the _teams_active helper.",
+      "tests": [
+        "test_c08_team_data_active_registration",
+        "test_all_c08_team_data_active_input_evidence_is_exact",
+        "test_team_data_active_state",
+        "test_reference_graph_and_actual_c08_team_data_active"
+      ],
+      "runtime_proof": "/root/C08TeamDataActiveProof"
     }
   },
   "version": 1

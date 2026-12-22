@@ -404950,6 +404950,392 @@
       },
       "runtime_proof": "/root/C08SchematicsRotatedProof",
       "rule": "Source-backed Schematics.rotated(Schematic,boolean) state."
+    },
+    "source_rules_unit_crash_damage_state_input": {
+      "status": "active",
+      "owner": "SourceRulesRuntimeState.source_rules_unit_crash_damage_state",
+      "source_slice": "N2884",
+      "keys": {
+        "rules_state": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Rules.java",
+          "java_expr": "    public float unitCrashDamage(Team team){",
+          "rule": "Rules descriptor with multipliers and per-team rules.",
+          "used_by": [
+            "SourceRulesRuntimeState.source_rules_unit_crash_damage_state"
+          ]
+        },
+        "team_id": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Rules.java",
+          "java_expr": "        return unitDamage(team) * unitCrashDamageMultiplier * teams.get(team).unitCrashDamageMultiplier;",
+          "rule": "Team whose crash damage multiplier applies.",
+          "used_by": [
+            "SourceRulesRuntimeState.source_rules_unit_crash_damage_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08RulesUnitCrashDamageProof",
+      "rule": "Source-backed Rules.unitCrashDamage(Team) state."
+    },
+    "source_rules_unit_crash_damage_state_result": {
+      "status": "active",
+      "owner": "SourceRulesRuntimeState.source_rules_unit_crash_damage_state",
+      "source_slice": "N2884",
+      "keys": {
+        "unit_crash_damage": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Rules.java",
+          "java_expr": "        return unitDamage(team) * unitCrashDamageMultiplier * teams.get(team).unitCrashDamageMultiplier;",
+          "rule": "unitDamage(team) * global * team crash multipliers, float32 left to right.",
+          "used_by": [
+            "SourceRulesRuntimeState.source_rules_unit_crash_damage_state"
+          ]
+        },
+        "unit_damage": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Rules.java",
+          "java_expr": "        return unitDamage(team) * unitCrashDamageMultiplier * teams.get(team).unitCrashDamageMultiplier;",
+          "rule": "The unitDamage(team) callee leg.",
+          "used_by": [
+            "SourceRulesRuntimeState.source_rules_unit_crash_damage_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08RulesUnitCrashDamageProof",
+      "rule": "Source-backed Rules.unitCrashDamage(Team) state."
+    },
+    "source_payload_seq_total_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_payload_seq_total_state",
+      "source_slice": "N2884",
+      "keys": {
+        "total": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/PayloadSeq.java",
+          "java_expr": "        return total;",
+          "rule": "Precomputed payload total field.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_payload_seq_total_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PayloadSeqTotalProof",
+      "rule": "Source-backed PayloadSeq.total() state."
+    },
+    "source_payload_seq_total_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_payload_seq_total_state",
+      "source_slice": "N2884",
+      "keys": {
+        "total": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/PayloadSeq.java",
+          "java_expr": "        return total;",
+          "rule": "The total field verbatim, may be negative after a short remove.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_payload_seq_total_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PayloadSeqTotalProof",
+      "rule": "Source-backed PayloadSeq.total() state."
+    },
+    "source_world_conv_state_input": {
+      "status": "active",
+      "owner": "SourceWorldState.source_world_conv_state",
+      "source_slice": "N2884",
+      "keys": {
+        "coord": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "    public static float conv(float coord){",
+          "rule": "World coordinate.",
+          "used_by": [
+            "SourceWorldState.source_world_conv_state"
+          ]
+        },
+        "tilesize": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "        return coord / tilesize;",
+          "rule": "Vars.tilesize frame input, not hard-coded.",
+          "used_by": [
+            "SourceWorldState.source_world_conv_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WorldConvProof",
+      "rule": "Source-backed World.conv(float) state."
+    },
+    "source_world_conv_state_result": {
+      "status": "active",
+      "owner": "SourceWorldState.source_world_conv_state",
+      "source_slice": "N2884",
+      "keys": {
+        "tile_coord": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "        return coord / tilesize;",
+          "rule": "Tile coordinate, whole numbers at tile centers.",
+          "used_by": [
+            "SourceWorldState.source_world_conv_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WorldConvProof",
+      "rule": "Source-backed World.conv(float) state."
+    },
+    "source_world_to_tile_state_input": {
+      "status": "active",
+      "owner": "SourceWorldState.source_world_to_tile_state",
+      "source_slice": "N2884",
+      "keys": {
+        "coord": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "    public static int toTile(float coord){",
+          "rule": "World coordinate.",
+          "used_by": [
+            "SourceWorldState.source_world_to_tile_state"
+          ]
+        },
+        "tilesize": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "        return Math.round(coord / tilesize);",
+          "rule": "Vars.tilesize frame input, not hard-coded.",
+          "used_by": [
+            "SourceWorldState.source_world_to_tile_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WorldToTileProof",
+      "rule": "Source-backed World.toTile(float) state."
+    },
+    "source_world_to_tile_state_result": {
+      "status": "active",
+      "owner": "SourceWorldState.source_world_to_tile_state",
+      "source_slice": "N2884",
+      "keys": {
+        "tile": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "        return Math.round(coord / tilesize);",
+          "rule": "Nearest tile index, Java Math.round = floor(v + 0.5).",
+          "used_by": [
+            "SourceWorldState.source_world_to_tile_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WorldToTileProof",
+      "rule": "Source-backed World.toTile(float) state."
+    },
+    "source_unit_type_supports_env_state_input": {
+      "status": "active",
+      "owner": "SourceUnitTypeState.source_unit_type_supports_env_state",
+      "source_slice": "N2884",
+      "keys": {
+        "env_enabled": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "    public boolean supportsEnv(int env){",
+          "rule": "Enabled environment bitmask.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_supports_env_state"
+          ]
+        },
+        "env_disabled": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "return (envEnabled & env) != 0 && (envDisabled & env) == 0 && (envRequired == 0 || (envRequired & env) == envRequired);",
+          "rule": "Disabled environment bitmask.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_supports_env_state"
+          ]
+        },
+        "env_required": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "return (envEnabled & env) != 0 && (envDisabled & env) == 0 && (envRequired == 0 || (envRequired & env) == envRequired);",
+          "rule": "Required environment bitmask.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_supports_env_state"
+          ]
+        },
+        "env": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "return (envEnabled & env) != 0 && (envDisabled & env) == 0 && (envRequired == 0 || (envRequired & env) == envRequired);",
+          "rule": "Environment being tested.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_supports_env_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UnitTypeSupportsEnvProof",
+      "rule": "Source-backed UnitType.supportsEnv(int) state."
+    },
+    "source_unit_type_supports_env_state_result": {
+      "status": "active",
+      "owner": "SourceUnitTypeState.source_unit_type_supports_env_state",
+      "source_slice": "N2884",
+      "keys": {
+        "supports_env": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "return (envEnabled & env) != 0 && (envDisabled & env) == 0 && (envRequired == 0 || (envRequired & env) == envRequired);",
+          "rule": "Three-leg bitmask result.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_supports_env_state"
+          ]
+        },
+        "checks": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "return (envEnabled & env) != 0 && (envDisabled & env) == 0 && (envRequired == 0 || (envRequired & env) == envRequired);",
+          "rule": "Legs actually evaluated, Java short-circuit order.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_supports_env_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UnitTypeSupportsEnvProof",
+      "rule": "Source-backed UnitType.supportsEnv(int) state."
+    },
+    "source_unit_type_is_banned_state_input": {
+      "status": "active",
+      "owner": "SourceUnitTypeState.source_unit_type_is_banned_state",
+      "source_slice": "N2884",
+      "keys": {
+        "banned": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        return state.rules.isBanned(this);",
+          "rule": "Precomputed state.rules.isBanned(this) callee result.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_is_banned_state"
+          ]
+        },
+        "self_unit": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "    public boolean isBanned(){",
+          "rule": "This unit type, passed to the callee.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_is_banned_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UnitTypeIsBannedProof",
+      "rule": "Source-backed UnitType.isBanned() state."
+    },
+    "source_unit_type_is_banned_state_result": {
+      "status": "active",
+      "owner": "SourceUnitTypeState.source_unit_type_is_banned_state",
+      "source_slice": "N2884",
+      "keys": {
+        "is_banned": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        return state.rules.isBanned(this);",
+          "rule": "Callee result verbatim.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_is_banned_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        return state.rules.isBanned(this);",
+          "rule": "The isBanned callee op with this.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_is_banned_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UnitTypeIsBannedProof",
+      "rule": "Source-backed UnitType.isBanned() state."
+    },
+    "source_team_data_active_state_input": {
+      "status": "active",
+      "owner": "SourceTeamsRuntimeState.source_team_data_active_state",
+      "source_slice": "N2884",
+      "keys": {
+        "team_data": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Teams.java",
+          "java_expr": "        public boolean active(){",
+          "rule": "TeamData descriptor with cores/buildings/units arrays.",
+          "used_by": [
+            "SourceTeamsRuntimeState.source_team_data_active_state"
+          ]
+        },
+        "team_id": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Teams.java",
+          "java_expr": "return (team == state.rules.waveTeam && state.rules.waves) || cores.size > 0 || buildings.size > 0 || (team == Team.neoplastic && units.size > 0);",
+          "rule": "This team id; neoplastic is 6.",
+          "used_by": [
+            "SourceTeamsRuntimeState.source_team_data_active_state"
+          ]
+        },
+        "rules": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Teams.java",
+          "java_expr": "return (team == state.rules.waveTeam && state.rules.waves) || cores.size > 0 || buildings.size > 0 || (team == Team.neoplastic && units.size > 0);",
+          "rule": "Rules descriptor with wave_team and waves.",
+          "used_by": [
+            "SourceTeamsRuntimeState.source_team_data_active_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TeamDataActiveProof",
+      "rule": "Source-backed TeamData.active() state."
+    },
+    "source_team_data_active_state_result": {
+      "status": "active",
+      "owner": "SourceTeamsRuntimeState.source_team_data_active_state",
+      "source_slice": "N2884",
+      "keys": {
+        "active": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Teams.java",
+          "java_expr": "return (team == state.rules.waveTeam && state.rules.waves) || cores.size > 0 || buildings.size > 0 || (team == Team.neoplastic && units.size > 0);",
+          "rule": "Four-branch active result via the _teams_active helper.",
+          "used_by": [
+            "SourceTeamsRuntimeState.source_team_data_active_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TeamDataActiveProof",
+      "rule": "Source-backed TeamData.active() state."
     }
   },
   "version": 1

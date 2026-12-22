@@ -1787,6 +1787,15 @@ static func source_teams_block_plan_to_string_state(x: int, y: int, rotation: in
 	return {"to_string": "BlockPlan{" + "x=" + str(x) + ", y=" + str(y) + ", rotation=" + str(rotation) + ", block=" + block_text + ", config=" + config_text + "}"}
 
 
+# Teams.TeamData.active() (N2884, Teams.java:446-448):
+# twin-register via original owner N2074 (approved
+# 2026-12-22); registered wrapper over the existing
+# _teams_active helper: waveTeam+waves always true,
+# neoplastic counts units only.
+static func source_team_data_active_state(team_data: Dictionary, team_id: int, rules: Dictionary) -> Dictionary:
+	return {"active": _teams_active(team_data, team_id, rules)}
+
+
 static func source_teams_team_data_to_string_state(cores: Variant, team: Variant) -> Dictionary:
 	# Teams.TeamData.toString() (Teams.java:474-479):
 	# `return "TeamData{" +`

@@ -2118,6 +2118,13 @@ static func source_payload_seq_is_empty_state(total: int) -> Dictionary:
 static func source_payload_seq_any_state(total: int) -> Dictionary:
 	return {"any": total > 0}
 
+# PayloadSeq.total() (N2884, PayloadSeq.java:22-24):
+# twin-register via original owner N2207 (approved
+# 2026-12-22); pure field read, total verbatim
+# including negative after a short remove.
+static func source_payload_seq_total_state(total: int) -> Dictionary:
+	return {"total": total}
+
 # PayloadSeq.add(UnlockableContent) (N2864,
 # PayloadSeq.java:26-28): delegate add(block, 1); the add
 # callee leg is modeled in descriptor form only (its own

@@ -347,6 +347,13 @@ static func source_world_build_world_xy_state(tiles: Dictionary, width: int, hei
 static func source_world_build_world_position_state(tiles: Dictionary, width: int, height: int, pos_x: float, pos_y: float, tilesize: int) -> Dictionary:
 	return source_world_build_world_xy_state(tiles, width, height, pos_x, pos_y, tilesize)
 
+# World.conv(float) (N2884, World.java:165-167):
+# twin-register via original owner N638 (approved
+# 2026-12-22); static divide by the tilesize frame
+# input, never hard-coded, no rounding.
+static func source_world_conv_state(coord: float, tilesize: float) -> Dictionary:
+	return {"tile_coord": float(coord / tilesize)}
+
 # World.unconv(float) (N2556, World.java:170-172):
 #     /** Convert from tile to world coordinates. */
 #     public static float unconv(float coord){
@@ -372,6 +379,13 @@ static func source_world_build_world_position_state(tiles: Dictionary, width: in
 # N638/N1078/N2284/N2293 and is NOT ported here.
 static func source_world_unconv_state(coord: float, tilesize: float) -> Dictionary:
 	return {"world_coord": float(coord * tilesize)}
+
+# World.toTile(float) (N2884, World.java:174-176):
+# twin-register via original owner N918 (approved
+# 2026-12-22); Java Math.round is floor(v + 0.5),
+# exact halves up, -0.5 rounds to 0.
+static func source_world_to_tile_state(coord: float, tilesize: float) -> Dictionary:
+	return {"tile": int(floor(coord / tilesize + 0.5))}
 
 # World.packArray(int, int) (N2557, World.java:178-180):
 #     public int packArray(int x, int y){

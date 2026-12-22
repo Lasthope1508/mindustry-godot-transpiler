@@ -787,6 +787,28 @@ static func source_unit_type_get_first_requirements_state(first_requirements: Va
 # have registered the name. TRAP (short-circuit):
 # an unmapped class id throws without consulting
 # the mapped constructor class id
+# UnitType.supportsEnv(int) (N2884,
+# UnitType.java:754-756): twin-register via original
+# owner N1631 (approved 2026-12-22); three bitmask
+# legs short-circuit in Java order, env=0 is false,
+# envRequired=0 passes the required leg.
+static func source_unit_type_supports_env_state(env_enabled: int, env_disabled: int, env_required: int, env: int) -> Dictionary:
+	var checks: Array = ["enabled"]
+	if (env_enabled & env) == 0:
+		return {"supports_env": false, "checks": checks}
+	checks.append("disabled")
+	if (env_disabled & env) != 0:
+		return {"supports_env": false, "checks": checks}
+	checks.append("required")
+	return {"supports_env": env_required == 0 or (env_required & env) == env_required, "checks": checks}
+
+# UnitType.isBanned() (N2884, UnitType.java:759-761):
+# twin-register via original owner N1630 (approved
+# 2026-12-22); pure delegate to the precomputed
+# state.rules.isBanned(this) callee result.
+static func source_unit_type_is_banned_state(banned: bool, self_unit: Variant) -> Dictionary:
+	return {"is_banned": banned, "ops": [["is_banned", self_unit]]}
+
 # UnitType.getDependencies(Cons<UnlockableContent>)
 # (N2871, UnitType.java:764-780): twin-register via
 # original owner N1316 (approved 2026-12-21);

@@ -161765,6 +161765,363 @@
       ],
       "runtime_proof": "/root/C08SchematicsRotatedProof",
       "rule": "Source-backed Schematics.rotated(Schematic,boolean) state."
+    },
+    "SourceRulesRuntimeState.source_rules_unit_crash_damage_state": {
+      "status": "active",
+      "source_slice": "N2884",
+      "java_source": "core/src/mindustry/game/Rules.java",
+      "source_method": "Rules.unitCrashDamage(Team)",
+      "params": [
+        {
+          "name": "rules_state",
+          "type": "Dictionary",
+          "schema": "source_rules_unit_crash_damage_state_input.rules_state"
+        },
+        {
+          "name": "team_id",
+          "type": "int",
+          "schema": "source_rules_unit_crash_damage_state_input.team_id"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "unit_crash_damage",
+        "unit_damage"
+      ],
+      "tests": [
+        "test_c08_rules_unit_crash_damage_registration",
+        "test_all_c08_rules_unit_crash_damage_input_evidence_is_exact",
+        "test_rules_unit_crash_damage_state",
+        "test_reference_graph_and_actual_c08_rules_unit_crash_damage"
+      ],
+      "runtime_proof": "/root/C08RulesUnitCrashDamageProof",
+      "rule": "Source-backed Rules.unitCrashDamage(Team) state."
+    },
+    "SourceContentRegistryRuntimeState.source_payload_seq_total_state": {
+      "status": "active",
+      "source_slice": "N2884",
+      "java_source": "core/src/mindustry/type/PayloadSeq.java",
+      "source_method": "PayloadSeq.total()",
+      "params": [
+        {
+          "name": "total",
+          "type": "int",
+          "schema": "source_payload_seq_total_state_input.total"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "total"
+      ],
+      "tests": [
+        "test_c08_payload_seq_total_registration",
+        "test_all_c08_payload_seq_total_input_evidence_is_exact",
+        "test_payload_seq_total_state",
+        "test_reference_graph_and_actual_c08_payload_seq_total"
+      ],
+      "runtime_proof": "/root/C08PayloadSeqTotalProof",
+      "rule": "Source-backed PayloadSeq.total() state."
+    },
+    "SourceWorldState.source_world_conv_state": {
+      "status": "active",
+      "source_slice": "N2884",
+      "java_source": "core/src/mindustry/core/World.java",
+      "source_method": "World.conv(float)",
+      "params": [
+        {
+          "name": "coord",
+          "type": "float",
+          "schema": "source_world_conv_state_input.coord"
+        },
+        {
+          "name": "tilesize",
+          "type": "float",
+          "schema": "source_world_conv_state_input.tilesize"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "tile_coord"
+      ],
+      "tests": [
+        "test_c08_world_conv_registration",
+        "test_all_c08_world_conv_input_evidence_is_exact",
+        "test_world_conv_state",
+        "test_reference_graph_and_actual_c08_world_conv"
+      ],
+      "runtime_proof": "/root/C08WorldConvProof",
+      "rule": "Source-backed World.conv(float) state."
+    },
+    "SourceWorldState.source_world_to_tile_state": {
+      "status": "active",
+      "source_slice": "N2884",
+      "java_source": "core/src/mindustry/core/World.java",
+      "source_method": "World.toTile(float)",
+      "params": [
+        {
+          "name": "coord",
+          "type": "float",
+          "schema": "source_world_to_tile_state_input.coord"
+        },
+        {
+          "name": "tilesize",
+          "type": "float",
+          "schema": "source_world_to_tile_state_input.tilesize"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "tile"
+      ],
+      "tests": [
+        "test_c08_world_to_tile_registration",
+        "test_all_c08_world_to_tile_input_evidence_is_exact",
+        "test_world_to_tile_state",
+        "test_reference_graph_and_actual_c08_world_to_tile"
+      ],
+      "runtime_proof": "/root/C08WorldToTileProof",
+      "rule": "Source-backed World.toTile(float) state."
+    },
+    "SourceUnitTypeState.source_unit_type_supports_env_state": {
+      "status": "active",
+      "source_slice": "N2884",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "source_method": "UnitType.supportsEnv(int)",
+      "params": [
+        {
+          "name": "env_enabled",
+          "type": "int",
+          "schema": "source_unit_type_supports_env_state_input.env_enabled"
+        },
+        {
+          "name": "env_disabled",
+          "type": "int",
+          "schema": "source_unit_type_supports_env_state_input.env_disabled"
+        },
+        {
+          "name": "env_required",
+          "type": "int",
+          "schema": "source_unit_type_supports_env_state_input.env_required"
+        },
+        {
+          "name": "env",
+          "type": "int",
+          "schema": "source_unit_type_supports_env_state_input.env"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "supports_env",
+        "checks"
+      ],
+      "tests": [
+        "test_c08_unit_type_supports_env_registration",
+        "test_all_c08_unit_type_supports_env_input_evidence_is_exact",
+        "test_unit_type_supports_env_state",
+        "test_reference_graph_and_actual_c08_unit_type_supports_env"
+      ],
+      "runtime_proof": "/root/C08UnitTypeSupportsEnvProof",
+      "rule": "Source-backed UnitType.supportsEnv(int) state."
+    },
+    "SourceUnitTypeState.source_unit_type_is_banned_state": {
+      "status": "active",
+      "source_slice": "N2884",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "source_method": "UnitType.isBanned()",
+      "params": [
+        {
+          "name": "banned",
+          "type": "bool",
+          "schema": "source_unit_type_is_banned_state_input.banned"
+        },
+        {
+          "name": "self_unit",
+          "type": "Variant",
+          "schema": "source_unit_type_is_banned_state_input.self_unit"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "is_banned",
+        "ops"
+      ],
+      "tests": [
+        "test_c08_unit_type_is_banned_registration",
+        "test_all_c08_unit_type_is_banned_input_evidence_is_exact",
+        "test_unit_type_is_banned_state",
+        "test_reference_graph_and_actual_c08_unit_type_is_banned"
+      ],
+      "runtime_proof": "/root/C08UnitTypeIsBannedProof",
+      "rule": "Source-backed UnitType.isBanned() state."
+    },
+    "SourceTeamsRuntimeState.source_team_data_active_state": {
+      "status": "active",
+      "source_slice": "N2884",
+      "java_source": "core/src/mindustry/game/Teams.java",
+      "source_method": "TeamData.active()",
+      "params": [
+        {
+          "name": "team_data",
+          "type": "Dictionary",
+          "schema": "source_team_data_active_state_input.team_data"
+        },
+        {
+          "name": "team_id",
+          "type": "int",
+          "schema": "source_team_data_active_state_input.team_id"
+        },
+        {
+          "name": "rules",
+          "type": "Dictionary",
+          "schema": "source_team_data_active_state_input.rules"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "active"
+      ],
+      "tests": [
+        "test_c08_team_data_active_registration",
+        "test_all_c08_team_data_active_input_evidence_is_exact",
+        "test_team_data_active_state",
+        "test_reference_graph_and_actual_c08_team_data_active"
+      ],
+      "runtime_proof": "/root/C08TeamDataActiveProof",
+      "rule": "Source-backed TeamData.active() state."
+    },
+    "SourceContentRegistryRuntimeState.source_payload_seq_total_state; SourceWorldState.source_world_conv_state; SourceWorldState.source_world_to_tile_state; SourceUnitTypeState.source_unit_type_supports_env_state; SourceUnitTypeState.source_unit_type_is_banned_state; SourceTeamsRuntimeState.source_team_data_active_state; SourceRulesRuntimeState.source_rules_unit_crash_damage_state": {
+      "canonical_contract": "source_api_contracts.SourceContentRegistryRuntimeState.source_payload_seq_total_state; SourceWorldState.source_world_conv_state; SourceWorldState.source_world_to_tile_state; SourceUnitTypeState.source_unit_type_supports_env_state; SourceUnitTypeState.source_unit_type_is_banned_state; SourceTeamsRuntimeState.source_team_data_active_state; SourceRulesRuntimeState.source_rules_unit_crash_damage_state",
+      "status": "active",
+      "source_slice": "N2884",
+      "java_source": "core/src/mindustry/type/PayloadSeq.java; core/src/mindustry/core/World.java; core/src/mindustry/type/UnitType.java; core/src/mindustry/game/Teams.java; core/src/mindustry/game/Rules.java",
+      "source_method": "PayloadSeq.total(); World.conv(float); World.toTile(float); UnitType.supportsEnv(int); UnitType.isBanned(); TeamData.active(); Rules.unitCrashDamage(Team)",
+      "params": [
+        {
+          "name": "total",
+          "type": "int",
+          "schema": "source_payload_seq_total_state_input.total"
+        },
+        {
+          "name": "coord",
+          "type": "float",
+          "schema": "source_world_conv_state_input.coord"
+        },
+        {
+          "name": "tilesize",
+          "type": "float",
+          "schema": "source_world_conv_state_input.tilesize"
+        },
+        {
+          "name": "coord",
+          "type": "float",
+          "schema": "source_world_to_tile_state_input.coord"
+        },
+        {
+          "name": "tilesize",
+          "type": "float",
+          "schema": "source_world_to_tile_state_input.tilesize"
+        },
+        {
+          "name": "env_enabled",
+          "type": "int",
+          "schema": "source_unit_type_supports_env_state_input.env_enabled"
+        },
+        {
+          "name": "env_disabled",
+          "type": "int",
+          "schema": "source_unit_type_supports_env_state_input.env_disabled"
+        },
+        {
+          "name": "env_required",
+          "type": "int",
+          "schema": "source_unit_type_supports_env_state_input.env_required"
+        },
+        {
+          "name": "env",
+          "type": "int",
+          "schema": "source_unit_type_supports_env_state_input.env"
+        },
+        {
+          "name": "banned",
+          "type": "bool",
+          "schema": "source_unit_type_is_banned_state_input.banned"
+        },
+        {
+          "name": "self_unit",
+          "type": "Variant",
+          "schema": "source_unit_type_is_banned_state_input.self_unit"
+        },
+        {
+          "name": "team_data",
+          "type": "Dictionary",
+          "schema": "source_team_data_active_state_input.team_data"
+        },
+        {
+          "name": "team_id",
+          "type": "int",
+          "schema": "source_team_data_active_state_input.team_id"
+        },
+        {
+          "name": "rules",
+          "type": "Dictionary",
+          "schema": "source_team_data_active_state_input.rules"
+        },
+        {
+          "name": "rules_state",
+          "type": "Dictionary",
+          "schema": "source_rules_unit_crash_damage_state_input.rules_state"
+        },
+        {
+          "name": "team_id",
+          "type": "int",
+          "schema": "source_rules_unit_crash_damage_state_input.team_id"
+        }
+      ],
+      "return_keys": [
+        "total",
+        "tile_coord",
+        "tile",
+        "supports_env",
+        "checks",
+        "is_banned",
+        "ops",
+        "active",
+        "unit_crash_damage",
+        "unit_damage"
+      ],
+      "tests": [
+        "test_c08_payload_seq_total_registration",
+        "test_all_c08_payload_seq_total_input_evidence_is_exact",
+        "test_payload_seq_total_state",
+        "test_reference_graph_and_actual_c08_payload_seq_total",
+        "test_c08_world_conv_registration",
+        "test_all_c08_world_conv_input_evidence_is_exact",
+        "test_world_conv_state",
+        "test_reference_graph_and_actual_c08_world_conv",
+        "test_c08_world_to_tile_registration",
+        "test_all_c08_world_to_tile_input_evidence_is_exact",
+        "test_world_to_tile_state",
+        "test_reference_graph_and_actual_c08_world_to_tile",
+        "test_c08_unit_type_supports_env_registration",
+        "test_all_c08_unit_type_supports_env_input_evidence_is_exact",
+        "test_unit_type_supports_env_state",
+        "test_reference_graph_and_actual_c08_unit_type_supports_env",
+        "test_c08_unit_type_is_banned_registration",
+        "test_all_c08_unit_type_is_banned_input_evidence_is_exact",
+        "test_unit_type_is_banned_state",
+        "test_reference_graph_and_actual_c08_unit_type_is_banned",
+        "test_c08_team_data_active_registration",
+        "test_all_c08_team_data_active_input_evidence_is_exact",
+        "test_team_data_active_state",
+        "test_reference_graph_and_actual_c08_team_data_active",
+        "test_c08_rules_unit_crash_damage_registration",
+        "test_all_c08_rules_unit_crash_damage_input_evidence_is_exact",
+        "test_rules_unit_crash_damage_state",
+        "test_reference_graph_and_actual_c08_rules_unit_crash_damage"
+      ],
+      "runtime_proof": "/root/C08PayloadSeqTotalProof; /root/C08WorldConvProof; /root/C08WorldToTileProof; /root/C08UnitTypeSupportsEnvProof; /root/C08UnitTypeIsBannedProof; /root/C08TeamDataActiveProof; /root/C08RulesUnitCrashDamageProof",
+      "rule": "Source-backed N2884 bundled descriptor state.",
+      "return_type": "Dictionary"
     }
   },
   "policy": {

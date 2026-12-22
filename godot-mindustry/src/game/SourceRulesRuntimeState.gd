@@ -253,6 +253,25 @@ static func source_rules_unit_health_state(rules_state: Dictionary, team_id: int
 	return {"unit_health": maxf(global_multiplier * team_multiplier, 0.000001)}
 
 
+# Rules.unitCrashDamage(Team team) (N2884,
+# Rules.java:288-290): CLEAN. unitDamage(team) callee
+# leg times global then team crash multipliers,
+# float32 rounding left to right, defaults 1f, no
+# floor. rules_state shape mirrors the sibling
+# Rules accessor slices; team keys int or string.
+static func source_rules_unit_crash_damage_state(rules_state: Dictionary, team_id: int) -> Dictionary:
+	var teams: Dictionary = rules_state.get("teams", {})
+	var team_rules: Dictionary = {}
+	if teams.has(team_id):
+		team_rules = teams[team_id]
+	elif teams.has(str(team_id)):
+		team_rules = teams[str(team_id)]
+	var unit_damage: float = PackedFloat32Array([float(rules_state.get("unitDamageMultiplier", 1.0)) * float(team_rules.get("unitDamageMultiplier", 1.0))])[0]
+	var result: float = PackedFloat32Array([unit_damage * float(rules_state.get("unitCrashDamageMultiplier", 1.0))])[0]
+	result = PackedFloat32Array([result * float(team_rules.get("unitCrashDamageMultiplier", 1.0))])[0]
+	return {"unit_crash_damage": result, "unit_damage": unit_damage}
+
+
 # Rules.unitMineSpeed(Team team) — Rules.java:292-294:
 #     public float unitMineSpeed(Team team){
 #         return unitMineSpeedMultiplier *
