@@ -404644,6 +404644,164 @@
       },
       "runtime_proof": "/root/C08UnitTypeInitProof",
       "rule": "Source-backed UnitType.init() state."
+    },
+    "source_waves_generate_full_state_input": {
+      "status": "active",
+      "owner": "SourceWavesState.source_waves_generate_full_state",
+      "source_slice": "N2882",
+      "keys": {
+        "difficulty": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Waves.java",
+          "java_expr": "    public static Seq<SpawnGroup> generate(float difficulty, Rand rand, boolean attack, boolean airOnly, boolean naval){",
+          "rule": "Difficulty, float32.",
+          "used_by": [
+            "SourceWavesState.source_waves_generate_full_state"
+          ]
+        },
+        "seed0": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Waves.java",
+          "java_expr": "        {flare, horizon, zenith, rand.chance(0.5) ? quad : antumbra, rand.chance(0.1) ? quad : eclipse}",
+          "rule": "Arc Rand state seed0 (getState/setState).",
+          "used_by": [
+            "SourceWavesState.source_waves_generate_full_state"
+          ]
+        },
+        "seed1": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Waves.java",
+          "java_expr": "            UnitType[] curSpecies = Structs.random(rand, fspec);",
+          "rule": "Arc Rand state seed1 (getState/setState).",
+          "used_by": [
+            "SourceWavesState.source_waves_generate_full_state"
+          ]
+        },
+        "attack": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Waves.java",
+          "java_expr": "        if(attack && difficulty >= 0.5){",
+          "rule": "Attack flag gates mega healer groups.",
+          "used_by": [
+            "SourceWavesState.source_waves_generate_full_state"
+          ]
+        },
+        "air_only": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Waves.java",
+          "java_expr": "            species = Structs.filter(UnitType[].class, species, v -> v[0].flying);",
+          "rule": "Keep only flying-first species rows.",
+          "used_by": [
+            "SourceWavesState.source_waves_generate_full_state"
+          ]
+        },
+        "naval": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Waves.java",
+          "java_expr": "            species = Structs.filter(UnitType[].class, species, v -> v[0].flying || v[0].naval);",
+          "rule": "Naval keeps flying-or-naval rows, else drops naval rows.",
+          "used_by": [
+            "SourceWavesState.source_waves_generate_full_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WavesGenerateFullProof",
+      "rule": "Source-backed Waves.generate(float,Rand,boolean,boolean,boolean) state."
+    },
+    "source_waves_generate_full_state_result": {
+      "status": "active",
+      "owner": "SourceWavesState.source_waves_generate_full_state",
+      "source_slice": "N2882",
+      "keys": {
+        "spawns": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Waves.java",
+          "java_expr": "        Seq<SpawnGroup> out = new Seq<>();",
+          "rule": "SpawnGroup descriptors in Java order, shift applied.",
+          "used_by": [
+            "SourceWavesState.source_waves_generate_full_state"
+          ]
+        },
+        "species": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Waves.java",
+          "java_expr": "        {dagger, mace, fortress, scepter, reign},",
+          "rule": "Filtered species rows after the two chance rolls.",
+          "used_by": [
+            "SourceWavesState.source_waves_generate_full_state"
+          ]
+        },
+        "shift": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Waves.java",
+          "java_expr": "        int shift = Math.max((int)(difficulty * 14 - 5), 0);",
+          "rule": "Wave shift subtracted from begin and end.",
+          "used_by": [
+            "SourceWavesState.source_waves_generate_full_state"
+          ]
+        },
+        "boss_wave": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Waves.java",
+          "java_expr": "        int bossWave = (int)(rand.random(50, 70) * Mathf.lerp(1f, 0.5f, difficulty));",
+          "rule": "Main boss begin before shift.",
+          "used_by": [
+            "SourceWavesState.source_waves_generate_full_state"
+          ]
+        },
+        "boss_spacing": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Waves.java",
+          "java_expr": "        int bossSpacing = (int)(rand.random(25, 40) * Mathf.lerp(1f, 0.5f, difficulty));",
+          "rule": "Boss spacing, halved for final bosses.",
+          "used_by": [
+            "SourceWavesState.source_waves_generate_full_state"
+          ]
+        },
+        "seed0": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Waves.java",
+          "java_expr": "            group.begin -= shift;",
+          "rule": "Final arc Rand state seed0.",
+          "used_by": [
+            "SourceWavesState.source_waves_generate_full_state"
+          ]
+        },
+        "seed1": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Waves.java",
+          "java_expr": "            group.end -= shift;",
+          "rule": "Final arc Rand state seed1.",
+          "used_by": [
+            "SourceWavesState.source_waves_generate_full_state"
+          ]
+        },
+        "rand_calls": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Waves.java",
+          "java_expr": "        int step = 5 + rand.random(5);",
+          "rule": "Total nextLong calls consumed.",
+          "used_by": [
+            "SourceWavesState.source_waves_generate_full_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WavesGenerateFullProof",
+      "rule": "Source-backed Waves.generate(float,Rand,boolean,boolean,boolean) state."
     }
   },
   "version": 1

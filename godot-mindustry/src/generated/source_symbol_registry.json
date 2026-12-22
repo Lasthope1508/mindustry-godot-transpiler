@@ -365753,6 +365753,230 @@
         "test_reference_graph_and_actual_c08_unit_type_init"
       ],
       "runtime_proof": "/root/C08UnitTypeInitProof"
+    },
+    "source_waves_generate_full_state_input.difficulty": {
+      "status": "source-backed",
+      "godot_owner": "SourceWavesState.source_waves_generate_full_state",
+      "godot_symbol": "source_waves_generate_full_state_input.difficulty",
+      "java_source": "core/src/mindustry/game/Waves.java",
+      "java_method": "Waves.generate(float,Rand,boolean,boolean,boolean)",
+      "java_expr": "    public static Seq<SpawnGroup> generate(float difficulty, Rand rand, boolean attack, boolean airOnly, boolean naval){",
+      "rule": "Difficulty, float32.",
+      "tests": [
+        "test_c08_waves_generate_full_registration",
+        "test_all_c08_waves_generate_full_input_evidence_is_exact",
+        "test_waves_generate_full_state",
+        "test_reference_graph_and_actual_c08_waves_generate_full"
+      ],
+      "runtime_proof": "/root/C08WavesGenerateFullProof"
+    },
+    "source_waves_generate_full_state_input.seed0": {
+      "status": "source-backed",
+      "godot_owner": "SourceWavesState.source_waves_generate_full_state",
+      "godot_symbol": "source_waves_generate_full_state_input.seed0",
+      "java_source": "core/src/mindustry/game/Waves.java",
+      "java_method": "Waves.generate(float,Rand,boolean,boolean,boolean)",
+      "java_expr": "        {flare, horizon, zenith, rand.chance(0.5) ? quad : antumbra, rand.chance(0.1) ? quad : eclipse}",
+      "rule": "Arc Rand state seed0 (getState/setState).",
+      "tests": [
+        "test_c08_waves_generate_full_registration",
+        "test_all_c08_waves_generate_full_input_evidence_is_exact",
+        "test_waves_generate_full_state",
+        "test_reference_graph_and_actual_c08_waves_generate_full"
+      ],
+      "runtime_proof": "/root/C08WavesGenerateFullProof"
+    },
+    "source_waves_generate_full_state_input.seed1": {
+      "status": "source-backed",
+      "godot_owner": "SourceWavesState.source_waves_generate_full_state",
+      "godot_symbol": "source_waves_generate_full_state_input.seed1",
+      "java_source": "core/src/mindustry/game/Waves.java",
+      "java_method": "Waves.generate(float,Rand,boolean,boolean,boolean)",
+      "java_expr": "            UnitType[] curSpecies = Structs.random(rand, fspec);",
+      "rule": "Arc Rand state seed1 (getState/setState).",
+      "tests": [
+        "test_c08_waves_generate_full_registration",
+        "test_all_c08_waves_generate_full_input_evidence_is_exact",
+        "test_waves_generate_full_state",
+        "test_reference_graph_and_actual_c08_waves_generate_full"
+      ],
+      "runtime_proof": "/root/C08WavesGenerateFullProof"
+    },
+    "source_waves_generate_full_state_input.attack": {
+      "status": "source-backed",
+      "godot_owner": "SourceWavesState.source_waves_generate_full_state",
+      "godot_symbol": "source_waves_generate_full_state_input.attack",
+      "java_source": "core/src/mindustry/game/Waves.java",
+      "java_method": "Waves.generate(float,Rand,boolean,boolean,boolean)",
+      "java_expr": "        if(attack && difficulty >= 0.5){",
+      "rule": "Attack flag gates mega healer groups.",
+      "tests": [
+        "test_c08_waves_generate_full_registration",
+        "test_all_c08_waves_generate_full_input_evidence_is_exact",
+        "test_waves_generate_full_state",
+        "test_reference_graph_and_actual_c08_waves_generate_full"
+      ],
+      "runtime_proof": "/root/C08WavesGenerateFullProof"
+    },
+    "source_waves_generate_full_state_input.air_only": {
+      "status": "source-backed",
+      "godot_owner": "SourceWavesState.source_waves_generate_full_state",
+      "godot_symbol": "source_waves_generate_full_state_input.air_only",
+      "java_source": "core/src/mindustry/game/Waves.java",
+      "java_method": "Waves.generate(float,Rand,boolean,boolean,boolean)",
+      "java_expr": "            species = Structs.filter(UnitType[].class, species, v -> v[0].flying);",
+      "rule": "Keep only flying-first species rows.",
+      "tests": [
+        "test_c08_waves_generate_full_registration",
+        "test_all_c08_waves_generate_full_input_evidence_is_exact",
+        "test_waves_generate_full_state",
+        "test_reference_graph_and_actual_c08_waves_generate_full"
+      ],
+      "runtime_proof": "/root/C08WavesGenerateFullProof"
+    },
+    "source_waves_generate_full_state_input.naval": {
+      "status": "source-backed",
+      "godot_owner": "SourceWavesState.source_waves_generate_full_state",
+      "godot_symbol": "source_waves_generate_full_state_input.naval",
+      "java_source": "core/src/mindustry/game/Waves.java",
+      "java_method": "Waves.generate(float,Rand,boolean,boolean,boolean)",
+      "java_expr": "            species = Structs.filter(UnitType[].class, species, v -> v[0].flying || v[0].naval);",
+      "rule": "Naval keeps flying-or-naval rows, else drops naval rows.",
+      "tests": [
+        "test_c08_waves_generate_full_registration",
+        "test_all_c08_waves_generate_full_input_evidence_is_exact",
+        "test_waves_generate_full_state",
+        "test_reference_graph_and_actual_c08_waves_generate_full"
+      ],
+      "runtime_proof": "/root/C08WavesGenerateFullProof"
+    },
+    "source_waves_generate_full_state_result.spawns": {
+      "status": "source-backed",
+      "godot_owner": "SourceWavesState.source_waves_generate_full_state",
+      "godot_symbol": "source_waves_generate_full_state_result.spawns",
+      "java_source": "core/src/mindustry/game/Waves.java",
+      "java_method": "Waves.generate(float,Rand,boolean,boolean,boolean)",
+      "java_expr": "        Seq<SpawnGroup> out = new Seq<>();",
+      "rule": "SpawnGroup descriptors in Java order, shift applied.",
+      "tests": [
+        "test_c08_waves_generate_full_registration",
+        "test_all_c08_waves_generate_full_input_evidence_is_exact",
+        "test_waves_generate_full_state",
+        "test_reference_graph_and_actual_c08_waves_generate_full"
+      ],
+      "runtime_proof": "/root/C08WavesGenerateFullProof"
+    },
+    "source_waves_generate_full_state_result.species": {
+      "status": "source-backed",
+      "godot_owner": "SourceWavesState.source_waves_generate_full_state",
+      "godot_symbol": "source_waves_generate_full_state_result.species",
+      "java_source": "core/src/mindustry/game/Waves.java",
+      "java_method": "Waves.generate(float,Rand,boolean,boolean,boolean)",
+      "java_expr": "        {dagger, mace, fortress, scepter, reign},",
+      "rule": "Filtered species rows after the two chance rolls.",
+      "tests": [
+        "test_c08_waves_generate_full_registration",
+        "test_all_c08_waves_generate_full_input_evidence_is_exact",
+        "test_waves_generate_full_state",
+        "test_reference_graph_and_actual_c08_waves_generate_full"
+      ],
+      "runtime_proof": "/root/C08WavesGenerateFullProof"
+    },
+    "source_waves_generate_full_state_result.shift": {
+      "status": "source-backed",
+      "godot_owner": "SourceWavesState.source_waves_generate_full_state",
+      "godot_symbol": "source_waves_generate_full_state_result.shift",
+      "java_source": "core/src/mindustry/game/Waves.java",
+      "java_method": "Waves.generate(float,Rand,boolean,boolean,boolean)",
+      "java_expr": "        int shift = Math.max((int)(difficulty * 14 - 5), 0);",
+      "rule": "Wave shift subtracted from begin and end.",
+      "tests": [
+        "test_c08_waves_generate_full_registration",
+        "test_all_c08_waves_generate_full_input_evidence_is_exact",
+        "test_waves_generate_full_state",
+        "test_reference_graph_and_actual_c08_waves_generate_full"
+      ],
+      "runtime_proof": "/root/C08WavesGenerateFullProof"
+    },
+    "source_waves_generate_full_state_result.boss_wave": {
+      "status": "source-backed",
+      "godot_owner": "SourceWavesState.source_waves_generate_full_state",
+      "godot_symbol": "source_waves_generate_full_state_result.boss_wave",
+      "java_source": "core/src/mindustry/game/Waves.java",
+      "java_method": "Waves.generate(float,Rand,boolean,boolean,boolean)",
+      "java_expr": "        int bossWave = (int)(rand.random(50, 70) * Mathf.lerp(1f, 0.5f, difficulty));",
+      "rule": "Main boss begin before shift.",
+      "tests": [
+        "test_c08_waves_generate_full_registration",
+        "test_all_c08_waves_generate_full_input_evidence_is_exact",
+        "test_waves_generate_full_state",
+        "test_reference_graph_and_actual_c08_waves_generate_full"
+      ],
+      "runtime_proof": "/root/C08WavesGenerateFullProof"
+    },
+    "source_waves_generate_full_state_result.boss_spacing": {
+      "status": "source-backed",
+      "godot_owner": "SourceWavesState.source_waves_generate_full_state",
+      "godot_symbol": "source_waves_generate_full_state_result.boss_spacing",
+      "java_source": "core/src/mindustry/game/Waves.java",
+      "java_method": "Waves.generate(float,Rand,boolean,boolean,boolean)",
+      "java_expr": "        int bossSpacing = (int)(rand.random(25, 40) * Mathf.lerp(1f, 0.5f, difficulty));",
+      "rule": "Boss spacing, halved for final bosses.",
+      "tests": [
+        "test_c08_waves_generate_full_registration",
+        "test_all_c08_waves_generate_full_input_evidence_is_exact",
+        "test_waves_generate_full_state",
+        "test_reference_graph_and_actual_c08_waves_generate_full"
+      ],
+      "runtime_proof": "/root/C08WavesGenerateFullProof"
+    },
+    "source_waves_generate_full_state_result.seed0": {
+      "status": "source-backed",
+      "godot_owner": "SourceWavesState.source_waves_generate_full_state",
+      "godot_symbol": "source_waves_generate_full_state_result.seed0",
+      "java_source": "core/src/mindustry/game/Waves.java",
+      "java_method": "Waves.generate(float,Rand,boolean,boolean,boolean)",
+      "java_expr": "            group.begin -= shift;",
+      "rule": "Final arc Rand state seed0.",
+      "tests": [
+        "test_c08_waves_generate_full_registration",
+        "test_all_c08_waves_generate_full_input_evidence_is_exact",
+        "test_waves_generate_full_state",
+        "test_reference_graph_and_actual_c08_waves_generate_full"
+      ],
+      "runtime_proof": "/root/C08WavesGenerateFullProof"
+    },
+    "source_waves_generate_full_state_result.seed1": {
+      "status": "source-backed",
+      "godot_owner": "SourceWavesState.source_waves_generate_full_state",
+      "godot_symbol": "source_waves_generate_full_state_result.seed1",
+      "java_source": "core/src/mindustry/game/Waves.java",
+      "java_method": "Waves.generate(float,Rand,boolean,boolean,boolean)",
+      "java_expr": "            group.end -= shift;",
+      "rule": "Final arc Rand state seed1.",
+      "tests": [
+        "test_c08_waves_generate_full_registration",
+        "test_all_c08_waves_generate_full_input_evidence_is_exact",
+        "test_waves_generate_full_state",
+        "test_reference_graph_and_actual_c08_waves_generate_full"
+      ],
+      "runtime_proof": "/root/C08WavesGenerateFullProof"
+    },
+    "source_waves_generate_full_state_result.rand_calls": {
+      "status": "source-backed",
+      "godot_owner": "SourceWavesState.source_waves_generate_full_state",
+      "godot_symbol": "source_waves_generate_full_state_result.rand_calls",
+      "java_source": "core/src/mindustry/game/Waves.java",
+      "java_method": "Waves.generate(float,Rand,boolean,boolean,boolean)",
+      "java_expr": "        int step = 5 + rand.random(5);",
+      "rule": "Total nextLong calls consumed.",
+      "tests": [
+        "test_c08_waves_generate_full_registration",
+        "test_all_c08_waves_generate_full_input_evidence_is_exact",
+        "test_waves_generate_full_state",
+        "test_reference_graph_and_actual_c08_waves_generate_full"
+      ],
+      "runtime_proof": "/root/C08WavesGenerateFullProof"
     }
   },
   "version": 1

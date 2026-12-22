@@ -161652,6 +161652,63 @@
       ],
       "runtime_proof": "/root/C08UnitTypeInitProof",
       "rule": "Source-backed UnitType.init() state."
+    },
+    "SourceWavesState.source_waves_generate_full_state": {
+      "status": "active",
+      "source_slice": "N2882",
+      "java_source": "core/src/mindustry/game/Waves.java",
+      "source_method": "Waves.generate(float,Rand,boolean,boolean,boolean)",
+      "params": [
+        {
+          "name": "difficulty",
+          "type": "float",
+          "schema": "source_waves_generate_full_state_input.difficulty"
+        },
+        {
+          "name": "seed0",
+          "type": "int",
+          "schema": "source_waves_generate_full_state_input.seed0"
+        },
+        {
+          "name": "seed1",
+          "type": "int",
+          "schema": "source_waves_generate_full_state_input.seed1"
+        },
+        {
+          "name": "attack",
+          "type": "bool",
+          "schema": "source_waves_generate_full_state_input.attack"
+        },
+        {
+          "name": "air_only",
+          "type": "bool",
+          "schema": "source_waves_generate_full_state_input.air_only"
+        },
+        {
+          "name": "naval",
+          "type": "bool",
+          "schema": "source_waves_generate_full_state_input.naval"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "spawns",
+        "species",
+        "shift",
+        "boss_wave",
+        "boss_spacing",
+        "seed0",
+        "seed1",
+        "rand_calls"
+      ],
+      "tests": [
+        "test_c08_waves_generate_full_registration",
+        "test_all_c08_waves_generate_full_input_evidence_is_exact",
+        "test_waves_generate_full_state",
+        "test_reference_graph_and_actual_c08_waves_generate_full"
+      ],
+      "runtime_proof": "/root/C08WavesGenerateFullProof",
+      "rule": "Source-backed Waves.generate(float,Rand,boolean,boolean,boolean) state."
     }
   },
   "policy": {
