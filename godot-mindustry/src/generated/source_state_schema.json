@@ -403472,6 +403472,104 @@
       },
       "runtime_proof": "/root/C08ContentAssetCompareToProof",
       "rule": "Source-backed ContentAsset.compareTo(DataAsset) state."
+    },
+    "source_json_io_apply_state_input": {
+      "status": "active",
+      "owner": "SourceJsonIOState.source_json_io_apply_state",
+      "source_slice": "N2874",
+      "keys": {
+        "json_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "    static void apply(Json json){",
+          "rule": "json descriptor presence; null throws on first setElementType.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_apply_state"
+          ]
+        },
+        "filter_simple_names": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "        for(var filter : Maps.allFilterTypes){",
+          "rule": "Simple names of filter.get() instances in allFilterTypes order.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_apply_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08JsonIOApplyProof",
+      "rule": "Source-backed JsonIO.apply(Json) state from JsonIO.java."
+    },
+    "source_json_io_apply_state_result": {
+      "status": "active",
+      "owner": "SourceJsonIOState.source_json_io_apply_state",
+      "source_slice": "N2874",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "        json.setElementType(Rules.class, \"spawns\", SpawnGroup.class);",
+          "rule": "Ordered element-type, serializer and class-tag ops.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_apply_state"
+          ]
+        },
+        "element_types": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "        json.setElementType(Rules.class, \"loadout\", ItemStack.class);",
+          "rule": "Rules spawns/loadout element types in Java order.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_apply_state"
+          ]
+        },
+        "serializers": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "        json.setSerializer(MusicContainer.class, new Serializer<>(){",
+          "rule": "15 serializer types in registration order, MapObjectives last.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_apply_state"
+          ]
+        },
+        "class_tags": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "            json.addClassTag(Strings.camelize(i.getClass().getSimpleName().replace(\"Filter\", \"\")), i.getClass());",
+          "rule": "Camelize after replace-all Filter, per filter in order.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_apply_state"
+          ]
+        },
+        "error": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "    static void apply(Json json){",
+          "rule": "NullPointerException on null json, empty otherwise.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_apply_state"
+          ]
+        },
+        "completed": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "        for(var filter : Maps.allFilterTypes){",
+          "rule": "True when the whole frame ran.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_apply_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08JsonIOApplyProof",
+      "rule": "Source-backed JsonIO.apply(Json) state from JsonIO.java."
     }
   },
   "version": 1

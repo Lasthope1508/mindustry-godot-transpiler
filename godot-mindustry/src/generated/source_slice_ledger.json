@@ -165369,6 +165369,59 @@
         "ContentAsset.compareTo(DataAsset) Windows Godot proof -- debt in GOAL.md section 5: the N2873 proof runs headless on Linux here and waits for a Windows Godot run.",
         "twin-register approved by Lasthope 2026-12-21: decl line is exact_expr of original owner N2621 and is NOT re-claimed in N2873; distinctive body lines unowned and claimed here. Super leg is DataAsset.compareTo (getType content ordinal 1 vs other, then path String.compareTo magnitude)."
       ]
+    },
+    "N2874": {
+      "status": "done",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_class": "mindustry.io.JsonIO",
+      "java_method": "JsonIO.apply(Json)",
+      "godot_owner": "SourceJsonIOState.source_json_io_apply_state",
+      "exact_exprs": [
+        "    static void apply(Json json){",
+        "        json.setElementType(Rules.class, \"spawns\", SpawnGroup.class);",
+        "        json.setElementType(Rules.class, \"loadout\", ItemStack.class);",
+        "        json.setSerializer(MusicContainer.class, new Serializer<>(){",
+        "        json.setSerializer(Color.class, new Serializer<>(){",
+        "        json.setSerializer(Sector.class, new Serializer<>(){",
+        "        json.setSerializer(SectorPreset.class, new Serializer<>(){",
+        "        json.setSerializer(Liquid.class, new Serializer<>(){",
+        "        json.setSerializer(Attribute.class, new Serializer<>(){",
+        "        json.setSerializer(Item.class, new Serializer<>(){",
+        "        json.setSerializer(Team.class, new Serializer<>(){",
+        "        json.setSerializer(Block.class, new Serializer<>(){",
+        "        json.setSerializer(Planet.class, new Serializer<>(){",
+        "        json.setSerializer(Weather.class, new Serializer<>(){",
+        "        json.setSerializer(UnitType.class, new Serializer<>(){",
+        "        json.setSerializer(ItemStack.class, new Serializer<>(){",
+        "        json.setSerializer(UnlockableContent.class, new Serializer<>(){",
+        "        json.setSerializer(MapObjectives.class, new Serializer<>(){",
+        "        //use short names for all filter types",
+        "        for(var filter : Maps.allFilterTypes){",
+        "            var i = filter.get();",
+        "            json.addClassTag(Strings.camelize(i.getClass().getSimpleName().replace(\"Filter\", \"\")), i.getClass());"
+      ],
+      "source_symbols": [
+        "source_json_io_apply_state_input.json_present",
+        "source_json_io_apply_state_input.filter_simple_names",
+        "source_json_io_apply_state_result.ops",
+        "source_json_io_apply_state_result.element_types",
+        "source_json_io_apply_state_result.serializers",
+        "source_json_io_apply_state_result.class_tags",
+        "source_json_io_apply_state_result.error",
+        "source_json_io_apply_state_result.completed"
+      ],
+      "tests": [
+        "test_c08_json_io_apply_registration",
+        "test_all_c08_json_io_apply_input_evidence_is_exact",
+        "test_json_io_apply_state",
+        "test_reference_graph_and_actual_c08_json_io_apply"
+      ],
+      "runtime_proof": "/root/C08JsonIOApplyProof",
+      "deferred_exprs": [
+        "JsonIO.apply(Json) Windows Godot proof -- debt in GOAL.md section 5: the N2874 proof runs headless on Linux here and waits for a Windows Godot run.",
+        "Frame F2 JsonIO-string approved by Lasthope 2026-12-21 (research C8-42 SLOT-C1): apply frame only; arc Json registration effects are ordered ops descriptors.",
+        "Serializer bodies inside apply are not claimed here: owned by N2862/N2863/N2868/N2869/N2870, MapObjectives serializer pair waits in SLOT-C2; only the 15 setSerializer opening lines are frame exact_exprs. Canonical-only: no mirror contract."
+      ]
     }
   },
   "version": 1

@@ -161268,6 +161268,41 @@
       ],
       "runtime_proof": "/root/C08ContentAssetCompareToProof",
       "rule": "Source-backed ContentAsset.compareTo(DataAsset) state."
+    },
+    "SourceJsonIOState.source_json_io_apply_state": {
+      "status": "active",
+      "source_slice": "N2874",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "source_method": "JsonIO.apply(Json)",
+      "params": [
+        {
+          "name": "json_present",
+          "type": "bool",
+          "schema": "source_json_io_apply_state_input.json_present"
+        },
+        {
+          "name": "filter_simple_names",
+          "type": "Array",
+          "schema": "source_json_io_apply_state_input.filter_simple_names"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "element_types",
+        "serializers",
+        "class_tags",
+        "error",
+        "completed"
+      ],
+      "tests": [
+        "test_c08_json_io_apply_registration",
+        "test_all_c08_json_io_apply_input_evidence_is_exact",
+        "test_json_io_apply_state",
+        "test_reference_graph_and_actual_c08_json_io_apply"
+      ],
+      "runtime_proof": "/root/C08JsonIOApplyProof",
+      "rule": "Source-backed JsonIO.apply(Json) state from JsonIO.java."
     }
   },
   "policy": {

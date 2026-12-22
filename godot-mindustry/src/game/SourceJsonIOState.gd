@@ -91,6 +91,33 @@ static func source_json_io_print_state(in_text: Variant, pretty: Variant) -> Dic
 static func source_json_io_class_tag_state(tag: String, type: String) -> Dictionary:
 	return {"ops": [["json", "add_class_tag", tag, type], ["jsonBase", "add_class_tag", tag, type]], "registered_on": ["json", "jsonBase"], "completed": true}
 
+# JsonIO.apply(Json) -- stem json_io_apply.
+# Frame only (N2874, C8-42 SLOT-C1): element types, serializer registration
+# order and filter class-tag loop; serializer bodies live in their own slices.
+static func source_json_io_apply_state(json_present: bool, filter_simple_names: Array) -> Dictionary:
+	if not json_present:
+		return {"ops": [], "element_types": [], "serializers": [], "class_tags": [], "error": "NullPointerException", "completed": false}
+	var element_types: Array = [["Rules", "spawns", "SpawnGroup"], ["Rules", "loadout", "ItemStack"]]
+	var serializers: Array = ["MusicContainer", "Color", "Sector", "SectorPreset", "Liquid", "Attribute", "Item", "Team", "Block", "Planet", "Weather", "UnitType", "ItemStack", "UnlockableContent", "MapObjectives"]
+	var ops: Array = []
+	for element_type in element_types:
+		ops.append(["set_element_type", element_type[0], element_type[1], element_type[2]])
+	for serializer in serializers:
+		ops.append(["set_serializer", serializer])
+	var class_tags: Array = []
+	for simple_name in filter_simple_names:
+		ops.append(["filter_get", simple_name])
+		var stripped: String = str(simple_name).replace("Filter", "")
+		var tag: String = ""
+		for i in stripped.length():
+			if i == 0:
+				tag += stripped[i].to_lower()
+			elif stripped[i] != " ":
+				tag += stripped[i]
+		class_tags.append([tag, simple_name])
+		ops.append(["add_class_tag", tag, simple_name])
+	return {"ops": ops, "element_types": element_types, "serializers": serializers, "class_tags": class_tags, "error": "", "completed": true}
+
 # JsonIO serializer anon family A2 (N2862, C8-42 SLOT-A2, frame F2):
 # writeValue(name/toString/planet-id) and read lookups; null object NPE legs,
 # MusicContainer isString short-circuit. Java order, before CustomJson.

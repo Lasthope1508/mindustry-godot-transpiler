@@ -364137,6 +364137,134 @@
         "test_reference_graph_and_actual_c08_content_asset_compare_to"
       ],
       "runtime_proof": "/root/C08ContentAssetCompareToProof"
+    },
+    "source_json_io_apply_state_input.json_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_apply_state",
+      "godot_symbol": "source_json_io_apply_state_input.json_present",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.apply(Json)",
+      "java_expr": "    static void apply(Json json){",
+      "rule": "json descriptor presence; null throws on first setElementType.",
+      "tests": [
+        "test_c08_json_io_apply_registration",
+        "test_all_c08_json_io_apply_input_evidence_is_exact",
+        "test_json_io_apply_state",
+        "test_reference_graph_and_actual_c08_json_io_apply"
+      ],
+      "runtime_proof": "/root/C08JsonIOApplyProof"
+    },
+    "source_json_io_apply_state_input.filter_simple_names": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_apply_state",
+      "godot_symbol": "source_json_io_apply_state_input.filter_simple_names",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.apply(Json)",
+      "java_expr": "        for(var filter : Maps.allFilterTypes){",
+      "rule": "Simple names of filter.get() instances in allFilterTypes order.",
+      "tests": [
+        "test_c08_json_io_apply_registration",
+        "test_all_c08_json_io_apply_input_evidence_is_exact",
+        "test_json_io_apply_state",
+        "test_reference_graph_and_actual_c08_json_io_apply"
+      ],
+      "runtime_proof": "/root/C08JsonIOApplyProof"
+    },
+    "source_json_io_apply_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_apply_state",
+      "godot_symbol": "source_json_io_apply_state_result.ops",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.apply(Json)",
+      "java_expr": "        json.setElementType(Rules.class, \"spawns\", SpawnGroup.class);",
+      "rule": "Ordered element-type, serializer and class-tag ops.",
+      "tests": [
+        "test_c08_json_io_apply_registration",
+        "test_all_c08_json_io_apply_input_evidence_is_exact",
+        "test_json_io_apply_state",
+        "test_reference_graph_and_actual_c08_json_io_apply"
+      ],
+      "runtime_proof": "/root/C08JsonIOApplyProof"
+    },
+    "source_json_io_apply_state_result.element_types": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_apply_state",
+      "godot_symbol": "source_json_io_apply_state_result.element_types",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.apply(Json)",
+      "java_expr": "        json.setElementType(Rules.class, \"loadout\", ItemStack.class);",
+      "rule": "Rules spawns/loadout element types in Java order.",
+      "tests": [
+        "test_c08_json_io_apply_registration",
+        "test_all_c08_json_io_apply_input_evidence_is_exact",
+        "test_json_io_apply_state",
+        "test_reference_graph_and_actual_c08_json_io_apply"
+      ],
+      "runtime_proof": "/root/C08JsonIOApplyProof"
+    },
+    "source_json_io_apply_state_result.serializers": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_apply_state",
+      "godot_symbol": "source_json_io_apply_state_result.serializers",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.apply(Json)",
+      "java_expr": "        json.setSerializer(MusicContainer.class, new Serializer<>(){",
+      "rule": "15 serializer types in registration order, MapObjectives last.",
+      "tests": [
+        "test_c08_json_io_apply_registration",
+        "test_all_c08_json_io_apply_input_evidence_is_exact",
+        "test_json_io_apply_state",
+        "test_reference_graph_and_actual_c08_json_io_apply"
+      ],
+      "runtime_proof": "/root/C08JsonIOApplyProof"
+    },
+    "source_json_io_apply_state_result.class_tags": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_apply_state",
+      "godot_symbol": "source_json_io_apply_state_result.class_tags",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.apply(Json)",
+      "java_expr": "            json.addClassTag(Strings.camelize(i.getClass().getSimpleName().replace(\"Filter\", \"\")), i.getClass());",
+      "rule": "Camelize after replace-all Filter, per filter in order.",
+      "tests": [
+        "test_c08_json_io_apply_registration",
+        "test_all_c08_json_io_apply_input_evidence_is_exact",
+        "test_json_io_apply_state",
+        "test_reference_graph_and_actual_c08_json_io_apply"
+      ],
+      "runtime_proof": "/root/C08JsonIOApplyProof"
+    },
+    "source_json_io_apply_state_result.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_apply_state",
+      "godot_symbol": "source_json_io_apply_state_result.error",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.apply(Json)",
+      "java_expr": "    static void apply(Json json){",
+      "rule": "NullPointerException on null json, empty otherwise.",
+      "tests": [
+        "test_c08_json_io_apply_registration",
+        "test_all_c08_json_io_apply_input_evidence_is_exact",
+        "test_json_io_apply_state",
+        "test_reference_graph_and_actual_c08_json_io_apply"
+      ],
+      "runtime_proof": "/root/C08JsonIOApplyProof"
+    },
+    "source_json_io_apply_state_result.completed": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_apply_state",
+      "godot_symbol": "source_json_io_apply_state_result.completed",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.apply(Json)",
+      "java_expr": "        for(var filter : Maps.allFilterTypes){",
+      "rule": "True when the whole frame ran.",
+      "tests": [
+        "test_c08_json_io_apply_registration",
+        "test_all_c08_json_io_apply_input_evidence_is_exact",
+        "test_json_io_apply_state",
+        "test_reference_graph_and_actual_c08_json_io_apply"
+      ],
+      "runtime_proof": "/root/C08JsonIOApplyProof"
     }
   },
   "version": 1
