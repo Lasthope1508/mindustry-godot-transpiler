@@ -166163,6 +166163,54 @@
         "twin-register approved by Lasthope 2026-12-22 (8 excluded twin groups opened): twin-register via original owner N2074 (body line already exact_expr of N2074/N2075, generic decl owned elsewhere, NOT re-claimed); EXACT_EXPRS is empty for this method.",
         "Semantics: Wrapper over the existing _teams_active helper: waveTeam+waves always true even with no core/building; neoplastic counts units only; other teams need cores or buildings."
       ]
+    },
+    "N2885": {
+      "status": "done",
+      "java_source": "core/src/mindustry/core/GameState.java; core/src/mindustry/content/TeamEntries.java",
+      "java_class": "mindustry.core.GameState; mindustry.content.TeamEntries",
+      "java_method": "GameState.set(State); TeamEntries.load()",
+      "godot_owner": "SourceGameState.source_game_state_set_state; SourceContentRegistryRuntimeState.source_team_entries_load_state",
+      "exact_exprs": [
+        "        //nothing to change.",
+        "        if(state == astate) return;",
+        "        Events.fire(new StateChangeEvent(state, astate));",
+        "        state = astate;",
+        "        //more will be added later - do these need references?",
+        "        //TODO",
+        "        //new TeamEntry(Team.derelict);",
+        "        //new TeamEntry(Team.sharded);",
+        "        //new TeamEntry(Team.malis);",
+        "        //new TeamEntry(Team.crux);"
+      ],
+      "source_symbols": [
+        "source_game_state_set_state_input.current_state",
+        "source_game_state_set_state_input.astate",
+        "source_game_state_set_state_result.state",
+        "source_game_state_set_state_result.changed",
+        "source_game_state_set_state_result.ops",
+        "source_team_entries_load_state_result.ops",
+        "source_team_entries_load_state_result.entries",
+        "source_team_entries_load_state_result.error"
+      ],
+      "tests": [
+        "test_c08_game_state_set_registration",
+        "test_all_c08_game_state_set_input_evidence_is_exact",
+        "test_game_state_set_state",
+        "test_reference_graph_and_actual_c08_game_state_set",
+        "test_c08_team_entries_load_registration",
+        "test_all_c08_team_entries_load_input_evidence_is_exact",
+        "test_team_entries_load_state",
+        "test_reference_graph_and_actual_c08_team_entries_load"
+      ],
+      "runtime_proof": "/root/C08GameStateSetProof; /root/C08TeamEntriesLoadProof",
+      "deferred_exprs": [
+        "GameState.set(State) Windows Godot proof -- debt in GOAL.md section 5: the N2885 proof runs headless on Linux here and waits for a Windows Godot run.",
+        "Twin-register approved 2026-12-22 (draft C8-43 SLOT-B1): declaration public void set(State astate){ is an exact_expr of owner N2123 and is not re-claimed; this slice claims only the four body lines. Event-descriptor frame: current state token plus target token in, resulting state and ops out. Equal states return without firing StateChangeEvent; on change the event fires with (from=old state, to=astate) before the assignment, so handlers observe the old state -- ops are [fire, StateChangeEvent, from, to] then [assign, to]. Null target fires from any enum state and leaves state null; null to null is a no-op. Enum identity is token equality (paused/playing/menu).",
+        "FREE-check at HEAD 5755fd17: java_method GameState.set(State) 0-hit, prefix and bare-name 0-hit, body literals unowned, decl owned N2123, registry stem and GD symbol source_game_state_set_state 0-hit, planned files absent, N2885 free, ledger 2348 / registry 23372 before slice. Canonical-only (core/ source), mirror contracts untouched.",
+        "TeamEntries.load() Windows Godot proof -- debt in GOAL.md section 5: the N2885 proof runs headless on Linux here and waits for a Windows Godot run.",
+        "Descriptor no-op approved 2026-12-22 (draft C8-43 SLOT-B1): body is only comments (more will be added later, TODO, four commented-out new TeamEntry(...) lines for derelict/sharded/malis/crux), so load() is an absolute no-op -- ops and entries stay empty and error stays null on every call, idempotently. The generic declaration public static void load(){ is already owned by earlier load slices and is not re-claimed; only the six comment lines are claimed.",
+        "FREE-check at HEAD 5755fd17: java_method TeamEntries.load() 0-hit, prefix and bare-name 0-hit, comment literals unowned, registry stem and GD symbol source_team_entries_load_state 0-hit, planned files absent, N2885 free, ledger 2348 / registry 23372 before slice. Canonical-only (content/ source), mirror contracts untouched."
+      ]
     }
   },
   "version": 1

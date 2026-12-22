@@ -883,3 +883,14 @@ static func source_event_type_unit_damage_event_set_state(unit: Variant, bullet:
 	event["unit"] = unit
 	event["bullet"] = bullet
 	return {"event": event, "unit": event["unit"], "bullet": event["bullet"]}
+
+# GameState.set(State) (core/GameState.java:60-66, N2885):
+# Event descriptor: same state returns without firing;
+# on change the StateChangeEvent(from, to) fires BEFORE
+# the assignment, so handlers still read the old state.
+# Ops pin that order: fire first, then assign.
+static func source_game_state_set_state(current_state: Variant, astate: Variant) -> Dictionary:
+	if current_state == astate:
+		return {"state": current_state, "changed": false, "ops": []}
+	var ops: Array = [["fire", "StateChangeEvent", current_state, astate], ["assign", astate]]
+	return {"state": astate, "changed": true, "ops": ops}

@@ -405336,6 +405336,113 @@
       },
       "runtime_proof": "/root/C08TeamDataActiveProof",
       "rule": "Source-backed TeamData.active() state."
+    },
+    "source_game_state_set_state_input": {
+      "status": "active",
+      "owner": "SourceGameState.source_game_state_set_state",
+      "source_slice": "N2885",
+      "keys": {
+        "current_state": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/GameState.java",
+          "java_expr": "        if(state == astate) return;",
+          "rule": "Current state token (paused/playing/menu) or null.",
+          "used_by": [
+            "SourceGameState.source_game_state_set_state"
+          ]
+        },
+        "astate": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/GameState.java",
+          "java_expr": "        state = astate;",
+          "rule": "Target state token or null.",
+          "used_by": [
+            "SourceGameState.source_game_state_set_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08GameStateSetProof",
+      "rule": "Source-backed GameState.set(State) state."
+    },
+    "source_game_state_set_state_result": {
+      "status": "active",
+      "owner": "SourceGameState.source_game_state_set_state",
+      "source_slice": "N2885",
+      "keys": {
+        "state": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/GameState.java",
+          "java_expr": "        state = astate;",
+          "rule": "Resulting state: astate on change, unchanged on no-op.",
+          "used_by": [
+            "SourceGameState.source_game_state_set_state"
+          ]
+        },
+        "changed": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/GameState.java",
+          "java_expr": "        //nothing to change.",
+          "rule": "False only when state equals astate and nothing fires.",
+          "used_by": [
+            "SourceGameState.source_game_state_set_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/GameState.java",
+          "java_expr": "        Events.fire(new StateChangeEvent(state, astate));",
+          "rule": "Fire StateChangeEvent(from,to) before assign(to); empty on no-op.",
+          "used_by": [
+            "SourceGameState.source_game_state_set_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08GameStateSetProof",
+      "rule": "Source-backed GameState.set(State) state."
+    },
+    "source_team_entries_load_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_team_entries_load_state",
+      "source_slice": "N2885",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/TeamEntries.java",
+          "java_expr": "        //more will be added later - do these need references?",
+          "rule": "Always empty: the no-op body performs no operation.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_team_entries_load_state"
+          ]
+        },
+        "entries": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/TeamEntries.java",
+          "java_expr": "        //new TeamEntry(Team.derelict);",
+          "rule": "Always empty: every TeamEntry construction is commented out.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_team_entries_load_state"
+          ]
+        },
+        "error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/TeamEntries.java",
+          "java_expr": "        //TODO",
+          "rule": "Always null: nothing in the body can throw.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_team_entries_load_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TeamEntriesLoadProof",
+      "rule": "Source-backed TeamEntries.load() state."
     }
   },
   "version": 1

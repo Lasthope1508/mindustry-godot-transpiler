@@ -162122,6 +162122,59 @@
       "runtime_proof": "/root/C08PayloadSeqTotalProof; /root/C08WorldConvProof; /root/C08WorldToTileProof; /root/C08UnitTypeSupportsEnvProof; /root/C08UnitTypeIsBannedProof; /root/C08TeamDataActiveProof; /root/C08RulesUnitCrashDamageProof",
       "rule": "Source-backed N2884 bundled descriptor state.",
       "return_type": "Dictionary"
+    },
+    "SourceGameState.source_game_state_set_state": {
+      "status": "active",
+      "source_slice": "N2885",
+      "java_source": "core/src/mindustry/core/GameState.java",
+      "source_method": "GameState.set(State)",
+      "params": [
+        {
+          "name": "current_state",
+          "type": "Variant",
+          "schema": "source_game_state_set_state_input.current_state"
+        },
+        {
+          "name": "astate",
+          "type": "Variant",
+          "schema": "source_game_state_set_state_input.astate"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "state",
+        "changed",
+        "ops"
+      ],
+      "tests": [
+        "test_c08_game_state_set_registration",
+        "test_all_c08_game_state_set_input_evidence_is_exact",
+        "test_game_state_set_state",
+        "test_reference_graph_and_actual_c08_game_state_set"
+      ],
+      "runtime_proof": "/root/C08GameStateSetProof",
+      "rule": "Source-backed GameState.set(State) state."
+    },
+    "SourceContentRegistryRuntimeState.source_team_entries_load_state": {
+      "status": "active",
+      "source_slice": "N2885",
+      "java_source": "core/src/mindustry/content/TeamEntries.java",
+      "source_method": "TeamEntries.load()",
+      "params": [],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "entries",
+        "error"
+      ],
+      "tests": [
+        "test_c08_team_entries_load_registration",
+        "test_all_c08_team_entries_load_input_evidence_is_exact",
+        "test_team_entries_load_state",
+        "test_reference_graph_and_actual_c08_team_entries_load"
+      ],
+      "runtime_proof": "/root/C08TeamEntriesLoadProof",
+      "rule": "Source-backed TeamEntries.load() state."
     }
   },
   "policy": {

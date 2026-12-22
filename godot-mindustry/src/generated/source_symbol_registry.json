@@ -366601,6 +366601,134 @@
         "test_reference_graph_and_actual_c08_team_data_active"
       ],
       "runtime_proof": "/root/C08TeamDataActiveProof"
+    },
+    "source_game_state_set_state_input.current_state": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameState.source_game_state_set_state",
+      "godot_symbol": "source_game_state_set_state_input.current_state",
+      "java_source": "core/src/mindustry/core/GameState.java",
+      "java_method": "GameState.set(State)",
+      "java_expr": "        if(state == astate) return;",
+      "rule": "Current state token (paused/playing/menu) or null.",
+      "tests": [
+        "test_c08_game_state_set_registration",
+        "test_all_c08_game_state_set_input_evidence_is_exact",
+        "test_game_state_set_state",
+        "test_reference_graph_and_actual_c08_game_state_set"
+      ],
+      "runtime_proof": "/root/C08GameStateSetProof"
+    },
+    "source_game_state_set_state_input.astate": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameState.source_game_state_set_state",
+      "godot_symbol": "source_game_state_set_state_input.astate",
+      "java_source": "core/src/mindustry/core/GameState.java",
+      "java_method": "GameState.set(State)",
+      "java_expr": "        state = astate;",
+      "rule": "Target state token or null.",
+      "tests": [
+        "test_c08_game_state_set_registration",
+        "test_all_c08_game_state_set_input_evidence_is_exact",
+        "test_game_state_set_state",
+        "test_reference_graph_and_actual_c08_game_state_set"
+      ],
+      "runtime_proof": "/root/C08GameStateSetProof"
+    },
+    "source_game_state_set_state_result.state": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameState.source_game_state_set_state",
+      "godot_symbol": "source_game_state_set_state_result.state",
+      "java_source": "core/src/mindustry/core/GameState.java",
+      "java_method": "GameState.set(State)",
+      "java_expr": "        state = astate;",
+      "rule": "Resulting state: astate on change, unchanged on no-op.",
+      "tests": [
+        "test_c08_game_state_set_registration",
+        "test_all_c08_game_state_set_input_evidence_is_exact",
+        "test_game_state_set_state",
+        "test_reference_graph_and_actual_c08_game_state_set"
+      ],
+      "runtime_proof": "/root/C08GameStateSetProof"
+    },
+    "source_game_state_set_state_result.changed": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameState.source_game_state_set_state",
+      "godot_symbol": "source_game_state_set_state_result.changed",
+      "java_source": "core/src/mindustry/core/GameState.java",
+      "java_method": "GameState.set(State)",
+      "java_expr": "        //nothing to change.",
+      "rule": "False only when state equals astate and nothing fires.",
+      "tests": [
+        "test_c08_game_state_set_registration",
+        "test_all_c08_game_state_set_input_evidence_is_exact",
+        "test_game_state_set_state",
+        "test_reference_graph_and_actual_c08_game_state_set"
+      ],
+      "runtime_proof": "/root/C08GameStateSetProof"
+    },
+    "source_game_state_set_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameState.source_game_state_set_state",
+      "godot_symbol": "source_game_state_set_state_result.ops",
+      "java_source": "core/src/mindustry/core/GameState.java",
+      "java_method": "GameState.set(State)",
+      "java_expr": "        Events.fire(new StateChangeEvent(state, astate));",
+      "rule": "Fire StateChangeEvent(from,to) before assign(to); empty on no-op.",
+      "tests": [
+        "test_c08_game_state_set_registration",
+        "test_all_c08_game_state_set_input_evidence_is_exact",
+        "test_game_state_set_state",
+        "test_reference_graph_and_actual_c08_game_state_set"
+      ],
+      "runtime_proof": "/root/C08GameStateSetProof"
+    },
+    "source_team_entries_load_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_team_entries_load_state",
+      "godot_symbol": "source_team_entries_load_state_result.ops",
+      "java_source": "core/src/mindustry/content/TeamEntries.java",
+      "java_method": "TeamEntries.load()",
+      "java_expr": "        //more will be added later - do these need references?",
+      "rule": "Always empty: the no-op body performs no operation.",
+      "tests": [
+        "test_c08_team_entries_load_registration",
+        "test_all_c08_team_entries_load_input_evidence_is_exact",
+        "test_team_entries_load_state",
+        "test_reference_graph_and_actual_c08_team_entries_load"
+      ],
+      "runtime_proof": "/root/C08TeamEntriesLoadProof"
+    },
+    "source_team_entries_load_state_result.entries": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_team_entries_load_state",
+      "godot_symbol": "source_team_entries_load_state_result.entries",
+      "java_source": "core/src/mindustry/content/TeamEntries.java",
+      "java_method": "TeamEntries.load()",
+      "java_expr": "        //new TeamEntry(Team.derelict);",
+      "rule": "Always empty: every TeamEntry construction is commented out.",
+      "tests": [
+        "test_c08_team_entries_load_registration",
+        "test_all_c08_team_entries_load_input_evidence_is_exact",
+        "test_team_entries_load_state",
+        "test_reference_graph_and_actual_c08_team_entries_load"
+      ],
+      "runtime_proof": "/root/C08TeamEntriesLoadProof"
+    },
+    "source_team_entries_load_state_result.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_team_entries_load_state",
+      "godot_symbol": "source_team_entries_load_state_result.error",
+      "java_source": "core/src/mindustry/content/TeamEntries.java",
+      "java_method": "TeamEntries.load()",
+      "java_expr": "        //TODO",
+      "rule": "Always null: nothing in the body can throw.",
+      "tests": [
+        "test_c08_team_entries_load_registration",
+        "test_all_c08_team_entries_load_input_evidence_is_exact",
+        "test_team_entries_load_state",
+        "test_reference_graph_and_actual_c08_team_entries_load"
+      ],
+      "runtime_proof": "/root/C08TeamEntriesLoadProof"
     }
   },
   "version": 1

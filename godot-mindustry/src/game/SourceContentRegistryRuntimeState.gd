@@ -6666,3 +6666,11 @@ static func source_unit_types_load_state(throw_at: int, error: Variant) -> Dicti
 		if i == throw_at:
 			return {"assignments": done, "content_names": done_names, "types": done_types, "regions": done_regions, "throws": true, "error": error, "completed": i}
 	return {"assignments": done, "content_names": done_names, "types": done_types, "regions": done_regions, "throws": false, "error": null, "completed": assignments.size()}
+
+
+# TeamEntries.load() (content/TeamEntries.java:5-13, N2885):
+# Descriptor no-op: the Java body is only comments (a TODO
+# and four commented-out constructions), so nothing is
+# created, registered or fired, on every call.
+static func source_team_entries_load_state() -> Dictionary:
+	return {"ops": [], "entries": [], "error": null}
