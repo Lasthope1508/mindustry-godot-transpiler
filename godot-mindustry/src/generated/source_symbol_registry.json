@@ -364953,6 +364953,166 @@
         "test_reference_graph_and_actual_c08_save12_read_data_patches"
       ],
       "runtime_proof": "/root/C08Save12ReadDataPatchesProof"
+    },
+    "source_short_chunk_save_version_read_world_entities_state_input.amount": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_short_chunk_save_version_read_world_entities_state",
+      "godot_symbol": "source_short_chunk_save_version_read_world_entities_state_input.amount",
+      "java_source": "core/src/mindustry/io/versions/ShortChunkSaveVersion.java",
+      "java_method": "ShortChunkSaveVersion.readWorldEntities(DataInput,Prov[])",
+      "java_expr": "        int amount = stream.readInt();",
+      "rule": "Entity chunk count int read first; negative or zero runs zero chunks but afterReadAll still runs.",
+      "tests": [
+        "test_c08_short_chunk_save_version_read_world_entities_registration",
+        "test_all_c08_short_chunk_save_version_read_world_entities_input_evidence_is_exact",
+        "test_short_chunk_save_version_read_world_entities_state",
+        "test_reference_graph_and_actual_c08_short_chunk_save_version_read_world_entities"
+      ],
+      "runtime_proof": "/root/C08ShortChunkSaveVersionReadWorldEntitiesProof"
+    },
+    "source_short_chunk_save_version_read_world_entities_state_input.entries": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_short_chunk_save_version_read_world_entities_state",
+      "godot_symbol": "source_short_chunk_save_version_read_world_entities_state_input.entries",
+      "java_source": "core/src/mindustry/io/versions/ShortChunkSaveVersion.java",
+      "java_method": "ShortChunkSaveVersion.readWorldEntities(DataInput,Prov[])",
+      "java_expr": "            readLegacyShortChunk(stream, (in, len) -> {",
+      "rule": "Per chunk {type_id, mapped, length, id, entity}: legacy short chunk, ub typeid, unmapped skips len-1, mapped reads i id and adds; missing entry is EOFException.",
+      "tests": [
+        "test_c08_short_chunk_save_version_read_world_entities_registration",
+        "test_all_c08_short_chunk_save_version_read_world_entities_input_evidence_is_exact",
+        "test_short_chunk_save_version_read_world_entities_state",
+        "test_reference_graph_and_actual_c08_short_chunk_save_version_read_world_entities"
+      ],
+      "runtime_proof": "/root/C08ShortChunkSaveVersionReadWorldEntitiesProof"
+    },
+    "source_short_chunk_save_version_read_world_entities_state_input.mapping_size": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_short_chunk_save_version_read_world_entities_state",
+      "godot_symbol": "source_short_chunk_save_version_read_world_entities_state_input.mapping_size",
+      "java_source": "core/src/mindustry/io/versions/ShortChunkSaveVersion.java",
+      "java_method": "ShortChunkSaveVersion.readWorldEntities(DataInput,Prov[])",
+      "java_expr": "                if(mapping[typeid] == null){",
+      "rule": "Mapping array length; typeid at or past it throws ArrayIndexOutOfBoundsException before the null check.",
+      "tests": [
+        "test_c08_short_chunk_save_version_read_world_entities_registration",
+        "test_all_c08_short_chunk_save_version_read_world_entities_input_evidence_is_exact",
+        "test_short_chunk_save_version_read_world_entities_state",
+        "test_reference_graph_and_actual_c08_short_chunk_save_version_read_world_entities"
+      ],
+      "runtime_proof": "/root/C08ShortChunkSaveVersionReadWorldEntitiesProof"
+    },
+    "source_short_chunk_save_version_read_world_entities_state_input.throws_at": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_short_chunk_save_version_read_world_entities_state",
+      "godot_symbol": "source_short_chunk_save_version_read_world_entities_state_input.throws_at",
+      "java_source": "core/src/mindustry/io/versions/ShortChunkSaveVersion.java",
+      "java_method": "ShortChunkSaveVersion.readWorldEntities(DataInput,Prov[])",
+      "java_expr": "                entity.read(in);",
+      "rule": "Descriptor throw point entity_read_<j> aborting that chunk before add and afterReadAll.",
+      "tests": [
+        "test_c08_short_chunk_save_version_read_world_entities_registration",
+        "test_all_c08_short_chunk_save_version_read_world_entities_input_evidence_is_exact",
+        "test_short_chunk_save_version_read_world_entities_state",
+        "test_reference_graph_and_actual_c08_short_chunk_save_version_read_world_entities"
+      ],
+      "runtime_proof": "/root/C08ShortChunkSaveVersionReadWorldEntitiesProof"
+    },
+    "source_short_chunk_save_version_read_world_entities_state_input.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_short_chunk_save_version_read_world_entities_state",
+      "godot_symbol": "source_short_chunk_save_version_read_world_entities_state_input.error",
+      "java_source": "core/src/mindustry/io/versions/ShortChunkSaveVersion.java",
+      "java_method": "ShortChunkSaveVersion.readWorldEntities(DataInput,Prov[])",
+      "java_expr": "        Groups.all.each(Entityc::afterReadAll);",
+      "rule": "Error carried by the descriptor throw; a throw skips the afterReadAll pass.",
+      "tests": [
+        "test_c08_short_chunk_save_version_read_world_entities_registration",
+        "test_all_c08_short_chunk_save_version_read_world_entities_input_evidence_is_exact",
+        "test_short_chunk_save_version_read_world_entities_state",
+        "test_reference_graph_and_actual_c08_short_chunk_save_version_read_world_entities"
+      ],
+      "runtime_proof": "/root/C08ShortChunkSaveVersionReadWorldEntitiesProof"
+    },
+    "source_short_chunk_save_version_read_world_entities_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_short_chunk_save_version_read_world_entities_state",
+      "godot_symbol": "source_short_chunk_save_version_read_world_entities_state_result.ops",
+      "java_source": "core/src/mindustry/io/versions/ShortChunkSaveVersion.java",
+      "java_method": "ShortChunkSaveVersion.readWorldEntities(DataInput,Prov[])",
+      "java_expr": "            readLegacyShortChunk(stream, (in, len) -> {",
+      "rule": "Stream reads, chunk legs and afterReadAll in Java evaluation order.",
+      "tests": [
+        "test_c08_short_chunk_save_version_read_world_entities_registration",
+        "test_all_c08_short_chunk_save_version_read_world_entities_input_evidence_is_exact",
+        "test_short_chunk_save_version_read_world_entities_state",
+        "test_reference_graph_and_actual_c08_short_chunk_save_version_read_world_entities"
+      ],
+      "runtime_proof": "/root/C08ShortChunkSaveVersionReadWorldEntitiesProof"
+    },
+    "source_short_chunk_save_version_read_world_entities_state_result.added": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_short_chunk_save_version_read_world_entities_state",
+      "godot_symbol": "source_short_chunk_save_version_read_world_entities_state_result.added",
+      "java_source": "core/src/mindustry/io/versions/ShortChunkSaveVersion.java",
+      "java_method": "ShortChunkSaveVersion.readWorldEntities(DataInput,Prov[])",
+      "java_expr": "                entity.add();",
+      "rule": "Entities added unconditionally in read order, duplicate ids included; partial list kept on throw.",
+      "tests": [
+        "test_c08_short_chunk_save_version_read_world_entities_registration",
+        "test_all_c08_short_chunk_save_version_read_world_entities_input_evidence_is_exact",
+        "test_short_chunk_save_version_read_world_entities_state",
+        "test_reference_graph_and_actual_c08_short_chunk_save_version_read_world_entities"
+      ],
+      "runtime_proof": "/root/C08ShortChunkSaveVersionReadWorldEntitiesProof"
+    },
+    "source_short_chunk_save_version_read_world_entities_state_result.count": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_short_chunk_save_version_read_world_entities_state",
+      "godot_symbol": "source_short_chunk_save_version_read_world_entities_state_result.count",
+      "java_source": "core/src/mindustry/io/versions/ShortChunkSaveVersion.java",
+      "java_method": "ShortChunkSaveVersion.readWorldEntities(DataInput,Prov[])",
+      "java_expr": "        for(int j = 0; j < amount; j++){",
+      "rule": "Amount int as read, even when negative.",
+      "tests": [
+        "test_c08_short_chunk_save_version_read_world_entities_registration",
+        "test_all_c08_short_chunk_save_version_read_world_entities_input_evidence_is_exact",
+        "test_short_chunk_save_version_read_world_entities_state",
+        "test_reference_graph_and_actual_c08_short_chunk_save_version_read_world_entities"
+      ],
+      "runtime_proof": "/root/C08ShortChunkSaveVersionReadWorldEntitiesProof"
+    },
+    "source_short_chunk_save_version_read_world_entities_state_result.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_short_chunk_save_version_read_world_entities_state",
+      "godot_symbol": "source_short_chunk_save_version_read_world_entities_state_result.error",
+      "java_source": "core/src/mindustry/io/versions/ShortChunkSaveVersion.java",
+      "java_method": "ShortChunkSaveVersion.readWorldEntities(DataInput,Prov[])",
+      "java_expr": "                int typeid = in.ub();",
+      "rule": "Empty on completion; ArrayIndexOutOfBoundsException, EOFException, or the descriptor entity-read error.",
+      "tests": [
+        "test_c08_short_chunk_save_version_read_world_entities_registration",
+        "test_all_c08_short_chunk_save_version_read_world_entities_input_evidence_is_exact",
+        "test_short_chunk_save_version_read_world_entities_state",
+        "test_reference_graph_and_actual_c08_short_chunk_save_version_read_world_entities"
+      ],
+      "runtime_proof": "/root/C08ShortChunkSaveVersionReadWorldEntitiesProof"
+    },
+    "source_short_chunk_save_version_read_world_entities_state_result.completed": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_short_chunk_save_version_read_world_entities_state",
+      "godot_symbol": "source_short_chunk_save_version_read_world_entities_state_result.completed",
+      "java_source": "core/src/mindustry/io/versions/ShortChunkSaveVersion.java",
+      "java_method": "ShortChunkSaveVersion.readWorldEntities(DataInput,Prov[])",
+      "java_expr": "        Groups.all.each(Entityc::afterReadAll);",
+      "rule": "True only when every chunk and the afterReadAll pass complete.",
+      "tests": [
+        "test_c08_short_chunk_save_version_read_world_entities_registration",
+        "test_all_c08_short_chunk_save_version_read_world_entities_input_evidence_is_exact",
+        "test_short_chunk_save_version_read_world_entities_state",
+        "test_reference_graph_and_actual_c08_short_chunk_save_version_read_world_entities"
+      ],
+      "runtime_proof": "/root/C08ShortChunkSaveVersionReadWorldEntitiesProof"
     }
   },
   "version": 1

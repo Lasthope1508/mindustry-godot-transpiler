@@ -1740,6 +1740,54 @@ static func source_legacy_save_version_read_map_state(width: int, height: int, g
 		ended = true
 	return {"ops": ops, "creates": creates, "set_blocks": set_blocks, "begun": begun, "ended": ended, "error": "", "completed": true}
 
+# ShortChunkSaveVersion.readWorldEntities
+# (ShortChunkSaveVersion.java:21-43, N2880,
+# twin-register qua owner goc N2798): read_int
+# amount first, per legacy short chunk ub
+# typeid; typeid past mapping length throws
+# ArrayIndexOutOfBounds, unmapped type skips
+# len-1 bytes (len wraps unsigned short, skip
+# can be -1) and returns; mapped reads i id,
+# creates entity, checkNextId, sets id, entity
+# read, then adds UNCONDITIONALLY (no used-id
+# dedupe or reassignment unlike SaveVersion,
+# duplicate ids both add); afterReadAll runs
+# last, even for negative amount; a throw or
+# missing chunk entry skips afterReadAll.
+# Frame: stream/entity-descriptor.
+static func source_short_chunk_save_version_read_world_entities_state(amount: int, entries: Array, mapping_size: int, throws_at: String, error: String) -> Dictionary:
+	var ops: Array = [["read_int", amount]]
+	var added: Array = []
+	var limit: int = mini(amount, entries.size())
+	for j in range(maxi(limit, 0)):
+		var entry: Dictionary = entries[j]
+		var type_id: int = wrapi(int(entry.get("type_id", 0)), 0, 256)
+		var chunk_ops: Array = [["ub", type_id]]
+		if type_id >= mapping_size:
+			ops.append(["read_legacy_short_chunk", chunk_ops])
+			return {"ops": ops, "added": added, "count": amount, "error": "ArrayIndexOutOfBoundsException: Index " + str(type_id) + " out of bounds for length " + str(mapping_size), "completed": false}
+		if not bool(entry.get("mapped", false)):
+			chunk_ops.append(["skip", wrapi(int(entry.get("length", 0)), 0, 65536) - 1])
+			ops.append(["read_legacy_short_chunk", chunk_ops])
+			continue
+		var id: int = int(entry.get("id", 0))
+		chunk_ops.append(["i", id])
+		chunk_ops.append(["entity_get", type_id])
+		chunk_ops.append(["check_next_id", id])
+		chunk_ops.append(["set_id", id])
+		chunk_ops.append(["entity_read"])
+		if throws_at == "entity_read_" + str(j):
+			ops.append(["read_legacy_short_chunk", chunk_ops])
+			return {"ops": ops, "added": added, "count": amount, "error": error, "completed": false}
+		chunk_ops.append(["add"])
+		added.append({"id": id, "entity": entry.get("entity")})
+		ops.append(["read_legacy_short_chunk", chunk_ops])
+	if amount > entries.size():
+		ops.append(["read_legacy_short_chunk"])
+		return {"ops": ops, "added": added, "count": amount, "error": "EOFException", "completed": false}
+	ops.append(["after_read_all"])
+	return {"ops": ops, "added": added, "count": amount, "error": "", "completed": true}
+
 # ShortChunkSaveVersion.readMap
 # (ShortChunkSaveVersion.java:46-153, N2860,
 # twin-register qua owner goc N2821): unsigned

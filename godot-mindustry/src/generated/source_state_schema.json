@@ -404108,6 +404108,124 @@
       },
       "runtime_proof": "/root/C08Save12ReadDataPatchesProof",
       "rule": "Source-backed Save12.readDataPatches(DataInput) state from Save12.java."
+    },
+    "source_short_chunk_save_version_read_world_entities_state_input": {
+      "status": "active",
+      "owner": "SourceSaveIOState.source_short_chunk_save_version_read_world_entities_state",
+      "source_slice": "N2880",
+      "keys": {
+        "amount": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/versions/ShortChunkSaveVersion.java",
+          "java_expr": "        int amount = stream.readInt();",
+          "rule": "Entity chunk count int read first; negative or zero runs zero chunks but afterReadAll still runs.",
+          "used_by": [
+            "SourceSaveIOState.source_short_chunk_save_version_read_world_entities_state"
+          ]
+        },
+        "entries": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/versions/ShortChunkSaveVersion.java",
+          "java_expr": "            readLegacyShortChunk(stream, (in, len) -> {",
+          "rule": "Per chunk {type_id, mapped, length, id, entity}: legacy short chunk, ub typeid, unmapped skips len-1, mapped reads i id and adds; missing entry is EOFException.",
+          "used_by": [
+            "SourceSaveIOState.source_short_chunk_save_version_read_world_entities_state"
+          ]
+        },
+        "mapping_size": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/versions/ShortChunkSaveVersion.java",
+          "java_expr": "                if(mapping[typeid] == null){",
+          "rule": "Mapping array length; typeid at or past it throws ArrayIndexOutOfBoundsException before the null check.",
+          "used_by": [
+            "SourceSaveIOState.source_short_chunk_save_version_read_world_entities_state"
+          ]
+        },
+        "throws_at": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/versions/ShortChunkSaveVersion.java",
+          "java_expr": "                entity.read(in);",
+          "rule": "Descriptor throw point entity_read_<j> aborting that chunk before add and afterReadAll.",
+          "used_by": [
+            "SourceSaveIOState.source_short_chunk_save_version_read_world_entities_state"
+          ]
+        },
+        "error": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/versions/ShortChunkSaveVersion.java",
+          "java_expr": "        Groups.all.each(Entityc::afterReadAll);",
+          "rule": "Error carried by the descriptor throw; a throw skips the afterReadAll pass.",
+          "used_by": [
+            "SourceSaveIOState.source_short_chunk_save_version_read_world_entities_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ShortChunkSaveVersionReadWorldEntitiesProof",
+      "rule": "Source-backed ShortChunkSaveVersion.readWorldEntities(DataInput,Prov[]) state from ShortChunkSaveVersion.java."
+    },
+    "source_short_chunk_save_version_read_world_entities_state_result": {
+      "status": "active",
+      "owner": "SourceSaveIOState.source_short_chunk_save_version_read_world_entities_state",
+      "source_slice": "N2880",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/versions/ShortChunkSaveVersion.java",
+          "java_expr": "            readLegacyShortChunk(stream, (in, len) -> {",
+          "rule": "Stream reads, chunk legs and afterReadAll in Java evaluation order.",
+          "used_by": [
+            "SourceSaveIOState.source_short_chunk_save_version_read_world_entities_state"
+          ]
+        },
+        "added": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/versions/ShortChunkSaveVersion.java",
+          "java_expr": "                entity.add();",
+          "rule": "Entities added unconditionally in read order, duplicate ids included; partial list kept on throw.",
+          "used_by": [
+            "SourceSaveIOState.source_short_chunk_save_version_read_world_entities_state"
+          ]
+        },
+        "count": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/versions/ShortChunkSaveVersion.java",
+          "java_expr": "        for(int j = 0; j < amount; j++){",
+          "rule": "Amount int as read, even when negative.",
+          "used_by": [
+            "SourceSaveIOState.source_short_chunk_save_version_read_world_entities_state"
+          ]
+        },
+        "error": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/versions/ShortChunkSaveVersion.java",
+          "java_expr": "                int typeid = in.ub();",
+          "rule": "Empty on completion; ArrayIndexOutOfBoundsException, EOFException, or the descriptor entity-read error.",
+          "used_by": [
+            "SourceSaveIOState.source_short_chunk_save_version_read_world_entities_state"
+          ]
+        },
+        "completed": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/versions/ShortChunkSaveVersion.java",
+          "java_expr": "        Groups.all.each(Entityc::afterReadAll);",
+          "rule": "True only when every chunk and the afterReadAll pass complete.",
+          "used_by": [
+            "SourceSaveIOState.source_short_chunk_save_version_read_world_entities_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ShortChunkSaveVersionReadWorldEntitiesProof",
+      "rule": "Source-backed ShortChunkSaveVersion.readWorldEntities(DataInput,Prov[]) state from ShortChunkSaveVersion.java."
     }
   },
   "version": 1

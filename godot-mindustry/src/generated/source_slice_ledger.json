@@ -165788,6 +165788,41 @@
         "Frame: stream-descriptor (precedent N2791/N2878): version int read and ignored, patchAmount/imageAmount int counts (negative counts skip their loop, still fire/load), per patch int len (negative throws NegativeArraySizeException) + byte[len] readFully (short stream throws EOFException) + PatchAsset UTF-8 text (malformed becomes U+FFFD, path is a random UUID so texts only), per image UTF name + width/height shorts read and ignored + byte[readInt] (negative throws after the read) + readFully + ImageAsset [name, bytes] (assetCache path deferred); fire then data load only when both loops complete, partial assets kept on throw with no fire/load.",
         "CANONICAL-ONLY slice (io/ has no /type/ segment): no mirror contract is created in the type JSONs for N2879."
       ]
+    },
+    "N2880": {
+      "status": "done",
+      "java_source": "core/src/mindustry/io/versions/ShortChunkSaveVersion.java",
+      "java_class": "mindustry.io.versions.ShortChunkSaveVersion",
+      "java_method": "ShortChunkSaveVersion.readWorldEntities(DataInput,Prov[])",
+      "godot_owner": "SourceSaveIOState.source_short_chunk_save_version_read_world_entities_state",
+      "exact_exprs": [
+        "                entity.add();"
+      ],
+      "source_symbols": [
+        "source_short_chunk_save_version_read_world_entities_state_input.amount",
+        "source_short_chunk_save_version_read_world_entities_state_input.entries",
+        "source_short_chunk_save_version_read_world_entities_state_input.mapping_size",
+        "source_short_chunk_save_version_read_world_entities_state_input.throws_at",
+        "source_short_chunk_save_version_read_world_entities_state_input.error",
+        "source_short_chunk_save_version_read_world_entities_state_result.ops",
+        "source_short_chunk_save_version_read_world_entities_state_result.added",
+        "source_short_chunk_save_version_read_world_entities_state_result.count",
+        "source_short_chunk_save_version_read_world_entities_state_result.error",
+        "source_short_chunk_save_version_read_world_entities_state_result.completed"
+      ],
+      "tests": [
+        "test_c08_short_chunk_save_version_read_world_entities_registration",
+        "test_all_c08_short_chunk_save_version_read_world_entities_input_evidence_is_exact",
+        "test_short_chunk_save_version_read_world_entities_state",
+        "test_reference_graph_and_actual_c08_short_chunk_save_version_read_world_entities"
+      ],
+      "runtime_proof": "/root/C08ShortChunkSaveVersionReadWorldEntitiesProof",
+      "deferred_exprs": [
+        "ShortChunkSaveVersion.readWorldEntities(DataInput,Prov[]) Windows Godot proof -- debt in GOAL.md section 5: the N2880 proof runs headless on Linux here and waits for a Windows Godot run.",
+        "twin-register approved by Lasthope 2026-12-21 (draft C8-42 SLOT-C5): decl + loop + ub typeid + mapping-null skip + id read + entity get/checkNextId/id/read + afterReadAll lines are exact_exprs of original owner N2798, amount line of N2778, readLegacyShortChunk opener of N2821; none are re-claimed in N2880, only the distinctive unconditional entity.add(); line at lambda indent is claimed. FREE-check at HEAD ca277bbf: java_method ShortChunkSaveVersion.readWorldEntities( 0-hit, registry stem and GD symbol 0-hit, planned files absent, N2880 free, no shorthand-ported GD function.",
+        "Frame: stream/entity-descriptor (precedent N2798/N2821): read_int amount, per legacy short chunk ub typeid (wraps 0-255); typeid >= mapping_size throws ArrayIndexOutOfBoundsException before the null check, unmapped mapping entry skips len-1 (len wraps unsigned short, skip can be -1), mapped entry reads i id + entity get + checkNextId + set id + entity read + unconditional add (no used-id dedupe or reassignment unlike SaveVersion, duplicate ids both add); afterReadAll last even for negative/zero amount; missing chunk entry EOFException and entity-read throw abort with partial added kept and no afterReadAll; extra entries past amount ignored.",
+        "CANONICAL-ONLY slice (io/ has no /type/ segment): no mirror contract is created in the type JSONs for N2880."
+      ]
     }
   },
   "version": 1

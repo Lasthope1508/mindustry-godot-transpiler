@@ -161520,6 +161520,55 @@
       ],
       "runtime_proof": "/root/C08Save12ReadDataPatchesProof",
       "rule": "Source-backed Save12.readDataPatches(DataInput) state from Save12.java."
+    },
+    "SourceSaveIOState.source_short_chunk_save_version_read_world_entities_state": {
+      "status": "active",
+      "source_slice": "N2880",
+      "java_source": "core/src/mindustry/io/versions/ShortChunkSaveVersion.java",
+      "source_method": "ShortChunkSaveVersion.readWorldEntities(DataInput,Prov[])",
+      "params": [
+        {
+          "name": "amount",
+          "type": "int",
+          "schema": "source_short_chunk_save_version_read_world_entities_state_input.amount"
+        },
+        {
+          "name": "entries",
+          "type": "Array",
+          "schema": "source_short_chunk_save_version_read_world_entities_state_input.entries"
+        },
+        {
+          "name": "mapping_size",
+          "type": "int",
+          "schema": "source_short_chunk_save_version_read_world_entities_state_input.mapping_size"
+        },
+        {
+          "name": "throws_at",
+          "type": "String",
+          "schema": "source_short_chunk_save_version_read_world_entities_state_input.throws_at"
+        },
+        {
+          "name": "error",
+          "type": "String",
+          "schema": "source_short_chunk_save_version_read_world_entities_state_input.error"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "added",
+        "count",
+        "error",
+        "completed"
+      ],
+      "tests": [
+        "test_c08_short_chunk_save_version_read_world_entities_registration",
+        "test_all_c08_short_chunk_save_version_read_world_entities_input_evidence_is_exact",
+        "test_short_chunk_save_version_read_world_entities_state",
+        "test_reference_graph_and_actual_c08_short_chunk_save_version_read_world_entities"
+      ],
+      "runtime_proof": "/root/C08ShortChunkSaveVersionReadWorldEntitiesProof",
+      "rule": "Source-backed ShortChunkSaveVersion.readWorldEntities(DataInput,Prov[]) state from ShortChunkSaveVersion.java."
     }
   },
   "policy": {
