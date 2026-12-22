@@ -161407,6 +161407,34 @@
       ],
       "runtime_proof": "/root/C08TypeIOWriteObjectProof",
       "rule": "Source-backed TypeIO.writeObject(Writes, Object) state from TypeIO.java."
+    },
+    "SourceTypeIOState.source_type_io_read_object_full_state": {
+      "status": "active",
+      "source_slice": "N2877",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "source_method": "TypeIO.readObject(Reads, boolean, ContentMapper, boolean, boolean)",
+      "params": [
+        {
+          "name": "stream",
+          "type": "Dictionary",
+          "schema": "source_type_io_read_object_full_state_input.stream"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "result",
+        "reads_consumed",
+        "throws",
+        "error"
+      ],
+      "tests": [
+        "test_c08_type_io_read_object_full_registration",
+        "test_all_c08_type_io_read_object_full_input_evidence_is_exact",
+        "test_type_io_read_object_full_state",
+        "test_reference_graph_and_actual_c08_type_io_read_object_full"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadObjectFullProof",
+      "rule": "Source-backed TypeIO.readObject(Reads, boolean, ContentMapper, boolean, boolean) state from TypeIO.java."
     }
   },
   "policy": {

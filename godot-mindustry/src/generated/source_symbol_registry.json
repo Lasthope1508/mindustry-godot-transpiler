@@ -364569,6 +364569,86 @@
         "test_reference_graph_and_actual_c08_type_io_write_object"
       ],
       "runtime_proof": "/root/C08TypeIOWriteObjectProof"
+    },
+    "source_type_io_read_object_full_state_input.stream": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_object_full_state",
+      "godot_symbol": "source_type_io_read_object_full_state_input.stream",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readObject(Reads, boolean, ContentMapper, boolean, boolean)",
+      "java_expr": "        int maxArraySize = safe ? TypeIO.maxArraySize : 200;",
+      "rule": "Frame input for TypeIO.readObject(Reads, boolean, ContentMapper, boolean, boolean): byte-cursor descriptor with ordered primitive reads [[kind, value], ...] plus box/mapper_present/safe/allow_arrays flags and frame-resolved lookup_present/laccess_count",
+      "tests": [
+        "test_c08_type_io_read_object_full_registration",
+        "test_all_c08_type_io_read_object_full_input_evidence_is_exact",
+        "test_type_io_read_object_full_state",
+        "test_reference_graph_and_actual_c08_type_io_read_object_full"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadObjectFullProof"
+    },
+    "source_type_io_read_object_full_state_result.result": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_object_full_state",
+      "godot_symbol": "source_type_io_read_object_full_state_result.result",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readObject(Reads, boolean, ContentMapper, boolean, boolean)",
+      "java_expr": "        int maxArraySize = safe ? TypeIO.maxArraySize : 200;",
+      "rule": "Result of TypeIO.readObject(Reads, boolean, ContentMapper, boolean, boolean): result descriptor dict whose kind names the Java return type plus its fields; null when Java throws.",
+      "tests": [
+        "test_c08_type_io_read_object_full_registration",
+        "test_all_c08_type_io_read_object_full_input_evidence_is_exact",
+        "test_type_io_read_object_full_state",
+        "test_reference_graph_and_actual_c08_type_io_read_object_full"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadObjectFullProof"
+    },
+    "source_type_io_read_object_full_state_result.reads_consumed": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_object_full_state",
+      "godot_symbol": "source_type_io_read_object_full_state_result.reads_consumed",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readObject(Reads, boolean, ContentMapper, boolean, boolean)",
+      "java_expr": "        int maxArraySize = safe ? TypeIO.maxArraySize : 200;",
+      "rule": "Result of TypeIO.readObject(Reads, boolean, ContentMapper, boolean, boolean): number of primitive reads consumed, kept partial at throw points.",
+      "tests": [
+        "test_c08_type_io_read_object_full_registration",
+        "test_all_c08_type_io_read_object_full_input_evidence_is_exact",
+        "test_type_io_read_object_full_state",
+        "test_reference_graph_and_actual_c08_type_io_read_object_full"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadObjectFullProof"
+    },
+    "source_type_io_read_object_full_state_result.throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_object_full_state",
+      "godot_symbol": "source_type_io_read_object_full_state_result.throws",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readObject(Reads, boolean, ContentMapper, boolean, boolean)",
+      "java_expr": "        int maxArraySize = safe ? TypeIO.maxArraySize : 200;",
+      "rule": "Result of TypeIO.readObject(Reads, boolean, ContentMapper, boolean, boolean): true when Java throws (unknown tag, nested/invalid array size, negative length, bounds, EOF).",
+      "tests": [
+        "test_c08_type_io_read_object_full_registration",
+        "test_all_c08_type_io_read_object_full_input_evidence_is_exact",
+        "test_type_io_read_object_full_state",
+        "test_reference_graph_and_actual_c08_type_io_read_object_full"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadObjectFullProof"
+    },
+    "source_type_io_read_object_full_state_result.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_object_full_state",
+      "godot_symbol": "source_type_io_read_object_full_state_result.error",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readObject(Reads, boolean, ContentMapper, boolean, boolean)",
+      "java_expr": "        int maxArraySize = safe ? TypeIO.maxArraySize : 200;",
+      "rule": "Result of TypeIO.readObject(Reads, boolean, ContentMapper, boolean, boolean): empty on success, else the Java exception name and message.",
+      "tests": [
+        "test_c08_type_io_read_object_full_registration",
+        "test_all_c08_type_io_read_object_full_input_evidence_is_exact",
+        "test_type_io_read_object_full_state",
+        "test_reference_graph_and_actual_c08_type_io_read_object_full"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadObjectFullProof"
     }
   },
   "version": 1

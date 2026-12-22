@@ -403814,6 +403814,74 @@
       },
       "runtime_proof": "/root/C08TypeIOWriteObjectProof",
       "rule": "Source-backed TypeIO.writeObject(Writes, Object) state from TypeIO.java."
+    },
+    "source_type_io_read_object_full_state_input": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_read_object_full_state",
+      "source_slice": "N2877",
+      "keys": {
+        "stream": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        int maxArraySize = safe ? TypeIO.maxArraySize : 200;",
+          "rule": "Frame input for TypeIO.readObject(Reads, boolean, ContentMapper, boolean, boolean): byte-cursor descriptor with ordered primitive reads [[kind, value], ...] plus box/mapper_present/safe/allow_arrays flags and frame-resolved lookup_present/laccess_count",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_object_full_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOReadObjectFullProof",
+      "rule": "Source-backed TypeIO.readObject(Reads, boolean, ContentMapper, boolean, boolean) state from TypeIO.java."
+    },
+    "source_type_io_read_object_full_state_result": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_read_object_full_state",
+      "source_slice": "N2877",
+      "keys": {
+        "result": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        int maxArraySize = safe ? TypeIO.maxArraySize : 200;",
+          "rule": "Result of TypeIO.readObject(Reads, boolean, ContentMapper, boolean, boolean): result descriptor dict whose kind names the Java return type plus its fields; null when Java throws.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_object_full_state"
+          ]
+        },
+        "reads_consumed": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        int maxArraySize = safe ? TypeIO.maxArraySize : 200;",
+          "rule": "Result of TypeIO.readObject(Reads, boolean, ContentMapper, boolean, boolean): number of primitive reads consumed, kept partial at throw points.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_object_full_state"
+          ]
+        },
+        "throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        int maxArraySize = safe ? TypeIO.maxArraySize : 200;",
+          "rule": "Result of TypeIO.readObject(Reads, boolean, ContentMapper, boolean, boolean): true when Java throws (unknown tag, nested/invalid array size, negative length, bounds, EOF).",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_object_full_state"
+          ]
+        },
+        "error": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        int maxArraySize = safe ? TypeIO.maxArraySize : 200;",
+          "rule": "Result of TypeIO.readObject(Reads, boolean, ContentMapper, boolean, boolean): empty on success, else the Java exception name and message.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_object_full_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOReadObjectFullProof",
+      "rule": "Source-backed TypeIO.readObject(Reads, boolean, ContentMapper, boolean, boolean) state from TypeIO.java."
     }
   },
   "version": 1

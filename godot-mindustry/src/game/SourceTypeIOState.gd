@@ -173,6 +173,249 @@ static func source_type_io_read_object_safe_state(read_stream: Variant, result: 
 static func source_type_io_read_object_safe_flag_state(read_stream: Variant, box: bool, mapper: Variant, safe: bool, result: Variant) -> Dictionary:
 	return {"ops": [["read_object", read_stream, box, mapper, safe, true]], "result": result, "completed": true}
 
+# TypeIO.readObject(Reads, boolean, ContentMapper,
+# boolean, boolean) (N2877, TypeIO.java:178-269): the
+# full 5-arg read behind the N2863 delegates; reads a
+# signed type-tag byte then the payload, tags 0-23
+# (15 is the legacy unit-command tag: one extra byte
+# read and discarded, yields null), anything else
+# throws IllegalArgumentException. Frame F1 byte-cursor
+# descriptor: the frame supplies the ordered primitive
+# reads the stream yields as [[kind, value], ...]
+# (kind b/ub/s/us/i/l/f/d/bool/str/bytes) plus the
+# box/mapper_present/safe/allow_arrays flags; GD
+# consumes reads in Java order and returns the result
+# descriptor plus reads_consumed, so throw points keep
+# the partial consumption. maxArraySize is 1000 when
+# safe else 200 (as coded, despite the comment);
+# byte[] caps at 40000; Point2[] has NO size guard.
+# Negative array lengths throw
+# NegativeArraySizeException after the guard; nested
+# arrays (allowArrays false, incl. Object[] recursion)
+# throw before the length read. ContentType.all has
+# 18 entries: an out-of-range type byte throws
+# ArrayIndexOutOfBoundsException before the id read.
+# Lookup results (content/tech node/building/unit)
+# are frame-resolved via lookup_present. No Payload
+# branch exists in this method body.
+static func source_type_io_read_object_full_state(stream: Dictionary) -> Dictionary:
+	var cursor: Dictionary = {"reads": stream.get("reads", []), "pos": 0}
+	var outcome: Dictionary = _type_io_read_object_full_cursor(cursor, stream, stream.get("allow_arrays", true))
+	return {"result": outcome.get("result"), "reads_consumed": cursor.get("pos"), "throws": outcome.get("throws", false), "error": outcome.get("error", "")}
+
+static func _type_io_read_object_full_next(cursor: Dictionary) -> Dictionary:
+	var reads: Array = cursor.get("reads")
+	var pos: int = cursor.get("pos")
+	if pos >= reads.size():
+		return {"eof": true, "value": null}
+	cursor["pos"] = pos + 1
+	return {"eof": false, "value": reads[pos][1]}
+
+static func _type_io_read_object_full_cursor(cursor: Dictionary, stream: Dictionary, allow_arrays: bool) -> Dictionary:
+	var max_array_size: int = 1000 if stream.get("safe", false) else 200
+	var tag_read: Dictionary = _type_io_read_object_full_next(cursor)
+	if tag_read.get("eof"):
+		return {"result": null, "throws": true, "error": "EOFException"}
+	var tag: int = wrapi(tag_read.get("value"), -128, 128)
+	match tag:
+		0:
+			return {"result": {"kind": "null"}, "throws": false, "error": ""}
+		1:
+			var v: Dictionary = _type_io_read_object_full_next(cursor)
+			if v.get("eof"): return {"result": null, "throws": true, "error": "EOFException"}
+			return {"result": {"kind": "integer", "value": wrapi(v.get("value"), -2147483648, 2147483648)}, "throws": false, "error": ""}
+		2:
+			var v: Dictionary = _type_io_read_object_full_next(cursor)
+			if v.get("eof"): return {"result": null, "throws": true, "error": "EOFException"}
+			return {"result": {"kind": "long", "value": v.get("value")}, "throws": false, "error": ""}
+		3:
+			var v: Dictionary = _type_io_read_object_full_next(cursor)
+			if v.get("eof"): return {"result": null, "throws": true, "error": "EOFException"}
+			return {"result": {"kind": "float", "value": PackedFloat32Array([v.get("value")])[0]}, "throws": false, "error": ""}
+		4:
+			var exists: Dictionary = _type_io_read_object_full_next(cursor)
+			if exists.get("eof"): return {"result": null, "throws": true, "error": "EOFException"}
+			if wrapi(exists.get("value"), -128, 128) == 0:
+				return {"result": {"kind": "string", "text": null, "max_length": 1200 if stream.get("safe", false) else 0}, "throws": false, "error": ""}
+			var text: Dictionary = _type_io_read_object_full_next(cursor)
+			if text.get("eof"): return {"result": null, "throws": true, "error": "EOFException"}
+			return {"result": {"kind": "string", "text": text.get("value"), "max_length": 1200 if stream.get("safe", false) else 0}, "throws": false, "error": ""}
+		5, 9:
+			var type_read: Dictionary = _type_io_read_object_full_next(cursor)
+			if type_read.get("eof"): return {"result": null, "throws": true, "error": "EOFException"}
+			var ordinal: int = wrapi(type_read.get("value"), -128, 128)
+			if ordinal < 0 or ordinal >= 18:
+				return {"result": null, "throws": true, "error": "ArrayIndexOutOfBoundsException: " + str(ordinal)}
+			var id_read: Dictionary = _type_io_read_object_full_next(cursor)
+			if id_read.get("eof"): return {"result": null, "throws": true, "error": "EOFException"}
+			var content_id: int = wrapi(id_read.get("value"), -32768, 32768)
+			if tag == 9:
+				if not stream.get("lookup_present", true):
+					return {"result": null, "throws": true, "error": "NullPointerException"}
+				return {"result": {"kind": "tech_node", "content_type_ordinal": ordinal, "content_id": content_id}, "throws": false, "error": ""}
+			return {"result": {"kind": "content", "content_type_ordinal": ordinal, "id": content_id, "via_mapper": stream.get("mapper_present", false), "present": stream.get("lookup_present", true)}, "throws": false, "error": ""}
+		6:
+			if not allow_arrays:
+				return {"result": null, "throws": true, "error": "RuntimeException: Nested arrays are not allowed"}
+			var len_read: Dictionary = _type_io_read_object_full_next(cursor)
+			if len_read.get("eof"): return {"result": null, "throws": true, "error": "EOFException"}
+			var length: int = wrapi(len_read.get("value"), -32768, 32768)
+			if length > max_array_size:
+				return {"result": null, "throws": true, "error": "RuntimeException: Invalid array size: " + str(length)}
+			if length < 0:
+				return {"result": null, "throws": true, "error": "NegativeArraySizeException: " + str(length)}
+			var items: Array = []
+			for i in range(length):
+				var v: Dictionary = _type_io_read_object_full_next(cursor)
+				if v.get("eof"): return {"result": null, "throws": true, "error": "EOFException"}
+				items.append(wrapi(v.get("value"), -2147483648, 2147483648))
+			return {"result": {"kind": "int_seq", "items": items}, "throws": false, "error": ""}
+		7:
+			var x: Dictionary = _type_io_read_object_full_next(cursor)
+			if x.get("eof"): return {"result": null, "throws": true, "error": "EOFException"}
+			var y: Dictionary = _type_io_read_object_full_next(cursor)
+			if y.get("eof"): return {"result": null, "throws": true, "error": "EOFException"}
+			return {"result": {"kind": "point2", "x": wrapi(x.get("value"), -2147483648, 2147483648), "y": wrapi(y.get("value"), -2147483648, 2147483648)}, "throws": false, "error": ""}
+		8:
+			if not allow_arrays:
+				return {"result": null, "throws": true, "error": "RuntimeException: Nested arrays are not allowed"}
+			var len_read: Dictionary = _type_io_read_object_full_next(cursor)
+			if len_read.get("eof"): return {"result": null, "throws": true, "error": "EOFException"}
+			var length: int = wrapi(len_read.get("value"), 0, 256)
+			var points: Array = []
+			for i in range(length):
+				var v: Dictionary = _type_io_read_object_full_next(cursor)
+				if v.get("eof"): return {"result": null, "throws": true, "error": "EOFException"}
+				var packed: int = wrapi(v.get("value"), -2147483648, 2147483648)
+				points.append({"x": wrapi(packed >> 16, -32768, 32768), "y": wrapi(packed & 0xFFFF, -32768, 32768)})
+			return {"result": {"kind": "point2_array", "points": points}, "throws": false, "error": ""}
+		10:
+			var v: Dictionary = _type_io_read_object_full_next(cursor)
+			if v.get("eof"): return {"result": null, "throws": true, "error": "EOFException"}
+			return {"result": {"kind": "boolean", "value": v.get("value")}, "throws": false, "error": ""}
+		11:
+			var v: Dictionary = _type_io_read_object_full_next(cursor)
+			if v.get("eof"): return {"result": null, "throws": true, "error": "EOFException"}
+			return {"result": {"kind": "double", "value": v.get("value")}, "throws": false, "error": ""}
+		12:
+			var v: Dictionary = _type_io_read_object_full_next(cursor)
+			if v.get("eof"): return {"result": null, "throws": true, "error": "EOFException"}
+			if stream.get("box", false):
+				return {"result": {"kind": "building_box", "pos": wrapi(v.get("value"), -2147483648, 2147483648)}, "throws": false, "error": ""}
+			return {"result": {"kind": "building", "pos": wrapi(v.get("value"), -2147483648, 2147483648), "present": stream.get("lookup_present", true)}, "throws": false, "error": ""}
+		13:
+			var v: Dictionary = _type_io_read_object_full_next(cursor)
+			if v.get("eof"): return {"result": null, "throws": true, "error": "EOFException"}
+			var ordinal: int = wrapi(v.get("value"), -32768, 32768)
+			if ordinal < 0 or ordinal >= stream.get("laccess_count", 0):
+				return {"result": null, "throws": true, "error": "ArrayIndexOutOfBoundsException: " + str(ordinal)}
+			return {"result": {"kind": "laccess", "ordinal": ordinal}, "throws": false, "error": ""}
+		14:
+			if not allow_arrays:
+				return {"result": null, "throws": true, "error": "RuntimeException: Nested arrays are not allowed"}
+			var len_read: Dictionary = _type_io_read_object_full_next(cursor)
+			if len_read.get("eof"): return {"result": null, "throws": true, "error": "EOFException"}
+			var length: int = wrapi(len_read.get("value"), -2147483648, 2147483648)
+			if length > 40000:
+				return {"result": null, "throws": true, "error": "RuntimeException: Invalid array size: " + str(length)}
+			if length < 0:
+				return {"result": null, "throws": true, "error": "NegativeArraySizeException: " + str(length)}
+			var bytes_read: Dictionary = _type_io_read_object_full_next(cursor)
+			if bytes_read.get("eof"): return {"result": null, "throws": true, "error": "EOFException"}
+			var values: Array = []
+			for value in bytes_read.get("value"):
+				values.append(wrapi(value, -128, 128))
+			return {"result": {"kind": "byte_array", "bytes": values}, "throws": false, "error": ""}
+		15:
+			var discarded: Dictionary = _type_io_read_object_full_next(cursor)
+			if discarded.get("eof"): return {"result": null, "throws": true, "error": "EOFException"}
+			return {"result": {"kind": "null"}, "throws": false, "error": ""}
+		16:
+			if not allow_arrays:
+				return {"result": null, "throws": true, "error": "RuntimeException: Nested arrays are not allowed"}
+			var len_read: Dictionary = _type_io_read_object_full_next(cursor)
+			if len_read.get("eof"): return {"result": null, "throws": true, "error": "EOFException"}
+			var length: int = wrapi(len_read.get("value"), -2147483648, 2147483648)
+			if length > max_array_size:
+				return {"result": null, "throws": true, "error": "RuntimeException: Invalid array size: " + str(length)}
+			if length < 0:
+				return {"result": null, "throws": true, "error": "NegativeArraySizeException: " + str(length)}
+			var values: Array = []
+			for i in range(length):
+				var v: Dictionary = _type_io_read_object_full_next(cursor)
+				if v.get("eof"): return {"result": null, "throws": true, "error": "EOFException"}
+				values.append(v.get("value"))
+			return {"result": {"kind": "boolean_array", "values": values}, "throws": false, "error": ""}
+		17:
+			var v: Dictionary = _type_io_read_object_full_next(cursor)
+			if v.get("eof"): return {"result": null, "throws": true, "error": "EOFException"}
+			if stream.get("box", false):
+				return {"result": {"kind": "unit_box", "id": wrapi(v.get("value"), -2147483648, 2147483648)}, "throws": false, "error": ""}
+			return {"result": {"kind": "unit", "id": wrapi(v.get("value"), -2147483648, 2147483648), "present": stream.get("lookup_present", true)}, "throws": false, "error": ""}
+		18:
+			if not allow_arrays:
+				return {"result": null, "throws": true, "error": "RuntimeException: Nested arrays are not allowed"}
+			var len_read: Dictionary = _type_io_read_object_full_next(cursor)
+			if len_read.get("eof"): return {"result": null, "throws": true, "error": "EOFException"}
+			var length: int = wrapi(len_read.get("value"), -32768, 32768)
+			if length > max_array_size:
+				return {"result": null, "throws": true, "error": "RuntimeException: Invalid array size: " + str(length)}
+			if length < 0:
+				return {"result": null, "throws": true, "error": "NegativeArraySizeException: " + str(length)}
+			var vecs: Array = []
+			for i in range(length):
+				var x: Dictionary = _type_io_read_object_full_next(cursor)
+				if x.get("eof"): return {"result": null, "throws": true, "error": "EOFException"}
+				var y: Dictionary = _type_io_read_object_full_next(cursor)
+				if y.get("eof"): return {"result": null, "throws": true, "error": "EOFException"}
+				vecs.append({"x": PackedFloat32Array([x.get("value")])[0], "y": PackedFloat32Array([y.get("value")])[0]})
+			return {"result": {"kind": "vec2_array", "vecs": vecs}, "throws": false, "error": ""}
+		19:
+			var x: Dictionary = _type_io_read_object_full_next(cursor)
+			if x.get("eof"): return {"result": null, "throws": true, "error": "EOFException"}
+			var y: Dictionary = _type_io_read_object_full_next(cursor)
+			if y.get("eof"): return {"result": null, "throws": true, "error": "EOFException"}
+			return {"result": {"kind": "vec2", "x": PackedFloat32Array([x.get("value")])[0], "y": PackedFloat32Array([y.get("value")])[0]}, "throws": false, "error": ""}
+		20:
+			var v: Dictionary = _type_io_read_object_full_next(cursor)
+			if v.get("eof"): return {"result": null, "throws": true, "error": "EOFException"}
+			return {"result": {"kind": "team", "id": wrapi(v.get("value"), 0, 256)}, "throws": false, "error": ""}
+		21:
+			var len_read: Dictionary = _type_io_read_object_full_next(cursor)
+			if len_read.get("eof"): return {"result": null, "throws": true, "error": "EOFException"}
+			var length: int = wrapi(len_read.get("value"), -32768, 32768)
+			if length < 0:
+				return {"result": null, "throws": true, "error": "NegativeArraySizeException: " + str(length)}
+			var ints: Array = []
+			for i in range(length):
+				var v: Dictionary = _type_io_read_object_full_next(cursor)
+				if v.get("eof"): return {"result": null, "throws": true, "error": "EOFException"}
+				ints.append(wrapi(v.get("value"), -2147483648, 2147483648))
+			return {"result": {"kind": "int_array", "ints": ints}, "throws": false, "error": ""}
+		22:
+			if not allow_arrays:
+				return {"result": null, "throws": true, "error": "RuntimeException: Nested arrays are not allowed"}
+			var len_read: Dictionary = _type_io_read_object_full_next(cursor)
+			if len_read.get("eof"): return {"result": null, "throws": true, "error": "EOFException"}
+			var length: int = wrapi(len_read.get("value"), -2147483648, 2147483648)
+			if length > max_array_size:
+				return {"result": null, "throws": true, "error": "RuntimeException: Invalid array size: " + str(length)}
+			if length < 0:
+				return {"result": null, "throws": true, "error": "NegativeArraySizeException: " + str(length)}
+			var objects: Array = []
+			for i in range(length):
+				var inner: Dictionary = _type_io_read_object_full_cursor(cursor, stream, false)
+				if inner.get("throws", false):
+					return {"result": null, "throws": true, "error": inner.get("error", "")}
+				objects.append(inner.get("result"))
+			return {"result": {"kind": "object_array", "objects": objects}, "throws": false, "error": ""}
+		23:
+			var v: Dictionary = _type_io_read_object_full_next(cursor)
+			if v.get("eof"): return {"result": null, "throws": true, "error": "EOFException"}
+			return {"result": {"kind": "unit_command", "id": wrapi(v.get("value"), 0, 65536)}, "throws": false, "error": ""}
+		_:
+			return {"result": null, "throws": true, "error": "IllegalArgumentException: Unknown object type: " + str(tag)}
+
 # TypeIO.writeMounts (N2731, TypeIO.java:279-287):
 # public static void writeMounts(Writes writes, WeaponMount[] mounts){
 # writes.b(mounts.length);
