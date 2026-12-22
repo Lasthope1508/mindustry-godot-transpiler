@@ -1108,6 +1108,7 @@ nhãn slot — số thật cấp lúc spawn từ allocations.json.
 - [ ] N2871 `C08PayloadSeqAddAmountProof`/`C08UnitTypeGetDependenciesProof`/`C08UnitTypeInitPathTypeProof`/`C08PlanetGetRotationProof`/`C08StatusEffectAffinityProof`/`C08StatusEffectApplyTransitionProof` — Linux GREEN 2026-12-22 (8 key each). First commit: 94609ad6.
 - [ ] N2872 `C08DistortFilterApplyProof`/`C08MirrorFilterMirrorProof`/`C08MirrorFilterClipHalfLineProof`/`C08ScatterFilterApplyProof`/`C08SerpuloPlanetGeneratorGetColorProof` — Linux GREEN 2026-12-22 (8 key each). First commit: f40e274a.
 - [ ] N2873 `C08GenerateFilterCopyProof`/`C08LogicFilterOptionsProof`/`C08MapsWriteWavesProof`/`C08ContentAssetCompareToProof` — Linux GREEN 2026-12-22 (8 key each). First commit: 5a2cb966.
+- [ ] N2876 `C08TypeIOWriteObjectProof` — Linux GREEN 2026-12-22 (8 key each). First commit: `739cc866`.
 - [ ] N2875 `C08JsonIOSerializerMapObjectivesWriteProof`/`C08JsonIOSerializerMapObjectivesReadProof` — Linux GREEN 2026-12-22 (8 key each). First commit: `58fe6a70`.
 - [ ] N2874 `C08JsonIOApplyProof` — Linux GREEN 2026-12-22 (8 key each). First commit: `583a9183`.
 - [ ] N2870 `C08JsonIOSerializerItemStackWriteProof`/`C08SaveFileReaderReadChunkReadsProof`/`C08SaveFileReaderReadLegacyShortChunkProof`/`C08SaveFileReaderSkipLegacyShortChunkProof` — Linux GREEN 2026-12-22 (8 key each). First commit: 4199eae9.

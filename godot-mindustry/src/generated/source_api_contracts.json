@@ -161380,6 +161380,33 @@
       ],
       "runtime_proof": "/root/C08JsonIOSerializerMapObjectivesReadProof",
       "rule": "Source-backed JsonIO.read(Json,JsonValue,Class) [json_io_serializer_map_objectives_read] state."
+    },
+    "SourceTypeIOState.source_type_io_write_object_state": {
+      "status": "active",
+      "source_slice": "N2876",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "source_method": "TypeIO.writeObject(Writes, Object)",
+      "params": [
+        {
+          "name": "object",
+          "type": "Dictionary",
+          "schema": "source_type_io_write_object_state_input.object"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "throws",
+        "error"
+      ],
+      "tests": [
+        "test_c08_type_io_write_object_registration",
+        "test_all_c08_type_io_write_object_input_evidence_is_exact",
+        "test_type_io_write_object_state",
+        "test_reference_graph_and_actual_c08_type_io_write_object"
+      ],
+      "runtime_proof": "/root/C08TypeIOWriteObjectProof",
+      "rule": "Source-backed TypeIO.writeObject(Writes, Object) state from TypeIO.java."
     }
   },
   "policy": {

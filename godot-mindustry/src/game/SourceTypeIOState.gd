@@ -24,6 +24,131 @@ class_name SourceTypeIOState
 # supplies their resolved values. Function
 # order follows the Java order (417 -> 1221).
 
+# TypeIO.writeObject(Writes, Object) (N2876, TypeIO.java:42-155):
+# instanceof dispatch writing a type-tag byte then the
+# payload; tags 0-23 with 15 unused, Bullet/Seq write as
+# null (tag 0), anything else throws
+# IllegalArgumentException. Frame F1 op-list descriptor
+# (main-thread approved write-frame 2026-12-12): the
+# frame supplies an object descriptor dict whose "kind"
+# names the Java runtime type plus its fields; GD
+# returns the ordered narrowed write ops, no stream.
+# Array guards throw ArcRuntimeException BEFORE any op
+# (IntSeq/boolean[]/Vec2[]/int[]/Object[] over 1000,
+# Point2[] over 255, byte[] over 40000); a null element
+# or null TechNode content throws NullPointerException
+# mid-stream with partial ops. Object[] recurses, so a
+# nested throw keeps the ops already written. String
+# and int[] delegate to the writeString/writeInts ops.
+static func source_type_io_write_object_state(object: Dictionary) -> Dictionary:
+	var kind: String = object.get("kind", "unknown")
+	match kind:
+		"null", "bullet", "seq":
+			return {"ops": [["b", 0]], "throws": false, "error": ""}
+		"integer":
+			return {"ops": [["b", 1], ["i", wrapi(object.get("value", 0), -2147483648, 2147483648)]], "throws": false, "error": ""}
+		"long":
+			return {"ops": [["b", 2], ["l", object.get("value", 0)]], "throws": false, "error": ""}
+		"float":
+			return {"ops": [["b", 3], ["f", PackedFloat32Array([object.get("value", 0.0)])[0]]], "throws": false, "error": ""}
+		"string":
+			var ops: Array = [["b", 4]]
+			ops.append_array(source_type_io_write_string_state(false, object.get("text", "")).get("ops"))
+			return {"ops": ops, "throws": false, "error": ""}
+		"content":
+			return {"ops": [["b", 5], ["b", wrapi(object.get("content_type_ordinal", 0), -128, 128)], ["s", wrapi(object.get("id", 0), -32768, 32768)]], "throws": false, "error": ""}
+		"int_seq":
+			var items: Array = object.get("items", [])
+			var size: int = object.get("size", items.size())
+			if size > 1000:
+				return {"ops": [], "throws": true, "error": "ArcRuntimeException: Array size too large: " + str(size)}
+			var ops: Array = [["b", 6], ["s", wrapi(size, -32768, 32768)]]
+			for i in range(size):
+				if i >= items.size():
+					return {"ops": ops, "throws": true, "error": "ArrayIndexOutOfBoundsException"}
+				ops.append(["i", wrapi(items[i], -2147483648, 2147483648)])
+			return {"ops": ops, "throws": false, "error": ""}
+		"point2":
+			return {"ops": [["b", 7], ["i", wrapi(object.get("x", 0), -2147483648, 2147483648)], ["i", wrapi(object.get("y", 0), -2147483648, 2147483648)]], "throws": false, "error": ""}
+		"point2_array":
+			var points: Array = object.get("points", [])
+			if points.size() > 255:
+				return {"ops": [], "throws": true, "error": "ArcRuntimeException: Array size too large: " + str(points.size())}
+			var ops: Array = [["b", 8], ["b", wrapi(points.size(), -128, 128)]]
+			for point in points:
+				if point.get("is_null", false):
+					return {"ops": ops, "throws": true, "error": "NullPointerException"}
+				var packed: int = (wrapi(point.get("x", 0), -32768, 32768) << 16) | (wrapi(point.get("y", 0), -32768, 32768) & 0xFFFF)
+				ops.append(["i", wrapi(packed, -2147483648, 2147483648)])
+			return {"ops": ops, "throws": false, "error": ""}
+		"tech_node":
+			if object.get("content_is_null", false):
+				return {"ops": [["b", 9]], "throws": true, "error": "NullPointerException"}
+			return {"ops": [["b", 9], ["b", wrapi(object.get("content_type_ordinal", 0), -128, 128)], ["s", wrapi(object.get("content_id", 0), -32768, 32768)]], "throws": false, "error": ""}
+		"boolean":
+			return {"ops": [["b", 10], ["bool", object.get("value", false)]], "throws": false, "error": ""}
+		"double":
+			return {"ops": [["b", 11], ["d", object.get("value", 0.0)]], "throws": false, "error": ""}
+		"building", "building_box":
+			return {"ops": [["b", 12], ["i", wrapi(object.get("pos", 0), -2147483648, 2147483648)]], "throws": false, "error": ""}
+		"laccess":
+			return {"ops": [["b", 13], ["s", wrapi(object.get("ordinal", 0), -32768, 32768)]], "throws": false, "error": ""}
+		"byte_array":
+			var bytes: Array = object.get("bytes", [])
+			if bytes.size() > 40000:
+				return {"ops": [], "throws": true, "error": "ArcRuntimeException: Array size too large: " + str(bytes.size())}
+			var values: Array = []
+			for value in bytes:
+				values.append(wrapi(value, -128, 128))
+			return {"ops": [["b", 14], ["i", bytes.size()], ["bytes", values]], "throws": false, "error": ""}
+		"boolean_array":
+			var values: Array = object.get("values", [])
+			if values.size() > 1000:
+				return {"ops": [], "throws": true, "error": "ArcRuntimeException: Array size too large: " + str(values.size())}
+			var ops: Array = [["b", 16], ["i", values.size()]]
+			for value in values:
+				ops.append(["bool", value])
+			return {"ops": ops, "throws": false, "error": ""}
+		"unit", "unit_box":
+			return {"ops": [["b", 17], ["i", wrapi(object.get("id", 0), -2147483648, 2147483648)]], "throws": false, "error": ""}
+		"vec2_array":
+			var vecs: Array = object.get("vecs", [])
+			if vecs.size() > 1000:
+				return {"ops": [], "throws": true, "error": "ArcRuntimeException: Array size too large: " + str(vecs.size())}
+			var ops: Array = [["b", 18], ["s", wrapi(vecs.size(), -32768, 32768)]]
+			for vec in vecs:
+				if vec.get("is_null", false):
+					return {"ops": ops, "throws": true, "error": "NullPointerException"}
+				ops.append(["f", PackedFloat32Array([vec.get("x", 0.0)])[0]])
+				ops.append(["f", PackedFloat32Array([vec.get("y", 0.0)])[0]])
+			return {"ops": ops, "throws": false, "error": ""}
+		"vec2":
+			return {"ops": [["b", 19], ["f", PackedFloat32Array([object.get("x", 0.0)])[0]], ["f", PackedFloat32Array([object.get("y", 0.0)])[0]]], "throws": false, "error": ""}
+		"team":
+			return {"ops": [["b", 20], ["b", wrapi(object.get("id", 0), -128, 128)]], "throws": false, "error": ""}
+		"int_array":
+			var ints: Array = object.get("ints", [])
+			if ints.size() > 1000:
+				return {"ops": [], "throws": true, "error": "ArcRuntimeException: Array size too large: " + str(ints.size())}
+			var ops: Array = [["b", 21]]
+			ops.append_array(source_type_io_write_ints_state(false, ints).get("ops"))
+			return {"ops": ops, "throws": false, "error": ""}
+		"object_array":
+			var objects: Array = object.get("objects", [])
+			if objects.size() > 1000:
+				return {"ops": [], "throws": true, "error": "ArcRuntimeException: Array size too large: " + str(objects.size())}
+			var ops: Array = [["b", 22], ["i", objects.size()]]
+			for element in objects:
+				var inner: Dictionary = source_type_io_write_object_state(element)
+				ops.append_array(inner.get("ops"))
+				if inner.get("throws", false):
+					return {"ops": ops, "throws": true, "error": inner.get("error", "")}
+			return {"ops": ops, "throws": false, "error": ""}
+		"unit_command":
+			return {"ops": [["b", 23], ["s", wrapi(object.get("id", 0), -32768, 32768)]], "throws": false, "error": ""}
+		_:
+			return {"ops": [], "throws": true, "error": "IllegalArgumentException: Unknown object type: " + str(object.get("class_name", ""))}
+
 # TypeIO.readObject delegate family (N2863, C8-42 SLOT-A3, frame F1):
 # five overload delegates to the 5-arg readObject; exact Java arguments
 # pinned as ops, callee result descriptor. Java order, before writeMounts.

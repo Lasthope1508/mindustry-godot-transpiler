@@ -364505,6 +364505,70 @@
         "test_reference_graph_and_actual_c08_json_io_serializer_map_objectives_read"
       ],
       "runtime_proof": "/root/C08JsonIOSerializerMapObjectivesReadProof"
+    },
+    "source_type_io_write_object_state_input.object": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_write_object_state",
+      "godot_symbol": "source_type_io_write_object_state_input.object",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.writeObject(Writes, Object)",
+      "java_expr": "        if(object == null){",
+      "rule": "Frame input for TypeIO.writeObject(Writes, Object): precomputed object descriptor dict (kind naming the Java runtime type plus its fields) the Java body dispatches on",
+      "tests": [
+        "test_c08_type_io_write_object_registration",
+        "test_all_c08_type_io_write_object_input_evidence_is_exact",
+        "test_type_io_write_object_state",
+        "test_reference_graph_and_actual_c08_type_io_write_object"
+      ],
+      "runtime_proof": "/root/C08TypeIOWriteObjectProof"
+    },
+    "source_type_io_write_object_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_write_object_state",
+      "godot_symbol": "source_type_io_write_object_state_result.ops",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.writeObject(Writes, Object)",
+      "java_expr": "        if(object == null){",
+      "rule": "Result of TypeIO.writeObject(Writes, Object): ordered op-list descriptor [[kind, narrowed_value], ...] (kind b/s/i/l/f/d/bool/str/bytes) of the write ops Java performs.",
+      "tests": [
+        "test_c08_type_io_write_object_registration",
+        "test_all_c08_type_io_write_object_input_evidence_is_exact",
+        "test_type_io_write_object_state",
+        "test_reference_graph_and_actual_c08_type_io_write_object"
+      ],
+      "runtime_proof": "/root/C08TypeIOWriteObjectProof"
+    },
+    "source_type_io_write_object_state_result.throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_write_object_state",
+      "godot_symbol": "source_type_io_write_object_state_result.throws",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.writeObject(Writes, Object)",
+      "java_expr": "        if(object == null){",
+      "rule": "Result of TypeIO.writeObject(Writes, Object): true when Java throws (array guard, null element/content, unknown type), with partial ops kept for mid-stream throws.",
+      "tests": [
+        "test_c08_type_io_write_object_registration",
+        "test_all_c08_type_io_write_object_input_evidence_is_exact",
+        "test_type_io_write_object_state",
+        "test_reference_graph_and_actual_c08_type_io_write_object"
+      ],
+      "runtime_proof": "/root/C08TypeIOWriteObjectProof"
+    },
+    "source_type_io_write_object_state_result.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_write_object_state",
+      "godot_symbol": "source_type_io_write_object_state_result.error",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.writeObject(Writes, Object)",
+      "java_expr": "        if(object == null){",
+      "rule": "Result of TypeIO.writeObject(Writes, Object): empty on success, else the Java exception name and message.",
+      "tests": [
+        "test_c08_type_io_write_object_registration",
+        "test_all_c08_type_io_write_object_input_evidence_is_exact",
+        "test_type_io_write_object_state",
+        "test_reference_graph_and_actual_c08_type_io_write_object"
+      ],
+      "runtime_proof": "/root/C08TypeIOWriteObjectProof"
     }
   },
   "version": 1
