@@ -409669,6 +409669,212 @@
       },
       "runtime_proof": "/root/C08NetSendExceptProof",
       "rule": "Source-backed Net.sendExcept(NetConnection,Object,boolean) state."
+    },
+    "source_net_handle_client_received_state_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_handle_client_received_state",
+      "source_slice": "N2898",
+      "keys": {
+        "packet": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Net.java",
+          "java_expr": "        if(!object.allow(false)){",
+          "rule": "Packet descriptor: allow/kind/id/type/incremental/data/priority/packet_class callee results.",
+          "used_by": [
+            "SourceNetState.source_net_handle_client_received_state"
+          ]
+        },
+        "client_loaded": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Net.java",
+          "java_expr": "            if(clientLoaded || p == Packet.priorityHigh){",
+          "rule": "Client loaded flag for the priority gate.",
+          "used_by": [
+            "SourceNetState.source_net_handle_client_received_state"
+          ]
+        },
+        "streams": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Net.java",
+          "java_expr": "            StreamBuilder builder = streams.get(c.id);",
+          "rule": "Stream builder descriptors by id; callee body not ported.",
+          "used_by": [
+            "SourceNetState.source_net_handle_client_received_state"
+          ]
+        },
+        "client_listeners": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Net.java",
+          "java_expr": "            var listeners = clientListeners.get(StreamBegin.class);",
+          "rule": "Listener presence by packet class token.",
+          "used_by": [
+            "SourceNetState.source_net_handle_client_received_state"
+          ]
+        },
+        "packet_queue": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Net.java",
+          "java_expr": "                packetQueue.add(object);",
+          "rule": "Queued packet descriptors.",
+          "used_by": [
+            "SourceNetState.source_net_handle_client_received_state"
+          ]
+        },
+        "current_stream": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Net.java",
+          "java_expr": "            streams.put(b.id, currentStream = new StreamBuilder(b, ((Streamable)Net.newPacket(b.type)).incremental()));",
+          "rule": "Current stream builder descriptor or null.",
+          "used_by": [
+            "SourceNetState.source_net_handle_client_received_state"
+          ]
+        },
+        "loadfrag_showing": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Net.java",
+          "java_expr": "            if(ui.loadfrag.showingProgress()){",
+          "rule": "Load fragment progress visibility callee result.",
+          "used_by": [
+            "SourceNetState.source_net_handle_client_received_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetHandleClientReceivedProof",
+      "rule": "Source-backed Net.handleClientReceived(Packet) state."
+    },
+    "source_net_handle_client_received_state_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_handle_client_received_state",
+      "source_slice": "N2898",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Net.java",
+          "java_expr": "        object.handled();",
+          "rule": "Dispatch ops in Java order.",
+          "used_by": [
+            "SourceNetState.source_net_handle_client_received_state"
+          ]
+        },
+        "streams": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Net.java",
+          "java_expr": "                streams.remove(builder.id);",
+          "rule": "Stream builders after the call.",
+          "used_by": [
+            "SourceNetState.source_net_handle_client_received_state"
+          ]
+        },
+        "current_stream": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Net.java",
+          "java_expr": "                    currentStream = null;",
+          "rule": "Current stream after the call; incremental finish keeps it.",
+          "used_by": [
+            "SourceNetState.source_net_handle_client_received_state"
+          ]
+        },
+        "packet_queue": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Net.java",
+          "java_expr": "                packetQueue.add(object);",
+          "rule": "Queue after the call.",
+          "used_by": [
+            "SourceNetState.source_net_handle_client_received_state"
+          ]
+        },
+        "thrown": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Net.java",
+          "java_expr": "                throw new RuntimeException(\"Received stream chunk without a StreamBegin beforehand!\");",
+          "rule": "Thrown descriptor or empty.",
+          "used_by": [
+            "SourceNetState.source_net_handle_client_received_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetHandleClientReceivedProof",
+      "rule": "Source-backed Net.handleClientReceived(Packet) state."
+    },
+    "source_net_handle_server_received_state_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_handle_server_received_state",
+      "source_slice": "N2898",
+      "keys": {
+        "connection": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Net.java",
+          "java_expr": "            if(connection.hasConnected || object.getPriority() == Packet.priorityHigh){",
+          "rule": "Connection descriptor with has_connected flag.",
+          "used_by": [
+            "SourceNetState.source_net_handle_server_received_state"
+          ]
+        },
+        "packet": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Net.java",
+          "java_expr": "        if(!object.allow(true)){",
+          "rule": "Packet descriptor: allow/priority/packet_class/error callee results.",
+          "used_by": [
+            "SourceNetState.source_net_handle_server_received_state"
+          ]
+        },
+        "server_listeners": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Net.java",
+          "java_expr": "                if(serverListeners.get(object.getClass()) != null){",
+          "rule": "Listener presence by packet class token.",
+          "used_by": [
+            "SourceNetState.source_net_handle_server_received_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetHandleServerReceivedProof",
+      "rule": "Source-backed Net.handleServerReceived(NetConnection,Packet) state."
+    },
+    "source_net_handle_server_received_state_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_handle_server_received_state",
+      "source_slice": "N2898",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Net.java",
+          "java_expr": "                object.handled();",
+          "rule": "Dispatch or debug ops in Java order.",
+          "used_by": [
+            "SourceNetState.source_net_handle_server_received_state"
+          ]
+        },
+        "thrown": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Net.java",
+          "java_expr": "                throw e;",
+          "rule": "Rethrown runtime descriptor or empty.",
+          "used_by": [
+            "SourceNetState.source_net_handle_server_received_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetHandleServerReceivedProof",
+      "rule": "Source-backed Net.handleServerReceived(NetConnection,Packet) state."
     }
   },
   "version": 1

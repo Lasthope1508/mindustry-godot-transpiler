@@ -164051,6 +164051,101 @@
       ],
       "runtime_proof": "/root/C08NetSendExceptProof",
       "rule": "Source-backed Net.sendExcept(NetConnection,Object,boolean) state."
+    },
+    "SourceNetState.source_net_handle_client_received_state": {
+      "status": "active",
+      "source_slice": "N2898",
+      "java_source": "core/src/mindustry/net/Net.java",
+      "source_method": "Net.handleClientReceived(Packet)",
+      "params": [
+        {
+          "name": "packet",
+          "type": "Dictionary",
+          "schema": "source_net_handle_client_received_state_input.packet"
+        },
+        {
+          "name": "client_loaded",
+          "type": "bool",
+          "schema": "source_net_handle_client_received_state_input.client_loaded"
+        },
+        {
+          "name": "streams",
+          "type": "Dictionary",
+          "schema": "source_net_handle_client_received_state_input.streams"
+        },
+        {
+          "name": "client_listeners",
+          "type": "Dictionary",
+          "schema": "source_net_handle_client_received_state_input.client_listeners"
+        },
+        {
+          "name": "packet_queue",
+          "type": "Array",
+          "schema": "source_net_handle_client_received_state_input.packet_queue"
+        },
+        {
+          "name": "current_stream",
+          "type": "Variant",
+          "schema": "source_net_handle_client_received_state_input.current_stream"
+        },
+        {
+          "name": "loadfrag_showing",
+          "type": "bool",
+          "schema": "source_net_handle_client_received_state_input.loadfrag_showing"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "streams",
+        "current_stream",
+        "packet_queue",
+        "thrown"
+      ],
+      "tests": [
+        "test_c08_net_handle_client_received_registration",
+        "test_all_c08_net_handle_client_received_input_evidence_is_exact",
+        "test_handle_client_received_state",
+        "test_reference_graph_and_actual_c08_net_handle_client_received"
+      ],
+      "runtime_proof": "/root/C08NetHandleClientReceivedProof",
+      "rule": "Source-backed Net.handleClientReceived(Packet) state."
+    },
+    "SourceNetState.source_net_handle_server_received_state": {
+      "status": "active",
+      "source_slice": "N2898",
+      "java_source": "core/src/mindustry/net/Net.java",
+      "source_method": "Net.handleServerReceived(NetConnection,Packet)",
+      "params": [
+        {
+          "name": "connection",
+          "type": "Dictionary",
+          "schema": "source_net_handle_server_received_state_input.connection"
+        },
+        {
+          "name": "packet",
+          "type": "Dictionary",
+          "schema": "source_net_handle_server_received_state_input.packet"
+        },
+        {
+          "name": "server_listeners",
+          "type": "Dictionary",
+          "schema": "source_net_handle_server_received_state_input.server_listeners"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "thrown"
+      ],
+      "tests": [
+        "test_c08_net_handle_server_received_registration",
+        "test_all_c08_net_handle_server_received_input_evidence_is_exact",
+        "test_handle_server_received_state",
+        "test_reference_graph_and_actual_c08_net_handle_server_received"
+      ],
+      "runtime_proof": "/root/C08NetHandleServerReceivedProof",
+      "rule": "Source-backed Net.handleServerReceived(NetConnection,Packet) state."
     }
   },
   "policy": {

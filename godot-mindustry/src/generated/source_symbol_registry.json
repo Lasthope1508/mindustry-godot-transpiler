@@ -372281,6 +372281,278 @@
         "test_reference_graph_and_actual_c08_net_send_except"
       ],
       "runtime_proof": "/root/C08NetSendExceptProof"
+    },
+    "source_net_handle_client_received_state_input.packet": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_handle_client_received_state",
+      "godot_symbol": "source_net_handle_client_received_state_input.packet",
+      "java_source": "core/src/mindustry/net/Net.java",
+      "java_method": "Net.handleClientReceived(Packet)",
+      "java_expr": "        if(!object.allow(false)){",
+      "rule": "Packet descriptor: allow/kind/id/type/incremental/data/priority/packet_class callee results.",
+      "tests": [
+        "test_c08_net_handle_client_received_registration",
+        "test_all_c08_net_handle_client_received_input_evidence_is_exact",
+        "test_handle_client_received_state",
+        "test_reference_graph_and_actual_c08_net_handle_client_received"
+      ],
+      "runtime_proof": "/root/C08NetHandleClientReceivedProof"
+    },
+    "source_net_handle_client_received_state_input.client_loaded": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_handle_client_received_state",
+      "godot_symbol": "source_net_handle_client_received_state_input.client_loaded",
+      "java_source": "core/src/mindustry/net/Net.java",
+      "java_method": "Net.handleClientReceived(Packet)",
+      "java_expr": "            if(clientLoaded || p == Packet.priorityHigh){",
+      "rule": "Client loaded flag for the priority gate.",
+      "tests": [
+        "test_c08_net_handle_client_received_registration",
+        "test_all_c08_net_handle_client_received_input_evidence_is_exact",
+        "test_handle_client_received_state",
+        "test_reference_graph_and_actual_c08_net_handle_client_received"
+      ],
+      "runtime_proof": "/root/C08NetHandleClientReceivedProof"
+    },
+    "source_net_handle_client_received_state_input.streams": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_handle_client_received_state",
+      "godot_symbol": "source_net_handle_client_received_state_input.streams",
+      "java_source": "core/src/mindustry/net/Net.java",
+      "java_method": "Net.handleClientReceived(Packet)",
+      "java_expr": "            StreamBuilder builder = streams.get(c.id);",
+      "rule": "Stream builder descriptors by id; callee body not ported.",
+      "tests": [
+        "test_c08_net_handle_client_received_registration",
+        "test_all_c08_net_handle_client_received_input_evidence_is_exact",
+        "test_handle_client_received_state",
+        "test_reference_graph_and_actual_c08_net_handle_client_received"
+      ],
+      "runtime_proof": "/root/C08NetHandleClientReceivedProof"
+    },
+    "source_net_handle_client_received_state_input.client_listeners": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_handle_client_received_state",
+      "godot_symbol": "source_net_handle_client_received_state_input.client_listeners",
+      "java_source": "core/src/mindustry/net/Net.java",
+      "java_method": "Net.handleClientReceived(Packet)",
+      "java_expr": "            var listeners = clientListeners.get(StreamBegin.class);",
+      "rule": "Listener presence by packet class token.",
+      "tests": [
+        "test_c08_net_handle_client_received_registration",
+        "test_all_c08_net_handle_client_received_input_evidence_is_exact",
+        "test_handle_client_received_state",
+        "test_reference_graph_and_actual_c08_net_handle_client_received"
+      ],
+      "runtime_proof": "/root/C08NetHandleClientReceivedProof"
+    },
+    "source_net_handle_client_received_state_input.packet_queue": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_handle_client_received_state",
+      "godot_symbol": "source_net_handle_client_received_state_input.packet_queue",
+      "java_source": "core/src/mindustry/net/Net.java",
+      "java_method": "Net.handleClientReceived(Packet)",
+      "java_expr": "                packetQueue.add(object);",
+      "rule": "Queued packet descriptors.",
+      "tests": [
+        "test_c08_net_handle_client_received_registration",
+        "test_all_c08_net_handle_client_received_input_evidence_is_exact",
+        "test_handle_client_received_state",
+        "test_reference_graph_and_actual_c08_net_handle_client_received"
+      ],
+      "runtime_proof": "/root/C08NetHandleClientReceivedProof"
+    },
+    "source_net_handle_client_received_state_input.current_stream": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_handle_client_received_state",
+      "godot_symbol": "source_net_handle_client_received_state_input.current_stream",
+      "java_source": "core/src/mindustry/net/Net.java",
+      "java_method": "Net.handleClientReceived(Packet)",
+      "java_expr": "            streams.put(b.id, currentStream = new StreamBuilder(b, ((Streamable)Net.newPacket(b.type)).incremental()));",
+      "rule": "Current stream builder descriptor or null.",
+      "tests": [
+        "test_c08_net_handle_client_received_registration",
+        "test_all_c08_net_handle_client_received_input_evidence_is_exact",
+        "test_handle_client_received_state",
+        "test_reference_graph_and_actual_c08_net_handle_client_received"
+      ],
+      "runtime_proof": "/root/C08NetHandleClientReceivedProof"
+    },
+    "source_net_handle_client_received_state_input.loadfrag_showing": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_handle_client_received_state",
+      "godot_symbol": "source_net_handle_client_received_state_input.loadfrag_showing",
+      "java_source": "core/src/mindustry/net/Net.java",
+      "java_method": "Net.handleClientReceived(Packet)",
+      "java_expr": "            if(ui.loadfrag.showingProgress()){",
+      "rule": "Load fragment progress visibility callee result.",
+      "tests": [
+        "test_c08_net_handle_client_received_registration",
+        "test_all_c08_net_handle_client_received_input_evidence_is_exact",
+        "test_handle_client_received_state",
+        "test_reference_graph_and_actual_c08_net_handle_client_received"
+      ],
+      "runtime_proof": "/root/C08NetHandleClientReceivedProof"
+    },
+    "source_net_handle_client_received_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_handle_client_received_state",
+      "godot_symbol": "source_net_handle_client_received_state_result.ops",
+      "java_source": "core/src/mindustry/net/Net.java",
+      "java_method": "Net.handleClientReceived(Packet)",
+      "java_expr": "        object.handled();",
+      "rule": "Dispatch ops in Java order.",
+      "tests": [
+        "test_c08_net_handle_client_received_registration",
+        "test_all_c08_net_handle_client_received_input_evidence_is_exact",
+        "test_handle_client_received_state",
+        "test_reference_graph_and_actual_c08_net_handle_client_received"
+      ],
+      "runtime_proof": "/root/C08NetHandleClientReceivedProof"
+    },
+    "source_net_handle_client_received_state_result.streams": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_handle_client_received_state",
+      "godot_symbol": "source_net_handle_client_received_state_result.streams",
+      "java_source": "core/src/mindustry/net/Net.java",
+      "java_method": "Net.handleClientReceived(Packet)",
+      "java_expr": "                streams.remove(builder.id);",
+      "rule": "Stream builders after the call.",
+      "tests": [
+        "test_c08_net_handle_client_received_registration",
+        "test_all_c08_net_handle_client_received_input_evidence_is_exact",
+        "test_handle_client_received_state",
+        "test_reference_graph_and_actual_c08_net_handle_client_received"
+      ],
+      "runtime_proof": "/root/C08NetHandleClientReceivedProof"
+    },
+    "source_net_handle_client_received_state_result.current_stream": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_handle_client_received_state",
+      "godot_symbol": "source_net_handle_client_received_state_result.current_stream",
+      "java_source": "core/src/mindustry/net/Net.java",
+      "java_method": "Net.handleClientReceived(Packet)",
+      "java_expr": "                    currentStream = null;",
+      "rule": "Current stream after the call; incremental finish keeps it.",
+      "tests": [
+        "test_c08_net_handle_client_received_registration",
+        "test_all_c08_net_handle_client_received_input_evidence_is_exact",
+        "test_handle_client_received_state",
+        "test_reference_graph_and_actual_c08_net_handle_client_received"
+      ],
+      "runtime_proof": "/root/C08NetHandleClientReceivedProof"
+    },
+    "source_net_handle_client_received_state_result.packet_queue": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_handle_client_received_state",
+      "godot_symbol": "source_net_handle_client_received_state_result.packet_queue",
+      "java_source": "core/src/mindustry/net/Net.java",
+      "java_method": "Net.handleClientReceived(Packet)",
+      "java_expr": "                packetQueue.add(object);",
+      "rule": "Queue after the call.",
+      "tests": [
+        "test_c08_net_handle_client_received_registration",
+        "test_all_c08_net_handle_client_received_input_evidence_is_exact",
+        "test_handle_client_received_state",
+        "test_reference_graph_and_actual_c08_net_handle_client_received"
+      ],
+      "runtime_proof": "/root/C08NetHandleClientReceivedProof"
+    },
+    "source_net_handle_client_received_state_result.thrown": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_handle_client_received_state",
+      "godot_symbol": "source_net_handle_client_received_state_result.thrown",
+      "java_source": "core/src/mindustry/net/Net.java",
+      "java_method": "Net.handleClientReceived(Packet)",
+      "java_expr": "                throw new RuntimeException(\"Received stream chunk without a StreamBegin beforehand!\");",
+      "rule": "Thrown descriptor or empty.",
+      "tests": [
+        "test_c08_net_handle_client_received_registration",
+        "test_all_c08_net_handle_client_received_input_evidence_is_exact",
+        "test_handle_client_received_state",
+        "test_reference_graph_and_actual_c08_net_handle_client_received"
+      ],
+      "runtime_proof": "/root/C08NetHandleClientReceivedProof"
+    },
+    "source_net_handle_server_received_state_input.connection": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_handle_server_received_state",
+      "godot_symbol": "source_net_handle_server_received_state_input.connection",
+      "java_source": "core/src/mindustry/net/Net.java",
+      "java_method": "Net.handleServerReceived(NetConnection,Packet)",
+      "java_expr": "            if(connection.hasConnected || object.getPriority() == Packet.priorityHigh){",
+      "rule": "Connection descriptor with has_connected flag.",
+      "tests": [
+        "test_c08_net_handle_server_received_registration",
+        "test_all_c08_net_handle_server_received_input_evidence_is_exact",
+        "test_handle_server_received_state",
+        "test_reference_graph_and_actual_c08_net_handle_server_received"
+      ],
+      "runtime_proof": "/root/C08NetHandleServerReceivedProof"
+    },
+    "source_net_handle_server_received_state_input.packet": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_handle_server_received_state",
+      "godot_symbol": "source_net_handle_server_received_state_input.packet",
+      "java_source": "core/src/mindustry/net/Net.java",
+      "java_method": "Net.handleServerReceived(NetConnection,Packet)",
+      "java_expr": "        if(!object.allow(true)){",
+      "rule": "Packet descriptor: allow/priority/packet_class/error callee results.",
+      "tests": [
+        "test_c08_net_handle_server_received_registration",
+        "test_all_c08_net_handle_server_received_input_evidence_is_exact",
+        "test_handle_server_received_state",
+        "test_reference_graph_and_actual_c08_net_handle_server_received"
+      ],
+      "runtime_proof": "/root/C08NetHandleServerReceivedProof"
+    },
+    "source_net_handle_server_received_state_input.server_listeners": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_handle_server_received_state",
+      "godot_symbol": "source_net_handle_server_received_state_input.server_listeners",
+      "java_source": "core/src/mindustry/net/Net.java",
+      "java_method": "Net.handleServerReceived(NetConnection,Packet)",
+      "java_expr": "                if(serverListeners.get(object.getClass()) != null){",
+      "rule": "Listener presence by packet class token.",
+      "tests": [
+        "test_c08_net_handle_server_received_registration",
+        "test_all_c08_net_handle_server_received_input_evidence_is_exact",
+        "test_handle_server_received_state",
+        "test_reference_graph_and_actual_c08_net_handle_server_received"
+      ],
+      "runtime_proof": "/root/C08NetHandleServerReceivedProof"
+    },
+    "source_net_handle_server_received_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_handle_server_received_state",
+      "godot_symbol": "source_net_handle_server_received_state_result.ops",
+      "java_source": "core/src/mindustry/net/Net.java",
+      "java_method": "Net.handleServerReceived(NetConnection,Packet)",
+      "java_expr": "                object.handled();",
+      "rule": "Dispatch or debug ops in Java order.",
+      "tests": [
+        "test_c08_net_handle_server_received_registration",
+        "test_all_c08_net_handle_server_received_input_evidence_is_exact",
+        "test_handle_server_received_state",
+        "test_reference_graph_and_actual_c08_net_handle_server_received"
+      ],
+      "runtime_proof": "/root/C08NetHandleServerReceivedProof"
+    },
+    "source_net_handle_server_received_state_result.thrown": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_handle_server_received_state",
+      "godot_symbol": "source_net_handle_server_received_state_result.thrown",
+      "java_source": "core/src/mindustry/net/Net.java",
+      "java_method": "Net.handleServerReceived(NetConnection,Packet)",
+      "java_expr": "                throw e;",
+      "rule": "Rethrown runtime descriptor or empty.",
+      "tests": [
+        "test_c08_net_handle_server_received_registration",
+        "test_all_c08_net_handle_server_received_input_evidence_is_exact",
+        "test_handle_server_received_state",
+        "test_reference_graph_and_actual_c08_net_handle_server_received"
+      ],
+      "runtime_proof": "/root/C08NetHandleServerReceivedProof"
     }
   },
   "version": 1

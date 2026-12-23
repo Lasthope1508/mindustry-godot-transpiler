@@ -3011,6 +3011,80 @@ static func source_net_handle_server_state(server_listeners: Dictionary, type: S
 	result[type] = listener
 	return {"server_listeners": result}
 
+# Net.handleClientReceived(Packet) (N2898, Net.java:284-335):
+# event descriptor; packet/builder descriptors carry callee
+# results, ops record dispatch order. Priority high is 2,
+# low is 0. Recursion on a finished non-incremental stream
+# clears the current stream only after the nested call.
+static func source_net_handle_client_received_state(packet: Dictionary, client_loaded: bool, streams: Dictionary, client_listeners: Dictionary, packet_queue: Array, current_stream: Variant, loadfrag_showing: bool) -> Dictionary:
+	var ops: Array = []
+	var next_streams: Dictionary = streams.duplicate()
+	var next_queue: Array = packet_queue.duplicate()
+	var next_current: Variant = current_stream
+	if packet.get("allow") != true:
+		return {"ops": ops, "streams": next_streams, "current_stream": next_current, "packet_queue": next_queue, "thrown": ""}
+	ops.append(["handled", packet])
+	var kind: String = str(packet.get("kind", "packet"))
+	if kind == "stream_begin":
+		var builder: Dictionary = {"id": packet.get("id"), "incremental": packet.get("incremental") == true, "incremental_stream": packet.get("incremental_stream"), "done": false, "progress": 0.0, "built_packet": null}
+		next_streams[packet.get("id")] = builder
+		next_current = builder
+		ops.append(["stream_begin", packet.get("id"), packet.get("type"), builder.get("incremental"), builder.get("incremental_stream")])
+		if client_listeners.has("StreamBegin"):
+			ops.append(["listener", "StreamBegin", packet])
+	elif kind == "stream_chunk":
+		var builder: Variant = next_streams.get(packet.get("id"))
+		if builder == null:
+			return {"ops": ops, "streams": next_streams, "current_stream": next_current, "packet_queue": next_queue, "thrown": "RuntimeException: Received stream chunk without a StreamBegin beforehand!"}
+		ops.append(["builder_add", packet.get("id"), packet.get("data")])
+		if loadfrag_showing:
+			ops.append(["loadfrag_progress", builder.get("progress")])
+			ops.append(["loadfrag_snap"])
+		ops.append(["reset_timeout"])
+		if builder.get("done") == true:
+			next_streams.erase(builder.get("id"))
+			if builder.get("incremental") != true:
+				var nested: Dictionary = source_net_handle_client_received_state(builder.get("built_packet"), client_loaded, next_streams, client_listeners, next_queue, next_current, loadfrag_showing)
+				ops.append_array(nested.get("ops"))
+				next_streams = nested.get("streams")
+				next_queue = nested.get("packet_queue")
+				next_current = null
+				return {"ops": ops, "streams": next_streams, "current_stream": next_current, "packet_queue": next_queue, "thrown": nested.get("thrown")}
+			ops.append(["incremental_finish", packet.get("id")])
+	else:
+		var priority: int = int(packet.get("priority", 1))
+		if client_loaded or priority == 2:
+			if client_listeners.has(packet.get("packet_class")):
+				ops.append(["listener", packet.get("packet_class"), packet])
+			else:
+				ops.append(["handle_client", packet])
+		elif priority != 0:
+			next_queue.append(packet)
+			ops.append(["queue", packet])
+	return {"ops": ops, "streams": next_streams, "current_stream": next_current, "packet_queue": next_queue, "thrown": ""}
+
+# Net.handleServerReceived(NetConnection,Packet) (N2898,
+# Net.java:340-368): unconnected normal-priority packets drop
+# before handled; validation errors, direct or wrapped, are
+# swallowed with a debug op, other runtime errors rethrow.
+static func source_net_handle_server_received_state(connection: Dictionary, packet: Dictionary, server_listeners: Dictionary) -> Dictionary:
+	var ops: Array = []
+	if packet.get("allow") != true:
+		return {"ops": ops, "thrown": ""}
+	if connection.get("has_connected") == true or int(packet.get("priority", 1)) == 2:
+		ops.append(["handled", packet])
+		var error: Variant = packet.get("error")
+		if error != null:
+			if error.get("kind") == "validate" or (error.get("kind") == "runtime" and error.get("cause_validate") == true):
+				ops.append(["debug", error.get("player"), error.get("message")])
+			else:
+				return {"ops": ops, "thrown": "RuntimeException"}
+		elif server_listeners.has(packet.get("packet_class")):
+			ops.append(["listener", packet.get("packet_class"), connection, packet])
+		else:
+			ops.append(["handle_server", connection, packet])
+	return {"ops": ops, "thrown": ""}
+
 # ArcNetProvider.setConnectFilter(ServerConnectFilter) (ArcNetProvider.java):
 # public void setConnectFilter(Server.ServerConnectFilter connectFilter){
 # server.setConnectFilter(connectFilter);
