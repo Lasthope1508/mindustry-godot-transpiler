@@ -374889,6 +374889,406 @@
         "test_reference_graph_and_actual_c08_network_io_write_string_maxlen"
       ],
       "runtime_proof": "/root/C08NetworkIoWriteStringMaxlenProof"
+    },
+    "source_arc_net_provider_connect_client_state_input.ip": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_arc_net_provider_connect_client_state",
+      "godot_symbol": "source_arc_net_provider_connect_client_state_input.ip",
+      "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+      "java_method": "ArcNetProvider.connectClient(String,int,Runnable)",
+      "java_expr": "    public void connectClient(String ip, int port, Runnable success){",
+      "rule": "Target ip.",
+      "tests": [
+        "test_c08_arc_net_provider_connect_client_registration",
+        "test_all_c08_arc_net_provider_connect_client_input_evidence_is_exact",
+        "test_arc_net_provider_connect_client_state",
+        "test_reference_graph_and_actual_c08_arc_net_provider_connect_client"
+      ],
+      "runtime_proof": "/root/C08ArcNetProviderConnectClientProof"
+    },
+    "source_arc_net_provider_connect_client_state_input.port": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_arc_net_provider_connect_client_state",
+      "godot_symbol": "source_arc_net_provider_connect_client_state_input.port",
+      "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+      "java_method": "ArcNetProvider.connectClient(String,int,Runnable)",
+      "java_expr": "                client.connect(5000, ip, port, port);",
+      "rule": "Target port used for both TCP and UDP legs.",
+      "tests": [
+        "test_c08_arc_net_provider_connect_client_registration",
+        "test_all_c08_arc_net_provider_connect_client_input_evidence_is_exact",
+        "test_arc_net_provider_connect_client_state",
+        "test_reference_graph_and_actual_c08_arc_net_provider_connect_client"
+      ],
+      "runtime_proof": "/root/C08ArcNetProviderConnectClientProof"
+    },
+    "source_arc_net_provider_connect_client_state_input.success": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_arc_net_provider_connect_client_state",
+      "godot_symbol": "source_arc_net_provider_connect_client_state_input.success",
+      "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+      "java_method": "ArcNetProvider.connectClient(String,int,Runnable)",
+      "java_expr": "                success.run();",
+      "rule": "Success callback token, run only after connect returns.",
+      "tests": [
+        "test_c08_arc_net_provider_connect_client_registration",
+        "test_all_c08_arc_net_provider_connect_client_input_evidence_is_exact",
+        "test_arc_net_provider_connect_client_state",
+        "test_reference_graph_and_actual_c08_arc_net_provider_connect_client"
+      ],
+      "runtime_proof": "/root/C08ArcNetProviderConnectClientProof"
+    },
+    "source_arc_net_provider_connect_client_state_input.throw_at": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_arc_net_provider_connect_client_state",
+      "godot_symbol": "source_arc_net_provider_connect_client_state_input.throw_at",
+      "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+      "java_method": "ArcNetProvider.connectClient(String,int,Runnable)",
+      "java_expr": "                client.stop();",
+      "rule": "Outer try failure stage descriptor: stop, connect, success, or empty.",
+      "tests": [
+        "test_c08_arc_net_provider_connect_client_registration",
+        "test_all_c08_arc_net_provider_connect_client_input_evidence_is_exact",
+        "test_arc_net_provider_connect_client_state",
+        "test_reference_graph_and_actual_c08_arc_net_provider_connect_client"
+      ],
+      "runtime_proof": "/root/C08ArcNetProviderConnectClientProof"
+    },
+    "source_arc_net_provider_connect_client_state_input.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_arc_net_provider_connect_client_state",
+      "godot_symbol": "source_arc_net_provider_connect_client_state_input.error",
+      "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+      "java_method": "ArcNetProvider.connectClient(String,int,Runnable)",
+      "java_expr": "                    net.handleException(e);",
+      "rule": "Outer exception descriptor or null.",
+      "tests": [
+        "test_c08_arc_net_provider_connect_client_registration",
+        "test_all_c08_arc_net_provider_connect_client_input_evidence_is_exact",
+        "test_arc_net_provider_connect_client_state",
+        "test_reference_graph_and_actual_c08_arc_net_provider_connect_client"
+      ],
+      "runtime_proof": "/root/C08ArcNetProviderConnectClientProof"
+    },
+    "source_arc_net_provider_connect_client_state_input.is_connecting": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_arc_net_provider_connect_client_state",
+      "godot_symbol": "source_arc_net_provider_connect_client_state_input.is_connecting",
+      "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+      "java_method": "ArcNetProvider.connectClient(String,int,Runnable)",
+      "java_expr": "                if(netClient.isConnecting()){",
+      "rule": "netClient.isConnecting() callee result gating handleException.",
+      "tests": [
+        "test_c08_arc_net_provider_connect_client_registration",
+        "test_all_c08_arc_net_provider_connect_client_input_evidence_is_exact",
+        "test_arc_net_provider_connect_client_state",
+        "test_reference_graph_and_actual_c08_arc_net_provider_connect_client"
+      ],
+      "runtime_proof": "/root/C08ArcNetProviderConnectClientProof"
+    },
+    "source_arc_net_provider_connect_client_state_input.run_error": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_arc_net_provider_connect_client_state",
+      "godot_symbol": "source_arc_net_provider_connect_client_state_input.run_error",
+      "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+      "java_method": "ArcNetProvider.connectClient(String,int,Runnable)",
+      "java_expr": "                        if(!(e instanceof ClosedSelectorException)) net.handleException(e);",
+      "rule": "Run leg exception descriptor; ClosedSelectorException is swallowed.",
+      "tests": [
+        "test_c08_arc_net_provider_connect_client_registration",
+        "test_all_c08_arc_net_provider_connect_client_input_evidence_is_exact",
+        "test_arc_net_provider_connect_client_state",
+        "test_reference_graph_and_actual_c08_arc_net_provider_connect_client"
+      ],
+      "runtime_proof": "/root/C08ArcNetProviderConnectClientProof"
+    },
+    "source_arc_net_provider_connect_client_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_arc_net_provider_connect_client_state",
+      "godot_symbol": "source_arc_net_provider_connect_client_state_result.ops",
+      "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+      "java_method": "ArcNetProvider.connectClient(String,int,Runnable)",
+      "java_expr": "        Threads.daemon(() -> {",
+      "rule": "Reset, daemon, stop, run-thread spawn, connect, success and handling in Java order.",
+      "tests": [
+        "test_c08_arc_net_provider_connect_client_registration",
+        "test_all_c08_arc_net_provider_connect_client_input_evidence_is_exact",
+        "test_arc_net_provider_connect_client_state",
+        "test_reference_graph_and_actual_c08_arc_net_provider_connect_client"
+      ],
+      "runtime_proof": "/root/C08ArcNetProviderConnectClientProof"
+    },
+    "source_arc_net_provider_connect_client_state_result.run_ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_arc_net_provider_connect_client_state",
+      "godot_symbol": "source_arc_net_provider_connect_client_state_result.run_ops",
+      "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+      "java_method": "ArcNetProvider.connectClient(String,int,Runnable)",
+      "java_expr": "                        client.run();",
+      "rule": "Concurrent run leg ops; empty when stop fails before spawn.",
+      "tests": [
+        "test_c08_arc_net_provider_connect_client_registration",
+        "test_all_c08_arc_net_provider_connect_client_input_evidence_is_exact",
+        "test_arc_net_provider_connect_client_state",
+        "test_reference_graph_and_actual_c08_arc_net_provider_connect_client"
+      ],
+      "runtime_proof": "/root/C08ArcNetProviderConnectClientProof"
+    },
+    "source_arc_net_provider_connect_client_state_result.success_ran": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_arc_net_provider_connect_client_state",
+      "godot_symbol": "source_arc_net_provider_connect_client_state_result.success_ran",
+      "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+      "java_method": "ArcNetProvider.connectClient(String,int,Runnable)",
+      "java_expr": "                success.run();",
+      "rule": "Whether the success callback was reached.",
+      "tests": [
+        "test_c08_arc_net_provider_connect_client_registration",
+        "test_all_c08_arc_net_provider_connect_client_input_evidence_is_exact",
+        "test_arc_net_provider_connect_client_state",
+        "test_reference_graph_and_actual_c08_arc_net_provider_connect_client"
+      ],
+      "runtime_proof": "/root/C08ArcNetProviderConnectClientProof"
+    },
+    "source_arc_net_provider_connect_client_state_result.handled": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_arc_net_provider_connect_client_state",
+      "godot_symbol": "source_arc_net_provider_connect_client_state_result.handled",
+      "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+      "java_method": "ArcNetProvider.connectClient(String,int,Runnable)",
+      "java_expr": "                if(netClient.isConnecting()){",
+      "rule": "Whether the outer exception went to handleException.",
+      "tests": [
+        "test_c08_arc_net_provider_connect_client_registration",
+        "test_all_c08_arc_net_provider_connect_client_input_evidence_is_exact",
+        "test_arc_net_provider_connect_client_state",
+        "test_reference_graph_and_actual_c08_arc_net_provider_connect_client"
+      ],
+      "runtime_proof": "/root/C08ArcNetProviderConnectClientProof"
+    },
+    "source_arc_net_provider_connect_client_state_result.run_handled": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_arc_net_provider_connect_client_state",
+      "godot_symbol": "source_arc_net_provider_connect_client_state_result.run_handled",
+      "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+      "java_method": "ArcNetProvider.connectClient(String,int,Runnable)",
+      "java_expr": "                        if(!(e instanceof ClosedSelectorException)) net.handleException(e);",
+      "rule": "Whether the run leg exception went to handleException.",
+      "tests": [
+        "test_c08_arc_net_provider_connect_client_registration",
+        "test_all_c08_arc_net_provider_connect_client_input_evidence_is_exact",
+        "test_arc_net_provider_connect_client_state",
+        "test_reference_graph_and_actual_c08_arc_net_provider_connect_client"
+      ],
+      "runtime_proof": "/root/C08ArcNetProviderConnectClientProof"
+    },
+    "source_arc_net_provider_connect_client_state_result.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_arc_net_provider_connect_client_state",
+      "godot_symbol": "source_arc_net_provider_connect_client_state_result.error",
+      "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+      "java_method": "ArcNetProvider.connectClient(String,int,Runnable)",
+      "java_expr": "                    net.handleException(e);",
+      "rule": "Outer exception descriptor or null; never propagates.",
+      "tests": [
+        "test_c08_arc_net_provider_connect_client_registration",
+        "test_all_c08_arc_net_provider_connect_client_input_evidence_is_exact",
+        "test_arc_net_provider_connect_client_state",
+        "test_reference_graph_and_actual_c08_arc_net_provider_connect_client"
+      ],
+      "runtime_proof": "/root/C08ArcNetProviderConnectClientProof"
+    },
+    "source_arc_net_provider_discover_servers_state_input.callback": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_arc_net_provider_discover_servers_state",
+      "godot_symbol": "source_arc_net_provider_discover_servers_state_input.callback",
+      "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+      "java_method": "ArcNetProvider.discoverServers(Cons<Host>,Runnable)",
+      "java_expr": "                    Core.app.post(() -> callback.get(host));",
+      "rule": "Host callback token, posted before the address is recorded.",
+      "tests": [
+        "test_c08_arc_net_provider_discover_servers_registration",
+        "test_all_c08_arc_net_provider_discover_servers_input_evidence_is_exact",
+        "test_arc_net_provider_discover_servers_state",
+        "test_reference_graph_and_actual_c08_arc_net_provider_discover_servers"
+      ],
+      "runtime_proof": "/root/C08ArcNetProviderDiscoverServersProof"
+    },
+    "source_arc_net_provider_discover_servers_state_input.done": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_arc_net_provider_discover_servers_state",
+      "godot_symbol": "source_arc_net_provider_discover_servers_state_input.done",
+      "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+      "java_method": "ArcNetProvider.discoverServers(Cons<Host>,Runnable)",
+      "java_expr": "        }, () -> Core.app.post(done));",
+      "rule": "Done callback token, posted when discovery ends.",
+      "tests": [
+        "test_c08_arc_net_provider_discover_servers_registration",
+        "test_all_c08_arc_net_provider_discover_servers_input_evidence_is_exact",
+        "test_arc_net_provider_discover_servers_state",
+        "test_reference_graph_and_actual_c08_arc_net_provider_discover_servers"
+      ],
+      "runtime_proof": "/root/C08ArcNetProviderDiscoverServersProof"
+    },
+    "source_arc_net_provider_discover_servers_state_input.port": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_arc_net_provider_discover_servers_state",
+      "godot_symbol": "source_arc_net_provider_discover_servers_state_input.port",
+      "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+      "java_method": "ArcNetProvider.discoverServers(Cons<Host>,Runnable)",
+      "java_expr": "        client.discoverHosts(port, multicastGroup, multicastPort, 3000, packet -> {",
+      "rule": "Discovery port (Vars.port supplied by frame).",
+      "tests": [
+        "test_c08_arc_net_provider_discover_servers_registration",
+        "test_all_c08_arc_net_provider_discover_servers_input_evidence_is_exact",
+        "test_arc_net_provider_discover_servers_state",
+        "test_reference_graph_and_actual_c08_arc_net_provider_discover_servers"
+      ],
+      "runtime_proof": "/root/C08ArcNetProviderDiscoverServersProof"
+    },
+    "source_arc_net_provider_discover_servers_state_input.multicast_group": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_arc_net_provider_discover_servers_state",
+      "godot_symbol": "source_arc_net_provider_discover_servers_state_input.multicast_group",
+      "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+      "java_method": "ArcNetProvider.discoverServers(Cons<Host>,Runnable)",
+      "java_expr": "        client.discoverHosts(port, multicastGroup, multicastPort, 3000, packet -> {",
+      "rule": "Multicast group descriptor.",
+      "tests": [
+        "test_c08_arc_net_provider_discover_servers_registration",
+        "test_all_c08_arc_net_provider_discover_servers_input_evidence_is_exact",
+        "test_arc_net_provider_discover_servers_state",
+        "test_reference_graph_and_actual_c08_arc_net_provider_discover_servers"
+      ],
+      "runtime_proof": "/root/C08ArcNetProviderDiscoverServersProof"
+    },
+    "source_arc_net_provider_discover_servers_state_input.multicast_port": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_arc_net_provider_discover_servers_state",
+      "godot_symbol": "source_arc_net_provider_discover_servers_state_input.multicast_port",
+      "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+      "java_method": "ArcNetProvider.discoverServers(Cons<Host>,Runnable)",
+      "java_expr": "        client.discoverHosts(port, multicastGroup, multicastPort, 3000, packet -> {",
+      "rule": "Multicast port descriptor.",
+      "tests": [
+        "test_c08_arc_net_provider_discover_servers_registration",
+        "test_all_c08_arc_net_provider_discover_servers_input_evidence_is_exact",
+        "test_arc_net_provider_discover_servers_state",
+        "test_reference_graph_and_actual_c08_arc_net_provider_discover_servers"
+      ],
+      "runtime_proof": "/root/C08ArcNetProviderDiscoverServersProof"
+    },
+    "source_arc_net_provider_discover_servers_state_input.start_millis": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_arc_net_provider_discover_servers_state",
+      "godot_symbol": "source_arc_net_provider_discover_servers_state_input.start_millis",
+      "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+      "java_method": "ArcNetProvider.discoverServers(Cons<Host>,Runnable)",
+      "java_expr": "        Seq<InetAddress> foundAddresses = new Seq<>();",
+      "rule": "Time.millis() start descriptor; elapsed ping is now minus start.",
+      "tests": [
+        "test_c08_arc_net_provider_discover_servers_registration",
+        "test_all_c08_arc_net_provider_discover_servers_input_evidence_is_exact",
+        "test_arc_net_provider_discover_servers_state",
+        "test_reference_graph_and_actual_c08_arc_net_provider_discover_servers"
+      ],
+      "runtime_proof": "/root/C08ArcNetProviderDiscoverServersProof"
+    },
+    "source_arc_net_provider_discover_servers_state_input.packets": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_arc_net_provider_discover_servers_state",
+      "godot_symbol": "source_arc_net_provider_discover_servers_state_input.packets",
+      "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+      "java_method": "ArcNetProvider.discoverServers(Cons<Host>,Runnable)",
+      "java_expr": "                    if(foundAddresses.contains(address -> address.equals(packet.getAddress()) || (isLocal(address) && isLocal(packet.getAddress())))){",
+      "rule": "Packet descriptors: address, is_local, now_millis, data, read_result, post_error.",
+      "tests": [
+        "test_c08_arc_net_provider_discover_servers_registration",
+        "test_all_c08_arc_net_provider_discover_servers_input_evidence_is_exact",
+        "test_arc_net_provider_discover_servers_state",
+        "test_reference_graph_and_actual_c08_arc_net_provider_discover_servers"
+      ],
+      "runtime_proof": "/root/C08ArcNetProviderDiscoverServersProof"
+    },
+    "source_arc_net_provider_discover_servers_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_arc_net_provider_discover_servers_state",
+      "godot_symbol": "source_arc_net_provider_discover_servers_state_result.ops",
+      "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+      "java_method": "ArcNetProvider.discoverServers(Cons<Host>,Runnable)",
+      "java_expr": "        client.discoverHosts(port, multicastGroup, multicastPort, 3000, packet -> {",
+      "rule": "Discovery, per-packet dedupe/read/post/add or print, and done post in Java order.",
+      "tests": [
+        "test_c08_arc_net_provider_discover_servers_registration",
+        "test_all_c08_arc_net_provider_discover_servers_input_evidence_is_exact",
+        "test_arc_net_provider_discover_servers_state",
+        "test_reference_graph_and_actual_c08_arc_net_provider_discover_servers"
+      ],
+      "runtime_proof": "/root/C08ArcNetProviderDiscoverServersProof"
+    },
+    "source_arc_net_provider_discover_servers_state_result.found_addresses": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_arc_net_provider_discover_servers_state",
+      "godot_symbol": "source_arc_net_provider_discover_servers_state_result.found_addresses",
+      "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+      "java_method": "ArcNetProvider.discoverServers(Cons<Host>,Runnable)",
+      "java_expr": "                    foundAddresses.add(packet.getAddress());",
+      "rule": "Recorded addresses in add order; failures are not recorded.",
+      "tests": [
+        "test_c08_arc_net_provider_discover_servers_registration",
+        "test_all_c08_arc_net_provider_discover_servers_input_evidence_is_exact",
+        "test_arc_net_provider_discover_servers_state",
+        "test_reference_graph_and_actual_c08_arc_net_provider_discover_servers"
+      ],
+      "runtime_proof": "/root/C08ArcNetProviderDiscoverServersProof"
+    },
+    "source_arc_net_provider_discover_servers_state_result.posted_hosts": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_arc_net_provider_discover_servers_state",
+      "godot_symbol": "source_arc_net_provider_discover_servers_state_result.posted_hosts",
+      "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+      "java_method": "ArcNetProvider.discoverServers(Cons<Host>,Runnable)",
+      "java_expr": "                    Core.app.post(() -> callback.get(host));",
+      "rule": "Hosts whose callback post succeeded.",
+      "tests": [
+        "test_c08_arc_net_provider_discover_servers_registration",
+        "test_all_c08_arc_net_provider_discover_servers_input_evidence_is_exact",
+        "test_arc_net_provider_discover_servers_state",
+        "test_reference_graph_and_actual_c08_arc_net_provider_discover_servers"
+      ],
+      "runtime_proof": "/root/C08ArcNetProviderDiscoverServersProof"
+    },
+    "source_arc_net_provider_discover_servers_state_result.deduped_count": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_arc_net_provider_discover_servers_state",
+      "godot_symbol": "source_arc_net_provider_discover_servers_state_result.deduped_count",
+      "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+      "java_method": "ArcNetProvider.discoverServers(Cons<Host>,Runnable)",
+      "java_expr": "                    if(foundAddresses.contains(address -> address.equals(packet.getAddress()) || (isLocal(address) && isLocal(packet.getAddress())))){",
+      "rule": "Packets skipped by equal-address or both-local dedupe.",
+      "tests": [
+        "test_c08_arc_net_provider_discover_servers_registration",
+        "test_all_c08_arc_net_provider_discover_servers_input_evidence_is_exact",
+        "test_arc_net_provider_discover_servers_state",
+        "test_reference_graph_and_actual_c08_arc_net_provider_discover_servers"
+      ],
+      "runtime_proof": "/root/C08ArcNetProviderDiscoverServersProof"
+    },
+    "source_arc_net_provider_discover_servers_state_result.error_count": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_arc_net_provider_discover_servers_state",
+      "godot_symbol": "source_arc_net_provider_discover_servers_state_result.error_count",
+      "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+      "java_method": "ArcNetProvider.discoverServers(Cons<Host>,Runnable)",
+      "java_expr": "            synchronized(foundAddresses){",
+      "rule": "Packets whose parse or post failure printed a stack trace.",
+      "tests": [
+        "test_c08_arc_net_provider_discover_servers_registration",
+        "test_all_c08_arc_net_provider_discover_servers_input_evidence_is_exact",
+        "test_arc_net_provider_discover_servers_state",
+        "test_reference_graph_and_actual_c08_arc_net_provider_discover_servers"
+      ],
+      "runtime_proof": "/root/C08ArcNetProviderDiscoverServersProof"
     }
   },
   "version": 1

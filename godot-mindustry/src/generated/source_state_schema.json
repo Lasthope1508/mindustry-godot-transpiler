@@ -411605,6 +411605,292 @@
       },
       "runtime_proof": "/root/C08NetworkIoWriteStringMaxlenProof",
       "rule": "Source-backed NetworkIO.writeString(ByteBuffer,String,int) state."
+    },
+    "source_arc_net_provider_connect_client_state_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_arc_net_provider_connect_client_state",
+      "source_slice": "N2904",
+      "keys": {
+        "ip": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+          "java_expr": "    public void connectClient(String ip, int port, Runnable success){",
+          "rule": "Target ip.",
+          "used_by": [
+            "SourceNetState.source_arc_net_provider_connect_client_state"
+          ]
+        },
+        "port": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+          "java_expr": "                client.connect(5000, ip, port, port);",
+          "rule": "Target port used for both TCP and UDP legs.",
+          "used_by": [
+            "SourceNetState.source_arc_net_provider_connect_client_state"
+          ]
+        },
+        "success": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+          "java_expr": "                success.run();",
+          "rule": "Success callback token, run only after connect returns.",
+          "used_by": [
+            "SourceNetState.source_arc_net_provider_connect_client_state"
+          ]
+        },
+        "throw_at": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+          "java_expr": "                client.stop();",
+          "rule": "Outer try failure stage descriptor: stop, connect, success, or empty.",
+          "used_by": [
+            "SourceNetState.source_arc_net_provider_connect_client_state"
+          ]
+        },
+        "error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+          "java_expr": "                    net.handleException(e);",
+          "rule": "Outer exception descriptor or null.",
+          "used_by": [
+            "SourceNetState.source_arc_net_provider_connect_client_state"
+          ]
+        },
+        "is_connecting": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+          "java_expr": "                if(netClient.isConnecting()){",
+          "rule": "netClient.isConnecting() callee result gating handleException.",
+          "used_by": [
+            "SourceNetState.source_arc_net_provider_connect_client_state"
+          ]
+        },
+        "run_error": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+          "java_expr": "                        if(!(e instanceof ClosedSelectorException)) net.handleException(e);",
+          "rule": "Run leg exception descriptor; ClosedSelectorException is swallowed.",
+          "used_by": [
+            "SourceNetState.source_arc_net_provider_connect_client_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ArcNetProviderConnectClientProof",
+      "rule": "Source-backed ArcNetProvider.connectClient(String,int,Runnable) state."
+    },
+    "source_arc_net_provider_connect_client_state_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_arc_net_provider_connect_client_state",
+      "source_slice": "N2904",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+          "java_expr": "        Threads.daemon(() -> {",
+          "rule": "Reset, daemon, stop, run-thread spawn, connect, success and handling in Java order.",
+          "used_by": [
+            "SourceNetState.source_arc_net_provider_connect_client_state"
+          ]
+        },
+        "run_ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+          "java_expr": "                        client.run();",
+          "rule": "Concurrent run leg ops; empty when stop fails before spawn.",
+          "used_by": [
+            "SourceNetState.source_arc_net_provider_connect_client_state"
+          ]
+        },
+        "success_ran": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+          "java_expr": "                success.run();",
+          "rule": "Whether the success callback was reached.",
+          "used_by": [
+            "SourceNetState.source_arc_net_provider_connect_client_state"
+          ]
+        },
+        "handled": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+          "java_expr": "                if(netClient.isConnecting()){",
+          "rule": "Whether the outer exception went to handleException.",
+          "used_by": [
+            "SourceNetState.source_arc_net_provider_connect_client_state"
+          ]
+        },
+        "run_handled": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+          "java_expr": "                        if(!(e instanceof ClosedSelectorException)) net.handleException(e);",
+          "rule": "Whether the run leg exception went to handleException.",
+          "used_by": [
+            "SourceNetState.source_arc_net_provider_connect_client_state"
+          ]
+        },
+        "error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+          "java_expr": "                    net.handleException(e);",
+          "rule": "Outer exception descriptor or null; never propagates.",
+          "used_by": [
+            "SourceNetState.source_arc_net_provider_connect_client_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ArcNetProviderConnectClientProof",
+      "rule": "Source-backed ArcNetProvider.connectClient(String,int,Runnable) state."
+    },
+    "source_arc_net_provider_discover_servers_state_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_arc_net_provider_discover_servers_state",
+      "source_slice": "N2904",
+      "keys": {
+        "callback": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+          "java_expr": "                    Core.app.post(() -> callback.get(host));",
+          "rule": "Host callback token, posted before the address is recorded.",
+          "used_by": [
+            "SourceNetState.source_arc_net_provider_discover_servers_state"
+          ]
+        },
+        "done": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+          "java_expr": "        }, () -> Core.app.post(done));",
+          "rule": "Done callback token, posted when discovery ends.",
+          "used_by": [
+            "SourceNetState.source_arc_net_provider_discover_servers_state"
+          ]
+        },
+        "port": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+          "java_expr": "        client.discoverHosts(port, multicastGroup, multicastPort, 3000, packet -> {",
+          "rule": "Discovery port (Vars.port supplied by frame).",
+          "used_by": [
+            "SourceNetState.source_arc_net_provider_discover_servers_state"
+          ]
+        },
+        "multicast_group": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+          "java_expr": "        client.discoverHosts(port, multicastGroup, multicastPort, 3000, packet -> {",
+          "rule": "Multicast group descriptor.",
+          "used_by": [
+            "SourceNetState.source_arc_net_provider_discover_servers_state"
+          ]
+        },
+        "multicast_port": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+          "java_expr": "        client.discoverHosts(port, multicastGroup, multicastPort, 3000, packet -> {",
+          "rule": "Multicast port descriptor.",
+          "used_by": [
+            "SourceNetState.source_arc_net_provider_discover_servers_state"
+          ]
+        },
+        "start_millis": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+          "java_expr": "        Seq<InetAddress> foundAddresses = new Seq<>();",
+          "rule": "Time.millis() start descriptor; elapsed ping is now minus start.",
+          "used_by": [
+            "SourceNetState.source_arc_net_provider_discover_servers_state"
+          ]
+        },
+        "packets": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+          "java_expr": "                    if(foundAddresses.contains(address -> address.equals(packet.getAddress()) || (isLocal(address) && isLocal(packet.getAddress())))){",
+          "rule": "Packet descriptors: address, is_local, now_millis, data, read_result, post_error.",
+          "used_by": [
+            "SourceNetState.source_arc_net_provider_discover_servers_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ArcNetProviderDiscoverServersProof",
+      "rule": "Source-backed ArcNetProvider.discoverServers(Cons<Host>,Runnable) state."
+    },
+    "source_arc_net_provider_discover_servers_state_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_arc_net_provider_discover_servers_state",
+      "source_slice": "N2904",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+          "java_expr": "        client.discoverHosts(port, multicastGroup, multicastPort, 3000, packet -> {",
+          "rule": "Discovery, per-packet dedupe/read/post/add or print, and done post in Java order.",
+          "used_by": [
+            "SourceNetState.source_arc_net_provider_discover_servers_state"
+          ]
+        },
+        "found_addresses": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+          "java_expr": "                    foundAddresses.add(packet.getAddress());",
+          "rule": "Recorded addresses in add order; failures are not recorded.",
+          "used_by": [
+            "SourceNetState.source_arc_net_provider_discover_servers_state"
+          ]
+        },
+        "posted_hosts": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+          "java_expr": "                    Core.app.post(() -> callback.get(host));",
+          "rule": "Hosts whose callback post succeeded.",
+          "used_by": [
+            "SourceNetState.source_arc_net_provider_discover_servers_state"
+          ]
+        },
+        "deduped_count": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+          "java_expr": "                    if(foundAddresses.contains(address -> address.equals(packet.getAddress()) || (isLocal(address) && isLocal(packet.getAddress())))){",
+          "rule": "Packets skipped by equal-address or both-local dedupe.",
+          "used_by": [
+            "SourceNetState.source_arc_net_provider_discover_servers_state"
+          ]
+        },
+        "error_count": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+          "java_expr": "            synchronized(foundAddresses){",
+          "rule": "Packets whose parse or post failure printed a stack trace.",
+          "used_by": [
+            "SourceNetState.source_arc_net_provider_discover_servers_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ArcNetProviderDiscoverServersProof",
+      "rule": "Source-backed ArcNetProvider.discoverServers(Cons<Host>,Runnable) state."
     }
   },
   "version": 1

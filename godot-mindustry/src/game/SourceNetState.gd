@@ -3382,6 +3382,43 @@ static func source_arc_net_provider_is_local_state(any_local: bool, loopback: bo
 	return {"is_local": interface_present}
 
 
+# ArcNetProvider.connectClient(String,int,Runnable)
+# (N2904, ArcNetProvider.java:211-235): the UDP
+# error-rate window resets synchronously before
+# the daemon spawns; inside it the client stops
+# before the named run thread spawns, connect uses
+# a 5000 timeout with the same port on both legs,
+# and success runs only after connect returns. An
+# outer exception is handled only while still
+# connecting, otherwise swallowed; the run leg
+# swallows a closed-selector error and handles
+# any other. A stop failure means the run thread
+# never spawns.
+static func source_arc_net_provider_connect_client_state(ip: String, port: int, success: Variant, throw_at: String, error: Variant, is_connecting: bool, run_error: String) -> Dictionary:
+	var ops: Array = [["client_udp_error_rate_reset"], ["threads_daemon"]]
+	var run_ops: Array = []
+	var run_handled: bool = false
+	var success_ran: bool = false
+	ops.append(["client_stop"])
+	if throw_at != "stop":
+		ops.append(["threads_daemon_named", "Net Client"])
+		run_ops.append(["client_run"])
+		if run_error != "" and run_error != "ClosedSelectorException":
+			run_ops.append(["net_handle_exception", run_error])
+			run_handled = true
+		ops.append(["client_connect", 5000, ip, port, port])
+		if throw_at != "connect":
+			ops.append(["success_run", success])
+			success_ran = true
+	if throw_at == "":
+		return {"ops": ops, "run_ops": run_ops, "success_ran": success_ran, "handled": false, "run_handled": run_handled, "error": null}
+	var handled: bool = false
+	if is_connecting:
+		ops.append(["net_handle_exception", error])
+		handled = true
+	return {"ops": ops, "run_ops": run_ops, "success_ran": success_ran, "handled": handled, "run_handled": run_handled, "error": error}
+
+
 # ArcNetProvider.disconnectClient() (N2893,
 # ArcNetProvider.java:237-241): the UDP error-rate
 # window resets before the client leg closes, in
@@ -3450,6 +3487,55 @@ static func source_arc_net_provider_ping_host_impl_state(address: String, port: 
 	var host: Dictionary = (read_result["host"] as Dictionary).duplicate()
 	host["port"] = port
 	return {"ops": ops, "host": host, "error": null, "socket_closed": true, "ping_millis": ping_millis}
+
+# ArcNetProvider.discoverServers(Cons,Runnable)
+# (N2904, ArcNetProvider.java:295-315): discovery
+# runs 3000ms on the multicast group; each packet
+# dedupes against found addresses by equality or
+# both sides local, parses via the server-data
+# callee with elapsed ping, posts the callback
+# before recording the address, and any failure
+# prints the stack trace without recording, so a
+# later packet from the same host retries. The
+# done callback posts when discovery ends.
+static func source_arc_net_provider_discover_servers_state(callback: Variant, done: Variant, port: int, multicast_group: String, multicast_port: int, start_millis: int, packets: Array) -> Dictionary:
+	var ops: Array = [["time_millis", start_millis], ["discover_hosts", port, multicast_group, multicast_port, 3000]]
+	var found: Array = []
+	var found_addresses: Array = []
+	var posted_hosts: Array = []
+	var deduped_count: int = 0
+	var error_count: int = 0
+	for packet in packets:
+		var address: String = packet["address"]
+		var packet_local: bool = packet["is_local"] == true
+		var duplicate: bool = false
+		for entry in found:
+			if entry["address"] == address or (entry["is_local"] == true and packet_local):
+				duplicate = true
+				break
+		if duplicate:
+			ops.append(["packet_deduped", address])
+			deduped_count += 1
+			continue
+		var ping_millis: int = int(packet["now_millis"]) - start_millis
+		ops.append(["read_server_data", ping_millis, address, packet["data"]])
+		var result: Dictionary = packet["read_result"]
+		if not result.has("host"):
+			ops.append(["print_stack_trace", result.get("error")])
+			error_count += 1
+			continue
+		ops.append(["post_callback", callback, result["host"]])
+		if packet.get("post_error", "") != "":
+			ops.append(["print_stack_trace", packet["post_error"]])
+			error_count += 1
+			continue
+		posted_hosts.append(result["host"])
+		ops.append(["found_addresses_add", address])
+		found.append({"address": address, "is_local": packet_local})
+		found_addresses.append(address)
+	ops.append(["post_done", done])
+	return {"ops": ops, "found_addresses": found_addresses, "posted_hosts": posted_hosts, "deduped_count": deduped_count, "error_count": error_count}
+
 
 # ArcNetProvider.dispose() (N2893,
 # ArcNetProvider.java:317-325): client leg first,

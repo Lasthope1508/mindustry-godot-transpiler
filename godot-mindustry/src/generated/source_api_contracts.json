@@ -164889,6 +164889,125 @@
       ],
       "runtime_proof": "/root/C08NetworkIoWriteStringMaxlenProof",
       "rule": "Source-backed NetworkIO.writeString(ByteBuffer,String,int) state."
+    },
+    "SourceNetState.source_arc_net_provider_connect_client_state": {
+      "status": "active",
+      "source_slice": "N2904",
+      "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+      "source_method": "ArcNetProvider.connectClient(String,int,Runnable)",
+      "params": [
+        {
+          "name": "ip",
+          "type": "String",
+          "schema": "source_arc_net_provider_connect_client_state_input.ip"
+        },
+        {
+          "name": "port",
+          "type": "int",
+          "schema": "source_arc_net_provider_connect_client_state_input.port"
+        },
+        {
+          "name": "success",
+          "type": "Variant",
+          "schema": "source_arc_net_provider_connect_client_state_input.success"
+        },
+        {
+          "name": "throw_at",
+          "type": "String",
+          "schema": "source_arc_net_provider_connect_client_state_input.throw_at"
+        },
+        {
+          "name": "error",
+          "type": "Variant",
+          "schema": "source_arc_net_provider_connect_client_state_input.error"
+        },
+        {
+          "name": "is_connecting",
+          "type": "bool",
+          "schema": "source_arc_net_provider_connect_client_state_input.is_connecting"
+        },
+        {
+          "name": "run_error",
+          "type": "String",
+          "schema": "source_arc_net_provider_connect_client_state_input.run_error"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "run_ops",
+        "success_ran",
+        "handled",
+        "run_handled",
+        "error"
+      ],
+      "tests": [
+        "test_c08_arc_net_provider_connect_client_registration",
+        "test_all_c08_arc_net_provider_connect_client_input_evidence_is_exact",
+        "test_arc_net_provider_connect_client_state",
+        "test_reference_graph_and_actual_c08_arc_net_provider_connect_client"
+      ],
+      "runtime_proof": "/root/C08ArcNetProviderConnectClientProof",
+      "rule": "Source-backed ArcNetProvider.connectClient(String,int,Runnable) state."
+    },
+    "SourceNetState.source_arc_net_provider_discover_servers_state": {
+      "status": "active",
+      "source_slice": "N2904",
+      "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+      "source_method": "ArcNetProvider.discoverServers(Cons<Host>,Runnable)",
+      "params": [
+        {
+          "name": "callback",
+          "type": "Variant",
+          "schema": "source_arc_net_provider_discover_servers_state_input.callback"
+        },
+        {
+          "name": "done",
+          "type": "Variant",
+          "schema": "source_arc_net_provider_discover_servers_state_input.done"
+        },
+        {
+          "name": "port",
+          "type": "int",
+          "schema": "source_arc_net_provider_discover_servers_state_input.port"
+        },
+        {
+          "name": "multicast_group",
+          "type": "String",
+          "schema": "source_arc_net_provider_discover_servers_state_input.multicast_group"
+        },
+        {
+          "name": "multicast_port",
+          "type": "int",
+          "schema": "source_arc_net_provider_discover_servers_state_input.multicast_port"
+        },
+        {
+          "name": "start_millis",
+          "type": "int",
+          "schema": "source_arc_net_provider_discover_servers_state_input.start_millis"
+        },
+        {
+          "name": "packets",
+          "type": "Array",
+          "schema": "source_arc_net_provider_discover_servers_state_input.packets"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "found_addresses",
+        "posted_hosts",
+        "deduped_count",
+        "error_count"
+      ],
+      "tests": [
+        "test_c08_arc_net_provider_discover_servers_registration",
+        "test_all_c08_arc_net_provider_discover_servers_input_evidence_is_exact",
+        "test_arc_net_provider_discover_servers_state",
+        "test_reference_graph_and_actual_c08_arc_net_provider_discover_servers"
+      ],
+      "runtime_proof": "/root/C08ArcNetProviderDiscoverServersProof",
+      "rule": "Source-backed ArcNetProvider.discoverServers(Cons<Host>,Runnable) state."
     }
   },
   "policy": {
