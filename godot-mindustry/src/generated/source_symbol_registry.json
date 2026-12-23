@@ -368169,6 +368169,1014 @@
         "test_reference_graph_and_actual_c08_administration_load"
       ],
       "runtime_proof": "/root/C08AdministrationLoadProof"
+    },
+    "source_packets_stream_begin_write_state_input.id": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_packets_stream_begin_write_state",
+      "godot_symbol": "source_packets_stream_begin_write_state_input.id",
+      "java_source": "core/src/mindustry/net/Packets.java",
+      "java_method": "Packets.StreamBegin.write(Writes)",
+      "java_expr": "            buffer.i(id);",
+      "rule": "Stream id field written as int.",
+      "tests": [
+        "test_c08_packets_stream_begin_write_registration",
+        "test_all_c08_packets_stream_begin_write_input_evidence_is_exact",
+        "test_packets_stream_begin_write_state",
+        "test_reference_graph_and_actual_c08_packets_stream_begin_write"
+      ],
+      "runtime_proof": "/root/C08PacketsStreamBeginWriteProof"
+    },
+    "source_packets_stream_begin_write_state_input.total": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_packets_stream_begin_write_state",
+      "godot_symbol": "source_packets_stream_begin_write_state_input.total",
+      "java_source": "core/src/mindustry/net/Packets.java",
+      "java_method": "Packets.StreamBegin.write(Writes)",
+      "java_expr": "            buffer.i(total);",
+      "rule": "Total stream length written as int.",
+      "tests": [
+        "test_c08_packets_stream_begin_write_registration",
+        "test_all_c08_packets_stream_begin_write_input_evidence_is_exact",
+        "test_packets_stream_begin_write_state",
+        "test_reference_graph_and_actual_c08_packets_stream_begin_write"
+      ],
+      "runtime_proof": "/root/C08PacketsStreamBeginWriteProof"
+    },
+    "source_packets_stream_begin_write_state_input.type": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_packets_stream_begin_write_state",
+      "godot_symbol": "source_packets_stream_begin_write_state_input.type",
+      "java_source": "core/src/mindustry/net/Packets.java",
+      "java_method": "Packets.StreamBegin.write(Writes)",
+      "java_expr": "            buffer.b(type);",
+      "rule": "Stream type byte; narrowed to signed byte.",
+      "tests": [
+        "test_c08_packets_stream_begin_write_registration",
+        "test_all_c08_packets_stream_begin_write_input_evidence_is_exact",
+        "test_packets_stream_begin_write_state",
+        "test_reference_graph_and_actual_c08_packets_stream_begin_write"
+      ],
+      "runtime_proof": "/root/C08PacketsStreamBeginWriteProof"
+    },
+    "source_packets_stream_begin_write_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_packets_stream_begin_write_state",
+      "godot_symbol": "source_packets_stream_begin_write_state_result.ops",
+      "java_source": "core/src/mindustry/net/Packets.java",
+      "java_method": "Packets.StreamBegin.write(Writes)",
+      "java_expr": "            buffer.i(id);",
+      "rule": "Write ops in Java order: i(id), i(total), b(type).",
+      "tests": [
+        "test_c08_packets_stream_begin_write_registration",
+        "test_all_c08_packets_stream_begin_write_input_evidence_is_exact",
+        "test_packets_stream_begin_write_state",
+        "test_reference_graph_and_actual_c08_packets_stream_begin_write"
+      ],
+      "runtime_proof": "/root/C08PacketsStreamBeginWriteProof"
+    },
+    "source_packets_stream_begin_write_state_result.id": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_packets_stream_begin_write_state",
+      "godot_symbol": "source_packets_stream_begin_write_state_result.id",
+      "java_source": "core/src/mindustry/net/Packets.java",
+      "java_method": "Packets.StreamBegin.write(Writes)",
+      "java_expr": "            buffer.i(id);",
+      "rule": "Id as written.",
+      "tests": [
+        "test_c08_packets_stream_begin_write_registration",
+        "test_all_c08_packets_stream_begin_write_input_evidence_is_exact",
+        "test_packets_stream_begin_write_state",
+        "test_reference_graph_and_actual_c08_packets_stream_begin_write"
+      ],
+      "runtime_proof": "/root/C08PacketsStreamBeginWriteProof"
+    },
+    "source_packets_stream_begin_write_state_result.total": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_packets_stream_begin_write_state",
+      "godot_symbol": "source_packets_stream_begin_write_state_result.total",
+      "java_source": "core/src/mindustry/net/Packets.java",
+      "java_method": "Packets.StreamBegin.write(Writes)",
+      "java_expr": "            buffer.i(total);",
+      "rule": "Total as written.",
+      "tests": [
+        "test_c08_packets_stream_begin_write_registration",
+        "test_all_c08_packets_stream_begin_write_input_evidence_is_exact",
+        "test_packets_stream_begin_write_state",
+        "test_reference_graph_and_actual_c08_packets_stream_begin_write"
+      ],
+      "runtime_proof": "/root/C08PacketsStreamBeginWriteProof"
+    },
+    "source_packets_stream_begin_write_state_result.type": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_packets_stream_begin_write_state",
+      "godot_symbol": "source_packets_stream_begin_write_state_result.type",
+      "java_source": "core/src/mindustry/net/Packets.java",
+      "java_method": "Packets.StreamBegin.write(Writes)",
+      "java_expr": "            buffer.b(type);",
+      "rule": "Type narrowed to signed byte.",
+      "tests": [
+        "test_c08_packets_stream_begin_write_registration",
+        "test_all_c08_packets_stream_begin_write_input_evidence_is_exact",
+        "test_packets_stream_begin_write_state",
+        "test_reference_graph_and_actual_c08_packets_stream_begin_write"
+      ],
+      "runtime_proof": "/root/C08PacketsStreamBeginWriteProof"
+    },
+    "source_packets_stream_begin_read_state_input.id_value": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_packets_stream_begin_read_state",
+      "godot_symbol": "source_packets_stream_begin_read_state_input.id_value",
+      "java_source": "core/src/mindustry/net/Packets.java",
+      "java_method": "Packets.StreamBegin.read(Reads)",
+      "java_expr": "            id = buffer.i();",
+      "rule": "Precomputed buffer.i() for id.",
+      "tests": [
+        "test_c08_packets_stream_begin_read_registration",
+        "test_all_c08_packets_stream_begin_read_input_evidence_is_exact",
+        "test_packets_stream_begin_read_state",
+        "test_reference_graph_and_actual_c08_packets_stream_begin_read"
+      ],
+      "runtime_proof": "/root/C08PacketsStreamBeginReadProof"
+    },
+    "source_packets_stream_begin_read_state_input.total_value": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_packets_stream_begin_read_state",
+      "godot_symbol": "source_packets_stream_begin_read_state_input.total_value",
+      "java_source": "core/src/mindustry/net/Packets.java",
+      "java_method": "Packets.StreamBegin.read(Reads)",
+      "java_expr": "            total = buffer.i();",
+      "rule": "Precomputed buffer.i() for total.",
+      "tests": [
+        "test_c08_packets_stream_begin_read_registration",
+        "test_all_c08_packets_stream_begin_read_input_evidence_is_exact",
+        "test_packets_stream_begin_read_state",
+        "test_reference_graph_and_actual_c08_packets_stream_begin_read"
+      ],
+      "runtime_proof": "/root/C08PacketsStreamBeginReadProof"
+    },
+    "source_packets_stream_begin_read_state_input.type_value": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_packets_stream_begin_read_state",
+      "godot_symbol": "source_packets_stream_begin_read_state_input.type_value",
+      "java_source": "core/src/mindustry/net/Packets.java",
+      "java_method": "Packets.StreamBegin.read(Reads)",
+      "java_expr": "            type = buffer.b();",
+      "rule": "Precomputed buffer.b() for type; signed byte.",
+      "tests": [
+        "test_c08_packets_stream_begin_read_registration",
+        "test_all_c08_packets_stream_begin_read_input_evidence_is_exact",
+        "test_packets_stream_begin_read_state",
+        "test_reference_graph_and_actual_c08_packets_stream_begin_read"
+      ],
+      "runtime_proof": "/root/C08PacketsStreamBeginReadProof"
+    },
+    "source_packets_stream_begin_read_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_packets_stream_begin_read_state",
+      "godot_symbol": "source_packets_stream_begin_read_state_result.ops",
+      "java_source": "core/src/mindustry/net/Packets.java",
+      "java_method": "Packets.StreamBegin.read(Reads)",
+      "java_expr": "            id = buffer.i();",
+      "rule": "Read ops in Java order: i, i, b.",
+      "tests": [
+        "test_c08_packets_stream_begin_read_registration",
+        "test_all_c08_packets_stream_begin_read_input_evidence_is_exact",
+        "test_packets_stream_begin_read_state",
+        "test_reference_graph_and_actual_c08_packets_stream_begin_read"
+      ],
+      "runtime_proof": "/root/C08PacketsStreamBeginReadProof"
+    },
+    "source_packets_stream_begin_read_state_result.id": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_packets_stream_begin_read_state",
+      "godot_symbol": "source_packets_stream_begin_read_state_result.id",
+      "java_source": "core/src/mindustry/net/Packets.java",
+      "java_method": "Packets.StreamBegin.read(Reads)",
+      "java_expr": "            id = buffer.i();",
+      "rule": "id assigned from first int.",
+      "tests": [
+        "test_c08_packets_stream_begin_read_registration",
+        "test_all_c08_packets_stream_begin_read_input_evidence_is_exact",
+        "test_packets_stream_begin_read_state",
+        "test_reference_graph_and_actual_c08_packets_stream_begin_read"
+      ],
+      "runtime_proof": "/root/C08PacketsStreamBeginReadProof"
+    },
+    "source_packets_stream_begin_read_state_result.total": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_packets_stream_begin_read_state",
+      "godot_symbol": "source_packets_stream_begin_read_state_result.total",
+      "java_source": "core/src/mindustry/net/Packets.java",
+      "java_method": "Packets.StreamBegin.read(Reads)",
+      "java_expr": "            total = buffer.i();",
+      "rule": "total assigned from second int.",
+      "tests": [
+        "test_c08_packets_stream_begin_read_registration",
+        "test_all_c08_packets_stream_begin_read_input_evidence_is_exact",
+        "test_packets_stream_begin_read_state",
+        "test_reference_graph_and_actual_c08_packets_stream_begin_read"
+      ],
+      "runtime_proof": "/root/C08PacketsStreamBeginReadProof"
+    },
+    "source_packets_stream_begin_read_state_result.type": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_packets_stream_begin_read_state",
+      "godot_symbol": "source_packets_stream_begin_read_state_result.type",
+      "java_source": "core/src/mindustry/net/Packets.java",
+      "java_method": "Packets.StreamBegin.read(Reads)",
+      "java_expr": "            type = buffer.b();",
+      "rule": "type assigned from signed byte.",
+      "tests": [
+        "test_c08_packets_stream_begin_read_registration",
+        "test_all_c08_packets_stream_begin_read_input_evidence_is_exact",
+        "test_packets_stream_begin_read_state",
+        "test_reference_graph_and_actual_c08_packets_stream_begin_read"
+      ],
+      "runtime_proof": "/root/C08PacketsStreamBeginReadProof"
+    },
+    "source_packets_stream_chunk_write_state_input.id": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_packets_stream_chunk_write_state",
+      "godot_symbol": "source_packets_stream_chunk_write_state_input.id",
+      "java_source": "core/src/mindustry/net/Packets.java",
+      "java_method": "Packets.StreamChunk.write(Writes)",
+      "java_expr": "            buffer.i(id);",
+      "rule": "Chunk stream id written as int (line claimed by StreamBegin.write in this slice).",
+      "tests": [
+        "test_c08_packets_stream_chunk_write_registration",
+        "test_all_c08_packets_stream_chunk_write_input_evidence_is_exact",
+        "test_packets_stream_chunk_write_state",
+        "test_reference_graph_and_actual_c08_packets_stream_chunk_write"
+      ],
+      "runtime_proof": "/root/C08PacketsStreamChunkWriteProof"
+    },
+    "source_packets_stream_chunk_write_state_input.data": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_packets_stream_chunk_write_state",
+      "godot_symbol": "source_packets_stream_chunk_write_state_input.data",
+      "java_source": "core/src/mindustry/net/Packets.java",
+      "java_method": "Packets.StreamChunk.write(Writes)",
+      "java_expr": "            buffer.b(data);",
+      "rule": "Chunk bytes; all bytes written regardless of short length overflow.",
+      "tests": [
+        "test_c08_packets_stream_chunk_write_registration",
+        "test_all_c08_packets_stream_chunk_write_input_evidence_is_exact",
+        "test_packets_stream_chunk_write_state",
+        "test_reference_graph_and_actual_c08_packets_stream_chunk_write"
+      ],
+      "runtime_proof": "/root/C08PacketsStreamChunkWriteProof"
+    },
+    "source_packets_stream_chunk_write_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_packets_stream_chunk_write_state",
+      "godot_symbol": "source_packets_stream_chunk_write_state_result.ops",
+      "java_source": "core/src/mindustry/net/Packets.java",
+      "java_method": "Packets.StreamChunk.write(Writes)",
+      "java_expr": "            buffer.s((short)data.length);",
+      "rule": "Write ops: i(id), s((short)data.length), b(data).",
+      "tests": [
+        "test_c08_packets_stream_chunk_write_registration",
+        "test_all_c08_packets_stream_chunk_write_input_evidence_is_exact",
+        "test_packets_stream_chunk_write_state",
+        "test_reference_graph_and_actual_c08_packets_stream_chunk_write"
+      ],
+      "runtime_proof": "/root/C08PacketsStreamChunkWriteProof"
+    },
+    "source_packets_stream_chunk_write_state_result.id": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_packets_stream_chunk_write_state",
+      "godot_symbol": "source_packets_stream_chunk_write_state_result.id",
+      "java_source": "core/src/mindustry/net/Packets.java",
+      "java_method": "Packets.StreamChunk.write(Writes)",
+      "java_expr": "            buffer.i(id);",
+      "rule": "Id as written.",
+      "tests": [
+        "test_c08_packets_stream_chunk_write_registration",
+        "test_all_c08_packets_stream_chunk_write_input_evidence_is_exact",
+        "test_packets_stream_chunk_write_state",
+        "test_reference_graph_and_actual_c08_packets_stream_chunk_write"
+      ],
+      "runtime_proof": "/root/C08PacketsStreamChunkWriteProof"
+    },
+    "source_packets_stream_chunk_write_state_result.data_length": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_packets_stream_chunk_write_state",
+      "godot_symbol": "source_packets_stream_chunk_write_state_result.data_length",
+      "java_source": "core/src/mindustry/net/Packets.java",
+      "java_method": "Packets.StreamChunk.write(Writes)",
+      "java_expr": "            buffer.s((short)data.length);",
+      "rule": "True data.length before short narrowing.",
+      "tests": [
+        "test_c08_packets_stream_chunk_write_registration",
+        "test_all_c08_packets_stream_chunk_write_input_evidence_is_exact",
+        "test_packets_stream_chunk_write_state",
+        "test_reference_graph_and_actual_c08_packets_stream_chunk_write"
+      ],
+      "runtime_proof": "/root/C08PacketsStreamChunkWriteProof"
+    },
+    "source_packets_stream_chunk_write_state_result.short_length": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_packets_stream_chunk_write_state",
+      "godot_symbol": "source_packets_stream_chunk_write_state_result.short_length",
+      "java_source": "core/src/mindustry/net/Packets.java",
+      "java_method": "Packets.StreamChunk.write(Writes)",
+      "java_expr": "            buffer.s((short)data.length);",
+      "rule": "(short)data.length: wraps past 32767, negative past 32768.",
+      "tests": [
+        "test_c08_packets_stream_chunk_write_registration",
+        "test_all_c08_packets_stream_chunk_write_input_evidence_is_exact",
+        "test_packets_stream_chunk_write_state",
+        "test_reference_graph_and_actual_c08_packets_stream_chunk_write"
+      ],
+      "runtime_proof": "/root/C08PacketsStreamChunkWriteProof"
+    },
+    "source_packets_stream_chunk_write_state_result.data": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_packets_stream_chunk_write_state",
+      "godot_symbol": "source_packets_stream_chunk_write_state_result.data",
+      "java_source": "core/src/mindustry/net/Packets.java",
+      "java_method": "Packets.StreamChunk.write(Writes)",
+      "java_expr": "            buffer.b(data);",
+      "rule": "All chunk bytes written.",
+      "tests": [
+        "test_c08_packets_stream_chunk_write_registration",
+        "test_all_c08_packets_stream_chunk_write_input_evidence_is_exact",
+        "test_packets_stream_chunk_write_state",
+        "test_reference_graph_and_actual_c08_packets_stream_chunk_write"
+      ],
+      "runtime_proof": "/root/C08PacketsStreamChunkWriteProof"
+    },
+    "source_packets_stream_chunk_read_state_input.id_value": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_packets_stream_chunk_read_state",
+      "godot_symbol": "source_packets_stream_chunk_read_state_input.id_value",
+      "java_source": "core/src/mindustry/net/Packets.java",
+      "java_method": "Packets.StreamChunk.read(Reads)",
+      "java_expr": "            id = buffer.i();",
+      "rule": "Precomputed buffer.i() for id (line claimed by StreamBegin.read in this slice).",
+      "tests": [
+        "test_c08_packets_stream_chunk_read_registration",
+        "test_all_c08_packets_stream_chunk_read_input_evidence_is_exact",
+        "test_packets_stream_chunk_read_state",
+        "test_reference_graph_and_actual_c08_packets_stream_chunk_read"
+      ],
+      "runtime_proof": "/root/C08PacketsStreamChunkReadProof"
+    },
+    "source_packets_stream_chunk_read_state_input.short_length": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_packets_stream_chunk_read_state",
+      "godot_symbol": "source_packets_stream_chunk_read_state_input.short_length",
+      "java_source": "core/src/mindustry/net/Packets.java",
+      "java_method": "Packets.StreamChunk.read(Reads)",
+      "java_expr": "            data = buffer.b(buffer.s());",
+      "rule": "Precomputed signed buffer.s() length.",
+      "tests": [
+        "test_c08_packets_stream_chunk_read_registration",
+        "test_all_c08_packets_stream_chunk_read_input_evidence_is_exact",
+        "test_packets_stream_chunk_read_state",
+        "test_reference_graph_and_actual_c08_packets_stream_chunk_read"
+      ],
+      "runtime_proof": "/root/C08PacketsStreamChunkReadProof"
+    },
+    "source_packets_stream_chunk_read_state_input.data_bytes": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_packets_stream_chunk_read_state",
+      "godot_symbol": "source_packets_stream_chunk_read_state_input.data_bytes",
+      "java_source": "core/src/mindustry/net/Packets.java",
+      "java_method": "Packets.StreamChunk.read(Reads)",
+      "java_expr": "            data = buffer.b(buffer.s());",
+      "rule": "Bytes available for buffer.b(length) to read fully.",
+      "tests": [
+        "test_c08_packets_stream_chunk_read_registration",
+        "test_all_c08_packets_stream_chunk_read_input_evidence_is_exact",
+        "test_packets_stream_chunk_read_state",
+        "test_reference_graph_and_actual_c08_packets_stream_chunk_read"
+      ],
+      "runtime_proof": "/root/C08PacketsStreamChunkReadProof"
+    },
+    "source_packets_stream_chunk_read_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_packets_stream_chunk_read_state",
+      "godot_symbol": "source_packets_stream_chunk_read_state_result.ops",
+      "java_source": "core/src/mindustry/net/Packets.java",
+      "java_method": "Packets.StreamChunk.read(Reads)",
+      "java_expr": "            data = buffer.b(buffer.s());",
+      "rule": "Read ops: i, then s feeding b(length).",
+      "tests": [
+        "test_c08_packets_stream_chunk_read_registration",
+        "test_all_c08_packets_stream_chunk_read_input_evidence_is_exact",
+        "test_packets_stream_chunk_read_state",
+        "test_reference_graph_and_actual_c08_packets_stream_chunk_read"
+      ],
+      "runtime_proof": "/root/C08PacketsStreamChunkReadProof"
+    },
+    "source_packets_stream_chunk_read_state_result.id": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_packets_stream_chunk_read_state",
+      "godot_symbol": "source_packets_stream_chunk_read_state_result.id",
+      "java_source": "core/src/mindustry/net/Packets.java",
+      "java_method": "Packets.StreamChunk.read(Reads)",
+      "java_expr": "            id = buffer.i();",
+      "rule": "id assigned first, before length read.",
+      "tests": [
+        "test_c08_packets_stream_chunk_read_registration",
+        "test_all_c08_packets_stream_chunk_read_input_evidence_is_exact",
+        "test_packets_stream_chunk_read_state",
+        "test_reference_graph_and_actual_c08_packets_stream_chunk_read"
+      ],
+      "runtime_proof": "/root/C08PacketsStreamChunkReadProof"
+    },
+    "source_packets_stream_chunk_read_state_result.data": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_packets_stream_chunk_read_state",
+      "godot_symbol": "source_packets_stream_chunk_read_state_result.data",
+      "java_source": "core/src/mindustry/net/Packets.java",
+      "java_method": "Packets.StreamChunk.read(Reads)",
+      "java_expr": "            data = buffer.b(buffer.s());",
+      "rule": "Exactly short_length bytes when length is non-negative.",
+      "tests": [
+        "test_c08_packets_stream_chunk_read_registration",
+        "test_all_c08_packets_stream_chunk_read_input_evidence_is_exact",
+        "test_packets_stream_chunk_read_state",
+        "test_reference_graph_and_actual_c08_packets_stream_chunk_read"
+      ],
+      "runtime_proof": "/root/C08PacketsStreamChunkReadProof"
+    },
+    "source_packets_stream_chunk_read_state_result.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_packets_stream_chunk_read_state",
+      "godot_symbol": "source_packets_stream_chunk_read_state_result.error",
+      "java_source": "core/src/mindustry/net/Packets.java",
+      "java_method": "Packets.StreamChunk.read(Reads)",
+      "java_expr": "            data = buffer.b(buffer.s());",
+      "rule": "NegativeArraySizeException marker when signed length is negative; null otherwise.",
+      "tests": [
+        "test_c08_packets_stream_chunk_read_registration",
+        "test_all_c08_packets_stream_chunk_read_input_evidence_is_exact",
+        "test_packets_stream_chunk_read_state",
+        "test_reference_graph_and_actual_c08_packets_stream_chunk_read"
+      ],
+      "runtime_proof": "/root/C08PacketsStreamChunkReadProof"
+    },
+    "source_packets_connect_packet_write_state_input.version_build": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_packets_connect_packet_write_state",
+      "godot_symbol": "source_packets_connect_packet_write_state_input.version_build",
+      "java_source": "core/src/mindustry/net/Packets.java",
+      "java_method": "Packets.ConnectPacket.write(Writes)",
+      "java_expr": "            buffer.i(Version.build);",
+      "rule": "Version.build written, NOT the version field.",
+      "tests": [
+        "test_c08_packets_connect_packet_write_registration",
+        "test_all_c08_packets_connect_packet_write_input_evidence_is_exact",
+        "test_packets_connect_packet_write_state",
+        "test_reference_graph_and_actual_c08_packets_connect_packet_write"
+      ],
+      "runtime_proof": "/root/C08PacketsConnectPacketWriteProof"
+    },
+    "source_packets_connect_packet_write_state_input.version_type": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_packets_connect_packet_write_state",
+      "godot_symbol": "source_packets_connect_packet_write_state_input.version_type",
+      "java_source": "core/src/mindustry/net/Packets.java",
+      "java_method": "Packets.ConnectPacket.write(Writes)",
+      "java_expr": "            TypeIO.writeString(buffer, versionType);",
+      "rule": "versionType via TypeIO.writeString.",
+      "tests": [
+        "test_c08_packets_connect_packet_write_registration",
+        "test_all_c08_packets_connect_packet_write_input_evidence_is_exact",
+        "test_packets_connect_packet_write_state",
+        "test_reference_graph_and_actual_c08_packets_connect_packet_write"
+      ],
+      "runtime_proof": "/root/C08PacketsConnectPacketWriteProof"
+    },
+    "source_packets_connect_packet_write_state_input.name": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_packets_connect_packet_write_state",
+      "godot_symbol": "source_packets_connect_packet_write_state_input.name",
+      "java_source": "core/src/mindustry/net/Packets.java",
+      "java_method": "Packets.ConnectPacket.write(Writes)",
+      "java_expr": "            TypeIO.writeString(buffer, name);",
+      "rule": "name via TypeIO.writeString.",
+      "tests": [
+        "test_c08_packets_connect_packet_write_registration",
+        "test_all_c08_packets_connect_packet_write_input_evidence_is_exact",
+        "test_packets_connect_packet_write_state",
+        "test_reference_graph_and_actual_c08_packets_connect_packet_write"
+      ],
+      "runtime_proof": "/root/C08PacketsConnectPacketWriteProof"
+    },
+    "source_packets_connect_packet_write_state_input.locale": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_packets_connect_packet_write_state",
+      "godot_symbol": "source_packets_connect_packet_write_state_input.locale",
+      "java_source": "core/src/mindustry/net/Packets.java",
+      "java_method": "Packets.ConnectPacket.write(Writes)",
+      "java_expr": "            TypeIO.writeString(buffer, locale);",
+      "rule": "locale via TypeIO.writeString.",
+      "tests": [
+        "test_c08_packets_connect_packet_write_registration",
+        "test_all_c08_packets_connect_packet_write_input_evidence_is_exact",
+        "test_packets_connect_packet_write_state",
+        "test_reference_graph_and_actual_c08_packets_connect_packet_write"
+      ],
+      "runtime_proof": "/root/C08PacketsConnectPacketWriteProof"
+    },
+    "source_packets_connect_packet_write_state_input.usid": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_packets_connect_packet_write_state",
+      "godot_symbol": "source_packets_connect_packet_write_state_input.usid",
+      "java_source": "core/src/mindustry/net/Packets.java",
+      "java_method": "Packets.ConnectPacket.write(Writes)",
+      "java_expr": "            TypeIO.writeString(buffer, usid);",
+      "rule": "usid via TypeIO.writeString.",
+      "tests": [
+        "test_c08_packets_connect_packet_write_registration",
+        "test_all_c08_packets_connect_packet_write_input_evidence_is_exact",
+        "test_packets_connect_packet_write_state",
+        "test_reference_graph_and_actual_c08_packets_connect_packet_write"
+      ],
+      "runtime_proof": "/root/C08PacketsConnectPacketWriteProof"
+    },
+    "source_packets_connect_packet_write_state_input.uuid": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_packets_connect_packet_write_state",
+      "godot_symbol": "source_packets_connect_packet_write_state_input.uuid",
+      "java_source": "core/src/mindustry/net/Packets.java",
+      "java_method": "Packets.ConnectPacket.write(Writes)",
+      "java_expr": "            byte[] b = Base64Coder.decode(uuid);",
+      "rule": "uuid base64-decoded (twice: bytes + CRC).",
+      "tests": [
+        "test_c08_packets_connect_packet_write_registration",
+        "test_all_c08_packets_connect_packet_write_input_evidence_is_exact",
+        "test_packets_connect_packet_write_state",
+        "test_reference_graph_and_actual_c08_packets_connect_packet_write"
+      ],
+      "runtime_proof": "/root/C08PacketsConnectPacketWriteProof"
+    },
+    "source_packets_connect_packet_write_state_input.uuid_bytes": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_packets_connect_packet_write_state",
+      "godot_symbol": "source_packets_connect_packet_write_state_input.uuid_bytes",
+      "java_source": "core/src/mindustry/net/Packets.java",
+      "java_method": "Packets.ConnectPacket.write(Writes)",
+      "java_expr": "            buffer.b(b);",
+      "rule": "Precomputed Base64Coder.decode(uuid) bytes.",
+      "tests": [
+        "test_c08_packets_connect_packet_write_registration",
+        "test_all_c08_packets_connect_packet_write_input_evidence_is_exact",
+        "test_packets_connect_packet_write_state",
+        "test_reference_graph_and_actual_c08_packets_connect_packet_write"
+      ],
+      "runtime_proof": "/root/C08PacketsConnectPacketWriteProof"
+    },
+    "source_packets_connect_packet_write_state_input.crc_value": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_packets_connect_packet_write_state",
+      "godot_symbol": "source_packets_connect_packet_write_state_input.crc_value",
+      "java_source": "core/src/mindustry/net/Packets.java",
+      "java_method": "Packets.ConnectPacket.write(Writes)",
+      "java_expr": "            buffer.l(crc.getValue());",
+      "rule": "Precomputed CRC32 of decoded uuid, written as long.",
+      "tests": [
+        "test_c08_packets_connect_packet_write_registration",
+        "test_all_c08_packets_connect_packet_write_input_evidence_is_exact",
+        "test_packets_connect_packet_write_state",
+        "test_reference_graph_and_actual_c08_packets_connect_packet_write"
+      ],
+      "runtime_proof": "/root/C08PacketsConnectPacketWriteProof"
+    },
+    "source_packets_connect_packet_write_state_input.mobile": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_packets_connect_packet_write_state",
+      "godot_symbol": "source_packets_connect_packet_write_state_input.mobile",
+      "java_source": "core/src/mindustry/net/Packets.java",
+      "java_method": "Packets.ConnectPacket.write(Writes)",
+      "java_expr": "            buffer.b(mobile ? (byte)1 : 0);",
+      "rule": "mobile written as byte 1/0.",
+      "tests": [
+        "test_c08_packets_connect_packet_write_registration",
+        "test_all_c08_packets_connect_packet_write_input_evidence_is_exact",
+        "test_packets_connect_packet_write_state",
+        "test_reference_graph_and_actual_c08_packets_connect_packet_write"
+      ],
+      "runtime_proof": "/root/C08PacketsConnectPacketWriteProof"
+    },
+    "source_packets_connect_packet_write_state_input.color": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_packets_connect_packet_write_state",
+      "godot_symbol": "source_packets_connect_packet_write_state_input.color",
+      "java_source": "core/src/mindustry/net/Packets.java",
+      "java_method": "Packets.ConnectPacket.write(Writes)",
+      "java_expr": "            buffer.i(color);",
+      "rule": "color written as int.",
+      "tests": [
+        "test_c08_packets_connect_packet_write_registration",
+        "test_all_c08_packets_connect_packet_write_input_evidence_is_exact",
+        "test_packets_connect_packet_write_state",
+        "test_reference_graph_and_actual_c08_packets_connect_packet_write"
+      ],
+      "runtime_proof": "/root/C08PacketsConnectPacketWriteProof"
+    },
+    "source_packets_connect_packet_write_state_input.mods": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_packets_connect_packet_write_state",
+      "godot_symbol": "source_packets_connect_packet_write_state_input.mods",
+      "java_source": "core/src/mindustry/net/Packets.java",
+      "java_method": "Packets.ConnectPacket.write(Writes)",
+      "java_expr": "            buffer.b((byte)mods.size);",
+      "rule": "Mod names; count narrowed to signed byte, then each writeString.",
+      "tests": [
+        "test_c08_packets_connect_packet_write_registration",
+        "test_all_c08_packets_connect_packet_write_input_evidence_is_exact",
+        "test_packets_connect_packet_write_state",
+        "test_reference_graph_and_actual_c08_packets_connect_packet_write"
+      ],
+      "runtime_proof": "/root/C08PacketsConnectPacketWriteProof"
+    },
+    "source_packets_connect_packet_write_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_packets_connect_packet_write_state",
+      "godot_symbol": "source_packets_connect_packet_write_state_result.ops",
+      "java_source": "core/src/mindustry/net/Packets.java",
+      "java_method": "Packets.ConnectPacket.write(Writes)",
+      "java_expr": "            buffer.i(Version.build);",
+      "rule": "Write ops in exact Java order.",
+      "tests": [
+        "test_c08_packets_connect_packet_write_registration",
+        "test_all_c08_packets_connect_packet_write_input_evidence_is_exact",
+        "test_packets_connect_packet_write_state",
+        "test_reference_graph_and_actual_c08_packets_connect_packet_write"
+      ],
+      "runtime_proof": "/root/C08PacketsConnectPacketWriteProof"
+    },
+    "source_packets_connect_packet_write_state_result.mods_count_byte": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_packets_connect_packet_write_state",
+      "godot_symbol": "source_packets_connect_packet_write_state_result.mods_count_byte",
+      "java_source": "core/src/mindustry/net/Packets.java",
+      "java_method": "Packets.ConnectPacket.write(Writes)",
+      "java_expr": "            buffer.b((byte)mods.size);",
+      "rule": "(byte)mods.size: wraps past 127.",
+      "tests": [
+        "test_c08_packets_connect_packet_write_registration",
+        "test_all_c08_packets_connect_packet_write_input_evidence_is_exact",
+        "test_packets_connect_packet_write_state",
+        "test_reference_graph_and_actual_c08_packets_connect_packet_write"
+      ],
+      "runtime_proof": "/root/C08PacketsConnectPacketWriteProof"
+    },
+    "source_packets_connect_packet_write_state_result.crc_value": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_packets_connect_packet_write_state",
+      "godot_symbol": "source_packets_connect_packet_write_state_result.crc_value",
+      "java_source": "core/src/mindustry/net/Packets.java",
+      "java_method": "Packets.ConnectPacket.write(Writes)",
+      "java_expr": "            buffer.l(crc.getValue());",
+      "rule": "CRC long as written; read() never consumes it.",
+      "tests": [
+        "test_c08_packets_connect_packet_write_registration",
+        "test_all_c08_packets_connect_packet_write_input_evidence_is_exact",
+        "test_packets_connect_packet_write_state",
+        "test_reference_graph_and_actual_c08_packets_connect_packet_write"
+      ],
+      "runtime_proof": "/root/C08PacketsConnectPacketWriteProof"
+    },
+    "source_packets_connect_packet_read_state_input.version_value": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_packets_connect_packet_read_state",
+      "godot_symbol": "source_packets_connect_packet_read_state_input.version_value",
+      "java_source": "core/src/mindustry/net/Packets.java",
+      "java_method": "Packets.ConnectPacket.read(Reads)",
+      "java_expr": "            version = buffer.i();",
+      "rule": "Precomputed buffer.i() for version.",
+      "tests": [
+        "test_c08_packets_connect_packet_read_registration",
+        "test_all_c08_packets_connect_packet_read_input_evidence_is_exact",
+        "test_packets_connect_packet_read_state",
+        "test_reference_graph_and_actual_c08_packets_connect_packet_read"
+      ],
+      "runtime_proof": "/root/C08PacketsConnectPacketReadProof"
+    },
+    "source_packets_connect_packet_read_state_input.version_type": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_packets_connect_packet_read_state",
+      "godot_symbol": "source_packets_connect_packet_read_state_input.version_type",
+      "java_source": "core/src/mindustry/net/Packets.java",
+      "java_method": "Packets.ConnectPacket.read(Reads)",
+      "java_expr": "            versionType = TypeIO.readString(buffer);",
+      "rule": "Precomputed TypeIO.readString result.",
+      "tests": [
+        "test_c08_packets_connect_packet_read_registration",
+        "test_all_c08_packets_connect_packet_read_input_evidence_is_exact",
+        "test_packets_connect_packet_read_state",
+        "test_reference_graph_and_actual_c08_packets_connect_packet_read"
+      ],
+      "runtime_proof": "/root/C08PacketsConnectPacketReadProof"
+    },
+    "source_packets_connect_packet_read_state_input.name": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_packets_connect_packet_read_state",
+      "godot_symbol": "source_packets_connect_packet_read_state_input.name",
+      "java_source": "core/src/mindustry/net/Packets.java",
+      "java_method": "Packets.ConnectPacket.read(Reads)",
+      "java_expr": "            name = TypeIO.readString(buffer);",
+      "rule": "Precomputed TypeIO.readString result.",
+      "tests": [
+        "test_c08_packets_connect_packet_read_registration",
+        "test_all_c08_packets_connect_packet_read_input_evidence_is_exact",
+        "test_packets_connect_packet_read_state",
+        "test_reference_graph_and_actual_c08_packets_connect_packet_read"
+      ],
+      "runtime_proof": "/root/C08PacketsConnectPacketReadProof"
+    },
+    "source_packets_connect_packet_read_state_input.locale": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_packets_connect_packet_read_state",
+      "godot_symbol": "source_packets_connect_packet_read_state_input.locale",
+      "java_source": "core/src/mindustry/net/Packets.java",
+      "java_method": "Packets.ConnectPacket.read(Reads)",
+      "java_expr": "            locale = TypeIO.readString(buffer);",
+      "rule": "Precomputed TypeIO.readString result.",
+      "tests": [
+        "test_c08_packets_connect_packet_read_registration",
+        "test_all_c08_packets_connect_packet_read_input_evidence_is_exact",
+        "test_packets_connect_packet_read_state",
+        "test_reference_graph_and_actual_c08_packets_connect_packet_read"
+      ],
+      "runtime_proof": "/root/C08PacketsConnectPacketReadProof"
+    },
+    "source_packets_connect_packet_read_state_input.usid": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_packets_connect_packet_read_state",
+      "godot_symbol": "source_packets_connect_packet_read_state_input.usid",
+      "java_source": "core/src/mindustry/net/Packets.java",
+      "java_method": "Packets.ConnectPacket.read(Reads)",
+      "java_expr": "            usid = TypeIO.readString(buffer);",
+      "rule": "Precomputed TypeIO.readString result.",
+      "tests": [
+        "test_c08_packets_connect_packet_read_registration",
+        "test_all_c08_packets_connect_packet_read_input_evidence_is_exact",
+        "test_packets_connect_packet_read_state",
+        "test_reference_graph_and_actual_c08_packets_connect_packet_read"
+      ],
+      "runtime_proof": "/root/C08PacketsConnectPacketReadProof"
+    },
+    "source_packets_connect_packet_read_state_input.id_bytes": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_packets_connect_packet_read_state",
+      "godot_symbol": "source_packets_connect_packet_read_state_input.id_bytes",
+      "java_source": "core/src/mindustry/net/Packets.java",
+      "java_method": "Packets.ConnectPacket.read(Reads)",
+      "java_expr": "            byte[] idbytes =  buffer.b(16);",
+      "rule": "The 16 uuid bytes read by buffer.b(16).",
+      "tests": [
+        "test_c08_packets_connect_packet_read_registration",
+        "test_all_c08_packets_connect_packet_read_input_evidence_is_exact",
+        "test_packets_connect_packet_read_state",
+        "test_reference_graph_and_actual_c08_packets_connect_packet_read"
+      ],
+      "runtime_proof": "/root/C08PacketsConnectPacketReadProof"
+    },
+    "source_packets_connect_packet_read_state_input.mobile_byte": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_packets_connect_packet_read_state",
+      "godot_symbol": "source_packets_connect_packet_read_state_input.mobile_byte",
+      "java_source": "core/src/mindustry/net/Packets.java",
+      "java_method": "Packets.ConnectPacket.read(Reads)",
+      "java_expr": "            mobile = buffer.b() == 1;",
+      "rule": "Precomputed buffer.b(); mobile only when exactly 1.",
+      "tests": [
+        "test_c08_packets_connect_packet_read_registration",
+        "test_all_c08_packets_connect_packet_read_input_evidence_is_exact",
+        "test_packets_connect_packet_read_state",
+        "test_reference_graph_and_actual_c08_packets_connect_packet_read"
+      ],
+      "runtime_proof": "/root/C08PacketsConnectPacketReadProof"
+    },
+    "source_packets_connect_packet_read_state_input.color_value": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_packets_connect_packet_read_state",
+      "godot_symbol": "source_packets_connect_packet_read_state_input.color_value",
+      "java_source": "core/src/mindustry/net/Packets.java",
+      "java_method": "Packets.ConnectPacket.read(Reads)",
+      "java_expr": "            color = buffer.i();",
+      "rule": "Precomputed buffer.i() for color.",
+      "tests": [
+        "test_c08_packets_connect_packet_read_registration",
+        "test_all_c08_packets_connect_packet_read_input_evidence_is_exact",
+        "test_packets_connect_packet_read_state",
+        "test_reference_graph_and_actual_c08_packets_connect_packet_read"
+      ],
+      "runtime_proof": "/root/C08PacketsConnectPacketReadProof"
+    },
+    "source_packets_connect_packet_read_state_input.total_mods": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_packets_connect_packet_read_state",
+      "godot_symbol": "source_packets_connect_packet_read_state_input.total_mods",
+      "java_source": "core/src/mindustry/net/Packets.java",
+      "java_method": "Packets.ConnectPacket.read(Reads)",
+      "java_expr": "            int totalMods = buffer.b();",
+      "rule": "Signed byte mod count; negative throws in Seq capacity.",
+      "tests": [
+        "test_c08_packets_connect_packet_read_registration",
+        "test_all_c08_packets_connect_packet_read_input_evidence_is_exact",
+        "test_packets_connect_packet_read_state",
+        "test_reference_graph_and_actual_c08_packets_connect_packet_read"
+      ],
+      "runtime_proof": "/root/C08PacketsConnectPacketReadProof"
+    },
+    "source_packets_connect_packet_read_state_input.mod_strings": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_packets_connect_packet_read_state",
+      "godot_symbol": "source_packets_connect_packet_read_state_input.mod_strings",
+      "java_source": "core/src/mindustry/net/Packets.java",
+      "java_method": "Packets.ConnectPacket.read(Reads)",
+      "java_expr": "                mods.add(TypeIO.readString(buffer));",
+      "rule": "Precomputed readString results per mod.",
+      "tests": [
+        "test_c08_packets_connect_packet_read_registration",
+        "test_all_c08_packets_connect_packet_read_input_evidence_is_exact",
+        "test_packets_connect_packet_read_state",
+        "test_reference_graph_and_actual_c08_packets_connect_packet_read"
+      ],
+      "runtime_proof": "/root/C08PacketsConnectPacketReadProof"
+    },
+    "source_packets_connect_packet_read_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_packets_connect_packet_read_state",
+      "godot_symbol": "source_packets_connect_packet_read_state_result.ops",
+      "java_source": "core/src/mindustry/net/Packets.java",
+      "java_method": "Packets.ConnectPacket.read(Reads)",
+      "java_expr": "            version = buffer.i();",
+      "rule": "Read ops in Java order; no long read for the CRC write() emitted.",
+      "tests": [
+        "test_c08_packets_connect_packet_read_registration",
+        "test_all_c08_packets_connect_packet_read_input_evidence_is_exact",
+        "test_packets_connect_packet_read_state",
+        "test_reference_graph_and_actual_c08_packets_connect_packet_read"
+      ],
+      "runtime_proof": "/root/C08PacketsConnectPacketReadProof"
+    },
+    "source_packets_connect_packet_read_state_result.version": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_packets_connect_packet_read_state",
+      "godot_symbol": "source_packets_connect_packet_read_state_result.version",
+      "java_source": "core/src/mindustry/net/Packets.java",
+      "java_method": "Packets.ConnectPacket.read(Reads)",
+      "java_expr": "            version = buffer.i();",
+      "rule": "version assigned.",
+      "tests": [
+        "test_c08_packets_connect_packet_read_registration",
+        "test_all_c08_packets_connect_packet_read_input_evidence_is_exact",
+        "test_packets_connect_packet_read_state",
+        "test_reference_graph_and_actual_c08_packets_connect_packet_read"
+      ],
+      "runtime_proof": "/root/C08PacketsConnectPacketReadProof"
+    },
+    "source_packets_connect_packet_read_state_result.version_type": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_packets_connect_packet_read_state",
+      "godot_symbol": "source_packets_connect_packet_read_state_result.version_type",
+      "java_source": "core/src/mindustry/net/Packets.java",
+      "java_method": "Packets.ConnectPacket.read(Reads)",
+      "java_expr": "            versionType = TypeIO.readString(buffer);",
+      "rule": "versionType assigned.",
+      "tests": [
+        "test_c08_packets_connect_packet_read_registration",
+        "test_all_c08_packets_connect_packet_read_input_evidence_is_exact",
+        "test_packets_connect_packet_read_state",
+        "test_reference_graph_and_actual_c08_packets_connect_packet_read"
+      ],
+      "runtime_proof": "/root/C08PacketsConnectPacketReadProof"
+    },
+    "source_packets_connect_packet_read_state_result.name": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_packets_connect_packet_read_state",
+      "godot_symbol": "source_packets_connect_packet_read_state_result.name",
+      "java_source": "core/src/mindustry/net/Packets.java",
+      "java_method": "Packets.ConnectPacket.read(Reads)",
+      "java_expr": "            name = TypeIO.readString(buffer);",
+      "rule": "name assigned.",
+      "tests": [
+        "test_c08_packets_connect_packet_read_registration",
+        "test_all_c08_packets_connect_packet_read_input_evidence_is_exact",
+        "test_packets_connect_packet_read_state",
+        "test_reference_graph_and_actual_c08_packets_connect_packet_read"
+      ],
+      "runtime_proof": "/root/C08PacketsConnectPacketReadProof"
+    },
+    "source_packets_connect_packet_read_state_result.locale": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_packets_connect_packet_read_state",
+      "godot_symbol": "source_packets_connect_packet_read_state_result.locale",
+      "java_source": "core/src/mindustry/net/Packets.java",
+      "java_method": "Packets.ConnectPacket.read(Reads)",
+      "java_expr": "            locale = TypeIO.readString(buffer);",
+      "rule": "locale assigned.",
+      "tests": [
+        "test_c08_packets_connect_packet_read_registration",
+        "test_all_c08_packets_connect_packet_read_input_evidence_is_exact",
+        "test_packets_connect_packet_read_state",
+        "test_reference_graph_and_actual_c08_packets_connect_packet_read"
+      ],
+      "runtime_proof": "/root/C08PacketsConnectPacketReadProof"
+    },
+    "source_packets_connect_packet_read_state_result.usid": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_packets_connect_packet_read_state",
+      "godot_symbol": "source_packets_connect_packet_read_state_result.usid",
+      "java_source": "core/src/mindustry/net/Packets.java",
+      "java_method": "Packets.ConnectPacket.read(Reads)",
+      "java_expr": "            usid = TypeIO.readString(buffer);",
+      "rule": "usid assigned.",
+      "tests": [
+        "test_c08_packets_connect_packet_read_registration",
+        "test_all_c08_packets_connect_packet_read_input_evidence_is_exact",
+        "test_packets_connect_packet_read_state",
+        "test_reference_graph_and_actual_c08_packets_connect_packet_read"
+      ],
+      "runtime_proof": "/root/C08PacketsConnectPacketReadProof"
+    },
+    "source_packets_connect_packet_read_state_result.uuid": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_packets_connect_packet_read_state",
+      "godot_symbol": "source_packets_connect_packet_read_state_result.uuid",
+      "java_source": "core/src/mindustry/net/Packets.java",
+      "java_method": "Packets.ConnectPacket.read(Reads)",
+      "java_expr": "            uuid = new String(Base64Coder.encode(idbytes));",
+      "rule": "uuid = base64 of the 16 id bytes.",
+      "tests": [
+        "test_c08_packets_connect_packet_read_registration",
+        "test_all_c08_packets_connect_packet_read_input_evidence_is_exact",
+        "test_packets_connect_packet_read_state",
+        "test_reference_graph_and_actual_c08_packets_connect_packet_read"
+      ],
+      "runtime_proof": "/root/C08PacketsConnectPacketReadProof"
+    },
+    "source_packets_connect_packet_read_state_result.mobile": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_packets_connect_packet_read_state",
+      "godot_symbol": "source_packets_connect_packet_read_state_result.mobile",
+      "java_source": "core/src/mindustry/net/Packets.java",
+      "java_method": "Packets.ConnectPacket.read(Reads)",
+      "java_expr": "            mobile = buffer.b() == 1;",
+      "rule": "mobile = (byte == 1) exactly.",
+      "tests": [
+        "test_c08_packets_connect_packet_read_registration",
+        "test_all_c08_packets_connect_packet_read_input_evidence_is_exact",
+        "test_packets_connect_packet_read_state",
+        "test_reference_graph_and_actual_c08_packets_connect_packet_read"
+      ],
+      "runtime_proof": "/root/C08PacketsConnectPacketReadProof"
+    },
+    "source_packets_connect_packet_read_state_result.color": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_packets_connect_packet_read_state",
+      "godot_symbol": "source_packets_connect_packet_read_state_result.color",
+      "java_source": "core/src/mindustry/net/Packets.java",
+      "java_method": "Packets.ConnectPacket.read(Reads)",
+      "java_expr": "            color = buffer.i();",
+      "rule": "color assigned.",
+      "tests": [
+        "test_c08_packets_connect_packet_read_registration",
+        "test_all_c08_packets_connect_packet_read_input_evidence_is_exact",
+        "test_packets_connect_packet_read_state",
+        "test_reference_graph_and_actual_c08_packets_connect_packet_read"
+      ],
+      "runtime_proof": "/root/C08PacketsConnectPacketReadProof"
+    },
+    "source_packets_connect_packet_read_state_result.mods": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_packets_connect_packet_read_state",
+      "godot_symbol": "source_packets_connect_packet_read_state_result.mods",
+      "java_source": "core/src/mindustry/net/Packets.java",
+      "java_method": "Packets.ConnectPacket.read(Reads)",
+      "java_expr": "            mods = new Seq<>(totalMods);",
+      "rule": "Mods read in order; empty when totalMods throws.",
+      "tests": [
+        "test_c08_packets_connect_packet_read_registration",
+        "test_all_c08_packets_connect_packet_read_input_evidence_is_exact",
+        "test_packets_connect_packet_read_state",
+        "test_reference_graph_and_actual_c08_packets_connect_packet_read"
+      ],
+      "runtime_proof": "/root/C08PacketsConnectPacketReadProof"
+    },
+    "source_packets_connect_packet_read_state_result.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_packets_connect_packet_read_state",
+      "godot_symbol": "source_packets_connect_packet_read_state_result.error",
+      "java_source": "core/src/mindustry/net/Packets.java",
+      "java_method": "Packets.ConnectPacket.read(Reads)",
+      "java_expr": "            mods = new Seq<>(totalMods);",
+      "rule": "NegativeArraySizeException marker for negative totalMods; null otherwise.",
+      "tests": [
+        "test_c08_packets_connect_packet_read_registration",
+        "test_all_c08_packets_connect_packet_read_input_evidence_is_exact",
+        "test_packets_connect_packet_read_state",
+        "test_reference_graph_and_actual_c08_packets_connect_packet_read"
+      ],
+      "runtime_proof": "/root/C08PacketsConnectPacketReadProof"
     }
   },
   "version": 1

@@ -162616,6 +162616,311 @@
       ],
       "runtime_proof": "/root/C08AdministrationLoadProof",
       "rule": "Source-backed Administration.load() state."
+    },
+    "SourceNetState.source_packets_stream_begin_write_state": {
+      "status": "active",
+      "source_slice": "N2889",
+      "java_source": "core/src/mindustry/net/Packets.java",
+      "source_method": "Packets.StreamBegin.write(Writes)",
+      "params": [
+        {
+          "name": "id",
+          "type": "int",
+          "schema": "source_packets_stream_begin_write_state_input.id"
+        },
+        {
+          "name": "total",
+          "type": "int",
+          "schema": "source_packets_stream_begin_write_state_input.total"
+        },
+        {
+          "name": "type",
+          "type": "int",
+          "schema": "source_packets_stream_begin_write_state_input.type"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "id",
+        "total",
+        "type"
+      ],
+      "tests": [
+        "test_c08_packets_stream_begin_write_registration",
+        "test_all_c08_packets_stream_begin_write_input_evidence_is_exact",
+        "test_packets_stream_begin_write_state",
+        "test_reference_graph_and_actual_c08_packets_stream_begin_write"
+      ],
+      "runtime_proof": "/root/C08PacketsStreamBeginWriteProof",
+      "rule": "Source-backed Packets.StreamBegin.write(Writes) state."
+    },
+    "SourceNetState.source_packets_stream_begin_read_state": {
+      "status": "active",
+      "source_slice": "N2889",
+      "java_source": "core/src/mindustry/net/Packets.java",
+      "source_method": "Packets.StreamBegin.read(Reads)",
+      "params": [
+        {
+          "name": "id_value",
+          "type": "int",
+          "schema": "source_packets_stream_begin_read_state_input.id_value"
+        },
+        {
+          "name": "total_value",
+          "type": "int",
+          "schema": "source_packets_stream_begin_read_state_input.total_value"
+        },
+        {
+          "name": "type_value",
+          "type": "int",
+          "schema": "source_packets_stream_begin_read_state_input.type_value"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "id",
+        "total",
+        "type"
+      ],
+      "tests": [
+        "test_c08_packets_stream_begin_read_registration",
+        "test_all_c08_packets_stream_begin_read_input_evidence_is_exact",
+        "test_packets_stream_begin_read_state",
+        "test_reference_graph_and_actual_c08_packets_stream_begin_read"
+      ],
+      "runtime_proof": "/root/C08PacketsStreamBeginReadProof",
+      "rule": "Source-backed Packets.StreamBegin.read(Reads) state."
+    },
+    "SourceNetState.source_packets_stream_chunk_write_state": {
+      "status": "active",
+      "source_slice": "N2889",
+      "java_source": "core/src/mindustry/net/Packets.java",
+      "source_method": "Packets.StreamChunk.write(Writes)",
+      "params": [
+        {
+          "name": "id",
+          "type": "int",
+          "schema": "source_packets_stream_chunk_write_state_input.id"
+        },
+        {
+          "name": "data",
+          "type": "Array",
+          "schema": "source_packets_stream_chunk_write_state_input.data"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "id",
+        "data_length",
+        "short_length",
+        "data"
+      ],
+      "tests": [
+        "test_c08_packets_stream_chunk_write_registration",
+        "test_all_c08_packets_stream_chunk_write_input_evidence_is_exact",
+        "test_packets_stream_chunk_write_state",
+        "test_reference_graph_and_actual_c08_packets_stream_chunk_write"
+      ],
+      "runtime_proof": "/root/C08PacketsStreamChunkWriteProof",
+      "rule": "Source-backed Packets.StreamChunk.write(Writes) state."
+    },
+    "SourceNetState.source_packets_stream_chunk_read_state": {
+      "status": "active",
+      "source_slice": "N2889",
+      "java_source": "core/src/mindustry/net/Packets.java",
+      "source_method": "Packets.StreamChunk.read(Reads)",
+      "params": [
+        {
+          "name": "id_value",
+          "type": "int",
+          "schema": "source_packets_stream_chunk_read_state_input.id_value"
+        },
+        {
+          "name": "short_length",
+          "type": "int",
+          "schema": "source_packets_stream_chunk_read_state_input.short_length"
+        },
+        {
+          "name": "data_bytes",
+          "type": "Array",
+          "schema": "source_packets_stream_chunk_read_state_input.data_bytes"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "id",
+        "data",
+        "error"
+      ],
+      "tests": [
+        "test_c08_packets_stream_chunk_read_registration",
+        "test_all_c08_packets_stream_chunk_read_input_evidence_is_exact",
+        "test_packets_stream_chunk_read_state",
+        "test_reference_graph_and_actual_c08_packets_stream_chunk_read"
+      ],
+      "runtime_proof": "/root/C08PacketsStreamChunkReadProof",
+      "rule": "Source-backed Packets.StreamChunk.read(Reads) state."
+    },
+    "SourceNetState.source_packets_connect_packet_write_state": {
+      "status": "active",
+      "source_slice": "N2889",
+      "java_source": "core/src/mindustry/net/Packets.java",
+      "source_method": "Packets.ConnectPacket.write(Writes)",
+      "params": [
+        {
+          "name": "version_build",
+          "type": "int",
+          "schema": "source_packets_connect_packet_write_state_input.version_build"
+        },
+        {
+          "name": "version_type",
+          "type": "Variant",
+          "schema": "source_packets_connect_packet_write_state_input.version_type"
+        },
+        {
+          "name": "name",
+          "type": "Variant",
+          "schema": "source_packets_connect_packet_write_state_input.name"
+        },
+        {
+          "name": "locale",
+          "type": "Variant",
+          "schema": "source_packets_connect_packet_write_state_input.locale"
+        },
+        {
+          "name": "usid",
+          "type": "Variant",
+          "schema": "source_packets_connect_packet_write_state_input.usid"
+        },
+        {
+          "name": "uuid",
+          "type": "Variant",
+          "schema": "source_packets_connect_packet_write_state_input.uuid"
+        },
+        {
+          "name": "uuid_bytes",
+          "type": "Array",
+          "schema": "source_packets_connect_packet_write_state_input.uuid_bytes"
+        },
+        {
+          "name": "crc_value",
+          "type": "int",
+          "schema": "source_packets_connect_packet_write_state_input.crc_value"
+        },
+        {
+          "name": "mobile",
+          "type": "bool",
+          "schema": "source_packets_connect_packet_write_state_input.mobile"
+        },
+        {
+          "name": "color",
+          "type": "int",
+          "schema": "source_packets_connect_packet_write_state_input.color"
+        },
+        {
+          "name": "mods",
+          "type": "Array",
+          "schema": "source_packets_connect_packet_write_state_input.mods"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "mods_count_byte",
+        "crc_value"
+      ],
+      "tests": [
+        "test_c08_packets_connect_packet_write_registration",
+        "test_all_c08_packets_connect_packet_write_input_evidence_is_exact",
+        "test_packets_connect_packet_write_state",
+        "test_reference_graph_and_actual_c08_packets_connect_packet_write"
+      ],
+      "runtime_proof": "/root/C08PacketsConnectPacketWriteProof",
+      "rule": "Source-backed Packets.ConnectPacket.write(Writes) state."
+    },
+    "SourceNetState.source_packets_connect_packet_read_state": {
+      "status": "active",
+      "source_slice": "N2889",
+      "java_source": "core/src/mindustry/net/Packets.java",
+      "source_method": "Packets.ConnectPacket.read(Reads)",
+      "params": [
+        {
+          "name": "version_value",
+          "type": "int",
+          "schema": "source_packets_connect_packet_read_state_input.version_value"
+        },
+        {
+          "name": "version_type",
+          "type": "Variant",
+          "schema": "source_packets_connect_packet_read_state_input.version_type"
+        },
+        {
+          "name": "name",
+          "type": "Variant",
+          "schema": "source_packets_connect_packet_read_state_input.name"
+        },
+        {
+          "name": "locale",
+          "type": "Variant",
+          "schema": "source_packets_connect_packet_read_state_input.locale"
+        },
+        {
+          "name": "usid",
+          "type": "Variant",
+          "schema": "source_packets_connect_packet_read_state_input.usid"
+        },
+        {
+          "name": "id_bytes",
+          "type": "Array",
+          "schema": "source_packets_connect_packet_read_state_input.id_bytes"
+        },
+        {
+          "name": "mobile_byte",
+          "type": "int",
+          "schema": "source_packets_connect_packet_read_state_input.mobile_byte"
+        },
+        {
+          "name": "color_value",
+          "type": "int",
+          "schema": "source_packets_connect_packet_read_state_input.color_value"
+        },
+        {
+          "name": "total_mods",
+          "type": "int",
+          "schema": "source_packets_connect_packet_read_state_input.total_mods"
+        },
+        {
+          "name": "mod_strings",
+          "type": "Array",
+          "schema": "source_packets_connect_packet_read_state_input.mod_strings"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "version",
+        "version_type",
+        "name",
+        "locale",
+        "usid",
+        "uuid",
+        "mobile",
+        "color",
+        "mods",
+        "error"
+      ],
+      "tests": [
+        "test_c08_packets_connect_packet_read_registration",
+        "test_all_c08_packets_connect_packet_read_input_evidence_is_exact",
+        "test_packets_connect_packet_read_state",
+        "test_reference_graph_and_actual_c08_packets_connect_packet_read"
+      ],
+      "runtime_proof": "/root/C08PacketsConnectPacketReadProof",
+      "rule": "Source-backed Packets.ConnectPacket.read(Reads) state."
     }
   },
   "policy": {

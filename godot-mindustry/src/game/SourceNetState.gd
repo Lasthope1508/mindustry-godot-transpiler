@@ -137,10 +137,62 @@ static func source_packets_asset_stream_incremental_state() -> Dictionary:
 static func source_packets_stream_begin_allow_state(server: bool) -> Dictionary:
 	return {"allow": not server}
 
+# Packets.StreamBegin.write(Writes) (Packets.java:102-107, N2889):
+# stream descriptor, i(id) then i(total) then b(type).
+static func source_packets_stream_begin_write_state(id: int, total: int, type: int) -> Dictionary:
+	var type_byte := wrapi(type, -128, 128)
+	return {"ops": [["i", id], ["i", total], ["b", type_byte]], "id": id, "total": total, "type": type_byte}
+
+# Packets.StreamBegin.read(Reads) (Packets.java:109-114, N2889):
+# id, total, type read back in the same order.
+static func source_packets_stream_begin_read_state(id_value: int, total_value: int, type_value: int) -> Dictionary:
+	return {"ops": [["i"], ["i"], ["b"]], "id": id_value, "total": total_value, "type": wrapi(type_value, -128, 128)}
+
 # Packets.StreamChunk.allow(boolean) (Packets.java:122-124,
 # N2867 twin-register, owner N2602): return !server.
 static func source_packets_stream_chunk_allow_state(server: bool) -> Dictionary:
 	return {"allow": not server}
+
+# Packets.StreamChunk.write(Writes) (Packets.java:126-131, N2889):
+# i(id), s of the short-narrowed length (wraps past 32767),
+# then every data byte regardless of that wrap.
+static func source_packets_stream_chunk_write_state(id: int, data: Array) -> Dictionary:
+	var short_length := wrapi(data.size(), -32768, 32768)
+	return {"ops": [["i", id], ["s", short_length], ["b", data]], "id": id, "data_length": data.size(), "short_length": short_length, "data": data}
+
+# Packets.StreamChunk.read(Reads) (Packets.java:133-137, N2889):
+# signed short length feeds the byte-array read; a negative
+# length throws before any data is assigned, id already set.
+static func source_packets_stream_chunk_read_state(id_value: int, short_length: int, data_bytes: Array) -> Dictionary:
+	if short_length < 0:
+		return {"ops": [["i"], ["s"], ["b", short_length]], "id": id_value, "data": [], "error": "NegativeArraySizeException"}
+	return {"ops": [["i"], ["s"], ["b", short_length]], "id": id_value, "data": data_bytes.slice(0, short_length), "error": null}
+
+# Packets.ConnectPacket.write(Writes) (Packets.java:148-168,
+# N2889): build number first (not the version field), four
+# strings, decoded uuid bytes, CRC32 long of the uuid decoded
+# a second time, mobile byte, color, byte-narrowed mod count,
+# then each mod string.
+static func source_packets_connect_packet_write_state(version_build: int, version_type: Variant, name: Variant, locale: Variant, usid: Variant, uuid: Variant, uuid_bytes: Array, crc_value: int, mobile: bool, color: int, mods: Array) -> Dictionary:
+	var ops: Array = [["i", version_build], ["write_string", version_type], ["write_string", name], ["write_string", locale], ["write_string", usid], ["decode_uuid", uuid], ["b", uuid_bytes], ["crc32", uuid], ["l", crc_value], ["b", 1 if mobile else 0], ["i", color], ["b", wrapi(mods.size(), -128, 128)]]
+	for mod_name in mods:
+		ops.append(["write_string", mod_name])
+	return {"ops": ops, "mods_count_byte": wrapi(mods.size(), -128, 128), "crc_value": crc_value}
+
+# Packets.ConnectPacket.read(Reads) (Packets.java:170-186,
+# N2889): mirror reads, but the CRC long is never consumed;
+# mobile is true only for byte exactly 1; a negative signed
+# mod count throws after the earlier fields are assigned.
+static func source_packets_connect_packet_read_state(version_value: int, version_type: Variant, name: Variant, locale: Variant, usid: Variant, id_bytes: Array, mobile_byte: int, color_value: int, total_mods: int, mod_strings: Array) -> Dictionary:
+	var ops: Array = [["i"], ["read_string"], ["read_string"], ["read_string"], ["read_string"], ["b", 16], ["b"], ["i"], ["b"]]
+	var uuid := Marshalls.raw_to_base64(PackedByteArray(id_bytes)) if not id_bytes.is_empty() else ""
+	if total_mods < 0:
+		return {"ops": ops, "version": version_value, "version_type": version_type, "name": name, "locale": locale, "usid": usid, "uuid": uuid, "mobile": mobile_byte == 1, "color": color_value, "mods": [], "error": "NegativeArraySizeException"}
+	var mods: Array = []
+	for i in total_mods:
+		ops.append(["read_string"])
+		mods.append(mod_strings[i] if i < mod_strings.size() else null)
+	return {"ops": ops, "version": version_value, "version_type": version_type, "name": name, "locale": locale, "usid": usid, "uuid": uuid, "mobile": mobile_byte == 1, "color": color_value, "mods": mods, "error": null}
 
 # Packets.ConnectPacket.getPriority() (Packets.java:189-191,
 # N2867 twin-register, owner N2602): return priorityHigh.
