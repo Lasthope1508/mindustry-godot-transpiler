@@ -414345,6 +414345,1142 @@
       },
       "runtime_proof": "/root/C08BeControlCheckUpdateProof",
       "rule": "Source-backed BeControl.checkUpdate(Boolc) state."
+    },
+    "source_be_control_show_update_dialog_state_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_be_control_show_update_dialog_state",
+      "source_slice": "N2910",
+      "keys": {
+        "update_available": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/BeControl.java",
+          "java_expr": "        if(!updateAvailable) return;",
+          "rule": "Field gate: false returns immediately, checkUpdates untouched, no log or dialog.",
+          "used_by": [
+            "SourceNetState.source_be_control_show_update_dialog_state"
+          ]
+        },
+        "check_updates": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/BeControl.java",
+          "java_expr": "            checkUpdates = false;",
+          "rule": "Prior checkUpdates field; set false before the confirm non-headless, at the end of the headless leg, untouched on early return.",
+          "used_by": [
+            "SourceNetState.source_be_control_show_update_dialog_state"
+          ]
+        },
+        "headless": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/BeControl.java",
+          "java_expr": "        if(!headless){",
+          "rule": "Selects the confirm-dialog leg versus the log/auto-download leg.",
+          "used_by": [
+            "SourceNetState.source_be_control_show_update_dialog_state"
+          ]
+        },
+        "update_build": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/BeControl.java",
+          "java_expr": "Core.bundle.format(\"be.update\", \"\") + \" \" + updateBuild",
+          "rule": "Build appended to the confirm text and embedded in client-be/server-be jar names and the headless log.",
+          "used_by": [
+            "SourceNetState.source_be_control_show_update_dialog_state"
+          ]
+        },
+        "update_url": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/BeControl.java",
+          "java_expr": "                    download(updateUrl, file,",
+          "rule": "Download URL handed to download() in both legs; null is passed through to the download descriptor.",
+          "used_by": [
+            "SourceNetState.source_be_control_show_update_dialog_state"
+          ]
+        },
+        "bundle_be_update_text": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/BeControl.java",
+          "java_expr": "Core.bundle.format(\"be.update\", \"\")",
+          "rule": "Core.bundle.format be.update result with the empty-string argument, before the build suffix is appended.",
+          "used_by": [
+            "SourceNetState.source_be_control_show_update_dialog_state"
+          ]
+        },
+        "bundle_be_updating_text": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/BeControl.java",
+          "java_expr": "Core.bundle.get(\"be.updating\")",
+          "rule": "Bar text while length is still 0; also the dialog title key is the literal @be.updating.",
+          "used_by": [
+            "SourceNetState.source_be_control_show_update_dialog_state"
+          ]
+        },
+        "bundle_format_error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/BeControl.java",
+          "java_expr": "Core.bundle.format(\"be.update\", \"\")",
+          "rule": "Throwable name from the bundle format, or null; checkUpdates is already false and it propagates.",
+          "used_by": [
+            "SourceNetState.source_be_control_show_update_dialog_state"
+          ]
+        },
+        "confirm_throw_error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/BeControl.java",
+          "java_expr": "ui.showCustomConfirm(",
+          "rule": "Throwable name from showCustomConfirm itself, or null; checkUpdates is already false and it propagates.",
+          "used_by": [
+            "SourceNetState.source_be_control_show_update_dialog_state"
+          ]
+        },
+        "confirm_outcome": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/BeControl.java",
+          "java_expr": "\"@be.update.confirm\", \"@ok\", \"@be.ignore\"",
+          "rule": "Which confirm callback fires: pending, ok, or ignore (ignore only re-sets checkUpdates false).",
+          "used_by": [
+            "SourceNetState.source_be_control_show_update_dialog_state"
+          ]
+        },
+        "bebuild_directory": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/BeControl.java",
+          "java_expr": "bebuildDirectory.child(\"client-be-\" + updateBuild + \".jar\")",
+          "rule": "bebuildDirectory path; the ok leg downloads into its client-be-<build>.jar child.",
+          "used_by": [
+            "SourceNetState.source_be_control_show_update_dialog_state"
+          ]
+        },
+        "becopy_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/BeControl.java",
+          "java_expr": "OS.hasProp(\"becopy\")",
+          "rule": "Whether the becopy property is set; selects fileDest source in the ok leg.",
+          "used_by": [
+            "SourceNetState.source_be_control_show_update_dialog_state"
+          ]
+        },
+        "becopy_path": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/BeControl.java",
+          "java_expr": "Fi.get(OS.prop(\"becopy\"))",
+          "rule": "becopy property path used as fileDest when present.",
+          "used_by": [
+            "SourceNetState.source_be_control_show_update_dialog_state"
+          ]
+        },
+        "code_source_path": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/BeControl.java",
+          "java_expr": "BeControl.class.getProtectionDomain().getCodeSource().getLocation().toURI().getPath()",
+          "rule": "Code-source jar path used as fileDest when becopy is absent.",
+          "used_by": [
+            "SourceNetState.source_be_control_show_update_dialog_state"
+          ]
+        },
+        "ok_setup_error_stage": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/BeControl.java",
+          "java_expr": "                try{",
+          "rule": "Ok-callback throw stage: empty, file_dest, dialog_create, download_call, or after_download; all caught as Exception.",
+          "used_by": [
+            "SourceNetState.source_be_control_show_update_dialog_state"
+          ]
+        },
+        "ok_setup_error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/BeControl.java",
+          "java_expr": "                }catch(Exception e){",
+          "rule": "Exception name thrown at the ok setup stage, or null; caught and shown via showException.",
+          "used_by": [
+            "SourceNetState.source_be_control_show_update_dialog_state"
+          ]
+        },
+        "download_outcome": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/BeControl.java",
+          "java_expr": "download(updateUrl, dest,",
+          "rule": "Async download callback outcome: pending, done, or error.",
+          "used_by": [
+            "SourceNetState.source_be_control_show_update_dialog_state"
+          ]
+        },
+        "download_error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/BeControl.java",
+          "java_expr": "                    }, e -> {",
+          "rule": "Throwable delivered to the download error callback; non-headless hides the dialog then shows it, headless prints its stack trace.",
+          "used_by": [
+            "SourceNetState.source_be_control_show_update_dialog_state"
+          ]
+        },
+        "download_length_value": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/BeControl.java",
+          "java_expr": "i -> length[0] = i",
+          "rule": "Length callback value (length[0] non-headless, len headless), or null when the callback never fired; 0 default drives the bar text.",
+          "used_by": [
+            "SourceNetState.source_be_control_show_update_dialog_state"
+          ]
+        },
+        "progress_value": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/BeControl.java",
+          "java_expr": "v -> progress[0] = v",
+          "rule": "Progress callback value progress[0]; feeds the bar fraction and the MB text without clamping.",
+          "used_by": [
+            "SourceNetState.source_be_control_show_update_dialog_state"
+          ]
+        },
+        "cancel_clicked": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/BeControl.java",
+          "java_expr": "                    dialog.buttons.button(\"@cancel\", Icon.cancel, () -> {",
+          "rule": "Whether the cancel button callback fires after the dialog shows: sets cancel true then hides.",
+          "used_by": [
+            "SourceNetState.source_be_control_show_update_dialog_state"
+          ]
+        },
+        "is_mac": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/BeControl.java",
+          "java_expr": "Runtime.getRuntime().exec(OS.isMac ?",
+          "rule": "Only Mac prepends -XstartOnFirstThread to the exec arguments.",
+          "used_by": [
+            "SourceNetState.source_be_control_show_update_dialog_state"
+          ]
+        },
+        "java_path": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/BeControl.java",
+          "java_expr": "new String[]{javaPath, \"-XstartOnFirstThread\"",
+          "rule": "javaPath executable, first exec argument in both variants.",
+          "used_by": [
+            "SourceNetState.source_be_control_show_update_dialog_state"
+          ]
+        },
+        "version_build": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/BeControl.java",
+          "java_expr": "\"-DlastBuild=\" + Version.build",
+          "rule": "Version.build embedded as -DlastBuild in the exec arguments.",
+          "used_by": [
+            "SourceNetState.source_be_control_show_update_dialog_state"
+          ]
+        },
+        "exec_error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/BeControl.java",
+          "java_expr": "                        }catch(IOException e){",
+          "rule": "Throwable name from Runtime.exec in the done callback, or null.",
+          "used_by": [
+            "SourceNetState.source_be_control_show_update_dialog_state"
+          ]
+        },
+        "exec_error_is_io": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/BeControl.java",
+          "java_expr": "                        }catch(IOException e){",
+          "rule": "True when the exec throw is an IOException (caught, showException, no exit); false propagates to the download catch, which hides the dialog and shows it.",
+          "used_by": [
+            "SourceNetState.source_be_control_show_update_dialog_state"
+          ]
+        },
+        "auto_update": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/BeControl.java",
+          "java_expr": "            if(Config.autoUpdate.bool()){",
+          "rule": "Headless only: Config.autoUpdate gate for downloading without a prompt.",
+          "used_by": [
+            "SourceNetState.source_be_control_show_update_dialog_state"
+          ]
+        },
+        "source_path": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/BeControl.java",
+          "java_expr": "                    Fi source = Fi.get(BeControl.class.getProtectionDomain().getCodeSource().getLocation().toURI().getPath());",
+          "rule": "Headless code-source jar path; dest is its server-be-<build>.jar sibling and copyTo replaces it.",
+          "used_by": [
+            "SourceNetState.source_be_control_show_update_dialog_state"
+          ]
+        },
+        "save_directory": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/BeControl.java",
+          "java_expr": "SaveIO.save(saveDirectory.child(\"autosavebe.\" + saveExtension))",
+          "rule": "saveDirectory path for the headless autosave child.",
+          "used_by": [
+            "SourceNetState.source_be_control_show_update_dialog_state"
+          ]
+        },
+        "save_extension": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/BeControl.java",
+          "java_expr": "\"autosavebe.\" + saveExtension",
+          "rule": "saveExtension appended after autosavebe. in the headless save path.",
+          "used_by": [
+            "SourceNetState.source_be_control_show_update_dialog_state"
+          ]
+        },
+        "headless_setup_error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/BeControl.java",
+          "java_expr": "                }catch(Exception e){",
+          "rule": "Exception name from headless setup (source/dest/download call), or null; swallowed with printStackTrace, checkUpdates still set false.",
+          "used_by": [
+            "SourceNetState.source_be_control_show_update_dialog_state"
+          ]
+        },
+        "headless_done_error_stage": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/BeControl.java",
+          "java_expr": "                    () -> Core.app.post(() -> {",
+          "rule": "Headless done-post throw stage: empty, save, kick, or copy; later steps including exit are skipped.",
+          "used_by": [
+            "SourceNetState.source_be_control_show_update_dialog_state"
+          ]
+        },
+        "headless_done_error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/BeControl.java",
+          "java_expr": "                        SaveIO.save(saveDirectory.child(\"autosavebe.\" + saveExtension));",
+          "rule": "Throwable name thrown at the headless done stage, or null; propagates out of the post.",
+          "used_by": [
+            "SourceNetState.source_be_control_show_update_dialog_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08BeControlShowUpdateDialogProof",
+      "rule": "Source-backed BeControl.showUpdateDialog() state."
+    },
+    "source_be_control_show_update_dialog_state_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_be_control_show_update_dialog_state",
+      "source_slice": "N2910",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/BeControl.java",
+          "java_expr": "            ui.showCustomConfirm(Core.bundle.format(\"be.update\", \"\") + \" \" + updateBuild, \"@be.update.confirm\", \"@ok\", \"@be.ignore\", () -> {",
+          "rule": "Ordered descriptor ops for the leg taken, including callback and post ordering.",
+          "used_by": [
+            "SourceNetState.source_be_control_show_update_dialog_state"
+          ]
+        },
+        "early_return": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/BeControl.java",
+          "java_expr": "        if(!updateAvailable) return;",
+          "rule": "True when updateAvailable was false: no ops, checkUpdates untouched.",
+          "used_by": [
+            "SourceNetState.source_be_control_show_update_dialog_state"
+          ]
+        },
+        "check_updates": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/BeControl.java",
+          "java_expr": "            checkUpdates = false;",
+          "rule": "checkUpdates after: false on every non-early leg, prior value on early return.",
+          "used_by": [
+            "SourceNetState.source_be_control_show_update_dialog_state"
+          ]
+        },
+        "confirm_shown": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/BeControl.java",
+          "java_expr": "ui.showCustomConfirm(",
+          "rule": "Whether showCustomConfirm was reached without bundle/confirm throw.",
+          "used_by": [
+            "SourceNetState.source_be_control_show_update_dialog_state"
+          ]
+        },
+        "confirm_text": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/BeControl.java",
+          "java_expr": "Core.bundle.format(\"be.update\", \"\") + \" \" + updateBuild",
+          "rule": "Confirm text: bundle format result plus space plus updateBuild; null headless/early/bundle throw.",
+          "used_by": [
+            "SourceNetState.source_be_control_show_update_dialog_state"
+          ]
+        },
+        "confirm_title": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/BeControl.java",
+          "java_expr": "\"@be.update.confirm\"",
+          "rule": "Confirm title key passed to showCustomConfirm, or null when never reached.",
+          "used_by": [
+            "SourceNetState.source_be_control_show_update_dialog_state"
+          ]
+        },
+        "confirm_ok_text": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/BeControl.java",
+          "java_expr": "\"@ok\"",
+          "rule": "Confirm ok button key, or null when never reached.",
+          "used_by": [
+            "SourceNetState.source_be_control_show_update_dialog_state"
+          ]
+        },
+        "confirm_ignore_text": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/BeControl.java",
+          "java_expr": "\"@be.ignore\"",
+          "rule": "Confirm ignore button key; its callback only re-sets checkUpdates false.",
+          "used_by": [
+            "SourceNetState.source_be_control_show_update_dialog_state"
+          ]
+        },
+        "file_path": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/BeControl.java",
+          "java_expr": "                    Fi file = bebuildDirectory.child(\"client-be-\" + updateBuild + \".jar\");",
+          "rule": "Ok-leg download dest bebuildDirectory/client-be-<build>.jar, or null when never computed.",
+          "used_by": [
+            "SourceNetState.source_be_control_show_update_dialog_state"
+          ]
+        },
+        "file_dest": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/BeControl.java",
+          "java_expr": "                    Fi fileDest = OS.hasProp(\"becopy\") ?",
+          "rule": "Ok-leg restart dest: becopy path when present else code-source path; null when its computation threw.",
+          "used_by": [
+            "SourceNetState.source_be_control_show_update_dialog_state"
+          ]
+        },
+        "dialog_created": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/BeControl.java",
+          "java_expr": "                    BaseDialog dialog = new BaseDialog(\"@be.updating\");",
+          "rule": "Whether the BaseDialog was created before the download call.",
+          "used_by": [
+            "SourceNetState.source_be_control_show_update_dialog_state"
+          ]
+        },
+        "download_submitted": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/BeControl.java",
+          "java_expr": "                    download(updateUrl, file,",
+          "rule": "Whether download() was called (it submits async); after_download setup throws keep this true.",
+          "used_by": [
+            "SourceNetState.source_be_control_show_update_dialog_state"
+          ]
+        },
+        "download_url": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/BeControl.java",
+          "java_expr": "                    download(updateUrl, dest,",
+          "rule": "URL passed to download(), or null when never submitted.",
+          "used_by": [
+            "SourceNetState.source_be_control_show_update_dialog_state"
+          ]
+        },
+        "download_dest": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/BeControl.java",
+          "java_expr": "                    Fi dest = source.sibling(\"server-be-\" + updateBuild + \".jar\");",
+          "rule": "Dest passed to download(): client jar non-headless, server sibling headless, null when never submitted.",
+          "used_by": [
+            "SourceNetState.source_be_control_show_update_dialog_state"
+          ]
+        },
+        "bar_text": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/BeControl.java",
+          "java_expr": "dialog.cont.add(new Bar(() -> length[0] == 0 ? Core.bundle.get(\"be.updating\") : (int)(progress[0] * length[0]) / 1024/ 1024 + \"/\" + length[0]/1024/1024 + \" MB\"",
+          "rule": "Bar text: bundle updating while length 0, else truncating integer MB math on both sides, unclamped progress.",
+          "used_by": [
+            "SourceNetState.source_be_control_show_update_dialog_state"
+          ]
+        },
+        "bar_color": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/BeControl.java",
+          "java_expr": "() -> Pal.accent",
+          "rule": "Bar color supplier Pal.accent, or null when the bar was never added.",
+          "used_by": [
+            "SourceNetState.source_be_control_show_update_dialog_state"
+          ]
+        },
+        "bar_width": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/BeControl.java",
+          "java_expr": ").width(400f).height(70f);",
+          "rule": "Bar width 400f when added, else null.",
+          "used_by": [
+            "SourceNetState.source_be_control_show_update_dialog_state"
+          ]
+        },
+        "bar_height": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/BeControl.java",
+          "java_expr": ").width(400f).height(70f);",
+          "rule": "Bar height 70f when added, else null.",
+          "used_by": [
+            "SourceNetState.source_be_control_show_update_dialog_state"
+          ]
+        },
+        "bar_progress": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/BeControl.java",
+          "java_expr": "() -> progress[0])).width(400f)",
+          "rule": "Bar fraction supplier value progress[0], or null when never added.",
+          "used_by": [
+            "SourceNetState.source_be_control_show_update_dialog_state"
+          ]
+        },
+        "cancel_button_text": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/BeControl.java",
+          "java_expr": "dialog.buttons.button(\"@cancel\", Icon.cancel, () -> {",
+          "rule": "Cancel button text key @cancel when added, else null.",
+          "used_by": [
+            "SourceNetState.source_be_control_show_update_dialog_state"
+          ]
+        },
+        "cancel_button_size": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/BeControl.java",
+          "java_expr": "                    }).size(210f, 64f);",
+          "rule": "Cancel button size [210, 64] when added, else null.",
+          "used_by": [
+            "SourceNetState.source_be_control_show_update_dialog_state"
+          ]
+        },
+        "dialog_fill_parent": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/BeControl.java",
+          "java_expr": "                    dialog.setFillParent(false);",
+          "rule": "setFillParent argument false, applied after the download call and before show; null when never reached.",
+          "used_by": [
+            "SourceNetState.source_be_control_show_update_dialog_state"
+          ]
+        },
+        "dialog_shown": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/BeControl.java",
+          "java_expr": "                    dialog.show();",
+          "rule": "Whether dialog.show() ran, after download submission.",
+          "used_by": [
+            "SourceNetState.source_be_control_show_update_dialog_state"
+          ]
+        },
+        "dialog_hidden": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/BeControl.java",
+          "java_expr": "                        dialog.hide();",
+          "rule": "Whether dialog.hide() ran via cancel, error callback, or non-IO exec throw routing.",
+          "used_by": [
+            "SourceNetState.source_be_control_show_update_dialog_state"
+          ]
+        },
+        "cancel_flag": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/BeControl.java",
+          "java_expr": "                        cancel[0] = true;",
+          "rule": "Cancel array flag after the cancel button callback; false otherwise.",
+          "used_by": [
+            "SourceNetState.source_be_control_show_update_dialog_state"
+          ]
+        },
+        "length_value": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/BeControl.java",
+          "java_expr": "                    int[] length = {0};",
+          "rule": "length[0] after callbacks: download_length_value or the 0 default; headless echoes the fired length or 0.",
+          "used_by": [
+            "SourceNetState.source_be_control_show_update_dialog_state"
+          ]
+        },
+        "progress_value": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/BeControl.java",
+          "java_expr": "                    float[] progress = {0};",
+          "rule": "progress[0] after callbacks; headless progress callback is a no-op so this stays the input descriptor value.",
+          "used_by": [
+            "SourceNetState.source_be_control_show_update_dialog_state"
+          ]
+        },
+        "exec_args": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/BeControl.java",
+          "java_expr": "                                new String[]{javaPath, \"-DlastBuild=\" + Version.build, \"-Dberestart\", \"-Dbecopy=\" + fileDest.absolutePath(), \"-jar\", file.absolutePath()}",
+          "rule": "Exec argument array built in the done callback (Mac inserts -XstartOnFirstThread second), or null.",
+          "used_by": [
+            "SourceNetState.source_be_control_show_update_dialog_state"
+          ]
+        },
+        "exit_code": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/BeControl.java",
+          "java_expr": "                            System.exit(0);",
+          "rule": "System.exit code reached: 0 non-headless done, 2 headless done, null otherwise.",
+          "used_by": [
+            "SourceNetState.source_be_control_show_update_dialog_state"
+          ]
+        },
+        "show_exception_error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/BeControl.java",
+          "java_expr": "                            ui.showException(e);",
+          "rule": "Last throwable shown via ui.showException (setup catch, exec IOException, error callback), or null.",
+          "used_by": [
+            "SourceNetState.source_be_control_show_update_dialog_state"
+          ]
+        },
+        "print_stack_trace_error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/BeControl.java",
+          "java_expr": "                    Throwable::printStackTrace);",
+          "rule": "Headless throwable printed via printStackTrace (setup catch or download error), or null.",
+          "used_by": [
+            "SourceNetState.source_be_control_show_update_dialog_state"
+          ]
+        },
+        "headless_dest": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/BeControl.java",
+          "java_expr": "                    Fi dest = source.sibling(\"server-be-\" + updateBuild + \".jar\");",
+          "rule": "Headless sibling dest server-be-<build>.jar next to source, or null.",
+          "used_by": [
+            "SourceNetState.source_be_control_show_update_dialog_state"
+          ]
+        },
+        "size_log_text": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/BeControl.java",
+          "java_expr": "Strings.fixed((float)len / 1024 / 1024, 2)",
+          "rule": "Headless length log size: arc Strings.fixed truncates toward zero with a 0.0001 epsilon, negative lengths keep the sign.",
+          "used_by": [
+            "SourceNetState.source_be_control_show_update_dialog_state"
+          ]
+        },
+        "save_path": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/BeControl.java",
+          "java_expr": "                        SaveIO.save(saveDirectory.child(\"autosavebe.\" + saveExtension));",
+          "rule": "Headless autosave path saveDirectory/autosavebe.<saveExtension> when the done post reached save, else null.",
+          "used_by": [
+            "SourceNetState.source_be_control_show_update_dialog_state"
+          ]
+        },
+        "error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/BeControl.java",
+          "java_expr": "            ui.showCustomConfirm(Core.bundle.format(\"be.update\", \"\") + \" \" + updateBuild, \"@be.update.confirm\", \"@ok\", \"@be.ignore\", () -> {",
+          "rule": "Throwable propagating out (bundle format, confirm call, or headless done-post stage), or null; caught legs report via show_exception_error/print_stack_trace_error.",
+          "used_by": [
+            "SourceNetState.source_be_control_show_update_dialog_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08BeControlShowUpdateDialogProof",
+      "rule": "Source-backed BeControl.showUpdateDialog() state."
+    },
+    "source_be_control_download_state_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_be_control_download_state",
+      "source_slice": "N2910",
+      "keys": {
+        "furl": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/BeControl.java",
+          "java_expr": "                HttpURLConnection con = (HttpURLConnection)new URL(furl).openConnection();",
+          "rule": "Download URL string handed to new URL(furl); null/bad values surface via open_error_stage.",
+          "used_by": [
+            "SourceNetState.source_be_control_download_state"
+          ]
+        },
+        "dest_path": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/BeControl.java",
+          "java_expr": "                OutputStream out = dest.write(false, 4096);",
+          "rule": "Dest Fi path opened with write(false, 4096) after the input stream.",
+          "used_by": [
+            "SourceNetState.source_be_control_download_state"
+          ]
+        },
+        "open_error_stage": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/BeControl.java",
+          "java_expr": "                BufferedInputStream in = new BufferedInputStream(con.getInputStream());",
+          "rule": "Open throw stage: empty, url, open_connection, cast, input_stream, or dest_write; no finally closes anything.",
+          "used_by": [
+            "SourceNetState.source_be_control_download_state"
+          ]
+        },
+        "open_error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/BeControl.java",
+          "java_expr": "                HttpURLConnection con = (HttpURLConnection)new URL(furl).openConnection();",
+          "rule": "Throwable name thrown at the open stage, or null; routed to the error callback.",
+          "used_by": [
+            "SourceNetState.source_be_control_download_state"
+          ]
+        },
+        "content_length": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/BeControl.java",
+          "java_expr": "                long size = con.getContentLength();",
+          "rule": "con.getContentLength() int widened to long size: -1 unknown, never above Integer.MAX_VALUE.",
+          "used_by": [
+            "SourceNetState.source_be_control_download_state"
+          ]
+        },
+        "length_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/BeControl.java",
+          "java_expr": "                length.get((int)size);",
+          "rule": "Whether the Intc length callback is non-null; null NullPointerExceptions after streams open, nothing closed.",
+          "used_by": [
+            "SourceNetState.source_be_control_download_state"
+          ]
+        },
+        "length_throw_error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/BeControl.java",
+          "java_expr": "                length.get((int)size);",
+          "rule": "Throwable name from the length callback, or null; no read and no close follow.",
+          "used_by": [
+            "SourceNetState.source_be_control_download_state"
+          ]
+        },
+        "read_results": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/BeControl.java",
+          "java_expr": "                while((x = in.read(data, 0, data.length)) >= 0 && !canceled.get()){",
+          "rule": "Stream read results in order: byte counts (0 allowed) and a negative EOF; exhaustion without EOF models a blocking read.",
+          "used_by": [
+            "SourceNetState.source_be_control_download_state"
+          ]
+        },
+        "read_error_index": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/BeControl.java",
+          "java_expr": "                while((x = in.read(data, 0, data.length)) >= 0 && !canceled.get()){",
+          "rule": "Read iteration whose in.read throws, or -1; earlier writes stand, nothing is closed.",
+          "used_by": [
+            "SourceNetState.source_be_control_download_state"
+          ]
+        },
+        "read_error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/BeControl.java",
+          "java_expr": "            }catch(Throwable e){",
+          "rule": "Throwable name from the failing read, or null.",
+          "used_by": [
+            "SourceNetState.source_be_control_download_state"
+          ]
+        },
+        "canceled_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/BeControl.java",
+          "java_expr": "!canceled.get()",
+          "rule": "Whether the Boolp canceled callback is non-null; null NullPointerExceptions after the first non-EOF read, dropping that chunk.",
+          "used_by": [
+            "SourceNetState.source_be_control_download_state"
+          ]
+        },
+        "canceled_values": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/BeControl.java",
+          "java_expr": "                if(!canceled.get()) done.run();",
+          "rule": "Canceled callback values consumed per check: after each non-EOF read, then once more before done; exhausted checks read false.",
+          "used_by": [
+            "SourceNetState.source_be_control_download_state"
+          ]
+        },
+        "canceled_throw_check_index": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/BeControl.java",
+          "java_expr": "!canceled.get()",
+          "rule": "Canceled check index that throws, or -1; the just-read chunk is dropped.",
+          "used_by": [
+            "SourceNetState.source_be_control_download_state"
+          ]
+        },
+        "canceled_throw_error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/BeControl.java",
+          "java_expr": "!canceled.get()",
+          "rule": "Throwable name from the canceled callback, or null.",
+          "used_by": [
+            "SourceNetState.source_be_control_download_state"
+          ]
+        },
+        "progressor_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/BeControl.java",
+          "java_expr": "                    progressor.get((float)counter / (float)size);",
+          "rule": "Whether the Floatc progressor is non-null; null NullPointerExceptions after counter increments, before write.",
+          "used_by": [
+            "SourceNetState.source_be_control_download_state"
+          ]
+        },
+        "progressor_throw_index": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/BeControl.java",
+          "java_expr": "                    progressor.get((float)counter / (float)size);",
+          "rule": "Iteration whose progressor throws, or -1; counter already incremented, chunk not written.",
+          "used_by": [
+            "SourceNetState.source_be_control_download_state"
+          ]
+        },
+        "progressor_throw_error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/BeControl.java",
+          "java_expr": "                    progressor.get((float)counter / (float)size);",
+          "rule": "Throwable name from the progressor, or null.",
+          "used_by": [
+            "SourceNetState.source_be_control_download_state"
+          ]
+        },
+        "write_throw_index": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/BeControl.java",
+          "java_expr": "                    out.write(data, 0, x);",
+          "rule": "Iteration whose out.write throws, or -1; progress already reported, chunk not counted written.",
+          "used_by": [
+            "SourceNetState.source_be_control_download_state"
+          ]
+        },
+        "write_throw_error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/BeControl.java",
+          "java_expr": "                    out.write(data, 0, x);",
+          "rule": "Throwable name from out.write, or null.",
+          "used_by": [
+            "SourceNetState.source_be_control_download_state"
+          ]
+        },
+        "out_close_error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/BeControl.java",
+          "java_expr": "                out.close();",
+          "rule": "Throwable name from out.close(), or null; in.close and done are skipped.",
+          "used_by": [
+            "SourceNetState.source_be_control_download_state"
+          ]
+        },
+        "in_close_error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/BeControl.java",
+          "java_expr": "                in.close();",
+          "rule": "Throwable name from in.close(), or null; done is skipped.",
+          "used_by": [
+            "SourceNetState.source_be_control_download_state"
+          ]
+        },
+        "done_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/BeControl.java",
+          "java_expr": "                if(!canceled.get()) done.run();",
+          "rule": "Whether the Runnable done is non-null; null NullPointerExceptions inside the try and routes to error.",
+          "used_by": [
+            "SourceNetState.source_be_control_download_state"
+          ]
+        },
+        "done_throw_error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/BeControl.java",
+          "java_expr": "                if(!canceled.get()) done.run();",
+          "rule": "Throwable name from done.run(), or null; error callback still fires after done.",
+          "used_by": [
+            "SourceNetState.source_be_control_download_state"
+          ]
+        },
+        "error_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/BeControl.java",
+          "java_expr": "                error.get(e);",
+          "rule": "Whether the Cons error callback is non-null; null NullPointerExceptions inside the catch, replacing delivery.",
+          "used_by": [
+            "SourceNetState.source_be_control_download_state"
+          ]
+        },
+        "error_callback_throw_error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/BeControl.java",
+          "java_expr": "                error.get(e);",
+          "rule": "Throwable name from the error callback itself, or null; propagates out of the submit runnable.",
+          "used_by": [
+            "SourceNetState.source_be_control_download_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08BeControlDownloadProof",
+      "rule": "Source-backed BeControl.download(String,Fi,Intc,Floatc,Boolp,Runnable,Cons<Throwable>) state."
+    },
+    "source_be_control_download_state_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_be_control_download_state",
+      "source_slice": "N2910",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/BeControl.java",
+          "java_expr": "        mainExecutor.submit(() -> {",
+          "rule": "Ordered ops: submit, open stages, length callback, read/cancel/progress/write loop, closes, done or error callback.",
+          "used_by": [
+            "SourceNetState.source_be_control_download_state"
+          ]
+        },
+        "submitted": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/BeControl.java",
+          "java_expr": "        mainExecutor.submit(() -> {",
+          "rule": "The body always runs via mainExecutor.submit; descriptor executes it inline.",
+          "used_by": [
+            "SourceNetState.source_be_control_download_state"
+          ]
+        },
+        "size": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/BeControl.java",
+          "java_expr": "                long size = con.getContentLength();",
+          "rule": "size after getContentLength (int widened), or null when opening threw first.",
+          "used_by": [
+            "SourceNetState.source_be_control_download_state"
+          ]
+        },
+        "length_value": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/BeControl.java",
+          "java_expr": "                length.get((int)size);",
+          "rule": "Value passed to length.get: (int)size, identical since getContentLength is already int; null when never reached.",
+          "used_by": [
+            "SourceNetState.source_be_control_download_state"
+          ]
+        },
+        "counter": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/BeControl.java",
+          "java_expr": "                long counter = 0;",
+          "rule": "Counter after the loop: incremented before progressor/write, so progressor/write throws keep the chunk counted here but not written.",
+          "used_by": [
+            "SourceNetState.source_be_control_download_state"
+          ]
+        },
+        "progress_values": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/BeControl.java",
+          "java_expr": "                    progressor.get((float)counter / (float)size);",
+          "rule": "Float32 progress values reported before each write; size 0 yields Inf/NaN, size -1 yields negatives.",
+          "used_by": [
+            "SourceNetState.source_be_control_download_state"
+          ]
+        },
+        "written_chunks": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/BeControl.java",
+          "java_expr": "                    out.write(data, 0, x);",
+          "rule": "Chunk sizes successfully written, in order; cancel-dropped and throw chunks excluded.",
+          "used_by": [
+            "SourceNetState.source_be_control_download_state"
+          ]
+        },
+        "total_written": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/BeControl.java",
+          "java_expr": "                    out.write(data, 0, x);",
+          "rule": "Sum of successfully written chunk sizes; a partial file remains on cancel/error.",
+          "used_by": [
+            "SourceNetState.source_be_control_download_state"
+          ]
+        },
+        "reads_consumed": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/BeControl.java",
+          "java_expr": "                while((x = in.read(data, 0, data.length)) >= 0 && !canceled.get()){",
+          "rule": "Reads that returned a value, including the EOF read and cancel-dropped chunk.",
+          "used_by": [
+            "SourceNetState.source_be_control_download_state"
+          ]
+        },
+        "canceled_checks": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/BeControl.java",
+          "java_expr": "                if(!canceled.get()) done.run();",
+          "rule": "Canceled evaluations: one per non-EOF read plus the final pre-done check; EOF short-circuits its check.",
+          "used_by": [
+            "SourceNetState.source_be_control_download_state"
+          ]
+        },
+        "out_closed": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/BeControl.java",
+          "java_expr": "                out.close();",
+          "rule": "Whether out.close() completed; false on any earlier throw or close throw.",
+          "used_by": [
+            "SourceNetState.source_be_control_download_state"
+          ]
+        },
+        "in_closed": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/BeControl.java",
+          "java_expr": "                in.close();",
+          "rule": "Whether in.close() completed; skipped when out.close throws.",
+          "used_by": [
+            "SourceNetState.source_be_control_download_state"
+          ]
+        },
+        "done_called": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/BeControl.java",
+          "java_expr": "                if(!canceled.get()) done.run();",
+          "rule": "Whether done.run() was invoked (only after both closes and a false final cancel check).",
+          "used_by": [
+            "SourceNetState.source_be_control_download_state"
+          ]
+        },
+        "error_called": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/BeControl.java",
+          "java_expr": "                error.get(e);",
+          "rule": "Whether the error callback was invoked with the caught throwable.",
+          "used_by": [
+            "SourceNetState.source_be_control_download_state"
+          ]
+        },
+        "error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/BeControl.java",
+          "java_expr": "            }catch(Throwable e){",
+          "rule": "Caught throwable name delivered to error, or null on done/cancel/blocked legs.",
+          "used_by": [
+            "SourceNetState.source_be_control_download_state"
+          ]
+        },
+        "error_callback_error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/BeControl.java",
+          "java_expr": "                error.get(e);",
+          "rule": "Throwable from the error callback itself (or NullPointerException when error is null), or null.",
+          "used_by": [
+            "SourceNetState.source_be_control_download_state"
+          ]
+        },
+        "blocked": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/BeControl.java",
+          "java_expr": "                while((x = in.read(data, 0, data.length)) >= 0 && !canceled.get()){",
+          "rule": "True when descriptor read_results exhaust without EOF/error/cancel: Java would block in read, streams stay open.",
+          "used_by": [
+            "SourceNetState.source_be_control_download_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08BeControlDownloadProof",
+      "rule": "Source-backed BeControl.download(String,Fi,Intc,Floatc,Boolp,Runnable,Cons<Throwable>) state."
     }
   },
   "version": 1

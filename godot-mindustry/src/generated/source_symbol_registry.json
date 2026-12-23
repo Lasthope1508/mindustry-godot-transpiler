@@ -378841,6 +378841,1766 @@
         "test_reference_graph_and_actual_c08_be_control_check_update"
       ],
       "runtime_proof": "/root/C08BeControlCheckUpdateProof"
+    },
+    "source_be_control_show_update_dialog_state_input.update_available": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_show_update_dialog_state",
+      "godot_symbol": "source_be_control_show_update_dialog_state_input.update_available",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.showUpdateDialog()",
+      "java_expr": "        if(!updateAvailable) return;",
+      "rule": "Field gate: false returns immediately, checkUpdates untouched, no log or dialog.",
+      "tests": [
+        "test_c08_be_control_show_update_dialog_registration",
+        "test_all_c08_be_control_show_update_dialog_input_evidence_is_exact",
+        "test_be_control_show_update_dialog_state",
+        "test_reference_graph_and_actual_c08_be_control_show_update_dialog"
+      ],
+      "runtime_proof": "/root/C08BeControlShowUpdateDialogProof"
+    },
+    "source_be_control_show_update_dialog_state_input.check_updates": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_show_update_dialog_state",
+      "godot_symbol": "source_be_control_show_update_dialog_state_input.check_updates",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.showUpdateDialog()",
+      "java_expr": "            checkUpdates = false;",
+      "rule": "Prior checkUpdates field; set false before the confirm non-headless, at the end of the headless leg, untouched on early return.",
+      "tests": [
+        "test_c08_be_control_show_update_dialog_registration",
+        "test_all_c08_be_control_show_update_dialog_input_evidence_is_exact",
+        "test_be_control_show_update_dialog_state",
+        "test_reference_graph_and_actual_c08_be_control_show_update_dialog"
+      ],
+      "runtime_proof": "/root/C08BeControlShowUpdateDialogProof"
+    },
+    "source_be_control_show_update_dialog_state_input.headless": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_show_update_dialog_state",
+      "godot_symbol": "source_be_control_show_update_dialog_state_input.headless",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.showUpdateDialog()",
+      "java_expr": "        if(!headless){",
+      "rule": "Selects the confirm-dialog leg versus the log/auto-download leg.",
+      "tests": [
+        "test_c08_be_control_show_update_dialog_registration",
+        "test_all_c08_be_control_show_update_dialog_input_evidence_is_exact",
+        "test_be_control_show_update_dialog_state",
+        "test_reference_graph_and_actual_c08_be_control_show_update_dialog"
+      ],
+      "runtime_proof": "/root/C08BeControlShowUpdateDialogProof"
+    },
+    "source_be_control_show_update_dialog_state_input.update_build": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_show_update_dialog_state",
+      "godot_symbol": "source_be_control_show_update_dialog_state_input.update_build",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.showUpdateDialog()",
+      "java_expr": "Core.bundle.format(\"be.update\", \"\") + \" \" + updateBuild",
+      "rule": "Build appended to the confirm text and embedded in client-be/server-be jar names and the headless log.",
+      "tests": [
+        "test_c08_be_control_show_update_dialog_registration",
+        "test_all_c08_be_control_show_update_dialog_input_evidence_is_exact",
+        "test_be_control_show_update_dialog_state",
+        "test_reference_graph_and_actual_c08_be_control_show_update_dialog"
+      ],
+      "runtime_proof": "/root/C08BeControlShowUpdateDialogProof"
+    },
+    "source_be_control_show_update_dialog_state_input.update_url": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_show_update_dialog_state",
+      "godot_symbol": "source_be_control_show_update_dialog_state_input.update_url",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.showUpdateDialog()",
+      "java_expr": "                    download(updateUrl, file,",
+      "rule": "Download URL handed to download() in both legs; null is passed through to the download descriptor.",
+      "tests": [
+        "test_c08_be_control_show_update_dialog_registration",
+        "test_all_c08_be_control_show_update_dialog_input_evidence_is_exact",
+        "test_be_control_show_update_dialog_state",
+        "test_reference_graph_and_actual_c08_be_control_show_update_dialog"
+      ],
+      "runtime_proof": "/root/C08BeControlShowUpdateDialogProof"
+    },
+    "source_be_control_show_update_dialog_state_input.bundle_be_update_text": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_show_update_dialog_state",
+      "godot_symbol": "source_be_control_show_update_dialog_state_input.bundle_be_update_text",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.showUpdateDialog()",
+      "java_expr": "Core.bundle.format(\"be.update\", \"\")",
+      "rule": "Core.bundle.format be.update result with the empty-string argument, before the build suffix is appended.",
+      "tests": [
+        "test_c08_be_control_show_update_dialog_registration",
+        "test_all_c08_be_control_show_update_dialog_input_evidence_is_exact",
+        "test_be_control_show_update_dialog_state",
+        "test_reference_graph_and_actual_c08_be_control_show_update_dialog"
+      ],
+      "runtime_proof": "/root/C08BeControlShowUpdateDialogProof"
+    },
+    "source_be_control_show_update_dialog_state_input.bundle_be_updating_text": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_show_update_dialog_state",
+      "godot_symbol": "source_be_control_show_update_dialog_state_input.bundle_be_updating_text",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.showUpdateDialog()",
+      "java_expr": "Core.bundle.get(\"be.updating\")",
+      "rule": "Bar text while length is still 0; also the dialog title key is the literal @be.updating.",
+      "tests": [
+        "test_c08_be_control_show_update_dialog_registration",
+        "test_all_c08_be_control_show_update_dialog_input_evidence_is_exact",
+        "test_be_control_show_update_dialog_state",
+        "test_reference_graph_and_actual_c08_be_control_show_update_dialog"
+      ],
+      "runtime_proof": "/root/C08BeControlShowUpdateDialogProof"
+    },
+    "source_be_control_show_update_dialog_state_input.bundle_format_error": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_show_update_dialog_state",
+      "godot_symbol": "source_be_control_show_update_dialog_state_input.bundle_format_error",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.showUpdateDialog()",
+      "java_expr": "Core.bundle.format(\"be.update\", \"\")",
+      "rule": "Throwable name from the bundle format, or null; checkUpdates is already false and it propagates.",
+      "tests": [
+        "test_c08_be_control_show_update_dialog_registration",
+        "test_all_c08_be_control_show_update_dialog_input_evidence_is_exact",
+        "test_be_control_show_update_dialog_state",
+        "test_reference_graph_and_actual_c08_be_control_show_update_dialog"
+      ],
+      "runtime_proof": "/root/C08BeControlShowUpdateDialogProof"
+    },
+    "source_be_control_show_update_dialog_state_input.confirm_throw_error": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_show_update_dialog_state",
+      "godot_symbol": "source_be_control_show_update_dialog_state_input.confirm_throw_error",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.showUpdateDialog()",
+      "java_expr": "ui.showCustomConfirm(",
+      "rule": "Throwable name from showCustomConfirm itself, or null; checkUpdates is already false and it propagates.",
+      "tests": [
+        "test_c08_be_control_show_update_dialog_registration",
+        "test_all_c08_be_control_show_update_dialog_input_evidence_is_exact",
+        "test_be_control_show_update_dialog_state",
+        "test_reference_graph_and_actual_c08_be_control_show_update_dialog"
+      ],
+      "runtime_proof": "/root/C08BeControlShowUpdateDialogProof"
+    },
+    "source_be_control_show_update_dialog_state_input.confirm_outcome": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_show_update_dialog_state",
+      "godot_symbol": "source_be_control_show_update_dialog_state_input.confirm_outcome",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.showUpdateDialog()",
+      "java_expr": "\"@be.update.confirm\", \"@ok\", \"@be.ignore\"",
+      "rule": "Which confirm callback fires: pending, ok, or ignore (ignore only re-sets checkUpdates false).",
+      "tests": [
+        "test_c08_be_control_show_update_dialog_registration",
+        "test_all_c08_be_control_show_update_dialog_input_evidence_is_exact",
+        "test_be_control_show_update_dialog_state",
+        "test_reference_graph_and_actual_c08_be_control_show_update_dialog"
+      ],
+      "runtime_proof": "/root/C08BeControlShowUpdateDialogProof"
+    },
+    "source_be_control_show_update_dialog_state_input.bebuild_directory": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_show_update_dialog_state",
+      "godot_symbol": "source_be_control_show_update_dialog_state_input.bebuild_directory",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.showUpdateDialog()",
+      "java_expr": "bebuildDirectory.child(\"client-be-\" + updateBuild + \".jar\")",
+      "rule": "bebuildDirectory path; the ok leg downloads into its client-be-<build>.jar child.",
+      "tests": [
+        "test_c08_be_control_show_update_dialog_registration",
+        "test_all_c08_be_control_show_update_dialog_input_evidence_is_exact",
+        "test_be_control_show_update_dialog_state",
+        "test_reference_graph_and_actual_c08_be_control_show_update_dialog"
+      ],
+      "runtime_proof": "/root/C08BeControlShowUpdateDialogProof"
+    },
+    "source_be_control_show_update_dialog_state_input.becopy_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_show_update_dialog_state",
+      "godot_symbol": "source_be_control_show_update_dialog_state_input.becopy_present",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.showUpdateDialog()",
+      "java_expr": "OS.hasProp(\"becopy\")",
+      "rule": "Whether the becopy property is set; selects fileDest source in the ok leg.",
+      "tests": [
+        "test_c08_be_control_show_update_dialog_registration",
+        "test_all_c08_be_control_show_update_dialog_input_evidence_is_exact",
+        "test_be_control_show_update_dialog_state",
+        "test_reference_graph_and_actual_c08_be_control_show_update_dialog"
+      ],
+      "runtime_proof": "/root/C08BeControlShowUpdateDialogProof"
+    },
+    "source_be_control_show_update_dialog_state_input.becopy_path": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_show_update_dialog_state",
+      "godot_symbol": "source_be_control_show_update_dialog_state_input.becopy_path",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.showUpdateDialog()",
+      "java_expr": "Fi.get(OS.prop(\"becopy\"))",
+      "rule": "becopy property path used as fileDest when present.",
+      "tests": [
+        "test_c08_be_control_show_update_dialog_registration",
+        "test_all_c08_be_control_show_update_dialog_input_evidence_is_exact",
+        "test_be_control_show_update_dialog_state",
+        "test_reference_graph_and_actual_c08_be_control_show_update_dialog"
+      ],
+      "runtime_proof": "/root/C08BeControlShowUpdateDialogProof"
+    },
+    "source_be_control_show_update_dialog_state_input.code_source_path": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_show_update_dialog_state",
+      "godot_symbol": "source_be_control_show_update_dialog_state_input.code_source_path",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.showUpdateDialog()",
+      "java_expr": "BeControl.class.getProtectionDomain().getCodeSource().getLocation().toURI().getPath()",
+      "rule": "Code-source jar path used as fileDest when becopy is absent.",
+      "tests": [
+        "test_c08_be_control_show_update_dialog_registration",
+        "test_all_c08_be_control_show_update_dialog_input_evidence_is_exact",
+        "test_be_control_show_update_dialog_state",
+        "test_reference_graph_and_actual_c08_be_control_show_update_dialog"
+      ],
+      "runtime_proof": "/root/C08BeControlShowUpdateDialogProof"
+    },
+    "source_be_control_show_update_dialog_state_input.ok_setup_error_stage": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_show_update_dialog_state",
+      "godot_symbol": "source_be_control_show_update_dialog_state_input.ok_setup_error_stage",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.showUpdateDialog()",
+      "java_expr": "                try{",
+      "rule": "Ok-callback throw stage: empty, file_dest, dialog_create, download_call, or after_download; all caught as Exception.",
+      "tests": [
+        "test_c08_be_control_show_update_dialog_registration",
+        "test_all_c08_be_control_show_update_dialog_input_evidence_is_exact",
+        "test_be_control_show_update_dialog_state",
+        "test_reference_graph_and_actual_c08_be_control_show_update_dialog"
+      ],
+      "runtime_proof": "/root/C08BeControlShowUpdateDialogProof"
+    },
+    "source_be_control_show_update_dialog_state_input.ok_setup_error": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_show_update_dialog_state",
+      "godot_symbol": "source_be_control_show_update_dialog_state_input.ok_setup_error",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.showUpdateDialog()",
+      "java_expr": "                }catch(Exception e){",
+      "rule": "Exception name thrown at the ok setup stage, or null; caught and shown via showException.",
+      "tests": [
+        "test_c08_be_control_show_update_dialog_registration",
+        "test_all_c08_be_control_show_update_dialog_input_evidence_is_exact",
+        "test_be_control_show_update_dialog_state",
+        "test_reference_graph_and_actual_c08_be_control_show_update_dialog"
+      ],
+      "runtime_proof": "/root/C08BeControlShowUpdateDialogProof"
+    },
+    "source_be_control_show_update_dialog_state_input.download_outcome": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_show_update_dialog_state",
+      "godot_symbol": "source_be_control_show_update_dialog_state_input.download_outcome",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.showUpdateDialog()",
+      "java_expr": "download(updateUrl, dest,",
+      "rule": "Async download callback outcome: pending, done, or error.",
+      "tests": [
+        "test_c08_be_control_show_update_dialog_registration",
+        "test_all_c08_be_control_show_update_dialog_input_evidence_is_exact",
+        "test_be_control_show_update_dialog_state",
+        "test_reference_graph_and_actual_c08_be_control_show_update_dialog"
+      ],
+      "runtime_proof": "/root/C08BeControlShowUpdateDialogProof"
+    },
+    "source_be_control_show_update_dialog_state_input.download_error": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_show_update_dialog_state",
+      "godot_symbol": "source_be_control_show_update_dialog_state_input.download_error",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.showUpdateDialog()",
+      "java_expr": "                    }, e -> {",
+      "rule": "Throwable delivered to the download error callback; non-headless hides the dialog then shows it, headless prints its stack trace.",
+      "tests": [
+        "test_c08_be_control_show_update_dialog_registration",
+        "test_all_c08_be_control_show_update_dialog_input_evidence_is_exact",
+        "test_be_control_show_update_dialog_state",
+        "test_reference_graph_and_actual_c08_be_control_show_update_dialog"
+      ],
+      "runtime_proof": "/root/C08BeControlShowUpdateDialogProof"
+    },
+    "source_be_control_show_update_dialog_state_input.download_length_value": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_show_update_dialog_state",
+      "godot_symbol": "source_be_control_show_update_dialog_state_input.download_length_value",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.showUpdateDialog()",
+      "java_expr": "i -> length[0] = i",
+      "rule": "Length callback value (length[0] non-headless, len headless), or null when the callback never fired; 0 default drives the bar text.",
+      "tests": [
+        "test_c08_be_control_show_update_dialog_registration",
+        "test_all_c08_be_control_show_update_dialog_input_evidence_is_exact",
+        "test_be_control_show_update_dialog_state",
+        "test_reference_graph_and_actual_c08_be_control_show_update_dialog"
+      ],
+      "runtime_proof": "/root/C08BeControlShowUpdateDialogProof"
+    },
+    "source_be_control_show_update_dialog_state_input.progress_value": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_show_update_dialog_state",
+      "godot_symbol": "source_be_control_show_update_dialog_state_input.progress_value",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.showUpdateDialog()",
+      "java_expr": "v -> progress[0] = v",
+      "rule": "Progress callback value progress[0]; feeds the bar fraction and the MB text without clamping.",
+      "tests": [
+        "test_c08_be_control_show_update_dialog_registration",
+        "test_all_c08_be_control_show_update_dialog_input_evidence_is_exact",
+        "test_be_control_show_update_dialog_state",
+        "test_reference_graph_and_actual_c08_be_control_show_update_dialog"
+      ],
+      "runtime_proof": "/root/C08BeControlShowUpdateDialogProof"
+    },
+    "source_be_control_show_update_dialog_state_input.cancel_clicked": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_show_update_dialog_state",
+      "godot_symbol": "source_be_control_show_update_dialog_state_input.cancel_clicked",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.showUpdateDialog()",
+      "java_expr": "                    dialog.buttons.button(\"@cancel\", Icon.cancel, () -> {",
+      "rule": "Whether the cancel button callback fires after the dialog shows: sets cancel true then hides.",
+      "tests": [
+        "test_c08_be_control_show_update_dialog_registration",
+        "test_all_c08_be_control_show_update_dialog_input_evidence_is_exact",
+        "test_be_control_show_update_dialog_state",
+        "test_reference_graph_and_actual_c08_be_control_show_update_dialog"
+      ],
+      "runtime_proof": "/root/C08BeControlShowUpdateDialogProof"
+    },
+    "source_be_control_show_update_dialog_state_input.is_mac": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_show_update_dialog_state",
+      "godot_symbol": "source_be_control_show_update_dialog_state_input.is_mac",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.showUpdateDialog()",
+      "java_expr": "Runtime.getRuntime().exec(OS.isMac ?",
+      "rule": "Only Mac prepends -XstartOnFirstThread to the exec arguments.",
+      "tests": [
+        "test_c08_be_control_show_update_dialog_registration",
+        "test_all_c08_be_control_show_update_dialog_input_evidence_is_exact",
+        "test_be_control_show_update_dialog_state",
+        "test_reference_graph_and_actual_c08_be_control_show_update_dialog"
+      ],
+      "runtime_proof": "/root/C08BeControlShowUpdateDialogProof"
+    },
+    "source_be_control_show_update_dialog_state_input.java_path": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_show_update_dialog_state",
+      "godot_symbol": "source_be_control_show_update_dialog_state_input.java_path",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.showUpdateDialog()",
+      "java_expr": "new String[]{javaPath, \"-XstartOnFirstThread\"",
+      "rule": "javaPath executable, first exec argument in both variants.",
+      "tests": [
+        "test_c08_be_control_show_update_dialog_registration",
+        "test_all_c08_be_control_show_update_dialog_input_evidence_is_exact",
+        "test_be_control_show_update_dialog_state",
+        "test_reference_graph_and_actual_c08_be_control_show_update_dialog"
+      ],
+      "runtime_proof": "/root/C08BeControlShowUpdateDialogProof"
+    },
+    "source_be_control_show_update_dialog_state_input.version_build": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_show_update_dialog_state",
+      "godot_symbol": "source_be_control_show_update_dialog_state_input.version_build",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.showUpdateDialog()",
+      "java_expr": "\"-DlastBuild=\" + Version.build",
+      "rule": "Version.build embedded as -DlastBuild in the exec arguments.",
+      "tests": [
+        "test_c08_be_control_show_update_dialog_registration",
+        "test_all_c08_be_control_show_update_dialog_input_evidence_is_exact",
+        "test_be_control_show_update_dialog_state",
+        "test_reference_graph_and_actual_c08_be_control_show_update_dialog"
+      ],
+      "runtime_proof": "/root/C08BeControlShowUpdateDialogProof"
+    },
+    "source_be_control_show_update_dialog_state_input.exec_error": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_show_update_dialog_state",
+      "godot_symbol": "source_be_control_show_update_dialog_state_input.exec_error",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.showUpdateDialog()",
+      "java_expr": "                        }catch(IOException e){",
+      "rule": "Throwable name from Runtime.exec in the done callback, or null.",
+      "tests": [
+        "test_c08_be_control_show_update_dialog_registration",
+        "test_all_c08_be_control_show_update_dialog_input_evidence_is_exact",
+        "test_be_control_show_update_dialog_state",
+        "test_reference_graph_and_actual_c08_be_control_show_update_dialog"
+      ],
+      "runtime_proof": "/root/C08BeControlShowUpdateDialogProof"
+    },
+    "source_be_control_show_update_dialog_state_input.exec_error_is_io": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_show_update_dialog_state",
+      "godot_symbol": "source_be_control_show_update_dialog_state_input.exec_error_is_io",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.showUpdateDialog()",
+      "java_expr": "                        }catch(IOException e){",
+      "rule": "True when the exec throw is an IOException (caught, showException, no exit); false propagates to the download catch, which hides the dialog and shows it.",
+      "tests": [
+        "test_c08_be_control_show_update_dialog_registration",
+        "test_all_c08_be_control_show_update_dialog_input_evidence_is_exact",
+        "test_be_control_show_update_dialog_state",
+        "test_reference_graph_and_actual_c08_be_control_show_update_dialog"
+      ],
+      "runtime_proof": "/root/C08BeControlShowUpdateDialogProof"
+    },
+    "source_be_control_show_update_dialog_state_input.auto_update": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_show_update_dialog_state",
+      "godot_symbol": "source_be_control_show_update_dialog_state_input.auto_update",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.showUpdateDialog()",
+      "java_expr": "            if(Config.autoUpdate.bool()){",
+      "rule": "Headless only: Config.autoUpdate gate for downloading without a prompt.",
+      "tests": [
+        "test_c08_be_control_show_update_dialog_registration",
+        "test_all_c08_be_control_show_update_dialog_input_evidence_is_exact",
+        "test_be_control_show_update_dialog_state",
+        "test_reference_graph_and_actual_c08_be_control_show_update_dialog"
+      ],
+      "runtime_proof": "/root/C08BeControlShowUpdateDialogProof"
+    },
+    "source_be_control_show_update_dialog_state_input.source_path": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_show_update_dialog_state",
+      "godot_symbol": "source_be_control_show_update_dialog_state_input.source_path",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.showUpdateDialog()",
+      "java_expr": "                    Fi source = Fi.get(BeControl.class.getProtectionDomain().getCodeSource().getLocation().toURI().getPath());",
+      "rule": "Headless code-source jar path; dest is its server-be-<build>.jar sibling and copyTo replaces it.",
+      "tests": [
+        "test_c08_be_control_show_update_dialog_registration",
+        "test_all_c08_be_control_show_update_dialog_input_evidence_is_exact",
+        "test_be_control_show_update_dialog_state",
+        "test_reference_graph_and_actual_c08_be_control_show_update_dialog"
+      ],
+      "runtime_proof": "/root/C08BeControlShowUpdateDialogProof"
+    },
+    "source_be_control_show_update_dialog_state_input.save_directory": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_show_update_dialog_state",
+      "godot_symbol": "source_be_control_show_update_dialog_state_input.save_directory",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.showUpdateDialog()",
+      "java_expr": "SaveIO.save(saveDirectory.child(\"autosavebe.\" + saveExtension))",
+      "rule": "saveDirectory path for the headless autosave child.",
+      "tests": [
+        "test_c08_be_control_show_update_dialog_registration",
+        "test_all_c08_be_control_show_update_dialog_input_evidence_is_exact",
+        "test_be_control_show_update_dialog_state",
+        "test_reference_graph_and_actual_c08_be_control_show_update_dialog"
+      ],
+      "runtime_proof": "/root/C08BeControlShowUpdateDialogProof"
+    },
+    "source_be_control_show_update_dialog_state_input.save_extension": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_show_update_dialog_state",
+      "godot_symbol": "source_be_control_show_update_dialog_state_input.save_extension",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.showUpdateDialog()",
+      "java_expr": "\"autosavebe.\" + saveExtension",
+      "rule": "saveExtension appended after autosavebe. in the headless save path.",
+      "tests": [
+        "test_c08_be_control_show_update_dialog_registration",
+        "test_all_c08_be_control_show_update_dialog_input_evidence_is_exact",
+        "test_be_control_show_update_dialog_state",
+        "test_reference_graph_and_actual_c08_be_control_show_update_dialog"
+      ],
+      "runtime_proof": "/root/C08BeControlShowUpdateDialogProof"
+    },
+    "source_be_control_show_update_dialog_state_input.headless_setup_error": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_show_update_dialog_state",
+      "godot_symbol": "source_be_control_show_update_dialog_state_input.headless_setup_error",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.showUpdateDialog()",
+      "java_expr": "                }catch(Exception e){",
+      "rule": "Exception name from headless setup (source/dest/download call), or null; swallowed with printStackTrace, checkUpdates still set false.",
+      "tests": [
+        "test_c08_be_control_show_update_dialog_registration",
+        "test_all_c08_be_control_show_update_dialog_input_evidence_is_exact",
+        "test_be_control_show_update_dialog_state",
+        "test_reference_graph_and_actual_c08_be_control_show_update_dialog"
+      ],
+      "runtime_proof": "/root/C08BeControlShowUpdateDialogProof"
+    },
+    "source_be_control_show_update_dialog_state_input.headless_done_error_stage": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_show_update_dialog_state",
+      "godot_symbol": "source_be_control_show_update_dialog_state_input.headless_done_error_stage",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.showUpdateDialog()",
+      "java_expr": "                    () -> Core.app.post(() -> {",
+      "rule": "Headless done-post throw stage: empty, save, kick, or copy; later steps including exit are skipped.",
+      "tests": [
+        "test_c08_be_control_show_update_dialog_registration",
+        "test_all_c08_be_control_show_update_dialog_input_evidence_is_exact",
+        "test_be_control_show_update_dialog_state",
+        "test_reference_graph_and_actual_c08_be_control_show_update_dialog"
+      ],
+      "runtime_proof": "/root/C08BeControlShowUpdateDialogProof"
+    },
+    "source_be_control_show_update_dialog_state_input.headless_done_error": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_show_update_dialog_state",
+      "godot_symbol": "source_be_control_show_update_dialog_state_input.headless_done_error",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.showUpdateDialog()",
+      "java_expr": "                        SaveIO.save(saveDirectory.child(\"autosavebe.\" + saveExtension));",
+      "rule": "Throwable name thrown at the headless done stage, or null; propagates out of the post.",
+      "tests": [
+        "test_c08_be_control_show_update_dialog_registration",
+        "test_all_c08_be_control_show_update_dialog_input_evidence_is_exact",
+        "test_be_control_show_update_dialog_state",
+        "test_reference_graph_and_actual_c08_be_control_show_update_dialog"
+      ],
+      "runtime_proof": "/root/C08BeControlShowUpdateDialogProof"
+    },
+    "source_be_control_show_update_dialog_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_show_update_dialog_state",
+      "godot_symbol": "source_be_control_show_update_dialog_state_result.ops",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.showUpdateDialog()",
+      "java_expr": "            ui.showCustomConfirm(Core.bundle.format(\"be.update\", \"\") + \" \" + updateBuild, \"@be.update.confirm\", \"@ok\", \"@be.ignore\", () -> {",
+      "rule": "Ordered descriptor ops for the leg taken, including callback and post ordering.",
+      "tests": [
+        "test_c08_be_control_show_update_dialog_registration",
+        "test_all_c08_be_control_show_update_dialog_input_evidence_is_exact",
+        "test_be_control_show_update_dialog_state",
+        "test_reference_graph_and_actual_c08_be_control_show_update_dialog"
+      ],
+      "runtime_proof": "/root/C08BeControlShowUpdateDialogProof"
+    },
+    "source_be_control_show_update_dialog_state_result.early_return": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_show_update_dialog_state",
+      "godot_symbol": "source_be_control_show_update_dialog_state_result.early_return",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.showUpdateDialog()",
+      "java_expr": "        if(!updateAvailable) return;",
+      "rule": "True when updateAvailable was false: no ops, checkUpdates untouched.",
+      "tests": [
+        "test_c08_be_control_show_update_dialog_registration",
+        "test_all_c08_be_control_show_update_dialog_input_evidence_is_exact",
+        "test_be_control_show_update_dialog_state",
+        "test_reference_graph_and_actual_c08_be_control_show_update_dialog"
+      ],
+      "runtime_proof": "/root/C08BeControlShowUpdateDialogProof"
+    },
+    "source_be_control_show_update_dialog_state_result.check_updates": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_show_update_dialog_state",
+      "godot_symbol": "source_be_control_show_update_dialog_state_result.check_updates",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.showUpdateDialog()",
+      "java_expr": "            checkUpdates = false;",
+      "rule": "checkUpdates after: false on every non-early leg, prior value on early return.",
+      "tests": [
+        "test_c08_be_control_show_update_dialog_registration",
+        "test_all_c08_be_control_show_update_dialog_input_evidence_is_exact",
+        "test_be_control_show_update_dialog_state",
+        "test_reference_graph_and_actual_c08_be_control_show_update_dialog"
+      ],
+      "runtime_proof": "/root/C08BeControlShowUpdateDialogProof"
+    },
+    "source_be_control_show_update_dialog_state_result.confirm_shown": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_show_update_dialog_state",
+      "godot_symbol": "source_be_control_show_update_dialog_state_result.confirm_shown",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.showUpdateDialog()",
+      "java_expr": "ui.showCustomConfirm(",
+      "rule": "Whether showCustomConfirm was reached without bundle/confirm throw.",
+      "tests": [
+        "test_c08_be_control_show_update_dialog_registration",
+        "test_all_c08_be_control_show_update_dialog_input_evidence_is_exact",
+        "test_be_control_show_update_dialog_state",
+        "test_reference_graph_and_actual_c08_be_control_show_update_dialog"
+      ],
+      "runtime_proof": "/root/C08BeControlShowUpdateDialogProof"
+    },
+    "source_be_control_show_update_dialog_state_result.confirm_text": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_show_update_dialog_state",
+      "godot_symbol": "source_be_control_show_update_dialog_state_result.confirm_text",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.showUpdateDialog()",
+      "java_expr": "Core.bundle.format(\"be.update\", \"\") + \" \" + updateBuild",
+      "rule": "Confirm text: bundle format result plus space plus updateBuild; null headless/early/bundle throw.",
+      "tests": [
+        "test_c08_be_control_show_update_dialog_registration",
+        "test_all_c08_be_control_show_update_dialog_input_evidence_is_exact",
+        "test_be_control_show_update_dialog_state",
+        "test_reference_graph_and_actual_c08_be_control_show_update_dialog"
+      ],
+      "runtime_proof": "/root/C08BeControlShowUpdateDialogProof"
+    },
+    "source_be_control_show_update_dialog_state_result.confirm_title": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_show_update_dialog_state",
+      "godot_symbol": "source_be_control_show_update_dialog_state_result.confirm_title",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.showUpdateDialog()",
+      "java_expr": "\"@be.update.confirm\"",
+      "rule": "Confirm title key passed to showCustomConfirm, or null when never reached.",
+      "tests": [
+        "test_c08_be_control_show_update_dialog_registration",
+        "test_all_c08_be_control_show_update_dialog_input_evidence_is_exact",
+        "test_be_control_show_update_dialog_state",
+        "test_reference_graph_and_actual_c08_be_control_show_update_dialog"
+      ],
+      "runtime_proof": "/root/C08BeControlShowUpdateDialogProof"
+    },
+    "source_be_control_show_update_dialog_state_result.confirm_ok_text": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_show_update_dialog_state",
+      "godot_symbol": "source_be_control_show_update_dialog_state_result.confirm_ok_text",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.showUpdateDialog()",
+      "java_expr": "\"@ok\"",
+      "rule": "Confirm ok button key, or null when never reached.",
+      "tests": [
+        "test_c08_be_control_show_update_dialog_registration",
+        "test_all_c08_be_control_show_update_dialog_input_evidence_is_exact",
+        "test_be_control_show_update_dialog_state",
+        "test_reference_graph_and_actual_c08_be_control_show_update_dialog"
+      ],
+      "runtime_proof": "/root/C08BeControlShowUpdateDialogProof"
+    },
+    "source_be_control_show_update_dialog_state_result.confirm_ignore_text": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_show_update_dialog_state",
+      "godot_symbol": "source_be_control_show_update_dialog_state_result.confirm_ignore_text",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.showUpdateDialog()",
+      "java_expr": "\"@be.ignore\"",
+      "rule": "Confirm ignore button key; its callback only re-sets checkUpdates false.",
+      "tests": [
+        "test_c08_be_control_show_update_dialog_registration",
+        "test_all_c08_be_control_show_update_dialog_input_evidence_is_exact",
+        "test_be_control_show_update_dialog_state",
+        "test_reference_graph_and_actual_c08_be_control_show_update_dialog"
+      ],
+      "runtime_proof": "/root/C08BeControlShowUpdateDialogProof"
+    },
+    "source_be_control_show_update_dialog_state_result.file_path": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_show_update_dialog_state",
+      "godot_symbol": "source_be_control_show_update_dialog_state_result.file_path",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.showUpdateDialog()",
+      "java_expr": "                    Fi file = bebuildDirectory.child(\"client-be-\" + updateBuild + \".jar\");",
+      "rule": "Ok-leg download dest bebuildDirectory/client-be-<build>.jar, or null when never computed.",
+      "tests": [
+        "test_c08_be_control_show_update_dialog_registration",
+        "test_all_c08_be_control_show_update_dialog_input_evidence_is_exact",
+        "test_be_control_show_update_dialog_state",
+        "test_reference_graph_and_actual_c08_be_control_show_update_dialog"
+      ],
+      "runtime_proof": "/root/C08BeControlShowUpdateDialogProof"
+    },
+    "source_be_control_show_update_dialog_state_result.file_dest": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_show_update_dialog_state",
+      "godot_symbol": "source_be_control_show_update_dialog_state_result.file_dest",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.showUpdateDialog()",
+      "java_expr": "                    Fi fileDest = OS.hasProp(\"becopy\") ?",
+      "rule": "Ok-leg restart dest: becopy path when present else code-source path; null when its computation threw.",
+      "tests": [
+        "test_c08_be_control_show_update_dialog_registration",
+        "test_all_c08_be_control_show_update_dialog_input_evidence_is_exact",
+        "test_be_control_show_update_dialog_state",
+        "test_reference_graph_and_actual_c08_be_control_show_update_dialog"
+      ],
+      "runtime_proof": "/root/C08BeControlShowUpdateDialogProof"
+    },
+    "source_be_control_show_update_dialog_state_result.dialog_created": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_show_update_dialog_state",
+      "godot_symbol": "source_be_control_show_update_dialog_state_result.dialog_created",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.showUpdateDialog()",
+      "java_expr": "                    BaseDialog dialog = new BaseDialog(\"@be.updating\");",
+      "rule": "Whether the BaseDialog was created before the download call.",
+      "tests": [
+        "test_c08_be_control_show_update_dialog_registration",
+        "test_all_c08_be_control_show_update_dialog_input_evidence_is_exact",
+        "test_be_control_show_update_dialog_state",
+        "test_reference_graph_and_actual_c08_be_control_show_update_dialog"
+      ],
+      "runtime_proof": "/root/C08BeControlShowUpdateDialogProof"
+    },
+    "source_be_control_show_update_dialog_state_result.download_submitted": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_show_update_dialog_state",
+      "godot_symbol": "source_be_control_show_update_dialog_state_result.download_submitted",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.showUpdateDialog()",
+      "java_expr": "                    download(updateUrl, file,",
+      "rule": "Whether download() was called (it submits async); after_download setup throws keep this true.",
+      "tests": [
+        "test_c08_be_control_show_update_dialog_registration",
+        "test_all_c08_be_control_show_update_dialog_input_evidence_is_exact",
+        "test_be_control_show_update_dialog_state",
+        "test_reference_graph_and_actual_c08_be_control_show_update_dialog"
+      ],
+      "runtime_proof": "/root/C08BeControlShowUpdateDialogProof"
+    },
+    "source_be_control_show_update_dialog_state_result.download_url": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_show_update_dialog_state",
+      "godot_symbol": "source_be_control_show_update_dialog_state_result.download_url",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.showUpdateDialog()",
+      "java_expr": "                    download(updateUrl, dest,",
+      "rule": "URL passed to download(), or null when never submitted.",
+      "tests": [
+        "test_c08_be_control_show_update_dialog_registration",
+        "test_all_c08_be_control_show_update_dialog_input_evidence_is_exact",
+        "test_be_control_show_update_dialog_state",
+        "test_reference_graph_and_actual_c08_be_control_show_update_dialog"
+      ],
+      "runtime_proof": "/root/C08BeControlShowUpdateDialogProof"
+    },
+    "source_be_control_show_update_dialog_state_result.download_dest": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_show_update_dialog_state",
+      "godot_symbol": "source_be_control_show_update_dialog_state_result.download_dest",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.showUpdateDialog()",
+      "java_expr": "                    Fi dest = source.sibling(\"server-be-\" + updateBuild + \".jar\");",
+      "rule": "Dest passed to download(): client jar non-headless, server sibling headless, null when never submitted.",
+      "tests": [
+        "test_c08_be_control_show_update_dialog_registration",
+        "test_all_c08_be_control_show_update_dialog_input_evidence_is_exact",
+        "test_be_control_show_update_dialog_state",
+        "test_reference_graph_and_actual_c08_be_control_show_update_dialog"
+      ],
+      "runtime_proof": "/root/C08BeControlShowUpdateDialogProof"
+    },
+    "source_be_control_show_update_dialog_state_result.bar_text": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_show_update_dialog_state",
+      "godot_symbol": "source_be_control_show_update_dialog_state_result.bar_text",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.showUpdateDialog()",
+      "java_expr": "dialog.cont.add(new Bar(() -> length[0] == 0 ? Core.bundle.get(\"be.updating\") : (int)(progress[0] * length[0]) / 1024/ 1024 + \"/\" + length[0]/1024/1024 + \" MB\"",
+      "rule": "Bar text: bundle updating while length 0, else truncating integer MB math on both sides, unclamped progress.",
+      "tests": [
+        "test_c08_be_control_show_update_dialog_registration",
+        "test_all_c08_be_control_show_update_dialog_input_evidence_is_exact",
+        "test_be_control_show_update_dialog_state",
+        "test_reference_graph_and_actual_c08_be_control_show_update_dialog"
+      ],
+      "runtime_proof": "/root/C08BeControlShowUpdateDialogProof"
+    },
+    "source_be_control_show_update_dialog_state_result.bar_color": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_show_update_dialog_state",
+      "godot_symbol": "source_be_control_show_update_dialog_state_result.bar_color",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.showUpdateDialog()",
+      "java_expr": "() -> Pal.accent",
+      "rule": "Bar color supplier Pal.accent, or null when the bar was never added.",
+      "tests": [
+        "test_c08_be_control_show_update_dialog_registration",
+        "test_all_c08_be_control_show_update_dialog_input_evidence_is_exact",
+        "test_be_control_show_update_dialog_state",
+        "test_reference_graph_and_actual_c08_be_control_show_update_dialog"
+      ],
+      "runtime_proof": "/root/C08BeControlShowUpdateDialogProof"
+    },
+    "source_be_control_show_update_dialog_state_result.bar_width": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_show_update_dialog_state",
+      "godot_symbol": "source_be_control_show_update_dialog_state_result.bar_width",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.showUpdateDialog()",
+      "java_expr": ").width(400f).height(70f);",
+      "rule": "Bar width 400f when added, else null.",
+      "tests": [
+        "test_c08_be_control_show_update_dialog_registration",
+        "test_all_c08_be_control_show_update_dialog_input_evidence_is_exact",
+        "test_be_control_show_update_dialog_state",
+        "test_reference_graph_and_actual_c08_be_control_show_update_dialog"
+      ],
+      "runtime_proof": "/root/C08BeControlShowUpdateDialogProof"
+    },
+    "source_be_control_show_update_dialog_state_result.bar_height": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_show_update_dialog_state",
+      "godot_symbol": "source_be_control_show_update_dialog_state_result.bar_height",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.showUpdateDialog()",
+      "java_expr": ").width(400f).height(70f);",
+      "rule": "Bar height 70f when added, else null.",
+      "tests": [
+        "test_c08_be_control_show_update_dialog_registration",
+        "test_all_c08_be_control_show_update_dialog_input_evidence_is_exact",
+        "test_be_control_show_update_dialog_state",
+        "test_reference_graph_and_actual_c08_be_control_show_update_dialog"
+      ],
+      "runtime_proof": "/root/C08BeControlShowUpdateDialogProof"
+    },
+    "source_be_control_show_update_dialog_state_result.bar_progress": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_show_update_dialog_state",
+      "godot_symbol": "source_be_control_show_update_dialog_state_result.bar_progress",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.showUpdateDialog()",
+      "java_expr": "() -> progress[0])).width(400f)",
+      "rule": "Bar fraction supplier value progress[0], or null when never added.",
+      "tests": [
+        "test_c08_be_control_show_update_dialog_registration",
+        "test_all_c08_be_control_show_update_dialog_input_evidence_is_exact",
+        "test_be_control_show_update_dialog_state",
+        "test_reference_graph_and_actual_c08_be_control_show_update_dialog"
+      ],
+      "runtime_proof": "/root/C08BeControlShowUpdateDialogProof"
+    },
+    "source_be_control_show_update_dialog_state_result.cancel_button_text": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_show_update_dialog_state",
+      "godot_symbol": "source_be_control_show_update_dialog_state_result.cancel_button_text",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.showUpdateDialog()",
+      "java_expr": "dialog.buttons.button(\"@cancel\", Icon.cancel, () -> {",
+      "rule": "Cancel button text key @cancel when added, else null.",
+      "tests": [
+        "test_c08_be_control_show_update_dialog_registration",
+        "test_all_c08_be_control_show_update_dialog_input_evidence_is_exact",
+        "test_be_control_show_update_dialog_state",
+        "test_reference_graph_and_actual_c08_be_control_show_update_dialog"
+      ],
+      "runtime_proof": "/root/C08BeControlShowUpdateDialogProof"
+    },
+    "source_be_control_show_update_dialog_state_result.cancel_button_size": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_show_update_dialog_state",
+      "godot_symbol": "source_be_control_show_update_dialog_state_result.cancel_button_size",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.showUpdateDialog()",
+      "java_expr": "                    }).size(210f, 64f);",
+      "rule": "Cancel button size [210, 64] when added, else null.",
+      "tests": [
+        "test_c08_be_control_show_update_dialog_registration",
+        "test_all_c08_be_control_show_update_dialog_input_evidence_is_exact",
+        "test_be_control_show_update_dialog_state",
+        "test_reference_graph_and_actual_c08_be_control_show_update_dialog"
+      ],
+      "runtime_proof": "/root/C08BeControlShowUpdateDialogProof"
+    },
+    "source_be_control_show_update_dialog_state_result.dialog_fill_parent": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_show_update_dialog_state",
+      "godot_symbol": "source_be_control_show_update_dialog_state_result.dialog_fill_parent",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.showUpdateDialog()",
+      "java_expr": "                    dialog.setFillParent(false);",
+      "rule": "setFillParent argument false, applied after the download call and before show; null when never reached.",
+      "tests": [
+        "test_c08_be_control_show_update_dialog_registration",
+        "test_all_c08_be_control_show_update_dialog_input_evidence_is_exact",
+        "test_be_control_show_update_dialog_state",
+        "test_reference_graph_and_actual_c08_be_control_show_update_dialog"
+      ],
+      "runtime_proof": "/root/C08BeControlShowUpdateDialogProof"
+    },
+    "source_be_control_show_update_dialog_state_result.dialog_shown": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_show_update_dialog_state",
+      "godot_symbol": "source_be_control_show_update_dialog_state_result.dialog_shown",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.showUpdateDialog()",
+      "java_expr": "                    dialog.show();",
+      "rule": "Whether dialog.show() ran, after download submission.",
+      "tests": [
+        "test_c08_be_control_show_update_dialog_registration",
+        "test_all_c08_be_control_show_update_dialog_input_evidence_is_exact",
+        "test_be_control_show_update_dialog_state",
+        "test_reference_graph_and_actual_c08_be_control_show_update_dialog"
+      ],
+      "runtime_proof": "/root/C08BeControlShowUpdateDialogProof"
+    },
+    "source_be_control_show_update_dialog_state_result.dialog_hidden": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_show_update_dialog_state",
+      "godot_symbol": "source_be_control_show_update_dialog_state_result.dialog_hidden",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.showUpdateDialog()",
+      "java_expr": "                        dialog.hide();",
+      "rule": "Whether dialog.hide() ran via cancel, error callback, or non-IO exec throw routing.",
+      "tests": [
+        "test_c08_be_control_show_update_dialog_registration",
+        "test_all_c08_be_control_show_update_dialog_input_evidence_is_exact",
+        "test_be_control_show_update_dialog_state",
+        "test_reference_graph_and_actual_c08_be_control_show_update_dialog"
+      ],
+      "runtime_proof": "/root/C08BeControlShowUpdateDialogProof"
+    },
+    "source_be_control_show_update_dialog_state_result.cancel_flag": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_show_update_dialog_state",
+      "godot_symbol": "source_be_control_show_update_dialog_state_result.cancel_flag",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.showUpdateDialog()",
+      "java_expr": "                        cancel[0] = true;",
+      "rule": "Cancel array flag after the cancel button callback; false otherwise.",
+      "tests": [
+        "test_c08_be_control_show_update_dialog_registration",
+        "test_all_c08_be_control_show_update_dialog_input_evidence_is_exact",
+        "test_be_control_show_update_dialog_state",
+        "test_reference_graph_and_actual_c08_be_control_show_update_dialog"
+      ],
+      "runtime_proof": "/root/C08BeControlShowUpdateDialogProof"
+    },
+    "source_be_control_show_update_dialog_state_result.length_value": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_show_update_dialog_state",
+      "godot_symbol": "source_be_control_show_update_dialog_state_result.length_value",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.showUpdateDialog()",
+      "java_expr": "                    int[] length = {0};",
+      "rule": "length[0] after callbacks: download_length_value or the 0 default; headless echoes the fired length or 0.",
+      "tests": [
+        "test_c08_be_control_show_update_dialog_registration",
+        "test_all_c08_be_control_show_update_dialog_input_evidence_is_exact",
+        "test_be_control_show_update_dialog_state",
+        "test_reference_graph_and_actual_c08_be_control_show_update_dialog"
+      ],
+      "runtime_proof": "/root/C08BeControlShowUpdateDialogProof"
+    },
+    "source_be_control_show_update_dialog_state_result.progress_value": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_show_update_dialog_state",
+      "godot_symbol": "source_be_control_show_update_dialog_state_result.progress_value",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.showUpdateDialog()",
+      "java_expr": "                    float[] progress = {0};",
+      "rule": "progress[0] after callbacks; headless progress callback is a no-op so this stays the input descriptor value.",
+      "tests": [
+        "test_c08_be_control_show_update_dialog_registration",
+        "test_all_c08_be_control_show_update_dialog_input_evidence_is_exact",
+        "test_be_control_show_update_dialog_state",
+        "test_reference_graph_and_actual_c08_be_control_show_update_dialog"
+      ],
+      "runtime_proof": "/root/C08BeControlShowUpdateDialogProof"
+    },
+    "source_be_control_show_update_dialog_state_result.exec_args": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_show_update_dialog_state",
+      "godot_symbol": "source_be_control_show_update_dialog_state_result.exec_args",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.showUpdateDialog()",
+      "java_expr": "                                new String[]{javaPath, \"-DlastBuild=\" + Version.build, \"-Dberestart\", \"-Dbecopy=\" + fileDest.absolutePath(), \"-jar\", file.absolutePath()}",
+      "rule": "Exec argument array built in the done callback (Mac inserts -XstartOnFirstThread second), or null.",
+      "tests": [
+        "test_c08_be_control_show_update_dialog_registration",
+        "test_all_c08_be_control_show_update_dialog_input_evidence_is_exact",
+        "test_be_control_show_update_dialog_state",
+        "test_reference_graph_and_actual_c08_be_control_show_update_dialog"
+      ],
+      "runtime_proof": "/root/C08BeControlShowUpdateDialogProof"
+    },
+    "source_be_control_show_update_dialog_state_result.exit_code": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_show_update_dialog_state",
+      "godot_symbol": "source_be_control_show_update_dialog_state_result.exit_code",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.showUpdateDialog()",
+      "java_expr": "                            System.exit(0);",
+      "rule": "System.exit code reached: 0 non-headless done, 2 headless done, null otherwise.",
+      "tests": [
+        "test_c08_be_control_show_update_dialog_registration",
+        "test_all_c08_be_control_show_update_dialog_input_evidence_is_exact",
+        "test_be_control_show_update_dialog_state",
+        "test_reference_graph_and_actual_c08_be_control_show_update_dialog"
+      ],
+      "runtime_proof": "/root/C08BeControlShowUpdateDialogProof"
+    },
+    "source_be_control_show_update_dialog_state_result.show_exception_error": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_show_update_dialog_state",
+      "godot_symbol": "source_be_control_show_update_dialog_state_result.show_exception_error",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.showUpdateDialog()",
+      "java_expr": "                            ui.showException(e);",
+      "rule": "Last throwable shown via ui.showException (setup catch, exec IOException, error callback), or null.",
+      "tests": [
+        "test_c08_be_control_show_update_dialog_registration",
+        "test_all_c08_be_control_show_update_dialog_input_evidence_is_exact",
+        "test_be_control_show_update_dialog_state",
+        "test_reference_graph_and_actual_c08_be_control_show_update_dialog"
+      ],
+      "runtime_proof": "/root/C08BeControlShowUpdateDialogProof"
+    },
+    "source_be_control_show_update_dialog_state_result.print_stack_trace_error": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_show_update_dialog_state",
+      "godot_symbol": "source_be_control_show_update_dialog_state_result.print_stack_trace_error",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.showUpdateDialog()",
+      "java_expr": "                    Throwable::printStackTrace);",
+      "rule": "Headless throwable printed via printStackTrace (setup catch or download error), or null.",
+      "tests": [
+        "test_c08_be_control_show_update_dialog_registration",
+        "test_all_c08_be_control_show_update_dialog_input_evidence_is_exact",
+        "test_be_control_show_update_dialog_state",
+        "test_reference_graph_and_actual_c08_be_control_show_update_dialog"
+      ],
+      "runtime_proof": "/root/C08BeControlShowUpdateDialogProof"
+    },
+    "source_be_control_show_update_dialog_state_result.headless_dest": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_show_update_dialog_state",
+      "godot_symbol": "source_be_control_show_update_dialog_state_result.headless_dest",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.showUpdateDialog()",
+      "java_expr": "                    Fi dest = source.sibling(\"server-be-\" + updateBuild + \".jar\");",
+      "rule": "Headless sibling dest server-be-<build>.jar next to source, or null.",
+      "tests": [
+        "test_c08_be_control_show_update_dialog_registration",
+        "test_all_c08_be_control_show_update_dialog_input_evidence_is_exact",
+        "test_be_control_show_update_dialog_state",
+        "test_reference_graph_and_actual_c08_be_control_show_update_dialog"
+      ],
+      "runtime_proof": "/root/C08BeControlShowUpdateDialogProof"
+    },
+    "source_be_control_show_update_dialog_state_result.size_log_text": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_show_update_dialog_state",
+      "godot_symbol": "source_be_control_show_update_dialog_state_result.size_log_text",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.showUpdateDialog()",
+      "java_expr": "Strings.fixed((float)len / 1024 / 1024, 2)",
+      "rule": "Headless length log size: arc Strings.fixed truncates toward zero with a 0.0001 epsilon, negative lengths keep the sign.",
+      "tests": [
+        "test_c08_be_control_show_update_dialog_registration",
+        "test_all_c08_be_control_show_update_dialog_input_evidence_is_exact",
+        "test_be_control_show_update_dialog_state",
+        "test_reference_graph_and_actual_c08_be_control_show_update_dialog"
+      ],
+      "runtime_proof": "/root/C08BeControlShowUpdateDialogProof"
+    },
+    "source_be_control_show_update_dialog_state_result.save_path": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_show_update_dialog_state",
+      "godot_symbol": "source_be_control_show_update_dialog_state_result.save_path",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.showUpdateDialog()",
+      "java_expr": "                        SaveIO.save(saveDirectory.child(\"autosavebe.\" + saveExtension));",
+      "rule": "Headless autosave path saveDirectory/autosavebe.<saveExtension> when the done post reached save, else null.",
+      "tests": [
+        "test_c08_be_control_show_update_dialog_registration",
+        "test_all_c08_be_control_show_update_dialog_input_evidence_is_exact",
+        "test_be_control_show_update_dialog_state",
+        "test_reference_graph_and_actual_c08_be_control_show_update_dialog"
+      ],
+      "runtime_proof": "/root/C08BeControlShowUpdateDialogProof"
+    },
+    "source_be_control_show_update_dialog_state_result.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_show_update_dialog_state",
+      "godot_symbol": "source_be_control_show_update_dialog_state_result.error",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.showUpdateDialog()",
+      "java_expr": "            ui.showCustomConfirm(Core.bundle.format(\"be.update\", \"\") + \" \" + updateBuild, \"@be.update.confirm\", \"@ok\", \"@be.ignore\", () -> {",
+      "rule": "Throwable propagating out (bundle format, confirm call, or headless done-post stage), or null; caught legs report via show_exception_error/print_stack_trace_error.",
+      "tests": [
+        "test_c08_be_control_show_update_dialog_registration",
+        "test_all_c08_be_control_show_update_dialog_input_evidence_is_exact",
+        "test_be_control_show_update_dialog_state",
+        "test_reference_graph_and_actual_c08_be_control_show_update_dialog"
+      ],
+      "runtime_proof": "/root/C08BeControlShowUpdateDialogProof"
+    },
+    "source_be_control_download_state_input.furl": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_download_state",
+      "godot_symbol": "source_be_control_download_state_input.furl",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.download(String,Fi,Intc,Floatc,Boolp,Runnable,Cons<Throwable>)",
+      "java_expr": "                HttpURLConnection con = (HttpURLConnection)new URL(furl).openConnection();",
+      "rule": "Download URL string handed to new URL(furl); null/bad values surface via open_error_stage.",
+      "tests": [
+        "test_c08_be_control_download_registration",
+        "test_all_c08_be_control_download_input_evidence_is_exact",
+        "test_be_control_download_state",
+        "test_reference_graph_and_actual_c08_be_control_download"
+      ],
+      "runtime_proof": "/root/C08BeControlDownloadProof"
+    },
+    "source_be_control_download_state_input.dest_path": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_download_state",
+      "godot_symbol": "source_be_control_download_state_input.dest_path",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.download(String,Fi,Intc,Floatc,Boolp,Runnable,Cons<Throwable>)",
+      "java_expr": "                OutputStream out = dest.write(false, 4096);",
+      "rule": "Dest Fi path opened with write(false, 4096) after the input stream.",
+      "tests": [
+        "test_c08_be_control_download_registration",
+        "test_all_c08_be_control_download_input_evidence_is_exact",
+        "test_be_control_download_state",
+        "test_reference_graph_and_actual_c08_be_control_download"
+      ],
+      "runtime_proof": "/root/C08BeControlDownloadProof"
+    },
+    "source_be_control_download_state_input.open_error_stage": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_download_state",
+      "godot_symbol": "source_be_control_download_state_input.open_error_stage",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.download(String,Fi,Intc,Floatc,Boolp,Runnable,Cons<Throwable>)",
+      "java_expr": "                BufferedInputStream in = new BufferedInputStream(con.getInputStream());",
+      "rule": "Open throw stage: empty, url, open_connection, cast, input_stream, or dest_write; no finally closes anything.",
+      "tests": [
+        "test_c08_be_control_download_registration",
+        "test_all_c08_be_control_download_input_evidence_is_exact",
+        "test_be_control_download_state",
+        "test_reference_graph_and_actual_c08_be_control_download"
+      ],
+      "runtime_proof": "/root/C08BeControlDownloadProof"
+    },
+    "source_be_control_download_state_input.open_error": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_download_state",
+      "godot_symbol": "source_be_control_download_state_input.open_error",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.download(String,Fi,Intc,Floatc,Boolp,Runnable,Cons<Throwable>)",
+      "java_expr": "                HttpURLConnection con = (HttpURLConnection)new URL(furl).openConnection();",
+      "rule": "Throwable name thrown at the open stage, or null; routed to the error callback.",
+      "tests": [
+        "test_c08_be_control_download_registration",
+        "test_all_c08_be_control_download_input_evidence_is_exact",
+        "test_be_control_download_state",
+        "test_reference_graph_and_actual_c08_be_control_download"
+      ],
+      "runtime_proof": "/root/C08BeControlDownloadProof"
+    },
+    "source_be_control_download_state_input.content_length": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_download_state",
+      "godot_symbol": "source_be_control_download_state_input.content_length",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.download(String,Fi,Intc,Floatc,Boolp,Runnable,Cons<Throwable>)",
+      "java_expr": "                long size = con.getContentLength();",
+      "rule": "con.getContentLength() int widened to long size: -1 unknown, never above Integer.MAX_VALUE.",
+      "tests": [
+        "test_c08_be_control_download_registration",
+        "test_all_c08_be_control_download_input_evidence_is_exact",
+        "test_be_control_download_state",
+        "test_reference_graph_and_actual_c08_be_control_download"
+      ],
+      "runtime_proof": "/root/C08BeControlDownloadProof"
+    },
+    "source_be_control_download_state_input.length_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_download_state",
+      "godot_symbol": "source_be_control_download_state_input.length_present",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.download(String,Fi,Intc,Floatc,Boolp,Runnable,Cons<Throwable>)",
+      "java_expr": "                length.get((int)size);",
+      "rule": "Whether the Intc length callback is non-null; null NullPointerExceptions after streams open, nothing closed.",
+      "tests": [
+        "test_c08_be_control_download_registration",
+        "test_all_c08_be_control_download_input_evidence_is_exact",
+        "test_be_control_download_state",
+        "test_reference_graph_and_actual_c08_be_control_download"
+      ],
+      "runtime_proof": "/root/C08BeControlDownloadProof"
+    },
+    "source_be_control_download_state_input.length_throw_error": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_download_state",
+      "godot_symbol": "source_be_control_download_state_input.length_throw_error",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.download(String,Fi,Intc,Floatc,Boolp,Runnable,Cons<Throwable>)",
+      "java_expr": "                length.get((int)size);",
+      "rule": "Throwable name from the length callback, or null; no read and no close follow.",
+      "tests": [
+        "test_c08_be_control_download_registration",
+        "test_all_c08_be_control_download_input_evidence_is_exact",
+        "test_be_control_download_state",
+        "test_reference_graph_and_actual_c08_be_control_download"
+      ],
+      "runtime_proof": "/root/C08BeControlDownloadProof"
+    },
+    "source_be_control_download_state_input.read_results": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_download_state",
+      "godot_symbol": "source_be_control_download_state_input.read_results",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.download(String,Fi,Intc,Floatc,Boolp,Runnable,Cons<Throwable>)",
+      "java_expr": "                while((x = in.read(data, 0, data.length)) >= 0 && !canceled.get()){",
+      "rule": "Stream read results in order: byte counts (0 allowed) and a negative EOF; exhaustion without EOF models a blocking read.",
+      "tests": [
+        "test_c08_be_control_download_registration",
+        "test_all_c08_be_control_download_input_evidence_is_exact",
+        "test_be_control_download_state",
+        "test_reference_graph_and_actual_c08_be_control_download"
+      ],
+      "runtime_proof": "/root/C08BeControlDownloadProof"
+    },
+    "source_be_control_download_state_input.read_error_index": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_download_state",
+      "godot_symbol": "source_be_control_download_state_input.read_error_index",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.download(String,Fi,Intc,Floatc,Boolp,Runnable,Cons<Throwable>)",
+      "java_expr": "                while((x = in.read(data, 0, data.length)) >= 0 && !canceled.get()){",
+      "rule": "Read iteration whose in.read throws, or -1; earlier writes stand, nothing is closed.",
+      "tests": [
+        "test_c08_be_control_download_registration",
+        "test_all_c08_be_control_download_input_evidence_is_exact",
+        "test_be_control_download_state",
+        "test_reference_graph_and_actual_c08_be_control_download"
+      ],
+      "runtime_proof": "/root/C08BeControlDownloadProof"
+    },
+    "source_be_control_download_state_input.read_error": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_download_state",
+      "godot_symbol": "source_be_control_download_state_input.read_error",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.download(String,Fi,Intc,Floatc,Boolp,Runnable,Cons<Throwable>)",
+      "java_expr": "            }catch(Throwable e){",
+      "rule": "Throwable name from the failing read, or null.",
+      "tests": [
+        "test_c08_be_control_download_registration",
+        "test_all_c08_be_control_download_input_evidence_is_exact",
+        "test_be_control_download_state",
+        "test_reference_graph_and_actual_c08_be_control_download"
+      ],
+      "runtime_proof": "/root/C08BeControlDownloadProof"
+    },
+    "source_be_control_download_state_input.canceled_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_download_state",
+      "godot_symbol": "source_be_control_download_state_input.canceled_present",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.download(String,Fi,Intc,Floatc,Boolp,Runnable,Cons<Throwable>)",
+      "java_expr": "!canceled.get()",
+      "rule": "Whether the Boolp canceled callback is non-null; null NullPointerExceptions after the first non-EOF read, dropping that chunk.",
+      "tests": [
+        "test_c08_be_control_download_registration",
+        "test_all_c08_be_control_download_input_evidence_is_exact",
+        "test_be_control_download_state",
+        "test_reference_graph_and_actual_c08_be_control_download"
+      ],
+      "runtime_proof": "/root/C08BeControlDownloadProof"
+    },
+    "source_be_control_download_state_input.canceled_values": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_download_state",
+      "godot_symbol": "source_be_control_download_state_input.canceled_values",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.download(String,Fi,Intc,Floatc,Boolp,Runnable,Cons<Throwable>)",
+      "java_expr": "                if(!canceled.get()) done.run();",
+      "rule": "Canceled callback values consumed per check: after each non-EOF read, then once more before done; exhausted checks read false.",
+      "tests": [
+        "test_c08_be_control_download_registration",
+        "test_all_c08_be_control_download_input_evidence_is_exact",
+        "test_be_control_download_state",
+        "test_reference_graph_and_actual_c08_be_control_download"
+      ],
+      "runtime_proof": "/root/C08BeControlDownloadProof"
+    },
+    "source_be_control_download_state_input.canceled_throw_check_index": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_download_state",
+      "godot_symbol": "source_be_control_download_state_input.canceled_throw_check_index",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.download(String,Fi,Intc,Floatc,Boolp,Runnable,Cons<Throwable>)",
+      "java_expr": "!canceled.get()",
+      "rule": "Canceled check index that throws, or -1; the just-read chunk is dropped.",
+      "tests": [
+        "test_c08_be_control_download_registration",
+        "test_all_c08_be_control_download_input_evidence_is_exact",
+        "test_be_control_download_state",
+        "test_reference_graph_and_actual_c08_be_control_download"
+      ],
+      "runtime_proof": "/root/C08BeControlDownloadProof"
+    },
+    "source_be_control_download_state_input.canceled_throw_error": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_download_state",
+      "godot_symbol": "source_be_control_download_state_input.canceled_throw_error",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.download(String,Fi,Intc,Floatc,Boolp,Runnable,Cons<Throwable>)",
+      "java_expr": "!canceled.get()",
+      "rule": "Throwable name from the canceled callback, or null.",
+      "tests": [
+        "test_c08_be_control_download_registration",
+        "test_all_c08_be_control_download_input_evidence_is_exact",
+        "test_be_control_download_state",
+        "test_reference_graph_and_actual_c08_be_control_download"
+      ],
+      "runtime_proof": "/root/C08BeControlDownloadProof"
+    },
+    "source_be_control_download_state_input.progressor_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_download_state",
+      "godot_symbol": "source_be_control_download_state_input.progressor_present",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.download(String,Fi,Intc,Floatc,Boolp,Runnable,Cons<Throwable>)",
+      "java_expr": "                    progressor.get((float)counter / (float)size);",
+      "rule": "Whether the Floatc progressor is non-null; null NullPointerExceptions after counter increments, before write.",
+      "tests": [
+        "test_c08_be_control_download_registration",
+        "test_all_c08_be_control_download_input_evidence_is_exact",
+        "test_be_control_download_state",
+        "test_reference_graph_and_actual_c08_be_control_download"
+      ],
+      "runtime_proof": "/root/C08BeControlDownloadProof"
+    },
+    "source_be_control_download_state_input.progressor_throw_index": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_download_state",
+      "godot_symbol": "source_be_control_download_state_input.progressor_throw_index",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.download(String,Fi,Intc,Floatc,Boolp,Runnable,Cons<Throwable>)",
+      "java_expr": "                    progressor.get((float)counter / (float)size);",
+      "rule": "Iteration whose progressor throws, or -1; counter already incremented, chunk not written.",
+      "tests": [
+        "test_c08_be_control_download_registration",
+        "test_all_c08_be_control_download_input_evidence_is_exact",
+        "test_be_control_download_state",
+        "test_reference_graph_and_actual_c08_be_control_download"
+      ],
+      "runtime_proof": "/root/C08BeControlDownloadProof"
+    },
+    "source_be_control_download_state_input.progressor_throw_error": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_download_state",
+      "godot_symbol": "source_be_control_download_state_input.progressor_throw_error",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.download(String,Fi,Intc,Floatc,Boolp,Runnable,Cons<Throwable>)",
+      "java_expr": "                    progressor.get((float)counter / (float)size);",
+      "rule": "Throwable name from the progressor, or null.",
+      "tests": [
+        "test_c08_be_control_download_registration",
+        "test_all_c08_be_control_download_input_evidence_is_exact",
+        "test_be_control_download_state",
+        "test_reference_graph_and_actual_c08_be_control_download"
+      ],
+      "runtime_proof": "/root/C08BeControlDownloadProof"
+    },
+    "source_be_control_download_state_input.write_throw_index": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_download_state",
+      "godot_symbol": "source_be_control_download_state_input.write_throw_index",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.download(String,Fi,Intc,Floatc,Boolp,Runnable,Cons<Throwable>)",
+      "java_expr": "                    out.write(data, 0, x);",
+      "rule": "Iteration whose out.write throws, or -1; progress already reported, chunk not counted written.",
+      "tests": [
+        "test_c08_be_control_download_registration",
+        "test_all_c08_be_control_download_input_evidence_is_exact",
+        "test_be_control_download_state",
+        "test_reference_graph_and_actual_c08_be_control_download"
+      ],
+      "runtime_proof": "/root/C08BeControlDownloadProof"
+    },
+    "source_be_control_download_state_input.write_throw_error": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_download_state",
+      "godot_symbol": "source_be_control_download_state_input.write_throw_error",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.download(String,Fi,Intc,Floatc,Boolp,Runnable,Cons<Throwable>)",
+      "java_expr": "                    out.write(data, 0, x);",
+      "rule": "Throwable name from out.write, or null.",
+      "tests": [
+        "test_c08_be_control_download_registration",
+        "test_all_c08_be_control_download_input_evidence_is_exact",
+        "test_be_control_download_state",
+        "test_reference_graph_and_actual_c08_be_control_download"
+      ],
+      "runtime_proof": "/root/C08BeControlDownloadProof"
+    },
+    "source_be_control_download_state_input.out_close_error": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_download_state",
+      "godot_symbol": "source_be_control_download_state_input.out_close_error",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.download(String,Fi,Intc,Floatc,Boolp,Runnable,Cons<Throwable>)",
+      "java_expr": "                out.close();",
+      "rule": "Throwable name from out.close(), or null; in.close and done are skipped.",
+      "tests": [
+        "test_c08_be_control_download_registration",
+        "test_all_c08_be_control_download_input_evidence_is_exact",
+        "test_be_control_download_state",
+        "test_reference_graph_and_actual_c08_be_control_download"
+      ],
+      "runtime_proof": "/root/C08BeControlDownloadProof"
+    },
+    "source_be_control_download_state_input.in_close_error": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_download_state",
+      "godot_symbol": "source_be_control_download_state_input.in_close_error",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.download(String,Fi,Intc,Floatc,Boolp,Runnable,Cons<Throwable>)",
+      "java_expr": "                in.close();",
+      "rule": "Throwable name from in.close(), or null; done is skipped.",
+      "tests": [
+        "test_c08_be_control_download_registration",
+        "test_all_c08_be_control_download_input_evidence_is_exact",
+        "test_be_control_download_state",
+        "test_reference_graph_and_actual_c08_be_control_download"
+      ],
+      "runtime_proof": "/root/C08BeControlDownloadProof"
+    },
+    "source_be_control_download_state_input.done_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_download_state",
+      "godot_symbol": "source_be_control_download_state_input.done_present",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.download(String,Fi,Intc,Floatc,Boolp,Runnable,Cons<Throwable>)",
+      "java_expr": "                if(!canceled.get()) done.run();",
+      "rule": "Whether the Runnable done is non-null; null NullPointerExceptions inside the try and routes to error.",
+      "tests": [
+        "test_c08_be_control_download_registration",
+        "test_all_c08_be_control_download_input_evidence_is_exact",
+        "test_be_control_download_state",
+        "test_reference_graph_and_actual_c08_be_control_download"
+      ],
+      "runtime_proof": "/root/C08BeControlDownloadProof"
+    },
+    "source_be_control_download_state_input.done_throw_error": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_download_state",
+      "godot_symbol": "source_be_control_download_state_input.done_throw_error",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.download(String,Fi,Intc,Floatc,Boolp,Runnable,Cons<Throwable>)",
+      "java_expr": "                if(!canceled.get()) done.run();",
+      "rule": "Throwable name from done.run(), or null; error callback still fires after done.",
+      "tests": [
+        "test_c08_be_control_download_registration",
+        "test_all_c08_be_control_download_input_evidence_is_exact",
+        "test_be_control_download_state",
+        "test_reference_graph_and_actual_c08_be_control_download"
+      ],
+      "runtime_proof": "/root/C08BeControlDownloadProof"
+    },
+    "source_be_control_download_state_input.error_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_download_state",
+      "godot_symbol": "source_be_control_download_state_input.error_present",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.download(String,Fi,Intc,Floatc,Boolp,Runnable,Cons<Throwable>)",
+      "java_expr": "                error.get(e);",
+      "rule": "Whether the Cons error callback is non-null; null NullPointerExceptions inside the catch, replacing delivery.",
+      "tests": [
+        "test_c08_be_control_download_registration",
+        "test_all_c08_be_control_download_input_evidence_is_exact",
+        "test_be_control_download_state",
+        "test_reference_graph_and_actual_c08_be_control_download"
+      ],
+      "runtime_proof": "/root/C08BeControlDownloadProof"
+    },
+    "source_be_control_download_state_input.error_callback_throw_error": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_download_state",
+      "godot_symbol": "source_be_control_download_state_input.error_callback_throw_error",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.download(String,Fi,Intc,Floatc,Boolp,Runnable,Cons<Throwable>)",
+      "java_expr": "                error.get(e);",
+      "rule": "Throwable name from the error callback itself, or null; propagates out of the submit runnable.",
+      "tests": [
+        "test_c08_be_control_download_registration",
+        "test_all_c08_be_control_download_input_evidence_is_exact",
+        "test_be_control_download_state",
+        "test_reference_graph_and_actual_c08_be_control_download"
+      ],
+      "runtime_proof": "/root/C08BeControlDownloadProof"
+    },
+    "source_be_control_download_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_download_state",
+      "godot_symbol": "source_be_control_download_state_result.ops",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.download(String,Fi,Intc,Floatc,Boolp,Runnable,Cons<Throwable>)",
+      "java_expr": "        mainExecutor.submit(() -> {",
+      "rule": "Ordered ops: submit, open stages, length callback, read/cancel/progress/write loop, closes, done or error callback.",
+      "tests": [
+        "test_c08_be_control_download_registration",
+        "test_all_c08_be_control_download_input_evidence_is_exact",
+        "test_be_control_download_state",
+        "test_reference_graph_and_actual_c08_be_control_download"
+      ],
+      "runtime_proof": "/root/C08BeControlDownloadProof"
+    },
+    "source_be_control_download_state_result.submitted": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_download_state",
+      "godot_symbol": "source_be_control_download_state_result.submitted",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.download(String,Fi,Intc,Floatc,Boolp,Runnable,Cons<Throwable>)",
+      "java_expr": "        mainExecutor.submit(() -> {",
+      "rule": "The body always runs via mainExecutor.submit; descriptor executes it inline.",
+      "tests": [
+        "test_c08_be_control_download_registration",
+        "test_all_c08_be_control_download_input_evidence_is_exact",
+        "test_be_control_download_state",
+        "test_reference_graph_and_actual_c08_be_control_download"
+      ],
+      "runtime_proof": "/root/C08BeControlDownloadProof"
+    },
+    "source_be_control_download_state_result.size": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_download_state",
+      "godot_symbol": "source_be_control_download_state_result.size",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.download(String,Fi,Intc,Floatc,Boolp,Runnable,Cons<Throwable>)",
+      "java_expr": "                long size = con.getContentLength();",
+      "rule": "size after getContentLength (int widened), or null when opening threw first.",
+      "tests": [
+        "test_c08_be_control_download_registration",
+        "test_all_c08_be_control_download_input_evidence_is_exact",
+        "test_be_control_download_state",
+        "test_reference_graph_and_actual_c08_be_control_download"
+      ],
+      "runtime_proof": "/root/C08BeControlDownloadProof"
+    },
+    "source_be_control_download_state_result.length_value": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_download_state",
+      "godot_symbol": "source_be_control_download_state_result.length_value",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.download(String,Fi,Intc,Floatc,Boolp,Runnable,Cons<Throwable>)",
+      "java_expr": "                length.get((int)size);",
+      "rule": "Value passed to length.get: (int)size, identical since getContentLength is already int; null when never reached.",
+      "tests": [
+        "test_c08_be_control_download_registration",
+        "test_all_c08_be_control_download_input_evidence_is_exact",
+        "test_be_control_download_state",
+        "test_reference_graph_and_actual_c08_be_control_download"
+      ],
+      "runtime_proof": "/root/C08BeControlDownloadProof"
+    },
+    "source_be_control_download_state_result.counter": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_download_state",
+      "godot_symbol": "source_be_control_download_state_result.counter",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.download(String,Fi,Intc,Floatc,Boolp,Runnable,Cons<Throwable>)",
+      "java_expr": "                long counter = 0;",
+      "rule": "Counter after the loop: incremented before progressor/write, so progressor/write throws keep the chunk counted here but not written.",
+      "tests": [
+        "test_c08_be_control_download_registration",
+        "test_all_c08_be_control_download_input_evidence_is_exact",
+        "test_be_control_download_state",
+        "test_reference_graph_and_actual_c08_be_control_download"
+      ],
+      "runtime_proof": "/root/C08BeControlDownloadProof"
+    },
+    "source_be_control_download_state_result.progress_values": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_download_state",
+      "godot_symbol": "source_be_control_download_state_result.progress_values",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.download(String,Fi,Intc,Floatc,Boolp,Runnable,Cons<Throwable>)",
+      "java_expr": "                    progressor.get((float)counter / (float)size);",
+      "rule": "Float32 progress values reported before each write; size 0 yields Inf/NaN, size -1 yields negatives.",
+      "tests": [
+        "test_c08_be_control_download_registration",
+        "test_all_c08_be_control_download_input_evidence_is_exact",
+        "test_be_control_download_state",
+        "test_reference_graph_and_actual_c08_be_control_download"
+      ],
+      "runtime_proof": "/root/C08BeControlDownloadProof"
+    },
+    "source_be_control_download_state_result.written_chunks": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_download_state",
+      "godot_symbol": "source_be_control_download_state_result.written_chunks",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.download(String,Fi,Intc,Floatc,Boolp,Runnable,Cons<Throwable>)",
+      "java_expr": "                    out.write(data, 0, x);",
+      "rule": "Chunk sizes successfully written, in order; cancel-dropped and throw chunks excluded.",
+      "tests": [
+        "test_c08_be_control_download_registration",
+        "test_all_c08_be_control_download_input_evidence_is_exact",
+        "test_be_control_download_state",
+        "test_reference_graph_and_actual_c08_be_control_download"
+      ],
+      "runtime_proof": "/root/C08BeControlDownloadProof"
+    },
+    "source_be_control_download_state_result.total_written": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_download_state",
+      "godot_symbol": "source_be_control_download_state_result.total_written",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.download(String,Fi,Intc,Floatc,Boolp,Runnable,Cons<Throwable>)",
+      "java_expr": "                    out.write(data, 0, x);",
+      "rule": "Sum of successfully written chunk sizes; a partial file remains on cancel/error.",
+      "tests": [
+        "test_c08_be_control_download_registration",
+        "test_all_c08_be_control_download_input_evidence_is_exact",
+        "test_be_control_download_state",
+        "test_reference_graph_and_actual_c08_be_control_download"
+      ],
+      "runtime_proof": "/root/C08BeControlDownloadProof"
+    },
+    "source_be_control_download_state_result.reads_consumed": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_download_state",
+      "godot_symbol": "source_be_control_download_state_result.reads_consumed",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.download(String,Fi,Intc,Floatc,Boolp,Runnable,Cons<Throwable>)",
+      "java_expr": "                while((x = in.read(data, 0, data.length)) >= 0 && !canceled.get()){",
+      "rule": "Reads that returned a value, including the EOF read and cancel-dropped chunk.",
+      "tests": [
+        "test_c08_be_control_download_registration",
+        "test_all_c08_be_control_download_input_evidence_is_exact",
+        "test_be_control_download_state",
+        "test_reference_graph_and_actual_c08_be_control_download"
+      ],
+      "runtime_proof": "/root/C08BeControlDownloadProof"
+    },
+    "source_be_control_download_state_result.canceled_checks": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_download_state",
+      "godot_symbol": "source_be_control_download_state_result.canceled_checks",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.download(String,Fi,Intc,Floatc,Boolp,Runnable,Cons<Throwable>)",
+      "java_expr": "                if(!canceled.get()) done.run();",
+      "rule": "Canceled evaluations: one per non-EOF read plus the final pre-done check; EOF short-circuits its check.",
+      "tests": [
+        "test_c08_be_control_download_registration",
+        "test_all_c08_be_control_download_input_evidence_is_exact",
+        "test_be_control_download_state",
+        "test_reference_graph_and_actual_c08_be_control_download"
+      ],
+      "runtime_proof": "/root/C08BeControlDownloadProof"
+    },
+    "source_be_control_download_state_result.out_closed": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_download_state",
+      "godot_symbol": "source_be_control_download_state_result.out_closed",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.download(String,Fi,Intc,Floatc,Boolp,Runnable,Cons<Throwable>)",
+      "java_expr": "                out.close();",
+      "rule": "Whether out.close() completed; false on any earlier throw or close throw.",
+      "tests": [
+        "test_c08_be_control_download_registration",
+        "test_all_c08_be_control_download_input_evidence_is_exact",
+        "test_be_control_download_state",
+        "test_reference_graph_and_actual_c08_be_control_download"
+      ],
+      "runtime_proof": "/root/C08BeControlDownloadProof"
+    },
+    "source_be_control_download_state_result.in_closed": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_download_state",
+      "godot_symbol": "source_be_control_download_state_result.in_closed",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.download(String,Fi,Intc,Floatc,Boolp,Runnable,Cons<Throwable>)",
+      "java_expr": "                in.close();",
+      "rule": "Whether in.close() completed; skipped when out.close throws.",
+      "tests": [
+        "test_c08_be_control_download_registration",
+        "test_all_c08_be_control_download_input_evidence_is_exact",
+        "test_be_control_download_state",
+        "test_reference_graph_and_actual_c08_be_control_download"
+      ],
+      "runtime_proof": "/root/C08BeControlDownloadProof"
+    },
+    "source_be_control_download_state_result.done_called": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_download_state",
+      "godot_symbol": "source_be_control_download_state_result.done_called",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.download(String,Fi,Intc,Floatc,Boolp,Runnable,Cons<Throwable>)",
+      "java_expr": "                if(!canceled.get()) done.run();",
+      "rule": "Whether done.run() was invoked (only after both closes and a false final cancel check).",
+      "tests": [
+        "test_c08_be_control_download_registration",
+        "test_all_c08_be_control_download_input_evidence_is_exact",
+        "test_be_control_download_state",
+        "test_reference_graph_and_actual_c08_be_control_download"
+      ],
+      "runtime_proof": "/root/C08BeControlDownloadProof"
+    },
+    "source_be_control_download_state_result.error_called": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_download_state",
+      "godot_symbol": "source_be_control_download_state_result.error_called",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.download(String,Fi,Intc,Floatc,Boolp,Runnable,Cons<Throwable>)",
+      "java_expr": "                error.get(e);",
+      "rule": "Whether the error callback was invoked with the caught throwable.",
+      "tests": [
+        "test_c08_be_control_download_registration",
+        "test_all_c08_be_control_download_input_evidence_is_exact",
+        "test_be_control_download_state",
+        "test_reference_graph_and_actual_c08_be_control_download"
+      ],
+      "runtime_proof": "/root/C08BeControlDownloadProof"
+    },
+    "source_be_control_download_state_result.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_download_state",
+      "godot_symbol": "source_be_control_download_state_result.error",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.download(String,Fi,Intc,Floatc,Boolp,Runnable,Cons<Throwable>)",
+      "java_expr": "            }catch(Throwable e){",
+      "rule": "Caught throwable name delivered to error, or null on done/cancel/blocked legs.",
+      "tests": [
+        "test_c08_be_control_download_registration",
+        "test_all_c08_be_control_download_input_evidence_is_exact",
+        "test_be_control_download_state",
+        "test_reference_graph_and_actual_c08_be_control_download"
+      ],
+      "runtime_proof": "/root/C08BeControlDownloadProof"
+    },
+    "source_be_control_download_state_result.error_callback_error": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_download_state",
+      "godot_symbol": "source_be_control_download_state_result.error_callback_error",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.download(String,Fi,Intc,Floatc,Boolp,Runnable,Cons<Throwable>)",
+      "java_expr": "                error.get(e);",
+      "rule": "Throwable from the error callback itself (or NullPointerException when error is null), or null.",
+      "tests": [
+        "test_c08_be_control_download_registration",
+        "test_all_c08_be_control_download_input_evidence_is_exact",
+        "test_be_control_download_state",
+        "test_reference_graph_and_actual_c08_be_control_download"
+      ],
+      "runtime_proof": "/root/C08BeControlDownloadProof"
+    },
+    "source_be_control_download_state_result.blocked": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_download_state",
+      "godot_symbol": "source_be_control_download_state_result.blocked",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.download(String,Fi,Intc,Floatc,Boolp,Runnable,Cons<Throwable>)",
+      "java_expr": "                while((x = in.read(data, 0, data.length)) >= 0 && !canceled.get()){",
+      "rule": "True when descriptor read_results exhaust without EOF/error/cancel: Java would block in read, streams stay open.",
+      "tests": [
+        "test_c08_be_control_download_registration",
+        "test_all_c08_be_control_download_input_evidence_is_exact",
+        "test_be_control_download_state",
+        "test_reference_graph_and_actual_c08_be_control_download"
+      ],
+      "runtime_proof": "/root/C08BeControlDownloadProof"
     }
   },
   "version": 1

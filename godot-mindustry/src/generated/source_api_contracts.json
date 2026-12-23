@@ -165985,6 +165985,386 @@
       ],
       "runtime_proof": "/root/C08BeControlCheckUpdateProof",
       "rule": "Source-backed BeControl.checkUpdate(Boolc) state."
+    },
+    "SourceNetState.source_be_control_show_update_dialog_state": {
+      "status": "active",
+      "source_slice": "N2910",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "source_method": "BeControl.showUpdateDialog()",
+      "params": [
+        {
+          "name": "update_available",
+          "type": "bool",
+          "schema": "source_be_control_show_update_dialog_state_input.update_available"
+        },
+        {
+          "name": "check_updates",
+          "type": "bool",
+          "schema": "source_be_control_show_update_dialog_state_input.check_updates"
+        },
+        {
+          "name": "headless",
+          "type": "bool",
+          "schema": "source_be_control_show_update_dialog_state_input.headless"
+        },
+        {
+          "name": "update_build",
+          "type": "int",
+          "schema": "source_be_control_show_update_dialog_state_input.update_build"
+        },
+        {
+          "name": "update_url",
+          "type": "Variant",
+          "schema": "source_be_control_show_update_dialog_state_input.update_url"
+        },
+        {
+          "name": "bundle_be_update_text",
+          "type": "String",
+          "schema": "source_be_control_show_update_dialog_state_input.bundle_be_update_text"
+        },
+        {
+          "name": "bundle_be_updating_text",
+          "type": "String",
+          "schema": "source_be_control_show_update_dialog_state_input.bundle_be_updating_text"
+        },
+        {
+          "name": "bundle_format_error",
+          "type": "Variant",
+          "schema": "source_be_control_show_update_dialog_state_input.bundle_format_error"
+        },
+        {
+          "name": "confirm_throw_error",
+          "type": "Variant",
+          "schema": "source_be_control_show_update_dialog_state_input.confirm_throw_error"
+        },
+        {
+          "name": "confirm_outcome",
+          "type": "String",
+          "schema": "source_be_control_show_update_dialog_state_input.confirm_outcome"
+        },
+        {
+          "name": "bebuild_directory",
+          "type": "String",
+          "schema": "source_be_control_show_update_dialog_state_input.bebuild_directory"
+        },
+        {
+          "name": "becopy_present",
+          "type": "bool",
+          "schema": "source_be_control_show_update_dialog_state_input.becopy_present"
+        },
+        {
+          "name": "becopy_path",
+          "type": "Variant",
+          "schema": "source_be_control_show_update_dialog_state_input.becopy_path"
+        },
+        {
+          "name": "code_source_path",
+          "type": "Variant",
+          "schema": "source_be_control_show_update_dialog_state_input.code_source_path"
+        },
+        {
+          "name": "ok_setup_error_stage",
+          "type": "String",
+          "schema": "source_be_control_show_update_dialog_state_input.ok_setup_error_stage"
+        },
+        {
+          "name": "ok_setup_error",
+          "type": "Variant",
+          "schema": "source_be_control_show_update_dialog_state_input.ok_setup_error"
+        },
+        {
+          "name": "download_outcome",
+          "type": "String",
+          "schema": "source_be_control_show_update_dialog_state_input.download_outcome"
+        },
+        {
+          "name": "download_error",
+          "type": "Variant",
+          "schema": "source_be_control_show_update_dialog_state_input.download_error"
+        },
+        {
+          "name": "download_length_value",
+          "type": "Variant",
+          "schema": "source_be_control_show_update_dialog_state_input.download_length_value"
+        },
+        {
+          "name": "progress_value",
+          "type": "float",
+          "schema": "source_be_control_show_update_dialog_state_input.progress_value"
+        },
+        {
+          "name": "cancel_clicked",
+          "type": "bool",
+          "schema": "source_be_control_show_update_dialog_state_input.cancel_clicked"
+        },
+        {
+          "name": "is_mac",
+          "type": "bool",
+          "schema": "source_be_control_show_update_dialog_state_input.is_mac"
+        },
+        {
+          "name": "java_path",
+          "type": "String",
+          "schema": "source_be_control_show_update_dialog_state_input.java_path"
+        },
+        {
+          "name": "version_build",
+          "type": "int",
+          "schema": "source_be_control_show_update_dialog_state_input.version_build"
+        },
+        {
+          "name": "exec_error",
+          "type": "Variant",
+          "schema": "source_be_control_show_update_dialog_state_input.exec_error"
+        },
+        {
+          "name": "exec_error_is_io",
+          "type": "bool",
+          "schema": "source_be_control_show_update_dialog_state_input.exec_error_is_io"
+        },
+        {
+          "name": "auto_update",
+          "type": "bool",
+          "schema": "source_be_control_show_update_dialog_state_input.auto_update"
+        },
+        {
+          "name": "source_path",
+          "type": "Variant",
+          "schema": "source_be_control_show_update_dialog_state_input.source_path"
+        },
+        {
+          "name": "save_directory",
+          "type": "String",
+          "schema": "source_be_control_show_update_dialog_state_input.save_directory"
+        },
+        {
+          "name": "save_extension",
+          "type": "String",
+          "schema": "source_be_control_show_update_dialog_state_input.save_extension"
+        },
+        {
+          "name": "headless_setup_error",
+          "type": "Variant",
+          "schema": "source_be_control_show_update_dialog_state_input.headless_setup_error"
+        },
+        {
+          "name": "headless_done_error_stage",
+          "type": "String",
+          "schema": "source_be_control_show_update_dialog_state_input.headless_done_error_stage"
+        },
+        {
+          "name": "headless_done_error",
+          "type": "Variant",
+          "schema": "source_be_control_show_update_dialog_state_input.headless_done_error"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "early_return",
+        "check_updates",
+        "confirm_shown",
+        "confirm_text",
+        "confirm_title",
+        "confirm_ok_text",
+        "confirm_ignore_text",
+        "file_path",
+        "file_dest",
+        "dialog_created",
+        "download_submitted",
+        "download_url",
+        "download_dest",
+        "bar_text",
+        "bar_color",
+        "bar_width",
+        "bar_height",
+        "bar_progress",
+        "cancel_button_text",
+        "cancel_button_size",
+        "dialog_fill_parent",
+        "dialog_shown",
+        "dialog_hidden",
+        "cancel_flag",
+        "length_value",
+        "progress_value",
+        "exec_args",
+        "exit_code",
+        "show_exception_error",
+        "print_stack_trace_error",
+        "headless_dest",
+        "size_log_text",
+        "save_path",
+        "error"
+      ],
+      "tests": [
+        "test_c08_be_control_show_update_dialog_registration",
+        "test_all_c08_be_control_show_update_dialog_input_evidence_is_exact",
+        "test_be_control_show_update_dialog_state",
+        "test_reference_graph_and_actual_c08_be_control_show_update_dialog"
+      ],
+      "runtime_proof": "/root/C08BeControlShowUpdateDialogProof",
+      "rule": "Source-backed BeControl.showUpdateDialog() state."
+    },
+    "SourceNetState.source_be_control_download_state": {
+      "status": "active",
+      "source_slice": "N2910",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "source_method": "BeControl.download(String,Fi,Intc,Floatc,Boolp,Runnable,Cons<Throwable>)",
+      "params": [
+        {
+          "name": "furl",
+          "type": "Variant",
+          "schema": "source_be_control_download_state_input.furl"
+        },
+        {
+          "name": "dest_path",
+          "type": "String",
+          "schema": "source_be_control_download_state_input.dest_path"
+        },
+        {
+          "name": "open_error_stage",
+          "type": "String",
+          "schema": "source_be_control_download_state_input.open_error_stage"
+        },
+        {
+          "name": "open_error",
+          "type": "Variant",
+          "schema": "source_be_control_download_state_input.open_error"
+        },
+        {
+          "name": "content_length",
+          "type": "int",
+          "schema": "source_be_control_download_state_input.content_length"
+        },
+        {
+          "name": "length_present",
+          "type": "bool",
+          "schema": "source_be_control_download_state_input.length_present"
+        },
+        {
+          "name": "length_throw_error",
+          "type": "Variant",
+          "schema": "source_be_control_download_state_input.length_throw_error"
+        },
+        {
+          "name": "read_results",
+          "type": "Array",
+          "schema": "source_be_control_download_state_input.read_results"
+        },
+        {
+          "name": "read_error_index",
+          "type": "int",
+          "schema": "source_be_control_download_state_input.read_error_index"
+        },
+        {
+          "name": "read_error",
+          "type": "Variant",
+          "schema": "source_be_control_download_state_input.read_error"
+        },
+        {
+          "name": "canceled_present",
+          "type": "bool",
+          "schema": "source_be_control_download_state_input.canceled_present"
+        },
+        {
+          "name": "canceled_values",
+          "type": "Array",
+          "schema": "source_be_control_download_state_input.canceled_values"
+        },
+        {
+          "name": "canceled_throw_check_index",
+          "type": "int",
+          "schema": "source_be_control_download_state_input.canceled_throw_check_index"
+        },
+        {
+          "name": "canceled_throw_error",
+          "type": "Variant",
+          "schema": "source_be_control_download_state_input.canceled_throw_error"
+        },
+        {
+          "name": "progressor_present",
+          "type": "bool",
+          "schema": "source_be_control_download_state_input.progressor_present"
+        },
+        {
+          "name": "progressor_throw_index",
+          "type": "int",
+          "schema": "source_be_control_download_state_input.progressor_throw_index"
+        },
+        {
+          "name": "progressor_throw_error",
+          "type": "Variant",
+          "schema": "source_be_control_download_state_input.progressor_throw_error"
+        },
+        {
+          "name": "write_throw_index",
+          "type": "int",
+          "schema": "source_be_control_download_state_input.write_throw_index"
+        },
+        {
+          "name": "write_throw_error",
+          "type": "Variant",
+          "schema": "source_be_control_download_state_input.write_throw_error"
+        },
+        {
+          "name": "out_close_error",
+          "type": "Variant",
+          "schema": "source_be_control_download_state_input.out_close_error"
+        },
+        {
+          "name": "in_close_error",
+          "type": "Variant",
+          "schema": "source_be_control_download_state_input.in_close_error"
+        },
+        {
+          "name": "done_present",
+          "type": "bool",
+          "schema": "source_be_control_download_state_input.done_present"
+        },
+        {
+          "name": "done_throw_error",
+          "type": "Variant",
+          "schema": "source_be_control_download_state_input.done_throw_error"
+        },
+        {
+          "name": "error_present",
+          "type": "bool",
+          "schema": "source_be_control_download_state_input.error_present"
+        },
+        {
+          "name": "error_callback_throw_error",
+          "type": "Variant",
+          "schema": "source_be_control_download_state_input.error_callback_throw_error"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "submitted",
+        "size",
+        "length_value",
+        "counter",
+        "progress_values",
+        "written_chunks",
+        "total_written",
+        "reads_consumed",
+        "canceled_checks",
+        "out_closed",
+        "in_closed",
+        "done_called",
+        "error_called",
+        "error",
+        "error_callback_error",
+        "blocked"
+      ],
+      "tests": [
+        "test_c08_be_control_download_registration",
+        "test_all_c08_be_control_download_input_evidence_is_exact",
+        "test_be_control_download_state",
+        "test_reference_graph_and_actual_c08_be_control_download"
+      ],
+      "runtime_proof": "/root/C08BeControlDownloadProof",
+      "rule": "Source-backed BeControl.download(String,Fi,Intc,Floatc,Boolp,Runnable,Cons<Throwable>) state."
     }
   },
   "policy": {

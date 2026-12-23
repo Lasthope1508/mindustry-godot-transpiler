@@ -1044,6 +1044,371 @@ static func source_be_control_check_update_state(outcome: String, http_error: Va
 static func source_be_control_is_update_available_state(update_available: bool) -> Dictionary:
 	return {"is_update_available": update_available}
 
+# Float32 rounding leg for the BeControl update
+# dialog bar math and download progress: Java
+# float arithmetic rounds every step to 32 bits.
+static func _be_control_f32(value: float) -> float:
+	return PackedFloat32Array([value])[0]
+
+# Java integer division truncates toward zero,
+# unlike a floor division on negative operands.
+static func _be_control_int_div(a: int, b: int) -> int:
+	var q := absi(a) / absi(b)
+	return -q if (a < 0) != (b < 0) else q
+
+# Arc Strings.fixed(value, 2) leg: truncates
+# toward zero after a tiny epsilon instead of
+# rounding half up, and a negative tiny value
+# keeps its sign in front of a zero result.
+static func _be_control_fixed_2(value: float) -> String:
+	var negative := value < 0.0
+	var scaled := int(_be_control_f32(absf(value) * 100.0 + 0.0001))
+	var dec := str(scaled)
+	var decimal_position := dec.length() - 2
+	var result := "-" if negative else ""
+	if decimal_position > 0:
+		result += dec.substr(0, decimal_position) + "." + dec.substr(decimal_position)
+	else:
+		result += "0."
+		var pos := decimal_position
+		while pos < 0:
+			result += "0"
+			pos += 1
+		result += dec
+	return result
+
+# Fi sibling leg: the named file next to the
+# source path, in the same parent directory.
+static func _be_control_sibling_path(source_path: Variant, name: String) -> Variant:
+	if source_path == null:
+		return null
+	var path := str(source_path)
+	var slash := path.rfind("/")
+	if slash < 0:
+		return name
+	return path.substr(0, slash + 1) + name
+
+# BeControl.showUpdateDialog() (BeControl.java:
+# 96-173, N2910): presentation-descriptor
+# frame. No update returns at once with the
+# check flag untouched. Non-headless clears
+# the check flag before the bundle format and
+# confirm call, so either throw propagates
+# with the flag already false; ignore only
+# clears it again. The ok callback builds the
+# client jar path and restart dest, creates
+# the dialog, submits the download, and only
+# then adds the bar and cancel button, clears
+# fill-parent and shows -- a setup throw is
+# caught as Exception and shown, with the
+# download already submitted when the throw
+# lands after its call. The bar text uses
+# truncating integer MB math on unclamped
+# progress. Done execs the restart command
+# (Mac inserts its flag second) and exits 0;
+# an IOException is shown with no exit, while
+# any other exec throw routes through the
+# download error callback, hiding the dialog
+# first. Headless logs, optionally downloads
+# to the server sibling jar, and clears the
+# check flag synchronously after submission
+# or a swallowed setup throw; its done post
+# saves, kicks, sleeps, copies over the
+# source, deletes the download and exits 2,
+# in that order, with Saving and Autosaved
+# logs around the save.
+static func source_be_control_show_update_dialog_state(update_available: bool, check_updates: bool, headless: bool, update_build: int, update_url: Variant, bundle_be_update_text: String, bundle_be_updating_text: String, bundle_format_error: Variant, confirm_throw_error: Variant, confirm_outcome: String, bebuild_directory: String, becopy_present: bool, becopy_path: Variant, code_source_path: Variant, ok_setup_error_stage: String, ok_setup_error: Variant, download_outcome: String, download_error: Variant, download_length_value: Variant, progress_value: float, cancel_clicked: bool, is_mac: bool, java_path: String, version_build: int, exec_error: Variant, exec_error_is_io: bool, auto_update: bool, source_path: Variant, save_directory: String, save_extension: String, headless_setup_error: Variant, headless_done_error_stage: String, headless_done_error: Variant) -> Dictionary:
+	var result := {"ops": [], "early_return": false, "check_updates": check_updates, "confirm_shown": false, "confirm_text": null, "confirm_title": null, "confirm_ok_text": null, "confirm_ignore_text": null, "file_path": null, "file_dest": null, "dialog_created": false, "download_submitted": false, "download_url": null, "download_dest": null, "bar_text": null, "bar_color": null, "bar_width": null, "bar_height": null, "bar_progress": null, "cancel_button_text": null, "cancel_button_size": null, "dialog_fill_parent": null, "dialog_shown": false, "dialog_hidden": false, "cancel_flag": false, "length_value": int(download_length_value) if download_length_value != null else 0, "progress_value": progress_value, "exec_args": null, "exit_code": null, "show_exception_error": null, "print_stack_trace_error": null, "headless_dest": null, "size_log_text": null, "save_path": null, "error": null}
+	if not update_available:
+		result["early_return"] = true
+		return result
+	if not headless:
+		result["check_updates"] = false
+		result["ops"].append(["check_updates_false"])
+		result["ops"].append(["bundle_format", "be.update", ""])
+		if bundle_format_error != null:
+			result["error"] = bundle_format_error
+			return result
+		var confirm_text := bundle_be_update_text + " " + str(update_build)
+		result["confirm_text"] = confirm_text
+		result["confirm_title"] = "@be.update.confirm"
+		result["confirm_ok_text"] = "@ok"
+		result["confirm_ignore_text"] = "@be.ignore"
+		result["ops"].append(["show_custom_confirm", confirm_text, "@be.update.confirm", "@ok", "@be.ignore"])
+		if confirm_throw_error != null:
+			result["error"] = confirm_throw_error
+			return result
+		result["confirm_shown"] = true
+		if confirm_outcome == "ignore":
+			result["ops"].append(["ignore_callback"])
+			result["check_updates"] = false
+			return result
+		if confirm_outcome != "ok":
+			return result
+		result["ops"].append(["ok_callback"])
+		var file_path := bebuild_directory.trim_suffix("/") + "/client-be-" + str(update_build) + ".jar"
+		result["file_path"] = file_path
+		if ok_setup_error_stage == "file_dest" and ok_setup_error != null:
+			result["ops"].append(["show_exception", ok_setup_error])
+			result["show_exception_error"] = ok_setup_error
+			return result
+		var file_dest: Variant = becopy_path if becopy_present else code_source_path
+		result["file_dest"] = file_dest
+		if ok_setup_error_stage == "dialog_create" and ok_setup_error != null:
+			result["ops"].append(["show_exception", ok_setup_error])
+			result["show_exception_error"] = ok_setup_error
+			return result
+		result["dialog_created"] = true
+		result["ops"].append(["dialog_create", "@be.updating"])
+		if ok_setup_error_stage == "download_call" and ok_setup_error != null:
+			result["ops"].append(["show_exception", ok_setup_error])
+			result["show_exception_error"] = ok_setup_error
+			return result
+		result["download_submitted"] = true
+		result["download_url"] = update_url
+		result["download_dest"] = file_path
+		result["ops"].append(["download_submit", update_url, file_path])
+		if ok_setup_error_stage == "after_download" and ok_setup_error != null:
+			result["ops"].append(["show_exception", ok_setup_error])
+			result["show_exception_error"] = ok_setup_error
+			return result
+		var length_value := int(result["length_value"])
+		var bar_text := bundle_be_updating_text
+		if length_value != 0:
+			var scaled := int(clampf(_be_control_f32(_be_control_f32(progress_value) * float(length_value)), -2147483648.0, 2147483647.0))
+			bar_text = str(_be_control_int_div(_be_control_int_div(scaled, 1024), 1024)) + "/" + str(_be_control_int_div(_be_control_int_div(length_value, 1024), 1024)) + " MB"
+		result["bar_text"] = bar_text
+		result["bar_color"] = "Pal.accent"
+		result["bar_width"] = 400.0
+		result["bar_height"] = 70.0
+		result["bar_progress"] = progress_value
+		result["ops"].append(["bar_add", bar_text, "Pal.accent", progress_value, 400.0, 70.0])
+		result["cancel_button_text"] = "@cancel"
+		result["cancel_button_size"] = [210.0, 64.0]
+		result["ops"].append(["cancel_button_add", "@cancel", 210.0, 64.0])
+		result["dialog_fill_parent"] = false
+		result["ops"].append(["set_fill_parent", false])
+		result["dialog_shown"] = true
+		result["ops"].append(["dialog_show"])
+		if cancel_clicked:
+			result["cancel_flag"] = true
+			result["dialog_hidden"] = true
+			result["ops"].append(["cancel_click"])
+			result["ops"].append(["dialog_hide"])
+		if download_outcome == "error":
+			result["ops"].append(["download_error_callback", download_error])
+			result["dialog_hidden"] = true
+			result["ops"].append(["dialog_hide"])
+			result["ops"].append(["show_exception", download_error])
+			result["show_exception_error"] = download_error
+		elif download_outcome == "done":
+			result["ops"].append(["download_done_callback"])
+			var exec_args: Array = [java_path]
+			if is_mac:
+				exec_args.append("-XstartOnFirstThread")
+			exec_args.append("-DlastBuild=" + str(version_build))
+			exec_args.append("-Dberestart")
+			exec_args.append("-Dbecopy=" + str(file_dest))
+			exec_args.append("-jar")
+			exec_args.append(file_path)
+			result["exec_args"] = exec_args
+			result["ops"].append(["exec", exec_args])
+			if exec_error == null:
+				result["exit_code"] = 0
+				result["ops"].append(["system_exit", 0])
+			elif exec_error_is_io:
+				result["ops"].append(["show_exception", exec_error])
+				result["show_exception_error"] = exec_error
+			else:
+				result["ops"].append(["download_error_callback", exec_error])
+				result["dialog_hidden"] = true
+				result["ops"].append(["dialog_hide"])
+				result["ops"].append(["show_exception", exec_error])
+				result["show_exception_error"] = exec_error
+		return result
+	result["ops"].append(["log_info", "&lcA new update is available: &lyBleeding Edge build @", update_build])
+	if auto_update:
+		result["ops"].append(["log_info", "&lcAuto-downloading next version..."])
+		var dest: Variant = _be_control_sibling_path(source_path, "server-be-" + str(update_build) + ".jar")
+		result["headless_dest"] = dest
+		if headless_setup_error != null:
+			result["ops"].append(["print_stack_trace", headless_setup_error])
+			result["print_stack_trace_error"] = headless_setup_error
+		else:
+			result["download_submitted"] = true
+			result["download_url"] = update_url
+			result["download_dest"] = dest
+			result["ops"].append(["download_submit", update_url, dest])
+		result["check_updates"] = false
+		result["ops"].append(["check_updates_false"])
+		if headless_setup_error != null:
+			return result
+		if download_length_value != null:
+			var size_text := _be_control_fixed_2(_be_control_f32(_be_control_f32(float(int(download_length_value)) / 1024.0) / 1024.0))
+			result["size_log_text"] = size_text
+			result["ops"].append(["core_app_post_log_size", size_text])
+		if download_outcome == "error":
+			result["ops"].append(["print_stack_trace", download_error])
+			result["print_stack_trace_error"] = download_error
+		elif download_outcome == "done":
+			result["ops"].append(["core_app_post_done"])
+			result["ops"].append(["log_info", "&lcSaving..."])
+			var save_path := save_directory.trim_suffix("/") + "/autosavebe." + save_extension
+			result["save_path"] = save_path
+			result["ops"].append(["save", save_path])
+			if headless_done_error_stage == "save":
+				result["error"] = headless_done_error
+				return result
+			result["ops"].append(["log_info", "&lcAutosaved."])
+			result["ops"].append(["kick_all", "serverRestarting"])
+			if headless_done_error_stage == "kick":
+				result["error"] = headless_done_error
+				return result
+			result["ops"].append(["sleep", 500])
+			result["ops"].append(["log_info", "&lcVersion downloaded, exiting. Note that if you are not using a auto-restart script, the server will not restart automatically."])
+			result["ops"].append(["copy_to", dest, source_path])
+			if headless_done_error_stage == "copy":
+				result["error"] = headless_done_error
+				return result
+			result["ops"].append(["delete", dest])
+			result["exit_code"] = 2
+			result["ops"].append(["system_exit", 2])
+		return result
+	result["check_updates"] = false
+	result["ops"].append(["check_updates_false"])
+	return result
+
+# Download error-callback leg: the caught
+# throwable is delivered to the error
+# callback, whose own throw (or a null
+# callback) propagates out of the runnable.
+static func _be_control_download_fail(result: Dictionary, thrown: Variant, error_present: bool, error_callback_throw_error: Variant) -> Dictionary:
+	result["error"] = thrown
+	if not error_present:
+		result["error_callback_error"] = "NullPointerException"
+		return result
+	result["error_called"] = true
+	result["ops"].append(["error_callback", thrown])
+	if error_callback_throw_error != null:
+		result["error_callback_error"] = error_callback_throw_error
+	return result
+
+# BeControl.download(...) (BeControl.java:
+# 175-199, N2910): descriptor frame. The body
+# submits to the main executor, opens the
+# connection stream then the dest writer, and
+# reports the int content length (widened to
+# long, so -1 unknown and no overflow) before
+# the loop. Each iteration reads first and
+# only then checks canceled, so a chunk read
+# as cancel lands is dropped unwritten and
+# uncounted, while EOF short-circuits its
+# cancel check. Counter increments before
+# the float32 progress report, which runs
+# before the write; size 0 gives Inf or NaN
+# progress and size -1 gives negatives. There
+# is no finally: any throw before the closes
+# leaves both streams open, an out-close
+# throw skips the in-close, and only a false
+# final cancel check (evaluated again after
+# the closes) runs done. Every throwable,
+# including a done throw, routes to the
+# error callback.
+static func source_be_control_download_state(furl: Variant, dest_path: String, open_error_stage: String, open_error: Variant, content_length: int, length_present: bool, length_throw_error: Variant, read_results: Array, read_error_index: int, read_error: Variant, canceled_present: bool, canceled_values: Array, canceled_throw_check_index: int, canceled_throw_error: Variant, progressor_present: bool, progressor_throw_index: int, progressor_throw_error: Variant, write_throw_index: int, write_throw_error: Variant, out_close_error: Variant, in_close_error: Variant, done_present: bool, done_throw_error: Variant, error_present: bool, error_callback_throw_error: Variant) -> Dictionary:
+	var result := {"ops": [["main_executor_submit"]], "submitted": true, "size": null, "length_value": null, "counter": 0, "progress_values": [], "written_chunks": [], "total_written": 0, "reads_consumed": 0, "canceled_checks": 0, "out_closed": false, "in_closed": false, "done_called": false, "error_called": false, "error": null, "error_callback_error": null, "blocked": false}
+	result["ops"].append(["new_url", furl])
+	if open_error_stage == "url" and open_error != null:
+		return _be_control_download_fail(result, open_error, error_present, error_callback_throw_error)
+	result["ops"].append(["open_connection"])
+	if open_error_stage == "open_connection" and open_error != null:
+		return _be_control_download_fail(result, open_error, error_present, error_callback_throw_error)
+	result["ops"].append(["cast_http_url_connection"])
+	if open_error_stage == "cast" and open_error != null:
+		return _be_control_download_fail(result, open_error, error_present, error_callback_throw_error)
+	result["ops"].append(["get_input_stream"])
+	if open_error_stage == "input_stream" and open_error != null:
+		return _be_control_download_fail(result, open_error, error_present, error_callback_throw_error)
+	result["ops"].append(["dest_write", dest_path, false, 4096])
+	if open_error_stage == "dest_write" and open_error != null:
+		return _be_control_download_fail(result, open_error, error_present, error_callback_throw_error)
+	var size := content_length
+	result["size"] = size
+	result["ops"].append(["get_content_length", size])
+	result["length_value"] = size
+	if not length_present:
+		return _be_control_download_fail(result, "NullPointerException", error_present, error_callback_throw_error)
+	result["ops"].append(["length_callback", size])
+	if length_throw_error != null:
+		return _be_control_download_fail(result, length_throw_error, error_present, error_callback_throw_error)
+	var counter := 0
+	var iteration := 0
+	while true:
+		if iteration == read_error_index and read_error != null:
+			result["ops"].append(["read_error", iteration, read_error])
+			result["counter"] = counter
+			return _be_control_download_fail(result, read_error, error_present, error_callback_throw_error)
+		if iteration >= read_results.size():
+			result["counter"] = counter
+			result["blocked"] = true
+			return result
+		var x := int(read_results[iteration])
+		result["reads_consumed"] = int(result["reads_consumed"]) + 1
+		result["ops"].append(["read", x])
+		if x < 0:
+			break
+		var check_index := int(result["canceled_checks"])
+		result["canceled_checks"] = check_index + 1
+		if not canceled_present:
+			result["counter"] = counter
+			return _be_control_download_fail(result, "NullPointerException", error_present, error_callback_throw_error)
+		if check_index == canceled_throw_check_index and canceled_throw_error != null:
+			result["counter"] = counter
+			return _be_control_download_fail(result, canceled_throw_error, error_present, error_callback_throw_error)
+		var canceled := bool(canceled_values[check_index]) if check_index < canceled_values.size() else false
+		result["ops"].append(["canceled_check", canceled])
+		if canceled:
+			break
+		counter += x
+		result["counter"] = counter
+		var progress := _be_control_f32(_be_control_f32(float(counter)) / _be_control_f32(float(size)))
+		if not progressor_present:
+			return _be_control_download_fail(result, "NullPointerException", error_present, error_callback_throw_error)
+		result["progress_values"].append(progress)
+		result["ops"].append(["progressor", progress])
+		if iteration == progressor_throw_index and progressor_throw_error != null:
+			return _be_control_download_fail(result, progressor_throw_error, error_present, error_callback_throw_error)
+		result["ops"].append(["write", x])
+		if iteration == write_throw_index and write_throw_error != null:
+			return _be_control_download_fail(result, write_throw_error, error_present, error_callback_throw_error)
+		result["written_chunks"].append(x)
+		result["total_written"] = int(result["total_written"]) + x
+		iteration += 1
+	result["counter"] = counter
+	result["ops"].append(["out_close"])
+	if out_close_error != null:
+		return _be_control_download_fail(result, out_close_error, error_present, error_callback_throw_error)
+	result["out_closed"] = true
+	result["ops"].append(["in_close"])
+	if in_close_error != null:
+		return _be_control_download_fail(result, in_close_error, error_present, error_callback_throw_error)
+	result["in_closed"] = true
+	var final_check_index := int(result["canceled_checks"])
+	result["canceled_checks"] = final_check_index + 1
+	if not canceled_present:
+		return _be_control_download_fail(result, "NullPointerException", error_present, error_callback_throw_error)
+	if final_check_index == canceled_throw_check_index and canceled_throw_error != null:
+		return _be_control_download_fail(result, canceled_throw_error, error_present, error_callback_throw_error)
+	var final_canceled := bool(canceled_values[final_check_index]) if final_check_index < canceled_values.size() else false
+	result["ops"].append(["canceled_check", final_canceled])
+	if not final_canceled:
+		if not done_present:
+			return _be_control_download_fail(result, "NullPointerException", error_present, error_callback_throw_error)
+		result["done_called"] = true
+		result["ops"].append(["done"])
+		if done_throw_error != null:
+			return _be_control_download_fail(result, done_throw_error, error_present, error_callback_throw_error)
+	return result
+
 # ServerGroup.hidden() (ServerGroup.java:23-24):
 #     public boolean hidden(){
 #         return Core.settings.getBool(key() + "-hidden", false);
