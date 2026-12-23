@@ -163268,6 +163268,167 @@
       ],
       "runtime_proof": "/root/C08ArcNetProviderPacketSerializerWriteProof",
       "rule": "Source-backed ArcNetProvider.PacketSerializer.write(ByteBuffer,Object) state."
+    },
+    "SourceNetState.source_net_handle_exception_state": {
+      "status": "active",
+      "source_slice": "N2892",
+      "java_source": "core/src/mindustry/net/Net.java",
+      "source_method": "Net.handleException(Throwable)",
+      "params": [
+        {
+          "name": "is_arc_net_exception",
+          "type": "bool",
+          "schema": "source_net_handle_exception_state_input.is_arc_net_exception"
+        },
+        {
+          "name": "is_closed_channel_exception",
+          "type": "bool",
+          "schema": "source_net_handle_exception_state_input.is_closed_channel_exception"
+        },
+        {
+          "name": "exception",
+          "type": "Variant",
+          "schema": "source_net_handle_exception_state_input.exception"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "branch",
+        "ops"
+      ],
+      "tests": [
+        "test_c08_net_handle_exception_registration",
+        "test_all_c08_net_handle_exception_input_evidence_is_exact",
+        "test_net_handle_exception_state",
+        "test_reference_graph_and_actual_c08_net_handle_exception"
+      ],
+      "runtime_proof": "/root/C08NetHandleExceptionProof",
+      "rule": "Source-backed Net.handleException(Throwable) state."
+    },
+    "SourceNetState.source_net_set_client_loaded_state": {
+      "status": "active",
+      "source_slice": "N2892",
+      "java_source": "core/src/mindustry/net/Net.java",
+      "source_method": "Net.setClientLoaded(boolean)",
+      "params": [
+        {
+          "name": "loaded",
+          "type": "bool",
+          "schema": "source_net_set_client_loaded_state_input.loaded"
+        },
+        {
+          "name": "packet_queue",
+          "type": "Array",
+          "schema": "source_net_set_client_loaded_state_input.packet_queue"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "client_loaded",
+        "ops",
+        "packet_queue",
+        "handled_count"
+      ],
+      "tests": [
+        "test_c08_net_set_client_loaded_registration",
+        "test_all_c08_net_set_client_loaded_input_evidence_is_exact",
+        "test_net_set_client_loaded_state",
+        "test_reference_graph_and_actual_c08_net_set_client_loaded"
+      ],
+      "runtime_proof": "/root/C08NetSetClientLoadedProof",
+      "rule": "Source-backed Net.setClientLoaded(boolean) state."
+    },
+    "SourceNetState.source_net_host_state": {
+      "status": "active",
+      "source_slice": "N2892",
+      "java_source": "core/src/mindustry/net/Net.java",
+      "source_method": "Net.host(int)",
+      "params": [
+        {
+          "name": "port",
+          "type": "int",
+          "schema": "source_net_host_state_input.port"
+        },
+        {
+          "name": "provider_throws",
+          "type": "bool",
+          "schema": "source_net_host_state_input.provider_throws"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "active",
+        "server",
+        "error"
+      ],
+      "tests": [
+        "test_c08_net_host_registration",
+        "test_all_c08_net_host_input_evidence_is_exact",
+        "test_net_host_state",
+        "test_reference_graph_and_actual_c08_net_host"
+      ],
+      "runtime_proof": "/root/C08NetHostProof",
+      "rule": "Source-backed Net.host(int) state."
+    },
+    "SourceNetState.source_net_reset_state": {
+      "status": "active",
+      "source_slice": "N2892",
+      "java_source": "core/src/mindustry/net/Net.java",
+      "source_method": "Net.reset()",
+      "params": [],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops"
+      ],
+      "tests": [
+        "test_c08_net_reset_registration",
+        "test_all_c08_net_reset_input_evidence_is_exact",
+        "test_net_reset_state",
+        "test_reference_graph_and_actual_c08_net_reset"
+      ],
+      "runtime_proof": "/root/C08NetResetProof",
+      "rule": "Source-backed Net.reset() state."
+    },
+    "SourceNetState.source_net_dispose_state": {
+      "status": "active",
+      "source_slice": "N2892",
+      "java_source": "core/src/mindustry/net/Net.java",
+      "source_method": "Net.dispose()",
+      "params": [],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "server",
+        "active"
+      ],
+      "tests": [
+        "test_c08_net_dispose_registration",
+        "test_all_c08_net_dispose_input_evidence_is_exact",
+        "test_net_dispose_state",
+        "test_reference_graph_and_actual_c08_net_dispose"
+      ],
+      "runtime_proof": "/root/C08NetDisposeProof",
+      "rule": "Source-backed Net.dispose() state."
+    },
+    "SourceNetState.source_net_provider_dispose_state": {
+      "status": "active",
+      "source_slice": "N2892",
+      "java_source": "core/src/mindustry/net/Net.java",
+      "source_method": "Net.NetProvider.dispose()",
+      "params": [],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops"
+      ],
+      "tests": [
+        "test_c08_net_provider_dispose_registration",
+        "test_all_c08_net_provider_dispose_input_evidence_is_exact",
+        "test_net_provider_dispose_state",
+        "test_reference_graph_and_actual_c08_net_provider_dispose"
+      ],
+      "runtime_proof": "/root/C08NetProviderDisposeProof",
+      "rule": "Source-backed Net.NetProvider.dispose() state."
     }
   },
   "policy": {

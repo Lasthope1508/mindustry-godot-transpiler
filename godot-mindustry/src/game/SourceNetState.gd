@@ -828,6 +828,37 @@ static func source_net_get_packet_id_state(packet_class_name: String, packet_to_
 static func source_net_new_packet_state(packet_id: int, packet_types: Array) -> Dictionary:
 	return {"packet": {"type": packet_types[packet_id & 0xff]}}
 
+# Net.handleException(Throwable) (N2892, Net.java:86-94):
+# descriptor dispatch -- the instanceof legs are precomputed
+# booleans, checked in Java order (ArcNetException first, so
+# it wins if both were somehow set); the wrapped IOException
+# carries the literal message plus the original exception as
+# cause, and showError itself is a later presentation slice,
+# only a callee-result op inside the app post. A null
+# exception matches neither instanceof and passes through.
+static func source_net_handle_exception_state(is_arc_net_exception: bool, is_closed_channel_exception: bool, exception: Variant) -> Dictionary:
+	if is_arc_net_exception:
+		return {"branch": "mismatch", "ops": [["app_post", ["show_error", ["io_exception", "mismatch", exception]]]]}
+	if is_closed_channel_exception:
+		return {"branch": "alreadyconnected", "ops": [["app_post", ["show_error", ["io_exception", "alreadyconnected", exception]]]]}
+	return {"branch": "passthrough", "ops": [["app_post", ["show_error", exception]]]}
+
+# Net.setClientLoaded(boolean) (N2892, Net.java:147-158):
+# the flag is assigned first; queued packets are handled in
+# queue order only when loading finished, but the queue is
+# cleared unconditionally -- setClientLoaded(false) drops
+# every queued packet unhandled. The queue snapshot is the
+# frame input; handleClientReceived is a callee-result op.
+static func source_net_set_client_loaded_state(loaded: bool, packet_queue: Array) -> Dictionary:
+	var ops: Array = []
+	var handled := 0
+	if loaded:
+		for packet in packet_queue:
+			ops.append(["handle_client_received", packet])
+			handled += 1
+	ops.append(["packet_queue_clear"])
+	return {"client_loaded": loaded, "ops": ops, "packet_queue": [], "handled_count": handled}
+
 # Net.setClientConnected() (N2684, Net.java):
 #     public void setClientConnected(){
 #         active = true;
@@ -835,6 +866,23 @@ static func source_net_new_packet_state(packet_id: int, packet_types: Array) -> 
 # Frame: Zero-param field setter: both fields are overwritten unconditionally, so the frame carries nothing and GD returns the fixed post-call state.
 static func source_net_set_client_connected_state() -> Dictionary:
 	return {"active": true, "server": false}
+
+# Net.host(int) (N2892, Net.java:189-195): provider delegate
+# first -- if hostServer throws IOException the active/server
+# fields are never set and no RPC task is scheduled, so the
+# throw leg returns null fields (prior state unknown to the
+# frame). On success the 60f delayed platform RPC update is
+# the last op; the port passes through unvalidated.
+static func source_net_host_state(port: int, provider_throws: bool) -> Dictionary:
+	if provider_throws:
+		return {"ops": [["provider_host_server", port]], "active": null, "server": null, "error": "io_exception"}
+	return {"ops": [["provider_host_server", port], ["run_task", 60.0, "platform_update_rpc"]], "active": true, "server": true, "error": null}
+
+# Net.reset() (N2892, Net.java:210-213): close the server
+# first, then disconnect the client without a further reset;
+# both callees are descriptor ops in Java order.
+static func source_net_reset_state() -> Dictionary:
+	return {"ops": [["close_server"], ["net_client_disconnect_no_reset"]]}
 
 # Net.discoverServers(Cons<Host>, Runnable) (N2887, Net.java:232-234):
 # one-line provider delegate; both callbacks pass through uninvoked
@@ -916,6 +964,20 @@ static func source_net_server_state(server: bool, active: bool) -> Dictionary:
 # non-server and an active server are both not clients.
 static func source_net_is_client_state(server: bool, active: bool) -> Dictionary:
 	return {"client": not server and active}
+
+# Net.dispose() (N2892, Net.java:408-412): provider dispose
+# delegate, then both lifecycle fields cleared unconditionally
+# (server first in Java, active second; the returned state is
+# the fixed post-call pair).
+static func source_net_dispose_state() -> Dictionary:
+	return {"ops": [["provider_dispose"]], "server": false, "active": false}
+
+# Net.NetProvider.dispose() (N2892, Net.java:448-451): the
+# interface default method -- disconnect the client leg first,
+# then close the server leg; concrete providers overriding
+# dispose are their own slices.
+static func source_net_provider_dispose_state() -> Dictionary:
+	return {"ops": [["disconnect_client"], ["close_server"]]}
 
 # SteamAdmin.fetch() (N2887, SteamAdmin.java:17-19): no-arg
 # delegate to fetch(false), so the cache-bust leg is never taken

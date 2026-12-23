@@ -408030,6 +408030,307 @@
       },
       "runtime_proof": "/root/C08ArcNetProviderPacketSerializerWriteProof",
       "rule": "Source-backed ArcNetProvider.PacketSerializer.write(ByteBuffer,Object) state."
+    },
+    "source_net_handle_exception_state_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_handle_exception_state",
+      "source_slice": "N2892",
+      "keys": {
+        "is_arc_net_exception": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Net.java",
+          "java_expr": "    public void handleException(Throwable e){",
+          "rule": "Precomputed e instanceof ArcNetException leg, checked first.",
+          "used_by": [
+            "SourceNetState.source_net_handle_exception_state"
+          ]
+        },
+        "is_closed_channel_exception": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Net.java",
+          "java_expr": "        }else if(e instanceof ClosedChannelException){",
+          "rule": "Precomputed e instanceof ClosedChannelException leg, checked second.",
+          "used_by": [
+            "SourceNetState.source_net_handle_exception_state"
+          ]
+        },
+        "exception": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Net.java",
+          "java_expr": "    public void handleException(Throwable e){",
+          "rule": "Original throwable descriptor, kept as cause when wrapped.",
+          "used_by": [
+            "SourceNetState.source_net_handle_exception_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetHandleExceptionProof",
+      "rule": "Source-backed Net.handleException(Throwable) state."
+    },
+    "source_net_handle_exception_state_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_handle_exception_state",
+      "source_slice": "N2892",
+      "keys": {
+        "branch": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Net.java",
+          "java_expr": "        if(e instanceof ArcNetException){",
+          "rule": "Dispatch branch taken: mismatch, alreadyconnected or passthrough.",
+          "used_by": [
+            "SourceNetState.source_net_handle_exception_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Net.java",
+          "java_expr": "            Core.app.post(() -> showError(e));",
+          "rule": "Single app_post op wrapping the show_error callee-result.",
+          "used_by": [
+            "SourceNetState.source_net_handle_exception_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetHandleExceptionProof",
+      "rule": "Source-backed Net.handleException(Throwable) state."
+    },
+    "source_net_set_client_loaded_state_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_set_client_loaded_state",
+      "source_slice": "N2892",
+      "keys": {
+        "loaded": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Net.java",
+          "java_expr": "    public void setClientLoaded(boolean loaded){",
+          "rule": "New clientLoaded flag value.",
+          "used_by": [
+            "SourceNetState.source_net_set_client_loaded_state"
+          ]
+        },
+        "packet_queue": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Net.java",
+          "java_expr": "            for(int i = 0; i < packetQueue.size; i++){",
+          "rule": "Queued packet descriptors in queue order.",
+          "used_by": [
+            "SourceNetState.source_net_set_client_loaded_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetSetClientLoadedProof",
+      "rule": "Source-backed Net.setClientLoaded(boolean) state."
+    },
+    "source_net_set_client_loaded_state_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_set_client_loaded_state",
+      "source_slice": "N2892",
+      "keys": {
+        "client_loaded": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Net.java",
+          "java_expr": "        clientLoaded = loaded;",
+          "rule": "Flag value after the unconditional assignment.",
+          "used_by": [
+            "SourceNetState.source_net_set_client_loaded_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Net.java",
+          "java_expr": "                handleClientReceived(packetQueue.get(i));",
+          "rule": "Handle ops in queue order (loaded only), then the unconditional clear op.",
+          "used_by": [
+            "SourceNetState.source_net_set_client_loaded_state"
+          ]
+        },
+        "packet_queue": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Net.java",
+          "java_expr": "        packetQueue.clear();",
+          "rule": "Queue is always empty after the call.",
+          "used_by": [
+            "SourceNetState.source_net_set_client_loaded_state"
+          ]
+        },
+        "handled_count": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Net.java",
+          "java_expr": "            for(int i = 0; i < packetQueue.size; i++){",
+          "rule": "Packets handled: queue size when loaded, zero otherwise.",
+          "used_by": [
+            "SourceNetState.source_net_set_client_loaded_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetSetClientLoadedProof",
+      "rule": "Source-backed Net.setClientLoaded(boolean) state."
+    },
+    "source_net_host_state_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_host_state",
+      "source_slice": "N2892",
+      "keys": {
+        "port": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Net.java",
+          "java_expr": "    public void host(int port) throws IOException{",
+          "rule": "Server port, passed to the provider unvalidated.",
+          "used_by": [
+            "SourceNetState.source_net_host_state"
+          ]
+        },
+        "provider_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Net.java",
+          "java_expr": "        provider.hostServer(port);",
+          "rule": "Whether provider.hostServer throws IOException.",
+          "used_by": [
+            "SourceNetState.source_net_host_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetHostProof",
+      "rule": "Source-backed Net.host(int) state."
+    },
+    "source_net_host_state_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_host_state",
+      "source_slice": "N2892",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Net.java",
+          "java_expr": "        provider.hostServer(port);",
+          "rule": "Provider host op first, delayed RPC task op last on success.",
+          "used_by": [
+            "SourceNetState.source_net_host_state"
+          ]
+        },
+        "active": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Net.java",
+          "java_expr": "        server = true;",
+          "rule": "True on success; null when the provider leg threw before assignment.",
+          "used_by": [
+            "SourceNetState.source_net_host_state"
+          ]
+        },
+        "server": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Net.java",
+          "java_expr": "        server = true;",
+          "rule": "True on success; null when the provider leg threw before assignment.",
+          "used_by": [
+            "SourceNetState.source_net_host_state"
+          ]
+        },
+        "error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Net.java",
+          "java_expr": "    public void host(int port) throws IOException{",
+          "rule": "io_exception on the throw leg, null on success.",
+          "used_by": [
+            "SourceNetState.source_net_host_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetHostProof",
+      "rule": "Source-backed Net.host(int) state."
+    },
+    "source_net_reset_state_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_reset_state",
+      "source_slice": "N2892",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Net.java",
+          "java_expr": "        netClient.disconnectNoReset();",
+          "rule": "Close-server op, then disconnect-no-reset op.",
+          "used_by": [
+            "SourceNetState.source_net_reset_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetResetProof",
+      "rule": "Source-backed Net.reset() state."
+    },
+    "source_net_dispose_state_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_dispose_state",
+      "source_slice": "N2892",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Net.java",
+          "java_expr": "        provider.dispose();",
+          "rule": "Single provider dispose delegate op.",
+          "used_by": [
+            "SourceNetState.source_net_dispose_state"
+          ]
+        },
+        "server": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Net.java",
+          "java_expr": "        active = false;",
+          "rule": "Server flag cleared after the delegate.",
+          "used_by": [
+            "SourceNetState.source_net_dispose_state"
+          ]
+        },
+        "active": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Net.java",
+          "java_expr": "        active = false;",
+          "rule": "Active flag cleared after the delegate.",
+          "used_by": [
+            "SourceNetState.source_net_dispose_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetDisposeProof",
+      "rule": "Source-backed Net.dispose() state."
+    },
+    "source_net_provider_dispose_state_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_provider_dispose_state",
+      "source_slice": "N2892",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Net.java",
+          "java_expr": "            disconnectClient();",
+          "rule": "Disconnect-client op, then close-server op.",
+          "used_by": [
+            "SourceNetState.source_net_provider_dispose_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetProviderDisposeProof",
+      "rule": "Source-backed Net.NetProvider.dispose() state."
     }
   },
   "version": 1
