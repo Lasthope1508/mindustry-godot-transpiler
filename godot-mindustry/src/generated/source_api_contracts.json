@@ -163854,6 +163854,203 @@
       ],
       "runtime_proof": "/root/C08NetworkIOLoadAssetsProof",
       "rule": "Source-backed NetworkIO.loadAssets(InputStream) state."
+    },
+    "SourceNetState.source_net_connect_state": {
+      "status": "active",
+      "source_slice": "N2897",
+      "java_source": "core/src/mindustry/net/Net.java",
+      "source_method": "Net.connect(String,int,Runnable)",
+      "params": [
+        {
+          "name": "ip",
+          "type": "String",
+          "schema": "source_net_connect_state_input.ip"
+        },
+        {
+          "name": "port",
+          "type": "int",
+          "schema": "source_net_connect_state_input.port"
+        },
+        {
+          "name": "success",
+          "type": "Variant",
+          "schema": "source_net_connect_state_input.success"
+        },
+        {
+          "name": "active",
+          "type": "bool",
+          "schema": "source_net_connect_state_input.active"
+        },
+        {
+          "name": "provider_throws",
+          "type": "bool",
+          "schema": "source_net_connect_state_input.provider_throws"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "active",
+        "server",
+        "error"
+      ],
+      "tests": [
+        "test_c08_net_connect_registration",
+        "test_all_c08_net_connect_input_evidence_is_exact",
+        "test_net_connect_state",
+        "test_reference_graph_and_actual_c08_net_connect"
+      ],
+      "runtime_proof": "/root/C08NetConnectProof",
+      "rule": "Source-backed Net.connect(String,int,Runnable) state."
+    },
+    "SourceNetState.source_net_close_server_state": {
+      "status": "active",
+      "source_slice": "N2897",
+      "java_source": "core/src/mindustry/net/Net.java",
+      "source_method": "Net.closeServer()",
+      "params": [
+        {
+          "name": "connections",
+          "type": "Array",
+          "schema": "source_net_close_server_state_input.connections"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "server",
+        "active",
+        "kicked_count"
+      ],
+      "tests": [
+        "test_c08_net_close_server_registration",
+        "test_all_c08_net_close_server_input_evidence_is_exact",
+        "test_net_close_server_state",
+        "test_reference_graph_and_actual_c08_net_close_server"
+      ],
+      "runtime_proof": "/root/C08NetCloseServerProof",
+      "rule": "Source-backed Net.closeServer() state."
+    },
+    "SourceNetState.source_net_disconnect_state": {
+      "status": "active",
+      "source_slice": "N2897",
+      "java_source": "core/src/mindustry/net/Net.java",
+      "source_method": "Net.disconnect()",
+      "params": [
+        {
+          "name": "active",
+          "type": "bool",
+          "schema": "source_net_disconnect_state_input.active"
+        },
+        {
+          "name": "server",
+          "type": "bool",
+          "schema": "source_net_disconnect_state_input.server"
+        },
+        {
+          "name": "streams",
+          "type": "Array",
+          "schema": "source_net_disconnect_state_input.streams"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "server",
+        "active",
+        "current_stream",
+        "stream_count"
+      ],
+      "tests": [
+        "test_c08_net_disconnect_registration",
+        "test_all_c08_net_disconnect_input_evidence_is_exact",
+        "test_net_disconnect_state",
+        "test_reference_graph_and_actual_c08_net_disconnect"
+      ],
+      "runtime_proof": "/root/C08NetDisconnectProof",
+      "rule": "Source-backed Net.disconnect() state."
+    },
+    "SourceNetState.source_net_send_state": {
+      "status": "active",
+      "source_slice": "N2897",
+      "java_source": "core/src/mindustry/net/Net.java",
+      "source_method": "Net.send(Object,boolean)",
+      "params": [
+        {
+          "name": "server",
+          "type": "bool",
+          "schema": "source_net_send_state_input.server"
+        },
+        {
+          "name": "connections",
+          "type": "Array",
+          "schema": "source_net_send_state_input.connections"
+        },
+        {
+          "name": "object",
+          "type": "Variant",
+          "schema": "source_net_send_state_input.object"
+        },
+        {
+          "name": "reliable",
+          "type": "bool",
+          "schema": "source_net_send_state_input.reliable"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "sent_count"
+      ],
+      "tests": [
+        "test_c08_net_send_registration",
+        "test_all_c08_net_send_input_evidence_is_exact",
+        "test_net_send_state",
+        "test_reference_graph_and_actual_c08_net_send"
+      ],
+      "runtime_proof": "/root/C08NetSendProof",
+      "rule": "Source-backed Net.send(Object,boolean) state."
+    },
+    "SourceNetState.source_net_send_except_state": {
+      "status": "active",
+      "source_slice": "N2897",
+      "java_source": "core/src/mindustry/net/Net.java",
+      "source_method": "Net.sendExcept(NetConnection,Object,boolean)",
+      "params": [
+        {
+          "name": "connections",
+          "type": "Array",
+          "schema": "source_net_send_except_state_input.connections"
+        },
+        {
+          "name": "except",
+          "type": "Variant",
+          "schema": "source_net_send_except_state_input.except"
+        },
+        {
+          "name": "object",
+          "type": "Variant",
+          "schema": "source_net_send_except_state_input.object"
+        },
+        {
+          "name": "reliable",
+          "type": "bool",
+          "schema": "source_net_send_except_state_input.reliable"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "sent_count"
+      ],
+      "tests": [
+        "test_c08_net_send_except_registration",
+        "test_all_c08_net_send_except_input_evidence_is_exact",
+        "test_net_send_except_state",
+        "test_reference_graph_and_actual_c08_net_send_except"
+      ],
+      "runtime_proof": "/root/C08NetSendExceptProof",
+      "rule": "Source-backed Net.sendExcept(NetConnection,Object,boolean) state."
     }
   },
   "policy": {

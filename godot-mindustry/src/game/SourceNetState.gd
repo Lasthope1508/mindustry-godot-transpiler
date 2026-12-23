@@ -869,6 +869,23 @@ static func source_net_set_client_loaded_state(loaded: bool, packet_queue: Array
 static func source_net_set_client_connected_state() -> Dictionary:
 	return {"active": true, "server": false}
 
+# Net.connect(String,int,Runnable) (N2897, Net.java:168-184):
+# stream state cleared before the try, so even the
+# already-active leg clears it; that leg throws and the
+# catch routes to the error display callee-result op.
+# Provider failure likewise leaves both fields untouched.
+static func source_net_connect_state(ip: String, port: int, success: Variant, active: bool, provider_throws: bool) -> Dictionary:
+	var ops: Array = [["streams_clear"], ["current_stream_null"]]
+	if active:
+		ops.append(["show_error", "alreadyconnected"])
+		return {"ops": ops, "active": true, "server": null, "error": "alreadyconnected"}
+	ops.append(["fire_client_server_connect_event", ip, port])
+	ops.append(["provider_connect_client", ip, port, success])
+	if provider_throws:
+		ops.append(["show_error", "io_exception"])
+		return {"ops": ops, "active": false, "server": null, "error": "io_exception"}
+	return {"ops": ops, "active": true, "server": false, "error": null}
+
 # Net.host(int) (N2892, Net.java:189-195): provider delegate
 # first -- if hostServer throws IOException the active/server
 # fields are never set and no RPC task is scheduled, so the
@@ -880,11 +897,33 @@ static func source_net_host_state(port: int, provider_throws: bool) -> Dictionar
 		return {"ops": [["provider_host_server", port]], "active": null, "server": null, "error": "io_exception"}
 	return {"ops": [["provider_host_server", port], ["run_task", 60.0, "platform_update_rpc"]], "active": true, "server": true, "error": null}
 
+# Net.closeServer() (N2897, Net.java:200-208): kick every
+# connection with the server-close reason first, then the
+# provider close; both fields cleared even when empty.
+static func source_net_close_server_state(connections: Array) -> Dictionary:
+	var ops: Array = []
+	for con in connections:
+		ops.append(["call_kick", con, "server_close"])
+	ops.append(["provider_close_server"])
+	return {"ops": ops, "server": false, "active": false, "kicked_count": connections.size()}
+
 # Net.reset() (N2892, Net.java:210-213): close the server
 # first, then disconnect the client without a further reset;
 # both callees are descriptor ops in Java order.
 static func source_net_reset_state() -> Dictionary:
 	return {"ops": [["close_server"], ["net_client_disconnect_no_reset"]]}
+
+# Net.disconnect() (N2897, Net.java:215-226): log only for
+# an active client; provider disconnect and stream builder
+# closes run unconditionally, map entries themselves kept.
+static func source_net_disconnect_state(active: bool, server: bool, streams: Array) -> Dictionary:
+	var ops: Array = []
+	if active and not server:
+		ops.append(["log_info", "Disconnecting."])
+	ops.append(["provider_disconnect_client"])
+	for stream in streams:
+		ops.append(["stream_close", stream])
+	return {"ops": ops, "server": false, "active": false, "current_stream": null, "stream_count": streams.size()}
 
 # Net.discoverServers(Cons<Host>, Runnable) (N2887, Net.java:232-234):
 # one-line provider delegate; both callbacks pass through uninvoked
@@ -904,6 +943,27 @@ static func source_net_discover_servers_state(cons: Variant, done: Variant) -> D
 # active (390) in Java order.
 static func source_net_get_connections_state(connections: Array) -> Dictionary:
 	return {"connections": connections}
+
+# Net.send(Object,boolean) (N2897, Net.java:244-252):
+# server broadcasts to each provider connection, client
+# delegates once; no active check on either leg.
+static func source_net_send_state(server: bool, connections: Array, object: Variant, reliable: bool) -> Dictionary:
+	var ops: Array = []
+	if server:
+		for con in connections:
+			ops.append(["con_send", con, object, reliable])
+		return {"ops": ops, "sent_count": connections.size()}
+	ops.append(["provider_send_client", object, reliable])
+	return {"ops": ops, "sent_count": 1}
+
+# Net.sendExcept(NetConnection,Object,boolean) (N2897,
+# Net.java:255-261): identity exclusion, no server check.
+static func source_net_send_except_state(connections: Array, except: Variant, object: Variant, reliable: bool) -> Dictionary:
+	var ops: Array = []
+	for con in connections:
+		if not is_same(con, except):
+			ops.append(["con_send", con, object, reliable])
+	return {"ops": ops, "sent_count": ops.size()}
 
 # Net.getCurrentStream() (N2684, Net.java):
 #     public @Nullable StreamBuilder getCurrentStream(){

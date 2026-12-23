@@ -371737,6 +371737,550 @@
         "test_reference_graph_and_actual_c08_network_io_load_assets"
       ],
       "runtime_proof": "/root/C08NetworkIOLoadAssetsProof"
+    },
+    "source_net_connect_state_input.ip": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_connect_state",
+      "godot_symbol": "source_net_connect_state_input.ip",
+      "java_source": "core/src/mindustry/net/Net.java",
+      "java_method": "Net.connect(String,int,Runnable)",
+      "java_expr": "    public void connect(String ip, int port, Runnable success){",
+      "rule": "Target address, passed to event and provider unvalidated.",
+      "tests": [
+        "test_c08_net_connect_registration",
+        "test_all_c08_net_connect_input_evidence_is_exact",
+        "test_net_connect_state",
+        "test_reference_graph_and_actual_c08_net_connect"
+      ],
+      "runtime_proof": "/root/C08NetConnectProof"
+    },
+    "source_net_connect_state_input.port": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_connect_state",
+      "godot_symbol": "source_net_connect_state_input.port",
+      "java_source": "core/src/mindustry/net/Net.java",
+      "java_method": "Net.connect(String,int,Runnable)",
+      "java_expr": "    public void connect(String ip, int port, Runnable success){",
+      "rule": "Target port, passed through unvalidated.",
+      "tests": [
+        "test_c08_net_connect_registration",
+        "test_all_c08_net_connect_input_evidence_is_exact",
+        "test_net_connect_state",
+        "test_reference_graph_and_actual_c08_net_connect"
+      ],
+      "runtime_proof": "/root/C08NetConnectProof"
+    },
+    "source_net_connect_state_input.success": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_connect_state",
+      "godot_symbol": "source_net_connect_state_input.success",
+      "java_source": "core/src/mindustry/net/Net.java",
+      "java_method": "Net.connect(String,int,Runnable)",
+      "java_expr": "                provider.connectClient(ip, port, success);",
+      "rule": "Success callback descriptor, handed to provider uninvoked.",
+      "tests": [
+        "test_c08_net_connect_registration",
+        "test_all_c08_net_connect_input_evidence_is_exact",
+        "test_net_connect_state",
+        "test_reference_graph_and_actual_c08_net_connect"
+      ],
+      "runtime_proof": "/root/C08NetConnectProof"
+    },
+    "source_net_connect_state_input.active": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_connect_state",
+      "godot_symbol": "source_net_connect_state_input.active",
+      "java_source": "core/src/mindustry/net/Net.java",
+      "java_method": "Net.connect(String,int,Runnable)",
+      "java_expr": "            if(!active){",
+      "rule": "Prior active flag; true takes the already-connected throw leg.",
+      "tests": [
+        "test_c08_net_connect_registration",
+        "test_all_c08_net_connect_input_evidence_is_exact",
+        "test_net_connect_state",
+        "test_reference_graph_and_actual_c08_net_connect"
+      ],
+      "runtime_proof": "/root/C08NetConnectProof"
+    },
+    "source_net_connect_state_input.provider_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_connect_state",
+      "godot_symbol": "source_net_connect_state_input.provider_throws",
+      "java_source": "core/src/mindustry/net/Net.java",
+      "java_method": "Net.connect(String,int,Runnable)",
+      "java_expr": "                provider.connectClient(ip, port, success);",
+      "rule": "Whether provider.connectClient throws IOException.",
+      "tests": [
+        "test_c08_net_connect_registration",
+        "test_all_c08_net_connect_input_evidence_is_exact",
+        "test_net_connect_state",
+        "test_reference_graph_and_actual_c08_net_connect"
+      ],
+      "runtime_proof": "/root/C08NetConnectProof"
+    },
+    "source_net_connect_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_connect_state",
+      "godot_symbol": "source_net_connect_state_result.ops",
+      "java_source": "core/src/mindustry/net/Net.java",
+      "java_method": "Net.connect(String,int,Runnable)",
+      "java_expr": "        streams.clear();",
+      "rule": "Clear/null ops first, then event/provider or showError op.",
+      "tests": [
+        "test_c08_net_connect_registration",
+        "test_all_c08_net_connect_input_evidence_is_exact",
+        "test_net_connect_state",
+        "test_reference_graph_and_actual_c08_net_connect"
+      ],
+      "runtime_proof": "/root/C08NetConnectProof"
+    },
+    "source_net_connect_state_result.active": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_connect_state",
+      "godot_symbol": "source_net_connect_state_result.active",
+      "java_source": "core/src/mindustry/net/Net.java",
+      "java_method": "Net.connect(String,int,Runnable)",
+      "java_expr": "                active = true;",
+      "rule": "True on success; prior value on either error leg.",
+      "tests": [
+        "test_c08_net_connect_registration",
+        "test_all_c08_net_connect_input_evidence_is_exact",
+        "test_net_connect_state",
+        "test_reference_graph_and_actual_c08_net_connect"
+      ],
+      "runtime_proof": "/root/C08NetConnectProof"
+    },
+    "source_net_connect_state_result.server": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_connect_state",
+      "godot_symbol": "source_net_connect_state_result.server",
+      "java_source": "core/src/mindustry/net/Net.java",
+      "java_method": "Net.connect(String,int,Runnable)",
+      "java_expr": "                server = false;",
+      "rule": "False on success; null (untouched) on error legs.",
+      "tests": [
+        "test_c08_net_connect_registration",
+        "test_all_c08_net_connect_input_evidence_is_exact",
+        "test_net_connect_state",
+        "test_reference_graph_and_actual_c08_net_connect"
+      ],
+      "runtime_proof": "/root/C08NetConnectProof"
+    },
+    "source_net_connect_state_result.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_connect_state",
+      "godot_symbol": "source_net_connect_state_result.error",
+      "java_source": "core/src/mindustry/net/Net.java",
+      "java_method": "Net.connect(String,int,Runnable)",
+      "java_expr": "                throw new IOException(\"alreadyconnected\");",
+      "rule": "null, alreadyconnected, or io_exception from provider.",
+      "tests": [
+        "test_c08_net_connect_registration",
+        "test_all_c08_net_connect_input_evidence_is_exact",
+        "test_net_connect_state",
+        "test_reference_graph_and_actual_c08_net_connect"
+      ],
+      "runtime_proof": "/root/C08NetConnectProof"
+    },
+    "source_net_close_server_state_input.connections": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_close_server_state",
+      "godot_symbol": "source_net_close_server_state_input.connections",
+      "java_source": "core/src/mindustry/net/Net.java",
+      "java_method": "Net.closeServer()",
+      "java_expr": "        for(NetConnection con : getConnections()){",
+      "rule": "Connection descriptors in provider order.",
+      "tests": [
+        "test_c08_net_close_server_registration",
+        "test_all_c08_net_close_server_input_evidence_is_exact",
+        "test_net_close_server_state",
+        "test_reference_graph_and_actual_c08_net_close_server"
+      ],
+      "runtime_proof": "/root/C08NetCloseServerProof"
+    },
+    "source_net_close_server_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_close_server_state",
+      "godot_symbol": "source_net_close_server_state_result.ops",
+      "java_source": "core/src/mindustry/net/Net.java",
+      "java_method": "Net.closeServer()",
+      "java_expr": "            Call.kick(con, KickReason.serverClose);",
+      "rule": "Kick ops in order, provider close op last.",
+      "tests": [
+        "test_c08_net_close_server_registration",
+        "test_all_c08_net_close_server_input_evidence_is_exact",
+        "test_net_close_server_state",
+        "test_reference_graph_and_actual_c08_net_close_server"
+      ],
+      "runtime_proof": "/root/C08NetCloseServerProof"
+    },
+    "source_net_close_server_state_result.server": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_close_server_state",
+      "godot_symbol": "source_net_close_server_state_result.server",
+      "java_source": "core/src/mindustry/net/Net.java",
+      "java_method": "Net.closeServer()",
+      "java_expr": "        provider.closeServer();",
+      "rule": "False after close.",
+      "tests": [
+        "test_c08_net_close_server_registration",
+        "test_all_c08_net_close_server_input_evidence_is_exact",
+        "test_net_close_server_state",
+        "test_reference_graph_and_actual_c08_net_close_server"
+      ],
+      "runtime_proof": "/root/C08NetCloseServerProof"
+    },
+    "source_net_close_server_state_result.active": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_close_server_state",
+      "godot_symbol": "source_net_close_server_state_result.active",
+      "java_source": "core/src/mindustry/net/Net.java",
+      "java_method": "Net.closeServer()",
+      "java_expr": "        provider.closeServer();",
+      "rule": "False after close.",
+      "tests": [
+        "test_c08_net_close_server_registration",
+        "test_all_c08_net_close_server_input_evidence_is_exact",
+        "test_net_close_server_state",
+        "test_reference_graph_and_actual_c08_net_close_server"
+      ],
+      "runtime_proof": "/root/C08NetCloseServerProof"
+    },
+    "source_net_close_server_state_result.kicked_count": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_close_server_state",
+      "godot_symbol": "source_net_close_server_state_result.kicked_count",
+      "java_source": "core/src/mindustry/net/Net.java",
+      "java_method": "Net.closeServer()",
+      "java_expr": "            Call.kick(con, KickReason.serverClose);",
+      "rule": "Number of connections kicked.",
+      "tests": [
+        "test_c08_net_close_server_registration",
+        "test_all_c08_net_close_server_input_evidence_is_exact",
+        "test_net_close_server_state",
+        "test_reference_graph_and_actual_c08_net_close_server"
+      ],
+      "runtime_proof": "/root/C08NetCloseServerProof"
+    },
+    "source_net_disconnect_state_input.active": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_disconnect_state",
+      "godot_symbol": "source_net_disconnect_state_input.active",
+      "java_source": "core/src/mindustry/net/Net.java",
+      "java_method": "Net.disconnect()",
+      "java_expr": "        if(active && !server){",
+      "rule": "Prior active flag for the log gate.",
+      "tests": [
+        "test_c08_net_disconnect_registration",
+        "test_all_c08_net_disconnect_input_evidence_is_exact",
+        "test_net_disconnect_state",
+        "test_reference_graph_and_actual_c08_net_disconnect"
+      ],
+      "runtime_proof": "/root/C08NetDisconnectProof"
+    },
+    "source_net_disconnect_state_input.server": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_disconnect_state",
+      "godot_symbol": "source_net_disconnect_state_input.server",
+      "java_source": "core/src/mindustry/net/Net.java",
+      "java_method": "Net.disconnect()",
+      "java_expr": "        if(active && !server){",
+      "rule": "Prior server flag for the log gate.",
+      "tests": [
+        "test_c08_net_disconnect_registration",
+        "test_all_c08_net_disconnect_input_evidence_is_exact",
+        "test_net_disconnect_state",
+        "test_reference_graph_and_actual_c08_net_disconnect"
+      ],
+      "runtime_proof": "/root/C08NetDisconnectProof"
+    },
+    "source_net_disconnect_state_input.streams": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_disconnect_state",
+      "godot_symbol": "source_net_disconnect_state_input.streams",
+      "java_source": "core/src/mindustry/net/Net.java",
+      "java_method": "Net.disconnect()",
+      "java_expr": "        for(var stream : streams){",
+      "rule": "Stream builder descriptors whose values get closed.",
+      "tests": [
+        "test_c08_net_disconnect_registration",
+        "test_all_c08_net_disconnect_input_evidence_is_exact",
+        "test_net_disconnect_state",
+        "test_reference_graph_and_actual_c08_net_disconnect"
+      ],
+      "runtime_proof": "/root/C08NetDisconnectProof"
+    },
+    "source_net_disconnect_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_disconnect_state",
+      "godot_symbol": "source_net_disconnect_state_result.ops",
+      "java_source": "core/src/mindustry/net/Net.java",
+      "java_method": "Net.disconnect()",
+      "java_expr": "        provider.disconnectClient();",
+      "rule": "Optional log op, provider op, stream close ops.",
+      "tests": [
+        "test_c08_net_disconnect_registration",
+        "test_all_c08_net_disconnect_input_evidence_is_exact",
+        "test_net_disconnect_state",
+        "test_reference_graph_and_actual_c08_net_disconnect"
+      ],
+      "runtime_proof": "/root/C08NetDisconnectProof"
+    },
+    "source_net_disconnect_state_result.server": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_disconnect_state",
+      "godot_symbol": "source_net_disconnect_state_result.server",
+      "java_source": "core/src/mindustry/net/Net.java",
+      "java_method": "Net.disconnect()",
+      "java_expr": "        provider.disconnectClient();",
+      "rule": "False after disconnect.",
+      "tests": [
+        "test_c08_net_disconnect_registration",
+        "test_all_c08_net_disconnect_input_evidence_is_exact",
+        "test_net_disconnect_state",
+        "test_reference_graph_and_actual_c08_net_disconnect"
+      ],
+      "runtime_proof": "/root/C08NetDisconnectProof"
+    },
+    "source_net_disconnect_state_result.active": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_disconnect_state",
+      "godot_symbol": "source_net_disconnect_state_result.active",
+      "java_source": "core/src/mindustry/net/Net.java",
+      "java_method": "Net.disconnect()",
+      "java_expr": "        provider.disconnectClient();",
+      "rule": "False after disconnect.",
+      "tests": [
+        "test_c08_net_disconnect_registration",
+        "test_all_c08_net_disconnect_input_evidence_is_exact",
+        "test_net_disconnect_state",
+        "test_reference_graph_and_actual_c08_net_disconnect"
+      ],
+      "runtime_proof": "/root/C08NetDisconnectProof"
+    },
+    "source_net_disconnect_state_result.current_stream": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_disconnect_state",
+      "godot_symbol": "source_net_disconnect_state_result.current_stream",
+      "java_source": "core/src/mindustry/net/Net.java",
+      "java_method": "Net.disconnect()",
+      "java_expr": "            stream.value.close();",
+      "rule": "Null after disconnect.",
+      "tests": [
+        "test_c08_net_disconnect_registration",
+        "test_all_c08_net_disconnect_input_evidence_is_exact",
+        "test_net_disconnect_state",
+        "test_reference_graph_and_actual_c08_net_disconnect"
+      ],
+      "runtime_proof": "/root/C08NetDisconnectProof"
+    },
+    "source_net_disconnect_state_result.stream_count": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_disconnect_state",
+      "godot_symbol": "source_net_disconnect_state_result.stream_count",
+      "java_source": "core/src/mindustry/net/Net.java",
+      "java_method": "Net.disconnect()",
+      "java_expr": "        for(var stream : streams){",
+      "rule": "Builders closed; map entries themselves kept.",
+      "tests": [
+        "test_c08_net_disconnect_registration",
+        "test_all_c08_net_disconnect_input_evidence_is_exact",
+        "test_net_disconnect_state",
+        "test_reference_graph_and_actual_c08_net_disconnect"
+      ],
+      "runtime_proof": "/root/C08NetDisconnectProof"
+    },
+    "source_net_send_state_input.server": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_send_state",
+      "godot_symbol": "source_net_send_state_input.server",
+      "java_source": "core/src/mindustry/net/Net.java",
+      "java_method": "Net.send(Object,boolean)",
+      "java_expr": "        if(server){",
+      "rule": "Server flag selecting broadcast vs provider delegate.",
+      "tests": [
+        "test_c08_net_send_registration",
+        "test_all_c08_net_send_input_evidence_is_exact",
+        "test_net_send_state",
+        "test_reference_graph_and_actual_c08_net_send"
+      ],
+      "runtime_proof": "/root/C08NetSendProof"
+    },
+    "source_net_send_state_input.connections": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_send_state",
+      "godot_symbol": "source_net_send_state_input.connections",
+      "java_source": "core/src/mindustry/net/Net.java",
+      "java_method": "Net.send(Object,boolean)",
+      "java_expr": "            for(NetConnection con : provider.getConnections()){",
+      "rule": "Connection descriptors for the server leg.",
+      "tests": [
+        "test_c08_net_send_registration",
+        "test_all_c08_net_send_input_evidence_is_exact",
+        "test_net_send_state",
+        "test_reference_graph_and_actual_c08_net_send"
+      ],
+      "runtime_proof": "/root/C08NetSendProof"
+    },
+    "source_net_send_state_input.object": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_send_state",
+      "godot_symbol": "source_net_send_state_input.object",
+      "java_source": "core/src/mindustry/net/Net.java",
+      "java_method": "Net.send(Object,boolean)",
+      "java_expr": "                con.send(object, reliable);",
+      "rule": "Packet descriptor passed through.",
+      "tests": [
+        "test_c08_net_send_registration",
+        "test_all_c08_net_send_input_evidence_is_exact",
+        "test_net_send_state",
+        "test_reference_graph_and_actual_c08_net_send"
+      ],
+      "runtime_proof": "/root/C08NetSendProof"
+    },
+    "source_net_send_state_input.reliable": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_send_state",
+      "godot_symbol": "source_net_send_state_input.reliable",
+      "java_source": "core/src/mindustry/net/Net.java",
+      "java_method": "Net.send(Object,boolean)",
+      "java_expr": "            provider.sendClient(object, reliable);",
+      "rule": "Reliability flag passed through.",
+      "tests": [
+        "test_c08_net_send_registration",
+        "test_all_c08_net_send_input_evidence_is_exact",
+        "test_net_send_state",
+        "test_reference_graph_and_actual_c08_net_send"
+      ],
+      "runtime_proof": "/root/C08NetSendProof"
+    },
+    "source_net_send_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_send_state",
+      "godot_symbol": "source_net_send_state_result.ops",
+      "java_source": "core/src/mindustry/net/Net.java",
+      "java_method": "Net.send(Object,boolean)",
+      "java_expr": "                con.send(object, reliable);",
+      "rule": "Per-connection send ops or single provider op.",
+      "tests": [
+        "test_c08_net_send_registration",
+        "test_all_c08_net_send_input_evidence_is_exact",
+        "test_net_send_state",
+        "test_reference_graph_and_actual_c08_net_send"
+      ],
+      "runtime_proof": "/root/C08NetSendProof"
+    },
+    "source_net_send_state_result.sent_count": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_send_state",
+      "godot_symbol": "source_net_send_state_result.sent_count",
+      "java_source": "core/src/mindustry/net/Net.java",
+      "java_method": "Net.send(Object,boolean)",
+      "java_expr": "            for(NetConnection con : provider.getConnections()){",
+      "rule": "Connections sent to; 1 on client leg.",
+      "tests": [
+        "test_c08_net_send_registration",
+        "test_all_c08_net_send_input_evidence_is_exact",
+        "test_net_send_state",
+        "test_reference_graph_and_actual_c08_net_send"
+      ],
+      "runtime_proof": "/root/C08NetSendProof"
+    },
+    "source_net_send_except_state_input.connections": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_send_except_state",
+      "godot_symbol": "source_net_send_except_state_input.connections",
+      "java_source": "core/src/mindustry/net/Net.java",
+      "java_method": "Net.sendExcept(NetConnection,Object,boolean)",
+      "java_expr": "            if(con != except){",
+      "rule": "Connection descriptors in provider order.",
+      "tests": [
+        "test_c08_net_send_except_registration",
+        "test_all_c08_net_send_except_input_evidence_is_exact",
+        "test_net_send_except_state",
+        "test_reference_graph_and_actual_c08_net_send_except"
+      ],
+      "runtime_proof": "/root/C08NetSendExceptProof"
+    },
+    "source_net_send_except_state_input.except": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_send_except_state",
+      "godot_symbol": "source_net_send_except_state_input.except",
+      "java_source": "core/src/mindustry/net/Net.java",
+      "java_method": "Net.sendExcept(NetConnection,Object,boolean)",
+      "java_expr": "    public void sendExcept(NetConnection except, Object object, boolean reliable){",
+      "rule": "Excluded connection, identity-compared.",
+      "tests": [
+        "test_c08_net_send_except_registration",
+        "test_all_c08_net_send_except_input_evidence_is_exact",
+        "test_net_send_except_state",
+        "test_reference_graph_and_actual_c08_net_send_except"
+      ],
+      "runtime_proof": "/root/C08NetSendExceptProof"
+    },
+    "source_net_send_except_state_input.object": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_send_except_state",
+      "godot_symbol": "source_net_send_except_state_input.object",
+      "java_source": "core/src/mindustry/net/Net.java",
+      "java_method": "Net.sendExcept(NetConnection,Object,boolean)",
+      "java_expr": "    public void sendExcept(NetConnection except, Object object, boolean reliable){",
+      "rule": "Packet descriptor passed through.",
+      "tests": [
+        "test_c08_net_send_except_registration",
+        "test_all_c08_net_send_except_input_evidence_is_exact",
+        "test_net_send_except_state",
+        "test_reference_graph_and_actual_c08_net_send_except"
+      ],
+      "runtime_proof": "/root/C08NetSendExceptProof"
+    },
+    "source_net_send_except_state_input.reliable": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_send_except_state",
+      "godot_symbol": "source_net_send_except_state_input.reliable",
+      "java_source": "core/src/mindustry/net/Net.java",
+      "java_method": "Net.sendExcept(NetConnection,Object,boolean)",
+      "java_expr": "    public void sendExcept(NetConnection except, Object object, boolean reliable){",
+      "rule": "Reliability flag passed through.",
+      "tests": [
+        "test_c08_net_send_except_registration",
+        "test_all_c08_net_send_except_input_evidence_is_exact",
+        "test_net_send_except_state",
+        "test_reference_graph_and_actual_c08_net_send_except"
+      ],
+      "runtime_proof": "/root/C08NetSendExceptProof"
+    },
+    "source_net_send_except_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_send_except_state",
+      "godot_symbol": "source_net_send_except_state_result.ops",
+      "java_source": "core/src/mindustry/net/Net.java",
+      "java_method": "Net.sendExcept(NetConnection,Object,boolean)",
+      "java_expr": "            if(con != except){",
+      "rule": "Send ops for every non-except connection.",
+      "tests": [
+        "test_c08_net_send_except_registration",
+        "test_all_c08_net_send_except_input_evidence_is_exact",
+        "test_net_send_except_state",
+        "test_reference_graph_and_actual_c08_net_send_except"
+      ],
+      "runtime_proof": "/root/C08NetSendExceptProof"
+    },
+    "source_net_send_except_state_result.sent_count": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_send_except_state",
+      "godot_symbol": "source_net_send_except_state_result.sent_count",
+      "java_source": "core/src/mindustry/net/Net.java",
+      "java_method": "Net.sendExcept(NetConnection,Object,boolean)",
+      "java_expr": "            if(con != except){",
+      "rule": "Connections actually sent to.",
+      "tests": [
+        "test_c08_net_send_except_registration",
+        "test_all_c08_net_send_except_input_evidence_is_exact",
+        "test_net_send_except_state",
+        "test_reference_graph_and_actual_c08_net_send_except"
+      ],
+      "runtime_proof": "/root/C08NetSendExceptProof"
     }
   },
   "version": 1
