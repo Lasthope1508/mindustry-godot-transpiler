@@ -407634,6 +407634,402 @@
       },
       "runtime_proof": "/root/C08NetworkIOLoadWorldProof",
       "rule": "Source-backed NetworkIO.loadWorld(InputStream) state."
+    },
+    "source_arc_net_provider_packet_serializer_read_state_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_arc_net_provider_packet_serializer_read_state",
+      "source_slice": "N2891",
+      "keys": {
+        "buffer_limit": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+          "java_expr": "            if(byteBuffer.limit() == 0) return null;",
+          "rule": "byteBuffer.limit(); zero returns null.",
+          "used_by": [
+            "SourceNetState.source_arc_net_provider_packet_serializer_read_state"
+          ]
+        },
+        "buffer_position": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+          "java_expr": "                    byteBuffer.position(byteBuffer.position() + buffer.position());",
+          "rule": "byteBuffer position at entry.",
+          "used_by": [
+            "SourceNetState.source_arc_net_provider_packet_serializer_read_state"
+          ]
+        },
+        "packet_id": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+          "java_expr": "            byte id = byteBuffer.get();",
+          "rule": "Signed id byte; -2 is framework.",
+          "used_by": [
+            "SourceNetState.source_arc_net_provider_packet_serializer_read_state"
+          ]
+        },
+        "framework_result": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+          "java_expr": "                return readFramework(byteBuffer);",
+          "rule": "Precomputed readFramework callee result.",
+          "used_by": [
+            "SourceNetState.source_arc_net_provider_packet_serializer_read_state"
+          ]
+        },
+        "packet": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+          "java_expr": "                Packet packet = Net.newPacket(id);",
+          "rule": "Packet descriptor from Net.newPacket(id); null when id unknown.",
+          "used_by": [
+            "SourceNetState.source_arc_net_provider_packet_serializer_read_state"
+          ]
+        },
+        "packet_class": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+          "java_expr": "                if(!packet.allow(net.server())) throw new RuntimeException(\"Invalid packet type for endpoint: \" + packet.getClass());",
+          "rule": "packet.getClass() for the endpoint error.",
+          "used_by": [
+            "SourceNetState.source_arc_net_provider_packet_serializer_read_state"
+          ]
+        },
+        "allow": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+          "java_expr": "                if(!packet.allow(net.server())) throw new RuntimeException(\"Invalid packet type for endpoint: \" + packet.getClass());",
+          "rule": "Precomputed packet.allow(net.server()).",
+          "used_by": [
+            "SourceNetState.source_arc_net_provider_packet_serializer_read_state"
+          ]
+        },
+        "is_server": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+          "java_expr": "                if(!packet.allow(net.server())) throw new RuntimeException(\"Invalid packet type for endpoint: \" + packet.getClass());",
+          "rule": "net.server() passed to allow.",
+          "used_by": [
+            "SourceNetState.source_arc_net_provider_packet_serializer_read_state"
+          ]
+        },
+        "length_short": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+          "java_expr": "                int length = byteBuffer.getShort() & 0xffff;",
+          "rule": "Signed short length before unsigned mask.",
+          "used_by": [
+            "SourceNetState.source_arc_net_provider_packet_serializer_read_state"
+          ]
+        },
+        "compression": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+          "java_expr": "                byte compression = byteBuffer.get();",
+          "rule": "Compression byte; 0 raw, nonzero decompress.",
+          "used_by": [
+            "SourceNetState.source_arc_net_provider_packet_serializer_read_state"
+          ]
+        },
+        "packet_read_position": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+          "java_expr": "                    byteBuffer.position(byteBuffer.position() + buffer.position());",
+          "rule": "Temp buffer position after packet.read.",
+          "used_by": [
+            "SourceNetState.source_arc_net_provider_packet_serializer_read_state"
+          ]
+        },
+        "throw_at": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+          "java_expr": "                    decompressor.decompress(byteBuffer, byteBuffer.position(), compressedLength, buffer, 0, length);",
+          "rule": "Descriptor throw leg index; -1 = no throw.",
+          "used_by": [
+            "SourceNetState.source_arc_net_provider_packet_serializer_read_state"
+          ]
+        },
+        "throw_error": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+          "java_expr": "                    decompressor.decompress(byteBuffer, byteBuffer.position(), compressedLength, buffer, 0, length);",
+          "rule": "Error name when throw_at leg throws.",
+          "used_by": [
+            "SourceNetState.source_arc_net_provider_packet_serializer_read_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ArcNetProviderPacketSerializerReadProof",
+      "rule": "Source-backed ArcNetProvider.PacketSerializer.read(ByteBuffer) state."
+    },
+    "source_arc_net_provider_packet_serializer_read_state_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_arc_net_provider_packet_serializer_read_state",
+      "source_slice": "N2891",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+          "java_expr": "        public Object read(ByteBuffer byteBuffer){",
+          "rule": "Read ops in exact Java order.",
+          "used_by": [
+            "SourceNetState.source_arc_net_provider_packet_serializer_read_state"
+          ]
+        },
+        "result": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+          "java_expr": "                return packet;",
+          "rule": "Packet, framework result, or null.",
+          "used_by": [
+            "SourceNetState.source_arc_net_provider_packet_serializer_read_state"
+          ]
+        },
+        "error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+          "java_expr": "                if(!packet.allow(net.server())) throw new RuntimeException(\"Invalid packet type for endpoint: \" + packet.getClass());",
+          "rule": "Thrown error descriptor, or null.",
+          "used_by": [
+            "SourceNetState.source_arc_net_provider_packet_serializer_read_state"
+          ]
+        },
+        "final_position": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+          "java_expr": "                    byteBuffer.position(byteBuffer.position() + compressedLength);",
+          "rule": "byteBuffer position after the call, or null when unknown/thrown.",
+          "used_by": [
+            "SourceNetState.source_arc_net_provider_packet_serializer_read_state"
+          ]
+        },
+        "length": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+          "java_expr": "                int length = byteBuffer.getShort() & 0xffff;",
+          "rule": "Unsigned-masked length, or null before it is read.",
+          "used_by": [
+            "SourceNetState.source_arc_net_provider_packet_serializer_read_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ArcNetProviderPacketSerializerReadProof",
+      "rule": "Source-backed ArcNetProvider.PacketSerializer.read(ByteBuffer) state."
+    },
+    "source_arc_net_provider_packet_serializer_write_state_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_arc_net_provider_packet_serializer_write_state",
+      "source_slice": "N2891",
+      "keys": {
+        "kind": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+          "java_expr": "            if(o instanceof ByteBuffer raw){",
+          "rule": "Object kind: raw, framework, packet, or other.",
+          "used_by": [
+            "SourceNetState.source_arc_net_provider_packet_serializer_write_state"
+          ]
+        },
+        "raw": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+          "java_expr": "                byteBuffer.put(raw);",
+          "rule": "Raw ByteBuffer descriptor passed through.",
+          "used_by": [
+            "SourceNetState.source_arc_net_provider_packet_serializer_write_state"
+          ]
+        },
+        "raw_remaining": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+          "java_expr": "                byteBuffer.put(raw);",
+          "rule": "Raw buffer remaining bytes written.",
+          "used_by": [
+            "SourceNetState.source_arc_net_provider_packet_serializer_write_state"
+          ]
+        },
+        "msg": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+          "java_expr": "                writeFramework(byteBuffer, msg);",
+          "rule": "FrameworkMessage descriptor for writeFramework callee.",
+          "used_by": [
+            "SourceNetState.source_arc_net_provider_packet_serializer_write_state"
+          ]
+        },
+        "framework_written": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+          "java_expr": "                writeFramework(byteBuffer, msg);",
+          "rule": "Bytes writeFramework callee wrote.",
+          "used_by": [
+            "SourceNetState.source_arc_net_provider_packet_serializer_write_state"
+          ]
+        },
+        "pack": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+          "java_expr": "                pack.write(writes.get());",
+          "rule": "Packet descriptor written into temp buffer.",
+          "used_by": [
+            "SourceNetState.source_arc_net_provider_packet_serializer_write_state"
+          ]
+        },
+        "pack_class": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+          "java_expr": "                if(!(o instanceof Packet pack)) throw new RuntimeException(\"All sent objects must extend Packet! Class: \" + o.getClass());",
+          "rule": "o.getClass() for error messages.",
+          "used_by": [
+            "SourceNetState.source_arc_net_provider_packet_serializer_write_state"
+          ]
+        },
+        "packet_id": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+          "java_expr": "                byte id = Net.getPacketId(pack);",
+          "rule": "Precomputed Net.getPacketId(pack); -1 when unknown.",
+          "used_by": [
+            "SourceNetState.source_arc_net_provider_packet_serializer_write_state"
+          ]
+        },
+        "temp_position": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+          "java_expr": "                short length = (short)temp.position();",
+          "rule": "Temp position after pack.write; cast to short for length.",
+          "used_by": [
+            "SourceNetState.source_arc_net_provider_packet_serializer_write_state"
+          ]
+        },
+        "is_stream_chunk": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+          "java_expr": "                if(length < 36 || pack instanceof StreamChunk){",
+          "rule": "pack instanceof StreamChunk forces direct write.",
+          "used_by": [
+            "SourceNetState.source_arc_net_provider_packet_serializer_write_state"
+          ]
+        },
+        "compressed_written": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+          "java_expr": "                    int written = compressor.compress(temp, 0, temp.position(), byteBuffer, byteBuffer.position(), byteBuffer.remaining());",
+          "rule": "Bytes compressor callee wrote.",
+          "used_by": [
+            "SourceNetState.source_arc_net_provider_packet_serializer_write_state"
+          ]
+        },
+        "buffer_position": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+          "java_expr": "                    byteBuffer.position(byteBuffer.position() + written);",
+          "rule": "byteBuffer position at entry.",
+          "used_by": [
+            "SourceNetState.source_arc_net_provider_packet_serializer_write_state"
+          ]
+        },
+        "throw_at": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+          "java_expr": "                    int written = compressor.compress(temp, 0, temp.position(), byteBuffer, byteBuffer.position(), byteBuffer.remaining());",
+          "rule": "Descriptor throw leg index; -1 = no throw.",
+          "used_by": [
+            "SourceNetState.source_arc_net_provider_packet_serializer_write_state"
+          ]
+        },
+        "throw_error": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+          "java_expr": "                    int written = compressor.compress(temp, 0, temp.position(), byteBuffer, byteBuffer.position(), byteBuffer.remaining());",
+          "rule": "Error name when throw_at leg throws.",
+          "used_by": [
+            "SourceNetState.source_arc_net_provider_packet_serializer_write_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ArcNetProviderPacketSerializerWriteProof",
+      "rule": "Source-backed ArcNetProvider.PacketSerializer.write(ByteBuffer,Object) state."
+    },
+    "source_arc_net_provider_packet_serializer_write_state_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_arc_net_provider_packet_serializer_write_state",
+      "source_slice": "N2891",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+          "java_expr": "        public void write(ByteBuffer byteBuffer, Object o){",
+          "rule": "Write ops in exact Java order.",
+          "used_by": [
+            "SourceNetState.source_arc_net_provider_packet_serializer_write_state"
+          ]
+        },
+        "error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+          "java_expr": "                if(!(o instanceof Packet pack)) throw new RuntimeException(\"All sent objects must extend Packet! Class: \" + o.getClass());",
+          "rule": "Thrown error descriptor, or null.",
+          "used_by": [
+            "SourceNetState.source_arc_net_provider_packet_serializer_write_state"
+          ]
+        },
+        "final_position": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+          "java_expr": "                    byteBuffer.position(byteBuffer.position() + written);",
+          "rule": "byteBuffer position after the call, or null when thrown.",
+          "used_by": [
+            "SourceNetState.source_arc_net_provider_packet_serializer_write_state"
+          ]
+        },
+        "length": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+          "java_expr": "                short length = (short)temp.position();",
+          "rule": "Short-wrapped length, or null for raw/framework/other.",
+          "used_by": [
+            "SourceNetState.source_arc_net_provider_packet_serializer_write_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ArcNetProviderPacketSerializerWriteProof",
+      "rule": "Source-backed ArcNetProvider.PacketSerializer.write(ByteBuffer,Object) state."
     }
   },
   "version": 1

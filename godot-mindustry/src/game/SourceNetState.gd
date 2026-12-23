@@ -2846,6 +2846,92 @@ static func source_arc_net_provider_get_connections_state(connections: Array) ->
 	return {"connections": connections}
 
 
+# ArcNetProvider.PacketSerializer.read (N2891,
+# ArcNetProvider.java:435-482): stream descriptor.
+# Zero limit returns null; id -2 delegates to the
+# framework reader (callee result); otherwise the
+# packet is created, endpoint-checked, then either
+# copied raw (compression byte 0) advancing only by
+# bytes the packet actually read, or decompressed
+# (any nonzero byte) advancing to the limit. The
+# length short is masked unsigned. The debug flag
+# is a compile-time false constant upstream, so its
+# branches are dead and produce no ops.
+static func source_arc_net_provider_packet_serializer_read_state(buffer_limit: int, buffer_position: int, packet_id: int, framework_result: Variant, packet: Variant, packet_class: String, allow: bool, is_server: bool, length_short: int, compression: int, packet_read_position: int, throw_at: int, throw_error: String) -> Dictionary:
+	if buffer_limit == 0:
+		return {"ops": [], "result": null, "error": null, "final_position": buffer_position, "length": null}
+	var id: int = wrapi(packet_id, -128, 128)
+	if id == -2:
+		return {"ops": [["read_framework"]], "result": framework_result, "error": null, "final_position": null, "length": null}
+	var ops: Array = [["new_packet", id]]
+	if packet == null:
+		return {"ops": ops, "result": null, "error": "NullPointerException", "final_position": null, "length": null}
+	ops.append(["allow", is_server])
+	if not allow:
+		return {"ops": ops, "result": null, "error": "RuntimeException: Invalid packet type for endpoint: " + packet_class, "final_position": null, "length": null}
+	var length: int = wrapi(length_short, -32768, 32768) & 0xffff
+	var compression_byte: int = wrapi(compression, -128, 128)
+	ops.append(["get_short", length])
+	ops.append(["get_compression", compression_byte])
+	var final_position: Variant
+	if compression_byte == 0:
+		ops.append(["copy", length])
+		ops.append(["packet_read", packet, length])
+		ops.append(["advance", packet_read_position])
+		final_position = buffer_position + 4 + packet_read_position
+	else:
+		var compressed_length: int = buffer_limit - (buffer_position + 4)
+		ops.append(["decompress", compressed_length, length])
+		ops.append(["packet_read", packet, length])
+		ops.append(["advance", compressed_length])
+		final_position = buffer_limit
+	if throw_at >= 0 and throw_at < ops.size():
+		return {"ops": ops.slice(0, throw_at + 1), "result": null, "error": throw_error, "final_position": null, "length": length}
+	return {"ops": ops, "result": packet, "error": null, "final_position": final_position, "length": length}
+
+
+# ArcNetProvider.PacketSerializer.write (N2891,
+# ArcNetProvider.java:485-534): stream descriptor.
+# Raw buffers pass through; framework messages get
+# the -2 prefix byte then the framework writer
+# (callee result); packets write id byte, body into
+# the temp buffer, short length, then direct bytes
+# when length < 36 or the packet is a stream chunk,
+# else a compression byte 1 plus compressed data.
+# The short length wraps: a body over 32767 makes
+# length negative, which still takes the direct
+# branch and throws on the byte copy.
+static func source_arc_net_provider_packet_serializer_write_state(kind: String, raw: Variant, raw_remaining: int, msg: Variant, framework_written: int, pack: Variant, pack_class: String, packet_id: int, temp_position: int, is_stream_chunk: bool, compressed_written: int, buffer_position: int, throw_at: int, throw_error: String) -> Dictionary:
+	if kind == "raw":
+		return {"ops": [["put_raw", raw]], "error": null, "final_position": buffer_position + raw_remaining, "length": null}
+	if kind == "framework":
+		return {"ops": [["put_byte", -2], ["write_framework", msg]], "error": null, "final_position": buffer_position + 1 + framework_written, "length": null}
+	if kind != "packet":
+		return {"ops": [], "error": "RuntimeException: All sent objects must extend Packet! Class: " + pack_class, "final_position": buffer_position, "length": null}
+	if packet_id == -1:
+		return {"ops": [], "error": "ArcRuntimeException: Unknown packet type: " + pack_class, "final_position": buffer_position, "length": null}
+	var id: int = wrapi(packet_id, -128, 128)
+	var length: int = wrapi(temp_position, -32768, 32768)
+	var ops: Array = [["put_byte", id], ["pack_write", pack], ["put_short", length]]
+	var error: Variant = null
+	var final_position: Variant
+	if length < 36 or is_stream_chunk:
+		ops.append(["put_byte", 0])
+		ops.append(["put_bytes", length])
+		if length < 0:
+			error = "IndexOutOfBoundsException"
+			final_position = null
+		else:
+			final_position = buffer_position + 4 + length
+	else:
+		ops.append(["put_byte", 1])
+		ops.append(["compress", temp_position, compressed_written])
+		final_position = buffer_position + 4 + compressed_written
+	if error == null and throw_at >= 0 and throw_at < ops.size():
+		return {"ops": ops.slice(0, throw_at + 1), "error": throw_error, "final_position": null, "length": length}
+	return {"ops": ops, "error": error, "final_position": final_position, "length": length}
+
+
 # NetServer.VoteSession.vote(Player, int) (NetServer.java:1321-1333):
 # Frame: voted is the session ObjectIntMap as a Dictionary keyed by uuid
 # and lastIP strings; lastVote is the bitwise OR of the uuid and lastIP

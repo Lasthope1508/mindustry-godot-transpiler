@@ -369673,6 +369673,582 @@
         "test_reference_graph_and_actual_c08_network_io_load_world"
       ],
       "runtime_proof": "/root/C08NetworkIOLoadWorldProof"
+    },
+    "source_arc_net_provider_packet_serializer_read_state_input.buffer_limit": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_arc_net_provider_packet_serializer_read_state",
+      "godot_symbol": "source_arc_net_provider_packet_serializer_read_state_input.buffer_limit",
+      "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+      "java_method": "ArcNetProvider.PacketSerializer.read(ByteBuffer)",
+      "java_expr": "            if(byteBuffer.limit() == 0) return null;",
+      "rule": "byteBuffer.limit(); zero returns null.",
+      "tests": [
+        "test_c08_arc_net_provider_packet_serializer_read_registration",
+        "test_all_c08_arc_net_provider_packet_serializer_read_input_evidence_is_exact",
+        "test_arc_net_provider_packet_serializer_read_state",
+        "test_reference_graph_and_actual_c08_arc_net_provider_packet_serializer_read"
+      ],
+      "runtime_proof": "/root/C08ArcNetProviderPacketSerializerReadProof"
+    },
+    "source_arc_net_provider_packet_serializer_read_state_input.buffer_position": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_arc_net_provider_packet_serializer_read_state",
+      "godot_symbol": "source_arc_net_provider_packet_serializer_read_state_input.buffer_position",
+      "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+      "java_method": "ArcNetProvider.PacketSerializer.read(ByteBuffer)",
+      "java_expr": "                    byteBuffer.position(byteBuffer.position() + buffer.position());",
+      "rule": "byteBuffer position at entry.",
+      "tests": [
+        "test_c08_arc_net_provider_packet_serializer_read_registration",
+        "test_all_c08_arc_net_provider_packet_serializer_read_input_evidence_is_exact",
+        "test_arc_net_provider_packet_serializer_read_state",
+        "test_reference_graph_and_actual_c08_arc_net_provider_packet_serializer_read"
+      ],
+      "runtime_proof": "/root/C08ArcNetProviderPacketSerializerReadProof"
+    },
+    "source_arc_net_provider_packet_serializer_read_state_input.packet_id": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_arc_net_provider_packet_serializer_read_state",
+      "godot_symbol": "source_arc_net_provider_packet_serializer_read_state_input.packet_id",
+      "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+      "java_method": "ArcNetProvider.PacketSerializer.read(ByteBuffer)",
+      "java_expr": "            byte id = byteBuffer.get();",
+      "rule": "Signed id byte; -2 is framework.",
+      "tests": [
+        "test_c08_arc_net_provider_packet_serializer_read_registration",
+        "test_all_c08_arc_net_provider_packet_serializer_read_input_evidence_is_exact",
+        "test_arc_net_provider_packet_serializer_read_state",
+        "test_reference_graph_and_actual_c08_arc_net_provider_packet_serializer_read"
+      ],
+      "runtime_proof": "/root/C08ArcNetProviderPacketSerializerReadProof"
+    },
+    "source_arc_net_provider_packet_serializer_read_state_input.framework_result": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_arc_net_provider_packet_serializer_read_state",
+      "godot_symbol": "source_arc_net_provider_packet_serializer_read_state_input.framework_result",
+      "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+      "java_method": "ArcNetProvider.PacketSerializer.read(ByteBuffer)",
+      "java_expr": "                return readFramework(byteBuffer);",
+      "rule": "Precomputed readFramework callee result.",
+      "tests": [
+        "test_c08_arc_net_provider_packet_serializer_read_registration",
+        "test_all_c08_arc_net_provider_packet_serializer_read_input_evidence_is_exact",
+        "test_arc_net_provider_packet_serializer_read_state",
+        "test_reference_graph_and_actual_c08_arc_net_provider_packet_serializer_read"
+      ],
+      "runtime_proof": "/root/C08ArcNetProviderPacketSerializerReadProof"
+    },
+    "source_arc_net_provider_packet_serializer_read_state_input.packet": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_arc_net_provider_packet_serializer_read_state",
+      "godot_symbol": "source_arc_net_provider_packet_serializer_read_state_input.packet",
+      "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+      "java_method": "ArcNetProvider.PacketSerializer.read(ByteBuffer)",
+      "java_expr": "                Packet packet = Net.newPacket(id);",
+      "rule": "Packet descriptor from Net.newPacket(id); null when id unknown.",
+      "tests": [
+        "test_c08_arc_net_provider_packet_serializer_read_registration",
+        "test_all_c08_arc_net_provider_packet_serializer_read_input_evidence_is_exact",
+        "test_arc_net_provider_packet_serializer_read_state",
+        "test_reference_graph_and_actual_c08_arc_net_provider_packet_serializer_read"
+      ],
+      "runtime_proof": "/root/C08ArcNetProviderPacketSerializerReadProof"
+    },
+    "source_arc_net_provider_packet_serializer_read_state_input.packet_class": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_arc_net_provider_packet_serializer_read_state",
+      "godot_symbol": "source_arc_net_provider_packet_serializer_read_state_input.packet_class",
+      "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+      "java_method": "ArcNetProvider.PacketSerializer.read(ByteBuffer)",
+      "java_expr": "                if(!packet.allow(net.server())) throw new RuntimeException(\"Invalid packet type for endpoint: \" + packet.getClass());",
+      "rule": "packet.getClass() for the endpoint error.",
+      "tests": [
+        "test_c08_arc_net_provider_packet_serializer_read_registration",
+        "test_all_c08_arc_net_provider_packet_serializer_read_input_evidence_is_exact",
+        "test_arc_net_provider_packet_serializer_read_state",
+        "test_reference_graph_and_actual_c08_arc_net_provider_packet_serializer_read"
+      ],
+      "runtime_proof": "/root/C08ArcNetProviderPacketSerializerReadProof"
+    },
+    "source_arc_net_provider_packet_serializer_read_state_input.allow": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_arc_net_provider_packet_serializer_read_state",
+      "godot_symbol": "source_arc_net_provider_packet_serializer_read_state_input.allow",
+      "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+      "java_method": "ArcNetProvider.PacketSerializer.read(ByteBuffer)",
+      "java_expr": "                if(!packet.allow(net.server())) throw new RuntimeException(\"Invalid packet type for endpoint: \" + packet.getClass());",
+      "rule": "Precomputed packet.allow(net.server()).",
+      "tests": [
+        "test_c08_arc_net_provider_packet_serializer_read_registration",
+        "test_all_c08_arc_net_provider_packet_serializer_read_input_evidence_is_exact",
+        "test_arc_net_provider_packet_serializer_read_state",
+        "test_reference_graph_and_actual_c08_arc_net_provider_packet_serializer_read"
+      ],
+      "runtime_proof": "/root/C08ArcNetProviderPacketSerializerReadProof"
+    },
+    "source_arc_net_provider_packet_serializer_read_state_input.is_server": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_arc_net_provider_packet_serializer_read_state",
+      "godot_symbol": "source_arc_net_provider_packet_serializer_read_state_input.is_server",
+      "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+      "java_method": "ArcNetProvider.PacketSerializer.read(ByteBuffer)",
+      "java_expr": "                if(!packet.allow(net.server())) throw new RuntimeException(\"Invalid packet type for endpoint: \" + packet.getClass());",
+      "rule": "net.server() passed to allow.",
+      "tests": [
+        "test_c08_arc_net_provider_packet_serializer_read_registration",
+        "test_all_c08_arc_net_provider_packet_serializer_read_input_evidence_is_exact",
+        "test_arc_net_provider_packet_serializer_read_state",
+        "test_reference_graph_and_actual_c08_arc_net_provider_packet_serializer_read"
+      ],
+      "runtime_proof": "/root/C08ArcNetProviderPacketSerializerReadProof"
+    },
+    "source_arc_net_provider_packet_serializer_read_state_input.length_short": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_arc_net_provider_packet_serializer_read_state",
+      "godot_symbol": "source_arc_net_provider_packet_serializer_read_state_input.length_short",
+      "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+      "java_method": "ArcNetProvider.PacketSerializer.read(ByteBuffer)",
+      "java_expr": "                int length = byteBuffer.getShort() & 0xffff;",
+      "rule": "Signed short length before unsigned mask.",
+      "tests": [
+        "test_c08_arc_net_provider_packet_serializer_read_registration",
+        "test_all_c08_arc_net_provider_packet_serializer_read_input_evidence_is_exact",
+        "test_arc_net_provider_packet_serializer_read_state",
+        "test_reference_graph_and_actual_c08_arc_net_provider_packet_serializer_read"
+      ],
+      "runtime_proof": "/root/C08ArcNetProviderPacketSerializerReadProof"
+    },
+    "source_arc_net_provider_packet_serializer_read_state_input.compression": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_arc_net_provider_packet_serializer_read_state",
+      "godot_symbol": "source_arc_net_provider_packet_serializer_read_state_input.compression",
+      "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+      "java_method": "ArcNetProvider.PacketSerializer.read(ByteBuffer)",
+      "java_expr": "                byte compression = byteBuffer.get();",
+      "rule": "Compression byte; 0 raw, nonzero decompress.",
+      "tests": [
+        "test_c08_arc_net_provider_packet_serializer_read_registration",
+        "test_all_c08_arc_net_provider_packet_serializer_read_input_evidence_is_exact",
+        "test_arc_net_provider_packet_serializer_read_state",
+        "test_reference_graph_and_actual_c08_arc_net_provider_packet_serializer_read"
+      ],
+      "runtime_proof": "/root/C08ArcNetProviderPacketSerializerReadProof"
+    },
+    "source_arc_net_provider_packet_serializer_read_state_input.packet_read_position": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_arc_net_provider_packet_serializer_read_state",
+      "godot_symbol": "source_arc_net_provider_packet_serializer_read_state_input.packet_read_position",
+      "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+      "java_method": "ArcNetProvider.PacketSerializer.read(ByteBuffer)",
+      "java_expr": "                    byteBuffer.position(byteBuffer.position() + buffer.position());",
+      "rule": "Temp buffer position after packet.read.",
+      "tests": [
+        "test_c08_arc_net_provider_packet_serializer_read_registration",
+        "test_all_c08_arc_net_provider_packet_serializer_read_input_evidence_is_exact",
+        "test_arc_net_provider_packet_serializer_read_state",
+        "test_reference_graph_and_actual_c08_arc_net_provider_packet_serializer_read"
+      ],
+      "runtime_proof": "/root/C08ArcNetProviderPacketSerializerReadProof"
+    },
+    "source_arc_net_provider_packet_serializer_read_state_input.throw_at": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_arc_net_provider_packet_serializer_read_state",
+      "godot_symbol": "source_arc_net_provider_packet_serializer_read_state_input.throw_at",
+      "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+      "java_method": "ArcNetProvider.PacketSerializer.read(ByteBuffer)",
+      "java_expr": "                    decompressor.decompress(byteBuffer, byteBuffer.position(), compressedLength, buffer, 0, length);",
+      "rule": "Descriptor throw leg index; -1 = no throw.",
+      "tests": [
+        "test_c08_arc_net_provider_packet_serializer_read_registration",
+        "test_all_c08_arc_net_provider_packet_serializer_read_input_evidence_is_exact",
+        "test_arc_net_provider_packet_serializer_read_state",
+        "test_reference_graph_and_actual_c08_arc_net_provider_packet_serializer_read"
+      ],
+      "runtime_proof": "/root/C08ArcNetProviderPacketSerializerReadProof"
+    },
+    "source_arc_net_provider_packet_serializer_read_state_input.throw_error": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_arc_net_provider_packet_serializer_read_state",
+      "godot_symbol": "source_arc_net_provider_packet_serializer_read_state_input.throw_error",
+      "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+      "java_method": "ArcNetProvider.PacketSerializer.read(ByteBuffer)",
+      "java_expr": "                    decompressor.decompress(byteBuffer, byteBuffer.position(), compressedLength, buffer, 0, length);",
+      "rule": "Error name when throw_at leg throws.",
+      "tests": [
+        "test_c08_arc_net_provider_packet_serializer_read_registration",
+        "test_all_c08_arc_net_provider_packet_serializer_read_input_evidence_is_exact",
+        "test_arc_net_provider_packet_serializer_read_state",
+        "test_reference_graph_and_actual_c08_arc_net_provider_packet_serializer_read"
+      ],
+      "runtime_proof": "/root/C08ArcNetProviderPacketSerializerReadProof"
+    },
+    "source_arc_net_provider_packet_serializer_read_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_arc_net_provider_packet_serializer_read_state",
+      "godot_symbol": "source_arc_net_provider_packet_serializer_read_state_result.ops",
+      "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+      "java_method": "ArcNetProvider.PacketSerializer.read(ByteBuffer)",
+      "java_expr": "        public Object read(ByteBuffer byteBuffer){",
+      "rule": "Read ops in exact Java order.",
+      "tests": [
+        "test_c08_arc_net_provider_packet_serializer_read_registration",
+        "test_all_c08_arc_net_provider_packet_serializer_read_input_evidence_is_exact",
+        "test_arc_net_provider_packet_serializer_read_state",
+        "test_reference_graph_and_actual_c08_arc_net_provider_packet_serializer_read"
+      ],
+      "runtime_proof": "/root/C08ArcNetProviderPacketSerializerReadProof"
+    },
+    "source_arc_net_provider_packet_serializer_read_state_result.result": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_arc_net_provider_packet_serializer_read_state",
+      "godot_symbol": "source_arc_net_provider_packet_serializer_read_state_result.result",
+      "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+      "java_method": "ArcNetProvider.PacketSerializer.read(ByteBuffer)",
+      "java_expr": "                return packet;",
+      "rule": "Packet, framework result, or null.",
+      "tests": [
+        "test_c08_arc_net_provider_packet_serializer_read_registration",
+        "test_all_c08_arc_net_provider_packet_serializer_read_input_evidence_is_exact",
+        "test_arc_net_provider_packet_serializer_read_state",
+        "test_reference_graph_and_actual_c08_arc_net_provider_packet_serializer_read"
+      ],
+      "runtime_proof": "/root/C08ArcNetProviderPacketSerializerReadProof"
+    },
+    "source_arc_net_provider_packet_serializer_read_state_result.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_arc_net_provider_packet_serializer_read_state",
+      "godot_symbol": "source_arc_net_provider_packet_serializer_read_state_result.error",
+      "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+      "java_method": "ArcNetProvider.PacketSerializer.read(ByteBuffer)",
+      "java_expr": "                if(!packet.allow(net.server())) throw new RuntimeException(\"Invalid packet type for endpoint: \" + packet.getClass());",
+      "rule": "Thrown error descriptor, or null.",
+      "tests": [
+        "test_c08_arc_net_provider_packet_serializer_read_registration",
+        "test_all_c08_arc_net_provider_packet_serializer_read_input_evidence_is_exact",
+        "test_arc_net_provider_packet_serializer_read_state",
+        "test_reference_graph_and_actual_c08_arc_net_provider_packet_serializer_read"
+      ],
+      "runtime_proof": "/root/C08ArcNetProviderPacketSerializerReadProof"
+    },
+    "source_arc_net_provider_packet_serializer_read_state_result.final_position": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_arc_net_provider_packet_serializer_read_state",
+      "godot_symbol": "source_arc_net_provider_packet_serializer_read_state_result.final_position",
+      "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+      "java_method": "ArcNetProvider.PacketSerializer.read(ByteBuffer)",
+      "java_expr": "                    byteBuffer.position(byteBuffer.position() + compressedLength);",
+      "rule": "byteBuffer position after the call, or null when unknown/thrown.",
+      "tests": [
+        "test_c08_arc_net_provider_packet_serializer_read_registration",
+        "test_all_c08_arc_net_provider_packet_serializer_read_input_evidence_is_exact",
+        "test_arc_net_provider_packet_serializer_read_state",
+        "test_reference_graph_and_actual_c08_arc_net_provider_packet_serializer_read"
+      ],
+      "runtime_proof": "/root/C08ArcNetProviderPacketSerializerReadProof"
+    },
+    "source_arc_net_provider_packet_serializer_read_state_result.length": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_arc_net_provider_packet_serializer_read_state",
+      "godot_symbol": "source_arc_net_provider_packet_serializer_read_state_result.length",
+      "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+      "java_method": "ArcNetProvider.PacketSerializer.read(ByteBuffer)",
+      "java_expr": "                int length = byteBuffer.getShort() & 0xffff;",
+      "rule": "Unsigned-masked length, or null before it is read.",
+      "tests": [
+        "test_c08_arc_net_provider_packet_serializer_read_registration",
+        "test_all_c08_arc_net_provider_packet_serializer_read_input_evidence_is_exact",
+        "test_arc_net_provider_packet_serializer_read_state",
+        "test_reference_graph_and_actual_c08_arc_net_provider_packet_serializer_read"
+      ],
+      "runtime_proof": "/root/C08ArcNetProviderPacketSerializerReadProof"
+    },
+    "source_arc_net_provider_packet_serializer_write_state_input.kind": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_arc_net_provider_packet_serializer_write_state",
+      "godot_symbol": "source_arc_net_provider_packet_serializer_write_state_input.kind",
+      "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+      "java_method": "ArcNetProvider.PacketSerializer.write(ByteBuffer,Object)",
+      "java_expr": "            if(o instanceof ByteBuffer raw){",
+      "rule": "Object kind: raw, framework, packet, or other.",
+      "tests": [
+        "test_c08_arc_net_provider_packet_serializer_write_registration",
+        "test_all_c08_arc_net_provider_packet_serializer_write_input_evidence_is_exact",
+        "test_arc_net_provider_packet_serializer_write_state",
+        "test_reference_graph_and_actual_c08_arc_net_provider_packet_serializer_write"
+      ],
+      "runtime_proof": "/root/C08ArcNetProviderPacketSerializerWriteProof"
+    },
+    "source_arc_net_provider_packet_serializer_write_state_input.raw": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_arc_net_provider_packet_serializer_write_state",
+      "godot_symbol": "source_arc_net_provider_packet_serializer_write_state_input.raw",
+      "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+      "java_method": "ArcNetProvider.PacketSerializer.write(ByteBuffer,Object)",
+      "java_expr": "                byteBuffer.put(raw);",
+      "rule": "Raw ByteBuffer descriptor passed through.",
+      "tests": [
+        "test_c08_arc_net_provider_packet_serializer_write_registration",
+        "test_all_c08_arc_net_provider_packet_serializer_write_input_evidence_is_exact",
+        "test_arc_net_provider_packet_serializer_write_state",
+        "test_reference_graph_and_actual_c08_arc_net_provider_packet_serializer_write"
+      ],
+      "runtime_proof": "/root/C08ArcNetProviderPacketSerializerWriteProof"
+    },
+    "source_arc_net_provider_packet_serializer_write_state_input.raw_remaining": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_arc_net_provider_packet_serializer_write_state",
+      "godot_symbol": "source_arc_net_provider_packet_serializer_write_state_input.raw_remaining",
+      "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+      "java_method": "ArcNetProvider.PacketSerializer.write(ByteBuffer,Object)",
+      "java_expr": "                byteBuffer.put(raw);",
+      "rule": "Raw buffer remaining bytes written.",
+      "tests": [
+        "test_c08_arc_net_provider_packet_serializer_write_registration",
+        "test_all_c08_arc_net_provider_packet_serializer_write_input_evidence_is_exact",
+        "test_arc_net_provider_packet_serializer_write_state",
+        "test_reference_graph_and_actual_c08_arc_net_provider_packet_serializer_write"
+      ],
+      "runtime_proof": "/root/C08ArcNetProviderPacketSerializerWriteProof"
+    },
+    "source_arc_net_provider_packet_serializer_write_state_input.msg": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_arc_net_provider_packet_serializer_write_state",
+      "godot_symbol": "source_arc_net_provider_packet_serializer_write_state_input.msg",
+      "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+      "java_method": "ArcNetProvider.PacketSerializer.write(ByteBuffer,Object)",
+      "java_expr": "                writeFramework(byteBuffer, msg);",
+      "rule": "FrameworkMessage descriptor for writeFramework callee.",
+      "tests": [
+        "test_c08_arc_net_provider_packet_serializer_write_registration",
+        "test_all_c08_arc_net_provider_packet_serializer_write_input_evidence_is_exact",
+        "test_arc_net_provider_packet_serializer_write_state",
+        "test_reference_graph_and_actual_c08_arc_net_provider_packet_serializer_write"
+      ],
+      "runtime_proof": "/root/C08ArcNetProviderPacketSerializerWriteProof"
+    },
+    "source_arc_net_provider_packet_serializer_write_state_input.framework_written": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_arc_net_provider_packet_serializer_write_state",
+      "godot_symbol": "source_arc_net_provider_packet_serializer_write_state_input.framework_written",
+      "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+      "java_method": "ArcNetProvider.PacketSerializer.write(ByteBuffer,Object)",
+      "java_expr": "                writeFramework(byteBuffer, msg);",
+      "rule": "Bytes writeFramework callee wrote.",
+      "tests": [
+        "test_c08_arc_net_provider_packet_serializer_write_registration",
+        "test_all_c08_arc_net_provider_packet_serializer_write_input_evidence_is_exact",
+        "test_arc_net_provider_packet_serializer_write_state",
+        "test_reference_graph_and_actual_c08_arc_net_provider_packet_serializer_write"
+      ],
+      "runtime_proof": "/root/C08ArcNetProviderPacketSerializerWriteProof"
+    },
+    "source_arc_net_provider_packet_serializer_write_state_input.pack": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_arc_net_provider_packet_serializer_write_state",
+      "godot_symbol": "source_arc_net_provider_packet_serializer_write_state_input.pack",
+      "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+      "java_method": "ArcNetProvider.PacketSerializer.write(ByteBuffer,Object)",
+      "java_expr": "                pack.write(writes.get());",
+      "rule": "Packet descriptor written into temp buffer.",
+      "tests": [
+        "test_c08_arc_net_provider_packet_serializer_write_registration",
+        "test_all_c08_arc_net_provider_packet_serializer_write_input_evidence_is_exact",
+        "test_arc_net_provider_packet_serializer_write_state",
+        "test_reference_graph_and_actual_c08_arc_net_provider_packet_serializer_write"
+      ],
+      "runtime_proof": "/root/C08ArcNetProviderPacketSerializerWriteProof"
+    },
+    "source_arc_net_provider_packet_serializer_write_state_input.pack_class": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_arc_net_provider_packet_serializer_write_state",
+      "godot_symbol": "source_arc_net_provider_packet_serializer_write_state_input.pack_class",
+      "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+      "java_method": "ArcNetProvider.PacketSerializer.write(ByteBuffer,Object)",
+      "java_expr": "                if(!(o instanceof Packet pack)) throw new RuntimeException(\"All sent objects must extend Packet! Class: \" + o.getClass());",
+      "rule": "o.getClass() for error messages.",
+      "tests": [
+        "test_c08_arc_net_provider_packet_serializer_write_registration",
+        "test_all_c08_arc_net_provider_packet_serializer_write_input_evidence_is_exact",
+        "test_arc_net_provider_packet_serializer_write_state",
+        "test_reference_graph_and_actual_c08_arc_net_provider_packet_serializer_write"
+      ],
+      "runtime_proof": "/root/C08ArcNetProviderPacketSerializerWriteProof"
+    },
+    "source_arc_net_provider_packet_serializer_write_state_input.packet_id": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_arc_net_provider_packet_serializer_write_state",
+      "godot_symbol": "source_arc_net_provider_packet_serializer_write_state_input.packet_id",
+      "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+      "java_method": "ArcNetProvider.PacketSerializer.write(ByteBuffer,Object)",
+      "java_expr": "                byte id = Net.getPacketId(pack);",
+      "rule": "Precomputed Net.getPacketId(pack); -1 when unknown.",
+      "tests": [
+        "test_c08_arc_net_provider_packet_serializer_write_registration",
+        "test_all_c08_arc_net_provider_packet_serializer_write_input_evidence_is_exact",
+        "test_arc_net_provider_packet_serializer_write_state",
+        "test_reference_graph_and_actual_c08_arc_net_provider_packet_serializer_write"
+      ],
+      "runtime_proof": "/root/C08ArcNetProviderPacketSerializerWriteProof"
+    },
+    "source_arc_net_provider_packet_serializer_write_state_input.temp_position": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_arc_net_provider_packet_serializer_write_state",
+      "godot_symbol": "source_arc_net_provider_packet_serializer_write_state_input.temp_position",
+      "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+      "java_method": "ArcNetProvider.PacketSerializer.write(ByteBuffer,Object)",
+      "java_expr": "                short length = (short)temp.position();",
+      "rule": "Temp position after pack.write; cast to short for length.",
+      "tests": [
+        "test_c08_arc_net_provider_packet_serializer_write_registration",
+        "test_all_c08_arc_net_provider_packet_serializer_write_input_evidence_is_exact",
+        "test_arc_net_provider_packet_serializer_write_state",
+        "test_reference_graph_and_actual_c08_arc_net_provider_packet_serializer_write"
+      ],
+      "runtime_proof": "/root/C08ArcNetProviderPacketSerializerWriteProof"
+    },
+    "source_arc_net_provider_packet_serializer_write_state_input.is_stream_chunk": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_arc_net_provider_packet_serializer_write_state",
+      "godot_symbol": "source_arc_net_provider_packet_serializer_write_state_input.is_stream_chunk",
+      "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+      "java_method": "ArcNetProvider.PacketSerializer.write(ByteBuffer,Object)",
+      "java_expr": "                if(length < 36 || pack instanceof StreamChunk){",
+      "rule": "pack instanceof StreamChunk forces direct write.",
+      "tests": [
+        "test_c08_arc_net_provider_packet_serializer_write_registration",
+        "test_all_c08_arc_net_provider_packet_serializer_write_input_evidence_is_exact",
+        "test_arc_net_provider_packet_serializer_write_state",
+        "test_reference_graph_and_actual_c08_arc_net_provider_packet_serializer_write"
+      ],
+      "runtime_proof": "/root/C08ArcNetProviderPacketSerializerWriteProof"
+    },
+    "source_arc_net_provider_packet_serializer_write_state_input.compressed_written": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_arc_net_provider_packet_serializer_write_state",
+      "godot_symbol": "source_arc_net_provider_packet_serializer_write_state_input.compressed_written",
+      "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+      "java_method": "ArcNetProvider.PacketSerializer.write(ByteBuffer,Object)",
+      "java_expr": "                    int written = compressor.compress(temp, 0, temp.position(), byteBuffer, byteBuffer.position(), byteBuffer.remaining());",
+      "rule": "Bytes compressor callee wrote.",
+      "tests": [
+        "test_c08_arc_net_provider_packet_serializer_write_registration",
+        "test_all_c08_arc_net_provider_packet_serializer_write_input_evidence_is_exact",
+        "test_arc_net_provider_packet_serializer_write_state",
+        "test_reference_graph_and_actual_c08_arc_net_provider_packet_serializer_write"
+      ],
+      "runtime_proof": "/root/C08ArcNetProviderPacketSerializerWriteProof"
+    },
+    "source_arc_net_provider_packet_serializer_write_state_input.buffer_position": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_arc_net_provider_packet_serializer_write_state",
+      "godot_symbol": "source_arc_net_provider_packet_serializer_write_state_input.buffer_position",
+      "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+      "java_method": "ArcNetProvider.PacketSerializer.write(ByteBuffer,Object)",
+      "java_expr": "                    byteBuffer.position(byteBuffer.position() + written);",
+      "rule": "byteBuffer position at entry.",
+      "tests": [
+        "test_c08_arc_net_provider_packet_serializer_write_registration",
+        "test_all_c08_arc_net_provider_packet_serializer_write_input_evidence_is_exact",
+        "test_arc_net_provider_packet_serializer_write_state",
+        "test_reference_graph_and_actual_c08_arc_net_provider_packet_serializer_write"
+      ],
+      "runtime_proof": "/root/C08ArcNetProviderPacketSerializerWriteProof"
+    },
+    "source_arc_net_provider_packet_serializer_write_state_input.throw_at": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_arc_net_provider_packet_serializer_write_state",
+      "godot_symbol": "source_arc_net_provider_packet_serializer_write_state_input.throw_at",
+      "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+      "java_method": "ArcNetProvider.PacketSerializer.write(ByteBuffer,Object)",
+      "java_expr": "                    int written = compressor.compress(temp, 0, temp.position(), byteBuffer, byteBuffer.position(), byteBuffer.remaining());",
+      "rule": "Descriptor throw leg index; -1 = no throw.",
+      "tests": [
+        "test_c08_arc_net_provider_packet_serializer_write_registration",
+        "test_all_c08_arc_net_provider_packet_serializer_write_input_evidence_is_exact",
+        "test_arc_net_provider_packet_serializer_write_state",
+        "test_reference_graph_and_actual_c08_arc_net_provider_packet_serializer_write"
+      ],
+      "runtime_proof": "/root/C08ArcNetProviderPacketSerializerWriteProof"
+    },
+    "source_arc_net_provider_packet_serializer_write_state_input.throw_error": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_arc_net_provider_packet_serializer_write_state",
+      "godot_symbol": "source_arc_net_provider_packet_serializer_write_state_input.throw_error",
+      "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+      "java_method": "ArcNetProvider.PacketSerializer.write(ByteBuffer,Object)",
+      "java_expr": "                    int written = compressor.compress(temp, 0, temp.position(), byteBuffer, byteBuffer.position(), byteBuffer.remaining());",
+      "rule": "Error name when throw_at leg throws.",
+      "tests": [
+        "test_c08_arc_net_provider_packet_serializer_write_registration",
+        "test_all_c08_arc_net_provider_packet_serializer_write_input_evidence_is_exact",
+        "test_arc_net_provider_packet_serializer_write_state",
+        "test_reference_graph_and_actual_c08_arc_net_provider_packet_serializer_write"
+      ],
+      "runtime_proof": "/root/C08ArcNetProviderPacketSerializerWriteProof"
+    },
+    "source_arc_net_provider_packet_serializer_write_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_arc_net_provider_packet_serializer_write_state",
+      "godot_symbol": "source_arc_net_provider_packet_serializer_write_state_result.ops",
+      "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+      "java_method": "ArcNetProvider.PacketSerializer.write(ByteBuffer,Object)",
+      "java_expr": "        public void write(ByteBuffer byteBuffer, Object o){",
+      "rule": "Write ops in exact Java order.",
+      "tests": [
+        "test_c08_arc_net_provider_packet_serializer_write_registration",
+        "test_all_c08_arc_net_provider_packet_serializer_write_input_evidence_is_exact",
+        "test_arc_net_provider_packet_serializer_write_state",
+        "test_reference_graph_and_actual_c08_arc_net_provider_packet_serializer_write"
+      ],
+      "runtime_proof": "/root/C08ArcNetProviderPacketSerializerWriteProof"
+    },
+    "source_arc_net_provider_packet_serializer_write_state_result.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_arc_net_provider_packet_serializer_write_state",
+      "godot_symbol": "source_arc_net_provider_packet_serializer_write_state_result.error",
+      "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+      "java_method": "ArcNetProvider.PacketSerializer.write(ByteBuffer,Object)",
+      "java_expr": "                if(!(o instanceof Packet pack)) throw new RuntimeException(\"All sent objects must extend Packet! Class: \" + o.getClass());",
+      "rule": "Thrown error descriptor, or null.",
+      "tests": [
+        "test_c08_arc_net_provider_packet_serializer_write_registration",
+        "test_all_c08_arc_net_provider_packet_serializer_write_input_evidence_is_exact",
+        "test_arc_net_provider_packet_serializer_write_state",
+        "test_reference_graph_and_actual_c08_arc_net_provider_packet_serializer_write"
+      ],
+      "runtime_proof": "/root/C08ArcNetProviderPacketSerializerWriteProof"
+    },
+    "source_arc_net_provider_packet_serializer_write_state_result.final_position": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_arc_net_provider_packet_serializer_write_state",
+      "godot_symbol": "source_arc_net_provider_packet_serializer_write_state_result.final_position",
+      "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+      "java_method": "ArcNetProvider.PacketSerializer.write(ByteBuffer,Object)",
+      "java_expr": "                    byteBuffer.position(byteBuffer.position() + written);",
+      "rule": "byteBuffer position after the call, or null when thrown.",
+      "tests": [
+        "test_c08_arc_net_provider_packet_serializer_write_registration",
+        "test_all_c08_arc_net_provider_packet_serializer_write_input_evidence_is_exact",
+        "test_arc_net_provider_packet_serializer_write_state",
+        "test_reference_graph_and_actual_c08_arc_net_provider_packet_serializer_write"
+      ],
+      "runtime_proof": "/root/C08ArcNetProviderPacketSerializerWriteProof"
+    },
+    "source_arc_net_provider_packet_serializer_write_state_result.length": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_arc_net_provider_packet_serializer_write_state",
+      "godot_symbol": "source_arc_net_provider_packet_serializer_write_state_result.length",
+      "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+      "java_method": "ArcNetProvider.PacketSerializer.write(ByteBuffer,Object)",
+      "java_expr": "                short length = (short)temp.position();",
+      "rule": "Short-wrapped length, or null for raw/framework/other.",
+      "tests": [
+        "test_c08_arc_net_provider_packet_serializer_write_registration",
+        "test_all_c08_arc_net_provider_packet_serializer_write_input_evidence_is_exact",
+        "test_arc_net_provider_packet_serializer_write_state",
+        "test_reference_graph_and_actual_c08_arc_net_provider_packet_serializer_write"
+      ],
+      "runtime_proof": "/root/C08ArcNetProviderPacketSerializerWriteProof"
     }
   },
   "version": 1

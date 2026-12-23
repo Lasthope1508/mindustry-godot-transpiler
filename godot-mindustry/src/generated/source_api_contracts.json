@@ -163086,6 +163086,188 @@
       ],
       "runtime_proof": "/root/C08NetworkIOLoadWorldProof",
       "rule": "Source-backed NetworkIO.loadWorld(InputStream) state."
+    },
+    "SourceNetState.source_arc_net_provider_packet_serializer_read_state": {
+      "status": "active",
+      "source_slice": "N2891",
+      "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+      "source_method": "ArcNetProvider.PacketSerializer.read(ByteBuffer)",
+      "params": [
+        {
+          "name": "buffer_limit",
+          "type": "int",
+          "schema": "source_arc_net_provider_packet_serializer_read_state_input.buffer_limit"
+        },
+        {
+          "name": "buffer_position",
+          "type": "int",
+          "schema": "source_arc_net_provider_packet_serializer_read_state_input.buffer_position"
+        },
+        {
+          "name": "packet_id",
+          "type": "int",
+          "schema": "source_arc_net_provider_packet_serializer_read_state_input.packet_id"
+        },
+        {
+          "name": "framework_result",
+          "type": "Variant",
+          "schema": "source_arc_net_provider_packet_serializer_read_state_input.framework_result"
+        },
+        {
+          "name": "packet",
+          "type": "Variant",
+          "schema": "source_arc_net_provider_packet_serializer_read_state_input.packet"
+        },
+        {
+          "name": "packet_class",
+          "type": "String",
+          "schema": "source_arc_net_provider_packet_serializer_read_state_input.packet_class"
+        },
+        {
+          "name": "allow",
+          "type": "bool",
+          "schema": "source_arc_net_provider_packet_serializer_read_state_input.allow"
+        },
+        {
+          "name": "is_server",
+          "type": "bool",
+          "schema": "source_arc_net_provider_packet_serializer_read_state_input.is_server"
+        },
+        {
+          "name": "length_short",
+          "type": "int",
+          "schema": "source_arc_net_provider_packet_serializer_read_state_input.length_short"
+        },
+        {
+          "name": "compression",
+          "type": "int",
+          "schema": "source_arc_net_provider_packet_serializer_read_state_input.compression"
+        },
+        {
+          "name": "packet_read_position",
+          "type": "int",
+          "schema": "source_arc_net_provider_packet_serializer_read_state_input.packet_read_position"
+        },
+        {
+          "name": "throw_at",
+          "type": "int",
+          "schema": "source_arc_net_provider_packet_serializer_read_state_input.throw_at"
+        },
+        {
+          "name": "throw_error",
+          "type": "String",
+          "schema": "source_arc_net_provider_packet_serializer_read_state_input.throw_error"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "result",
+        "error",
+        "final_position",
+        "length"
+      ],
+      "tests": [
+        "test_c08_arc_net_provider_packet_serializer_read_registration",
+        "test_all_c08_arc_net_provider_packet_serializer_read_input_evidence_is_exact",
+        "test_arc_net_provider_packet_serializer_read_state",
+        "test_reference_graph_and_actual_c08_arc_net_provider_packet_serializer_read"
+      ],
+      "runtime_proof": "/root/C08ArcNetProviderPacketSerializerReadProof",
+      "rule": "Source-backed ArcNetProvider.PacketSerializer.read(ByteBuffer) state."
+    },
+    "SourceNetState.source_arc_net_provider_packet_serializer_write_state": {
+      "status": "active",
+      "source_slice": "N2891",
+      "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+      "source_method": "ArcNetProvider.PacketSerializer.write(ByteBuffer,Object)",
+      "params": [
+        {
+          "name": "kind",
+          "type": "String",
+          "schema": "source_arc_net_provider_packet_serializer_write_state_input.kind"
+        },
+        {
+          "name": "raw",
+          "type": "Variant",
+          "schema": "source_arc_net_provider_packet_serializer_write_state_input.raw"
+        },
+        {
+          "name": "raw_remaining",
+          "type": "int",
+          "schema": "source_arc_net_provider_packet_serializer_write_state_input.raw_remaining"
+        },
+        {
+          "name": "msg",
+          "type": "Variant",
+          "schema": "source_arc_net_provider_packet_serializer_write_state_input.msg"
+        },
+        {
+          "name": "framework_written",
+          "type": "int",
+          "schema": "source_arc_net_provider_packet_serializer_write_state_input.framework_written"
+        },
+        {
+          "name": "pack",
+          "type": "Variant",
+          "schema": "source_arc_net_provider_packet_serializer_write_state_input.pack"
+        },
+        {
+          "name": "pack_class",
+          "type": "String",
+          "schema": "source_arc_net_provider_packet_serializer_write_state_input.pack_class"
+        },
+        {
+          "name": "packet_id",
+          "type": "int",
+          "schema": "source_arc_net_provider_packet_serializer_write_state_input.packet_id"
+        },
+        {
+          "name": "temp_position",
+          "type": "int",
+          "schema": "source_arc_net_provider_packet_serializer_write_state_input.temp_position"
+        },
+        {
+          "name": "is_stream_chunk",
+          "type": "bool",
+          "schema": "source_arc_net_provider_packet_serializer_write_state_input.is_stream_chunk"
+        },
+        {
+          "name": "compressed_written",
+          "type": "int",
+          "schema": "source_arc_net_provider_packet_serializer_write_state_input.compressed_written"
+        },
+        {
+          "name": "buffer_position",
+          "type": "int",
+          "schema": "source_arc_net_provider_packet_serializer_write_state_input.buffer_position"
+        },
+        {
+          "name": "throw_at",
+          "type": "int",
+          "schema": "source_arc_net_provider_packet_serializer_write_state_input.throw_at"
+        },
+        {
+          "name": "throw_error",
+          "type": "String",
+          "schema": "source_arc_net_provider_packet_serializer_write_state_input.throw_error"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "error",
+        "final_position",
+        "length"
+      ],
+      "tests": [
+        "test_c08_arc_net_provider_packet_serializer_write_registration",
+        "test_all_c08_arc_net_provider_packet_serializer_write_input_evidence_is_exact",
+        "test_arc_net_provider_packet_serializer_write_state",
+        "test_reference_graph_and_actual_c08_arc_net_provider_packet_serializer_write"
+      ],
+      "runtime_proof": "/root/C08ArcNetProviderPacketSerializerWriteProof",
+      "rule": "Source-backed ArcNetProvider.PacketSerializer.write(ByteBuffer,Object) state."
     }
   },
   "policy": {
