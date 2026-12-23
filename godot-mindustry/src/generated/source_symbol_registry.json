@@ -377865,6 +377865,982 @@
         "test_reference_graph_and_actual_c08_streamable_incremental_stream_read_single"
       ],
       "runtime_proof": "/root/C08StreamableIncrementalStreamReadSingleProof"
+    },
+    "source_be_control_init_state_input.active": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_init_state",
+      "godot_symbol": "source_be_control_init_state_input.active",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.init()",
+      "java_expr": "        if(active()){",
+      "rule": "active() callee result (N2630): the timer is scheduled only when true; the becopy branch runs regardless.",
+      "tests": [
+        "test_c08_be_control_init_registration",
+        "test_all_c08_be_control_init_input_evidence_is_exact",
+        "test_be_control_init_state",
+        "test_reference_graph_and_actual_c08_be_control_init"
+      ],
+      "runtime_proof": "/root/C08BeControlInitProof"
+    },
+    "source_be_control_init_state_input.client_loaded": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_init_state",
+      "godot_symbol": "source_be_control_init_state_input.client_loaded",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.init()",
+      "java_expr": "if((Vars.clientLoaded || headless) && checkUpdates && !mobile)",
+      "rule": "Vars.clientLoaded read at callback fire time, not schedule time.",
+      "tests": [
+        "test_c08_be_control_init_registration",
+        "test_all_c08_be_control_init_input_evidence_is_exact",
+        "test_be_control_init_state",
+        "test_reference_graph_and_actual_c08_be_control_init"
+      ],
+      "runtime_proof": "/root/C08BeControlInitProof"
+    },
+    "source_be_control_init_state_input.headless": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_init_state",
+      "godot_symbol": "source_be_control_init_state_input.headless",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.init()",
+      "java_expr": "if((Vars.clientLoaded || headless) && checkUpdates && !mobile)",
+      "rule": "Headless flag read at fire time; clientLoaded or headless satisfies the first leg.",
+      "tests": [
+        "test_c08_be_control_init_registration",
+        "test_all_c08_be_control_init_input_evidence_is_exact",
+        "test_be_control_init_state",
+        "test_reference_graph_and_actual_c08_be_control_init"
+      ],
+      "runtime_proof": "/root/C08BeControlInitProof"
+    },
+    "source_be_control_init_state_input.check_updates": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_init_state",
+      "godot_symbol": "source_be_control_init_state_input.check_updates",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.init()",
+      "java_expr": "if((Vars.clientLoaded || headless) && checkUpdates && !mobile)",
+      "rule": "checkUpdates field at fire time (showUpdateDialog clears it); false suppresses the check.",
+      "tests": [
+        "test_c08_be_control_init_registration",
+        "test_all_c08_be_control_init_input_evidence_is_exact",
+        "test_be_control_init_state",
+        "test_reference_graph_and_actual_c08_be_control_init"
+      ],
+      "runtime_proof": "/root/C08BeControlInitProof"
+    },
+    "source_be_control_init_state_input.mobile": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_init_state",
+      "godot_symbol": "source_be_control_init_state_input.mobile",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.init()",
+      "java_expr": "if((Vars.clientLoaded || headless) && checkUpdates && !mobile)",
+      "rule": "Mobile flag at fire time; mobile suppresses the check even when loaded.",
+      "tests": [
+        "test_c08_be_control_init_registration",
+        "test_all_c08_be_control_init_input_evidence_is_exact",
+        "test_be_control_init_state",
+        "test_reference_graph_and_actual_c08_be_control_init"
+      ],
+      "runtime_proof": "/root/C08BeControlInitProof"
+    },
+    "source_be_control_init_state_input.has_becopy": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_init_state",
+      "godot_symbol": "source_be_control_init_state_input.has_becopy",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.init()",
+      "java_expr": "        if(OS.hasProp(\"becopy\")){",
+      "rule": "Whether the becopy system property is set; independent of active().",
+      "tests": [
+        "test_c08_be_control_init_registration",
+        "test_all_c08_be_control_init_input_evidence_is_exact",
+        "test_be_control_init_state",
+        "test_reference_graph_and_actual_c08_be_control_init"
+      ],
+      "runtime_proof": "/root/C08BeControlInitProof"
+    },
+    "source_be_control_init_state_input.becopy_dest": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_init_state",
+      "godot_symbol": "source_be_control_init_state_input.becopy_dest",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.init()",
+      "java_expr": "Fi dest = Fi.get(OS.prop(\"becopy\"));",
+      "rule": "becopy property path resolved as the copy destination Fi.",
+      "tests": [
+        "test_c08_be_control_init_registration",
+        "test_all_c08_be_control_init_input_evidence_is_exact",
+        "test_be_control_init_state",
+        "test_reference_graph_and_actual_c08_be_control_init"
+      ],
+      "runtime_proof": "/root/C08BeControlInitProof"
+    },
+    "source_be_control_init_state_input.dest_is_directory": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_init_state",
+      "godot_symbol": "source_be_control_init_state_input.dest_is_directory",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.init()",
+      "java_expr": "                self.copyTo(dest);",
+      "rule": "Whether dest is a directory: Fi.copyTo then targets dest.child(self name) instead of dest itself.",
+      "tests": [
+        "test_c08_be_control_init_registration",
+        "test_all_c08_be_control_init_input_evidence_is_exact",
+        "test_be_control_init_state",
+        "test_reference_graph_and_actual_c08_be_control_init"
+      ],
+      "runtime_proof": "/root/C08BeControlInitProof"
+    },
+    "source_be_control_init_state_input.self_path": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_init_state",
+      "godot_symbol": "source_be_control_init_state_input.self_path",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.init()",
+      "java_expr": "Fi self = Fi.get(BeControl.class.getProtectionDomain().getCodeSource().getLocation().toURI().getPath());",
+      "rule": "Code-source path of the running jar, resolved as the self Fi; excluded from deletion by path equality.",
+      "tests": [
+        "test_c08_be_control_init_registration",
+        "test_all_c08_be_control_init_input_evidence_is_exact",
+        "test_be_control_init_state",
+        "test_reference_graph_and_actual_c08_be_control_init"
+      ],
+      "runtime_proof": "/root/C08BeControlInitProof"
+    },
+    "source_be_control_init_state_input.parent_files": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_init_state",
+      "godot_symbol": "source_be_control_init_state_input.parent_files",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.init()",
+      "java_expr": "self.parent().findAll(f -> !f.equals(self))",
+      "rule": "Recursive findAll universe under self.parent() in walk order; the filter drops entries equal to self.",
+      "tests": [
+        "test_c08_be_control_init_registration",
+        "test_all_c08_be_control_init_input_evidence_is_exact",
+        "test_be_control_init_state",
+        "test_reference_graph_and_actual_c08_be_control_init"
+      ],
+      "runtime_proof": "/root/C08BeControlInitProof"
+    },
+    "source_be_control_init_state_input.becopy_setup_stage": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_init_state",
+      "godot_symbol": "source_be_control_init_state_input.becopy_setup_stage",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.init()",
+      "java_expr": "            try{",
+      "rule": "Stage of a setup throw before the delete loop: dest, self or find_all; empty when setup succeeds.",
+      "tests": [
+        "test_c08_be_control_init_registration",
+        "test_all_c08_be_control_init_input_evidence_is_exact",
+        "test_be_control_init_state",
+        "test_reference_graph_and_actual_c08_be_control_init"
+      ],
+      "runtime_proof": "/root/C08BeControlInitProof"
+    },
+    "source_be_control_init_state_input.becopy_setup_error": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_init_state",
+      "godot_symbol": "source_be_control_init_state_input.becopy_setup_error",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.init()",
+      "java_expr": "            }catch(Throwable e){",
+      "rule": "Throwable name thrown during dest/self resolution or findAll, or null; swallowed after printStackTrace with zero deletions.",
+      "tests": [
+        "test_c08_be_control_init_registration",
+        "test_all_c08_be_control_init_input_evidence_is_exact",
+        "test_be_control_init_state",
+        "test_reference_graph_and_actual_c08_be_control_init"
+      ],
+      "runtime_proof": "/root/C08BeControlInitProof"
+    },
+    "source_be_control_init_state_input.delete_throw_index": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_init_state",
+      "godot_symbol": "source_be_control_init_state_input.delete_throw_index",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.init()",
+      "java_expr": "for(Fi file : self.parent().findAll(f -> !f.equals(self))) file.delete();",
+      "rule": "Index into the filtered delete list where file.delete() throws; -1 for no throw. Earlier deletions stay, copy never runs.",
+      "tests": [
+        "test_c08_be_control_init_registration",
+        "test_all_c08_be_control_init_input_evidence_is_exact",
+        "test_be_control_init_state",
+        "test_reference_graph_and_actual_c08_be_control_init"
+      ],
+      "runtime_proof": "/root/C08BeControlInitProof"
+    },
+    "source_be_control_init_state_input.delete_throw_error": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_init_state",
+      "godot_symbol": "source_be_control_init_state_input.delete_throw_error",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.init()",
+      "java_expr": "            }catch(Throwable e){",
+      "rule": "Throwable name from the throwing delete, or null; swallowed after printStackTrace.",
+      "tests": [
+        "test_c08_be_control_init_registration",
+        "test_all_c08_be_control_init_input_evidence_is_exact",
+        "test_be_control_init_state",
+        "test_reference_graph_and_actual_c08_be_control_init"
+      ],
+      "runtime_proof": "/root/C08BeControlInitProof"
+    },
+    "source_be_control_init_state_input.delete_false_indexes": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_init_state",
+      "godot_symbol": "source_be_control_init_state_input.delete_false_indexes",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.init()",
+      "java_expr": "file.delete();",
+      "rule": "Filtered-list indexes where delete() returns false; the boolean is ignored and the copy still runs.",
+      "tests": [
+        "test_c08_be_control_init_registration",
+        "test_all_c08_be_control_init_input_evidence_is_exact",
+        "test_be_control_init_state",
+        "test_reference_graph_and_actual_c08_be_control_init"
+      ],
+      "runtime_proof": "/root/C08BeControlInitProof"
+    },
+    "source_be_control_init_state_input.copy_error": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_init_state",
+      "godot_symbol": "source_be_control_init_state_input.copy_error",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.init()",
+      "java_expr": "                self.copyTo(dest);",
+      "rule": "Throwable name from self.copyTo(dest), or null; swallowed after printStackTrace, deletions already done.",
+      "tests": [
+        "test_c08_be_control_init_registration",
+        "test_all_c08_be_control_init_input_evidence_is_exact",
+        "test_be_control_init_state",
+        "test_reference_graph_and_actual_c08_be_control_init"
+      ],
+      "runtime_proof": "/root/C08BeControlInitProof"
+    },
+    "source_be_control_init_state_result.timer_scheduled": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_init_state",
+      "godot_symbol": "source_be_control_init_state_result.timer_scheduled",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.init()",
+      "java_expr": "            Timer.schedule(() -> {",
+      "rule": "True only when active: Timer.schedule is registered; becopy does not depend on it.",
+      "tests": [
+        "test_c08_be_control_init_registration",
+        "test_all_c08_be_control_init_input_evidence_is_exact",
+        "test_be_control_init_state",
+        "test_reference_graph_and_actual_c08_be_control_init"
+      ],
+      "runtime_proof": "/root/C08BeControlInitProof"
+    },
+    "source_be_control_init_state_result.timer_delay": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_init_state",
+      "godot_symbol": "source_be_control_init_state_result.timer_delay",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.init()",
+      "java_expr": "            }, updateInterval, updateInterval);",
+      "rule": "Schedule delay, the updateInterval constant 60, or null when not scheduled.",
+      "tests": [
+        "test_c08_be_control_init_registration",
+        "test_all_c08_be_control_init_input_evidence_is_exact",
+        "test_be_control_init_state",
+        "test_reference_graph_and_actual_c08_be_control_init"
+      ],
+      "runtime_proof": "/root/C08BeControlInitProof"
+    },
+    "source_be_control_init_state_result.timer_interval": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_init_state",
+      "godot_symbol": "source_be_control_init_state_result.timer_interval",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.init()",
+      "java_expr": "            }, updateInterval, updateInterval);",
+      "rule": "Repeat interval, the same updateInterval constant 60, or null when not scheduled.",
+      "tests": [
+        "test_c08_be_control_init_registration",
+        "test_all_c08_be_control_init_input_evidence_is_exact",
+        "test_be_control_init_state",
+        "test_reference_graph_and_actual_c08_be_control_init"
+      ],
+      "runtime_proof": "/root/C08BeControlInitProof"
+    },
+    "source_be_control_init_state_result.fire_condition_met": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_init_state",
+      "godot_symbol": "source_be_control_init_state_result.fire_condition_met",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.init()",
+      "java_expr": "                if((Vars.clientLoaded || headless) && checkUpdates && !mobile){",
+      "rule": "Fire-time condition (clientLoaded || headless) && checkUpdates && !mobile, or null when no timer was scheduled.",
+      "tests": [
+        "test_c08_be_control_init_registration",
+        "test_all_c08_be_control_init_input_evidence_is_exact",
+        "test_be_control_init_state",
+        "test_reference_graph_and_actual_c08_be_control_init"
+      ],
+      "runtime_proof": "/root/C08BeControlInitProof"
+    },
+    "source_be_control_init_state_result.fire_check_update_called": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_init_state",
+      "godot_symbol": "source_be_control_init_state_result.fire_check_update_called",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.init()",
+      "java_expr": "                    checkUpdate(t -> {});",
+      "rule": "Whether a timer fire with the given fire-time inputs calls checkUpdate.",
+      "tests": [
+        "test_c08_be_control_init_registration",
+        "test_all_c08_be_control_init_input_evidence_is_exact",
+        "test_be_control_init_state",
+        "test_reference_graph_and_actual_c08_be_control_init"
+      ],
+      "runtime_proof": "/root/C08BeControlInitProof"
+    },
+    "source_be_control_init_state_result.fire_done_callback": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_init_state",
+      "godot_symbol": "source_be_control_init_state_result.fire_done_callback",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.init()",
+      "java_expr": "                    checkUpdate(t -> {});",
+      "rule": "The done callback passed to checkUpdate: the no-op lambda t -> {} ignoring the result, or null when not called.",
+      "tests": [
+        "test_c08_be_control_init_registration",
+        "test_all_c08_be_control_init_input_evidence_is_exact",
+        "test_be_control_init_state",
+        "test_reference_graph_and_actual_c08_be_control_init"
+      ],
+      "runtime_proof": "/root/C08BeControlInitProof"
+    },
+    "source_be_control_init_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_init_state",
+      "godot_symbol": "source_be_control_init_state_result.ops",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.init()",
+      "java_expr": "            Timer.schedule(() -> {",
+      "rule": "Ordered synchronous ops: timer_schedule, delete per file, copy_to, becopy_setup_throw/print_stack_trace markers. The async fire is reported via fire_* fields.",
+      "tests": [
+        "test_c08_be_control_init_registration",
+        "test_all_c08_be_control_init_input_evidence_is_exact",
+        "test_be_control_init_state",
+        "test_reference_graph_and_actual_c08_be_control_init"
+      ],
+      "runtime_proof": "/root/C08BeControlInitProof"
+    },
+    "source_be_control_init_state_result.delete_attempted": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_init_state",
+      "godot_symbol": "source_be_control_init_state_result.delete_attempted",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.init()",
+      "java_expr": "for(Fi file : self.parent().findAll(f -> !f.equals(self))) file.delete();",
+      "rule": "Files delete() was attempted on, in findAll order, up to and including a throwing delete.",
+      "tests": [
+        "test_c08_be_control_init_registration",
+        "test_all_c08_be_control_init_input_evidence_is_exact",
+        "test_be_control_init_state",
+        "test_reference_graph_and_actual_c08_be_control_init"
+      ],
+      "runtime_proof": "/root/C08BeControlInitProof"
+    },
+    "source_be_control_init_state_result.deleted_files": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_init_state",
+      "godot_symbol": "source_be_control_init_state_result.deleted_files",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.init()",
+      "java_expr": "file.delete();",
+      "rule": "Files actually deleted: attempted minus false returns and the throwing entry.",
+      "tests": [
+        "test_c08_be_control_init_registration",
+        "test_all_c08_be_control_init_input_evidence_is_exact",
+        "test_be_control_init_state",
+        "test_reference_graph_and_actual_c08_be_control_init"
+      ],
+      "runtime_proof": "/root/C08BeControlInitProof"
+    },
+    "source_be_control_init_state_result.remaining_files": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_init_state",
+      "godot_symbol": "source_be_control_init_state_result.remaining_files",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.init()",
+      "java_expr": "self.parent().findAll(f -> !f.equals(self))",
+      "rule": "Parent files left after init: parent_files minus deleted_files, order preserved, self always remains.",
+      "tests": [
+        "test_c08_be_control_init_registration",
+        "test_all_c08_be_control_init_input_evidence_is_exact",
+        "test_be_control_init_state",
+        "test_reference_graph_and_actual_c08_be_control_init"
+      ],
+      "runtime_proof": "/root/C08BeControlInitProof"
+    },
+    "source_be_control_init_state_result.copy_attempted": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_init_state",
+      "godot_symbol": "source_be_control_init_state_result.copy_attempted",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.init()",
+      "java_expr": "                self.copyTo(dest);",
+      "rule": "Whether self.copyTo(dest) was reached: becopy set, setup ok, no delete throw.",
+      "tests": [
+        "test_c08_be_control_init_registration",
+        "test_all_c08_be_control_init_input_evidence_is_exact",
+        "test_be_control_init_state",
+        "test_reference_graph_and_actual_c08_be_control_init"
+      ],
+      "runtime_proof": "/root/C08BeControlInitProof"
+    },
+    "source_be_control_init_state_result.copy_target": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_init_state",
+      "godot_symbol": "source_be_control_init_state_result.copy_target",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.init()",
+      "java_expr": "                self.copyTo(dest);",
+      "rule": "Effective copy destination: dest, or dest/self-name when dest is a directory; null when copy not attempted.",
+      "tests": [
+        "test_c08_be_control_init_registration",
+        "test_all_c08_be_control_init_input_evidence_is_exact",
+        "test_be_control_init_state",
+        "test_reference_graph_and_actual_c08_be_control_init"
+      ],
+      "runtime_proof": "/root/C08BeControlInitProof"
+    },
+    "source_be_control_init_state_result.copy_done": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_init_state",
+      "godot_symbol": "source_be_control_init_state_result.copy_done",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.init()",
+      "java_expr": "                self.copyTo(dest);",
+      "rule": "Whether copyTo completed without throwing.",
+      "tests": [
+        "test_c08_be_control_init_registration",
+        "test_all_c08_be_control_init_input_evidence_is_exact",
+        "test_be_control_init_state",
+        "test_reference_graph_and_actual_c08_be_control_init"
+      ],
+      "runtime_proof": "/root/C08BeControlInitProof"
+    },
+    "source_be_control_init_state_result.swallowed_error": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_init_state",
+      "godot_symbol": "source_be_control_init_state_result.swallowed_error",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.init()",
+      "java_expr": "            }catch(Throwable e){",
+      "rule": "Caught Throwable name from setup, delete or copy, or null; init never rethrows it.",
+      "tests": [
+        "test_c08_be_control_init_registration",
+        "test_all_c08_be_control_init_input_evidence_is_exact",
+        "test_be_control_init_state",
+        "test_reference_graph_and_actual_c08_be_control_init"
+      ],
+      "runtime_proof": "/root/C08BeControlInitProof"
+    },
+    "source_be_control_init_state_result.print_stack_trace": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_init_state",
+      "godot_symbol": "source_be_control_init_state_result.print_stack_trace",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.init()",
+      "java_expr": "                e.printStackTrace();",
+      "rule": "Whether the catch printed the stack trace: exactly when a Throwable was swallowed.",
+      "tests": [
+        "test_c08_be_control_init_registration",
+        "test_all_c08_be_control_init_input_evidence_is_exact",
+        "test_be_control_init_state",
+        "test_reference_graph_and_actual_c08_be_control_init"
+      ],
+      "runtime_proof": "/root/C08BeControlInitProof"
+    },
+    "source_be_control_check_update_state_input.outcome": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_check_update_state",
+      "godot_symbol": "source_be_control_check_update_state_input.outcome",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.checkUpdate(Boolc)",
+      "java_expr": "        .submit(res -> {",
+      "rule": "Which Http callback fires: error or submit. Registration of both callbacks always happens.",
+      "tests": [
+        "test_c08_be_control_check_update_registration",
+        "test_all_c08_be_control_check_update_input_evidence_is_exact",
+        "test_be_control_check_update_state",
+        "test_reference_graph_and_actual_c08_be_control_check_update"
+      ],
+      "runtime_proof": "/root/C08BeControlCheckUpdateProof"
+    },
+    "source_be_control_check_update_state_input.http_error": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_check_update_state",
+      "godot_symbol": "source_be_control_check_update_state_input.http_error",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.checkUpdate(Boolc)",
+      "java_expr": "        .error(e -> {",
+      "rule": "Throwable delivered to the error callback; deliberately not logged, only done(false) runs.",
+      "tests": [
+        "test_c08_be_control_check_update_registration",
+        "test_all_c08_be_control_check_update_input_evidence_is_exact",
+        "test_be_control_check_update_state",
+        "test_reference_graph_and_actual_c08_be_control_check_update"
+      ],
+      "runtime_proof": "/root/C08BeControlCheckUpdateProof"
+    },
+    "source_be_control_check_update_state_input.result_text": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_check_update_state",
+      "godot_symbol": "source_be_control_check_update_state_input.result_text",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.checkUpdate(Boolc)",
+      "java_expr": "Jval.read(res.getResultAsString())",
+      "rule": "Response body string handed to Jval.read in the submit leg.",
+      "tests": [
+        "test_c08_be_control_check_update_registration",
+        "test_all_c08_be_control_check_update_input_evidence_is_exact",
+        "test_be_control_check_update_state",
+        "test_reference_graph_and_actual_c08_be_control_check_update"
+      ],
+      "runtime_proof": "/root/C08BeControlCheckUpdateProof"
+    },
+    "source_be_control_check_update_state_input.parse_error": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_check_update_state",
+      "godot_symbol": "source_be_control_check_update_state_input.parse_error",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.checkUpdate(Boolc)",
+      "java_expr": "            Jval val = Jval.read(res.getResultAsString());",
+      "rule": "Throwable name from Jval.read on malformed JSON, or null; throws inside submit, done never called.",
+      "tests": [
+        "test_c08_be_control_check_update_registration",
+        "test_all_c08_be_control_check_update_input_evidence_is_exact",
+        "test_be_control_check_update_state",
+        "test_reference_graph_and_actual_c08_be_control_check_update"
+      ],
+      "runtime_proof": "/root/C08BeControlCheckUpdateProof"
+    },
+    "source_be_control_check_update_state_input.val_is_object": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_check_update_state",
+      "godot_symbol": "source_be_control_check_update_state_input.val_is_object",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.checkUpdate(Boolc)",
+      "java_expr": "val.getString(\"tag_name\", \"0\")",
+      "rule": "Whether the parsed Jval is an object; getString on a non-object throws UnsupportedOperationException via asObject.",
+      "tests": [
+        "test_c08_be_control_check_update_registration",
+        "test_all_c08_be_control_check_update_input_evidence_is_exact",
+        "test_be_control_check_update_state",
+        "test_reference_graph_and_actual_c08_be_control_check_update"
+      ],
+      "runtime_proof": "/root/C08BeControlCheckUpdateProof"
+    },
+    "source_be_control_check_update_state_input.tag_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_check_update_state",
+      "godot_symbol": "source_be_control_check_update_state_input.tag_name",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.checkUpdate(Boolc)",
+      "java_expr": "val.getString(\"tag_name\", \"0\")",
+      "rule": "tag_name Jval value: null (absent/JSON null) defaults to \"0\", String/number stringify, bool/array/object throw UnsupportedOperationException.",
+      "tests": [
+        "test_c08_be_control_check_update_registration",
+        "test_all_c08_be_control_check_update_input_evidence_is_exact",
+        "test_be_control_check_update_state",
+        "test_reference_graph_and_actual_c08_be_control_check_update"
+      ],
+      "runtime_proof": "/root/C08BeControlCheckUpdateProof"
+    },
+    "source_be_control_check_update_state_input.version_build": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_check_update_state",
+      "godot_symbol": "source_be_control_check_update_state_input.version_build",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.checkUpdate(Boolc)",
+      "java_expr": "if(newBuild > Version.build)",
+      "rule": "Version.build compared strictly: only newBuild greater than it resolves an asset.",
+      "tests": [
+        "test_c08_be_control_check_update_registration",
+        "test_all_c08_be_control_check_update_input_evidence_is_exact",
+        "test_be_control_check_update_state",
+        "test_reference_graph_and_actual_c08_be_control_check_update"
+      ],
+      "runtime_proof": "/root/C08BeControlCheckUpdateProof"
+    },
+    "source_be_control_check_update_state_input.headless": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_check_update_state",
+      "godot_symbol": "source_be_control_check_update_state_input.headless",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.checkUpdate(Boolc)",
+      "java_expr": "headless ? \"Mindustry-BE-Server\" : \"Mindustry-BE-Desktop\"",
+      "rule": "Selects the asset name prefix: Mindustry-BE-Server headless, Mindustry-BE-Desktop otherwise.",
+      "tests": [
+        "test_c08_be_control_check_update_registration",
+        "test_all_c08_be_control_check_update_input_evidence_is_exact",
+        "test_be_control_check_update_state",
+        "test_reference_graph_and_actual_c08_be_control_check_update"
+      ],
+      "runtime_proof": "/root/C08BeControlCheckUpdateProof"
+    },
+    "source_be_control_check_update_state_input.assets": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_check_update_state",
+      "godot_symbol": "source_be_control_check_update_state_input.assets",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.checkUpdate(Boolc)",
+      "java_expr": "val.get(\"assets\").asArray()",
+      "rule": "assets Jval: null (missing key) NullPointerExceptions at asArray, a non-array throws UnsupportedOperationException, an array is searched in order. Only read on the newer leg.",
+      "tests": [
+        "test_c08_be_control_check_update_registration",
+        "test_all_c08_be_control_check_update_input_evidence_is_exact",
+        "test_be_control_check_update_state",
+        "test_reference_graph_and_actual_c08_be_control_check_update"
+      ],
+      "runtime_proof": "/root/C08BeControlCheckUpdateProof"
+    },
+    "source_be_control_check_update_state_input.update_available": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_check_update_state",
+      "godot_symbol": "source_be_control_check_update_state_input.update_available",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.checkUpdate(Boolc)",
+      "java_expr": "                updateAvailable = true;",
+      "rule": "Prior updateAvailable field; stale true survives error, throw-before-assign and not-newer legs.",
+      "tests": [
+        "test_c08_be_control_check_update_registration",
+        "test_all_c08_be_control_check_update_input_evidence_is_exact",
+        "test_be_control_check_update_state",
+        "test_reference_graph_and_actual_c08_be_control_check_update"
+      ],
+      "runtime_proof": "/root/C08BeControlCheckUpdateProof"
+    },
+    "source_be_control_check_update_state_input.update_build": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_check_update_state",
+      "godot_symbol": "source_be_control_check_update_state_input.update_build",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.checkUpdate(Boolc)",
+      "java_expr": "                updateBuild = newBuild;",
+      "rule": "Prior updateBuild field; overwritten only on the newer leg after the asset resolves.",
+      "tests": [
+        "test_c08_be_control_check_update_registration",
+        "test_all_c08_be_control_check_update_input_evidence_is_exact",
+        "test_be_control_check_update_state",
+        "test_reference_graph_and_actual_c08_be_control_check_update"
+      ],
+      "runtime_proof": "/root/C08BeControlCheckUpdateProof"
+    },
+    "source_be_control_check_update_state_input.update_url": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_check_update_state",
+      "godot_symbol": "source_be_control_check_update_state_input.update_url",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.checkUpdate(Boolc)",
+      "java_expr": "                updateUrl = url;",
+      "rule": "Prior updateUrl field; overwritten only on the newer leg after the asset resolves.",
+      "tests": [
+        "test_c08_be_control_check_update_registration",
+        "test_all_c08_be_control_check_update_input_evidence_is_exact",
+        "test_be_control_check_update_state",
+        "test_reference_graph_and_actual_c08_be_control_check_update"
+      ],
+      "runtime_proof": "/root/C08BeControlCheckUpdateProof"
+    },
+    "source_be_control_check_update_state_input.show_dialog_error": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_check_update_state",
+      "godot_symbol": "source_be_control_check_update_state_input.show_dialog_error",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.checkUpdate(Boolc)",
+      "java_expr": "                    showUpdateDialog();",
+      "rule": "Throwable name from showUpdateDialog() inside the post, or null; fields are already assigned and done(true) never runs.",
+      "tests": [
+        "test_c08_be_control_check_update_registration",
+        "test_all_c08_be_control_check_update_input_evidence_is_exact",
+        "test_be_control_check_update_state",
+        "test_reference_graph_and_actual_c08_be_control_check_update"
+      ],
+      "runtime_proof": "/root/C08BeControlCheckUpdateProof"
+    },
+    "source_be_control_check_update_state_input.done_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_check_update_state",
+      "godot_symbol": "source_be_control_check_update_state_input.done_present",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.checkUpdate(Boolc)",
+      "java_expr": "                    done.get(true);",
+      "rule": "Whether the Boolc done callback is non-null; null NullPointerExceptions at whichever done.get leg runs.",
+      "tests": [
+        "test_c08_be_control_check_update_registration",
+        "test_all_c08_be_control_check_update_input_evidence_is_exact",
+        "test_be_control_check_update_state",
+        "test_reference_graph_and_actual_c08_be_control_check_update"
+      ],
+      "runtime_proof": "/root/C08BeControlCheckUpdateProof"
+    },
+    "source_be_control_check_update_state_input.done_throw_error": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_check_update_state",
+      "godot_symbol": "source_be_control_check_update_state_input.done_throw_error",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.checkUpdate(Boolc)",
+      "java_expr": "done.get(false);",
+      "rule": "Throwable name thrown by the done callback itself, or null; propagates out of the error callback or the post.",
+      "tests": [
+        "test_c08_be_control_check_update_registration",
+        "test_all_c08_be_control_check_update_input_evidence_is_exact",
+        "test_be_control_check_update_state",
+        "test_reference_graph_and_actual_c08_be_control_check_update"
+      ],
+      "runtime_proof": "/root/C08BeControlCheckUpdateProof"
+    },
+    "source_be_control_check_update_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_check_update_state",
+      "godot_symbol": "source_be_control_check_update_state_result.ops",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.checkUpdate(Boolc)",
+      "java_expr": "        Http.get(\"https://api.github.com/repos/Anuken/MindustryBuilds/releases/latest\")",
+      "rule": "Ordered ops: http_get, then error leg done false with no log/post markers, or submit leg jval_read, core_app_post, show_update_dialog, done.",
+      "tests": [
+        "test_c08_be_control_check_update_registration",
+        "test_all_c08_be_control_check_update_input_evidence_is_exact",
+        "test_be_control_check_update_state",
+        "test_reference_graph_and_actual_c08_be_control_check_update"
+      ],
+      "runtime_proof": "/root/C08BeControlCheckUpdateProof"
+    },
+    "source_be_control_check_update_state_result.done_called": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_check_update_state",
+      "godot_symbol": "source_be_control_check_update_state_result.done_called",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.checkUpdate(Boolc)",
+      "java_expr": "done.get(false);",
+      "rule": "Whether the done callback was actually invoked (false on submit throws, dialog throw, or null done).",
+      "tests": [
+        "test_c08_be_control_check_update_registration",
+        "test_all_c08_be_control_check_update_input_evidence_is_exact",
+        "test_be_control_check_update_state",
+        "test_reference_graph_and_actual_c08_be_control_check_update"
+      ],
+      "runtime_proof": "/root/C08BeControlCheckUpdateProof"
+    },
+    "source_be_control_check_update_state_result.done_value": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_check_update_state",
+      "godot_symbol": "source_be_control_check_update_state_result.done_value",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.checkUpdate(Boolc)",
+      "java_expr": "                    done.get(true);",
+      "rule": "Value passed to done: true only on the newer leg after the dialog, false on error/not-newer legs, null when never called.",
+      "tests": [
+        "test_c08_be_control_check_update_registration",
+        "test_all_c08_be_control_check_update_input_evidence_is_exact",
+        "test_be_control_check_update_state",
+        "test_reference_graph_and_actual_c08_be_control_check_update"
+      ],
+      "runtime_proof": "/root/C08BeControlCheckUpdateProof"
+    },
+    "source_be_control_check_update_state_result.done_via": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_check_update_state",
+      "godot_symbol": "source_be_control_check_update_state_result.done_via",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.checkUpdate(Boolc)",
+      "java_expr": "                Core.app.post(() -> done.get(false));",
+      "rule": "How done was reached: error_callback directly, or post via Core.app.post; null when never called.",
+      "tests": [
+        "test_c08_be_control_check_update_registration",
+        "test_all_c08_be_control_check_update_input_evidence_is_exact",
+        "test_be_control_check_update_state",
+        "test_reference_graph_and_actual_c08_be_control_check_update"
+      ],
+      "runtime_proof": "/root/C08BeControlCheckUpdateProof"
+    },
+    "source_be_control_check_update_state_result.post_scheduled": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_check_update_state",
+      "godot_symbol": "source_be_control_check_update_state_result.post_scheduled",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.checkUpdate(Boolc)",
+      "java_expr": "                Core.app.post(() -> {",
+      "rule": "Whether Core.app.post was scheduled: both submit legs that reach it, never the error leg or submit throws.",
+      "tests": [
+        "test_c08_be_control_check_update_registration",
+        "test_all_c08_be_control_check_update_input_evidence_is_exact",
+        "test_be_control_check_update_state",
+        "test_reference_graph_and_actual_c08_be_control_check_update"
+      ],
+      "runtime_proof": "/root/C08BeControlCheckUpdateProof"
+    },
+    "source_be_control_check_update_state_result.show_dialog_called": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_check_update_state",
+      "godot_symbol": "source_be_control_check_update_state_result.show_dialog_called",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.checkUpdate(Boolc)",
+      "java_expr": "                    showUpdateDialog();",
+      "rule": "Whether showUpdateDialog() ran inside the post, before done(true).",
+      "tests": [
+        "test_c08_be_control_check_update_registration",
+        "test_all_c08_be_control_check_update_input_evidence_is_exact",
+        "test_be_control_check_update_state",
+        "test_reference_graph_and_actual_c08_be_control_check_update"
+      ],
+      "runtime_proof": "/root/C08BeControlCheckUpdateProof"
+    },
+    "source_be_control_check_update_state_result.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_check_update_state",
+      "godot_symbol": "source_be_control_check_update_state_result.error",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.checkUpdate(Boolc)",
+      "java_expr": "            Jval val = Jval.read(res.getResultAsString());",
+      "rule": "Thrown Throwable name escaping the callback (parse, shape, asset, dialog or done throw), or null.",
+      "tests": [
+        "test_c08_be_control_check_update_registration",
+        "test_all_c08_be_control_check_update_input_evidence_is_exact",
+        "test_be_control_check_update_state",
+        "test_reference_graph_and_actual_c08_be_control_check_update"
+      ],
+      "runtime_proof": "/root/C08BeControlCheckUpdateProof"
+    },
+    "source_be_control_check_update_state_result.new_build": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_check_update_state",
+      "godot_symbol": "source_be_control_check_update_state_result.new_build",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.checkUpdate(Boolc)",
+      "java_expr": "            int newBuild = Strings.parseInt(val.getString(\"tag_name\", \"0\"));",
+      "rule": "Parsed tag build: Integer.MIN_VALUE for non-numeric/overflow tags (arc parseInt never throws), null when the tag read itself threw.",
+      "tests": [
+        "test_c08_be_control_check_update_registration",
+        "test_all_c08_be_control_check_update_input_evidence_is_exact",
+        "test_be_control_check_update_state",
+        "test_reference_graph_and_actual_c08_be_control_check_update"
+      ],
+      "runtime_proof": "/root/C08BeControlCheckUpdateProof"
+    },
+    "source_be_control_check_update_state_result.tag_string": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_check_update_state",
+      "godot_symbol": "source_be_control_check_update_state_result.tag_string",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.checkUpdate(Boolc)",
+      "java_expr": "val.getString(\"tag_name\", \"0\")",
+      "rule": "Resolved tag_name string after the \"0\" default and number stringification, or null when getString threw.",
+      "tests": [
+        "test_c08_be_control_check_update_registration",
+        "test_all_c08_be_control_check_update_input_evidence_is_exact",
+        "test_be_control_check_update_state",
+        "test_reference_graph_and_actual_c08_be_control_check_update"
+      ],
+      "runtime_proof": "/root/C08BeControlCheckUpdateProof"
+    },
+    "source_be_control_check_update_state_result.asset_prefix": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_check_update_state",
+      "godot_symbol": "source_be_control_check_update_state_result.asset_prefix",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.checkUpdate(Boolc)",
+      "java_expr": "headless ? \"Mindustry-BE-Server\" : \"Mindustry-BE-Desktop\"",
+      "rule": "Asset name prefix evaluated only on the newer leg; null on error/not-newer/early-throw legs.",
+      "tests": [
+        "test_c08_be_control_check_update_registration",
+        "test_all_c08_be_control_check_update_input_evidence_is_exact",
+        "test_be_control_check_update_state",
+        "test_reference_graph_and_actual_c08_be_control_check_update"
+      ],
+      "runtime_proof": "/root/C08BeControlCheckUpdateProof"
+    },
+    "source_be_control_check_update_state_result.matched_asset_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_check_update_state",
+      "godot_symbol": "source_be_control_check_update_state_result.matched_asset_name",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.checkUpdate(Boolc)",
+      "java_expr": "find(v -> v.getString(\"name\", \"\").startsWith(",
+      "rule": "Name of the first asset starting with the prefix, or null when none matched or the leg never searched.",
+      "tests": [
+        "test_c08_be_control_check_update_registration",
+        "test_all_c08_be_control_check_update_input_evidence_is_exact",
+        "test_be_control_check_update_state",
+        "test_reference_graph_and_actual_c08_be_control_check_update"
+      ],
+      "runtime_proof": "/root/C08BeControlCheckUpdateProof"
+    },
+    "source_be_control_check_update_state_result.update_available": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_check_update_state",
+      "godot_symbol": "source_be_control_check_update_state_result.update_available",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.checkUpdate(Boolc)",
+      "java_expr": "                updateAvailable = true;",
+      "rule": "updateAvailable after: true on the newer leg (assigned before the post), prior stale value otherwise.",
+      "tests": [
+        "test_c08_be_control_check_update_registration",
+        "test_all_c08_be_control_check_update_input_evidence_is_exact",
+        "test_be_control_check_update_state",
+        "test_reference_graph_and_actual_c08_be_control_check_update"
+      ],
+      "runtime_proof": "/root/C08BeControlCheckUpdateProof"
+    },
+    "source_be_control_check_update_state_result.update_build": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_check_update_state",
+      "godot_symbol": "source_be_control_check_update_state_result.update_build",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.checkUpdate(Boolc)",
+      "java_expr": "                updateBuild = newBuild;",
+      "rule": "updateBuild after: newBuild on the newer leg, prior stale value otherwise.",
+      "tests": [
+        "test_c08_be_control_check_update_registration",
+        "test_all_c08_be_control_check_update_input_evidence_is_exact",
+        "test_be_control_check_update_state",
+        "test_reference_graph_and_actual_c08_be_control_check_update"
+      ],
+      "runtime_proof": "/root/C08BeControlCheckUpdateProof"
+    },
+    "source_be_control_check_update_state_result.update_url": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_check_update_state",
+      "godot_symbol": "source_be_control_check_update_state_result.update_url",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.checkUpdate(Boolc)",
+      "java_expr": "                updateUrl = url;",
+      "rule": "updateUrl after: matched asset browser_download_url (\"\" default when absent) on the newer leg, prior stale value otherwise.",
+      "tests": [
+        "test_c08_be_control_check_update_registration",
+        "test_all_c08_be_control_check_update_input_evidence_is_exact",
+        "test_be_control_check_update_state",
+        "test_reference_graph_and_actual_c08_be_control_check_update"
+      ],
+      "runtime_proof": "/root/C08BeControlCheckUpdateProof"
+    },
+    "source_be_control_check_update_state_result.http_error": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_be_control_check_update_state",
+      "godot_symbol": "source_be_control_check_update_state_result.http_error",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "java_method": "BeControl.checkUpdate(Boolc)",
+      "java_expr": "        .error(e -> {",
+      "rule": "The http error delivered to the error callback, echoed unlogged; null on the submit leg.",
+      "tests": [
+        "test_c08_be_control_check_update_registration",
+        "test_all_c08_be_control_check_update_input_evidence_is_exact",
+        "test_be_control_check_update_state",
+        "test_reference_graph_and_actual_c08_be_control_check_update"
+      ],
+      "runtime_proof": "/root/C08BeControlCheckUpdateProof"
     }
   },
   "version": 1

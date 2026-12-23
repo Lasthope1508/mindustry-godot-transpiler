@@ -1132,6 +1132,7 @@ nhãn slot — số thật cấp lúc spawn từ allocations.json.
 - [ ] N2906 `C08WorldReloaderBeginProof` + `C08WorldReloaderEndProof` — Linux GREEN 2026-12-23 (8 key each). First commit: f2f8fe56.
 - [ ] N2907 `C08CrashHandlerCreateReportProof` + `C08CrashHandlerLogProof` + `C08CrashHandlerHandleProof` + `C08CrashHandlerWriteExceptionProof` — Linux GREEN 2026-12-24 (8 key each). First commit: 062feb5b.
 - [ ] N2908 `C08StreamableIncrementalStreamReadBytesProof` + `C08StreamableIncrementalStreamReadSingleProof` — Linux GREEN 2026-12-24 (8 key each). First commit: e06f3a5b.
+- [ ] N2909 `C08BeControlInitProof` + `C08BeControlCheckUpdateProof` — Linux GREEN 2026-12-24 (8 key each). First commit: b9c3d76e.
 - [ ] N2898 `C08NetHandleClientReceivedProof` + `C08NetHandleServerReceivedProof` — Linux GREEN 2026-12-23 (8 key each). First commit: fa72769e.
 - [ ] N2897 `C08NetConnectProof` + `C08NetCloseServerProof` + `C08NetDisconnectProof` + `C08NetSendProof` + `C08NetSendExceptProof` — Linux GREEN 2026-12-23 (8 key each). First commit: abc5df94.
 - [ ] N2886 `C08BlocksLoadProof` — Linux GREEN 2026-12-22 (8 key). First commit: c382eaad.

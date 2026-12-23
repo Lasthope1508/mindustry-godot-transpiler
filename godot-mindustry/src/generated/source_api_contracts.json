@@ -165762,6 +165762,229 @@
       ],
       "runtime_proof": "/root/C08StreamableIncrementalStreamReadSingleProof",
       "rule": "Source-backed Streamable.IncrementalStream.read() state."
+    },
+    "SourceNetState.source_be_control_init_state": {
+      "status": "active",
+      "source_slice": "N2909",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "source_method": "BeControl.init()",
+      "params": [
+        {
+          "name": "active",
+          "type": "bool",
+          "schema": "source_be_control_init_state_input.active"
+        },
+        {
+          "name": "client_loaded",
+          "type": "bool",
+          "schema": "source_be_control_init_state_input.client_loaded"
+        },
+        {
+          "name": "headless",
+          "type": "bool",
+          "schema": "source_be_control_init_state_input.headless"
+        },
+        {
+          "name": "check_updates",
+          "type": "bool",
+          "schema": "source_be_control_init_state_input.check_updates"
+        },
+        {
+          "name": "mobile",
+          "type": "bool",
+          "schema": "source_be_control_init_state_input.mobile"
+        },
+        {
+          "name": "has_becopy",
+          "type": "bool",
+          "schema": "source_be_control_init_state_input.has_becopy"
+        },
+        {
+          "name": "becopy_dest",
+          "type": "Variant",
+          "schema": "source_be_control_init_state_input.becopy_dest"
+        },
+        {
+          "name": "dest_is_directory",
+          "type": "bool",
+          "schema": "source_be_control_init_state_input.dest_is_directory"
+        },
+        {
+          "name": "self_path",
+          "type": "Variant",
+          "schema": "source_be_control_init_state_input.self_path"
+        },
+        {
+          "name": "parent_files",
+          "type": "Array",
+          "schema": "source_be_control_init_state_input.parent_files"
+        },
+        {
+          "name": "becopy_setup_stage",
+          "type": "String",
+          "schema": "source_be_control_init_state_input.becopy_setup_stage"
+        },
+        {
+          "name": "becopy_setup_error",
+          "type": "Variant",
+          "schema": "source_be_control_init_state_input.becopy_setup_error"
+        },
+        {
+          "name": "delete_throw_index",
+          "type": "int",
+          "schema": "source_be_control_init_state_input.delete_throw_index"
+        },
+        {
+          "name": "delete_throw_error",
+          "type": "Variant",
+          "schema": "source_be_control_init_state_input.delete_throw_error"
+        },
+        {
+          "name": "delete_false_indexes",
+          "type": "Array",
+          "schema": "source_be_control_init_state_input.delete_false_indexes"
+        },
+        {
+          "name": "copy_error",
+          "type": "Variant",
+          "schema": "source_be_control_init_state_input.copy_error"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "timer_scheduled",
+        "timer_delay",
+        "timer_interval",
+        "fire_condition_met",
+        "fire_check_update_called",
+        "fire_done_callback",
+        "ops",
+        "delete_attempted",
+        "deleted_files",
+        "remaining_files",
+        "copy_attempted",
+        "copy_target",
+        "copy_done",
+        "swallowed_error",
+        "print_stack_trace"
+      ],
+      "tests": [
+        "test_c08_be_control_init_registration",
+        "test_all_c08_be_control_init_input_evidence_is_exact",
+        "test_be_control_init_state",
+        "test_reference_graph_and_actual_c08_be_control_init"
+      ],
+      "runtime_proof": "/root/C08BeControlInitProof",
+      "rule": "Source-backed BeControl.init() state."
+    },
+    "SourceNetState.source_be_control_check_update_state": {
+      "status": "active",
+      "source_slice": "N2909",
+      "java_source": "core/src/mindustry/net/BeControl.java",
+      "source_method": "BeControl.checkUpdate(Boolc)",
+      "params": [
+        {
+          "name": "outcome",
+          "type": "String",
+          "schema": "source_be_control_check_update_state_input.outcome"
+        },
+        {
+          "name": "http_error",
+          "type": "Variant",
+          "schema": "source_be_control_check_update_state_input.http_error"
+        },
+        {
+          "name": "result_text",
+          "type": "String",
+          "schema": "source_be_control_check_update_state_input.result_text"
+        },
+        {
+          "name": "parse_error",
+          "type": "Variant",
+          "schema": "source_be_control_check_update_state_input.parse_error"
+        },
+        {
+          "name": "val_is_object",
+          "type": "bool",
+          "schema": "source_be_control_check_update_state_input.val_is_object"
+        },
+        {
+          "name": "tag_name",
+          "type": "Variant",
+          "schema": "source_be_control_check_update_state_input.tag_name"
+        },
+        {
+          "name": "version_build",
+          "type": "int",
+          "schema": "source_be_control_check_update_state_input.version_build"
+        },
+        {
+          "name": "headless",
+          "type": "bool",
+          "schema": "source_be_control_check_update_state_input.headless"
+        },
+        {
+          "name": "assets",
+          "type": "Variant",
+          "schema": "source_be_control_check_update_state_input.assets"
+        },
+        {
+          "name": "update_available",
+          "type": "bool",
+          "schema": "source_be_control_check_update_state_input.update_available"
+        },
+        {
+          "name": "update_build",
+          "type": "int",
+          "schema": "source_be_control_check_update_state_input.update_build"
+        },
+        {
+          "name": "update_url",
+          "type": "Variant",
+          "schema": "source_be_control_check_update_state_input.update_url"
+        },
+        {
+          "name": "show_dialog_error",
+          "type": "Variant",
+          "schema": "source_be_control_check_update_state_input.show_dialog_error"
+        },
+        {
+          "name": "done_present",
+          "type": "bool",
+          "schema": "source_be_control_check_update_state_input.done_present"
+        },
+        {
+          "name": "done_throw_error",
+          "type": "Variant",
+          "schema": "source_be_control_check_update_state_input.done_throw_error"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "done_called",
+        "done_value",
+        "done_via",
+        "post_scheduled",
+        "show_dialog_called",
+        "error",
+        "new_build",
+        "tag_string",
+        "asset_prefix",
+        "matched_asset_name",
+        "update_available",
+        "update_build",
+        "update_url",
+        "http_error"
+      ],
+      "tests": [
+        "test_c08_be_control_check_update_registration",
+        "test_all_c08_be_control_check_update_input_evidence_is_exact",
+        "test_be_control_check_update_state",
+        "test_reference_graph_and_actual_c08_be_control_check_update"
+      ],
+      "runtime_proof": "/root/C08BeControlCheckUpdateProof",
+      "rule": "Source-backed BeControl.checkUpdate(Boolc) state."
     }
   },
   "policy": {

@@ -807,6 +807,234 @@ static func source_arc_connection_is_connected_state(connected: bool) -> Diction
 static func source_be_control_active_state(version_type: String, steam: bool) -> Dictionary:
 	return {"active": version_type == "bleeding-edge" and not steam}
 
+# BeControl.init() (BeControl.java:41-62, N2909):
+# descriptor frame. The timer is scheduled only
+# when the active() callee result is true, with
+# delay and interval both the 60 second constant;
+# the fire-time inputs are read when the callback
+# fires, not at schedule time, and its done
+# callback ignores the result. The becopy branch
+# is independent of active(): every parent file
+# except self is deleted in findAll order (the
+# delete boolean is ignored), then self is copied
+# to the dest (into dest/name when dest is a
+# directory). Any throw in setup, delete or copy
+# is swallowed with a stack trace print; a delete
+# throw leaves earlier deletions in place and the
+# copy never runs.
+static func source_be_control_init_state(active: bool, client_loaded: bool, headless: bool, check_updates: bool, mobile: bool, has_becopy: bool, becopy_dest: Variant, dest_is_directory: bool, self_path: Variant, parent_files: Array, becopy_setup_stage: String, becopy_setup_error: Variant, delete_throw_index: int, delete_throw_error: Variant, delete_false_indexes: Array, copy_error: Variant) -> Dictionary:
+	var ops: Array = []
+	var timer_scheduled := active
+	var fire_condition_met: Variant = null
+	var fire_check_update_called := false
+	var fire_done_callback: Variant = null
+	if timer_scheduled:
+		ops.append(["timer_schedule", 60, 60])
+		fire_condition_met = (client_loaded or headless) and check_updates and not mobile
+		fire_check_update_called = fire_condition_met
+		if fire_check_update_called:
+			fire_done_callback = "noop"
+	var delete_attempted: Array = []
+	var deleted_files: Array = []
+	var copy_attempted := false
+	var copy_target: Variant = null
+	var copy_done := false
+	var swallowed_error: Variant = null
+	if has_becopy:
+		if becopy_setup_error != null:
+			swallowed_error = becopy_setup_error
+			ops.append(["becopy_setup_throw", becopy_setup_stage, becopy_setup_error])
+		else:
+			var targets: Array = []
+			for file in parent_files:
+				if file != self_path:
+					targets.append(file)
+			var thrown := false
+			for i in range(targets.size()):
+				delete_attempted.append(targets[i])
+				ops.append(["delete", targets[i]])
+				if i == delete_throw_index:
+					swallowed_error = delete_throw_error
+					ops.append(["print_stack_trace", delete_throw_error])
+					thrown = true
+					break
+				if not delete_false_indexes.has(i):
+					deleted_files.append(targets[i])
+			if not thrown:
+				copy_attempted = true
+				copy_target = becopy_dest
+				if dest_is_directory:
+					var self_name := str(self_path).get_slice("/", str(self_path).get_slice_count("/") - 1)
+					copy_target = str(becopy_dest).trim_suffix("/") + "/" + self_name
+				ops.append(["copy_to", self_path, copy_target])
+				if copy_error != null:
+					swallowed_error = copy_error
+					ops.append(["print_stack_trace", copy_error])
+				else:
+					copy_done = true
+	var remaining_files: Array = []
+	for file in parent_files:
+		if not deleted_files.has(file):
+			remaining_files.append(file)
+	return {"timer_scheduled": timer_scheduled, "timer_delay": 60 if timer_scheduled else null, "timer_interval": 60 if timer_scheduled else null, "fire_condition_met": fire_condition_met, "fire_check_update_called": fire_check_update_called, "fire_done_callback": fire_done_callback, "ops": ops, "delete_attempted": delete_attempted, "deleted_files": deleted_files, "remaining_files": remaining_files, "copy_attempted": copy_attempted, "copy_target": copy_target, "copy_done": copy_done, "swallowed_error": swallowed_error, "print_stack_trace": swallowed_error != null}
+
+# Arc Strings.parseInt(String) leg used by
+# checkUpdate: invalid, empty, sign-only or
+# overflowing text yields Integer.MIN_VALUE
+# instead of throwing. ASCII digits only here.
+static func _be_control_parse_int_value(text: String) -> int:
+	if text.is_empty():
+		return -2147483648
+	var i := 0
+	var negative := false
+	var first := text.unicode_at(0)
+	if first == 45:
+		negative = true
+		i = 1
+	elif first == 43:
+		i = 1
+	if i >= text.length():
+		return -2147483648
+	var limit := 2147483648 if negative else 2147483647
+	var magnitude := 0
+	while i < text.length():
+		var c := text.unicode_at(i)
+		if c < 48 or c > 57:
+			return -2147483648
+		magnitude = magnitude * 10 + (c - 48)
+		if magnitude > limit:
+			return -2147483648
+		i += 1
+	return -magnitude if negative else magnitude
+
+# Arc Jval.getString(name, default) leg: an absent
+# or JSON-null value yields the default, a string
+# or number yields its string form, anything else
+# throws UnsupportedOperationException.
+static func _be_control_jval_string(value: Variant, default_value: String) -> Dictionary:
+	if value == null:
+		return {"ok": true, "value": default_value}
+	if value is String:
+		return {"ok": true, "value": value}
+	if value is bool:
+		return {"ok": false, "error": "UnsupportedOperationException"}
+	if value is int:
+		return {"ok": true, "value": str(value)}
+	if value is float:
+		var s := str(value)
+		if not s.contains(".") and not s.contains("e") and not s.contains("E"):
+			s += ".0"
+		return {"ok": true, "value": s}
+	return {"ok": false, "error": "UnsupportedOperationException"}
+
+# BeControl.checkUpdate(Boolc) (BeControl.java:
+# 65-88, N2909): descriptor frame. The http error
+# leg calls done(false) directly -- no log, no
+# app post. The submit leg reads the tag with a
+# "0" default and parses it with the arc
+# parseInt above, so a non-numeric tag becomes
+# Integer.MIN_VALUE and takes the not-newer leg
+# instead of throwing. Only a newer build looks
+# up the first asset whose name starts with the
+# headless/desktop prefix; a missing assets array
+# or unmatched asset throws before done is ever
+# called. The three update fields are assigned
+# before the post, so a dialog throw inside the
+# post keeps the new values and done(true) never
+# runs. The not-newer leg posts done(false) and
+# leaves stale update fields untouched.
+static func source_be_control_check_update_state(outcome: String, http_error: Variant, result_text: String, parse_error: Variant, val_is_object: bool, tag_name: Variant, version_build: int, headless: bool, assets: Variant, update_available: bool, update_build: int, update_url: Variant, show_dialog_error: Variant, done_present: bool, done_throw_error: Variant) -> Dictionary:
+	var result := {"ops": [["http_get", "https://api.github.com/repos/Anuken/MindustryBuilds/releases/latest"]], "done_called": false, "done_value": null, "done_via": null, "post_scheduled": false, "show_dialog_called": false, "error": null, "new_build": null, "tag_string": null, "asset_prefix": null, "matched_asset_name": null, "update_available": update_available, "update_build": update_build, "update_url": update_url, "http_error": null}
+	if outcome == "error":
+		result["http_error"] = http_error
+		if not done_present:
+			result["error"] = "NullPointerException"
+			return result
+		result["ops"].append(["done", false])
+		result["done_called"] = true
+		result["done_value"] = false
+		result["done_via"] = "error_callback"
+		if done_throw_error != null:
+			result["error"] = done_throw_error
+		return result
+	result["ops"].append(["jval_read", result_text])
+	if parse_error != null:
+		result["error"] = parse_error
+		return result
+	if not val_is_object:
+		result["error"] = "UnsupportedOperationException"
+		return result
+	var tag_result := _be_control_jval_string(tag_name, "0")
+	if not tag_result["ok"]:
+		result["error"] = tag_result["error"]
+		return result
+	result["tag_string"] = tag_result["value"]
+	var new_build := _be_control_parse_int_value(tag_result["value"])
+	result["new_build"] = new_build
+	if new_build > version_build:
+		var prefix := "Mindustry-BE-Server" if headless else "Mindustry-BE-Desktop"
+		result["asset_prefix"] = prefix
+		if assets == null:
+			result["error"] = "NullPointerException"
+			return result
+		if not assets is Array:
+			result["error"] = "UnsupportedOperationException"
+			return result
+		var matched: Variant = null
+		var matched_name: Variant = null
+		for asset in assets:
+			if not asset is Dictionary:
+				result["error"] = "UnsupportedOperationException"
+				return result
+			var name_result := _be_control_jval_string(asset.get("name"), "")
+			if not name_result["ok"]:
+				result["error"] = name_result["error"]
+				return result
+			if name_result["value"].begins_with(prefix):
+				matched = asset
+				matched_name = name_result["value"]
+				break
+		if matched == null:
+			result["error"] = "NullPointerException"
+			return result
+		result["matched_asset_name"] = matched_name
+		var url_result := _be_control_jval_string(matched.get("browser_download_url"), "")
+		if not url_result["ok"]:
+			result["error"] = url_result["error"]
+			return result
+		result["update_available"] = true
+		result["update_build"] = new_build
+		result["update_url"] = url_result["value"]
+		result["ops"].append(["core_app_post"])
+		result["post_scheduled"] = true
+		result["ops"].append(["show_update_dialog"])
+		result["show_dialog_called"] = true
+		if show_dialog_error != null:
+			result["error"] = show_dialog_error
+			return result
+		if not done_present:
+			result["error"] = "NullPointerException"
+			return result
+		result["ops"].append(["done", true])
+		result["done_called"] = true
+		result["done_value"] = true
+		result["done_via"] = "post"
+		if done_throw_error != null:
+			result["error"] = done_throw_error
+		return result
+	result["ops"].append(["core_app_post"])
+	result["post_scheduled"] = true
+	if not done_present:
+		result["error"] = "NullPointerException"
+		return result
+	result["ops"].append(["done", false])
+	result["done_called"] = true
+	result["done_value"] = false
+	result["done_via"] = "post"
+	if done_throw_error != null:
+		result["error"] = done_throw_error
+	return result
+
 # BeControl.isUpdateAvailable() (BeControl.java:91-92):
 #     public boolean isUpdateAvailable(){
 #         return updateAvailable;
