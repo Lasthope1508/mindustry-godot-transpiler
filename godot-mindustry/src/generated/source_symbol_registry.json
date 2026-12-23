@@ -374265,6 +374265,630 @@
         "test_reference_graph_and_actual_c08_streamable_incremental_stream_close"
       ],
       "runtime_proof": "/root/C08StreamableIncrementalStreamCloseProof"
+    },
+    "source_network_io_write_server_data_state_input.headless": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_network_io_write_server_data_state",
+      "godot_symbol": "source_network_io_write_server_data_state_input.headless",
+      "java_source": "core/src/mindustry/net/NetworkIO.java",
+      "java_method": "NetworkIO.writeServerData()",
+      "java_expr": "        String name = (headless ? Config.serverName.string() : player.name);",
+      "rule": "Vars.headless selecting server name/description legs.",
+      "tests": [
+        "test_c08_network_io_write_server_data_registration",
+        "test_all_c08_network_io_write_server_data_input_evidence_is_exact",
+        "test_network_io_write_server_data_state",
+        "test_reference_graph_and_actual_c08_network_io_write_server_data"
+      ],
+      "runtime_proof": "/root/C08NetworkIoWriteServerDataProof"
+    },
+    "source_network_io_write_server_data_state_input.server_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_network_io_write_server_data_state",
+      "godot_symbol": "source_network_io_write_server_data_state_input.server_name",
+      "java_source": "core/src/mindustry/net/NetworkIO.java",
+      "java_method": "NetworkIO.writeServerData()",
+      "java_expr": "        String name = (headless ? Config.serverName.string() : player.name);",
+      "rule": "Config.serverName.string() or null.",
+      "tests": [
+        "test_c08_network_io_write_server_data_registration",
+        "test_all_c08_network_io_write_server_data_input_evidence_is_exact",
+        "test_network_io_write_server_data_state",
+        "test_reference_graph_and_actual_c08_network_io_write_server_data"
+      ],
+      "runtime_proof": "/root/C08NetworkIoWriteServerDataProof"
+    },
+    "source_network_io_write_server_data_state_input.player_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_network_io_write_server_data_state",
+      "godot_symbol": "source_network_io_write_server_data_state_input.player_name",
+      "java_source": "core/src/mindustry/net/NetworkIO.java",
+      "java_method": "NetworkIO.writeServerData()",
+      "java_expr": "        String name = (headless ? Config.serverName.string() : player.name);",
+      "rule": "player.name or null.",
+      "tests": [
+        "test_c08_network_io_write_server_data_registration",
+        "test_all_c08_network_io_write_server_data_input_evidence_is_exact",
+        "test_network_io_write_server_data_state",
+        "test_reference_graph_and_actual_c08_network_io_write_server_data"
+      ],
+      "runtime_proof": "/root/C08NetworkIoWriteServerDataProof"
+    },
+    "source_network_io_write_server_data_state_input.desc": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_network_io_write_server_data_state",
+      "godot_symbol": "source_network_io_write_server_data_state_input.desc",
+      "java_source": "core/src/mindustry/net/NetworkIO.java",
+      "java_method": "NetworkIO.writeServerData()",
+      "java_expr": "        String name = (headless ? Config.serverName.string() : player.name);",
+      "rule": "Config.desc.string() or null; equals(off) evaluated only when headless.",
+      "tests": [
+        "test_c08_network_io_write_server_data_registration",
+        "test_all_c08_network_io_write_server_data_input_evidence_is_exact",
+        "test_network_io_write_server_data_state",
+        "test_reference_graph_and_actual_c08_network_io_write_server_data"
+      ],
+      "runtime_proof": "/root/C08NetworkIoWriteServerDataProof"
+    },
+    "source_network_io_write_server_data_state_input.map_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_network_io_write_server_data_state",
+      "godot_symbol": "source_network_io_write_server_data_state_input.map_name",
+      "java_source": "core/src/mindustry/net/NetworkIO.java",
+      "java_method": "NetworkIO.writeServerData()",
+      "java_expr": "        String description = headless && !Config.desc.string().equals(\"off\") ? Config.desc.string() : \"\";",
+      "rule": "state.map.name() or null.",
+      "tests": [
+        "test_c08_network_io_write_server_data_registration",
+        "test_all_c08_network_io_write_server_data_input_evidence_is_exact",
+        "test_network_io_write_server_data_state",
+        "test_reference_graph_and_actual_c08_network_io_write_server_data"
+      ],
+      "runtime_proof": "/root/C08NetworkIoWriteServerDataProof"
+    },
+    "source_network_io_write_server_data_state_input.total_players_setting": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_network_io_write_server_data_state",
+      "godot_symbol": "source_network_io_write_server_data_state_input.total_players_setting",
+      "java_source": "core/src/mindustry/net/NetworkIO.java",
+      "java_method": "NetworkIO.writeServerData()",
+      "java_expr": "        buffer.putInt(Core.settings.getInt(\"totalPlayers\", Groups.player.size()));",
+      "rule": "Core.settings totalPlayers value or null when absent.",
+      "tests": [
+        "test_c08_network_io_write_server_data_registration",
+        "test_all_c08_network_io_write_server_data_input_evidence_is_exact",
+        "test_network_io_write_server_data_state",
+        "test_reference_graph_and_actual_c08_network_io_write_server_data"
+      ],
+      "runtime_proof": "/root/C08NetworkIoWriteServerDataProof"
+    },
+    "source_network_io_write_server_data_state_input.player_count": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_network_io_write_server_data_state",
+      "godot_symbol": "source_network_io_write_server_data_state_input.player_count",
+      "java_source": "core/src/mindustry/net/NetworkIO.java",
+      "java_method": "NetworkIO.writeServerData()",
+      "java_expr": "        buffer.putInt(Core.settings.getInt(\"totalPlayers\", Groups.player.size()));",
+      "rule": "Groups.player.size() fallback.",
+      "tests": [
+        "test_c08_network_io_write_server_data_registration",
+        "test_all_c08_network_io_write_server_data_input_evidence_is_exact",
+        "test_network_io_write_server_data_state",
+        "test_reference_graph_and_actual_c08_network_io_write_server_data"
+      ],
+      "runtime_proof": "/root/C08NetworkIoWriteServerDataProof"
+    },
+    "source_network_io_write_server_data_state_input.wave": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_network_io_write_server_data_state",
+      "godot_symbol": "source_network_io_write_server_data_state_input.wave",
+      "java_source": "core/src/mindustry/net/NetworkIO.java",
+      "java_method": "NetworkIO.writeServerData()",
+      "java_expr": "        buffer.putInt(state.wave);",
+      "rule": "state.wave.",
+      "tests": [
+        "test_c08_network_io_write_server_data_registration",
+        "test_all_c08_network_io_write_server_data_input_evidence_is_exact",
+        "test_network_io_write_server_data_state",
+        "test_reference_graph_and_actual_c08_network_io_write_server_data"
+      ],
+      "runtime_proof": "/root/C08NetworkIoWriteServerDataProof"
+    },
+    "source_network_io_write_server_data_state_input.version_build": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_network_io_write_server_data_state",
+      "godot_symbol": "source_network_io_write_server_data_state_input.version_build",
+      "java_source": "core/src/mindustry/net/NetworkIO.java",
+      "java_method": "NetworkIO.writeServerData()",
+      "java_expr": "        buffer.putInt(Version.build);",
+      "rule": "Version.build.",
+      "tests": [
+        "test_c08_network_io_write_server_data_registration",
+        "test_all_c08_network_io_write_server_data_input_evidence_is_exact",
+        "test_network_io_write_server_data_state",
+        "test_reference_graph_and_actual_c08_network_io_write_server_data"
+      ],
+      "runtime_proof": "/root/C08NetworkIoWriteServerDataProof"
+    },
+    "source_network_io_write_server_data_state_input.version_type": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_network_io_write_server_data_state",
+      "godot_symbol": "source_network_io_write_server_data_state_input.version_type",
+      "java_source": "core/src/mindustry/net/NetworkIO.java",
+      "java_method": "NetworkIO.writeServerData()",
+      "java_expr": "        writeString(buffer, Version.type);",
+      "rule": "Version.type or null.",
+      "tests": [
+        "test_c08_network_io_write_server_data_registration",
+        "test_all_c08_network_io_write_server_data_input_evidence_is_exact",
+        "test_network_io_write_server_data_state",
+        "test_reference_graph_and_actual_c08_network_io_write_server_data"
+      ],
+      "runtime_proof": "/root/C08NetworkIoWriteServerDataProof"
+    },
+    "source_network_io_write_server_data_state_input.mode_ordinal": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_network_io_write_server_data_state",
+      "godot_symbol": "source_network_io_write_server_data_state_input.mode_ordinal",
+      "java_source": "core/src/mindustry/net/NetworkIO.java",
+      "java_method": "NetworkIO.writeServerData()",
+      "java_expr": "        buffer.put((byte)state.rules.mode().ordinal());",
+      "rule": "state.rules.mode().ordinal() before byte cast.",
+      "tests": [
+        "test_c08_network_io_write_server_data_registration",
+        "test_all_c08_network_io_write_server_data_input_evidence_is_exact",
+        "test_network_io_write_server_data_state",
+        "test_reference_graph_and_actual_c08_network_io_write_server_data"
+      ],
+      "runtime_proof": "/root/C08NetworkIoWriteServerDataProof"
+    },
+    "source_network_io_write_server_data_state_input.player_limit": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_network_io_write_server_data_state",
+      "godot_symbol": "source_network_io_write_server_data_state_input.player_limit",
+      "java_source": "core/src/mindustry/net/NetworkIO.java",
+      "java_method": "NetworkIO.writeServerData()",
+      "java_expr": "        buffer.putInt(netServer.admins.getPlayerLimit());",
+      "rule": "netServer.admins.getPlayerLimit().",
+      "tests": [
+        "test_c08_network_io_write_server_data_registration",
+        "test_all_c08_network_io_write_server_data_input_evidence_is_exact",
+        "test_network_io_write_server_data_state",
+        "test_reference_graph_and_actual_c08_network_io_write_server_data"
+      ],
+      "runtime_proof": "/root/C08NetworkIoWriteServerDataProof"
+    },
+    "source_network_io_write_server_data_state_input.mode_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_network_io_write_server_data_state",
+      "godot_symbol": "source_network_io_write_server_data_state_input.mode_name",
+      "java_source": "core/src/mindustry/net/NetworkIO.java",
+      "java_method": "NetworkIO.writeServerData()",
+      "java_expr": "        writeString(buffer, state.rules.modeName == null ? \"\" : state.rules.modeName, 50);",
+      "rule": "state.rules.modeName or null writes empty.",
+      "tests": [
+        "test_c08_network_io_write_server_data_registration",
+        "test_all_c08_network_io_write_server_data_input_evidence_is_exact",
+        "test_network_io_write_server_data_state",
+        "test_reference_graph_and_actual_c08_network_io_write_server_data"
+      ],
+      "runtime_proof": "/root/C08NetworkIoWriteServerDataProof"
+    },
+    "source_network_io_write_server_data_state_input.port_setting": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_network_io_write_server_data_state",
+      "godot_symbol": "source_network_io_write_server_data_state_input.port_setting",
+      "java_source": "core/src/mindustry/net/NetworkIO.java",
+      "java_method": "NetworkIO.writeServerData()",
+      "java_expr": "        buffer.putShort((short)Core.settings.getInt(\"port\", port));",
+      "rule": "Core.settings port value or null when absent.",
+      "tests": [
+        "test_c08_network_io_write_server_data_registration",
+        "test_all_c08_network_io_write_server_data_input_evidence_is_exact",
+        "test_network_io_write_server_data_state",
+        "test_reference_graph_and_actual_c08_network_io_write_server_data"
+      ],
+      "runtime_proof": "/root/C08NetworkIoWriteServerDataProof"
+    },
+    "source_network_io_write_server_data_state_input.default_port": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_network_io_write_server_data_state",
+      "godot_symbol": "source_network_io_write_server_data_state_input.default_port",
+      "java_source": "core/src/mindustry/net/NetworkIO.java",
+      "java_method": "NetworkIO.writeServerData()",
+      "java_expr": "        buffer.putShort((short)Core.settings.getInt(\"port\", port));",
+      "rule": "Vars.port fallback for the port setting.",
+      "tests": [
+        "test_c08_network_io_write_server_data_registration",
+        "test_all_c08_network_io_write_server_data_input_evidence_is_exact",
+        "test_network_io_write_server_data_state",
+        "test_reference_graph_and_actual_c08_network_io_write_server_data"
+      ],
+      "runtime_proof": "/root/C08NetworkIoWriteServerDataProof"
+    },
+    "source_network_io_write_server_data_state_result.bytes": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_network_io_write_server_data_state",
+      "godot_symbol": "source_network_io_write_server_data_state_result.bytes",
+      "java_source": "core/src/mindustry/net/NetworkIO.java",
+      "java_method": "NetworkIO.writeServerData()",
+      "java_expr": "        return buffer;",
+      "rule": "Exact bytes written into the 500-byte buffer, in Java order.",
+      "tests": [
+        "test_c08_network_io_write_server_data_registration",
+        "test_all_c08_network_io_write_server_data_input_evidence_is_exact",
+        "test_network_io_write_server_data_state",
+        "test_reference_graph_and_actual_c08_network_io_write_server_data"
+      ],
+      "runtime_proof": "/root/C08NetworkIoWriteServerDataProof"
+    },
+    "source_network_io_write_server_data_state_result.capacity": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_network_io_write_server_data_state",
+      "godot_symbol": "source_network_io_write_server_data_state_result.capacity",
+      "java_source": "core/src/mindustry/net/NetworkIO.java",
+      "java_method": "NetworkIO.writeServerData()",
+      "java_expr": "        ByteBuffer buffer = ByteBuffer.allocate(500);",
+      "rule": "ByteBuffer.allocate(500) capacity; buffer never flipped.",
+      "tests": [
+        "test_c08_network_io_write_server_data_registration",
+        "test_all_c08_network_io_write_server_data_input_evidence_is_exact",
+        "test_network_io_write_server_data_state",
+        "test_reference_graph_and_actual_c08_network_io_write_server_data"
+      ],
+      "runtime_proof": "/root/C08NetworkIoWriteServerDataProof"
+    },
+    "source_network_io_write_server_data_state_result.position": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_network_io_write_server_data_state",
+      "godot_symbol": "source_network_io_write_server_data_state_result.position",
+      "java_source": "core/src/mindustry/net/NetworkIO.java",
+      "java_method": "NetworkIO.writeServerData()",
+      "java_expr": "        return buffer;",
+      "rule": "Buffer position after writes (partial on throw).",
+      "tests": [
+        "test_c08_network_io_write_server_data_registration",
+        "test_all_c08_network_io_write_server_data_input_evidence_is_exact",
+        "test_network_io_write_server_data_state",
+        "test_reference_graph_and_actual_c08_network_io_write_server_data"
+      ],
+      "runtime_proof": "/root/C08NetworkIoWriteServerDataProof"
+    },
+    "source_network_io_write_server_data_state_result.name": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_network_io_write_server_data_state",
+      "godot_symbol": "source_network_io_write_server_data_state_result.name",
+      "java_source": "core/src/mindustry/net/NetworkIO.java",
+      "java_method": "NetworkIO.writeServerData()",
+      "java_expr": "        String name = (headless ? Config.serverName.string() : player.name);",
+      "rule": "Selected name leg.",
+      "tests": [
+        "test_c08_network_io_write_server_data_registration",
+        "test_all_c08_network_io_write_server_data_input_evidence_is_exact",
+        "test_network_io_write_server_data_state",
+        "test_reference_graph_and_actual_c08_network_io_write_server_data"
+      ],
+      "runtime_proof": "/root/C08NetworkIoWriteServerDataProof"
+    },
+    "source_network_io_write_server_data_state_result.description": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_network_io_write_server_data_state",
+      "godot_symbol": "source_network_io_write_server_data_state_result.description",
+      "java_source": "core/src/mindustry/net/NetworkIO.java",
+      "java_method": "NetworkIO.writeServerData()",
+      "java_expr": "        String description = headless && !Config.desc.string().equals(\"off\") ? Config.desc.string() : \"\";",
+      "rule": "Selected description leg, empty unless headless and not off.",
+      "tests": [
+        "test_c08_network_io_write_server_data_registration",
+        "test_all_c08_network_io_write_server_data_input_evidence_is_exact",
+        "test_network_io_write_server_data_state",
+        "test_reference_graph_and_actual_c08_network_io_write_server_data"
+      ],
+      "runtime_proof": "/root/C08NetworkIoWriteServerDataProof"
+    },
+    "source_network_io_write_server_data_state_result.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_network_io_write_server_data_state",
+      "godot_symbol": "source_network_io_write_server_data_state_result.error",
+      "java_source": "core/src/mindustry/net/NetworkIO.java",
+      "java_method": "NetworkIO.writeServerData()",
+      "java_expr": "        String description = headless && !Config.desc.string().equals(\"off\") ? Config.desc.string() : \"\";",
+      "rule": "NullPointerException descriptor or null.",
+      "tests": [
+        "test_c08_network_io_write_server_data_registration",
+        "test_all_c08_network_io_write_server_data_input_evidence_is_exact",
+        "test_network_io_write_server_data_state",
+        "test_reference_graph_and_actual_c08_network_io_write_server_data"
+      ],
+      "runtime_proof": "/root/C08NetworkIoWriteServerDataProof"
+    },
+    "source_network_io_write_server_data_state_result.stage": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_network_io_write_server_data_state",
+      "godot_symbol": "source_network_io_write_server_data_state_result.stage",
+      "java_source": "core/src/mindustry/net/NetworkIO.java",
+      "java_method": "NetworkIO.writeServerData()",
+      "java_expr": "        String description = headless && !Config.desc.string().equals(\"off\") ? Config.desc.string() : \"\";",
+      "rule": "Throwing leg name or null on success.",
+      "tests": [
+        "test_c08_network_io_write_server_data_registration",
+        "test_all_c08_network_io_write_server_data_input_evidence_is_exact",
+        "test_network_io_write_server_data_state",
+        "test_reference_graph_and_actual_c08_network_io_write_server_data"
+      ],
+      "runtime_proof": "/root/C08NetworkIoWriteServerDataProof"
+    },
+    "source_network_io_read_server_data_state_input.ping": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_network_io_read_server_data_state",
+      "godot_symbol": "source_network_io_read_server_data_state_input.ping",
+      "java_source": "core/src/mindustry/net/NetworkIO.java",
+      "java_method": "NetworkIO.readServerData(int,String,ByteBuffer)",
+      "java_expr": "    public static Host readServerData(int ping, String hostAddress, ByteBuffer buffer){",
+      "rule": "Ping passed through to Host.",
+      "tests": [
+        "test_c08_network_io_read_server_data_registration",
+        "test_all_c08_network_io_read_server_data_input_evidence_is_exact",
+        "test_network_io_read_server_data_state",
+        "test_reference_graph_and_actual_c08_network_io_read_server_data"
+      ],
+      "runtime_proof": "/root/C08NetworkIoReadServerDataProof"
+    },
+    "source_network_io_read_server_data_state_input.host_address": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_network_io_read_server_data_state",
+      "godot_symbol": "source_network_io_read_server_data_state_input.host_address",
+      "java_source": "core/src/mindustry/net/NetworkIO.java",
+      "java_method": "NetworkIO.readServerData(int,String,ByteBuffer)",
+      "java_expr": "    public static Host readServerData(int ping, String hostAddress, ByteBuffer buffer){",
+      "rule": "Host address string passed through to Host.",
+      "tests": [
+        "test_c08_network_io_read_server_data_registration",
+        "test_all_c08_network_io_read_server_data_input_evidence_is_exact",
+        "test_network_io_read_server_data_state",
+        "test_reference_graph_and_actual_c08_network_io_read_server_data"
+      ],
+      "runtime_proof": "/root/C08NetworkIoReadServerDataProof"
+    },
+    "source_network_io_read_server_data_state_input.buffer": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_network_io_read_server_data_state",
+      "godot_symbol": "source_network_io_read_server_data_state_input.buffer",
+      "java_source": "core/src/mindustry/net/NetworkIO.java",
+      "java_method": "NetworkIO.readServerData(int,String,ByteBuffer)",
+      "java_expr": "    public static Host readServerData(int ping, String hostAddress, ByteBuffer buffer){",
+      "rule": "Buffer bytes as PackedByteArray or null.",
+      "tests": [
+        "test_c08_network_io_read_server_data_registration",
+        "test_all_c08_network_io_read_server_data_input_evidence_is_exact",
+        "test_network_io_read_server_data_state",
+        "test_reference_graph_and_actual_c08_network_io_read_server_data"
+      ],
+      "runtime_proof": "/root/C08NetworkIoReadServerDataProof"
+    },
+    "source_network_io_read_server_data_state_input.vars_port": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_network_io_read_server_data_state",
+      "godot_symbol": "source_network_io_read_server_data_state_input.vars_port",
+      "java_source": "core/src/mindustry/net/NetworkIO.java",
+      "java_method": "NetworkIO.readServerData(int,String,ByteBuffer)",
+      "java_expr": "        int hostPort = port != 0 ? port : Vars.port;",
+      "rule": "Vars.port fallback when the read port is 0.",
+      "tests": [
+        "test_c08_network_io_read_server_data_registration",
+        "test_all_c08_network_io_read_server_data_input_evidence_is_exact",
+        "test_network_io_read_server_data_state",
+        "test_reference_graph_and_actual_c08_network_io_read_server_data"
+      ],
+      "runtime_proof": "/root/C08NetworkIoReadServerDataProof"
+    },
+    "source_network_io_read_server_data_state_input.gamemode_names": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_network_io_read_server_data_state",
+      "godot_symbol": "source_network_io_read_server_data_state_input.gamemode_names",
+      "java_source": "core/src/mindustry/net/NetworkIO.java",
+      "java_method": "NetworkIO.readServerData(int,String,ByteBuffer)",
+      "java_expr": "        Gamemode gamemode = Gamemode.all[mode < Gamemode.all.length ? mode : 0];",
+      "rule": "Gamemode.all names in ordinal order.",
+      "tests": [
+        "test_c08_network_io_read_server_data_registration",
+        "test_all_c08_network_io_read_server_data_input_evidence_is_exact",
+        "test_network_io_read_server_data_state",
+        "test_reference_graph_and_actual_c08_network_io_read_server_data"
+      ],
+      "runtime_proof": "/root/C08NetworkIoReadServerDataProof"
+    },
+    "source_network_io_read_server_data_state_result.host": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_network_io_read_server_data_state",
+      "godot_symbol": "source_network_io_read_server_data_state_result.host",
+      "java_source": "core/src/mindustry/net/NetworkIO.java",
+      "java_method": "NetworkIO.readServerData(int,String,ByteBuffer)",
+      "java_expr": "        return new Host(ping, host, hostAddress, hostPort, map, wave, players, version, vertype, gamemode, limit, description, modeName.isEmpty() ? null : modeName);",
+      "rule": "Host descriptor fields in constructor order, or null on throw.",
+      "tests": [
+        "test_c08_network_io_read_server_data_registration",
+        "test_all_c08_network_io_read_server_data_input_evidence_is_exact",
+        "test_network_io_read_server_data_state",
+        "test_reference_graph_and_actual_c08_network_io_read_server_data"
+      ],
+      "runtime_proof": "/root/C08NetworkIoReadServerDataProof"
+    },
+    "source_network_io_read_server_data_state_result.position": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_network_io_read_server_data_state",
+      "godot_symbol": "source_network_io_read_server_data_state_result.position",
+      "java_source": "core/src/mindustry/net/NetworkIO.java",
+      "java_method": "NetworkIO.readServerData(int,String,ByteBuffer)",
+      "java_expr": "        short port = buffer.getShort();",
+      "rule": "Buffer position reached.",
+      "tests": [
+        "test_c08_network_io_read_server_data_registration",
+        "test_all_c08_network_io_read_server_data_input_evidence_is_exact",
+        "test_network_io_read_server_data_state",
+        "test_reference_graph_and_actual_c08_network_io_read_server_data"
+      ],
+      "runtime_proof": "/root/C08NetworkIoReadServerDataProof"
+    },
+    "source_network_io_read_server_data_state_result.mode": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_network_io_read_server_data_state",
+      "godot_symbol": "source_network_io_read_server_data_state_result.mode",
+      "java_source": "core/src/mindustry/net/NetworkIO.java",
+      "java_method": "NetworkIO.readServerData(int,String,ByteBuffer)",
+      "java_expr": "        byte mode = buffer.get();",
+      "rule": "Signed mode byte read, or null before that leg.",
+      "tests": [
+        "test_c08_network_io_read_server_data_registration",
+        "test_all_c08_network_io_read_server_data_input_evidence_is_exact",
+        "test_network_io_read_server_data_state",
+        "test_reference_graph_and_actual_c08_network_io_read_server_data"
+      ],
+      "runtime_proof": "/root/C08NetworkIoReadServerDataProof"
+    },
+    "source_network_io_read_server_data_state_result.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_network_io_read_server_data_state",
+      "godot_symbol": "source_network_io_read_server_data_state_result.error",
+      "java_source": "core/src/mindustry/net/NetworkIO.java",
+      "java_method": "NetworkIO.readServerData(int,String,ByteBuffer)",
+      "java_expr": "        Gamemode gamemode = Gamemode.all[mode < Gamemode.all.length ? mode : 0];",
+      "rule": "BufferUnderflow/ArrayIndexOutOfBounds/NullPointer descriptor or null.",
+      "tests": [
+        "test_c08_network_io_read_server_data_registration",
+        "test_all_c08_network_io_read_server_data_input_evidence_is_exact",
+        "test_network_io_read_server_data_state",
+        "test_reference_graph_and_actual_c08_network_io_read_server_data"
+      ],
+      "runtime_proof": "/root/C08NetworkIoReadServerDataProof"
+    },
+    "source_network_io_read_server_data_state_result.stage": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_network_io_read_server_data_state",
+      "godot_symbol": "source_network_io_read_server_data_state_result.stage",
+      "java_source": "core/src/mindustry/net/NetworkIO.java",
+      "java_method": "NetworkIO.readServerData(int,String,ByteBuffer)",
+      "java_expr": "        String host = readString(buffer);",
+      "rule": "Throwing leg name or null on success.",
+      "tests": [
+        "test_c08_network_io_read_server_data_registration",
+        "test_all_c08_network_io_read_server_data_input_evidence_is_exact",
+        "test_network_io_read_server_data_state",
+        "test_reference_graph_and_actual_c08_network_io_read_server_data"
+      ],
+      "runtime_proof": "/root/C08NetworkIoReadServerDataProof"
+    },
+    "source_network_io_write_string_maxlen_state_input.string": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_network_io_write_string_maxlen_state",
+      "godot_symbol": "source_network_io_write_string_maxlen_state_input.string",
+      "java_source": "core/src/mindustry/net/NetworkIO.java",
+      "java_method": "NetworkIO.writeString(ByteBuffer,String,int)",
+      "java_expr": "    private static void writeString(ByteBuffer buffer, String string, int maxlen){",
+      "rule": "String to encode or null.",
+      "tests": [
+        "test_c08_network_io_write_string_maxlen_registration",
+        "test_all_c08_network_io_write_string_maxlen_input_evidence_is_exact",
+        "test_network_io_write_string_maxlen_state",
+        "test_reference_graph_and_actual_c08_network_io_write_string_maxlen"
+      ],
+      "runtime_proof": "/root/C08NetworkIoWriteStringMaxlenProof"
+    },
+    "source_network_io_write_string_maxlen_state_input.maxlen": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_network_io_write_string_maxlen_state",
+      "godot_symbol": "source_network_io_write_string_maxlen_state_input.maxlen",
+      "java_source": "core/src/mindustry/net/NetworkIO.java",
+      "java_method": "NetworkIO.writeString(ByteBuffer,String,int)",
+      "java_expr": "        if(bytes.length > maxlen){",
+      "rule": "Maximum UTF-8 bytes kept.",
+      "tests": [
+        "test_c08_network_io_write_string_maxlen_registration",
+        "test_all_c08_network_io_write_string_maxlen_input_evidence_is_exact",
+        "test_network_io_write_string_maxlen_state",
+        "test_reference_graph_and_actual_c08_network_io_write_string_maxlen"
+      ],
+      "runtime_proof": "/root/C08NetworkIoWriteStringMaxlenProof"
+    },
+    "source_network_io_write_string_maxlen_state_result.bytes": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_network_io_write_string_maxlen_state",
+      "godot_symbol": "source_network_io_write_string_maxlen_state_result.bytes",
+      "java_source": "core/src/mindustry/net/NetworkIO.java",
+      "java_method": "NetworkIO.writeString(ByteBuffer,String,int)",
+      "java_expr": "        buffer.put((byte)bytes.length);",
+      "rule": "Length byte plus truncated UTF-8 bytes put into the buffer.",
+      "tests": [
+        "test_c08_network_io_write_string_maxlen_registration",
+        "test_all_c08_network_io_write_string_maxlen_input_evidence_is_exact",
+        "test_network_io_write_string_maxlen_state",
+        "test_reference_graph_and_actual_c08_network_io_write_string_maxlen"
+      ],
+      "runtime_proof": "/root/C08NetworkIoWriteStringMaxlenProof"
+    },
+    "source_network_io_write_string_maxlen_state_result.length": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_network_io_write_string_maxlen_state",
+      "godot_symbol": "source_network_io_write_string_maxlen_state_result.length",
+      "java_source": "core/src/mindustry/net/NetworkIO.java",
+      "java_method": "NetworkIO.writeString(ByteBuffer,String,int)",
+      "java_expr": "        buffer.put((byte)bytes.length);",
+      "rule": "Final byte length after truncation.",
+      "tests": [
+        "test_c08_network_io_write_string_maxlen_registration",
+        "test_all_c08_network_io_write_string_maxlen_input_evidence_is_exact",
+        "test_network_io_write_string_maxlen_state",
+        "test_reference_graph_and_actual_c08_network_io_write_string_maxlen"
+      ],
+      "runtime_proof": "/root/C08NetworkIoWriteStringMaxlenProof"
+    },
+    "source_network_io_write_string_maxlen_state_result.length_byte": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_network_io_write_string_maxlen_state",
+      "godot_symbol": "source_network_io_write_string_maxlen_state_result.length_byte",
+      "java_source": "core/src/mindustry/net/NetworkIO.java",
+      "java_method": "NetworkIO.writeString(ByteBuffer,String,int)",
+      "java_expr": "        buffer.put((byte)bytes.length);",
+      "rule": "Signed (byte)length value written, wraps past 127.",
+      "tests": [
+        "test_c08_network_io_write_string_maxlen_registration",
+        "test_all_c08_network_io_write_string_maxlen_input_evidence_is_exact",
+        "test_network_io_write_string_maxlen_state",
+        "test_reference_graph_and_actual_c08_network_io_write_string_maxlen"
+      ],
+      "runtime_proof": "/root/C08NetworkIoWriteStringMaxlenProof"
+    },
+    "source_network_io_write_string_maxlen_state_result.truncated": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_network_io_write_string_maxlen_state",
+      "godot_symbol": "source_network_io_write_string_maxlen_state_result.truncated",
+      "java_source": "core/src/mindustry/net/NetworkIO.java",
+      "java_method": "NetworkIO.writeString(ByteBuffer,String,int)",
+      "java_expr": "        if(bytes.length > maxlen){",
+      "rule": "Whether UTF-8 bytes exceeded maxlen.",
+      "tests": [
+        "test_c08_network_io_write_string_maxlen_registration",
+        "test_all_c08_network_io_write_string_maxlen_input_evidence_is_exact",
+        "test_network_io_write_string_maxlen_state",
+        "test_reference_graph_and_actual_c08_network_io_write_string_maxlen"
+      ],
+      "runtime_proof": "/root/C08NetworkIoWriteStringMaxlenProof"
+    },
+    "source_network_io_write_string_maxlen_state_result.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_network_io_write_string_maxlen_state",
+      "godot_symbol": "source_network_io_write_string_maxlen_state_result.error",
+      "java_source": "core/src/mindustry/net/NetworkIO.java",
+      "java_method": "NetworkIO.writeString(ByteBuffer,String,int)",
+      "java_expr": "            bytes = Arrays.copyOfRange(bytes, 0, maxlen);",
+      "rule": "NullPointer/IllegalArgument descriptor or null.",
+      "tests": [
+        "test_c08_network_io_write_string_maxlen_registration",
+        "test_all_c08_network_io_write_string_maxlen_input_evidence_is_exact",
+        "test_network_io_write_string_maxlen_state",
+        "test_reference_graph_and_actual_c08_network_io_write_string_maxlen"
+      ],
+      "runtime_proof": "/root/C08NetworkIoWriteStringMaxlenProof"
     }
   },
   "version": 1

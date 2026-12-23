@@ -1278,6 +1278,155 @@ static func source_network_io_load_assets_state(amount: int, chunks: Array, thro
 		added.append(payload)
 	return {"ops": ops, "added": added, "error": null, "closed_ignored": false}
 
+# NetworkIO.writeServerData() (N2903, NetworkIO.java:163-185):
+# stream descriptor. Headless selects the server name and the
+# description (empty when the desc setting is off); a client
+# uses the player name and an empty description, and the desc
+# setting is never evaluated. Bytes go into a fixed 500-byte
+# buffer that is returned unflipped, so position is the byte
+# count written. String legs truncate at 100/64/32/100/50 via
+# the 3-arg writeString body below; totalPlayers and port fall
+# back to player count / default port when the setting is
+# absent. Null desc while headless throws before the map leg;
+# null name/map/version type throw at their write legs with
+# partial bytes kept; null modeName writes empty.
+static func source_network_io_write_server_data_state(headless: bool, server_name: Variant, player_name: Variant, desc: Variant, map_name: Variant, total_players_setting: Variant, player_count: int, wave: int, version_build: int, version_type: Variant, mode_ordinal: int, player_limit: int, mode_name: Variant, port_setting: Variant, default_port: int) -> Dictionary:
+	var name: Variant = server_name if headless else player_name
+	var description: Variant = ""
+	var bytes := PackedByteArray()
+	if headless:
+		if desc == null:
+			return {"bytes": bytes, "capacity": 500, "position": 0, "name": name, "description": null, "error": "NullPointerException", "stage": "description"}
+		description = desc if desc != "off" else ""
+	var leg := source_network_io_write_string_maxlen_state(name, 100)
+	if leg.get("error") != null:
+		return {"bytes": bytes, "capacity": 500, "position": bytes.size(), "name": name, "description": description, "error": leg.get("error"), "stage": "name"}
+	bytes.append_array(leg.get("bytes"))
+	leg = source_network_io_write_string_maxlen_state(map_name, 64)
+	if leg.get("error") != null:
+		return {"bytes": bytes, "capacity": 500, "position": bytes.size(), "name": name, "description": description, "error": leg.get("error"), "stage": "map"}
+	bytes.append_array(leg.get("bytes"))
+	var total_players: int = total_players_setting if total_players_setting != null else player_count
+	for value in [total_players, wave, version_build]:
+		var wrapped := wrapi(value, -2147483648, 2147483648)
+		bytes.append((wrapped >> 24) & 0xff)
+		bytes.append((wrapped >> 16) & 0xff)
+		bytes.append((wrapped >> 8) & 0xff)
+		bytes.append(wrapped & 0xff)
+	leg = source_network_io_write_string_maxlen_state(version_type, 32)
+	if leg.get("error") != null:
+		return {"bytes": bytes, "capacity": 500, "position": bytes.size(), "name": name, "description": description, "error": leg.get("error"), "stage": "version_type"}
+	bytes.append_array(leg.get("bytes"))
+	bytes.append(wrapi(mode_ordinal, -128, 128) & 0xff)
+	var wrapped_limit := wrapi(player_limit, -2147483648, 2147483648)
+	bytes.append((wrapped_limit >> 24) & 0xff)
+	bytes.append((wrapped_limit >> 16) & 0xff)
+	bytes.append((wrapped_limit >> 8) & 0xff)
+	bytes.append(wrapped_limit & 0xff)
+	leg = source_network_io_write_string_maxlen_state(description, 100)
+	bytes.append_array(leg.get("bytes"))
+	leg = source_network_io_write_string_maxlen_state("" if mode_name == null else mode_name, 50)
+	bytes.append_array(leg.get("bytes"))
+	var port: int = port_setting if port_setting != null else default_port
+	var wrapped_port := wrapi(port, -32768, 32768)
+	bytes.append((wrapped_port >> 8) & 0xff)
+	bytes.append(wrapped_port & 0xff)
+	return {"bytes": bytes, "capacity": 500, "position": bytes.size(), "name": name, "description": description, "error": null, "stage": null}
+
+# NetworkIO.readServerData(int, String, ByteBuffer) (N2903,
+# NetworkIO.java:187-206): stream descriptor, the inverse parse
+# into a Host descriptor. Strings use the unsigned length byte
+# of the readString callee; ints and the port short are
+# big-endian. A mode byte at or past the gamemode count clamps
+# to index 0, but a negative mode indexes negatively and
+# throws. Port 0 falls back to the default port, a negative
+# port is kept, and an empty modeName reads as null. Short
+# buffers throw underflow at the leg reached.
+static func source_network_io_read_server_data_state(ping: int, host_address: Variant, buffer: Variant, vars_port: int, gamemode_names: Array) -> Dictionary:
+	if buffer == null:
+		return {"host": null, "position": 0, "mode": null, "error": "NullPointerException", "stage": "host"}
+	var buf: PackedByteArray = buffer
+	var cursor := [0]
+	var underflow := func(stage: String, mode: Variant) -> Dictionary:
+		return {"host": null, "position": cursor[0], "mode": mode, "error": "BufferUnderflowException", "stage": stage}
+	var read_str := func() -> Variant:
+		if cursor[0] >= buf.size():
+			return null
+		var length: int = buf[cursor[0]]
+		if cursor[0] + 1 + length > buf.size():
+			return null
+		var text := buf.slice(cursor[0] + 1, cursor[0] + 1 + length).get_string_from_utf8()
+		cursor[0] += 1 + length
+		return text
+	var read_int := func() -> Variant:
+		if cursor[0] + 4 > buf.size():
+			return null
+		var value := (buf[cursor[0]] << 24) | (buf[cursor[0] + 1] << 16) | (buf[cursor[0] + 2] << 8) | buf[cursor[0] + 3]
+		cursor[0] += 4
+		return wrapi(value, -2147483648, 2147483648)
+	var host_name: Variant = read_str.call()
+	if host_name == null:
+		return underflow.call("host", null)
+	var map_name: Variant = read_str.call()
+	if map_name == null:
+		return underflow.call("map", null)
+	var players: Variant = read_int.call()
+	if players == null:
+		return underflow.call("players", null)
+	var wave: Variant = read_int.call()
+	if wave == null:
+		return underflow.call("wave", null)
+	var version: Variant = read_int.call()
+	if version == null:
+		return underflow.call("version", null)
+	var version_type: Variant = read_str.call()
+	if version_type == null:
+		return underflow.call("version_type", null)
+	if cursor[0] >= buf.size():
+		return underflow.call("mode", null)
+	var mode := wrapi(buf[cursor[0]], -128, 128)
+	cursor[0] += 1
+	var gamemode_index: int = mode if mode < gamemode_names.size() else 0
+	if gamemode_index < 0 or gamemode_index >= gamemode_names.size():
+		return {"host": null, "position": cursor[0], "mode": mode, "error": "ArrayIndexOutOfBoundsException", "stage": "gamemode"}
+	var player_limit: Variant = read_int.call()
+	if player_limit == null:
+		return underflow.call("player_limit", mode)
+	var description: Variant = read_str.call()
+	if description == null:
+		return underflow.call("description", mode)
+	var mode_name: Variant = read_str.call()
+	if mode_name == null:
+		return underflow.call("mode_name", mode)
+	if cursor[0] + 2 > buf.size():
+		return underflow.call("port", mode)
+	var port := wrapi((buf[cursor[0]] << 8) | buf[cursor[0] + 1], -32768, 32768)
+	cursor[0] += 2
+	var host_port: int = port if port != 0 else vars_port
+	var host := {"ping": ping, "name": host_name, "address": host_address, "port": host_port, "map": map_name, "wave": wave, "players": players, "version": version, "version_type": version_type, "gamemode": gamemode_names[gamemode_index], "gamemode_index": gamemode_index, "player_limit": player_limit, "description": description, "mode_name": null if mode_name == "" else mode_name}
+	return {"host": host, "position": cursor[0], "mode": mode, "error": null, "stage": null}
+
+# NetworkIO.writeString(ByteBuffer, String, int) (N2903,
+# NetworkIO.java:208-217): the real body behind the 2-arg
+# delegate below (prefix owner N2887). UTF-8 bytes truncate to
+# maxlen, possibly mid-character, then a single length byte
+# (wrapping past 127) and the bytes are put. Null string
+# throws at the encode leg; a negative maxlen below the byte
+# length throws from the copy range before any put.
+static func source_network_io_write_string_maxlen_state(string: Variant, maxlen: int) -> Dictionary:
+	if string == null:
+		return {"bytes": PackedByteArray(), "length": 0, "length_byte": 0, "truncated": false, "error": "NullPointerException"}
+	var text: String = string
+	var utf8 := text.to_utf8_buffer()
+	var truncated := utf8.size() > maxlen
+	if truncated:
+		if maxlen < 0:
+			return {"bytes": PackedByteArray(), "length": 0, "length_byte": 0, "truncated": truncated, "error": "IllegalArgumentException"}
+		utf8 = utf8.slice(0, maxlen)
+	var out := PackedByteArray([utf8.size() & 0xff])
+	out.append_array(utf8)
+	return {"bytes": out, "length": utf8.size(), "length_byte": wrapi(utf8.size(), -128, 128), "truncated": truncated, "error": null}
+
 # NetworkIO.writeString(ByteBuffer, String) (N2887,
 # NetworkIO.java:219-221): delegate to writeString(buffer, string,
 # 32) with hard-coded maxlen 32; the callee truncation/length-byte

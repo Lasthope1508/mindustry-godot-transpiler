@@ -411161,6 +411161,450 @@
       },
       "runtime_proof": "/root/C08StreamableIncrementalStreamCloseProof",
       "rule": "Source-backed Streamable.IncrementalStream.close() state."
+    },
+    "source_network_io_write_server_data_state_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_network_io_write_server_data_state",
+      "source_slice": "N2903",
+      "keys": {
+        "headless": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/NetworkIO.java",
+          "java_expr": "        String name = (headless ? Config.serverName.string() : player.name);",
+          "rule": "Vars.headless selecting server name/description legs.",
+          "used_by": [
+            "SourceNetState.source_network_io_write_server_data_state"
+          ]
+        },
+        "server_name": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/NetworkIO.java",
+          "java_expr": "        String name = (headless ? Config.serverName.string() : player.name);",
+          "rule": "Config.serverName.string() or null.",
+          "used_by": [
+            "SourceNetState.source_network_io_write_server_data_state"
+          ]
+        },
+        "player_name": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/NetworkIO.java",
+          "java_expr": "        String name = (headless ? Config.serverName.string() : player.name);",
+          "rule": "player.name or null.",
+          "used_by": [
+            "SourceNetState.source_network_io_write_server_data_state"
+          ]
+        },
+        "desc": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/NetworkIO.java",
+          "java_expr": "        String name = (headless ? Config.serverName.string() : player.name);",
+          "rule": "Config.desc.string() or null; equals(off) evaluated only when headless.",
+          "used_by": [
+            "SourceNetState.source_network_io_write_server_data_state"
+          ]
+        },
+        "map_name": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/NetworkIO.java",
+          "java_expr": "        String description = headless && !Config.desc.string().equals(\"off\") ? Config.desc.string() : \"\";",
+          "rule": "state.map.name() or null.",
+          "used_by": [
+            "SourceNetState.source_network_io_write_server_data_state"
+          ]
+        },
+        "total_players_setting": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/NetworkIO.java",
+          "java_expr": "        buffer.putInt(Core.settings.getInt(\"totalPlayers\", Groups.player.size()));",
+          "rule": "Core.settings totalPlayers value or null when absent.",
+          "used_by": [
+            "SourceNetState.source_network_io_write_server_data_state"
+          ]
+        },
+        "player_count": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/NetworkIO.java",
+          "java_expr": "        buffer.putInt(Core.settings.getInt(\"totalPlayers\", Groups.player.size()));",
+          "rule": "Groups.player.size() fallback.",
+          "used_by": [
+            "SourceNetState.source_network_io_write_server_data_state"
+          ]
+        },
+        "wave": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/NetworkIO.java",
+          "java_expr": "        buffer.putInt(state.wave);",
+          "rule": "state.wave.",
+          "used_by": [
+            "SourceNetState.source_network_io_write_server_data_state"
+          ]
+        },
+        "version_build": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/NetworkIO.java",
+          "java_expr": "        buffer.putInt(Version.build);",
+          "rule": "Version.build.",
+          "used_by": [
+            "SourceNetState.source_network_io_write_server_data_state"
+          ]
+        },
+        "version_type": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/NetworkIO.java",
+          "java_expr": "        writeString(buffer, Version.type);",
+          "rule": "Version.type or null.",
+          "used_by": [
+            "SourceNetState.source_network_io_write_server_data_state"
+          ]
+        },
+        "mode_ordinal": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/NetworkIO.java",
+          "java_expr": "        buffer.put((byte)state.rules.mode().ordinal());",
+          "rule": "state.rules.mode().ordinal() before byte cast.",
+          "used_by": [
+            "SourceNetState.source_network_io_write_server_data_state"
+          ]
+        },
+        "player_limit": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/NetworkIO.java",
+          "java_expr": "        buffer.putInt(netServer.admins.getPlayerLimit());",
+          "rule": "netServer.admins.getPlayerLimit().",
+          "used_by": [
+            "SourceNetState.source_network_io_write_server_data_state"
+          ]
+        },
+        "mode_name": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/NetworkIO.java",
+          "java_expr": "        writeString(buffer, state.rules.modeName == null ? \"\" : state.rules.modeName, 50);",
+          "rule": "state.rules.modeName or null writes empty.",
+          "used_by": [
+            "SourceNetState.source_network_io_write_server_data_state"
+          ]
+        },
+        "port_setting": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/NetworkIO.java",
+          "java_expr": "        buffer.putShort((short)Core.settings.getInt(\"port\", port));",
+          "rule": "Core.settings port value or null when absent.",
+          "used_by": [
+            "SourceNetState.source_network_io_write_server_data_state"
+          ]
+        },
+        "default_port": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/NetworkIO.java",
+          "java_expr": "        buffer.putShort((short)Core.settings.getInt(\"port\", port));",
+          "rule": "Vars.port fallback for the port setting.",
+          "used_by": [
+            "SourceNetState.source_network_io_write_server_data_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetworkIoWriteServerDataProof",
+      "rule": "Source-backed NetworkIO.writeServerData() state."
+    },
+    "source_network_io_write_server_data_state_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_network_io_write_server_data_state",
+      "source_slice": "N2903",
+      "keys": {
+        "bytes": {
+          "type": "PackedByteArray",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/NetworkIO.java",
+          "java_expr": "        return buffer;",
+          "rule": "Exact bytes written into the 500-byte buffer, in Java order.",
+          "used_by": [
+            "SourceNetState.source_network_io_write_server_data_state"
+          ]
+        },
+        "capacity": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/NetworkIO.java",
+          "java_expr": "        ByteBuffer buffer = ByteBuffer.allocate(500);",
+          "rule": "ByteBuffer.allocate(500) capacity; buffer never flipped.",
+          "used_by": [
+            "SourceNetState.source_network_io_write_server_data_state"
+          ]
+        },
+        "position": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/NetworkIO.java",
+          "java_expr": "        return buffer;",
+          "rule": "Buffer position after writes (partial on throw).",
+          "used_by": [
+            "SourceNetState.source_network_io_write_server_data_state"
+          ]
+        },
+        "name": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/NetworkIO.java",
+          "java_expr": "        String name = (headless ? Config.serverName.string() : player.name);",
+          "rule": "Selected name leg.",
+          "used_by": [
+            "SourceNetState.source_network_io_write_server_data_state"
+          ]
+        },
+        "description": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/NetworkIO.java",
+          "java_expr": "        String description = headless && !Config.desc.string().equals(\"off\") ? Config.desc.string() : \"\";",
+          "rule": "Selected description leg, empty unless headless and not off.",
+          "used_by": [
+            "SourceNetState.source_network_io_write_server_data_state"
+          ]
+        },
+        "error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/NetworkIO.java",
+          "java_expr": "        String description = headless && !Config.desc.string().equals(\"off\") ? Config.desc.string() : \"\";",
+          "rule": "NullPointerException descriptor or null.",
+          "used_by": [
+            "SourceNetState.source_network_io_write_server_data_state"
+          ]
+        },
+        "stage": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/NetworkIO.java",
+          "java_expr": "        String description = headless && !Config.desc.string().equals(\"off\") ? Config.desc.string() : \"\";",
+          "rule": "Throwing leg name or null on success.",
+          "used_by": [
+            "SourceNetState.source_network_io_write_server_data_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetworkIoWriteServerDataProof",
+      "rule": "Source-backed NetworkIO.writeServerData() state."
+    },
+    "source_network_io_read_server_data_state_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_network_io_read_server_data_state",
+      "source_slice": "N2903",
+      "keys": {
+        "ping": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/NetworkIO.java",
+          "java_expr": "    public static Host readServerData(int ping, String hostAddress, ByteBuffer buffer){",
+          "rule": "Ping passed through to Host.",
+          "used_by": [
+            "SourceNetState.source_network_io_read_server_data_state"
+          ]
+        },
+        "host_address": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/NetworkIO.java",
+          "java_expr": "    public static Host readServerData(int ping, String hostAddress, ByteBuffer buffer){",
+          "rule": "Host address string passed through to Host.",
+          "used_by": [
+            "SourceNetState.source_network_io_read_server_data_state"
+          ]
+        },
+        "buffer": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/NetworkIO.java",
+          "java_expr": "    public static Host readServerData(int ping, String hostAddress, ByteBuffer buffer){",
+          "rule": "Buffer bytes as PackedByteArray or null.",
+          "used_by": [
+            "SourceNetState.source_network_io_read_server_data_state"
+          ]
+        },
+        "vars_port": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/NetworkIO.java",
+          "java_expr": "        int hostPort = port != 0 ? port : Vars.port;",
+          "rule": "Vars.port fallback when the read port is 0.",
+          "used_by": [
+            "SourceNetState.source_network_io_read_server_data_state"
+          ]
+        },
+        "gamemode_names": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/NetworkIO.java",
+          "java_expr": "        Gamemode gamemode = Gamemode.all[mode < Gamemode.all.length ? mode : 0];",
+          "rule": "Gamemode.all names in ordinal order.",
+          "used_by": [
+            "SourceNetState.source_network_io_read_server_data_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetworkIoReadServerDataProof",
+      "rule": "Source-backed NetworkIO.readServerData(int,String,ByteBuffer) state."
+    },
+    "source_network_io_read_server_data_state_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_network_io_read_server_data_state",
+      "source_slice": "N2903",
+      "keys": {
+        "host": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/NetworkIO.java",
+          "java_expr": "        return new Host(ping, host, hostAddress, hostPort, map, wave, players, version, vertype, gamemode, limit, description, modeName.isEmpty() ? null : modeName);",
+          "rule": "Host descriptor fields in constructor order, or null on throw.",
+          "used_by": [
+            "SourceNetState.source_network_io_read_server_data_state"
+          ]
+        },
+        "position": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/NetworkIO.java",
+          "java_expr": "        short port = buffer.getShort();",
+          "rule": "Buffer position reached.",
+          "used_by": [
+            "SourceNetState.source_network_io_read_server_data_state"
+          ]
+        },
+        "mode": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/NetworkIO.java",
+          "java_expr": "        byte mode = buffer.get();",
+          "rule": "Signed mode byte read, or null before that leg.",
+          "used_by": [
+            "SourceNetState.source_network_io_read_server_data_state"
+          ]
+        },
+        "error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/NetworkIO.java",
+          "java_expr": "        Gamemode gamemode = Gamemode.all[mode < Gamemode.all.length ? mode : 0];",
+          "rule": "BufferUnderflow/ArrayIndexOutOfBounds/NullPointer descriptor or null.",
+          "used_by": [
+            "SourceNetState.source_network_io_read_server_data_state"
+          ]
+        },
+        "stage": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/NetworkIO.java",
+          "java_expr": "        String host = readString(buffer);",
+          "rule": "Throwing leg name or null on success.",
+          "used_by": [
+            "SourceNetState.source_network_io_read_server_data_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetworkIoReadServerDataProof",
+      "rule": "Source-backed NetworkIO.readServerData(int,String,ByteBuffer) state."
+    },
+    "source_network_io_write_string_maxlen_state_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_network_io_write_string_maxlen_state",
+      "source_slice": "N2903",
+      "keys": {
+        "string": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/NetworkIO.java",
+          "java_expr": "    private static void writeString(ByteBuffer buffer, String string, int maxlen){",
+          "rule": "String to encode or null.",
+          "used_by": [
+            "SourceNetState.source_network_io_write_string_maxlen_state"
+          ]
+        },
+        "maxlen": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/NetworkIO.java",
+          "java_expr": "        if(bytes.length > maxlen){",
+          "rule": "Maximum UTF-8 bytes kept.",
+          "used_by": [
+            "SourceNetState.source_network_io_write_string_maxlen_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetworkIoWriteStringMaxlenProof",
+      "rule": "Source-backed NetworkIO.writeString(ByteBuffer,String,int) state."
+    },
+    "source_network_io_write_string_maxlen_state_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_network_io_write_string_maxlen_state",
+      "source_slice": "N2903",
+      "keys": {
+        "bytes": {
+          "type": "PackedByteArray",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/NetworkIO.java",
+          "java_expr": "        buffer.put((byte)bytes.length);",
+          "rule": "Length byte plus truncated UTF-8 bytes put into the buffer.",
+          "used_by": [
+            "SourceNetState.source_network_io_write_string_maxlen_state"
+          ]
+        },
+        "length": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/NetworkIO.java",
+          "java_expr": "        buffer.put((byte)bytes.length);",
+          "rule": "Final byte length after truncation.",
+          "used_by": [
+            "SourceNetState.source_network_io_write_string_maxlen_state"
+          ]
+        },
+        "length_byte": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/NetworkIO.java",
+          "java_expr": "        buffer.put((byte)bytes.length);",
+          "rule": "Signed (byte)length value written, wraps past 127.",
+          "used_by": [
+            "SourceNetState.source_network_io_write_string_maxlen_state"
+          ]
+        },
+        "truncated": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/NetworkIO.java",
+          "java_expr": "        if(bytes.length > maxlen){",
+          "rule": "Whether UTF-8 bytes exceeded maxlen.",
+          "used_by": [
+            "SourceNetState.source_network_io_write_string_maxlen_state"
+          ]
+        },
+        "error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/NetworkIO.java",
+          "java_expr": "            bytes = Arrays.copyOfRange(bytes, 0, maxlen);",
+          "rule": "NullPointer/IllegalArgument descriptor or null.",
+          "used_by": [
+            "SourceNetState.source_network_io_write_string_maxlen_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetworkIoWriteStringMaxlenProof",
+      "rule": "Source-backed NetworkIO.writeString(ByteBuffer,String,int) state."
     }
   },
   "version": 1

@@ -164705,6 +164705,190 @@
       ],
       "runtime_proof": "/root/C08StreamableIncrementalStreamCloseProof",
       "rule": "Source-backed Streamable.IncrementalStream.close() state."
+    },
+    "SourceNetState.source_network_io_write_server_data_state": {
+      "status": "active",
+      "source_slice": "N2903",
+      "java_source": "core/src/mindustry/net/NetworkIO.java",
+      "source_method": "NetworkIO.writeServerData()",
+      "params": [
+        {
+          "name": "headless",
+          "type": "bool",
+          "schema": "source_network_io_write_server_data_state_input.headless"
+        },
+        {
+          "name": "server_name",
+          "type": "Variant",
+          "schema": "source_network_io_write_server_data_state_input.server_name"
+        },
+        {
+          "name": "player_name",
+          "type": "Variant",
+          "schema": "source_network_io_write_server_data_state_input.player_name"
+        },
+        {
+          "name": "desc",
+          "type": "Variant",
+          "schema": "source_network_io_write_server_data_state_input.desc"
+        },
+        {
+          "name": "map_name",
+          "type": "Variant",
+          "schema": "source_network_io_write_server_data_state_input.map_name"
+        },
+        {
+          "name": "total_players_setting",
+          "type": "Variant",
+          "schema": "source_network_io_write_server_data_state_input.total_players_setting"
+        },
+        {
+          "name": "player_count",
+          "type": "int",
+          "schema": "source_network_io_write_server_data_state_input.player_count"
+        },
+        {
+          "name": "wave",
+          "type": "int",
+          "schema": "source_network_io_write_server_data_state_input.wave"
+        },
+        {
+          "name": "version_build",
+          "type": "int",
+          "schema": "source_network_io_write_server_data_state_input.version_build"
+        },
+        {
+          "name": "version_type",
+          "type": "Variant",
+          "schema": "source_network_io_write_server_data_state_input.version_type"
+        },
+        {
+          "name": "mode_ordinal",
+          "type": "int",
+          "schema": "source_network_io_write_server_data_state_input.mode_ordinal"
+        },
+        {
+          "name": "player_limit",
+          "type": "int",
+          "schema": "source_network_io_write_server_data_state_input.player_limit"
+        },
+        {
+          "name": "mode_name",
+          "type": "Variant",
+          "schema": "source_network_io_write_server_data_state_input.mode_name"
+        },
+        {
+          "name": "port_setting",
+          "type": "Variant",
+          "schema": "source_network_io_write_server_data_state_input.port_setting"
+        },
+        {
+          "name": "default_port",
+          "type": "int",
+          "schema": "source_network_io_write_server_data_state_input.default_port"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "bytes",
+        "capacity",
+        "position",
+        "name",
+        "description",
+        "error",
+        "stage"
+      ],
+      "tests": [
+        "test_c08_network_io_write_server_data_registration",
+        "test_all_c08_network_io_write_server_data_input_evidence_is_exact",
+        "test_network_io_write_server_data_state",
+        "test_reference_graph_and_actual_c08_network_io_write_server_data"
+      ],
+      "runtime_proof": "/root/C08NetworkIoWriteServerDataProof",
+      "rule": "Source-backed NetworkIO.writeServerData() state."
+    },
+    "SourceNetState.source_network_io_read_server_data_state": {
+      "status": "active",
+      "source_slice": "N2903",
+      "java_source": "core/src/mindustry/net/NetworkIO.java",
+      "source_method": "NetworkIO.readServerData(int,String,ByteBuffer)",
+      "params": [
+        {
+          "name": "ping",
+          "type": "int",
+          "schema": "source_network_io_read_server_data_state_input.ping"
+        },
+        {
+          "name": "host_address",
+          "type": "Variant",
+          "schema": "source_network_io_read_server_data_state_input.host_address"
+        },
+        {
+          "name": "buffer",
+          "type": "Variant",
+          "schema": "source_network_io_read_server_data_state_input.buffer"
+        },
+        {
+          "name": "vars_port",
+          "type": "int",
+          "schema": "source_network_io_read_server_data_state_input.vars_port"
+        },
+        {
+          "name": "gamemode_names",
+          "type": "Array",
+          "schema": "source_network_io_read_server_data_state_input.gamemode_names"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "host",
+        "position",
+        "mode",
+        "error",
+        "stage"
+      ],
+      "tests": [
+        "test_c08_network_io_read_server_data_registration",
+        "test_all_c08_network_io_read_server_data_input_evidence_is_exact",
+        "test_network_io_read_server_data_state",
+        "test_reference_graph_and_actual_c08_network_io_read_server_data"
+      ],
+      "runtime_proof": "/root/C08NetworkIoReadServerDataProof",
+      "rule": "Source-backed NetworkIO.readServerData(int,String,ByteBuffer) state."
+    },
+    "SourceNetState.source_network_io_write_string_maxlen_state": {
+      "status": "active",
+      "source_slice": "N2903",
+      "java_source": "core/src/mindustry/net/NetworkIO.java",
+      "source_method": "NetworkIO.writeString(ByteBuffer,String,int)",
+      "params": [
+        {
+          "name": "string",
+          "type": "Variant",
+          "schema": "source_network_io_write_string_maxlen_state_input.string"
+        },
+        {
+          "name": "maxlen",
+          "type": "int",
+          "schema": "source_network_io_write_string_maxlen_state_input.maxlen"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "bytes",
+        "length",
+        "length_byte",
+        "truncated",
+        "error"
+      ],
+      "tests": [
+        "test_c08_network_io_write_string_maxlen_registration",
+        "test_all_c08_network_io_write_string_maxlen_input_evidence_is_exact",
+        "test_network_io_write_string_maxlen_state",
+        "test_reference_graph_and_actual_c08_network_io_write_string_maxlen"
+      ],
+      "runtime_proof": "/root/C08NetworkIoWriteStringMaxlenProof",
+      "rule": "Source-backed NetworkIO.writeString(ByteBuffer,String,int) state."
     }
   },
   "policy": {
