@@ -367369,6 +367369,806 @@
         "test_reference_graph_and_actual_c08_steam_admin_fetch"
       ],
       "runtime_proof": "/root/C08SteamAdminFetchProof"
+    },
+    "source_administration_player_action_set_tile_state_input.state": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_player_action_set_tile_state",
+      "godot_symbol": "source_administration_player_action_set_tile_state_input.state",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.PlayerAction.set(Player,ActionType,Tile)",
+      "java_expr": "        public PlayerAction set(Player player, ActionType type, Tile tile){",
+      "rule": "Pooled PlayerAction field state mutated in place.",
+      "tests": [
+        "test_c08_administration_player_action_set_tile_registration",
+        "test_all_c08_administration_player_action_set_tile_input_evidence_is_exact",
+        "test_administration_player_action_set_tile_state",
+        "test_reference_graph_and_actual_c08_administration_player_action_set_tile"
+      ],
+      "runtime_proof": "/root/C08AdministrationPlayerActionSetTileProof"
+    },
+    "source_administration_player_action_set_tile_state_input.player": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_player_action_set_tile_state",
+      "godot_symbol": "source_administration_player_action_set_tile_state_input.player",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.PlayerAction.set(Player,ActionType,Tile)",
+      "java_expr": "            this.player = player;",
+      "rule": "Player assigned to the pooled action.",
+      "tests": [
+        "test_c08_administration_player_action_set_tile_registration",
+        "test_all_c08_administration_player_action_set_tile_input_evidence_is_exact",
+        "test_administration_player_action_set_tile_state",
+        "test_reference_graph_and_actual_c08_administration_player_action_set_tile"
+      ],
+      "runtime_proof": "/root/C08AdministrationPlayerActionSetTileProof"
+    },
+    "source_administration_player_action_set_tile_state_input.type": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_player_action_set_tile_state",
+      "godot_symbol": "source_administration_player_action_set_tile_state_input.type",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.PlayerAction.set(Player,ActionType,Tile)",
+      "java_expr": "            this.type = type;",
+      "rule": "ActionType assigned to the pooled action.",
+      "tests": [
+        "test_c08_administration_player_action_set_tile_registration",
+        "test_all_c08_administration_player_action_set_tile_input_evidence_is_exact",
+        "test_administration_player_action_set_tile_state",
+        "test_reference_graph_and_actual_c08_administration_player_action_set_tile"
+      ],
+      "runtime_proof": "/root/C08AdministrationPlayerActionSetTileProof"
+    },
+    "source_administration_player_action_set_tile_state_input.tile": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_player_action_set_tile_state",
+      "godot_symbol": "source_administration_player_action_set_tile_state_input.tile",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.PlayerAction.set(Player,ActionType,Tile)",
+      "java_expr": "        public PlayerAction set(Player player, ActionType type, Tile tile){",
+      "rule": "Tile assigned to the pooled action; the this.tile line is already exact-owned by N2699 and is not re-claimed.",
+      "tests": [
+        "test_c08_administration_player_action_set_tile_registration",
+        "test_all_c08_administration_player_action_set_tile_input_evidence_is_exact",
+        "test_administration_player_action_set_tile_state",
+        "test_reference_graph_and_actual_c08_administration_player_action_set_tile"
+      ],
+      "runtime_proof": "/root/C08AdministrationPlayerActionSetTileProof"
+    },
+    "source_administration_player_action_set_tile_state_result.state": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_player_action_set_tile_state",
+      "godot_symbol": "source_administration_player_action_set_tile_state_result.state",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.PlayerAction.set(Player,ActionType,Tile)",
+      "java_expr": "        public PlayerAction set(Player player, ActionType type, Tile tile){",
+      "rule": "The same pooled action state, mutated in place and returned (return this).",
+      "tests": [
+        "test_c08_administration_player_action_set_tile_registration",
+        "test_all_c08_administration_player_action_set_tile_input_evidence_is_exact",
+        "test_administration_player_action_set_tile_state",
+        "test_reference_graph_and_actual_c08_administration_player_action_set_tile"
+      ],
+      "runtime_proof": "/root/C08AdministrationPlayerActionSetTileProof"
+    },
+    "source_administration_player_action_set_tile_state_result.player": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_player_action_set_tile_state",
+      "godot_symbol": "source_administration_player_action_set_tile_state_result.player",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.PlayerAction.set(Player,ActionType,Tile)",
+      "java_expr": "            this.player = player;",
+      "rule": "player after assignment.",
+      "tests": [
+        "test_c08_administration_player_action_set_tile_registration",
+        "test_all_c08_administration_player_action_set_tile_input_evidence_is_exact",
+        "test_administration_player_action_set_tile_state",
+        "test_reference_graph_and_actual_c08_administration_player_action_set_tile"
+      ],
+      "runtime_proof": "/root/C08AdministrationPlayerActionSetTileProof"
+    },
+    "source_administration_player_action_set_tile_state_result.type": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_player_action_set_tile_state",
+      "godot_symbol": "source_administration_player_action_set_tile_state_result.type",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.PlayerAction.set(Player,ActionType,Tile)",
+      "java_expr": "            this.type = type;",
+      "rule": "type after assignment.",
+      "tests": [
+        "test_c08_administration_player_action_set_tile_registration",
+        "test_all_c08_administration_player_action_set_tile_input_evidence_is_exact",
+        "test_administration_player_action_set_tile_state",
+        "test_reference_graph_and_actual_c08_administration_player_action_set_tile"
+      ],
+      "runtime_proof": "/root/C08AdministrationPlayerActionSetTileProof"
+    },
+    "source_administration_player_action_set_tile_state_result.tile": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_player_action_set_tile_state",
+      "godot_symbol": "source_administration_player_action_set_tile_state_result.tile",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.PlayerAction.set(Player,ActionType,Tile)",
+      "java_expr": "        public PlayerAction set(Player player, ActionType type, Tile tile){",
+      "rule": "tile after assignment.",
+      "tests": [
+        "test_c08_administration_player_action_set_tile_registration",
+        "test_all_c08_administration_player_action_set_tile_input_evidence_is_exact",
+        "test_administration_player_action_set_tile_state",
+        "test_reference_graph_and_actual_c08_administration_player_action_set_tile"
+      ],
+      "runtime_proof": "/root/C08AdministrationPlayerActionSetTileProof"
+    },
+    "source_administration_player_action_set_tile_state_result.unit": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_player_action_set_tile_state",
+      "godot_symbol": "source_administration_player_action_set_tile_state_result.unit",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.PlayerAction.set(Player,ActionType,Tile)",
+      "java_expr": "        public PlayerAction set(Player player, ActionType type, Tile tile){",
+      "rule": "unit is NOT cleared by the Tile overload (bug-faithful): a stale unit from a previous pooled use survives.",
+      "tests": [
+        "test_c08_administration_player_action_set_tile_registration",
+        "test_all_c08_administration_player_action_set_tile_input_evidence_is_exact",
+        "test_administration_player_action_set_tile_state",
+        "test_reference_graph_and_actual_c08_administration_player_action_set_tile"
+      ],
+      "runtime_proof": "/root/C08AdministrationPlayerActionSetTileProof"
+    },
+    "source_administration_player_action_set_unit_state_input.state": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_player_action_set_unit_state",
+      "godot_symbol": "source_administration_player_action_set_unit_state_input.state",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.PlayerAction.set(Player,ActionType,Unit)",
+      "java_expr": "        public PlayerAction set(Player player, ActionType type, Unit unit){",
+      "rule": "Pooled PlayerAction field state mutated in place.",
+      "tests": [
+        "test_c08_administration_player_action_set_unit_registration",
+        "test_all_c08_administration_player_action_set_unit_input_evidence_is_exact",
+        "test_administration_player_action_set_unit_state",
+        "test_reference_graph_and_actual_c08_administration_player_action_set_unit"
+      ],
+      "runtime_proof": "/root/C08AdministrationPlayerActionSetUnitProof"
+    },
+    "source_administration_player_action_set_unit_state_input.player": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_player_action_set_unit_state",
+      "godot_symbol": "source_administration_player_action_set_unit_state_input.player",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.PlayerAction.set(Player,ActionType,Unit)",
+      "java_expr": "            this.player = player;",
+      "rule": "Player assigned to the pooled action.",
+      "tests": [
+        "test_c08_administration_player_action_set_unit_registration",
+        "test_all_c08_administration_player_action_set_unit_input_evidence_is_exact",
+        "test_administration_player_action_set_unit_state",
+        "test_reference_graph_and_actual_c08_administration_player_action_set_unit"
+      ],
+      "runtime_proof": "/root/C08AdministrationPlayerActionSetUnitProof"
+    },
+    "source_administration_player_action_set_unit_state_input.type": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_player_action_set_unit_state",
+      "godot_symbol": "source_administration_player_action_set_unit_state_input.type",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.PlayerAction.set(Player,ActionType,Unit)",
+      "java_expr": "            this.type = type;",
+      "rule": "ActionType assigned to the pooled action.",
+      "tests": [
+        "test_c08_administration_player_action_set_unit_registration",
+        "test_all_c08_administration_player_action_set_unit_input_evidence_is_exact",
+        "test_administration_player_action_set_unit_state",
+        "test_reference_graph_and_actual_c08_administration_player_action_set_unit"
+      ],
+      "runtime_proof": "/root/C08AdministrationPlayerActionSetUnitProof"
+    },
+    "source_administration_player_action_set_unit_state_input.unit": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_player_action_set_unit_state",
+      "godot_symbol": "source_administration_player_action_set_unit_state_input.unit",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.PlayerAction.set(Player,ActionType,Unit)",
+      "java_expr": "        public PlayerAction set(Player player, ActionType type, Unit unit){",
+      "rule": "Unit assigned to the pooled action; the this.unit line is already exact-owned by N2699 and is not re-claimed.",
+      "tests": [
+        "test_c08_administration_player_action_set_unit_registration",
+        "test_all_c08_administration_player_action_set_unit_input_evidence_is_exact",
+        "test_administration_player_action_set_unit_state",
+        "test_reference_graph_and_actual_c08_administration_player_action_set_unit"
+      ],
+      "runtime_proof": "/root/C08AdministrationPlayerActionSetUnitProof"
+    },
+    "source_administration_player_action_set_unit_state_result.state": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_player_action_set_unit_state",
+      "godot_symbol": "source_administration_player_action_set_unit_state_result.state",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.PlayerAction.set(Player,ActionType,Unit)",
+      "java_expr": "        public PlayerAction set(Player player, ActionType type, Unit unit){",
+      "rule": "The same pooled action state, mutated in place and returned (return this).",
+      "tests": [
+        "test_c08_administration_player_action_set_unit_registration",
+        "test_all_c08_administration_player_action_set_unit_input_evidence_is_exact",
+        "test_administration_player_action_set_unit_state",
+        "test_reference_graph_and_actual_c08_administration_player_action_set_unit"
+      ],
+      "runtime_proof": "/root/C08AdministrationPlayerActionSetUnitProof"
+    },
+    "source_administration_player_action_set_unit_state_result.player": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_player_action_set_unit_state",
+      "godot_symbol": "source_administration_player_action_set_unit_state_result.player",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.PlayerAction.set(Player,ActionType,Unit)",
+      "java_expr": "            this.player = player;",
+      "rule": "player after assignment.",
+      "tests": [
+        "test_c08_administration_player_action_set_unit_registration",
+        "test_all_c08_administration_player_action_set_unit_input_evidence_is_exact",
+        "test_administration_player_action_set_unit_state",
+        "test_reference_graph_and_actual_c08_administration_player_action_set_unit"
+      ],
+      "runtime_proof": "/root/C08AdministrationPlayerActionSetUnitProof"
+    },
+    "source_administration_player_action_set_unit_state_result.type": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_player_action_set_unit_state",
+      "godot_symbol": "source_administration_player_action_set_unit_state_result.type",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.PlayerAction.set(Player,ActionType,Unit)",
+      "java_expr": "            this.type = type;",
+      "rule": "type after assignment.",
+      "tests": [
+        "test_c08_administration_player_action_set_unit_registration",
+        "test_all_c08_administration_player_action_set_unit_input_evidence_is_exact",
+        "test_administration_player_action_set_unit_state",
+        "test_reference_graph_and_actual_c08_administration_player_action_set_unit"
+      ],
+      "runtime_proof": "/root/C08AdministrationPlayerActionSetUnitProof"
+    },
+    "source_administration_player_action_set_unit_state_result.unit": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_player_action_set_unit_state",
+      "godot_symbol": "source_administration_player_action_set_unit_state_result.unit",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.PlayerAction.set(Player,ActionType,Unit)",
+      "java_expr": "        public PlayerAction set(Player player, ActionType type, Unit unit){",
+      "rule": "unit after assignment.",
+      "tests": [
+        "test_c08_administration_player_action_set_unit_registration",
+        "test_all_c08_administration_player_action_set_unit_input_evidence_is_exact",
+        "test_administration_player_action_set_unit_state",
+        "test_reference_graph_and_actual_c08_administration_player_action_set_unit"
+      ],
+      "runtime_proof": "/root/C08AdministrationPlayerActionSetUnitProof"
+    },
+    "source_administration_player_action_set_unit_state_result.tile": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_player_action_set_unit_state",
+      "godot_symbol": "source_administration_player_action_set_unit_state_result.tile",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.PlayerAction.set(Player,ActionType,Unit)",
+      "java_expr": "        public PlayerAction set(Player player, ActionType type, Unit unit){",
+      "rule": "tile is NOT cleared by the Unit overload (bug-faithful): a stale tile from a previous pooled use survives.",
+      "tests": [
+        "test_c08_administration_player_action_set_unit_registration",
+        "test_all_c08_administration_player_action_set_unit_input_evidence_is_exact",
+        "test_administration_player_action_set_unit_state",
+        "test_reference_graph_and_actual_c08_administration_player_action_set_unit"
+      ],
+      "runtime_proof": "/root/C08AdministrationPlayerActionSetUnitProof"
+    },
+    "source_administration_player_action_reset_state_input.state": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_player_action_reset_state",
+      "godot_symbol": "source_administration_player_action_reset_state_input.state",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.PlayerAction.reset()",
+      "java_expr": "            item = null;",
+      "rule": "Pooled PlayerAction field state mutated in place by Poolable.reset().",
+      "tests": [
+        "test_c08_administration_player_action_reset_registration",
+        "test_all_c08_administration_player_action_reset_input_evidence_is_exact",
+        "test_administration_player_action_reset_state",
+        "test_reference_graph_and_actual_c08_administration_player_action_reset"
+      ],
+      "runtime_proof": "/root/C08AdministrationPlayerActionResetProof"
+    },
+    "source_administration_player_action_reset_state_result.state": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_player_action_reset_state",
+      "godot_symbol": "source_administration_player_action_reset_state_result.state",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.PlayerAction.reset()",
+      "java_expr": "            item = null;",
+      "rule": "The same pooled action state after reset.",
+      "tests": [
+        "test_c08_administration_player_action_reset_registration",
+        "test_all_c08_administration_player_action_reset_input_evidence_is_exact",
+        "test_administration_player_action_reset_state",
+        "test_reference_graph_and_actual_c08_administration_player_action_reset"
+      ],
+      "runtime_proof": "/root/C08AdministrationPlayerActionResetProof"
+    },
+    "source_administration_player_action_reset_state_result.item": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_player_action_reset_state",
+      "godot_symbol": "source_administration_player_action_reset_state_result.item",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.PlayerAction.reset()",
+      "java_expr": "            item = null;",
+      "rule": "item cleared to null.",
+      "tests": [
+        "test_c08_administration_player_action_reset_registration",
+        "test_all_c08_administration_player_action_reset_input_evidence_is_exact",
+        "test_administration_player_action_reset_state",
+        "test_reference_graph_and_actual_c08_administration_player_action_reset"
+      ],
+      "runtime_proof": "/root/C08AdministrationPlayerActionResetProof"
+    },
+    "source_administration_player_action_reset_state_result.item_amount": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_player_action_reset_state",
+      "godot_symbol": "source_administration_player_action_reset_state_result.item_amount",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.PlayerAction.reset()",
+      "java_expr": "            itemAmount = 0;",
+      "rule": "itemAmount cleared to 0.",
+      "tests": [
+        "test_c08_administration_player_action_reset_registration",
+        "test_all_c08_administration_player_action_reset_input_evidence_is_exact",
+        "test_administration_player_action_reset_state",
+        "test_reference_graph_and_actual_c08_administration_player_action_reset"
+      ],
+      "runtime_proof": "/root/C08AdministrationPlayerActionResetProof"
+    },
+    "source_administration_player_action_reset_state_result.config": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_player_action_reset_state",
+      "godot_symbol": "source_administration_player_action_reset_state_result.config",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.PlayerAction.reset()",
+      "java_expr": "            config = null;",
+      "rule": "config cleared to null.",
+      "tests": [
+        "test_c08_administration_player_action_reset_registration",
+        "test_all_c08_administration_player_action_reset_input_evidence_is_exact",
+        "test_administration_player_action_reset_state",
+        "test_reference_graph_and_actual_c08_administration_player_action_reset"
+      ],
+      "runtime_proof": "/root/C08AdministrationPlayerActionResetProof"
+    },
+    "source_administration_player_action_reset_state_result.player": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_player_action_reset_state",
+      "godot_symbol": "source_administration_player_action_reset_state_result.player",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.PlayerAction.reset()",
+      "java_expr": "            player = null;",
+      "rule": "player cleared to null.",
+      "tests": [
+        "test_c08_administration_player_action_reset_registration",
+        "test_all_c08_administration_player_action_reset_input_evidence_is_exact",
+        "test_administration_player_action_reset_state",
+        "test_reference_graph_and_actual_c08_administration_player_action_reset"
+      ],
+      "runtime_proof": "/root/C08AdministrationPlayerActionResetProof"
+    },
+    "source_administration_player_action_reset_state_result.type": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_player_action_reset_state",
+      "godot_symbol": "source_administration_player_action_reset_state_result.type",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.PlayerAction.reset()",
+      "java_expr": "            type = null;",
+      "rule": "type cleared to null.",
+      "tests": [
+        "test_c08_administration_player_action_reset_registration",
+        "test_all_c08_administration_player_action_reset_input_evidence_is_exact",
+        "test_administration_player_action_reset_state",
+        "test_reference_graph_and_actual_c08_administration_player_action_reset"
+      ],
+      "runtime_proof": "/root/C08AdministrationPlayerActionResetProof"
+    },
+    "source_administration_player_action_reset_state_result.tile": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_player_action_reset_state",
+      "godot_symbol": "source_administration_player_action_reset_state_result.tile",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.PlayerAction.reset()",
+      "java_expr": "            tile = null;",
+      "rule": "tile cleared to null.",
+      "tests": [
+        "test_c08_administration_player_action_reset_registration",
+        "test_all_c08_administration_player_action_reset_input_evidence_is_exact",
+        "test_administration_player_action_reset_state",
+        "test_reference_graph_and_actual_c08_administration_player_action_reset"
+      ],
+      "runtime_proof": "/root/C08AdministrationPlayerActionResetProof"
+    },
+    "source_administration_player_action_reset_state_result.block": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_player_action_reset_state",
+      "godot_symbol": "source_administration_player_action_reset_state_result.block",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.PlayerAction.reset()",
+      "java_expr": "            block = null;",
+      "rule": "block cleared to null.",
+      "tests": [
+        "test_c08_administration_player_action_reset_registration",
+        "test_all_c08_administration_player_action_reset_input_evidence_is_exact",
+        "test_administration_player_action_reset_state",
+        "test_reference_graph_and_actual_c08_administration_player_action_reset"
+      ],
+      "runtime_proof": "/root/C08AdministrationPlayerActionResetProof"
+    },
+    "source_administration_player_action_reset_state_result.unit": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_player_action_reset_state",
+      "godot_symbol": "source_administration_player_action_reset_state_result.unit",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.PlayerAction.reset()",
+      "java_expr": "            unit = null;",
+      "rule": "unit cleared to null.",
+      "tests": [
+        "test_c08_administration_player_action_reset_registration",
+        "test_all_c08_administration_player_action_reset_input_evidence_is_exact",
+        "test_administration_player_action_reset_state",
+        "test_reference_graph_and_actual_c08_administration_player_action_reset"
+      ],
+      "runtime_proof": "/root/C08AdministrationPlayerActionResetProof"
+    },
+    "source_administration_player_action_reset_state_result.plans": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_player_action_reset_state",
+      "godot_symbol": "source_administration_player_action_reset_state_result.plans",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.PlayerAction.reset()",
+      "java_expr": "            plans = null;",
+      "rule": "plans cleared to null.",
+      "tests": [
+        "test_c08_administration_player_action_reset_registration",
+        "test_all_c08_administration_player_action_reset_input_evidence_is_exact",
+        "test_administration_player_action_reset_state",
+        "test_reference_graph_and_actual_c08_administration_player_action_reset"
+      ],
+      "runtime_proof": "/root/C08AdministrationPlayerActionResetProof"
+    },
+    "source_administration_player_action_reset_state_result.rotation": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_player_action_reset_state",
+      "godot_symbol": "source_administration_player_action_reset_state_result.rotation",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.PlayerAction.reset()",
+      "java_expr": "            plans = null;",
+      "rule": "rotation is NOT reset (bug-faithful): stale value survives pooling.",
+      "tests": [
+        "test_c08_administration_player_action_reset_registration",
+        "test_all_c08_administration_player_action_reset_input_evidence_is_exact",
+        "test_administration_player_action_reset_state",
+        "test_reference_graph_and_actual_c08_administration_player_action_reset"
+      ],
+      "runtime_proof": "/root/C08AdministrationPlayerActionResetProof"
+    },
+    "source_administration_player_action_reset_state_result.payload": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_player_action_reset_state",
+      "godot_symbol": "source_administration_player_action_reset_state_result.payload",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.PlayerAction.reset()",
+      "java_expr": "            plans = null;",
+      "rule": "payload is NOT reset (bug-faithful).",
+      "tests": [
+        "test_c08_administration_player_action_reset_registration",
+        "test_all_c08_administration_player_action_reset_input_evidence_is_exact",
+        "test_administration_player_action_reset_state",
+        "test_reference_graph_and_actual_c08_administration_player_action_reset"
+      ],
+      "runtime_proof": "/root/C08AdministrationPlayerActionResetProof"
+    },
+    "source_administration_player_action_reset_state_result.unit_ids": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_player_action_reset_state",
+      "godot_symbol": "source_administration_player_action_reset_state_result.unit_ids",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.PlayerAction.reset()",
+      "java_expr": "            plans = null;",
+      "rule": "unitIDs is NOT reset (bug-faithful).",
+      "tests": [
+        "test_c08_administration_player_action_reset_registration",
+        "test_all_c08_administration_player_action_reset_input_evidence_is_exact",
+        "test_administration_player_action_reset_state",
+        "test_reference_graph_and_actual_c08_administration_player_action_reset"
+      ],
+      "runtime_proof": "/root/C08AdministrationPlayerActionResetProof"
+    },
+    "source_administration_player_action_reset_state_result.unit_command": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_player_action_reset_state",
+      "godot_symbol": "source_administration_player_action_reset_state_result.unit_command",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.PlayerAction.reset()",
+      "java_expr": "            plans = null;",
+      "rule": "unitCommand is NOT reset (bug-faithful).",
+      "tests": [
+        "test_c08_administration_player_action_reset_registration",
+        "test_all_c08_administration_player_action_reset_input_evidence_is_exact",
+        "test_administration_player_action_reset_state",
+        "test_reference_graph_and_actual_c08_administration_player_action_reset"
+      ],
+      "runtime_proof": "/root/C08AdministrationPlayerActionResetProof"
+    },
+    "source_administration_player_action_reset_state_result.building_positions": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_player_action_reset_state",
+      "godot_symbol": "source_administration_player_action_reset_state_result.building_positions",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.PlayerAction.reset()",
+      "java_expr": "            plans = null;",
+      "rule": "buildingPositions is NOT reset (bug-faithful).",
+      "tests": [
+        "test_c08_administration_player_action_reset_registration",
+        "test_all_c08_administration_player_action_reset_input_evidence_is_exact",
+        "test_administration_player_action_reset_state",
+        "test_reference_graph_and_actual_c08_administration_player_action_reset"
+      ],
+      "runtime_proof": "/root/C08AdministrationPlayerActionResetProof"
+    },
+    "source_administration_player_action_reset_state_result.ping_text": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_player_action_reset_state",
+      "godot_symbol": "source_administration_player_action_reset_state_result.ping_text",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.PlayerAction.reset()",
+      "java_expr": "            plans = null;",
+      "rule": "pingText is NOT reset (bug-faithful).",
+      "tests": [
+        "test_c08_administration_player_action_reset_registration",
+        "test_all_c08_administration_player_action_reset_input_evidence_is_exact",
+        "test_administration_player_action_reset_state",
+        "test_reference_graph_and_actual_c08_administration_player_action_reset"
+      ],
+      "runtime_proof": "/root/C08AdministrationPlayerActionResetProof"
+    },
+    "source_administration_player_action_reset_state_result.ping_x": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_player_action_reset_state",
+      "godot_symbol": "source_administration_player_action_reset_state_result.ping_x",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.PlayerAction.reset()",
+      "java_expr": "            plans = null;",
+      "rule": "pingX is NOT reset (bug-faithful).",
+      "tests": [
+        "test_c08_administration_player_action_reset_registration",
+        "test_all_c08_administration_player_action_reset_input_evidence_is_exact",
+        "test_administration_player_action_reset_state",
+        "test_reference_graph_and_actual_c08_administration_player_action_reset"
+      ],
+      "runtime_proof": "/root/C08AdministrationPlayerActionResetProof"
+    },
+    "source_administration_player_action_reset_state_result.ping_y": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_player_action_reset_state",
+      "godot_symbol": "source_administration_player_action_reset_state_result.ping_y",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.PlayerAction.reset()",
+      "java_expr": "            plans = null;",
+      "rule": "pingY is NOT reset (bug-faithful).",
+      "tests": [
+        "test_c08_administration_player_action_reset_registration",
+        "test_all_c08_administration_player_action_reset_input_evidence_is_exact",
+        "test_administration_player_action_reset_state",
+        "test_reference_graph_and_actual_c08_administration_player_action_reset"
+      ],
+      "runtime_proof": "/root/C08AdministrationPlayerActionResetProof"
+    },
+    "source_administration_load_state_input.state": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_load_state",
+      "godot_symbol": "source_administration_load_state_input.state",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.load()",
+      "java_expr": "        loaded = true;",
+      "rule": "Administration field state mutated in place; banned_names entries append to the existing list.",
+      "tests": [
+        "test_c08_administration_load_registration",
+        "test_all_c08_administration_load_input_evidence_is_exact",
+        "test_administration_load_state",
+        "test_reference_graph_and_actual_c08_administration_load"
+      ],
+      "runtime_proof": "/root/C08AdministrationLoadProof"
+    },
+    "source_administration_load_state_input.settings": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_load_state",
+      "godot_symbol": "source_administration_load_state_input.settings",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.load()",
+      "java_expr": "        playerInfo = Core.settings.getJson(\"player-data\", ObjectMap.class, ObjectMap::new);",
+      "rule": "Precomputed Core.settings JSON values by settings key; absent keys take the Java supplier defaults (empty ObjectMap/Seq).",
+      "tests": [
+        "test_c08_administration_load_registration",
+        "test_all_c08_administration_load_input_evidence_is_exact",
+        "test_administration_load_state",
+        "test_reference_graph_and_actual_c08_administration_load"
+      ],
+      "runtime_proof": "/root/C08AdministrationLoadProof"
+    },
+    "source_administration_load_state_input.compile_results": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_load_state",
+      "godot_symbol": "source_administration_load_state_input.compile_results",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.load()",
+      "java_expr": "                bannedNames.add(Pattern.compile(regex, Pattern.CASE_INSENSITIVE));",
+      "rule": "Precomputed Pattern.compile success per banned-names regex, in order; a failure is swallowed by catch(Exception ignored).",
+      "tests": [
+        "test_c08_administration_load_registration",
+        "test_all_c08_administration_load_input_evidence_is_exact",
+        "test_administration_load_state",
+        "test_reference_graph_and_actual_c08_administration_load"
+      ],
+      "runtime_proof": "/root/C08AdministrationLoadProof"
+    },
+    "source_administration_load_state_result.state": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_load_state",
+      "godot_symbol": "source_administration_load_state_result.state",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.load()",
+      "java_expr": "        loaded = true;",
+      "rule": "The same Administration state after load.",
+      "tests": [
+        "test_c08_administration_load_registration",
+        "test_all_c08_administration_load_input_evidence_is_exact",
+        "test_administration_load_state",
+        "test_reference_graph_and_actual_c08_administration_load"
+      ],
+      "runtime_proof": "/root/C08AdministrationLoadProof"
+    },
+    "source_administration_load_state_result.loaded": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_load_state",
+      "godot_symbol": "source_administration_load_state_result.loaded",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.load()",
+      "java_expr": "        loaded = true;",
+      "rule": "loaded is set true first, before any settings read.",
+      "tests": [
+        "test_c08_administration_load_registration",
+        "test_all_c08_administration_load_input_evidence_is_exact",
+        "test_administration_load_state",
+        "test_reference_graph_and_actual_c08_administration_load"
+      ],
+      "runtime_proof": "/root/C08AdministrationLoadProof"
+    },
+    "source_administration_load_state_result.player_info": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_load_state",
+      "godot_symbol": "source_administration_load_state_result.player_info",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.load()",
+      "java_expr": "        playerInfo = Core.settings.getJson(\"player-data\", ObjectMap.class, ObjectMap::new);",
+      "rule": "playerInfo overwritten from player-data (default empty map).",
+      "tests": [
+        "test_c08_administration_load_registration",
+        "test_all_c08_administration_load_input_evidence_is_exact",
+        "test_administration_load_state",
+        "test_reference_graph_and_actual_c08_administration_load"
+      ],
+      "runtime_proof": "/root/C08AdministrationLoadProof"
+    },
+    "source_administration_load_state_result.kicked_ips": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_load_state",
+      "godot_symbol": "source_administration_load_state_result.kicked_ips",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.load()",
+      "java_expr": "        kickedIPs = Core.settings.getJson(\"ip-kicks\", ObjectMap.class, ObjectMap::new);",
+      "rule": "kickedIPs overwritten from ip-kicks (default empty map).",
+      "tests": [
+        "test_c08_administration_load_registration",
+        "test_all_c08_administration_load_input_evidence_is_exact",
+        "test_administration_load_state",
+        "test_reference_graph_and_actual_c08_administration_load"
+      ],
+      "runtime_proof": "/root/C08AdministrationLoadProof"
+    },
+    "source_administration_load_state_result.banned_ips": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_load_state",
+      "godot_symbol": "source_administration_load_state_result.banned_ips",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.load()",
+      "java_expr": "        bannedIPs = Core.settings.getJson(\"ip-bans\", Seq.class, Seq::new);",
+      "rule": "bannedIPs overwritten from ip-bans (default empty Seq).",
+      "tests": [
+        "test_c08_administration_load_registration",
+        "test_all_c08_administration_load_input_evidence_is_exact",
+        "test_administration_load_state",
+        "test_reference_graph_and_actual_c08_administration_load"
+      ],
+      "runtime_proof": "/root/C08AdministrationLoadProof"
+    },
+    "source_administration_load_state_result.whitelist": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_load_state",
+      "godot_symbol": "source_administration_load_state_result.whitelist",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.load()",
+      "java_expr": "        whitelist = Core.settings.getJson(\"whitelist-ids\", Seq.class, Seq::new);",
+      "rule": "whitelist overwritten from whitelist-ids (default empty Seq).",
+      "tests": [
+        "test_c08_administration_load_registration",
+        "test_all_c08_administration_load_input_evidence_is_exact",
+        "test_administration_load_state",
+        "test_reference_graph_and_actual_c08_administration_load"
+      ],
+      "runtime_proof": "/root/C08AdministrationLoadProof"
+    },
+    "source_administration_load_state_result.subnet_bans": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_load_state",
+      "godot_symbol": "source_administration_load_state_result.subnet_bans",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.load()",
+      "java_expr": "        subnetBans = Core.settings.getJson(\"banned-subnets\", Seq.class, Seq::new);",
+      "rule": "subnetBans overwritten from banned-subnets (default empty Seq).",
+      "tests": [
+        "test_c08_administration_load_registration",
+        "test_all_c08_administration_load_input_evidence_is_exact",
+        "test_administration_load_state",
+        "test_reference_graph_and_actual_c08_administration_load"
+      ],
+      "runtime_proof": "/root/C08AdministrationLoadProof"
+    },
+    "source_administration_load_state_result.banned_names": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_load_state",
+      "godot_symbol": "source_administration_load_state_result.banned_names",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.load()",
+      "java_expr": "                bannedNames.add(Pattern.compile(regex, Pattern.CASE_INSENSITIVE));",
+      "rule": "Compiled banned-names patterns appended (flags 2 = CASE_INSENSITIVE) to the existing bannedNames list, which is never cleared first.",
+      "tests": [
+        "test_c08_administration_load_registration",
+        "test_all_c08_administration_load_input_evidence_is_exact",
+        "test_administration_load_state",
+        "test_reference_graph_and_actual_c08_administration_load"
+      ],
+      "runtime_proof": "/root/C08AdministrationLoadProof"
+    },
+    "source_administration_load_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_load_state",
+      "godot_symbol": "source_administration_load_state_result.ops",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.load()",
+      "java_expr": "        loaded = true;",
+      "rule": "Settings read order: player-data, ip-kicks, ip-bans, whitelist-ids, banned-subnets, banned-names.",
+      "tests": [
+        "test_c08_administration_load_registration",
+        "test_all_c08_administration_load_input_evidence_is_exact",
+        "test_administration_load_state",
+        "test_reference_graph_and_actual_c08_administration_load"
+      ],
+      "runtime_proof": "/root/C08AdministrationLoadProof"
+    },
+    "source_administration_load_state_result.modified": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_load_state",
+      "godot_symbol": "source_administration_load_state_result.modified",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.load()",
+      "java_expr": "        loaded = true;",
+      "rule": "modified is not touched by load().",
+      "tests": [
+        "test_c08_administration_load_registration",
+        "test_all_c08_administration_load_input_evidence_is_exact",
+        "test_administration_load_state",
+        "test_reference_graph_and_actual_c08_administration_load"
+      ],
+      "runtime_proof": "/root/C08AdministrationLoadProof"
     }
   },
   "version": 1

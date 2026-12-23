@@ -405978,6 +405978,578 @@
       },
       "runtime_proof": "/root/C08SteamAdminFetchProof",
       "rule": "Source-backed SteamAdmin.fetch() state."
+    },
+    "source_administration_player_action_set_tile_state_input": {
+      "status": "active",
+      "owner": "SourceAdministrationState.source_administration_player_action_set_tile_state",
+      "source_slice": "N2888",
+      "keys": {
+        "state": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        public PlayerAction set(Player player, ActionType type, Tile tile){",
+          "rule": "Pooled PlayerAction field state mutated in place.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_player_action_set_tile_state"
+          ]
+        },
+        "player": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "            this.player = player;",
+          "rule": "Player assigned to the pooled action.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_player_action_set_tile_state"
+          ]
+        },
+        "type": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "            this.type = type;",
+          "rule": "ActionType assigned to the pooled action.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_player_action_set_tile_state"
+          ]
+        },
+        "tile": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        public PlayerAction set(Player player, ActionType type, Tile tile){",
+          "rule": "Tile assigned to the pooled action; the this.tile line is already exact-owned by N2699 and is not re-claimed.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_player_action_set_tile_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08AdministrationPlayerActionSetTileProof",
+      "rule": "Source-backed Administration.PlayerAction.set(Player,ActionType,Tile) state."
+    },
+    "source_administration_player_action_set_tile_state_result": {
+      "status": "active",
+      "owner": "SourceAdministrationState.source_administration_player_action_set_tile_state",
+      "source_slice": "N2888",
+      "keys": {
+        "state": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        public PlayerAction set(Player player, ActionType type, Tile tile){",
+          "rule": "The same pooled action state, mutated in place and returned (return this).",
+          "used_by": [
+            "SourceAdministrationState.source_administration_player_action_set_tile_state"
+          ]
+        },
+        "player": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "            this.player = player;",
+          "rule": "player after assignment.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_player_action_set_tile_state"
+          ]
+        },
+        "type": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "            this.type = type;",
+          "rule": "type after assignment.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_player_action_set_tile_state"
+          ]
+        },
+        "tile": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        public PlayerAction set(Player player, ActionType type, Tile tile){",
+          "rule": "tile after assignment.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_player_action_set_tile_state"
+          ]
+        },
+        "unit": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        public PlayerAction set(Player player, ActionType type, Tile tile){",
+          "rule": "unit is NOT cleared by the Tile overload (bug-faithful): a stale unit from a previous pooled use survives.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_player_action_set_tile_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08AdministrationPlayerActionSetTileProof",
+      "rule": "Source-backed Administration.PlayerAction.set(Player,ActionType,Tile) state."
+    },
+    "source_administration_player_action_set_unit_state_input": {
+      "status": "active",
+      "owner": "SourceAdministrationState.source_administration_player_action_set_unit_state",
+      "source_slice": "N2888",
+      "keys": {
+        "state": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        public PlayerAction set(Player player, ActionType type, Unit unit){",
+          "rule": "Pooled PlayerAction field state mutated in place.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_player_action_set_unit_state"
+          ]
+        },
+        "player": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "            this.player = player;",
+          "rule": "Player assigned to the pooled action.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_player_action_set_unit_state"
+          ]
+        },
+        "type": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "            this.type = type;",
+          "rule": "ActionType assigned to the pooled action.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_player_action_set_unit_state"
+          ]
+        },
+        "unit": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        public PlayerAction set(Player player, ActionType type, Unit unit){",
+          "rule": "Unit assigned to the pooled action; the this.unit line is already exact-owned by N2699 and is not re-claimed.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_player_action_set_unit_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08AdministrationPlayerActionSetUnitProof",
+      "rule": "Source-backed Administration.PlayerAction.set(Player,ActionType,Unit) state."
+    },
+    "source_administration_player_action_set_unit_state_result": {
+      "status": "active",
+      "owner": "SourceAdministrationState.source_administration_player_action_set_unit_state",
+      "source_slice": "N2888",
+      "keys": {
+        "state": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        public PlayerAction set(Player player, ActionType type, Unit unit){",
+          "rule": "The same pooled action state, mutated in place and returned (return this).",
+          "used_by": [
+            "SourceAdministrationState.source_administration_player_action_set_unit_state"
+          ]
+        },
+        "player": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "            this.player = player;",
+          "rule": "player after assignment.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_player_action_set_unit_state"
+          ]
+        },
+        "type": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "            this.type = type;",
+          "rule": "type after assignment.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_player_action_set_unit_state"
+          ]
+        },
+        "unit": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        public PlayerAction set(Player player, ActionType type, Unit unit){",
+          "rule": "unit after assignment.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_player_action_set_unit_state"
+          ]
+        },
+        "tile": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        public PlayerAction set(Player player, ActionType type, Unit unit){",
+          "rule": "tile is NOT cleared by the Unit overload (bug-faithful): a stale tile from a previous pooled use survives.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_player_action_set_unit_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08AdministrationPlayerActionSetUnitProof",
+      "rule": "Source-backed Administration.PlayerAction.set(Player,ActionType,Unit) state."
+    },
+    "source_administration_player_action_reset_state_input": {
+      "status": "active",
+      "owner": "SourceAdministrationState.source_administration_player_action_reset_state",
+      "source_slice": "N2888",
+      "keys": {
+        "state": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "            item = null;",
+          "rule": "Pooled PlayerAction field state mutated in place by Poolable.reset().",
+          "used_by": [
+            "SourceAdministrationState.source_administration_player_action_reset_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08AdministrationPlayerActionResetProof",
+      "rule": "Source-backed Administration.PlayerAction.reset() state."
+    },
+    "source_administration_player_action_reset_state_result": {
+      "status": "active",
+      "owner": "SourceAdministrationState.source_administration_player_action_reset_state",
+      "source_slice": "N2888",
+      "keys": {
+        "state": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "            item = null;",
+          "rule": "The same pooled action state after reset.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_player_action_reset_state"
+          ]
+        },
+        "item": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "            item = null;",
+          "rule": "item cleared to null.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_player_action_reset_state"
+          ]
+        },
+        "item_amount": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "            itemAmount = 0;",
+          "rule": "itemAmount cleared to 0.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_player_action_reset_state"
+          ]
+        },
+        "config": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "            config = null;",
+          "rule": "config cleared to null.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_player_action_reset_state"
+          ]
+        },
+        "player": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "            player = null;",
+          "rule": "player cleared to null.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_player_action_reset_state"
+          ]
+        },
+        "type": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "            type = null;",
+          "rule": "type cleared to null.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_player_action_reset_state"
+          ]
+        },
+        "tile": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "            tile = null;",
+          "rule": "tile cleared to null.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_player_action_reset_state"
+          ]
+        },
+        "block": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "            block = null;",
+          "rule": "block cleared to null.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_player_action_reset_state"
+          ]
+        },
+        "unit": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "            unit = null;",
+          "rule": "unit cleared to null.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_player_action_reset_state"
+          ]
+        },
+        "plans": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "            plans = null;",
+          "rule": "plans cleared to null.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_player_action_reset_state"
+          ]
+        },
+        "rotation": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "            plans = null;",
+          "rule": "rotation is NOT reset (bug-faithful): stale value survives pooling.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_player_action_reset_state"
+          ]
+        },
+        "payload": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "            plans = null;",
+          "rule": "payload is NOT reset (bug-faithful).",
+          "used_by": [
+            "SourceAdministrationState.source_administration_player_action_reset_state"
+          ]
+        },
+        "unit_ids": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "            plans = null;",
+          "rule": "unitIDs is NOT reset (bug-faithful).",
+          "used_by": [
+            "SourceAdministrationState.source_administration_player_action_reset_state"
+          ]
+        },
+        "unit_command": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "            plans = null;",
+          "rule": "unitCommand is NOT reset (bug-faithful).",
+          "used_by": [
+            "SourceAdministrationState.source_administration_player_action_reset_state"
+          ]
+        },
+        "building_positions": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "            plans = null;",
+          "rule": "buildingPositions is NOT reset (bug-faithful).",
+          "used_by": [
+            "SourceAdministrationState.source_administration_player_action_reset_state"
+          ]
+        },
+        "ping_text": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "            plans = null;",
+          "rule": "pingText is NOT reset (bug-faithful).",
+          "used_by": [
+            "SourceAdministrationState.source_administration_player_action_reset_state"
+          ]
+        },
+        "ping_x": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "            plans = null;",
+          "rule": "pingX is NOT reset (bug-faithful).",
+          "used_by": [
+            "SourceAdministrationState.source_administration_player_action_reset_state"
+          ]
+        },
+        "ping_y": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "            plans = null;",
+          "rule": "pingY is NOT reset (bug-faithful).",
+          "used_by": [
+            "SourceAdministrationState.source_administration_player_action_reset_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08AdministrationPlayerActionResetProof",
+      "rule": "Source-backed Administration.PlayerAction.reset() state."
+    },
+    "source_administration_load_state_input": {
+      "status": "active",
+      "owner": "SourceAdministrationState.source_administration_load_state",
+      "source_slice": "N2888",
+      "keys": {
+        "state": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        loaded = true;",
+          "rule": "Administration field state mutated in place; banned_names entries append to the existing list.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_load_state"
+          ]
+        },
+        "settings": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        playerInfo = Core.settings.getJson(\"player-data\", ObjectMap.class, ObjectMap::new);",
+          "rule": "Precomputed Core.settings JSON values by settings key; absent keys take the Java supplier defaults (empty ObjectMap/Seq).",
+          "used_by": [
+            "SourceAdministrationState.source_administration_load_state"
+          ]
+        },
+        "compile_results": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "                bannedNames.add(Pattern.compile(regex, Pattern.CASE_INSENSITIVE));",
+          "rule": "Precomputed Pattern.compile success per banned-names regex, in order; a failure is swallowed by catch(Exception ignored).",
+          "used_by": [
+            "SourceAdministrationState.source_administration_load_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08AdministrationLoadProof",
+      "rule": "Source-backed Administration.load() state."
+    },
+    "source_administration_load_state_result": {
+      "status": "active",
+      "owner": "SourceAdministrationState.source_administration_load_state",
+      "source_slice": "N2888",
+      "keys": {
+        "state": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        loaded = true;",
+          "rule": "The same Administration state after load.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_load_state"
+          ]
+        },
+        "loaded": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        loaded = true;",
+          "rule": "loaded is set true first, before any settings read.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_load_state"
+          ]
+        },
+        "player_info": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        playerInfo = Core.settings.getJson(\"player-data\", ObjectMap.class, ObjectMap::new);",
+          "rule": "playerInfo overwritten from player-data (default empty map).",
+          "used_by": [
+            "SourceAdministrationState.source_administration_load_state"
+          ]
+        },
+        "kicked_ips": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        kickedIPs = Core.settings.getJson(\"ip-kicks\", ObjectMap.class, ObjectMap::new);",
+          "rule": "kickedIPs overwritten from ip-kicks (default empty map).",
+          "used_by": [
+            "SourceAdministrationState.source_administration_load_state"
+          ]
+        },
+        "banned_ips": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        bannedIPs = Core.settings.getJson(\"ip-bans\", Seq.class, Seq::new);",
+          "rule": "bannedIPs overwritten from ip-bans (default empty Seq).",
+          "used_by": [
+            "SourceAdministrationState.source_administration_load_state"
+          ]
+        },
+        "whitelist": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        whitelist = Core.settings.getJson(\"whitelist-ids\", Seq.class, Seq::new);",
+          "rule": "whitelist overwritten from whitelist-ids (default empty Seq).",
+          "used_by": [
+            "SourceAdministrationState.source_administration_load_state"
+          ]
+        },
+        "subnet_bans": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        subnetBans = Core.settings.getJson(\"banned-subnets\", Seq.class, Seq::new);",
+          "rule": "subnetBans overwritten from banned-subnets (default empty Seq).",
+          "used_by": [
+            "SourceAdministrationState.source_administration_load_state"
+          ]
+        },
+        "banned_names": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "                bannedNames.add(Pattern.compile(regex, Pattern.CASE_INSENSITIVE));",
+          "rule": "Compiled banned-names patterns appended (flags 2 = CASE_INSENSITIVE) to the existing bannedNames list, which is never cleared first.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_load_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        loaded = true;",
+          "rule": "Settings read order: player-data, ip-kicks, ip-bans, whitelist-ids, banned-subnets, banned-names.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_load_state"
+          ]
+        },
+        "modified": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        loaded = true;",
+          "rule": "modified is not touched by load().",
+          "used_by": [
+            "SourceAdministrationState.source_administration_load_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08AdministrationLoadProof",
+      "rule": "Source-backed Administration.load() state."
     }
   },
   "version": 1

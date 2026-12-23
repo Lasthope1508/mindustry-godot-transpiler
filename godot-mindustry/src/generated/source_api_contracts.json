@@ -162442,6 +162442,180 @@
       ],
       "runtime_proof": "/root/C08SteamAdminFetchProof",
       "rule": "Source-backed SteamAdmin.fetch() state."
+    },
+    "SourceAdministrationState.source_administration_player_action_set_tile_state": {
+      "status": "active",
+      "source_slice": "N2888",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "source_method": "Administration.PlayerAction.set(Player,ActionType,Tile)",
+      "params": [
+        {
+          "name": "state",
+          "type": "Dictionary",
+          "schema": "source_administration_player_action_set_tile_state_input.state"
+        },
+        {
+          "name": "player",
+          "type": "Variant",
+          "schema": "source_administration_player_action_set_tile_state_input.player"
+        },
+        {
+          "name": "type",
+          "type": "Variant",
+          "schema": "source_administration_player_action_set_tile_state_input.type"
+        },
+        {
+          "name": "tile",
+          "type": "Variant",
+          "schema": "source_administration_player_action_set_tile_state_input.tile"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "state",
+        "player",
+        "type",
+        "tile",
+        "unit"
+      ],
+      "tests": [
+        "test_c08_administration_player_action_set_tile_registration",
+        "test_all_c08_administration_player_action_set_tile_input_evidence_is_exact",
+        "test_administration_player_action_set_tile_state",
+        "test_reference_graph_and_actual_c08_administration_player_action_set_tile"
+      ],
+      "runtime_proof": "/root/C08AdministrationPlayerActionSetTileProof",
+      "rule": "Source-backed Administration.PlayerAction.set(Player,ActionType,Tile) state."
+    },
+    "SourceAdministrationState.source_administration_player_action_set_unit_state": {
+      "status": "active",
+      "source_slice": "N2888",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "source_method": "Administration.PlayerAction.set(Player,ActionType,Unit)",
+      "params": [
+        {
+          "name": "state",
+          "type": "Dictionary",
+          "schema": "source_administration_player_action_set_unit_state_input.state"
+        },
+        {
+          "name": "player",
+          "type": "Variant",
+          "schema": "source_administration_player_action_set_unit_state_input.player"
+        },
+        {
+          "name": "type",
+          "type": "Variant",
+          "schema": "source_administration_player_action_set_unit_state_input.type"
+        },
+        {
+          "name": "unit",
+          "type": "Variant",
+          "schema": "source_administration_player_action_set_unit_state_input.unit"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "state",
+        "player",
+        "type",
+        "unit",
+        "tile"
+      ],
+      "tests": [
+        "test_c08_administration_player_action_set_unit_registration",
+        "test_all_c08_administration_player_action_set_unit_input_evidence_is_exact",
+        "test_administration_player_action_set_unit_state",
+        "test_reference_graph_and_actual_c08_administration_player_action_set_unit"
+      ],
+      "runtime_proof": "/root/C08AdministrationPlayerActionSetUnitProof",
+      "rule": "Source-backed Administration.PlayerAction.set(Player,ActionType,Unit) state."
+    },
+    "SourceAdministrationState.source_administration_player_action_reset_state": {
+      "status": "active",
+      "source_slice": "N2888",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "source_method": "Administration.PlayerAction.reset()",
+      "params": [
+        {
+          "name": "state",
+          "type": "Dictionary",
+          "schema": "source_administration_player_action_reset_state_input.state"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "state",
+        "item",
+        "item_amount",
+        "config",
+        "player",
+        "type",
+        "tile",
+        "block",
+        "unit",
+        "plans",
+        "rotation",
+        "payload",
+        "unit_ids",
+        "unit_command",
+        "building_positions",
+        "ping_text",
+        "ping_x",
+        "ping_y"
+      ],
+      "tests": [
+        "test_c08_administration_player_action_reset_registration",
+        "test_all_c08_administration_player_action_reset_input_evidence_is_exact",
+        "test_administration_player_action_reset_state",
+        "test_reference_graph_and_actual_c08_administration_player_action_reset"
+      ],
+      "runtime_proof": "/root/C08AdministrationPlayerActionResetProof",
+      "rule": "Source-backed Administration.PlayerAction.reset() state."
+    },
+    "SourceAdministrationState.source_administration_load_state": {
+      "status": "active",
+      "source_slice": "N2888",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "source_method": "Administration.load()",
+      "params": [
+        {
+          "name": "state",
+          "type": "Dictionary",
+          "schema": "source_administration_load_state_input.state"
+        },
+        {
+          "name": "settings",
+          "type": "Dictionary",
+          "schema": "source_administration_load_state_input.settings"
+        },
+        {
+          "name": "compile_results",
+          "type": "Array",
+          "schema": "source_administration_load_state_input.compile_results"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "state",
+        "loaded",
+        "player_info",
+        "kicked_ips",
+        "banned_ips",
+        "whitelist",
+        "subnet_bans",
+        "banned_names",
+        "ops",
+        "modified"
+      ],
+      "tests": [
+        "test_c08_administration_load_registration",
+        "test_all_c08_administration_load_input_evidence_is_exact",
+        "test_administration_load_state",
+        "test_reference_graph_and_actual_c08_administration_load"
+      ],
+      "runtime_proof": "/root/C08AdministrationLoadProof",
+      "rule": "Source-backed Administration.load() state."
     }
   },
   "policy": {

@@ -760,6 +760,27 @@ static func source_administration_force_save_state(state: Dictionary) -> Diction
 		state["modified"] = false
 	return {"state": state, "modified": bool(state.get("modified", false)), "persisted": persisted}
 
+# Administration.load() (N2888, Administration.java:486-503): loaded is set
+# true first, then the five data fields are overwritten wholesale from
+# settings JSON with empty supplier defaults, in Java read order. Each
+# banned-names regex compiles CASE_INSENSITIVE (flags 2) and appends to the
+# existing banned_names list, which is never cleared first; a bad regex is
+# swallowed and the loop continues. modified is untouched.
+static func source_administration_load_state(state: Dictionary, settings: Dictionary, compile_results: Array) -> Dictionary:
+	state["loaded"] = true
+	state["player_info"] = settings.get("player-data", {})
+	state["kicked_ips"] = settings.get("ip-kicks", {})
+	state["banned_ips"] = settings.get("ip-bans", [])
+	state["whitelist"] = settings.get("whitelist-ids", [])
+	state["subnet_bans"] = settings.get("banned-subnets", [])
+	var banned_names: Array = state.get("banned_names", [])
+	var regexes: Array = settings.get("banned-names", [])
+	for i in regexes.size():
+		if i < compile_results.size() and compile_results[i] == true:
+			banned_names.append({"pattern": regexes[i], "flags": 2})
+	state["banned_names"] = banned_names
+	return {"state": state, "loaded": true, "player_info": state["player_info"], "kicked_ips": state["kicked_ips"], "banned_ips": state["banned_ips"], "whitelist": state["whitelist"], "subnet_bans": state["subnet_bans"], "banned_names": banned_names, "ops": [["get_json", "player-data"], ["get_json", "ip-kicks"], ["get_json", "ip-bans"], ["get_json", "whitelist-ids"], ["get_json", "banned-subnets"], ["get_json", "banned-names"]], "modified": state.get("modified", false)}
+
 # Administration.banPlayer(String) (N2887, Administration.java:216-218):
 # banPlayerID(uuid) runs first; a true result short-circuits the
 # || and getInfo/banPlayerIP never evaluate. On a false ID leg,
@@ -957,3 +978,38 @@ static func source_administration_unban_player_id_state(id: String, state: Dicti
 		banned_ips.erase(ip)
 	source_administration_save_state(state)
 	return {"state": state, "modified": state["modified"], "unbanned": true, "event_fired": true}
+
+# Administration.PlayerAction.set(Player, ActionType, Tile) (N2888,
+# Administration.java:714-719): assigns player/type/tile on the pooled
+# action and returns it. Unit and every other field keep stale pooled
+# values; nothing is cleared.
+static func source_administration_player_action_set_tile_state(state: Dictionary, player: Variant, type: Variant, tile: Variant) -> Dictionary:
+	state["player"] = player
+	state["type"] = type
+	state["tile"] = tile
+	return {"state": state, "player": player, "type": type, "tile": tile, "unit": state.get("unit", null)}
+
+# Administration.PlayerAction.set(Player, ActionType, Unit) (N2888,
+# Administration.java:721-726): assigns player/type/unit on the pooled
+# action and returns it. Tile and every other field keep stale pooled
+# values; nothing is cleared.
+static func source_administration_player_action_set_unit_state(state: Dictionary, player: Variant, type: Variant, unit: Variant) -> Dictionary:
+	state["player"] = player
+	state["type"] = type
+	state["unit"] = unit
+	return {"state": state, "player": player, "type": type, "unit": unit, "tile": state.get("tile", null)}
+
+# Administration.PlayerAction.reset() (N2888, Administration.java:728-739):
+# Poolable reset clears exactly nine fields. Rotation, payload, unit ids,
+# unit command, building positions and ping fields keep stale values.
+static func source_administration_player_action_reset_state(state: Dictionary) -> Dictionary:
+	state["item"] = null
+	state["item_amount"] = 0
+	state["config"] = null
+	state["player"] = null
+	state["type"] = null
+	state["tile"] = null
+	state["block"] = null
+	state["unit"] = null
+	state["plans"] = null
+	return {"state": state, "item": null, "item_amount": 0, "config": null, "player": null, "type": null, "tile": null, "block": null, "unit": null, "plans": null, "rotation": state.get("rotation", 0), "payload": state.get("payload", null), "unit_ids": state.get("unit_ids", null), "unit_command": state.get("unit_command", null), "building_positions": state.get("building_positions", null), "ping_text": state.get("ping_text", null), "ping_x": state.get("ping_x", 0.0), "ping_y": state.get("ping_y", 0.0)}
