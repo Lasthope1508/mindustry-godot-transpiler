@@ -1109,6 +1109,58 @@ static func source_network_io_read_required_assets_state(amount: int, hash_chunk
 		result.append(source_data_asset_state.source_data_asset_cache_encode_hash_state(chunk.slice(0, 32)).get("hash"))
 	return {"ops": ops, "result": result, "error": null}
 
+# NetworkIO.writeAssets(OutputStream, Seq<DataAsset>)
+# (N2896, NetworkIO.java:135-147): stream descriptor.
+# Count int first, then per asset a length int and the
+# cache-file bytes verbatim; a missing cache file throws
+# with the asset path after earlier writes.
+static func source_network_io_write_assets_state(assets: Variant, throw_at: int) -> Dictionary:
+	if assets == null:
+		return {"ops": [], "written": 0, "error": "NullPointerException"}
+	var ops: Array = [["write_int", assets.size()]]
+	if throw_at == 0:
+		return {"ops": ops, "written": 0, "error": "RuntimeException"}
+	var written := 0
+	for asset in assets:
+		if asset == null:
+			return {"ops": ops, "written": written, "error": "NullPointerException"}
+		if asset.get("bytes") == null:
+			return {"ops": ops, "written": written, "error": "RuntimeException: Cache file for asset " + str(asset.get("path")) + " not found!"}
+		var bytes: Array = asset.get("bytes")
+		ops.append(["write_int", bytes.size()])
+		ops.append(["write", bytes])
+		if throw_at == written + 1:
+			return {"ops": ops, "written": written, "error": "RuntimeException"}
+		written += 1
+	return {"ops": ops, "written": written, "error": null}
+
+# NetworkIO.loadAssets(InputStream) (N2896,
+# NetworkIO.java:149-161): stream descriptor. Amount
+# int, then per asset a length int and that many bytes
+# added to the cache; only a closed channel is swallowed,
+# other IO failures propagate with partial adds kept.
+static func source_network_io_load_assets_state(amount: int, chunks: Array, throw_at: int) -> Dictionary:
+	var ops: Array = [["read_int", amount]]
+	var added: Array = []
+	if throw_at == 0:
+		return {"ops": ops, "added": added, "error": null, "closed_ignored": true}
+	for i in maxi(amount, 0):
+		var chunk: Dictionary = chunks[i] if i < chunks.size() else {"len": 0, "bytes": []}
+		var length: int = chunk.get("len")
+		ops.append(["read_int", length])
+		if length < 0:
+			return {"ops": ops, "added": added, "error": "NegativeArraySizeException", "closed_ignored": false}
+		var bytes: Array = chunk.get("bytes")
+		if throw_at == i + 1:
+			return {"ops": ops, "added": added, "error": null, "closed_ignored": true}
+		ops.append(["read_fully", mini(bytes.size(), length)])
+		if bytes.size() < length:
+			return {"ops": ops, "added": added, "error": "IOException", "closed_ignored": false}
+		var payload: Array = bytes.slice(0, length)
+		ops.append(["add", payload])
+		added.append(payload)
+	return {"ops": ops, "added": added, "error": null, "closed_ignored": false}
+
 # NetworkIO.writeString(ByteBuffer, String) (N2887,
 # NetworkIO.java:219-221): delegate to writeString(buffer, string,
 # 32) with hard-coded maxlen 32; the callee truncation/length-byte

@@ -167239,6 +167239,59 @@
         "Stream descriptor (F1 precedent): amount int then fixed 32-byte readFully hashes encoded by the ported encodeHash callee; negative amount empty result; short chunk wrapped EOF with partial result. Generic amount-loop (N724/N1183/N1189) and return result (N1802/N2114) lines are not re-claimed.",
         "FREE-check at HEAD 679d5ae5: java_method 0-hit exact/prefix/bare, decl+body literals 0-hit in exact_exprs, registry stem and GD symbol 0-hit, planned files absent, N2895 free, ledger 2358 / registry 23670 before slice. Canonical-only (net/ source, no /type/), mirror contracts untouched (127)."
       ]
+    },
+    "N2896": {
+      "status": "done",
+      "java_source": "core/src/mindustry/net/NetworkIO.java",
+      "java_class": "mindustry.net.NetworkIO",
+      "java_method": "NetworkIO.writeAssets(OutputStream,Seq<DataAsset>); NetworkIO.loadAssets(InputStream)",
+      "godot_owner": "SourceNetState.source_network_io_write_assets_state; SourceNetState.source_network_io_load_assets_state",
+      "exact_exprs": [
+        "    public static void writeAssets(OutputStream os, Seq<DataAsset> assets){",
+        "            for(var asset : assets){",
+        "                Fi file = asset.getCacheFileNoNull();",
+        "                byte[] bytes = file.readBytes();",
+        "                stream.writeInt(bytes.length);",
+        "                stream.write(bytes);",
+        "    public static void loadAssets(InputStream is) throws IOException{",
+        "                int len = stream.readInt();",
+        "                assetCache.add(bytes);",
+        "        }catch(ClosedChannelException ignored){",
+        "            //happens when the input stream is closed externally"
+      ],
+      "source_symbols": [
+        "source_network_io_write_assets_state_input.assets",
+        "source_network_io_write_assets_state_input.throw_at",
+        "source_network_io_write_assets_state_result.ops",
+        "source_network_io_write_assets_state_result.written",
+        "source_network_io_write_assets_state_result.error",
+        "source_network_io_load_assets_state_input.amount",
+        "source_network_io_load_assets_state_input.chunks",
+        "source_network_io_load_assets_state_input.throw_at",
+        "source_network_io_load_assets_state_result.ops",
+        "source_network_io_load_assets_state_result.added",
+        "source_network_io_load_assets_state_result.error",
+        "source_network_io_load_assets_state_result.closed_ignored"
+      ],
+      "tests": [
+        "test_c08_network_io_write_assets_registration",
+        "test_all_c08_network_io_write_assets_input_evidence_is_exact",
+        "test_network_io_write_assets_state",
+        "test_reference_graph_and_actual_c08_network_io_write_assets",
+        "test_c08_network_io_load_assets_registration",
+        "test_all_c08_network_io_load_assets_input_evidence_is_exact",
+        "test_network_io_load_assets_state",
+        "test_reference_graph_and_actual_c08_network_io_load_assets"
+      ],
+      "runtime_proof": "/root/C08NetworkIOWriteAssetsProof; /root/C08NetworkIOLoadAssetsProof",
+      "deferred_exprs": [
+        "NetworkIO.writeAssets(OutputStream,Seq<DataAsset>) Windows Godot proof -- debt in GOAL.md section 5: the N2896 proof runs headless on Linux here and waits for a Windows Godot run.",
+        "Stream descriptor (F1 precedent): count int, then length int + cache-file bytes per asset; missing cache file throws RuntimeException naming asset.path after earlier writes; null asset/seq NPE uncaught; IOException wrapped. stream.writeInt(assets.size) owned N2895 and generic try/catch lines are not re-claimed.",
+        "FREE-check at HEAD 840feab5: java_method 0-hit exact/prefix/bare, decl+body literals 0-hit in exact_exprs except writeInt(assets.size) N2895, registry stem and GD symbol 0-hit, planned files absent, N2896 free, ledger 2359 / registry 23681 before slice. Canonical-only (net/ source, no /type/), mirror contracts untouched (127).",
+        "NetworkIO.loadAssets(InputStream) Windows Godot proof -- debt in GOAL.md section 5: the N2896 proof runs headless on Linux here and waits for a Windows Godot run.",
+        "Stream descriptor (F1 precedent): amount int then length int + readFully bytes added to cache per asset; only ClosedChannelException swallowed, other IOException propagates unwrapped with partial adds; negative amount no-op; negative length NegativeArraySizeException. Amount/readFully lines owned N2895, amount loop N2799/N2814 and new byte[len] N2877 are not re-claimed.",
+        "FREE-check at HEAD 840feab5: java_method 0-hit exact/prefix/bare, decl+body literals 0-hit in exact_exprs except the owned lines above, registry stem and GD symbol 0-hit, planned files absent, N2896 free, ledger 2359 / registry 23681 before slice. Canonical-only (net/ source, no /type/), mirror contracts untouched (127)."
+      ]
     }
   },
   "version": 1

@@ -409083,6 +409083,162 @@
       },
       "runtime_proof": "/root/C08NetworkIOReadRequiredAssetsProof",
       "rule": "Source-backed NetworkIO.readRequiredAssets(InputStream) state."
+    },
+    "source_network_io_write_assets_state_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_network_io_write_assets_state",
+      "source_slice": "N2896",
+      "keys": {
+        "assets": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/NetworkIO.java",
+          "java_expr": "    public static void writeAssets(OutputStream os, Seq<DataAsset> assets){",
+          "rule": "Asset descriptors with path and cache bytes; null bytes is the missing-cache leg, null seq/asset the NPE leg.",
+          "used_by": [
+            "SourceNetState.source_network_io_write_assets_state"
+          ]
+        },
+        "throw_at": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/NetworkIO.java",
+          "java_expr": "        }catch(IOException e){",
+          "rule": "Descriptor throw leg index; -1 = no IOException.",
+          "used_by": [
+            "SourceNetState.source_network_io_write_assets_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetworkIOWriteAssetsProof",
+      "rule": "Source-backed NetworkIO.writeAssets(OutputStream,Seq<DataAsset>) state."
+    },
+    "source_network_io_write_assets_state_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_network_io_write_assets_state",
+      "source_slice": "N2896",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/NetworkIO.java",
+          "java_expr": "            stream.writeInt(assets.size);",
+          "rule": "Write ops in exact Java order.",
+          "used_by": [
+            "SourceNetState.source_network_io_write_assets_state"
+          ]
+        },
+        "written": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/NetworkIO.java",
+          "java_expr": "                stream.write(bytes);",
+          "rule": "Completed asset writes before any throw.",
+          "used_by": [
+            "SourceNetState.source_network_io_write_assets_state"
+          ]
+        },
+        "error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/NetworkIO.java",
+          "java_expr": "                Fi file = asset.getCacheFileNoNull();",
+          "rule": "Throw descriptor or null.",
+          "used_by": [
+            "SourceNetState.source_network_io_write_assets_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetworkIOWriteAssetsProof",
+      "rule": "Source-backed NetworkIO.writeAssets(OutputStream,Seq<DataAsset>) state."
+    },
+    "source_network_io_load_assets_state_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_network_io_load_assets_state",
+      "source_slice": "N2896",
+      "keys": {
+        "amount": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/NetworkIO.java",
+          "java_expr": "            int amount = stream.readInt();",
+          "rule": "Asset count read from the stream; negative yields no-op.",
+          "used_by": [
+            "SourceNetState.source_network_io_load_assets_state"
+          ]
+        },
+        "chunks": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/NetworkIO.java",
+          "java_expr": "                int len = stream.readInt();",
+          "rule": "Per-asset length and stream bytes; only the first len bytes are consumed.",
+          "used_by": [
+            "SourceNetState.source_network_io_load_assets_state"
+          ]
+        },
+        "throw_at": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/NetworkIO.java",
+          "java_expr": "        }catch(ClosedChannelException ignored){",
+          "rule": "Descriptor closed-channel leg index; -1 = channel stays open.",
+          "used_by": [
+            "SourceNetState.source_network_io_load_assets_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetworkIOLoadAssetsProof",
+      "rule": "Source-backed NetworkIO.loadAssets(InputStream) state."
+    },
+    "source_network_io_load_assets_state_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_network_io_load_assets_state",
+      "source_slice": "N2896",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/NetworkIO.java",
+          "java_expr": "            int amount = stream.readInt();",
+          "rule": "Read ops in exact Java order.",
+          "used_by": [
+            "SourceNetState.source_network_io_load_assets_state"
+          ]
+        },
+        "added": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/NetworkIO.java",
+          "java_expr": "                assetCache.add(bytes);",
+          "rule": "Asset payloads added to the cache, partial on throw.",
+          "used_by": [
+            "SourceNetState.source_network_io_load_assets_state"
+          ]
+        },
+        "error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/NetworkIO.java",
+          "java_expr": "    public static void loadAssets(InputStream is) throws IOException{",
+          "rule": "Propagated IOException/NegativeArraySizeException descriptor, or null.",
+          "used_by": [
+            "SourceNetState.source_network_io_load_assets_state"
+          ]
+        },
+        "closed_ignored": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/NetworkIO.java",
+          "java_expr": "            //happens when the input stream is closed externally",
+          "rule": "True when a closed channel was swallowed.",
+          "used_by": [
+            "SourceNetState.source_network_io_load_assets_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetworkIOLoadAssetsProof",
+      "rule": "Source-backed NetworkIO.loadAssets(InputStream) state."
     }
   },
   "version": 1

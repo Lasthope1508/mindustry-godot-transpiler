@@ -371545,6 +371545,198 @@
         "test_reference_graph_and_actual_c08_network_io_read_required_assets"
       ],
       "runtime_proof": "/root/C08NetworkIOReadRequiredAssetsProof"
+    },
+    "source_network_io_write_assets_state_input.assets": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_network_io_write_assets_state",
+      "godot_symbol": "source_network_io_write_assets_state_input.assets",
+      "java_source": "core/src/mindustry/net/NetworkIO.java",
+      "java_method": "NetworkIO.writeAssets(OutputStream,Seq<DataAsset>)",
+      "java_expr": "    public static void writeAssets(OutputStream os, Seq<DataAsset> assets){",
+      "rule": "Asset descriptors with path and cache bytes; null bytes is the missing-cache leg, null seq/asset the NPE leg.",
+      "tests": [
+        "test_c08_network_io_write_assets_registration",
+        "test_all_c08_network_io_write_assets_input_evidence_is_exact",
+        "test_network_io_write_assets_state",
+        "test_reference_graph_and_actual_c08_network_io_write_assets"
+      ],
+      "runtime_proof": "/root/C08NetworkIOWriteAssetsProof"
+    },
+    "source_network_io_write_assets_state_input.throw_at": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_network_io_write_assets_state",
+      "godot_symbol": "source_network_io_write_assets_state_input.throw_at",
+      "java_source": "core/src/mindustry/net/NetworkIO.java",
+      "java_method": "NetworkIO.writeAssets(OutputStream,Seq<DataAsset>)",
+      "java_expr": "        }catch(IOException e){",
+      "rule": "Descriptor throw leg index; -1 = no IOException.",
+      "tests": [
+        "test_c08_network_io_write_assets_registration",
+        "test_all_c08_network_io_write_assets_input_evidence_is_exact",
+        "test_network_io_write_assets_state",
+        "test_reference_graph_and_actual_c08_network_io_write_assets"
+      ],
+      "runtime_proof": "/root/C08NetworkIOWriteAssetsProof"
+    },
+    "source_network_io_write_assets_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_network_io_write_assets_state",
+      "godot_symbol": "source_network_io_write_assets_state_result.ops",
+      "java_source": "core/src/mindustry/net/NetworkIO.java",
+      "java_method": "NetworkIO.writeAssets(OutputStream,Seq<DataAsset>)",
+      "java_expr": "            stream.writeInt(assets.size);",
+      "rule": "Write ops in exact Java order.",
+      "tests": [
+        "test_c08_network_io_write_assets_registration",
+        "test_all_c08_network_io_write_assets_input_evidence_is_exact",
+        "test_network_io_write_assets_state",
+        "test_reference_graph_and_actual_c08_network_io_write_assets"
+      ],
+      "runtime_proof": "/root/C08NetworkIOWriteAssetsProof"
+    },
+    "source_network_io_write_assets_state_result.written": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_network_io_write_assets_state",
+      "godot_symbol": "source_network_io_write_assets_state_result.written",
+      "java_source": "core/src/mindustry/net/NetworkIO.java",
+      "java_method": "NetworkIO.writeAssets(OutputStream,Seq<DataAsset>)",
+      "java_expr": "                stream.write(bytes);",
+      "rule": "Completed asset writes before any throw.",
+      "tests": [
+        "test_c08_network_io_write_assets_registration",
+        "test_all_c08_network_io_write_assets_input_evidence_is_exact",
+        "test_network_io_write_assets_state",
+        "test_reference_graph_and_actual_c08_network_io_write_assets"
+      ],
+      "runtime_proof": "/root/C08NetworkIOWriteAssetsProof"
+    },
+    "source_network_io_write_assets_state_result.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_network_io_write_assets_state",
+      "godot_symbol": "source_network_io_write_assets_state_result.error",
+      "java_source": "core/src/mindustry/net/NetworkIO.java",
+      "java_method": "NetworkIO.writeAssets(OutputStream,Seq<DataAsset>)",
+      "java_expr": "                Fi file = asset.getCacheFileNoNull();",
+      "rule": "Throw descriptor or null.",
+      "tests": [
+        "test_c08_network_io_write_assets_registration",
+        "test_all_c08_network_io_write_assets_input_evidence_is_exact",
+        "test_network_io_write_assets_state",
+        "test_reference_graph_and_actual_c08_network_io_write_assets"
+      ],
+      "runtime_proof": "/root/C08NetworkIOWriteAssetsProof"
+    },
+    "source_network_io_load_assets_state_input.amount": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_network_io_load_assets_state",
+      "godot_symbol": "source_network_io_load_assets_state_input.amount",
+      "java_source": "core/src/mindustry/net/NetworkIO.java",
+      "java_method": "NetworkIO.loadAssets(InputStream)",
+      "java_expr": "            int amount = stream.readInt();",
+      "rule": "Asset count read from the stream; negative yields no-op.",
+      "tests": [
+        "test_c08_network_io_load_assets_registration",
+        "test_all_c08_network_io_load_assets_input_evidence_is_exact",
+        "test_network_io_load_assets_state",
+        "test_reference_graph_and_actual_c08_network_io_load_assets"
+      ],
+      "runtime_proof": "/root/C08NetworkIOLoadAssetsProof"
+    },
+    "source_network_io_load_assets_state_input.chunks": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_network_io_load_assets_state",
+      "godot_symbol": "source_network_io_load_assets_state_input.chunks",
+      "java_source": "core/src/mindustry/net/NetworkIO.java",
+      "java_method": "NetworkIO.loadAssets(InputStream)",
+      "java_expr": "                int len = stream.readInt();",
+      "rule": "Per-asset length and stream bytes; only the first len bytes are consumed.",
+      "tests": [
+        "test_c08_network_io_load_assets_registration",
+        "test_all_c08_network_io_load_assets_input_evidence_is_exact",
+        "test_network_io_load_assets_state",
+        "test_reference_graph_and_actual_c08_network_io_load_assets"
+      ],
+      "runtime_proof": "/root/C08NetworkIOLoadAssetsProof"
+    },
+    "source_network_io_load_assets_state_input.throw_at": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_network_io_load_assets_state",
+      "godot_symbol": "source_network_io_load_assets_state_input.throw_at",
+      "java_source": "core/src/mindustry/net/NetworkIO.java",
+      "java_method": "NetworkIO.loadAssets(InputStream)",
+      "java_expr": "        }catch(ClosedChannelException ignored){",
+      "rule": "Descriptor closed-channel leg index; -1 = channel stays open.",
+      "tests": [
+        "test_c08_network_io_load_assets_registration",
+        "test_all_c08_network_io_load_assets_input_evidence_is_exact",
+        "test_network_io_load_assets_state",
+        "test_reference_graph_and_actual_c08_network_io_load_assets"
+      ],
+      "runtime_proof": "/root/C08NetworkIOLoadAssetsProof"
+    },
+    "source_network_io_load_assets_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_network_io_load_assets_state",
+      "godot_symbol": "source_network_io_load_assets_state_result.ops",
+      "java_source": "core/src/mindustry/net/NetworkIO.java",
+      "java_method": "NetworkIO.loadAssets(InputStream)",
+      "java_expr": "            int amount = stream.readInt();",
+      "rule": "Read ops in exact Java order.",
+      "tests": [
+        "test_c08_network_io_load_assets_registration",
+        "test_all_c08_network_io_load_assets_input_evidence_is_exact",
+        "test_network_io_load_assets_state",
+        "test_reference_graph_and_actual_c08_network_io_load_assets"
+      ],
+      "runtime_proof": "/root/C08NetworkIOLoadAssetsProof"
+    },
+    "source_network_io_load_assets_state_result.added": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_network_io_load_assets_state",
+      "godot_symbol": "source_network_io_load_assets_state_result.added",
+      "java_source": "core/src/mindustry/net/NetworkIO.java",
+      "java_method": "NetworkIO.loadAssets(InputStream)",
+      "java_expr": "                assetCache.add(bytes);",
+      "rule": "Asset payloads added to the cache, partial on throw.",
+      "tests": [
+        "test_c08_network_io_load_assets_registration",
+        "test_all_c08_network_io_load_assets_input_evidence_is_exact",
+        "test_network_io_load_assets_state",
+        "test_reference_graph_and_actual_c08_network_io_load_assets"
+      ],
+      "runtime_proof": "/root/C08NetworkIOLoadAssetsProof"
+    },
+    "source_network_io_load_assets_state_result.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_network_io_load_assets_state",
+      "godot_symbol": "source_network_io_load_assets_state_result.error",
+      "java_source": "core/src/mindustry/net/NetworkIO.java",
+      "java_method": "NetworkIO.loadAssets(InputStream)",
+      "java_expr": "    public static void loadAssets(InputStream is) throws IOException{",
+      "rule": "Propagated IOException/NegativeArraySizeException descriptor, or null.",
+      "tests": [
+        "test_c08_network_io_load_assets_registration",
+        "test_all_c08_network_io_load_assets_input_evidence_is_exact",
+        "test_network_io_load_assets_state",
+        "test_reference_graph_and_actual_c08_network_io_load_assets"
+      ],
+      "runtime_proof": "/root/C08NetworkIOLoadAssetsProof"
+    },
+    "source_network_io_load_assets_state_result.closed_ignored": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_network_io_load_assets_state",
+      "godot_symbol": "source_network_io_load_assets_state_result.closed_ignored",
+      "java_source": "core/src/mindustry/net/NetworkIO.java",
+      "java_method": "NetworkIO.loadAssets(InputStream)",
+      "java_expr": "            //happens when the input stream is closed externally",
+      "rule": "True when a closed channel was swallowed.",
+      "tests": [
+        "test_c08_network_io_load_assets_registration",
+        "test_all_c08_network_io_load_assets_input_evidence_is_exact",
+        "test_network_io_load_assets_state",
+        "test_reference_graph_and_actual_c08_network_io_load_assets"
+      ],
+      "runtime_proof": "/root/C08NetworkIOLoadAssetsProof"
     }
   },
   "version": 1
