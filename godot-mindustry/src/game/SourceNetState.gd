@@ -1563,6 +1563,139 @@ static func source_net_handle_exception_state(is_arc_net_exception: bool, is_clo
 		return {"branch": "alreadyconnected", "ops": [["app_post", ["show_error", ["io_exception", "alreadyconnected", exception]]]]}
 	return {"branch": "passthrough", "ops": [["app_post", ["show_error", exception]]]}
 
+# Net.showError(Throwable) (N2911, Net.java:97-142):
+# presentation-descriptor frame: the exception is a
+# node chain (class name, message, instanceof names,
+# stack frames, cause) and bundle texts are callee
+# results keyed by bundle key, a missing key reading
+# as the arc placeholder. Headless only logs at the
+# end; non-headless walks to the deepest cause for
+# the type, takes the last non-null chain message
+# lowercased as the error, classifies in Java branch
+# order (the neat-error string is only built when
+# the earlier invalid-address legs all miss, and the
+# stack top is only read for an index error that is
+# not already a mismatch), shows the exception only
+# for the any leg and formatted text otherwise,
+# hides the load fragment, disconnects only as a
+# client, and logs last. A null exception
+# non-headless throws before any of that, log
+# included. Between handleException (86) and
+# setClientLoaded (147) in Java order.
+static func source_net_show_error_state(headless: bool, exception: Variant, bundle_texts: Dictionary, client: bool) -> Dictionary:
+	var ops: Array = []
+	if headless:
+		ops.append(["log_err", exception])
+		return {"ops": ops, "branch": "headless", "error_key": null, "base_error": null, "initial_error": null, "error": null, "type": null, "is_error": false, "deepest_class_name": null, "neat_error": null, "neat_error_evaluated": false, "stack_trace_checked": false, "shown": null, "show_exception_title": null, "show_text_title": null, "show_text_body": null, "loadfrag_hidden": false, "disconnected": false, "log_err": true, "thrown_error": null}
+	if exception == null:
+		return {"ops": ops, "branch": "none", "error_key": null, "base_error": null, "initial_error": null, "error": null, "type": null, "is_error": false, "deepest_class_name": null, "neat_error": null, "neat_error_evaluated": false, "stack_trace_checked": false, "shown": null, "show_exception_title": null, "show_text_title": null, "show_text_body": null, "loadfrag_hidden": false, "disconnected": false, "log_err": false, "thrown_error": "NullPointerException"}
+	var nodes: Array = []
+	var node: Variant = exception
+	while node != null:
+		nodes.append(node)
+		node = node.get("cause")
+	var deepest: Dictionary = nodes[nodes.size() - 1]
+	var base_error: Variant = exception.get("message")
+	for i in range(1, nodes.size()):
+		if nodes[i].get("message") != null:
+			base_error = nodes[i].get("message")
+	var initial_error: String = "" if base_error == null else str(base_error).to_lower()
+	var type: String = ("class " + str(deepest.get("class_name"))).to_lower()
+	var e_inst: Array = exception.get("instanceof", [])
+	var direct_cause: Variant = exception.get("cause")
+	var branch := "none"
+	var error_key: Variant = null
+	var is_error := false
+	var neat_error: Variant = null
+	var neat_error_evaluated := false
+	var stack_trace_checked := false
+	if e_inst.has("java.nio.BufferUnderflowException") or e_inst.has("java.nio.BufferOverflowException") or (direct_cause != null and direct_cause.get("instanceof", []).has("java.io.EOFException")):
+		branch = "io"
+		error_key = "error.io"
+	else:
+		var mismatch: bool = initial_error == "mismatch" or e_inst.has("net.jpountz.lz4.LZ4Exception")
+		if not mismatch and e_inst.has("java.lang.IndexOutOfBoundsException"):
+			stack_trace_checked = true
+			var stack: Array = exception.get("stack_trace", [])
+			if stack.size() > 0 and str(stack[0][0]).contains("java.nio"):
+				mismatch = true
+		if mismatch:
+			branch = "mismatch"
+			error_key = "error.mismatch"
+		elif initial_error.contains("port out of range") or initial_error.contains("invalid argument") or (initial_error.contains("invalid") and initial_error.contains("address")):
+			branch = "invalidaddress"
+			error_key = "error.invalidaddress"
+		else:
+			neat_error_evaluated = true
+			var neat := ""
+			for n in nodes:
+				var full: String = str(n.get("class_name")).replace("Exception", "")
+				neat += "> " + full.substr(full.rfind(".") + 1)
+				if n.get("message") != null:
+					neat += ": '" + str(n.get("message")) + "'"
+				for frame in n.get("stack_trace", []):
+					var frame_class: String = str(frame[0])
+					var frame_simple: String = frame_class.substr(frame_class.rfind(".") + 1)
+					if frame_class.contains("MethodAccessor") or frame_simple == "Method":
+						continue
+					neat += "\n" + frame_simple + "." + str(frame[1]) + ": " + str(frame[2])
+				neat += "\n"
+			neat_error = neat
+			if neat.contains("address associated"):
+				branch = "invalidaddress"
+				error_key = "error.invalidaddress"
+			elif initial_error.contains("connection refused") or initial_error.contains("route to host") or type.contains("unknownhost"):
+				branch = "unreachable"
+				error_key = "error.unreachable"
+			elif type.contains("timeout"):
+				branch = "timedout"
+				error_key = "error.timedout"
+			elif initial_error == "alreadyconnected" or initial_error.contains("connection is closed"):
+				branch = "alreadyconnected"
+				error_key = "error.alreadyconnected"
+			elif initial_error != "":
+				branch = "any"
+				error_key = "error.any"
+				is_error = true
+	var error: String = initial_error
+	if error_key != null:
+		error = str(bundle_texts.get(error_key, "???" + str(error_key) + "???"))
+		ops.append(["bundle_get", error_key])
+	var shown: Variant = null
+	var show_exception_title: Variant = null
+	var show_text_title: Variant = null
+	var show_text_body: Variant = null
+	if is_error:
+		shown = "exception"
+		show_exception_title = "@error.any"
+		ops.append(["show_exception", "@error.any", exception])
+	else:
+		shown = "text"
+		show_text_title = ""
+		var pattern: String = str(bundle_texts.get("connectfail", "???connectfail???"))
+		var formatted := ""
+		var pi := 0
+		while pi < pattern.length():
+			if pattern.substr(pi, 2) == "{{":
+				formatted += "{"
+				pi += 2
+			elif pattern.substr(pi, 3) == "{0}":
+				formatted += error
+				pi += 3
+			else:
+				formatted += pattern[pi]
+				pi += 1
+		show_text_body = formatted
+		ops.append(["bundle_format", "connectfail", error])
+		ops.append(["show_text", "", show_text_body])
+	ops.append(["loadfrag_hide"])
+	var disconnected := false
+	if client:
+		disconnected = true
+		ops.append(["disconnect_quietly"])
+	ops.append(["log_err", exception])
+	return {"ops": ops, "branch": branch, "error_key": error_key, "base_error": base_error, "initial_error": initial_error, "error": error, "type": type, "is_error": is_error, "deepest_class_name": deepest.get("class_name"), "neat_error": neat_error, "neat_error_evaluated": neat_error_evaluated, "stack_trace_checked": stack_trace_checked, "shown": shown, "show_exception_title": show_exception_title, "show_text_title": show_text_title, "show_text_body": show_text_body, "loadfrag_hidden": true, "disconnected": disconnected, "log_err": true, "thrown_error": null}
+
 # Net.setClientLoaded(boolean) (N2892, Net.java:147-158):
 # the flag is assigned first; queued packets are handled in
 # queue order only when loading finished, but the queue is

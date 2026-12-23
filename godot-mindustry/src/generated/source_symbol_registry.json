@@ -380601,6 +380601,390 @@
         "test_reference_graph_and_actual_c08_be_control_download"
       ],
       "runtime_proof": "/root/C08BeControlDownloadProof"
+    },
+    "source_net_show_error_state_input.headless": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_show_error_state",
+      "godot_symbol": "source_net_show_error_state_input.headless",
+      "java_source": "core/src/mindustry/net/Net.java",
+      "java_method": "Net.showError(Throwable)",
+      "java_expr": "        if(!headless){",
+      "rule": "Vars.headless gate: true skips classification, UI and disconnect; only the final log runs, even for a null exception.",
+      "tests": [
+        "test_c08_net_show_error_registration",
+        "test_all_c08_net_show_error_input_evidence_is_exact",
+        "test_net_show_error_state",
+        "test_reference_graph_and_actual_c08_net_show_error"
+      ],
+      "runtime_proof": "/root/C08NetShowErrorProof"
+    },
+    "source_net_show_error_state_input.exception": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_show_error_state",
+      "godot_symbol": "source_net_show_error_state_input.exception",
+      "java_source": "core/src/mindustry/net/Net.java",
+      "java_method": "Net.showError(Throwable)",
+      "java_expr": "    public void showError(Throwable e){",
+      "rule": "Throwable node chain or null; each node carries class_name, message (String or null), instanceof names, stack_trace frames [class, method, line], and cause. Null non-headless throws at the cause walk before the log.",
+      "tests": [
+        "test_c08_net_show_error_registration",
+        "test_all_c08_net_show_error_input_evidence_is_exact",
+        "test_net_show_error_state",
+        "test_reference_graph_and_actual_c08_net_show_error"
+      ],
+      "runtime_proof": "/root/C08NetShowErrorProof"
+    },
+    "source_net_show_error_state_input.bundle_texts": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_show_error_state",
+      "godot_symbol": "source_net_show_error_state_input.bundle_texts",
+      "java_source": "core/src/mindustry/net/Net.java",
+      "java_method": "Net.showError(Throwable)",
+      "java_expr": "Core.bundle.get(\"error.io\")",
+      "rule": "Core.bundle callee results keyed by bundle key (error.* texts and the connectfail pattern); a missing key reads as the arc placeholder ???key???.",
+      "tests": [
+        "test_c08_net_show_error_registration",
+        "test_all_c08_net_show_error_input_evidence_is_exact",
+        "test_net_show_error_state",
+        "test_reference_graph_and_actual_c08_net_show_error"
+      ],
+      "runtime_proof": "/root/C08NetShowErrorProof"
+    },
+    "source_net_show_error_state_input.client": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_show_error_state",
+      "godot_symbol": "source_net_show_error_state_input.client",
+      "java_source": "core/src/mindustry/net/Net.java",
+      "java_method": "Net.showError(Throwable)",
+      "java_expr": "            if(client()){",
+      "rule": "client() callee result, read only non-headless after the load fragment hides; true disconnects quietly before the log.",
+      "tests": [
+        "test_c08_net_show_error_registration",
+        "test_all_c08_net_show_error_input_evidence_is_exact",
+        "test_net_show_error_state",
+        "test_reference_graph_and_actual_c08_net_show_error"
+      ],
+      "runtime_proof": "/root/C08NetShowErrorProof"
+    },
+    "source_net_show_error_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_show_error_state",
+      "godot_symbol": "source_net_show_error_state_result.ops",
+      "java_source": "core/src/mindustry/net/Net.java",
+      "java_method": "Net.showError(Throwable)",
+      "java_expr": "                ui.showText(\"\", Core.bundle.format(\"connectfail\", error));",
+      "rule": "Ordered descriptor ops: bundle_get, show_exception or bundle_format+show_text, loadfrag_hide, disconnect_quietly when client, log_err last; headless is log_err only, null non-headless is empty.",
+      "tests": [
+        "test_c08_net_show_error_registration",
+        "test_all_c08_net_show_error_input_evidence_is_exact",
+        "test_net_show_error_state",
+        "test_reference_graph_and_actual_c08_net_show_error"
+      ],
+      "runtime_proof": "/root/C08NetShowErrorProof"
+    },
+    "source_net_show_error_state_result.branch": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_show_error_state",
+      "godot_symbol": "source_net_show_error_state_result.branch",
+      "java_source": "core/src/mindustry/net/Net.java",
+      "java_method": "Net.showError(Throwable)",
+      "java_expr": "if(e instanceof BufferUnderflowException || e instanceof BufferOverflowException || e.getCause() instanceof EOFException){",
+      "rule": "Classification leg in Java order: headless, io, mismatch, invalidaddress, unreachable, timedout, alreadyconnected, any, or none for an empty error or the null throw.",
+      "tests": [
+        "test_c08_net_show_error_registration",
+        "test_all_c08_net_show_error_input_evidence_is_exact",
+        "test_net_show_error_state",
+        "test_reference_graph_and_actual_c08_net_show_error"
+      ],
+      "runtime_proof": "/root/C08NetShowErrorProof"
+    },
+    "source_net_show_error_state_result.error_key": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_show_error_state",
+      "godot_symbol": "source_net_show_error_state_result.error_key",
+      "java_source": "core/src/mindustry/net/Net.java",
+      "java_method": "Net.showError(Throwable)",
+      "java_expr": "Core.bundle.get(\"error.io\")",
+      "rule": "Bundle key assigned to error on a classified leg, or null for headless, none, and the null throw.",
+      "tests": [
+        "test_c08_net_show_error_registration",
+        "test_all_c08_net_show_error_input_evidence_is_exact",
+        "test_net_show_error_state",
+        "test_reference_graph_and_actual_c08_net_show_error"
+      ],
+      "runtime_proof": "/root/C08NetShowErrorProof"
+    },
+    "source_net_show_error_state_result.base_error": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_show_error_state",
+      "godot_symbol": "source_net_show_error_state_result.base_error",
+      "java_source": "core/src/mindustry/net/Net.java",
+      "java_method": "Net.showError(Throwable)",
+      "java_expr": "            String baseError = Strings.getFinalMessage(e);",
+      "rule": "arc Strings.getFinalMessage(e): the last non-null message walking e then its causes, not simply the deepest message; null when every message is null or headless.",
+      "tests": [
+        "test_c08_net_show_error_registration",
+        "test_all_c08_net_show_error_input_evidence_is_exact",
+        "test_net_show_error_state",
+        "test_reference_graph_and_actual_c08_net_show_error"
+      ],
+      "runtime_proof": "/root/C08NetShowErrorProof"
+    },
+    "source_net_show_error_state_result.initial_error": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_show_error_state",
+      "godot_symbol": "source_net_show_error_state_result.initial_error",
+      "java_source": "core/src/mindustry/net/Net.java",
+      "java_method": "Net.showError(Throwable)",
+      "java_expr": "            String error = baseError == null ? \"\" : baseError.toLowerCase();",
+      "rule": "Error before classification: base_error lowercased, empty string when base_error is null; null headless or on the null throw. ASCII descriptor case folding.",
+      "tests": [
+        "test_c08_net_show_error_registration",
+        "test_all_c08_net_show_error_input_evidence_is_exact",
+        "test_net_show_error_state",
+        "test_reference_graph_and_actual_c08_net_show_error"
+      ],
+      "runtime_proof": "/root/C08NetShowErrorProof"
+    },
+    "source_net_show_error_state_result.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_show_error_state",
+      "godot_symbol": "source_net_show_error_state_result.error",
+      "java_source": "core/src/mindustry/net/Net.java",
+      "java_method": "Net.showError(Throwable)",
+      "java_expr": "                error = Core.bundle.get(\"error.any\");",
+      "rule": "Final error string: the bundle text on a classified leg, the initial error (possibly empty) on none, null headless or on the null throw.",
+      "tests": [
+        "test_c08_net_show_error_registration",
+        "test_all_c08_net_show_error_input_evidence_is_exact",
+        "test_net_show_error_state",
+        "test_reference_graph_and_actual_c08_net_show_error"
+      ],
+      "runtime_proof": "/root/C08NetShowErrorProof"
+    },
+    "source_net_show_error_state_result.type": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_show_error_state",
+      "godot_symbol": "source_net_show_error_state_result.type",
+      "java_source": "core/src/mindustry/net/Net.java",
+      "java_method": "Net.showError(Throwable)",
+      "java_expr": "            String type = t.getClass().toString().toLowerCase();",
+      "rule": "Deepest cause class toString lowercased, class prefix included; drives the unknownhost and timeout legs. Null headless or on the null throw.",
+      "tests": [
+        "test_c08_net_show_error_registration",
+        "test_all_c08_net_show_error_input_evidence_is_exact",
+        "test_net_show_error_state",
+        "test_reference_graph_and_actual_c08_net_show_error"
+      ],
+      "runtime_proof": "/root/C08NetShowErrorProof"
+    },
+    "source_net_show_error_state_result.is_error": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_show_error_state",
+      "godot_symbol": "source_net_show_error_state_result.is_error",
+      "java_source": "core/src/mindustry/net/Net.java",
+      "java_method": "Net.showError(Throwable)",
+      "java_expr": "            boolean isError = false;",
+      "rule": "True only on the any leg; every named classification keeps it false and still shows formatted text.",
+      "tests": [
+        "test_c08_net_show_error_registration",
+        "test_all_c08_net_show_error_input_evidence_is_exact",
+        "test_net_show_error_state",
+        "test_reference_graph_and_actual_c08_net_show_error"
+      ],
+      "runtime_proof": "/root/C08NetShowErrorProof"
+    },
+    "source_net_show_error_state_result.deepest_class_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_show_error_state",
+      "godot_symbol": "source_net_show_error_state_result.deepest_class_name",
+      "java_source": "core/src/mindustry/net/Net.java",
+      "java_method": "Net.showError(Throwable)",
+      "java_expr": "            while(t.getCause() != null){",
+      "rule": "Class name of t after walking causes to the deepest node, or null headless or on the null throw.",
+      "tests": [
+        "test_c08_net_show_error_registration",
+        "test_all_c08_net_show_error_input_evidence_is_exact",
+        "test_net_show_error_state",
+        "test_reference_graph_and_actual_c08_net_show_error"
+      ],
+      "runtime_proof": "/root/C08NetShowErrorProof"
+    },
+    "source_net_show_error_state_result.neat_error": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_show_error_state",
+      "godot_symbol": "source_net_show_error_state_result.neat_error",
+      "java_source": "core/src/mindustry/net/Net.java",
+      "java_method": "Net.showError(Throwable)",
+      "java_expr": "Strings.neatError(e).contains(\"address associated\")",
+      "rule": "arc Strings.neatError(e) built from the whole chain (simple names with Exception stripped, quoted messages, stack lines skipping MethodAccessor and Method frames), or null when short-circuit never evaluated it.",
+      "tests": [
+        "test_c08_net_show_error_registration",
+        "test_all_c08_net_show_error_input_evidence_is_exact",
+        "test_net_show_error_state",
+        "test_reference_graph_and_actual_c08_net_show_error"
+      ],
+      "runtime_proof": "/root/C08NetShowErrorProof"
+    },
+    "source_net_show_error_state_result.neat_error_evaluated": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_show_error_state",
+      "godot_symbol": "source_net_show_error_state_result.neat_error_evaluated",
+      "java_source": "core/src/mindustry/net/Net.java",
+      "java_method": "Net.showError(Throwable)",
+      "java_expr": "Strings.neatError(e).contains(\"address associated\")",
+      "rule": "True only when the io and mismatch legs missed and the first three invalid-address legs all missed, matching Java short-circuit.",
+      "tests": [
+        "test_c08_net_show_error_registration",
+        "test_all_c08_net_show_error_input_evidence_is_exact",
+        "test_net_show_error_state",
+        "test_reference_graph_and_actual_c08_net_show_error"
+      ],
+      "runtime_proof": "/root/C08NetShowErrorProof"
+    },
+    "source_net_show_error_state_result.stack_trace_checked": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_show_error_state",
+      "godot_symbol": "source_net_show_error_state_result.stack_trace_checked",
+      "java_source": "core/src/mindustry/net/Net.java",
+      "java_method": "Net.showError(Throwable)",
+      "java_expr": "e.getStackTrace().length > 0",
+      "rule": "True only when the mismatch message and LZ4 legs missed and e is an IndexOutOfBoundsException, so the stack top was read; an empty stack falls through.",
+      "tests": [
+        "test_c08_net_show_error_registration",
+        "test_all_c08_net_show_error_input_evidence_is_exact",
+        "test_net_show_error_state",
+        "test_reference_graph_and_actual_c08_net_show_error"
+      ],
+      "runtime_proof": "/root/C08NetShowErrorProof"
+    },
+    "source_net_show_error_state_result.shown": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_show_error_state",
+      "godot_symbol": "source_net_show_error_state_result.shown",
+      "java_source": "core/src/mindustry/net/Net.java",
+      "java_method": "Net.showError(Throwable)",
+      "java_expr": "            if(isError){",
+      "rule": "exception on the any leg, text on every other non-headless leg, null headless or on the null throw.",
+      "tests": [
+        "test_c08_net_show_error_registration",
+        "test_all_c08_net_show_error_input_evidence_is_exact",
+        "test_net_show_error_state",
+        "test_reference_graph_and_actual_c08_net_show_error"
+      ],
+      "runtime_proof": "/root/C08NetShowErrorProof"
+    },
+    "source_net_show_error_state_result.show_exception_title": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_show_error_state",
+      "godot_symbol": "source_net_show_error_state_result.show_exception_title",
+      "java_source": "core/src/mindustry/net/Net.java",
+      "java_method": "Net.showError(Throwable)",
+      "java_expr": "                ui.showException(\"@error.any\", e);",
+      "rule": "Literal @error.any title passed with the original exception, or null when text is shown.",
+      "tests": [
+        "test_c08_net_show_error_registration",
+        "test_all_c08_net_show_error_input_evidence_is_exact",
+        "test_net_show_error_state",
+        "test_reference_graph_and_actual_c08_net_show_error"
+      ],
+      "runtime_proof": "/root/C08NetShowErrorProof"
+    },
+    "source_net_show_error_state_result.show_text_title": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_show_error_state",
+      "godot_symbol": "source_net_show_error_state_result.show_text_title",
+      "java_source": "core/src/mindustry/net/Net.java",
+      "java_method": "Net.showError(Throwable)",
+      "java_expr": "                ui.showText(\"\", Core.bundle.format(\"connectfail\", error));",
+      "rule": "Empty-string title passed to showText, or null when the exception is shown.",
+      "tests": [
+        "test_c08_net_show_error_registration",
+        "test_all_c08_net_show_error_input_evidence_is_exact",
+        "test_net_show_error_state",
+        "test_reference_graph_and_actual_c08_net_show_error"
+      ],
+      "runtime_proof": "/root/C08NetShowErrorProof"
+    },
+    "source_net_show_error_state_result.show_text_body": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_show_error_state",
+      "godot_symbol": "source_net_show_error_state_result.show_text_body",
+      "java_source": "core/src/mindustry/net/Net.java",
+      "java_method": "Net.showError(Throwable)",
+      "java_expr": "Core.bundle.format(\"connectfail\", error)",
+      "rule": "connectfail pattern with the doubled-brace escape collapsed and {0} replaced by the final error; a missing pattern is the placeholder with no substitution. Null when the exception is shown.",
+      "tests": [
+        "test_c08_net_show_error_registration",
+        "test_all_c08_net_show_error_input_evidence_is_exact",
+        "test_net_show_error_state",
+        "test_reference_graph_and_actual_c08_net_show_error"
+      ],
+      "runtime_proof": "/root/C08NetShowErrorProof"
+    },
+    "source_net_show_error_state_result.loadfrag_hidden": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_show_error_state",
+      "godot_symbol": "source_net_show_error_state_result.loadfrag_hidden",
+      "java_source": "core/src/mindustry/net/Net.java",
+      "java_method": "Net.showError(Throwable)",
+      "java_expr": "            ui.loadfrag.hide();",
+      "rule": "Load fragment hide runs after either show leg non-headless, before the client check; false headless or on the null throw. Owned generic line, deferred.",
+      "tests": [
+        "test_c08_net_show_error_registration",
+        "test_all_c08_net_show_error_input_evidence_is_exact",
+        "test_net_show_error_state",
+        "test_reference_graph_and_actual_c08_net_show_error"
+      ],
+      "runtime_proof": "/root/C08NetShowErrorProof"
+    },
+    "source_net_show_error_state_result.disconnected": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_show_error_state",
+      "godot_symbol": "source_net_show_error_state_result.disconnected",
+      "java_source": "core/src/mindustry/net/Net.java",
+      "java_method": "Net.showError(Throwable)",
+      "java_expr": "                netClient.disconnectQuietly();",
+      "rule": "True only non-headless when client() holds; headless never disconnects.",
+      "tests": [
+        "test_c08_net_show_error_registration",
+        "test_all_c08_net_show_error_input_evidence_is_exact",
+        "test_net_show_error_state",
+        "test_reference_graph_and_actual_c08_net_show_error"
+      ],
+      "runtime_proof": "/root/C08NetShowErrorProof"
+    },
+    "source_net_show_error_state_result.log_err": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_show_error_state",
+      "godot_symbol": "source_net_show_error_state_result.log_err",
+      "java_source": "core/src/mindustry/net/Net.java",
+      "java_method": "Net.showError(Throwable)",
+      "java_expr": "        Log.err(e);",
+      "rule": "Final log runs on both legs including headless null; only the non-headless null throw skips it. Owned generic line, deferred.",
+      "tests": [
+        "test_c08_net_show_error_registration",
+        "test_all_c08_net_show_error_input_evidence_is_exact",
+        "test_net_show_error_state",
+        "test_reference_graph_and_actual_c08_net_show_error"
+      ],
+      "runtime_proof": "/root/C08NetShowErrorProof"
+    },
+    "source_net_show_error_state_result.thrown_error": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_show_error_state",
+      "godot_symbol": "source_net_show_error_state_result.thrown_error",
+      "java_source": "core/src/mindustry/net/Net.java",
+      "java_method": "Net.showError(Throwable)",
+      "java_expr": "            while(t.getCause() != null){",
+      "rule": "NullPointerException when a non-headless null exception hits the cause walk, else null.",
+      "tests": [
+        "test_c08_net_show_error_registration",
+        "test_all_c08_net_show_error_input_evidence_is_exact",
+        "test_net_show_error_state",
+        "test_reference_graph_and_actual_c08_net_show_error"
+      ],
+      "runtime_proof": "/root/C08NetShowErrorProof"
     }
   },
   "version": 1

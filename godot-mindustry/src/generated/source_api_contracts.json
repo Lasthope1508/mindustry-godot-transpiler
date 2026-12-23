@@ -166365,6 +166365,65 @@
       ],
       "runtime_proof": "/root/C08BeControlDownloadProof",
       "rule": "Source-backed BeControl.download(String,Fi,Intc,Floatc,Boolp,Runnable,Cons<Throwable>) state."
+    },
+    "SourceNetState.source_net_show_error_state": {
+      "status": "active",
+      "source_slice": "N2911",
+      "java_source": "core/src/mindustry/net/Net.java",
+      "source_method": "Net.showError(Throwable)",
+      "params": [
+        {
+          "name": "headless",
+          "type": "bool",
+          "schema": "source_net_show_error_state_input.headless"
+        },
+        {
+          "name": "exception",
+          "type": "Variant",
+          "schema": "source_net_show_error_state_input.exception"
+        },
+        {
+          "name": "bundle_texts",
+          "type": "Dictionary",
+          "schema": "source_net_show_error_state_input.bundle_texts"
+        },
+        {
+          "name": "client",
+          "type": "bool",
+          "schema": "source_net_show_error_state_input.client"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "branch",
+        "error_key",
+        "base_error",
+        "initial_error",
+        "error",
+        "type",
+        "is_error",
+        "deepest_class_name",
+        "neat_error",
+        "neat_error_evaluated",
+        "stack_trace_checked",
+        "shown",
+        "show_exception_title",
+        "show_text_title",
+        "show_text_body",
+        "loadfrag_hidden",
+        "disconnected",
+        "log_err",
+        "thrown_error"
+      ],
+      "tests": [
+        "test_c08_net_show_error_registration",
+        "test_all_c08_net_show_error_input_evidence_is_exact",
+        "test_net_show_error_state",
+        "test_reference_graph_and_actual_c08_net_show_error"
+      ],
+      "runtime_proof": "/root/C08NetShowErrorProof",
+      "rule": "Source-backed Net.showError(Throwable) state."
     }
   },
   "policy": {

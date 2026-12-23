@@ -415481,6 +415481,264 @@
       },
       "runtime_proof": "/root/C08BeControlDownloadProof",
       "rule": "Source-backed BeControl.download(String,Fi,Intc,Floatc,Boolp,Runnable,Cons<Throwable>) state."
+    },
+    "source_net_show_error_state_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_show_error_state",
+      "source_slice": "N2911",
+      "keys": {
+        "headless": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Net.java",
+          "java_expr": "        if(!headless){",
+          "rule": "Vars.headless gate: true skips classification, UI and disconnect; only the final log runs, even for a null exception.",
+          "used_by": [
+            "SourceNetState.source_net_show_error_state"
+          ]
+        },
+        "exception": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Net.java",
+          "java_expr": "    public void showError(Throwable e){",
+          "rule": "Throwable node chain or null; each node carries class_name, message (String or null), instanceof names, stack_trace frames [class, method, line], and cause. Null non-headless throws at the cause walk before the log.",
+          "used_by": [
+            "SourceNetState.source_net_show_error_state"
+          ]
+        },
+        "bundle_texts": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Net.java",
+          "java_expr": "Core.bundle.get(\"error.io\")",
+          "rule": "Core.bundle callee results keyed by bundle key (error.* texts and the connectfail pattern); a missing key reads as the arc placeholder ???key???.",
+          "used_by": [
+            "SourceNetState.source_net_show_error_state"
+          ]
+        },
+        "client": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Net.java",
+          "java_expr": "            if(client()){",
+          "rule": "client() callee result, read only non-headless after the load fragment hides; true disconnects quietly before the log.",
+          "used_by": [
+            "SourceNetState.source_net_show_error_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetShowErrorProof",
+      "rule": "Source-backed Net.showError(Throwable) state."
+    },
+    "source_net_show_error_state_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_show_error_state",
+      "source_slice": "N2911",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Net.java",
+          "java_expr": "                ui.showText(\"\", Core.bundle.format(\"connectfail\", error));",
+          "rule": "Ordered descriptor ops: bundle_get, show_exception or bundle_format+show_text, loadfrag_hide, disconnect_quietly when client, log_err last; headless is log_err only, null non-headless is empty.",
+          "used_by": [
+            "SourceNetState.source_net_show_error_state"
+          ]
+        },
+        "branch": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Net.java",
+          "java_expr": "if(e instanceof BufferUnderflowException || e instanceof BufferOverflowException || e.getCause() instanceof EOFException){",
+          "rule": "Classification leg in Java order: headless, io, mismatch, invalidaddress, unreachable, timedout, alreadyconnected, any, or none for an empty error or the null throw.",
+          "used_by": [
+            "SourceNetState.source_net_show_error_state"
+          ]
+        },
+        "error_key": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Net.java",
+          "java_expr": "Core.bundle.get(\"error.io\")",
+          "rule": "Bundle key assigned to error on a classified leg, or null for headless, none, and the null throw.",
+          "used_by": [
+            "SourceNetState.source_net_show_error_state"
+          ]
+        },
+        "base_error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Net.java",
+          "java_expr": "            String baseError = Strings.getFinalMessage(e);",
+          "rule": "arc Strings.getFinalMessage(e): the last non-null message walking e then its causes, not simply the deepest message; null when every message is null or headless.",
+          "used_by": [
+            "SourceNetState.source_net_show_error_state"
+          ]
+        },
+        "initial_error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Net.java",
+          "java_expr": "            String error = baseError == null ? \"\" : baseError.toLowerCase();",
+          "rule": "Error before classification: base_error lowercased, empty string when base_error is null; null headless or on the null throw. ASCII descriptor case folding.",
+          "used_by": [
+            "SourceNetState.source_net_show_error_state"
+          ]
+        },
+        "error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Net.java",
+          "java_expr": "                error = Core.bundle.get(\"error.any\");",
+          "rule": "Final error string: the bundle text on a classified leg, the initial error (possibly empty) on none, null headless or on the null throw.",
+          "used_by": [
+            "SourceNetState.source_net_show_error_state"
+          ]
+        },
+        "type": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Net.java",
+          "java_expr": "            String type = t.getClass().toString().toLowerCase();",
+          "rule": "Deepest cause class toString lowercased, class prefix included; drives the unknownhost and timeout legs. Null headless or on the null throw.",
+          "used_by": [
+            "SourceNetState.source_net_show_error_state"
+          ]
+        },
+        "is_error": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Net.java",
+          "java_expr": "            boolean isError = false;",
+          "rule": "True only on the any leg; every named classification keeps it false and still shows formatted text.",
+          "used_by": [
+            "SourceNetState.source_net_show_error_state"
+          ]
+        },
+        "deepest_class_name": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Net.java",
+          "java_expr": "            while(t.getCause() != null){",
+          "rule": "Class name of t after walking causes to the deepest node, or null headless or on the null throw.",
+          "used_by": [
+            "SourceNetState.source_net_show_error_state"
+          ]
+        },
+        "neat_error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Net.java",
+          "java_expr": "Strings.neatError(e).contains(\"address associated\")",
+          "rule": "arc Strings.neatError(e) built from the whole chain (simple names with Exception stripped, quoted messages, stack lines skipping MethodAccessor and Method frames), or null when short-circuit never evaluated it.",
+          "used_by": [
+            "SourceNetState.source_net_show_error_state"
+          ]
+        },
+        "neat_error_evaluated": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Net.java",
+          "java_expr": "Strings.neatError(e).contains(\"address associated\")",
+          "rule": "True only when the io and mismatch legs missed and the first three invalid-address legs all missed, matching Java short-circuit.",
+          "used_by": [
+            "SourceNetState.source_net_show_error_state"
+          ]
+        },
+        "stack_trace_checked": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Net.java",
+          "java_expr": "e.getStackTrace().length > 0",
+          "rule": "True only when the mismatch message and LZ4 legs missed and e is an IndexOutOfBoundsException, so the stack top was read; an empty stack falls through.",
+          "used_by": [
+            "SourceNetState.source_net_show_error_state"
+          ]
+        },
+        "shown": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Net.java",
+          "java_expr": "            if(isError){",
+          "rule": "exception on the any leg, text on every other non-headless leg, null headless or on the null throw.",
+          "used_by": [
+            "SourceNetState.source_net_show_error_state"
+          ]
+        },
+        "show_exception_title": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Net.java",
+          "java_expr": "                ui.showException(\"@error.any\", e);",
+          "rule": "Literal @error.any title passed with the original exception, or null when text is shown.",
+          "used_by": [
+            "SourceNetState.source_net_show_error_state"
+          ]
+        },
+        "show_text_title": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Net.java",
+          "java_expr": "                ui.showText(\"\", Core.bundle.format(\"connectfail\", error));",
+          "rule": "Empty-string title passed to showText, or null when the exception is shown.",
+          "used_by": [
+            "SourceNetState.source_net_show_error_state"
+          ]
+        },
+        "show_text_body": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Net.java",
+          "java_expr": "Core.bundle.format(\"connectfail\", error)",
+          "rule": "connectfail pattern with the doubled-brace escape collapsed and {0} replaced by the final error; a missing pattern is the placeholder with no substitution. Null when the exception is shown.",
+          "used_by": [
+            "SourceNetState.source_net_show_error_state"
+          ]
+        },
+        "loadfrag_hidden": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Net.java",
+          "java_expr": "            ui.loadfrag.hide();",
+          "rule": "Load fragment hide runs after either show leg non-headless, before the client check; false headless or on the null throw. Owned generic line, deferred.",
+          "used_by": [
+            "SourceNetState.source_net_show_error_state"
+          ]
+        },
+        "disconnected": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Net.java",
+          "java_expr": "                netClient.disconnectQuietly();",
+          "rule": "True only non-headless when client() holds; headless never disconnects.",
+          "used_by": [
+            "SourceNetState.source_net_show_error_state"
+          ]
+        },
+        "log_err": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Net.java",
+          "java_expr": "        Log.err(e);",
+          "rule": "Final log runs on both legs including headless null; only the non-headless null throw skips it. Owned generic line, deferred.",
+          "used_by": [
+            "SourceNetState.source_net_show_error_state"
+          ]
+        },
+        "thrown_error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Net.java",
+          "java_expr": "            while(t.getCause() != null){",
+          "rule": "NullPointerException when a non-headless null exception hits the cause walk, else null.",
+          "used_by": [
+            "SourceNetState.source_net_show_error_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetShowErrorProof",
+      "rule": "Source-backed Net.showError(Throwable) state."
     }
   },
   "version": 1
