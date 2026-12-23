@@ -165197,6 +165197,109 @@
       ],
       "runtime_proof": "/root/C08SteamAdminFetchUrlProof",
       "rule": "Source-backed SteamAdmin.fetch(String,Runnable) state."
+    },
+    "SourceNetState.source_world_reloader_begin_state": {
+      "status": "active",
+      "source_slice": "N2906",
+      "java_source": "core/src/mindustry/net/WorldReloader.java",
+      "source_method": "WorldReloader.begin()",
+      "params": [
+        {
+          "name": "began",
+          "type": "bool",
+          "schema": "source_world_reloader_begin_state_input.began"
+        },
+        {
+          "name": "was_server",
+          "type": "bool",
+          "schema": "source_world_reloader_begin_state_input.was_server"
+        },
+        {
+          "name": "players",
+          "type": "Array",
+          "schema": "source_world_reloader_begin_state_input.players"
+        },
+        {
+          "name": "group_players",
+          "type": "Array",
+          "schema": "source_world_reloader_begin_state_input.group_players"
+        },
+        {
+          "name": "net_server",
+          "type": "bool",
+          "schema": "source_world_reloader_begin_state_input.net_server"
+        },
+        {
+          "name": "net_client",
+          "type": "bool",
+          "schema": "source_world_reloader_begin_state_input.net_client"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "began",
+        "was_server",
+        "players",
+        "net_server_evaluated",
+        "net_client_evaluated"
+      ],
+      "tests": [
+        "test_c08_world_reloader_begin_registration",
+        "test_all_c08_world_reloader_begin_input_evidence_is_exact",
+        "test_world_reloader_begin_state",
+        "test_reference_graph_and_actual_c08_world_reloader_begin"
+      ],
+      "runtime_proof": "/root/C08WorldReloaderBeginProof",
+      "rule": "Source-backed WorldReloader.begin() state."
+    },
+    "SourceNetState.source_world_reloader_end_state": {
+      "status": "active",
+      "source_slice": "N2906",
+      "java_source": "core/src/mindustry/net/WorldReloader.java",
+      "source_method": "WorldReloader.end()",
+      "params": [
+        {
+          "name": "was_server",
+          "type": "bool",
+          "schema": "source_world_reloader_end_state_input.was_server"
+        },
+        {
+          "name": "began",
+          "type": "bool",
+          "schema": "source_world_reloader_end_state_input.began"
+        },
+        {
+          "name": "players",
+          "type": "Array",
+          "schema": "source_world_reloader_end_state_input.players"
+        },
+        {
+          "name": "pvp",
+          "type": "bool",
+          "schema": "source_world_reloader_end_state_input.pvp"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "processed",
+        "skipped",
+        "admin_after",
+        "teams",
+        "pvp_evaluated",
+        "began",
+        "was_server",
+        "players"
+      ],
+      "tests": [
+        "test_c08_world_reloader_end_registration",
+        "test_all_c08_world_reloader_end_input_evidence_is_exact",
+        "test_world_reloader_end_state",
+        "test_reference_graph_and_actual_c08_world_reloader_end"
+      ],
+      "runtime_proof": "/root/C08WorldReloaderEndProof",
+      "rule": "Source-backed WorldReloader.end() state."
     }
   },
   "policy": {

@@ -412305,6 +412305,292 @@
       },
       "runtime_proof": "/root/C08SteamAdminFetchUrlProof",
       "rule": "Source-backed SteamAdmin.fetch(String,Runnable) state."
+    },
+    "source_world_reloader_begin_state_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_world_reloader_begin_state",
+      "source_slice": "N2906",
+      "keys": {
+        "began": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/WorldReloader.java",
+          "java_expr": "        if(began) return;",
+          "rule": "Stored began flag; true returns before any net check.",
+          "used_by": [
+            "SourceNetState.source_world_reloader_begin_state"
+          ]
+        },
+        "was_server": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/WorldReloader.java",
+          "java_expr": "        if(wasServer = net.server()){",
+          "rule": "Stored wasServer flag, kept only on the began no-op leg.",
+          "used_by": [
+            "SourceNetState.source_world_reloader_begin_state"
+          ]
+        },
+        "players": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/WorldReloader.java",
+          "java_expr": "            players.clear();",
+          "rule": "Stored player identities before the call; cleared on the server leg, kept stale on began and client legs.",
+          "used_by": [
+            "SourceNetState.source_world_reloader_begin_state"
+          ]
+        },
+        "group_players": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/WorldReloader.java",
+          "java_expr": "            for(Player p : Groups.player){",
+          "rule": "Group player identity plus is_local descriptors in iteration order.",
+          "used_by": [
+            "SourceNetState.source_world_reloader_begin_state"
+          ]
+        },
+        "net_server": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/WorldReloader.java",
+          "java_expr": "        if(wasServer = net.server()){",
+          "rule": "net.server() result, assigned into wasServer inside the condition.",
+          "used_by": [
+            "SourceNetState.source_world_reloader_begin_state"
+          ]
+        },
+        "net_client": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/WorldReloader.java",
+          "java_expr": "            if(net.client()){",
+          "rule": "net.client() result, read only on the non-server leg.",
+          "used_by": [
+            "SourceNetState.source_world_reloader_begin_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WorldReloaderBeginProof",
+      "rule": "Source-backed WorldReloader.begin() state."
+    },
+    "source_world_reloader_begin_state_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_world_reloader_begin_state",
+      "source_slice": "N2906",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/WorldReloader.java",
+          "java_expr": "            Call.worldDataBegin();",
+          "rule": "Ordered ops: clear, add and clear-unit per collected player, logic reset, world data begin; or net and logic resets.",
+          "used_by": [
+            "SourceNetState.source_world_reloader_begin_state"
+          ]
+        },
+        "began": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/WorldReloader.java",
+          "java_expr": "        began = true;",
+          "rule": "began after the call; true on every leg and never reset.",
+          "used_by": [
+            "SourceNetState.source_world_reloader_begin_state"
+          ]
+        },
+        "was_server": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/WorldReloader.java",
+          "java_expr": "        if(wasServer = net.server()){",
+          "rule": "wasServer after the call: the net.server() result, or the old value on the no-op leg.",
+          "used_by": [
+            "SourceNetState.source_world_reloader_begin_state"
+          ]
+        },
+        "players": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/WorldReloader.java",
+          "java_expr": "                players.add(p);",
+          "rule": "Stored player identities after the call.",
+          "used_by": [
+            "SourceNetState.source_world_reloader_begin_state"
+          ]
+        },
+        "net_server_evaluated": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/WorldReloader.java",
+          "java_expr": "        if(wasServer = net.server()){",
+          "rule": "Whether net.server() was evaluated; false when already began.",
+          "used_by": [
+            "SourceNetState.source_world_reloader_begin_state"
+          ]
+        },
+        "net_client_evaluated": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/WorldReloader.java",
+          "java_expr": "            if(net.client()){",
+          "rule": "Whether net.client() was evaluated; only on the non-server leg.",
+          "used_by": [
+            "SourceNetState.source_world_reloader_begin_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WorldReloaderBeginProof",
+      "rule": "Source-backed WorldReloader.begin() state."
+    },
+    "source_world_reloader_end_state_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_world_reloader_end_state",
+      "source_slice": "N2906",
+      "keys": {
+        "was_server": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/WorldReloader.java",
+          "java_expr": "        if(wasServer){",
+          "rule": "Stored wasServer flag; false makes the whole call a no-op.",
+          "used_by": [
+            "SourceNetState.source_world_reloader_end_state"
+          ]
+        },
+        "began": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/WorldReloader.java",
+          "java_expr": "    public void end(){",
+          "rule": "Stored began flag, passed through untouched.",
+          "used_by": [
+            "SourceNetState.source_world_reloader_end_state"
+          ]
+        },
+        "players": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/WorldReloader.java",
+          "java_expr": "            for(Player p : players){",
+          "rule": "Stored player identity, con, admin and assigned_team descriptors in list order.",
+          "used_by": [
+            "SourceNetState.source_world_reloader_end_state"
+          ]
+        },
+        "pvp": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/WorldReloader.java",
+          "java_expr": "                if(state.rules.pvp){",
+          "rule": "state.rules.pvp flag, read only for a player with a connection.",
+          "used_by": [
+            "SourceNetState.source_world_reloader_end_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WorldReloaderEndProof",
+      "rule": "Source-backed WorldReloader.end() state."
+    },
+    "source_world_reloader_end_state_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_world_reloader_end_state",
+      "source_slice": "N2906",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/WorldReloader.java",
+          "java_expr": "                netServer.sendWorldAndAssets(p);",
+          "rule": "Ordered per-player ops: reset, admin restore, optional team assign, send world and assets.",
+          "used_by": [
+            "SourceNetState.source_world_reloader_end_state"
+          ]
+        },
+        "processed": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/WorldReloader.java",
+          "java_expr": "                netServer.sendWorldAndAssets(p);",
+          "rule": "Player identities sent world data, in list order, duplicates kept.",
+          "used_by": [
+            "SourceNetState.source_world_reloader_end_state"
+          ]
+        },
+        "skipped": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/WorldReloader.java",
+          "java_expr": "                if(p.con == null) continue;",
+          "rule": "Player identities skipped for a null connection.",
+          "used_by": [
+            "SourceNetState.source_world_reloader_end_state"
+          ]
+        },
+        "admin_after": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/WorldReloader.java",
+          "java_expr": "                p.admin = wasAdmin;",
+          "rule": "Identity plus restored admin flag per processed player.",
+          "used_by": [
+            "SourceNetState.source_world_reloader_end_state"
+          ]
+        },
+        "teams": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/WorldReloader.java",
+          "java_expr": "                    p.team(netServer.assignTeam(p, new SeqIterable<>(players)));",
+          "rule": "Identity plus assigned team per processed player, pvp only.",
+          "used_by": [
+            "SourceNetState.source_world_reloader_end_state"
+          ]
+        },
+        "pvp_evaluated": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/WorldReloader.java",
+          "java_expr": "                if(state.rules.pvp){",
+          "rule": "Whether the pvp flag was read; only past a null-con skip on a server.",
+          "used_by": [
+            "SourceNetState.source_world_reloader_end_state"
+          ]
+        },
+        "began": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/WorldReloader.java",
+          "java_expr": "    public void end(){",
+          "rule": "began after the call, never reset.",
+          "used_by": [
+            "SourceNetState.source_world_reloader_end_state"
+          ]
+        },
+        "was_server": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/WorldReloader.java",
+          "java_expr": "        if(wasServer){",
+          "rule": "wasServer after the call, never reset.",
+          "used_by": [
+            "SourceNetState.source_world_reloader_end_state"
+          ]
+        },
+        "players": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/WorldReloader.java",
+          "java_expr": "            for(Player p : players){",
+          "rule": "Stored player identities after the call, never cleared.",
+          "used_by": [
+            "SourceNetState.source_world_reloader_end_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WorldReloaderEndProof",
+      "rule": "Source-backed WorldReloader.end() state."
     }
   },
   "version": 1

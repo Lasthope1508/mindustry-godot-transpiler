@@ -3909,3 +3909,80 @@ static func source_net_server_vote_session_check_pass_state(votes: int, player_c
 		var message: String = "[orange]Vote passed.[scarlet] " + target_name + "[orange] will be banned from the server for " + str(kick_duration / 60) + " minutes."
 		return {"passed": true, "message": message, "ops": ops, "currently_kicking_cleared": true, "task_cancelled": true}
 	return {"passed": false, "message": null, "ops": [], "currently_kicking_cleared": false, "task_cancelled": false}
+
+
+# WorldReloader.begin (N2906, WorldReloader.java:17-42):
+# descriptor frame. Group players are identity plus
+# is_local descriptors in iteration order; the stored
+# players list is identity descriptors. An already
+# began instance returns before either net check is
+# evaluated, keeping was_server and the stored list.
+# The server leg clears the stored list, collects
+# every non-local player with a clear-unit op each,
+# then logic reset and the world-data-begin call; the
+# client leg resets net only for a client but always
+# resets logic, and never clears the stored list, so
+# a stale list survives. began ends true on both legs
+# and is never reset anywhere, so a second begin on
+# the same instance is a permanent no-op.
+static func source_world_reloader_begin_state(began: bool, was_server: bool, players: Array, group_players: Array, net_server: bool, net_client: bool) -> Dictionary:
+	if began == true:
+		return {"ops": [], "began": true, "was_server": was_server, "players": players, "net_server_evaluated": false, "net_client_evaluated": false}
+	if net_server == true:
+		var ops: Array = [["players_clear"]]
+		var collected: Array = []
+		for entry in group_players:
+			if entry.get("is_local") == true:
+				continue
+			collected.append(entry.get("player"))
+			ops.append(["players_add", entry.get("player")])
+			ops.append(["clear_unit", entry.get("player")])
+		ops.append(["logic_reset"])
+		ops.append(["world_data_begin"])
+		return {"ops": ops, "began": true, "was_server": true, "players": collected, "net_server_evaluated": true, "net_client_evaluated": false}
+	var client_ops: Array = []
+	if net_client == true:
+		client_ops.append(["net_reset"])
+	client_ops.append(["logic_reset"])
+	return {"ops": client_ops, "began": true, "was_server": false, "players": players, "net_server_evaluated": true, "net_client_evaluated": true}
+
+
+# WorldReloader.end (N2906, WorldReloader.java:46-60):
+# descriptor frame. Stored players are identity, con,
+# admin and assigned_team descriptors in list order;
+# assigned_team is the assignTeam callee result. A
+# non-server instance does nothing and never reads
+# the pvp flag. Each player with a connection is
+# reset, gets the saved admin flag back, in pvp is
+# assigned a team with the whole stored identity list
+# as the iterable argument, then receives world and
+# assets; null-connection players are skipped before
+# the pvp flag is read. began, was_server and the
+# stored list pass through untouched.
+static func source_world_reloader_end_state(was_server: bool, began: bool, players: Array, pvp: bool) -> Dictionary:
+	var identities: Array = []
+	for entry in players:
+		identities.append(entry.get("player"))
+	if was_server != true:
+		return {"ops": [], "processed": [], "skipped": [], "admin_after": [], "teams": [], "pvp_evaluated": false, "began": began, "was_server": was_server, "players": identities}
+	var ops: Array = []
+	var processed: Array = []
+	var skipped: Array = []
+	var admin_after: Array = []
+	var teams: Array = []
+	var pvp_evaluated: bool = false
+	for entry in players:
+		if entry.get("con") == null:
+			skipped.append(entry.get("player"))
+			continue
+		var was_admin: bool = entry.get("admin") == true
+		processed.append(entry.get("player"))
+		admin_after.append([entry.get("player"), was_admin])
+		ops.append(["player_reset", entry.get("player")])
+		ops.append(["set_admin", entry.get("player"), was_admin])
+		pvp_evaluated = true
+		if pvp == true:
+			teams.append([entry.get("player"), entry.get("assigned_team")])
+			ops.append(["assign_team", entry.get("player"), entry.get("assigned_team"), identities])
+		ops.append(["send_world_and_assets", entry.get("player")])
+	return {"ops": ops, "processed": processed, "skipped": skipped, "admin_after": admin_after, "teams": teams, "pvp_evaluated": pvp_evaluated, "began": began, "was_server": was_server, "players": identities}

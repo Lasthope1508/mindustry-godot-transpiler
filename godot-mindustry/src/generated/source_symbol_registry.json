@@ -375865,6 +375865,406 @@
         "test_reference_graph_and_actual_c08_steam_admin_fetch_url"
       ],
       "runtime_proof": "/root/C08SteamAdminFetchUrlProof"
+    },
+    "source_world_reloader_begin_state_input.began": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_world_reloader_begin_state",
+      "godot_symbol": "source_world_reloader_begin_state_input.began",
+      "java_source": "core/src/mindustry/net/WorldReloader.java",
+      "java_method": "WorldReloader.begin()",
+      "java_expr": "        if(began) return;",
+      "rule": "Stored began flag; true returns before any net check.",
+      "tests": [
+        "test_c08_world_reloader_begin_registration",
+        "test_all_c08_world_reloader_begin_input_evidence_is_exact",
+        "test_world_reloader_begin_state",
+        "test_reference_graph_and_actual_c08_world_reloader_begin"
+      ],
+      "runtime_proof": "/root/C08WorldReloaderBeginProof"
+    },
+    "source_world_reloader_begin_state_input.was_server": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_world_reloader_begin_state",
+      "godot_symbol": "source_world_reloader_begin_state_input.was_server",
+      "java_source": "core/src/mindustry/net/WorldReloader.java",
+      "java_method": "WorldReloader.begin()",
+      "java_expr": "        if(wasServer = net.server()){",
+      "rule": "Stored wasServer flag, kept only on the began no-op leg.",
+      "tests": [
+        "test_c08_world_reloader_begin_registration",
+        "test_all_c08_world_reloader_begin_input_evidence_is_exact",
+        "test_world_reloader_begin_state",
+        "test_reference_graph_and_actual_c08_world_reloader_begin"
+      ],
+      "runtime_proof": "/root/C08WorldReloaderBeginProof"
+    },
+    "source_world_reloader_begin_state_input.players": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_world_reloader_begin_state",
+      "godot_symbol": "source_world_reloader_begin_state_input.players",
+      "java_source": "core/src/mindustry/net/WorldReloader.java",
+      "java_method": "WorldReloader.begin()",
+      "java_expr": "            players.clear();",
+      "rule": "Stored player identities before the call; cleared on the server leg, kept stale on began and client legs.",
+      "tests": [
+        "test_c08_world_reloader_begin_registration",
+        "test_all_c08_world_reloader_begin_input_evidence_is_exact",
+        "test_world_reloader_begin_state",
+        "test_reference_graph_and_actual_c08_world_reloader_begin"
+      ],
+      "runtime_proof": "/root/C08WorldReloaderBeginProof"
+    },
+    "source_world_reloader_begin_state_input.group_players": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_world_reloader_begin_state",
+      "godot_symbol": "source_world_reloader_begin_state_input.group_players",
+      "java_source": "core/src/mindustry/net/WorldReloader.java",
+      "java_method": "WorldReloader.begin()",
+      "java_expr": "            for(Player p : Groups.player){",
+      "rule": "Group player identity plus is_local descriptors in iteration order.",
+      "tests": [
+        "test_c08_world_reloader_begin_registration",
+        "test_all_c08_world_reloader_begin_input_evidence_is_exact",
+        "test_world_reloader_begin_state",
+        "test_reference_graph_and_actual_c08_world_reloader_begin"
+      ],
+      "runtime_proof": "/root/C08WorldReloaderBeginProof"
+    },
+    "source_world_reloader_begin_state_input.net_server": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_world_reloader_begin_state",
+      "godot_symbol": "source_world_reloader_begin_state_input.net_server",
+      "java_source": "core/src/mindustry/net/WorldReloader.java",
+      "java_method": "WorldReloader.begin()",
+      "java_expr": "        if(wasServer = net.server()){",
+      "rule": "net.server() result, assigned into wasServer inside the condition.",
+      "tests": [
+        "test_c08_world_reloader_begin_registration",
+        "test_all_c08_world_reloader_begin_input_evidence_is_exact",
+        "test_world_reloader_begin_state",
+        "test_reference_graph_and_actual_c08_world_reloader_begin"
+      ],
+      "runtime_proof": "/root/C08WorldReloaderBeginProof"
+    },
+    "source_world_reloader_begin_state_input.net_client": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_world_reloader_begin_state",
+      "godot_symbol": "source_world_reloader_begin_state_input.net_client",
+      "java_source": "core/src/mindustry/net/WorldReloader.java",
+      "java_method": "WorldReloader.begin()",
+      "java_expr": "            if(net.client()){",
+      "rule": "net.client() result, read only on the non-server leg.",
+      "tests": [
+        "test_c08_world_reloader_begin_registration",
+        "test_all_c08_world_reloader_begin_input_evidence_is_exact",
+        "test_world_reloader_begin_state",
+        "test_reference_graph_and_actual_c08_world_reloader_begin"
+      ],
+      "runtime_proof": "/root/C08WorldReloaderBeginProof"
+    },
+    "source_world_reloader_begin_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_world_reloader_begin_state",
+      "godot_symbol": "source_world_reloader_begin_state_result.ops",
+      "java_source": "core/src/mindustry/net/WorldReloader.java",
+      "java_method": "WorldReloader.begin()",
+      "java_expr": "            Call.worldDataBegin();",
+      "rule": "Ordered ops: clear, add and clear-unit per collected player, logic reset, world data begin; or net and logic resets.",
+      "tests": [
+        "test_c08_world_reloader_begin_registration",
+        "test_all_c08_world_reloader_begin_input_evidence_is_exact",
+        "test_world_reloader_begin_state",
+        "test_reference_graph_and_actual_c08_world_reloader_begin"
+      ],
+      "runtime_proof": "/root/C08WorldReloaderBeginProof"
+    },
+    "source_world_reloader_begin_state_result.began": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_world_reloader_begin_state",
+      "godot_symbol": "source_world_reloader_begin_state_result.began",
+      "java_source": "core/src/mindustry/net/WorldReloader.java",
+      "java_method": "WorldReloader.begin()",
+      "java_expr": "        began = true;",
+      "rule": "began after the call; true on every leg and never reset.",
+      "tests": [
+        "test_c08_world_reloader_begin_registration",
+        "test_all_c08_world_reloader_begin_input_evidence_is_exact",
+        "test_world_reloader_begin_state",
+        "test_reference_graph_and_actual_c08_world_reloader_begin"
+      ],
+      "runtime_proof": "/root/C08WorldReloaderBeginProof"
+    },
+    "source_world_reloader_begin_state_result.was_server": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_world_reloader_begin_state",
+      "godot_symbol": "source_world_reloader_begin_state_result.was_server",
+      "java_source": "core/src/mindustry/net/WorldReloader.java",
+      "java_method": "WorldReloader.begin()",
+      "java_expr": "        if(wasServer = net.server()){",
+      "rule": "wasServer after the call: the net.server() result, or the old value on the no-op leg.",
+      "tests": [
+        "test_c08_world_reloader_begin_registration",
+        "test_all_c08_world_reloader_begin_input_evidence_is_exact",
+        "test_world_reloader_begin_state",
+        "test_reference_graph_and_actual_c08_world_reloader_begin"
+      ],
+      "runtime_proof": "/root/C08WorldReloaderBeginProof"
+    },
+    "source_world_reloader_begin_state_result.players": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_world_reloader_begin_state",
+      "godot_symbol": "source_world_reloader_begin_state_result.players",
+      "java_source": "core/src/mindustry/net/WorldReloader.java",
+      "java_method": "WorldReloader.begin()",
+      "java_expr": "                players.add(p);",
+      "rule": "Stored player identities after the call.",
+      "tests": [
+        "test_c08_world_reloader_begin_registration",
+        "test_all_c08_world_reloader_begin_input_evidence_is_exact",
+        "test_world_reloader_begin_state",
+        "test_reference_graph_and_actual_c08_world_reloader_begin"
+      ],
+      "runtime_proof": "/root/C08WorldReloaderBeginProof"
+    },
+    "source_world_reloader_begin_state_result.net_server_evaluated": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_world_reloader_begin_state",
+      "godot_symbol": "source_world_reloader_begin_state_result.net_server_evaluated",
+      "java_source": "core/src/mindustry/net/WorldReloader.java",
+      "java_method": "WorldReloader.begin()",
+      "java_expr": "        if(wasServer = net.server()){",
+      "rule": "Whether net.server() was evaluated; false when already began.",
+      "tests": [
+        "test_c08_world_reloader_begin_registration",
+        "test_all_c08_world_reloader_begin_input_evidence_is_exact",
+        "test_world_reloader_begin_state",
+        "test_reference_graph_and_actual_c08_world_reloader_begin"
+      ],
+      "runtime_proof": "/root/C08WorldReloaderBeginProof"
+    },
+    "source_world_reloader_begin_state_result.net_client_evaluated": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_world_reloader_begin_state",
+      "godot_symbol": "source_world_reloader_begin_state_result.net_client_evaluated",
+      "java_source": "core/src/mindustry/net/WorldReloader.java",
+      "java_method": "WorldReloader.begin()",
+      "java_expr": "            if(net.client()){",
+      "rule": "Whether net.client() was evaluated; only on the non-server leg.",
+      "tests": [
+        "test_c08_world_reloader_begin_registration",
+        "test_all_c08_world_reloader_begin_input_evidence_is_exact",
+        "test_world_reloader_begin_state",
+        "test_reference_graph_and_actual_c08_world_reloader_begin"
+      ],
+      "runtime_proof": "/root/C08WorldReloaderBeginProof"
+    },
+    "source_world_reloader_end_state_input.was_server": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_world_reloader_end_state",
+      "godot_symbol": "source_world_reloader_end_state_input.was_server",
+      "java_source": "core/src/mindustry/net/WorldReloader.java",
+      "java_method": "WorldReloader.end()",
+      "java_expr": "        if(wasServer){",
+      "rule": "Stored wasServer flag; false makes the whole call a no-op.",
+      "tests": [
+        "test_c08_world_reloader_end_registration",
+        "test_all_c08_world_reloader_end_input_evidence_is_exact",
+        "test_world_reloader_end_state",
+        "test_reference_graph_and_actual_c08_world_reloader_end"
+      ],
+      "runtime_proof": "/root/C08WorldReloaderEndProof"
+    },
+    "source_world_reloader_end_state_input.began": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_world_reloader_end_state",
+      "godot_symbol": "source_world_reloader_end_state_input.began",
+      "java_source": "core/src/mindustry/net/WorldReloader.java",
+      "java_method": "WorldReloader.end()",
+      "java_expr": "    public void end(){",
+      "rule": "Stored began flag, passed through untouched.",
+      "tests": [
+        "test_c08_world_reloader_end_registration",
+        "test_all_c08_world_reloader_end_input_evidence_is_exact",
+        "test_world_reloader_end_state",
+        "test_reference_graph_and_actual_c08_world_reloader_end"
+      ],
+      "runtime_proof": "/root/C08WorldReloaderEndProof"
+    },
+    "source_world_reloader_end_state_input.players": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_world_reloader_end_state",
+      "godot_symbol": "source_world_reloader_end_state_input.players",
+      "java_source": "core/src/mindustry/net/WorldReloader.java",
+      "java_method": "WorldReloader.end()",
+      "java_expr": "            for(Player p : players){",
+      "rule": "Stored player identity, con, admin and assigned_team descriptors in list order.",
+      "tests": [
+        "test_c08_world_reloader_end_registration",
+        "test_all_c08_world_reloader_end_input_evidence_is_exact",
+        "test_world_reloader_end_state",
+        "test_reference_graph_and_actual_c08_world_reloader_end"
+      ],
+      "runtime_proof": "/root/C08WorldReloaderEndProof"
+    },
+    "source_world_reloader_end_state_input.pvp": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_world_reloader_end_state",
+      "godot_symbol": "source_world_reloader_end_state_input.pvp",
+      "java_source": "core/src/mindustry/net/WorldReloader.java",
+      "java_method": "WorldReloader.end()",
+      "java_expr": "                if(state.rules.pvp){",
+      "rule": "state.rules.pvp flag, read only for a player with a connection.",
+      "tests": [
+        "test_c08_world_reloader_end_registration",
+        "test_all_c08_world_reloader_end_input_evidence_is_exact",
+        "test_world_reloader_end_state",
+        "test_reference_graph_and_actual_c08_world_reloader_end"
+      ],
+      "runtime_proof": "/root/C08WorldReloaderEndProof"
+    },
+    "source_world_reloader_end_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_world_reloader_end_state",
+      "godot_symbol": "source_world_reloader_end_state_result.ops",
+      "java_source": "core/src/mindustry/net/WorldReloader.java",
+      "java_method": "WorldReloader.end()",
+      "java_expr": "                netServer.sendWorldAndAssets(p);",
+      "rule": "Ordered per-player ops: reset, admin restore, optional team assign, send world and assets.",
+      "tests": [
+        "test_c08_world_reloader_end_registration",
+        "test_all_c08_world_reloader_end_input_evidence_is_exact",
+        "test_world_reloader_end_state",
+        "test_reference_graph_and_actual_c08_world_reloader_end"
+      ],
+      "runtime_proof": "/root/C08WorldReloaderEndProof"
+    },
+    "source_world_reloader_end_state_result.processed": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_world_reloader_end_state",
+      "godot_symbol": "source_world_reloader_end_state_result.processed",
+      "java_source": "core/src/mindustry/net/WorldReloader.java",
+      "java_method": "WorldReloader.end()",
+      "java_expr": "                netServer.sendWorldAndAssets(p);",
+      "rule": "Player identities sent world data, in list order, duplicates kept.",
+      "tests": [
+        "test_c08_world_reloader_end_registration",
+        "test_all_c08_world_reloader_end_input_evidence_is_exact",
+        "test_world_reloader_end_state",
+        "test_reference_graph_and_actual_c08_world_reloader_end"
+      ],
+      "runtime_proof": "/root/C08WorldReloaderEndProof"
+    },
+    "source_world_reloader_end_state_result.skipped": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_world_reloader_end_state",
+      "godot_symbol": "source_world_reloader_end_state_result.skipped",
+      "java_source": "core/src/mindustry/net/WorldReloader.java",
+      "java_method": "WorldReloader.end()",
+      "java_expr": "                if(p.con == null) continue;",
+      "rule": "Player identities skipped for a null connection.",
+      "tests": [
+        "test_c08_world_reloader_end_registration",
+        "test_all_c08_world_reloader_end_input_evidence_is_exact",
+        "test_world_reloader_end_state",
+        "test_reference_graph_and_actual_c08_world_reloader_end"
+      ],
+      "runtime_proof": "/root/C08WorldReloaderEndProof"
+    },
+    "source_world_reloader_end_state_result.admin_after": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_world_reloader_end_state",
+      "godot_symbol": "source_world_reloader_end_state_result.admin_after",
+      "java_source": "core/src/mindustry/net/WorldReloader.java",
+      "java_method": "WorldReloader.end()",
+      "java_expr": "                p.admin = wasAdmin;",
+      "rule": "Identity plus restored admin flag per processed player.",
+      "tests": [
+        "test_c08_world_reloader_end_registration",
+        "test_all_c08_world_reloader_end_input_evidence_is_exact",
+        "test_world_reloader_end_state",
+        "test_reference_graph_and_actual_c08_world_reloader_end"
+      ],
+      "runtime_proof": "/root/C08WorldReloaderEndProof"
+    },
+    "source_world_reloader_end_state_result.teams": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_world_reloader_end_state",
+      "godot_symbol": "source_world_reloader_end_state_result.teams",
+      "java_source": "core/src/mindustry/net/WorldReloader.java",
+      "java_method": "WorldReloader.end()",
+      "java_expr": "                    p.team(netServer.assignTeam(p, new SeqIterable<>(players)));",
+      "rule": "Identity plus assigned team per processed player, pvp only.",
+      "tests": [
+        "test_c08_world_reloader_end_registration",
+        "test_all_c08_world_reloader_end_input_evidence_is_exact",
+        "test_world_reloader_end_state",
+        "test_reference_graph_and_actual_c08_world_reloader_end"
+      ],
+      "runtime_proof": "/root/C08WorldReloaderEndProof"
+    },
+    "source_world_reloader_end_state_result.pvp_evaluated": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_world_reloader_end_state",
+      "godot_symbol": "source_world_reloader_end_state_result.pvp_evaluated",
+      "java_source": "core/src/mindustry/net/WorldReloader.java",
+      "java_method": "WorldReloader.end()",
+      "java_expr": "                if(state.rules.pvp){",
+      "rule": "Whether the pvp flag was read; only past a null-con skip on a server.",
+      "tests": [
+        "test_c08_world_reloader_end_registration",
+        "test_all_c08_world_reloader_end_input_evidence_is_exact",
+        "test_world_reloader_end_state",
+        "test_reference_graph_and_actual_c08_world_reloader_end"
+      ],
+      "runtime_proof": "/root/C08WorldReloaderEndProof"
+    },
+    "source_world_reloader_end_state_result.began": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_world_reloader_end_state",
+      "godot_symbol": "source_world_reloader_end_state_result.began",
+      "java_source": "core/src/mindustry/net/WorldReloader.java",
+      "java_method": "WorldReloader.end()",
+      "java_expr": "    public void end(){",
+      "rule": "began after the call, never reset.",
+      "tests": [
+        "test_c08_world_reloader_end_registration",
+        "test_all_c08_world_reloader_end_input_evidence_is_exact",
+        "test_world_reloader_end_state",
+        "test_reference_graph_and_actual_c08_world_reloader_end"
+      ],
+      "runtime_proof": "/root/C08WorldReloaderEndProof"
+    },
+    "source_world_reloader_end_state_result.was_server": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_world_reloader_end_state",
+      "godot_symbol": "source_world_reloader_end_state_result.was_server",
+      "java_source": "core/src/mindustry/net/WorldReloader.java",
+      "java_method": "WorldReloader.end()",
+      "java_expr": "        if(wasServer){",
+      "rule": "wasServer after the call, never reset.",
+      "tests": [
+        "test_c08_world_reloader_end_registration",
+        "test_all_c08_world_reloader_end_input_evidence_is_exact",
+        "test_world_reloader_end_state",
+        "test_reference_graph_and_actual_c08_world_reloader_end"
+      ],
+      "runtime_proof": "/root/C08WorldReloaderEndProof"
+    },
+    "source_world_reloader_end_state_result.players": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_world_reloader_end_state",
+      "godot_symbol": "source_world_reloader_end_state_result.players",
+      "java_source": "core/src/mindustry/net/WorldReloader.java",
+      "java_method": "WorldReloader.end()",
+      "java_expr": "            for(Player p : players){",
+      "rule": "Stored player identities after the call, never cleared.",
+      "tests": [
+        "test_c08_world_reloader_end_registration",
+        "test_all_c08_world_reloader_end_input_evidence_is_exact",
+        "test_world_reloader_end_state",
+        "test_reference_graph_and_actual_c08_world_reloader_end"
+      ],
+      "runtime_proof": "/root/C08WorldReloaderEndProof"
     }
   },
   "version": 1
