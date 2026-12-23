@@ -1124,6 +1124,7 @@ nhãn slot — số thật cấp lúc spawn từ allocations.json.
 - [ ] N2896 `C08NetworkIOWriteAssetsProof` + `C08NetworkIOLoadAssetsProof` — Linux GREEN 2026-12-23 (8 key each). First commit: 481c1866.
 - [ ] N2899 `C08ArcNetProviderPingHostProof` + `C08ArcNetProviderPingHostImplProof` — Linux GREEN 2026-12-23 (8 key each). First commit: abe38f23.
 - [ ] N2900 `C08ArcNetProviderArcConnectionSendStreamProof` + `C08ArcNetProviderArcConnectionSendProof` — Linux GREEN 2026-12-23 (8 key each). First commit: 378014ae.
+- [ ] N2901 `C08NetConnectionKickFullProof` + `C08NetConnectionSendStreamProof` — Linux GREEN 2026-12-23 (8 key each). First commit: 81286a61.
 - [ ] N2898 `C08NetHandleClientReceivedProof` + `C08NetHandleServerReceivedProof` — Linux GREEN 2026-12-23 (8 key each). First commit: fa72769e.
 - [ ] N2897 `C08NetConnectProof` + `C08NetCloseServerProof` + `C08NetDisconnectProof` + `C08NetSendProof` + `C08NetSendExceptProof` — Linux GREEN 2026-12-23 (8 key each). First commit: abc5df94.
 - [ ] N2886 `C08BlocksLoadProof` — Linux GREEN 2026-12-22 (8 key). First commit: c382eaad.

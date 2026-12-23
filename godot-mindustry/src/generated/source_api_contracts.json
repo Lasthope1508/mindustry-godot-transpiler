@@ -164377,6 +164377,109 @@
       ],
       "runtime_proof": "/root/C08ArcNetProviderArcConnectionSendProof",
       "rule": "Source-backed ArcNetProvider.ArcConnection.send(Object,boolean) state."
+    },
+    "SourceNetState.source_net_connection_kick_full_state": {
+      "status": "active",
+      "source_slice": "N2901",
+      "java_source": "core/src/mindustry/net/NetConnection.java",
+      "source_method": "NetConnection.kick(String, KickReason, long)",
+      "params": [
+        {
+          "name": "kicked",
+          "type": "bool",
+          "schema": "source_net_connection_kick_full_state_input.kicked"
+        },
+        {
+          "name": "address",
+          "type": "String",
+          "schema": "source_net_connection_kick_full_state_input.address"
+        },
+        {
+          "name": "uuid",
+          "type": "String",
+          "schema": "source_net_connection_kick_full_state_input.uuid"
+        },
+        {
+          "name": "reason",
+          "type": "Variant",
+          "schema": "source_net_connection_kick_full_state_input.reason"
+        },
+        {
+          "name": "kick_type",
+          "type": "Variant",
+          "schema": "source_net_connection_kick_full_state_input.kick_type"
+        },
+        {
+          "name": "kick_duration",
+          "type": "int",
+          "schema": "source_net_connection_kick_full_state_input.kick_duration"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "kicked",
+        "log_reason",
+        "error"
+      ],
+      "tests": [
+        "test_c08_net_connection_kick_full_registration",
+        "test_all_c08_net_connection_kick_full_input_evidence_is_exact",
+        "test_net_connection_kick_full_state",
+        "test_reference_graph_and_actual_c08_net_connection_kick_full"
+      ],
+      "runtime_proof": "/root/C08NetConnectionKickFullProof",
+      "rule": "Source-backed NetConnection.kick(String, KickReason, long) state."
+    },
+    "SourceNetState.source_net_connection_send_stream_state": {
+      "status": "active",
+      "source_slice": "N2901",
+      "java_source": "core/src/mindustry/net/NetConnection.java",
+      "source_method": "NetConnection.sendStream(Streamable)",
+      "params": [
+        {
+          "name": "stream",
+          "type": "Variant",
+          "schema": "source_net_connection_send_stream_state_input.stream"
+        },
+        {
+          "name": "data",
+          "type": "PackedByteArray",
+          "schema": "source_net_connection_send_stream_state_input.data"
+        },
+        {
+          "name": "packet_id",
+          "type": "int",
+          "schema": "source_net_connection_send_stream_state_input.packet_id"
+        },
+        {
+          "name": "begin_id",
+          "type": "int",
+          "schema": "source_net_connection_send_stream_state_input.begin_id"
+        },
+        {
+          "name": "fail_after_chunks",
+          "type": "int",
+          "schema": "source_net_connection_send_stream_state_input.fail_after_chunks"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "begin_total",
+        "begin_type",
+        "stream_id",
+        "chunk_count",
+        "error"
+      ],
+      "tests": [
+        "test_c08_net_connection_send_stream_registration",
+        "test_all_c08_net_connection_send_stream_input_evidence_is_exact",
+        "test_net_connection_send_stream_state",
+        "test_reference_graph_and_actual_c08_net_connection_send_stream"
+      ],
+      "runtime_proof": "/root/C08NetConnectionSendStreamProof",
+      "rule": "Source-backed NetConnection.sendStream(Streamable) state."
     }
   },
   "policy": {

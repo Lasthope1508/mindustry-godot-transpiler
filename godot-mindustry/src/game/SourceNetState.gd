@@ -2946,6 +2946,30 @@ static func source_net_connection_kick_message_state(reason: String) -> Dictiona
 static func source_net_connection_kick_message_duration_state(reason: Variant, duration: int) -> Dictionary:
 	return {"reason": reason, "kick_type": null, "duration": duration}
 
+# NetConnection private kick body (N2901,
+# NetConnection.java:70-89): descriptor frame.
+# Already kicked returns before any side effect;
+# the log reason is the message with newlines
+# flattened, or the kick type name when the message
+# is null -- both null faults at the log line
+# before anything else. The admin record runs only
+# for a positive duration, then the kick packet by
+# type or by message, disconnect, save, and the
+# kicked flag is set last.
+static func source_net_connection_kick_full_state(kicked: bool, address: String, uuid: String, reason: Variant, kick_type: Variant, kick_duration: int) -> Dictionary:
+	if kicked:
+		return {"ops": [], "kicked": true, "log_reason": null, "error": null}
+	if reason == null and kick_type == null:
+		return {"ops": [], "kicked": false, "log_reason": null, "error": "NullPointerException"}
+	var log_reason: String = str(kick_type) if reason == null else str(reason).replace("\n", " ")
+	var ops: Array = [["log_info", "Kicking connection " + address + " / " + uuid + "; Reason: " + log_reason]]
+	if kick_duration > 0:
+		ops.append(["handle_kicked", uuid, address, kick_duration])
+	ops.append(["call_kick_type", kick_type] if reason == null else ["call_kick_reason", reason])
+	ops.append(["kick_disconnect"])
+	ops.append(["admins_save"])
+	return {"ops": ops, "kicked": true, "log_reason": log_reason, "error": null}
+
 # NetConnection.kickDisconnect() (N2698,
 # NetConnection.java:91-93):
 #     protected void kickDisconnect(){
@@ -2978,6 +3002,27 @@ static func source_net_connection_send_stream_async_state(stream: Variant, data:
 # token, a copy of the bytes, and the dispatch name. No IO happens.
 static func source_net_connection_send_stream_data_state(stream: Variant, data: PackedByteArray) -> Dictionary:
 	return {"stream": stream, "data": data.duplicate(), "dispatch": "send_stream"}
+
+# NetConnection stream sender body (N2901,
+# NetConnection.java:109-130): stream descriptor.
+# The begin packet carries the available total and
+# packet type and is sent before its assigned id
+# is read back; chunks of at most 1100 bytes
+# follow until nothing remains, so an empty stream
+# sends only the begin. A read failure surfaces
+# wrapped, after any chunks already sent.
+static func source_net_connection_send_stream_state(stream: Variant, data: PackedByteArray, packet_id: int, begin_id: int, fail_after_chunks: int) -> Dictionary:
+	var ops: Array = [["stream_begin", data.size(), packet_id], ["send_begin", true], ["read_begin_id", begin_id]]
+	var offset: int = 0
+	var sent: int = 0
+	while offset < data.size():
+		if sent == fail_after_chunks:
+			return {"ops": ops, "begin_total": data.size(), "begin_type": packet_id, "stream_id": begin_id, "chunk_count": sent, "error": "RuntimeException: IOException"}
+		var end: int = mini(offset + 1100, data.size())
+		ops.append(["stream_chunk", begin_id, data.slice(offset, end)])
+		offset = end
+		sent += 1
+	return {"ops": ops, "begin_total": data.size(), "begin_type": packet_id, "stream_id": begin_id, "chunk_count": sent, "error": null}
 
 # Packet.read(Reads, int) (Packet.java):
 # public void read(Reads read, int length){

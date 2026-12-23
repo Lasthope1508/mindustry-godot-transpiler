@@ -373305,6 +373305,342 @@
         "test_reference_graph_and_actual_c08_arc_net_provider_arc_connection_send"
       ],
       "runtime_proof": "/root/C08ArcNetProviderArcConnectionSendProof"
+    },
+    "source_net_connection_kick_full_state_input.kicked": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_connection_kick_full_state",
+      "godot_symbol": "source_net_connection_kick_full_state_input.kicked",
+      "java_source": "core/src/mindustry/net/NetConnection.java",
+      "java_method": "NetConnection.kick(String, KickReason, long)",
+      "java_expr": "        if(kicked) return;",
+      "rule": "Already-kicked guard field.",
+      "tests": [
+        "test_c08_net_connection_kick_full_registration",
+        "test_all_c08_net_connection_kick_full_input_evidence_is_exact",
+        "test_net_connection_kick_full_state",
+        "test_reference_graph_and_actual_c08_net_connection_kick_full"
+      ],
+      "runtime_proof": "/root/C08NetConnectionKickFullProof"
+    },
+    "source_net_connection_kick_full_state_input.address": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_connection_kick_full_state",
+      "godot_symbol": "source_net_connection_kick_full_state_input.address",
+      "java_source": "core/src/mindustry/net/NetConnection.java",
+      "java_method": "NetConnection.kick(String, KickReason, long)",
+      "java_expr": "        Log.info(\"Kicking connection @ / @; Reason: @\", address, uuid, reason == null ? kickType.name() : reason.replace(\"\\n\", \" \"));",
+      "rule": "Connection address for the log line.",
+      "tests": [
+        "test_c08_net_connection_kick_full_registration",
+        "test_all_c08_net_connection_kick_full_input_evidence_is_exact",
+        "test_net_connection_kick_full_state",
+        "test_reference_graph_and_actual_c08_net_connection_kick_full"
+      ],
+      "runtime_proof": "/root/C08NetConnectionKickFullProof"
+    },
+    "source_net_connection_kick_full_state_input.uuid": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_connection_kick_full_state",
+      "godot_symbol": "source_net_connection_kick_full_state_input.uuid",
+      "java_source": "core/src/mindustry/net/NetConnection.java",
+      "java_method": "NetConnection.kick(String, KickReason, long)",
+      "java_expr": "        Log.info(\"Kicking connection @ / @; Reason: @\", address, uuid, reason == null ? kickType.name() : reason.replace(\"\\n\", \" \"));",
+      "rule": "Connection uuid for log and handleKicked.",
+      "tests": [
+        "test_c08_net_connection_kick_full_registration",
+        "test_all_c08_net_connection_kick_full_input_evidence_is_exact",
+        "test_net_connection_kick_full_state",
+        "test_reference_graph_and_actual_c08_net_connection_kick_full"
+      ],
+      "runtime_proof": "/root/C08NetConnectionKickFullProof"
+    },
+    "source_net_connection_kick_full_state_input.reason": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_connection_kick_full_state",
+      "godot_symbol": "source_net_connection_kick_full_state_input.reason",
+      "java_source": "core/src/mindustry/net/NetConnection.java",
+      "java_method": "NetConnection.kick(String, KickReason, long)",
+      "java_expr": "    private void kick(String reason, @Nullable KickReason kickType, long kickDuration){",
+      "rule": "Nullable kick message.",
+      "tests": [
+        "test_c08_net_connection_kick_full_registration",
+        "test_all_c08_net_connection_kick_full_input_evidence_is_exact",
+        "test_net_connection_kick_full_state",
+        "test_reference_graph_and_actual_c08_net_connection_kick_full"
+      ],
+      "runtime_proof": "/root/C08NetConnectionKickFullProof"
+    },
+    "source_net_connection_kick_full_state_input.kick_type": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_connection_kick_full_state",
+      "godot_symbol": "source_net_connection_kick_full_state_input.kick_type",
+      "java_source": "core/src/mindustry/net/NetConnection.java",
+      "java_method": "NetConnection.kick(String, KickReason, long)",
+      "java_expr": "            Call.kick(this, kickType);",
+      "rule": "Nullable KickReason name token.",
+      "tests": [
+        "test_c08_net_connection_kick_full_registration",
+        "test_all_c08_net_connection_kick_full_input_evidence_is_exact",
+        "test_net_connection_kick_full_state",
+        "test_reference_graph_and_actual_c08_net_connection_kick_full"
+      ],
+      "runtime_proof": "/root/C08NetConnectionKickFullProof"
+    },
+    "source_net_connection_kick_full_state_input.kick_duration": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_connection_kick_full_state",
+      "godot_symbol": "source_net_connection_kick_full_state_input.kick_duration",
+      "java_source": "core/src/mindustry/net/NetConnection.java",
+      "java_method": "NetConnection.kick(String, KickReason, long)",
+      "java_expr": "        if(kickDuration > 0){",
+      "rule": "Kick duration ms, Java long as GD int.",
+      "tests": [
+        "test_c08_net_connection_kick_full_registration",
+        "test_all_c08_net_connection_kick_full_input_evidence_is_exact",
+        "test_net_connection_kick_full_state",
+        "test_reference_graph_and_actual_c08_net_connection_kick_full"
+      ],
+      "runtime_proof": "/root/C08NetConnectionKickFullProof"
+    },
+    "source_net_connection_kick_full_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_connection_kick_full_state",
+      "godot_symbol": "source_net_connection_kick_full_state_result.ops",
+      "java_source": "core/src/mindustry/net/NetConnection.java",
+      "java_method": "NetConnection.kick(String, KickReason, long)",
+      "java_expr": "        kickDisconnect();",
+      "rule": "Log/handleKicked/Call.kick/disconnect/save ops in Java order.",
+      "tests": [
+        "test_c08_net_connection_kick_full_registration",
+        "test_all_c08_net_connection_kick_full_input_evidence_is_exact",
+        "test_net_connection_kick_full_state",
+        "test_reference_graph_and_actual_c08_net_connection_kick_full"
+      ],
+      "runtime_proof": "/root/C08NetConnectionKickFullProof"
+    },
+    "source_net_connection_kick_full_state_result.kicked": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_connection_kick_full_state",
+      "godot_symbol": "source_net_connection_kick_full_state_result.kicked",
+      "java_source": "core/src/mindustry/net/NetConnection.java",
+      "java_method": "NetConnection.kick(String, KickReason, long)",
+      "java_expr": "        kicked = true;",
+      "rule": "kicked field after the call, set last.",
+      "tests": [
+        "test_c08_net_connection_kick_full_registration",
+        "test_all_c08_net_connection_kick_full_input_evidence_is_exact",
+        "test_net_connection_kick_full_state",
+        "test_reference_graph_and_actual_c08_net_connection_kick_full"
+      ],
+      "runtime_proof": "/root/C08NetConnectionKickFullProof"
+    },
+    "source_net_connection_kick_full_state_result.log_reason": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_connection_kick_full_state",
+      "godot_symbol": "source_net_connection_kick_full_state_result.log_reason",
+      "java_source": "core/src/mindustry/net/NetConnection.java",
+      "java_method": "NetConnection.kick(String, KickReason, long)",
+      "java_expr": "        Log.info(\"Kicking connection @ / @; Reason: @\", address, uuid, reason == null ? kickType.name() : reason.replace(\"\\n\", \" \"));",
+      "rule": "Reason text after newline replacement or kickType name.",
+      "tests": [
+        "test_c08_net_connection_kick_full_registration",
+        "test_all_c08_net_connection_kick_full_input_evidence_is_exact",
+        "test_net_connection_kick_full_state",
+        "test_reference_graph_and_actual_c08_net_connection_kick_full"
+      ],
+      "runtime_proof": "/root/C08NetConnectionKickFullProof"
+    },
+    "source_net_connection_kick_full_state_result.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_connection_kick_full_state",
+      "godot_symbol": "source_net_connection_kick_full_state_result.error",
+      "java_source": "core/src/mindustry/net/NetConnection.java",
+      "java_method": "NetConnection.kick(String, KickReason, long)",
+      "java_expr": "        Log.info(\"Kicking connection @ / @; Reason: @\", address, uuid, reason == null ? kickType.name() : reason.replace(\"\\n\", \" \"));",
+      "rule": "NPE descriptor when reason and kickType are both null.",
+      "tests": [
+        "test_c08_net_connection_kick_full_registration",
+        "test_all_c08_net_connection_kick_full_input_evidence_is_exact",
+        "test_net_connection_kick_full_state",
+        "test_reference_graph_and_actual_c08_net_connection_kick_full"
+      ],
+      "runtime_proof": "/root/C08NetConnectionKickFullProof"
+    },
+    "source_net_connection_send_stream_state_input.stream": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_connection_send_stream_state",
+      "godot_symbol": "source_net_connection_send_stream_state_input.stream",
+      "java_source": "core/src/mindustry/net/NetConnection.java",
+      "java_method": "NetConnection.sendStream(Streamable)",
+      "java_expr": "    public void sendStream(Streamable stream){",
+      "rule": "Streamable descriptor.",
+      "tests": [
+        "test_c08_net_connection_send_stream_registration",
+        "test_all_c08_net_connection_send_stream_input_evidence_is_exact",
+        "test_net_connection_send_stream_state",
+        "test_reference_graph_and_actual_c08_net_connection_send_stream"
+      ],
+      "runtime_proof": "/root/C08NetConnectionSendStreamProof"
+    },
+    "source_net_connection_send_stream_state_input.data": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_connection_send_stream_state",
+      "godot_symbol": "source_net_connection_send_stream_state_input.data",
+      "java_source": "core/src/mindustry/net/NetConnection.java",
+      "java_method": "NetConnection.sendStream(Streamable)",
+      "java_expr": "                stream.stream.read(bytes);",
+      "rule": "Stream bytes read in maxTcpSize chunks.",
+      "tests": [
+        "test_c08_net_connection_send_stream_registration",
+        "test_all_c08_net_connection_send_stream_input_evidence_is_exact",
+        "test_net_connection_send_stream_state",
+        "test_reference_graph_and_actual_c08_net_connection_send_stream"
+      ],
+      "runtime_proof": "/root/C08NetConnectionSendStreamProof"
+    },
+    "source_net_connection_send_stream_state_input.packet_id": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_connection_send_stream_state",
+      "godot_symbol": "source_net_connection_send_stream_state_input.packet_id",
+      "java_source": "core/src/mindustry/net/NetConnection.java",
+      "java_method": "NetConnection.sendStream(Streamable)",
+      "java_expr": "            begin.type = Net.getPacketId(stream);",
+      "rule": "Net.getPacketId(stream) result for begin.type.",
+      "tests": [
+        "test_c08_net_connection_send_stream_registration",
+        "test_all_c08_net_connection_send_stream_input_evidence_is_exact",
+        "test_net_connection_send_stream_state",
+        "test_reference_graph_and_actual_c08_net_connection_send_stream"
+      ],
+      "runtime_proof": "/root/C08NetConnectionSendStreamProof"
+    },
+    "source_net_connection_send_stream_state_input.begin_id": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_connection_send_stream_state",
+      "godot_symbol": "source_net_connection_send_stream_state_input.begin_id",
+      "java_source": "core/src/mindustry/net/NetConnection.java",
+      "java_method": "NetConnection.sendStream(Streamable)",
+      "java_expr": "            cid = begin.id;",
+      "rule": "begin.id assigned during send(begin, true).",
+      "tests": [
+        "test_c08_net_connection_send_stream_registration",
+        "test_all_c08_net_connection_send_stream_input_evidence_is_exact",
+        "test_net_connection_send_stream_state",
+        "test_reference_graph_and_actual_c08_net_connection_send_stream"
+      ],
+      "runtime_proof": "/root/C08NetConnectionSendStreamProof"
+    },
+    "source_net_connection_send_stream_state_input.fail_after_chunks": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_connection_send_stream_state",
+      "godot_symbol": "source_net_connection_send_stream_state_input.fail_after_chunks",
+      "java_source": "core/src/mindustry/net/NetConnection.java",
+      "java_method": "NetConnection.sendStream(Streamable)",
+      "java_expr": "        }catch(IOException e){",
+      "rule": "Chunks sent before an IOException on read; -1 never.",
+      "tests": [
+        "test_c08_net_connection_send_stream_registration",
+        "test_all_c08_net_connection_send_stream_input_evidence_is_exact",
+        "test_net_connection_send_stream_state",
+        "test_reference_graph_and_actual_c08_net_connection_send_stream"
+      ],
+      "runtime_proof": "/root/C08NetConnectionSendStreamProof"
+    },
+    "source_net_connection_send_stream_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_connection_send_stream_state",
+      "godot_symbol": "source_net_connection_send_stream_state_result.ops",
+      "java_source": "core/src/mindustry/net/NetConnection.java",
+      "java_method": "NetConnection.sendStream(Streamable)",
+      "java_expr": "            send(begin, true);",
+      "rule": "Begin and chunk send ops in Java order.",
+      "tests": [
+        "test_c08_net_connection_send_stream_registration",
+        "test_all_c08_net_connection_send_stream_input_evidence_is_exact",
+        "test_net_connection_send_stream_state",
+        "test_reference_graph_and_actual_c08_net_connection_send_stream"
+      ],
+      "runtime_proof": "/root/C08NetConnectionSendStreamProof"
+    },
+    "source_net_connection_send_stream_state_result.begin_total": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_connection_send_stream_state",
+      "godot_symbol": "source_net_connection_send_stream_state_result.begin_total",
+      "java_source": "core/src/mindustry/net/NetConnection.java",
+      "java_method": "NetConnection.sendStream(Streamable)",
+      "java_expr": "            begin.total = stream.stream.available();",
+      "rule": "StreamBegin.total.",
+      "tests": [
+        "test_c08_net_connection_send_stream_registration",
+        "test_all_c08_net_connection_send_stream_input_evidence_is_exact",
+        "test_net_connection_send_stream_state",
+        "test_reference_graph_and_actual_c08_net_connection_send_stream"
+      ],
+      "runtime_proof": "/root/C08NetConnectionSendStreamProof"
+    },
+    "source_net_connection_send_stream_state_result.begin_type": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_connection_send_stream_state",
+      "godot_symbol": "source_net_connection_send_stream_state_result.begin_type",
+      "java_source": "core/src/mindustry/net/NetConnection.java",
+      "java_method": "NetConnection.sendStream(Streamable)",
+      "java_expr": "            begin.type = Net.getPacketId(stream);",
+      "rule": "StreamBegin.type.",
+      "tests": [
+        "test_c08_net_connection_send_stream_registration",
+        "test_all_c08_net_connection_send_stream_input_evidence_is_exact",
+        "test_net_connection_send_stream_state",
+        "test_reference_graph_and_actual_c08_net_connection_send_stream"
+      ],
+      "runtime_proof": "/root/C08NetConnectionSendStreamProof"
+    },
+    "source_net_connection_send_stream_state_result.stream_id": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_connection_send_stream_state",
+      "godot_symbol": "source_net_connection_send_stream_state_result.stream_id",
+      "java_source": "core/src/mindustry/net/NetConnection.java",
+      "java_method": "NetConnection.sendStream(Streamable)",
+      "java_expr": "            cid = begin.id;",
+      "rule": "Id read after send(begin), stamped on chunks.",
+      "tests": [
+        "test_c08_net_connection_send_stream_registration",
+        "test_all_c08_net_connection_send_stream_input_evidence_is_exact",
+        "test_net_connection_send_stream_state",
+        "test_reference_graph_and_actual_c08_net_connection_send_stream"
+      ],
+      "runtime_proof": "/root/C08NetConnectionSendStreamProof"
+    },
+    "source_net_connection_send_stream_state_result.chunk_count": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_connection_send_stream_state",
+      "godot_symbol": "source_net_connection_send_stream_state_result.chunk_count",
+      "java_source": "core/src/mindustry/net/NetConnection.java",
+      "java_method": "NetConnection.sendStream(Streamable)",
+      "java_expr": "                StreamChunk chunk = new StreamChunk();",
+      "rule": "StreamChunk count actually sent.",
+      "tests": [
+        "test_c08_net_connection_send_stream_registration",
+        "test_all_c08_net_connection_send_stream_input_evidence_is_exact",
+        "test_net_connection_send_stream_state",
+        "test_reference_graph_and_actual_c08_net_connection_send_stream"
+      ],
+      "runtime_proof": "/root/C08NetConnectionSendStreamProof"
+    },
+    "source_net_connection_send_stream_state_result.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_connection_send_stream_state",
+      "godot_symbol": "source_net_connection_send_stream_state_result.error",
+      "java_source": "core/src/mindustry/net/NetConnection.java",
+      "java_method": "NetConnection.sendStream(Streamable)",
+      "java_expr": "            throw new RuntimeException(e);",
+      "rule": "Wrapped IOException descriptor or null.",
+      "tests": [
+        "test_c08_net_connection_send_stream_registration",
+        "test_all_c08_net_connection_send_stream_input_evidence_is_exact",
+        "test_net_connection_send_stream_state",
+        "test_reference_graph_and_actual_c08_net_connection_send_stream"
+      ],
+      "runtime_proof": "/root/C08NetConnectionSendStreamProof"
     }
   },
   "version": 1
