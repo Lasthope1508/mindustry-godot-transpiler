@@ -164480,6 +164480,231 @@
       ],
       "runtime_proof": "/root/C08NetConnectionSendStreamProof",
       "rule": "Source-backed NetConnection.sendStream(Streamable) state."
+    },
+    "SourceNetState.source_streamable_stream_builder_add_state": {
+      "status": "active",
+      "source_slice": "N2902",
+      "java_source": "core/src/mindustry/net/Streamable.java",
+      "source_method": "Streamable.StreamBuilder.add(byte[])",
+      "params": [
+        {
+          "name": "received",
+          "type": "int",
+          "schema": "source_streamable_stream_builder_add_state_input.received"
+        },
+        {
+          "name": "bytes",
+          "type": "PackedByteArray",
+          "schema": "source_streamable_stream_builder_add_state_input.bytes"
+        },
+        {
+          "name": "incremental_stream",
+          "type": "Variant",
+          "schema": "source_streamable_stream_builder_add_state_input.incremental_stream"
+        },
+        {
+          "name": "fail_write",
+          "type": "bool",
+          "schema": "source_streamable_stream_builder_add_state_input.fail_write"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "received",
+        "error"
+      ],
+      "tests": [
+        "test_c08_streamable_stream_builder_add_registration",
+        "test_all_c08_streamable_stream_builder_add_input_evidence_is_exact",
+        "test_streamable_stream_builder_add_state",
+        "test_reference_graph_and_actual_c08_streamable_stream_builder_add"
+      ],
+      "runtime_proof": "/root/C08StreamableStreamBuilderAddProof",
+      "rule": "Source-backed Streamable.StreamBuilder.add(byte[]) state."
+    },
+    "SourceNetState.source_streamable_stream_builder_build_state": {
+      "status": "active",
+      "source_slice": "N2902",
+      "java_source": "core/src/mindustry/net/Streamable.java",
+      "source_method": "Streamable.StreamBuilder.build()",
+      "params": [
+        {
+          "name": "type",
+          "type": "int",
+          "schema": "source_streamable_stream_builder_build_state_input.type"
+        },
+        {
+          "name": "stream_bytes",
+          "type": "PackedByteArray",
+          "schema": "source_streamable_stream_builder_build_state_input.stream_bytes"
+        },
+        {
+          "name": "new_packet",
+          "type": "Variant",
+          "schema": "source_streamable_stream_builder_build_state_input.new_packet"
+        },
+        {
+          "name": "received",
+          "type": "int",
+          "schema": "source_streamable_stream_builder_build_state_input.received"
+        },
+        {
+          "name": "total",
+          "type": "int",
+          "schema": "source_streamable_stream_builder_build_state_input.total"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "packet",
+        "stream",
+        "buffer",
+        "received",
+        "total"
+      ],
+      "tests": [
+        "test_c08_streamable_stream_builder_build_registration",
+        "test_all_c08_streamable_stream_builder_build_input_evidence_is_exact",
+        "test_streamable_stream_builder_build_state",
+        "test_reference_graph_and_actual_c08_streamable_stream_builder_build"
+      ],
+      "runtime_proof": "/root/C08StreamableStreamBuilderBuildProof",
+      "rule": "Source-backed Streamable.StreamBuilder.build() state."
+    },
+    "SourceNetState.source_streamable_stream_builder_close_state": {
+      "status": "active",
+      "source_slice": "N2902",
+      "java_source": "core/src/mindustry/net/Streamable.java",
+      "source_method": "Streamable.StreamBuilder.close()",
+      "params": [
+        {
+          "name": "incremental_stream",
+          "type": "Variant",
+          "schema": "source_streamable_stream_builder_close_state_input.incremental_stream"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "closed"
+      ],
+      "tests": [
+        "test_c08_streamable_stream_builder_close_registration",
+        "test_all_c08_streamable_stream_builder_close_input_evidence_is_exact",
+        "test_streamable_stream_builder_close_state",
+        "test_reference_graph_and_actual_c08_streamable_stream_builder_close"
+      ],
+      "runtime_proof": "/root/C08StreamableStreamBuilderCloseProof",
+      "rule": "Source-backed Streamable.StreamBuilder.close() state."
+    },
+    "SourceNetState.source_streamable_incremental_stream_add_state": {
+      "status": "active",
+      "source_slice": "N2902",
+      "java_source": "core/src/mindustry/net/Streamable.java",
+      "source_method": "Streamable.IncrementalStream.add(byte[])",
+      "params": [
+        {
+          "name": "is_closed",
+          "type": "bool",
+          "schema": "source_streamable_incremental_stream_add_state_input.is_closed"
+        },
+        {
+          "name": "is_finished",
+          "type": "bool",
+          "schema": "source_streamable_incremental_stream_add_state_input.is_finished"
+        },
+        {
+          "name": "bytes",
+          "type": "Variant",
+          "schema": "source_streamable_incremental_stream_add_state_input.bytes"
+        },
+        {
+          "name": "queue",
+          "type": "Array",
+          "schema": "source_streamable_incremental_stream_add_state_input.queue"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "queue",
+        "added",
+        "ops"
+      ],
+      "tests": [
+        "test_c08_streamable_incremental_stream_add_registration",
+        "test_all_c08_streamable_incremental_stream_add_input_evidence_is_exact",
+        "test_streamable_incremental_stream_add_state",
+        "test_reference_graph_and_actual_c08_streamable_incremental_stream_add"
+      ],
+      "runtime_proof": "/root/C08StreamableIncrementalStreamAddProof",
+      "rule": "Source-backed Streamable.IncrementalStream.add(byte[]) state."
+    },
+    "SourceNetState.source_streamable_incremental_stream_finish_state": {
+      "status": "active",
+      "source_slice": "N2902",
+      "java_source": "core/src/mindustry/net/Streamable.java",
+      "source_method": "Streamable.IncrementalStream.finish()",
+      "params": [
+        {
+          "name": "is_finished",
+          "type": "bool",
+          "schema": "source_streamable_incremental_stream_finish_state_input.is_finished"
+        },
+        {
+          "name": "queue",
+          "type": "Array",
+          "schema": "source_streamable_incremental_stream_finish_state_input.queue"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "is_finished",
+        "queue",
+        "ops"
+      ],
+      "tests": [
+        "test_c08_streamable_incremental_stream_finish_registration",
+        "test_all_c08_streamable_incremental_stream_finish_input_evidence_is_exact",
+        "test_streamable_incremental_stream_finish_state",
+        "test_reference_graph_and_actual_c08_streamable_incremental_stream_finish"
+      ],
+      "runtime_proof": "/root/C08StreamableIncrementalStreamFinishProof",
+      "rule": "Source-backed Streamable.IncrementalStream.finish() state."
+    },
+    "SourceNetState.source_streamable_incremental_stream_close_state": {
+      "status": "active",
+      "source_slice": "N2902",
+      "java_source": "core/src/mindustry/net/Streamable.java",
+      "source_method": "Streamable.IncrementalStream.close()",
+      "params": [
+        {
+          "name": "is_closed",
+          "type": "bool",
+          "schema": "source_streamable_incremental_stream_close_state_input.is_closed"
+        },
+        {
+          "name": "queue",
+          "type": "Array",
+          "schema": "source_streamable_incremental_stream_close_state_input.queue"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "is_closed",
+        "queue",
+        "ops",
+        "cleared_count"
+      ],
+      "tests": [
+        "test_c08_streamable_incremental_stream_close_registration",
+        "test_all_c08_streamable_incremental_stream_close_input_evidence_is_exact",
+        "test_streamable_incremental_stream_close_state",
+        "test_reference_graph_and_actual_c08_streamable_incremental_stream_close"
+      ],
+      "runtime_proof": "/root/C08StreamableIncrementalStreamCloseProof",
+      "rule": "Source-backed Streamable.IncrementalStream.close() state."
     }
   },
   "policy": {

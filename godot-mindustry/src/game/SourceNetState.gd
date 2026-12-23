@@ -78,6 +78,30 @@ static func source_streamable_incremental_state() -> Dictionary:
 static func source_stream_builder_progress_state(received: int, total: int) -> Dictionary:
 	return {"progress": float(received) / total}
 
+# Streamable.StreamBuilder.add(byte[]) (Streamable.java:54-65):
+# received grows by bytes.length first, then the bytes go to the
+# incremental stream when present, else the plain buffer; an
+# IOException is wrapped in RuntimeException with received already
+# increased. Frame: fail_write models that IOException.
+static func source_streamable_stream_builder_add_state(received: int, bytes: PackedByteArray, incremental_stream: Variant, fail_write: bool) -> Dictionary:
+	var new_received: int = received + bytes.size()
+	var ops: Array = [["add_received", new_received]]
+	if incremental_stream != null:
+		ops.append(["incremental_add", bytes])
+	else:
+		ops.append(["stream_write", bytes])
+	if fail_write:
+		return {"ops": ops, "received": new_received, "error": "RuntimeException: IOException"}
+	return {"ops": ops, "received": new_received, "error": null}
+
+# Streamable.StreamBuilder.build() (Streamable.java:67-71):
+# Net.newPacket(type) callee result is the frame packet token; the
+# buffer bytes attach as its stream. No isDone check, buffer and
+# counters untouched, so a second build is independent.
+static func source_streamable_stream_builder_build_state(type: int, stream_bytes: PackedByteArray, new_packet: Variant, received: int, total: int) -> Dictionary:
+	var ops: Array = [["new_packet", type], ["attach_stream", stream_bytes]]
+	return {"ops": ops, "packet": new_packet, "stream": stream_bytes.duplicate(), "buffer": stream_bytes, "received": received, "total": total}
+
 # Streamable.StreamBuilder.isDone() (Streamable.java:74-76):
 #         public boolean isDone(){
 #             return received >= total;
@@ -85,6 +109,39 @@ static func source_stream_builder_progress_state(received: int, total: int) -> D
 # and total fields; GD applies the >= comparison.
 static func source_stream_builder_is_done_state(received: int, total: int) -> Dictionary:
 	return {"is_done": received >= total}
+
+# Streamable.StreamBuilder.close() (Streamable.java:77-81):
+# only the incremental stream is closed; the non-incremental
+# builder close is a silent no-op.
+static func source_streamable_stream_builder_close_state(incremental_stream: Variant) -> Dictionary:
+	if incremental_stream != null:
+		return {"ops": [["incremental_close"]], "closed": true}
+	return {"ops": [], "closed": false}
+
+# Streamable.IncrementalStream.add(byte[]) (Streamable.java:94-99):
+# silently dropped when closed, finished, null, or empty (guard
+# short-circuits in Java order); otherwise enqueued verbatim.
+# The frame queue is never mutated.
+static func source_streamable_incremental_stream_add_state(is_closed: bool, is_finished: bool, bytes: Variant, queue: Array) -> Dictionary:
+	var result_queue: Array = queue.duplicate()
+	if is_closed or is_finished or bytes == null or (bytes is PackedByteArray and bytes.is_empty()):
+		return {"queue": result_queue, "added": false, "ops": []}
+	result_queue.append(bytes)
+	return {"queue": result_queue, "added": true, "ops": [["enqueue", bytes]]}
+
+# Streamable.IncrementalStream.finish() (Streamable.java:145-148):
+# isFinished set, then the empty closedSignal enqueued; calling
+# again enqueues a second signal. Queue entries stay readable.
+static func source_streamable_incremental_stream_finish_state(is_finished: bool, queue: Array) -> Dictionary:
+	var result_queue: Array = queue.duplicate()
+	result_queue.append("closed_signal")
+	return {"is_finished": true, "queue": result_queue, "ops": [["set_finished"], ["enqueue_closed_signal"]]}
+
+# Streamable.IncrementalStream.close() (Streamable.java:151-156):
+# isClosed set, queue cleared, then closedSignal enqueued, in
+# that order; only the signal remains.
+static func source_streamable_incremental_stream_close_state(is_closed: bool, queue: Array) -> Dictionary:
+	return {"is_closed": true, "queue": ["closed_signal"], "ops": [["set_closed"], ["clear_queue"], ["enqueue_closed_signal"]], "cleared_count": queue.size()}
 
 # Packets.KickReason bundle reads (N2630,
 # batch C8-30 SLOT-A12 -- Tier A), appended

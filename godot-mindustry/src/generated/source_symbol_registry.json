@@ -373641,6 +373641,630 @@
         "test_reference_graph_and_actual_c08_net_connection_send_stream"
       ],
       "runtime_proof": "/root/C08NetConnectionSendStreamProof"
+    },
+    "source_streamable_stream_builder_add_state_input.received": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_streamable_stream_builder_add_state",
+      "godot_symbol": "source_streamable_stream_builder_add_state_input.received",
+      "java_source": "core/src/mindustry/net/Streamable.java",
+      "java_method": "Streamable.StreamBuilder.add(byte[])",
+      "java_expr": "            received += bytes.length;",
+      "rule": "received field before add.",
+      "tests": [
+        "test_c08_streamable_stream_builder_add_registration",
+        "test_all_c08_streamable_stream_builder_add_input_evidence_is_exact",
+        "test_streamable_stream_builder_add_state",
+        "test_reference_graph_and_actual_c08_streamable_stream_builder_add"
+      ],
+      "runtime_proof": "/root/C08StreamableStreamBuilderAddProof"
+    },
+    "source_streamable_stream_builder_add_state_input.bytes": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_streamable_stream_builder_add_state",
+      "godot_symbol": "source_streamable_stream_builder_add_state_input.bytes",
+      "java_source": "core/src/mindustry/net/Streamable.java",
+      "java_method": "Streamable.StreamBuilder.add(byte[])",
+      "java_expr": "        public void add(byte[] bytes){",
+      "rule": "Chunk bytes appended.",
+      "tests": [
+        "test_c08_streamable_stream_builder_add_registration",
+        "test_all_c08_streamable_stream_builder_add_input_evidence_is_exact",
+        "test_streamable_stream_builder_add_state",
+        "test_reference_graph_and_actual_c08_streamable_stream_builder_add"
+      ],
+      "runtime_proof": "/root/C08StreamableStreamBuilderAddProof"
+    },
+    "source_streamable_stream_builder_add_state_input.incremental_stream": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_streamable_stream_builder_add_state",
+      "godot_symbol": "source_streamable_stream_builder_add_state_input.incremental_stream",
+      "java_source": "core/src/mindustry/net/Streamable.java",
+      "java_method": "Streamable.StreamBuilder.add(byte[])",
+      "java_expr": "                if(incrementalStream != null){",
+      "rule": "IncrementalStream token or null for plain buffer.",
+      "tests": [
+        "test_c08_streamable_stream_builder_add_registration",
+        "test_all_c08_streamable_stream_builder_add_input_evidence_is_exact",
+        "test_streamable_stream_builder_add_state",
+        "test_reference_graph_and_actual_c08_streamable_stream_builder_add"
+      ],
+      "runtime_proof": "/root/C08StreamableStreamBuilderAddProof"
+    },
+    "source_streamable_stream_builder_add_state_input.fail_write": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_streamable_stream_builder_add_state",
+      "godot_symbol": "source_streamable_stream_builder_add_state_input.fail_write",
+      "java_source": "core/src/mindustry/net/Streamable.java",
+      "java_method": "Streamable.StreamBuilder.add(byte[])",
+      "java_expr": "            }catch(IOException e){",
+      "rule": "Models IOException from the write leg.",
+      "tests": [
+        "test_c08_streamable_stream_builder_add_registration",
+        "test_all_c08_streamable_stream_builder_add_input_evidence_is_exact",
+        "test_streamable_stream_builder_add_state",
+        "test_reference_graph_and_actual_c08_streamable_stream_builder_add"
+      ],
+      "runtime_proof": "/root/C08StreamableStreamBuilderAddProof"
+    },
+    "source_streamable_stream_builder_add_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_streamable_stream_builder_add_state",
+      "godot_symbol": "source_streamable_stream_builder_add_state_result.ops",
+      "java_source": "core/src/mindustry/net/Streamable.java",
+      "java_method": "Streamable.StreamBuilder.add(byte[])",
+      "java_expr": "                    incrementalStream.add(bytes);",
+      "rule": "Received increment then delegate/write op in Java order.",
+      "tests": [
+        "test_c08_streamable_stream_builder_add_registration",
+        "test_all_c08_streamable_stream_builder_add_input_evidence_is_exact",
+        "test_streamable_stream_builder_add_state",
+        "test_reference_graph_and_actual_c08_streamable_stream_builder_add"
+      ],
+      "runtime_proof": "/root/C08StreamableStreamBuilderAddProof"
+    },
+    "source_streamable_stream_builder_add_state_result.received": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_streamable_stream_builder_add_state",
+      "godot_symbol": "source_streamable_stream_builder_add_state_result.received",
+      "java_source": "core/src/mindustry/net/Streamable.java",
+      "java_method": "Streamable.StreamBuilder.add(byte[])",
+      "java_expr": "            received += bytes.length;",
+      "rule": "received after increment, kept even on IOException.",
+      "tests": [
+        "test_c08_streamable_stream_builder_add_registration",
+        "test_all_c08_streamable_stream_builder_add_input_evidence_is_exact",
+        "test_streamable_stream_builder_add_state",
+        "test_reference_graph_and_actual_c08_streamable_stream_builder_add"
+      ],
+      "runtime_proof": "/root/C08StreamableStreamBuilderAddProof"
+    },
+    "source_streamable_stream_builder_add_state_result.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_streamable_stream_builder_add_state",
+      "godot_symbol": "source_streamable_stream_builder_add_state_result.error",
+      "java_source": "core/src/mindustry/net/Streamable.java",
+      "java_method": "Streamable.StreamBuilder.add(byte[])",
+      "java_expr": "                throw new RuntimeException(e);",
+      "rule": "Wrapped IOException descriptor or null.",
+      "tests": [
+        "test_c08_streamable_stream_builder_add_registration",
+        "test_all_c08_streamable_stream_builder_add_input_evidence_is_exact",
+        "test_streamable_stream_builder_add_state",
+        "test_reference_graph_and_actual_c08_streamable_stream_builder_add"
+      ],
+      "runtime_proof": "/root/C08StreamableStreamBuilderAddProof"
+    },
+    "source_streamable_stream_builder_build_state_input.type": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_streamable_stream_builder_build_state",
+      "godot_symbol": "source_streamable_stream_builder_build_state_input.type",
+      "java_source": "core/src/mindustry/net/Streamable.java",
+      "java_method": "Streamable.StreamBuilder.build()",
+      "java_expr": "            Streamable s = Net.newPacket(type);",
+      "rule": "StreamBegin type byte selecting the packet class.",
+      "tests": [
+        "test_c08_streamable_stream_builder_build_registration",
+        "test_all_c08_streamable_stream_builder_build_input_evidence_is_exact",
+        "test_streamable_stream_builder_build_state",
+        "test_reference_graph_and_actual_c08_streamable_stream_builder_build"
+      ],
+      "runtime_proof": "/root/C08StreamableStreamBuilderBuildProof"
+    },
+    "source_streamable_stream_builder_build_state_input.stream_bytes": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_streamable_stream_builder_build_state",
+      "godot_symbol": "source_streamable_stream_builder_build_state_input.stream_bytes",
+      "java_source": "core/src/mindustry/net/Streamable.java",
+      "java_method": "Streamable.StreamBuilder.build()",
+      "java_expr": "            s.stream = new ByteArrayInputStream(stream.toByteArray());",
+      "rule": "Buffer bytes at build time.",
+      "tests": [
+        "test_c08_streamable_stream_builder_build_registration",
+        "test_all_c08_streamable_stream_builder_build_input_evidence_is_exact",
+        "test_streamable_stream_builder_build_state",
+        "test_reference_graph_and_actual_c08_streamable_stream_builder_build"
+      ],
+      "runtime_proof": "/root/C08StreamableStreamBuilderBuildProof"
+    },
+    "source_streamable_stream_builder_build_state_input.new_packet": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_streamable_stream_builder_build_state",
+      "godot_symbol": "source_streamable_stream_builder_build_state_input.new_packet",
+      "java_source": "core/src/mindustry/net/Streamable.java",
+      "java_method": "Streamable.StreamBuilder.build()",
+      "java_expr": "            Streamable s = Net.newPacket(type);",
+      "rule": "Net.newPacket(type) callee-result token.",
+      "tests": [
+        "test_c08_streamable_stream_builder_build_registration",
+        "test_all_c08_streamable_stream_builder_build_input_evidence_is_exact",
+        "test_streamable_stream_builder_build_state",
+        "test_reference_graph_and_actual_c08_streamable_stream_builder_build"
+      ],
+      "runtime_proof": "/root/C08StreamableStreamBuilderBuildProof"
+    },
+    "source_streamable_stream_builder_build_state_input.received": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_streamable_stream_builder_build_state",
+      "godot_symbol": "source_streamable_stream_builder_build_state_input.received",
+      "java_source": "core/src/mindustry/net/Streamable.java",
+      "java_method": "Streamable.StreamBuilder.build()",
+      "java_expr": "            return s;",
+      "rule": "received field, untouched by build (no isDone check).",
+      "tests": [
+        "test_c08_streamable_stream_builder_build_registration",
+        "test_all_c08_streamable_stream_builder_build_input_evidence_is_exact",
+        "test_streamable_stream_builder_build_state",
+        "test_reference_graph_and_actual_c08_streamable_stream_builder_build"
+      ],
+      "runtime_proof": "/root/C08StreamableStreamBuilderBuildProof"
+    },
+    "source_streamable_stream_builder_build_state_input.total": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_streamable_stream_builder_build_state",
+      "godot_symbol": "source_streamable_stream_builder_build_state_input.total",
+      "java_source": "core/src/mindustry/net/Streamable.java",
+      "java_method": "Streamable.StreamBuilder.build()",
+      "java_expr": "            return s;",
+      "rule": "total field, untouched by build.",
+      "tests": [
+        "test_c08_streamable_stream_builder_build_registration",
+        "test_all_c08_streamable_stream_builder_build_input_evidence_is_exact",
+        "test_streamable_stream_builder_build_state",
+        "test_reference_graph_and_actual_c08_streamable_stream_builder_build"
+      ],
+      "runtime_proof": "/root/C08StreamableStreamBuilderBuildProof"
+    },
+    "source_streamable_stream_builder_build_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_streamable_stream_builder_build_state",
+      "godot_symbol": "source_streamable_stream_builder_build_state_result.ops",
+      "java_source": "core/src/mindustry/net/Streamable.java",
+      "java_method": "Streamable.StreamBuilder.build()",
+      "java_expr": "            Streamable s = Net.newPacket(type);",
+      "rule": "newPacket then attach-stream ops.",
+      "tests": [
+        "test_c08_streamable_stream_builder_build_registration",
+        "test_all_c08_streamable_stream_builder_build_input_evidence_is_exact",
+        "test_streamable_stream_builder_build_state",
+        "test_reference_graph_and_actual_c08_streamable_stream_builder_build"
+      ],
+      "runtime_proof": "/root/C08StreamableStreamBuilderBuildProof"
+    },
+    "source_streamable_stream_builder_build_state_result.packet": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_streamable_stream_builder_build_state",
+      "godot_symbol": "source_streamable_stream_builder_build_state_result.packet",
+      "java_source": "core/src/mindustry/net/Streamable.java",
+      "java_method": "Streamable.StreamBuilder.build()",
+      "java_expr": "            return s;",
+      "rule": "Built Streamable token.",
+      "tests": [
+        "test_c08_streamable_stream_builder_build_registration",
+        "test_all_c08_streamable_stream_builder_build_input_evidence_is_exact",
+        "test_streamable_stream_builder_build_state",
+        "test_reference_graph_and_actual_c08_streamable_stream_builder_build"
+      ],
+      "runtime_proof": "/root/C08StreamableStreamBuilderBuildProof"
+    },
+    "source_streamable_stream_builder_build_state_result.stream": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_streamable_stream_builder_build_state",
+      "godot_symbol": "source_streamable_stream_builder_build_state_result.stream",
+      "java_source": "core/src/mindustry/net/Streamable.java",
+      "java_method": "Streamable.StreamBuilder.build()",
+      "java_expr": "            s.stream = new ByteArrayInputStream(stream.toByteArray());",
+      "rule": "Bytes attached as the packet stream.",
+      "tests": [
+        "test_c08_streamable_stream_builder_build_registration",
+        "test_all_c08_streamable_stream_builder_build_input_evidence_is_exact",
+        "test_streamable_stream_builder_build_state",
+        "test_reference_graph_and_actual_c08_streamable_stream_builder_build"
+      ],
+      "runtime_proof": "/root/C08StreamableStreamBuilderBuildProof"
+    },
+    "source_streamable_stream_builder_build_state_result.buffer": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_streamable_stream_builder_build_state",
+      "godot_symbol": "source_streamable_stream_builder_build_state_result.buffer",
+      "java_source": "core/src/mindustry/net/Streamable.java",
+      "java_method": "Streamable.StreamBuilder.build()",
+      "java_expr": "            s.stream = new ByteArrayInputStream(stream.toByteArray());",
+      "rule": "Builder buffer after build, not cleared.",
+      "tests": [
+        "test_c08_streamable_stream_builder_build_registration",
+        "test_all_c08_streamable_stream_builder_build_input_evidence_is_exact",
+        "test_streamable_stream_builder_build_state",
+        "test_reference_graph_and_actual_c08_streamable_stream_builder_build"
+      ],
+      "runtime_proof": "/root/C08StreamableStreamBuilderBuildProof"
+    },
+    "source_streamable_stream_builder_build_state_result.received": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_streamable_stream_builder_build_state",
+      "godot_symbol": "source_streamable_stream_builder_build_state_result.received",
+      "java_source": "core/src/mindustry/net/Streamable.java",
+      "java_method": "Streamable.StreamBuilder.build()",
+      "java_expr": "            return s;",
+      "rule": "received unchanged.",
+      "tests": [
+        "test_c08_streamable_stream_builder_build_registration",
+        "test_all_c08_streamable_stream_builder_build_input_evidence_is_exact",
+        "test_streamable_stream_builder_build_state",
+        "test_reference_graph_and_actual_c08_streamable_stream_builder_build"
+      ],
+      "runtime_proof": "/root/C08StreamableStreamBuilderBuildProof"
+    },
+    "source_streamable_stream_builder_build_state_result.total": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_streamable_stream_builder_build_state",
+      "godot_symbol": "source_streamable_stream_builder_build_state_result.total",
+      "java_source": "core/src/mindustry/net/Streamable.java",
+      "java_method": "Streamable.StreamBuilder.build()",
+      "java_expr": "            return s;",
+      "rule": "total unchanged.",
+      "tests": [
+        "test_c08_streamable_stream_builder_build_registration",
+        "test_all_c08_streamable_stream_builder_build_input_evidence_is_exact",
+        "test_streamable_stream_builder_build_state",
+        "test_reference_graph_and_actual_c08_streamable_stream_builder_build"
+      ],
+      "runtime_proof": "/root/C08StreamableStreamBuilderBuildProof"
+    },
+    "source_streamable_stream_builder_close_state_input.incremental_stream": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_streamable_stream_builder_close_state",
+      "godot_symbol": "source_streamable_stream_builder_close_state_input.incremental_stream",
+      "java_source": "core/src/mindustry/net/Streamable.java",
+      "java_method": "Streamable.StreamBuilder.close()",
+      "java_expr": "            if(incrementalStream != null){",
+      "rule": "IncrementalStream token or null.",
+      "tests": [
+        "test_c08_streamable_stream_builder_close_registration",
+        "test_all_c08_streamable_stream_builder_close_input_evidence_is_exact",
+        "test_streamable_stream_builder_close_state",
+        "test_reference_graph_and_actual_c08_streamable_stream_builder_close"
+      ],
+      "runtime_proof": "/root/C08StreamableStreamBuilderCloseProof"
+    },
+    "source_streamable_stream_builder_close_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_streamable_stream_builder_close_state",
+      "godot_symbol": "source_streamable_stream_builder_close_state_result.ops",
+      "java_source": "core/src/mindustry/net/Streamable.java",
+      "java_method": "Streamable.StreamBuilder.close()",
+      "java_expr": "                incrementalStream.close();",
+      "rule": "Close op, empty when non-incremental.",
+      "tests": [
+        "test_c08_streamable_stream_builder_close_registration",
+        "test_all_c08_streamable_stream_builder_close_input_evidence_is_exact",
+        "test_streamable_stream_builder_close_state",
+        "test_reference_graph_and_actual_c08_streamable_stream_builder_close"
+      ],
+      "runtime_proof": "/root/C08StreamableStreamBuilderCloseProof"
+    },
+    "source_streamable_stream_builder_close_state_result.closed": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_streamable_stream_builder_close_state",
+      "godot_symbol": "source_streamable_stream_builder_close_state_result.closed",
+      "java_source": "core/src/mindustry/net/Streamable.java",
+      "java_method": "Streamable.StreamBuilder.close()",
+      "java_expr": "                incrementalStream.close();",
+      "rule": "Whether the incremental stream was closed.",
+      "tests": [
+        "test_c08_streamable_stream_builder_close_registration",
+        "test_all_c08_streamable_stream_builder_close_input_evidence_is_exact",
+        "test_streamable_stream_builder_close_state",
+        "test_reference_graph_and_actual_c08_streamable_stream_builder_close"
+      ],
+      "runtime_proof": "/root/C08StreamableStreamBuilderCloseProof"
+    },
+    "source_streamable_incremental_stream_add_state_input.is_closed": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_streamable_incremental_stream_add_state",
+      "godot_symbol": "source_streamable_incremental_stream_add_state_input.is_closed",
+      "java_source": "core/src/mindustry/net/Streamable.java",
+      "java_method": "Streamable.IncrementalStream.add(byte[])",
+      "java_expr": "            if(isClosed || isFinished || bytes == null || bytes.length == 0){",
+      "rule": "isClosed flag, first guard leg.",
+      "tests": [
+        "test_c08_streamable_incremental_stream_add_registration",
+        "test_all_c08_streamable_incremental_stream_add_input_evidence_is_exact",
+        "test_streamable_incremental_stream_add_state",
+        "test_reference_graph_and_actual_c08_streamable_incremental_stream_add"
+      ],
+      "runtime_proof": "/root/C08StreamableIncrementalStreamAddProof"
+    },
+    "source_streamable_incremental_stream_add_state_input.is_finished": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_streamable_incremental_stream_add_state",
+      "godot_symbol": "source_streamable_incremental_stream_add_state_input.is_finished",
+      "java_source": "core/src/mindustry/net/Streamable.java",
+      "java_method": "Streamable.IncrementalStream.add(byte[])",
+      "java_expr": "            if(isClosed || isFinished || bytes == null || bytes.length == 0){",
+      "rule": "isFinished flag, second guard leg.",
+      "tests": [
+        "test_c08_streamable_incremental_stream_add_registration",
+        "test_all_c08_streamable_incremental_stream_add_input_evidence_is_exact",
+        "test_streamable_incremental_stream_add_state",
+        "test_reference_graph_and_actual_c08_streamable_incremental_stream_add"
+      ],
+      "runtime_proof": "/root/C08StreamableIncrementalStreamAddProof"
+    },
+    "source_streamable_incremental_stream_add_state_input.bytes": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_streamable_incremental_stream_add_state",
+      "godot_symbol": "source_streamable_incremental_stream_add_state_input.bytes",
+      "java_source": "core/src/mindustry/net/Streamable.java",
+      "java_method": "Streamable.IncrementalStream.add(byte[])",
+      "java_expr": "        void add(byte[] bytes){",
+      "rule": "Chunk bytes or null.",
+      "tests": [
+        "test_c08_streamable_incremental_stream_add_registration",
+        "test_all_c08_streamable_incremental_stream_add_input_evidence_is_exact",
+        "test_streamable_incremental_stream_add_state",
+        "test_reference_graph_and_actual_c08_streamable_incremental_stream_add"
+      ],
+      "runtime_proof": "/root/C08StreamableIncrementalStreamAddProof"
+    },
+    "source_streamable_incremental_stream_add_state_input.queue": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_streamable_incremental_stream_add_state",
+      "godot_symbol": "source_streamable_incremental_stream_add_state_input.queue",
+      "java_source": "core/src/mindustry/net/Streamable.java",
+      "java_method": "Streamable.IncrementalStream.add(byte[])",
+      "java_expr": "            queue.add(bytes);",
+      "rule": "Blocking queue contents before add.",
+      "tests": [
+        "test_c08_streamable_incremental_stream_add_registration",
+        "test_all_c08_streamable_incremental_stream_add_input_evidence_is_exact",
+        "test_streamable_incremental_stream_add_state",
+        "test_reference_graph_and_actual_c08_streamable_incremental_stream_add"
+      ],
+      "runtime_proof": "/root/C08StreamableIncrementalStreamAddProof"
+    },
+    "source_streamable_incremental_stream_add_state_result.queue": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_streamable_incremental_stream_add_state",
+      "godot_symbol": "source_streamable_incremental_stream_add_state_result.queue",
+      "java_source": "core/src/mindustry/net/Streamable.java",
+      "java_method": "Streamable.IncrementalStream.add(byte[])",
+      "java_expr": "            queue.add(bytes);",
+      "rule": "Queue after add or silent drop; input never mutated.",
+      "tests": [
+        "test_c08_streamable_incremental_stream_add_registration",
+        "test_all_c08_streamable_incremental_stream_add_input_evidence_is_exact",
+        "test_streamable_incremental_stream_add_state",
+        "test_reference_graph_and_actual_c08_streamable_incremental_stream_add"
+      ],
+      "runtime_proof": "/root/C08StreamableIncrementalStreamAddProof"
+    },
+    "source_streamable_incremental_stream_add_state_result.added": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_streamable_incremental_stream_add_state",
+      "godot_symbol": "source_streamable_incremental_stream_add_state_result.added",
+      "java_source": "core/src/mindustry/net/Streamable.java",
+      "java_method": "Streamable.IncrementalStream.add(byte[])",
+      "java_expr": "            queue.add(bytes);",
+      "rule": "Whether bytes were enqueued.",
+      "tests": [
+        "test_c08_streamable_incremental_stream_add_registration",
+        "test_all_c08_streamable_incremental_stream_add_input_evidence_is_exact",
+        "test_streamable_incremental_stream_add_state",
+        "test_reference_graph_and_actual_c08_streamable_incremental_stream_add"
+      ],
+      "runtime_proof": "/root/C08StreamableIncrementalStreamAddProof"
+    },
+    "source_streamable_incremental_stream_add_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_streamable_incremental_stream_add_state",
+      "godot_symbol": "source_streamable_incremental_stream_add_state_result.ops",
+      "java_source": "core/src/mindustry/net/Streamable.java",
+      "java_method": "Streamable.IncrementalStream.add(byte[])",
+      "java_expr": "            queue.add(bytes);",
+      "rule": "Enqueue op or empty on silent drop.",
+      "tests": [
+        "test_c08_streamable_incremental_stream_add_registration",
+        "test_all_c08_streamable_incremental_stream_add_input_evidence_is_exact",
+        "test_streamable_incremental_stream_add_state",
+        "test_reference_graph_and_actual_c08_streamable_incremental_stream_add"
+      ],
+      "runtime_proof": "/root/C08StreamableIncrementalStreamAddProof"
+    },
+    "source_streamable_incremental_stream_finish_state_input.is_finished": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_streamable_incremental_stream_finish_state",
+      "godot_symbol": "source_streamable_incremental_stream_finish_state_input.is_finished",
+      "java_source": "core/src/mindustry/net/Streamable.java",
+      "java_method": "Streamable.IncrementalStream.finish()",
+      "java_expr": "            isFinished = true;",
+      "rule": "isFinished flag before finish.",
+      "tests": [
+        "test_c08_streamable_incremental_stream_finish_registration",
+        "test_all_c08_streamable_incremental_stream_finish_input_evidence_is_exact",
+        "test_streamable_incremental_stream_finish_state",
+        "test_reference_graph_and_actual_c08_streamable_incremental_stream_finish"
+      ],
+      "runtime_proof": "/root/C08StreamableIncrementalStreamFinishProof"
+    },
+    "source_streamable_incremental_stream_finish_state_input.queue": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_streamable_incremental_stream_finish_state",
+      "godot_symbol": "source_streamable_incremental_stream_finish_state_input.queue",
+      "java_source": "core/src/mindustry/net/Streamable.java",
+      "java_method": "Streamable.IncrementalStream.finish()",
+      "java_expr": "            queue.add(closedSignal);",
+      "rule": "Blocking queue contents before finish.",
+      "tests": [
+        "test_c08_streamable_incremental_stream_finish_registration",
+        "test_all_c08_streamable_incremental_stream_finish_input_evidence_is_exact",
+        "test_streamable_incremental_stream_finish_state",
+        "test_reference_graph_and_actual_c08_streamable_incremental_stream_finish"
+      ],
+      "runtime_proof": "/root/C08StreamableIncrementalStreamFinishProof"
+    },
+    "source_streamable_incremental_stream_finish_state_result.is_finished": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_streamable_incremental_stream_finish_state",
+      "godot_symbol": "source_streamable_incremental_stream_finish_state_result.is_finished",
+      "java_source": "core/src/mindustry/net/Streamable.java",
+      "java_method": "Streamable.IncrementalStream.finish()",
+      "java_expr": "            isFinished = true;",
+      "rule": "isFinished after finish, always true.",
+      "tests": [
+        "test_c08_streamable_incremental_stream_finish_registration",
+        "test_all_c08_streamable_incremental_stream_finish_input_evidence_is_exact",
+        "test_streamable_incremental_stream_finish_state",
+        "test_reference_graph_and_actual_c08_streamable_incremental_stream_finish"
+      ],
+      "runtime_proof": "/root/C08StreamableIncrementalStreamFinishProof"
+    },
+    "source_streamable_incremental_stream_finish_state_result.queue": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_streamable_incremental_stream_finish_state",
+      "godot_symbol": "source_streamable_incremental_stream_finish_state_result.queue",
+      "java_source": "core/src/mindustry/net/Streamable.java",
+      "java_method": "Streamable.IncrementalStream.finish()",
+      "java_expr": "            queue.add(closedSignal);",
+      "rule": "Queue with closedSignal appended; entries preserved.",
+      "tests": [
+        "test_c08_streamable_incremental_stream_finish_registration",
+        "test_all_c08_streamable_incremental_stream_finish_input_evidence_is_exact",
+        "test_streamable_incremental_stream_finish_state",
+        "test_reference_graph_and_actual_c08_streamable_incremental_stream_finish"
+      ],
+      "runtime_proof": "/root/C08StreamableIncrementalStreamFinishProof"
+    },
+    "source_streamable_incremental_stream_finish_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_streamable_incremental_stream_finish_state",
+      "godot_symbol": "source_streamable_incremental_stream_finish_state_result.ops",
+      "java_source": "core/src/mindustry/net/Streamable.java",
+      "java_method": "Streamable.IncrementalStream.finish()",
+      "java_expr": "            isFinished = true;",
+      "rule": "Set-finished then enqueue-signal ops in Java order.",
+      "tests": [
+        "test_c08_streamable_incremental_stream_finish_registration",
+        "test_all_c08_streamable_incremental_stream_finish_input_evidence_is_exact",
+        "test_streamable_incremental_stream_finish_state",
+        "test_reference_graph_and_actual_c08_streamable_incremental_stream_finish"
+      ],
+      "runtime_proof": "/root/C08StreamableIncrementalStreamFinishProof"
+    },
+    "source_streamable_incremental_stream_close_state_input.is_closed": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_streamable_incremental_stream_close_state",
+      "godot_symbol": "source_streamable_incremental_stream_close_state_input.is_closed",
+      "java_source": "core/src/mindustry/net/Streamable.java",
+      "java_method": "Streamable.IncrementalStream.close()",
+      "java_expr": "            isClosed = true;",
+      "rule": "isClosed flag before close.",
+      "tests": [
+        "test_c08_streamable_incremental_stream_close_registration",
+        "test_all_c08_streamable_incremental_stream_close_input_evidence_is_exact",
+        "test_streamable_incremental_stream_close_state",
+        "test_reference_graph_and_actual_c08_streamable_incremental_stream_close"
+      ],
+      "runtime_proof": "/root/C08StreamableIncrementalStreamCloseProof"
+    },
+    "source_streamable_incremental_stream_close_state_input.queue": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_streamable_incremental_stream_close_state",
+      "godot_symbol": "source_streamable_incremental_stream_close_state_input.queue",
+      "java_source": "core/src/mindustry/net/Streamable.java",
+      "java_method": "Streamable.IncrementalStream.close()",
+      "java_expr": "            queue.add(closedSignal);",
+      "rule": "Blocking queue contents before close.",
+      "tests": [
+        "test_c08_streamable_incremental_stream_close_registration",
+        "test_all_c08_streamable_incremental_stream_close_input_evidence_is_exact",
+        "test_streamable_incremental_stream_close_state",
+        "test_reference_graph_and_actual_c08_streamable_incremental_stream_close"
+      ],
+      "runtime_proof": "/root/C08StreamableIncrementalStreamCloseProof"
+    },
+    "source_streamable_incremental_stream_close_state_result.is_closed": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_streamable_incremental_stream_close_state",
+      "godot_symbol": "source_streamable_incremental_stream_close_state_result.is_closed",
+      "java_source": "core/src/mindustry/net/Streamable.java",
+      "java_method": "Streamable.IncrementalStream.close()",
+      "java_expr": "            isClosed = true;",
+      "rule": "isClosed after close, always true.",
+      "tests": [
+        "test_c08_streamable_incremental_stream_close_registration",
+        "test_all_c08_streamable_incremental_stream_close_input_evidence_is_exact",
+        "test_streamable_incremental_stream_close_state",
+        "test_reference_graph_and_actual_c08_streamable_incremental_stream_close"
+      ],
+      "runtime_proof": "/root/C08StreamableIncrementalStreamCloseProof"
+    },
+    "source_streamable_incremental_stream_close_state_result.queue": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_streamable_incremental_stream_close_state",
+      "godot_symbol": "source_streamable_incremental_stream_close_state_result.queue",
+      "java_source": "core/src/mindustry/net/Streamable.java",
+      "java_method": "Streamable.IncrementalStream.close()",
+      "java_expr": "            queue.add(closedSignal);",
+      "rule": "Queue after clear plus signal: signal only.",
+      "tests": [
+        "test_c08_streamable_incremental_stream_close_registration",
+        "test_all_c08_streamable_incremental_stream_close_input_evidence_is_exact",
+        "test_streamable_incremental_stream_close_state",
+        "test_reference_graph_and_actual_c08_streamable_incremental_stream_close"
+      ],
+      "runtime_proof": "/root/C08StreamableIncrementalStreamCloseProof"
+    },
+    "source_streamable_incremental_stream_close_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_streamable_incremental_stream_close_state",
+      "godot_symbol": "source_streamable_incremental_stream_close_state_result.ops",
+      "java_source": "core/src/mindustry/net/Streamable.java",
+      "java_method": "Streamable.IncrementalStream.close()",
+      "java_expr": "            isClosed = true;",
+      "rule": "Set-closed, clear, enqueue-signal ops in Java order.",
+      "tests": [
+        "test_c08_streamable_incremental_stream_close_registration",
+        "test_all_c08_streamable_incremental_stream_close_input_evidence_is_exact",
+        "test_streamable_incremental_stream_close_state",
+        "test_reference_graph_and_actual_c08_streamable_incremental_stream_close"
+      ],
+      "runtime_proof": "/root/C08StreamableIncrementalStreamCloseProof"
+    },
+    "source_streamable_incremental_stream_close_state_result.cleared_count": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_streamable_incremental_stream_close_state",
+      "godot_symbol": "source_streamable_incremental_stream_close_state_result.cleared_count",
+      "java_source": "core/src/mindustry/net/Streamable.java",
+      "java_method": "Streamable.IncrementalStream.close()",
+      "java_expr": "            queue.add(closedSignal);",
+      "rule": "Entries dropped by the clear.",
+      "tests": [
+        "test_c08_streamable_incremental_stream_close_registration",
+        "test_all_c08_streamable_incremental_stream_close_input_evidence_is_exact",
+        "test_streamable_incremental_stream_close_state",
+        "test_reference_graph_and_actual_c08_streamable_incremental_stream_close"
+      ],
+      "runtime_proof": "/root/C08StreamableIncrementalStreamCloseProof"
     }
   },
   "version": 1
