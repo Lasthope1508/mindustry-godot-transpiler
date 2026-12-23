@@ -411891,6 +411891,420 @@
       },
       "runtime_proof": "/root/C08ArcNetProviderDiscoverServersProof",
       "rule": "Source-backed ArcNetProvider.discoverServers(Cons<Host>,Runnable) state."
+    },
+    "source_steam_admin_fetch_cache_bust_state_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_steam_admin_fetch_cache_bust_state",
+      "source_slice": "N2905",
+      "keys": {
+        "steam": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/SteamAdmin.java",
+          "java_expr": "        if(!Vars.steam) return;",
+          "rule": "Vars.steam gate; false is an absolute no-op.",
+          "used_by": [
+            "SourceNetState.source_steam_admin_fetch_cache_bust_state"
+          ]
+        },
+        "cache_bust": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/SteamAdmin.java",
+          "java_expr": "    public static void fetch(boolean cacheBust){",
+          "rule": "Whether to resolve the latest commit sha first.",
+          "used_by": [
+            "SourceNetState.source_steam_admin_fetch_cache_bust_state"
+          ]
+        },
+        "gh_api": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/SteamAdmin.java",
+          "java_expr": "            Http.get(Vars.ghApi + \"/repos/Anuken/MindustrySteamBans/commits?path=data.json&per_page=1\").submit(res -> { //fetch latest commit from api",
+          "rule": "Vars.ghApi base for the commits API request.",
+          "used_by": [
+            "SourceNetState.source_steam_admin_fetch_cache_bust_state"
+          ]
+        },
+        "url0": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/SteamAdmin.java",
+          "java_expr": "            fetchImpl(Vars.steamBansURLs[0]);",
+          "rule": "Vars.steamBansURLs[0], the primary bans URL.",
+          "used_by": [
+            "SourceNetState.source_steam_admin_fetch_cache_bust_state"
+          ]
+        },
+        "sha": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/SteamAdmin.java",
+          "java_expr": "                    fetchImpl(Vars.steamBansURLs[0].replace(\"master\", Jval.read(res.getResultAsString()).asArray().first().getString(\"sha\")));",
+          "rule": "Extracted latest commit sha, or null when extraction threw.",
+          "used_by": [
+            "SourceNetState.source_steam_admin_fetch_cache_bust_state"
+          ]
+        },
+        "parse_error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/SteamAdmin.java",
+          "java_expr": "                    Log.err(\"Failed to fetch latest commit\", e);",
+          "rule": "Sha extraction exception descriptor for the catch leg.",
+          "used_by": [
+            "SourceNetState.source_steam_admin_fetch_cache_bust_state"
+          ]
+        },
+        "impl_error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/SteamAdmin.java",
+          "java_expr": "                    fetchImpl(Vars.steamBansURLs[0]);",
+          "rule": "fetchImpl failure descriptor; propagates on the plain leg, falls back inside the try.",
+          "used_by": [
+            "SourceNetState.source_steam_admin_fetch_cache_bust_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SteamAdminFetchCacheBustProof",
+      "rule": "Source-backed SteamAdmin.fetch(boolean) state."
+    },
+    "source_steam_admin_fetch_cache_bust_state_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_steam_admin_fetch_cache_bust_state",
+      "source_slice": "N2905",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/SteamAdmin.java",
+          "java_expr": "            Http.get(Vars.ghApi + \"/repos/Anuken/MindustrySteamBans/commits?path=data.json&per_page=1\").submit(res -> { //fetch latest commit from api",
+          "rule": "Synchronous ops: plain fetchImpl, or the commits API get plus submit.",
+          "used_by": [
+            "SourceNetState.source_steam_admin_fetch_cache_bust_state"
+          ]
+        },
+        "callback_ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/SteamAdmin.java",
+          "java_expr": "                    fetchImpl(Vars.steamBansURLs[0].replace(\"master\", Jval.read(res.getResultAsString()).asArray().first().getString(\"sha\")));",
+          "rule": "Submit callback ops: sha fetchImpl, or log plus fallback fetchImpl.",
+          "used_by": [
+            "SourceNetState.source_steam_admin_fetch_cache_bust_state"
+          ]
+        },
+        "fetched_url": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/SteamAdmin.java",
+          "java_expr": "            fetchImpl(Vars.steamBansURLs[0]);",
+          "rule": "URL handed to the final fetchImpl, or null when not steam.",
+          "used_by": [
+            "SourceNetState.source_steam_admin_fetch_cache_bust_state"
+          ]
+        },
+        "error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/SteamAdmin.java",
+          "java_expr": "        if(!Vars.steam) return;",
+          "rule": "Propagated plain-leg impl error descriptor, else null.",
+          "used_by": [
+            "SourceNetState.source_steam_admin_fetch_cache_bust_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SteamAdminFetchCacheBustProof",
+      "rule": "Source-backed SteamAdmin.fetch(boolean) state."
+    },
+    "source_steam_admin_fetch_impl_state_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_steam_admin_fetch_impl_state",
+      "source_slice": "N2905",
+      "keys": {
+        "github_url": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/SteamAdmin.java",
+          "java_expr": "    private static void fetchImpl(String githubURL){",
+          "rule": "Primary bans URL handed to fetch first.",
+          "used_by": [
+            "SourceNetState.source_steam_admin_fetch_impl_state"
+          ]
+        },
+        "url1": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/SteamAdmin.java",
+          "java_expr": "        fetch(githubURL, () -> fetch(Vars.steamBansURLs[1], () -> {}));",
+          "rule": "Vars.steamBansURLs[1], retried by the fail leg before giving up.",
+          "used_by": [
+            "SourceNetState.source_steam_admin_fetch_impl_state"
+          ]
+        },
+        "scheduled": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/SteamAdmin.java",
+          "java_expr": "        if(!scheduled){",
+          "rule": "Current scheduled flag gating the one-time Timer schedule.",
+          "used_by": [
+            "SourceNetState.source_steam_admin_fetch_impl_state"
+          ]
+        },
+        "fetch_error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/SteamAdmin.java",
+          "java_expr": "        fetch(githubURL, () -> fetch(Vars.steamBansURLs[1], () -> {}));",
+          "rule": "Synchronous fetch failure descriptor; leaves the timer unscheduled.",
+          "used_by": [
+            "SourceNetState.source_steam_admin_fetch_impl_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SteamAdminFetchImplProof",
+      "rule": "Source-backed SteamAdmin.fetchImpl(String) state."
+    },
+    "source_steam_admin_fetch_impl_state_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_steam_admin_fetch_impl_state",
+      "source_slice": "N2905",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/SteamAdmin.java",
+          "java_expr": "        fetch(githubURL, () -> fetch(Vars.steamBansURLs[1], () -> {}));",
+          "rule": "Fetch with nested fail chain, then the one-time timer schedule.",
+          "used_by": [
+            "SourceNetState.source_steam_admin_fetch_impl_state"
+          ]
+        },
+        "scheduled": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/SteamAdmin.java",
+          "java_expr": "            scheduled = true;",
+          "rule": "Scheduled flag after the call; set before Timer.schedule.",
+          "used_by": [
+            "SourceNetState.source_steam_admin_fetch_impl_state"
+          ]
+        },
+        "error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/SteamAdmin.java",
+          "java_expr": "    private static void fetchImpl(String githubURL){",
+          "rule": "Propagated synchronous fetch error descriptor, else null.",
+          "used_by": [
+            "SourceNetState.source_steam_admin_fetch_impl_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SteamAdminFetchImplProof",
+      "rule": "Source-backed SteamAdmin.fetchImpl(String) state."
+    },
+    "source_steam_admin_fetch_url_state_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_steam_admin_fetch_url_state",
+      "source_slice": "N2905",
+      "keys": {
+        "url": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/SteamAdmin.java",
+          "java_expr": "    private static void fetch(String url, Runnable fail){",
+          "rule": "Bans URL fetched over Http.",
+          "used_by": [
+            "SourceNetState.source_steam_admin_fetch_url_state"
+          ]
+        },
+        "fail": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/SteamAdmin.java",
+          "java_expr": "            fail.run();",
+          "rule": "Fail callback token run after the error log.",
+          "used_by": [
+            "SourceNetState.source_steam_admin_fetch_url_state"
+          ]
+        },
+        "outcome": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/SteamAdmin.java",
+          "java_expr": "        Http.get(url)",
+          "rule": "Http outcome descriptor: error leg or submit leg.",
+          "used_by": [
+            "SourceNetState.source_steam_admin_fetch_url_state"
+          ]
+        },
+        "http_error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/SteamAdmin.java",
+          "java_expr": "            Log.err(\"Failed to fetch Steam bans\", t);",
+          "rule": "Http error descriptor logged before fail runs.",
+          "used_by": [
+            "SourceNetState.source_steam_admin_fetch_url_state"
+          ]
+        },
+        "result_text": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/SteamAdmin.java",
+          "java_expr": "            String text = result.getResultAsString();",
+          "rule": "Response body text handed to JsonIO.read in the post.",
+          "used_by": [
+            "SourceNetState.source_steam_admin_fetch_url_state"
+          ]
+        },
+        "parse_ok": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/SteamAdmin.java",
+          "java_expr": "                    data = JsonIO.read(SteamAdminData.class, text);",
+          "rule": "Whether JsonIO.read returned instead of throwing.",
+          "used_by": [
+            "SourceNetState.source_steam_admin_fetch_url_state"
+          ]
+        },
+        "parsed_is_null": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/SteamAdmin.java",
+          "java_expr": "                    data = JsonIO.read(SteamAdminData.class, text);",
+          "rule": "Whether JsonIO.read returned null, assigning data=null before the ban check throws.",
+          "used_by": [
+            "SourceNetState.source_steam_admin_fetch_url_state"
+          ]
+        },
+        "parsed_bans": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/SteamAdmin.java",
+          "java_expr": "                    Groups.player.each(p -> data.bans.contains(p.uuid()), p -> p.kick(Packets.KickReason.banned));",
+          "rule": "Ban uuid set from the parsed SteamAdminData.",
+          "used_by": [
+            "SourceNetState.source_steam_admin_fetch_url_state"
+          ]
+        },
+        "parsed_admins": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/SteamAdmin.java",
+          "java_expr": "                    data = JsonIO.read(SteamAdminData.class, text);",
+          "rule": "Admin uuid set from the parsed SteamAdminData.",
+          "used_by": [
+            "SourceNetState.source_steam_admin_fetch_url_state"
+          ]
+        },
+        "parse_error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/SteamAdmin.java",
+          "java_expr": "                    Log.err(\"Failed to parse Steam ban data\", e);",
+          "rule": "Parse or null-data exception descriptor logged in the catch.",
+          "used_by": [
+            "SourceNetState.source_steam_admin_fetch_url_state"
+          ]
+        },
+        "players": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/SteamAdmin.java",
+          "java_expr": "                    Groups.player.each(p -> data.bans.contains(p.uuid()), p -> p.kick(Packets.KickReason.banned));",
+          "rule": "Online player uuid descriptors in iteration order.",
+          "used_by": [
+            "SourceNetState.source_steam_admin_fetch_url_state"
+          ]
+        },
+        "old_bans": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/SteamAdmin.java",
+          "java_expr": "                    Groups.player.each(p -> data.bans.contains(p.uuid()), p -> p.kick(Packets.KickReason.banned));",
+          "rule": "Ban set of the previous data, kept on error or parse throw.",
+          "used_by": [
+            "SourceNetState.source_steam_admin_fetch_url_state"
+          ]
+        },
+        "old_admins": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/SteamAdmin.java",
+          "java_expr": "                    data = JsonIO.read(SteamAdminData.class, text);",
+          "rule": "Admin set of the previous data, kept on error or parse throw.",
+          "used_by": [
+            "SourceNetState.source_steam_admin_fetch_url_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SteamAdminFetchUrlProof",
+      "rule": "Source-backed SteamAdmin.fetch(String,Runnable) state."
+    },
+    "source_steam_admin_fetch_url_state_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_steam_admin_fetch_url_state",
+      "source_slice": "N2905",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/SteamAdmin.java",
+          "java_expr": "        Http.get(url)",
+          "rule": "Http chain ops, then error log plus fail, or the app post.",
+          "used_by": [
+            "SourceNetState.source_steam_admin_fetch_url_state"
+          ]
+        },
+        "callback_ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/SteamAdmin.java",
+          "java_expr": "                    data = JsonIO.read(SteamAdminData.class, text);",
+          "rule": "Posted parse ops: json read, then kicks or the parse error log.",
+          "used_by": [
+            "SourceNetState.source_steam_admin_fetch_url_state"
+          ]
+        },
+        "bans": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/SteamAdmin.java",
+          "java_expr": "                    Groups.player.each(p -> data.bans.contains(p.uuid()), p -> p.kick(Packets.KickReason.banned));",
+          "rule": "Ban set after the call: parsed, old, or null after a null parse.",
+          "used_by": [
+            "SourceNetState.source_steam_admin_fetch_url_state"
+          ]
+        },
+        "admins": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/SteamAdmin.java",
+          "java_expr": "                    data = JsonIO.read(SteamAdminData.class, text);",
+          "rule": "Admin set after the call: parsed, old, or null after a null parse.",
+          "used_by": [
+            "SourceNetState.source_steam_admin_fetch_url_state"
+          ]
+        },
+        "kicked": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/SteamAdmin.java",
+          "java_expr": "                    Groups.player.each(p -> data.bans.contains(p.uuid()), p -> p.kick(Packets.KickReason.banned));",
+          "rule": "Online uuids kicked as banned, in player order.",
+          "used_by": [
+            "SourceNetState.source_steam_admin_fetch_url_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SteamAdminFetchUrlProof",
+      "rule": "Source-backed SteamAdmin.fetch(String,Runnable) state."
     }
   },
   "version": 1

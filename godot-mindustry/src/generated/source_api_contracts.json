@@ -165008,6 +165008,195 @@
       ],
       "runtime_proof": "/root/C08ArcNetProviderDiscoverServersProof",
       "rule": "Source-backed ArcNetProvider.discoverServers(Cons<Host>,Runnable) state."
+    },
+    "SourceNetState.source_steam_admin_fetch_cache_bust_state": {
+      "status": "active",
+      "source_slice": "N2905",
+      "java_source": "core/src/mindustry/net/SteamAdmin.java",
+      "source_method": "SteamAdmin.fetch(boolean)",
+      "params": [
+        {
+          "name": "steam",
+          "type": "bool",
+          "schema": "source_steam_admin_fetch_cache_bust_state_input.steam"
+        },
+        {
+          "name": "cache_bust",
+          "type": "bool",
+          "schema": "source_steam_admin_fetch_cache_bust_state_input.cache_bust"
+        },
+        {
+          "name": "gh_api",
+          "type": "String",
+          "schema": "source_steam_admin_fetch_cache_bust_state_input.gh_api"
+        },
+        {
+          "name": "url0",
+          "type": "String",
+          "schema": "source_steam_admin_fetch_cache_bust_state_input.url0"
+        },
+        {
+          "name": "sha",
+          "type": "Variant",
+          "schema": "source_steam_admin_fetch_cache_bust_state_input.sha"
+        },
+        {
+          "name": "parse_error",
+          "type": "Variant",
+          "schema": "source_steam_admin_fetch_cache_bust_state_input.parse_error"
+        },
+        {
+          "name": "impl_error",
+          "type": "Variant",
+          "schema": "source_steam_admin_fetch_cache_bust_state_input.impl_error"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "callback_ops",
+        "fetched_url",
+        "error"
+      ],
+      "tests": [
+        "test_c08_steam_admin_fetch_cache_bust_registration",
+        "test_all_c08_steam_admin_fetch_cache_bust_input_evidence_is_exact",
+        "test_steam_admin_fetch_cache_bust_state",
+        "test_reference_graph_and_actual_c08_steam_admin_fetch_cache_bust"
+      ],
+      "runtime_proof": "/root/C08SteamAdminFetchCacheBustProof",
+      "rule": "Source-backed SteamAdmin.fetch(boolean) state."
+    },
+    "SourceNetState.source_steam_admin_fetch_impl_state": {
+      "status": "active",
+      "source_slice": "N2905",
+      "java_source": "core/src/mindustry/net/SteamAdmin.java",
+      "source_method": "SteamAdmin.fetchImpl(String)",
+      "params": [
+        {
+          "name": "github_url",
+          "type": "String",
+          "schema": "source_steam_admin_fetch_impl_state_input.github_url"
+        },
+        {
+          "name": "url1",
+          "type": "String",
+          "schema": "source_steam_admin_fetch_impl_state_input.url1"
+        },
+        {
+          "name": "scheduled",
+          "type": "bool",
+          "schema": "source_steam_admin_fetch_impl_state_input.scheduled"
+        },
+        {
+          "name": "fetch_error",
+          "type": "Variant",
+          "schema": "source_steam_admin_fetch_impl_state_input.fetch_error"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "scheduled",
+        "error"
+      ],
+      "tests": [
+        "test_c08_steam_admin_fetch_impl_registration",
+        "test_all_c08_steam_admin_fetch_impl_input_evidence_is_exact",
+        "test_steam_admin_fetch_impl_state",
+        "test_reference_graph_and_actual_c08_steam_admin_fetch_impl"
+      ],
+      "runtime_proof": "/root/C08SteamAdminFetchImplProof",
+      "rule": "Source-backed SteamAdmin.fetchImpl(String) state."
+    },
+    "SourceNetState.source_steam_admin_fetch_url_state": {
+      "status": "active",
+      "source_slice": "N2905",
+      "java_source": "core/src/mindustry/net/SteamAdmin.java",
+      "source_method": "SteamAdmin.fetch(String,Runnable)",
+      "params": [
+        {
+          "name": "url",
+          "type": "String",
+          "schema": "source_steam_admin_fetch_url_state_input.url"
+        },
+        {
+          "name": "fail",
+          "type": "Variant",
+          "schema": "source_steam_admin_fetch_url_state_input.fail"
+        },
+        {
+          "name": "outcome",
+          "type": "String",
+          "schema": "source_steam_admin_fetch_url_state_input.outcome"
+        },
+        {
+          "name": "http_error",
+          "type": "Variant",
+          "schema": "source_steam_admin_fetch_url_state_input.http_error"
+        },
+        {
+          "name": "result_text",
+          "type": "String",
+          "schema": "source_steam_admin_fetch_url_state_input.result_text"
+        },
+        {
+          "name": "parse_ok",
+          "type": "bool",
+          "schema": "source_steam_admin_fetch_url_state_input.parse_ok"
+        },
+        {
+          "name": "parsed_is_null",
+          "type": "bool",
+          "schema": "source_steam_admin_fetch_url_state_input.parsed_is_null"
+        },
+        {
+          "name": "parsed_bans",
+          "type": "Array",
+          "schema": "source_steam_admin_fetch_url_state_input.parsed_bans"
+        },
+        {
+          "name": "parsed_admins",
+          "type": "Array",
+          "schema": "source_steam_admin_fetch_url_state_input.parsed_admins"
+        },
+        {
+          "name": "parse_error",
+          "type": "Variant",
+          "schema": "source_steam_admin_fetch_url_state_input.parse_error"
+        },
+        {
+          "name": "players",
+          "type": "Array",
+          "schema": "source_steam_admin_fetch_url_state_input.players"
+        },
+        {
+          "name": "old_bans",
+          "type": "Array",
+          "schema": "source_steam_admin_fetch_url_state_input.old_bans"
+        },
+        {
+          "name": "old_admins",
+          "type": "Array",
+          "schema": "source_steam_admin_fetch_url_state_input.old_admins"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "callback_ops",
+        "bans",
+        "admins",
+        "kicked"
+      ],
+      "tests": [
+        "test_c08_steam_admin_fetch_url_registration",
+        "test_all_c08_steam_admin_fetch_url_input_evidence_is_exact",
+        "test_steam_admin_fetch_url_state",
+        "test_reference_graph_and_actual_c08_steam_admin_fetch_url"
+      ],
+      "runtime_proof": "/root/C08SteamAdminFetchUrlProof",
+      "rule": "Source-backed SteamAdmin.fetch(String,Runnable) state."
     }
   },
   "policy": {

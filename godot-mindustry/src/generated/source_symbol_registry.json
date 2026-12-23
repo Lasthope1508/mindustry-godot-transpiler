@@ -375289,6 +375289,582 @@
         "test_reference_graph_and_actual_c08_arc_net_provider_discover_servers"
       ],
       "runtime_proof": "/root/C08ArcNetProviderDiscoverServersProof"
+    },
+    "source_steam_admin_fetch_cache_bust_state_input.steam": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_steam_admin_fetch_cache_bust_state",
+      "godot_symbol": "source_steam_admin_fetch_cache_bust_state_input.steam",
+      "java_source": "core/src/mindustry/net/SteamAdmin.java",
+      "java_method": "SteamAdmin.fetch(boolean)",
+      "java_expr": "        if(!Vars.steam) return;",
+      "rule": "Vars.steam gate; false is an absolute no-op.",
+      "tests": [
+        "test_c08_steam_admin_fetch_cache_bust_registration",
+        "test_all_c08_steam_admin_fetch_cache_bust_input_evidence_is_exact",
+        "test_steam_admin_fetch_cache_bust_state",
+        "test_reference_graph_and_actual_c08_steam_admin_fetch_cache_bust"
+      ],
+      "runtime_proof": "/root/C08SteamAdminFetchCacheBustProof"
+    },
+    "source_steam_admin_fetch_cache_bust_state_input.cache_bust": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_steam_admin_fetch_cache_bust_state",
+      "godot_symbol": "source_steam_admin_fetch_cache_bust_state_input.cache_bust",
+      "java_source": "core/src/mindustry/net/SteamAdmin.java",
+      "java_method": "SteamAdmin.fetch(boolean)",
+      "java_expr": "    public static void fetch(boolean cacheBust){",
+      "rule": "Whether to resolve the latest commit sha first.",
+      "tests": [
+        "test_c08_steam_admin_fetch_cache_bust_registration",
+        "test_all_c08_steam_admin_fetch_cache_bust_input_evidence_is_exact",
+        "test_steam_admin_fetch_cache_bust_state",
+        "test_reference_graph_and_actual_c08_steam_admin_fetch_cache_bust"
+      ],
+      "runtime_proof": "/root/C08SteamAdminFetchCacheBustProof"
+    },
+    "source_steam_admin_fetch_cache_bust_state_input.gh_api": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_steam_admin_fetch_cache_bust_state",
+      "godot_symbol": "source_steam_admin_fetch_cache_bust_state_input.gh_api",
+      "java_source": "core/src/mindustry/net/SteamAdmin.java",
+      "java_method": "SteamAdmin.fetch(boolean)",
+      "java_expr": "            Http.get(Vars.ghApi + \"/repos/Anuken/MindustrySteamBans/commits?path=data.json&per_page=1\").submit(res -> { //fetch latest commit from api",
+      "rule": "Vars.ghApi base for the commits API request.",
+      "tests": [
+        "test_c08_steam_admin_fetch_cache_bust_registration",
+        "test_all_c08_steam_admin_fetch_cache_bust_input_evidence_is_exact",
+        "test_steam_admin_fetch_cache_bust_state",
+        "test_reference_graph_and_actual_c08_steam_admin_fetch_cache_bust"
+      ],
+      "runtime_proof": "/root/C08SteamAdminFetchCacheBustProof"
+    },
+    "source_steam_admin_fetch_cache_bust_state_input.url0": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_steam_admin_fetch_cache_bust_state",
+      "godot_symbol": "source_steam_admin_fetch_cache_bust_state_input.url0",
+      "java_source": "core/src/mindustry/net/SteamAdmin.java",
+      "java_method": "SteamAdmin.fetch(boolean)",
+      "java_expr": "            fetchImpl(Vars.steamBansURLs[0]);",
+      "rule": "Vars.steamBansURLs[0], the primary bans URL.",
+      "tests": [
+        "test_c08_steam_admin_fetch_cache_bust_registration",
+        "test_all_c08_steam_admin_fetch_cache_bust_input_evidence_is_exact",
+        "test_steam_admin_fetch_cache_bust_state",
+        "test_reference_graph_and_actual_c08_steam_admin_fetch_cache_bust"
+      ],
+      "runtime_proof": "/root/C08SteamAdminFetchCacheBustProof"
+    },
+    "source_steam_admin_fetch_cache_bust_state_input.sha": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_steam_admin_fetch_cache_bust_state",
+      "godot_symbol": "source_steam_admin_fetch_cache_bust_state_input.sha",
+      "java_source": "core/src/mindustry/net/SteamAdmin.java",
+      "java_method": "SteamAdmin.fetch(boolean)",
+      "java_expr": "                    fetchImpl(Vars.steamBansURLs[0].replace(\"master\", Jval.read(res.getResultAsString()).asArray().first().getString(\"sha\")));",
+      "rule": "Extracted latest commit sha, or null when extraction threw.",
+      "tests": [
+        "test_c08_steam_admin_fetch_cache_bust_registration",
+        "test_all_c08_steam_admin_fetch_cache_bust_input_evidence_is_exact",
+        "test_steam_admin_fetch_cache_bust_state",
+        "test_reference_graph_and_actual_c08_steam_admin_fetch_cache_bust"
+      ],
+      "runtime_proof": "/root/C08SteamAdminFetchCacheBustProof"
+    },
+    "source_steam_admin_fetch_cache_bust_state_input.parse_error": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_steam_admin_fetch_cache_bust_state",
+      "godot_symbol": "source_steam_admin_fetch_cache_bust_state_input.parse_error",
+      "java_source": "core/src/mindustry/net/SteamAdmin.java",
+      "java_method": "SteamAdmin.fetch(boolean)",
+      "java_expr": "                    Log.err(\"Failed to fetch latest commit\", e);",
+      "rule": "Sha extraction exception descriptor for the catch leg.",
+      "tests": [
+        "test_c08_steam_admin_fetch_cache_bust_registration",
+        "test_all_c08_steam_admin_fetch_cache_bust_input_evidence_is_exact",
+        "test_steam_admin_fetch_cache_bust_state",
+        "test_reference_graph_and_actual_c08_steam_admin_fetch_cache_bust"
+      ],
+      "runtime_proof": "/root/C08SteamAdminFetchCacheBustProof"
+    },
+    "source_steam_admin_fetch_cache_bust_state_input.impl_error": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_steam_admin_fetch_cache_bust_state",
+      "godot_symbol": "source_steam_admin_fetch_cache_bust_state_input.impl_error",
+      "java_source": "core/src/mindustry/net/SteamAdmin.java",
+      "java_method": "SteamAdmin.fetch(boolean)",
+      "java_expr": "                    fetchImpl(Vars.steamBansURLs[0]);",
+      "rule": "fetchImpl failure descriptor; propagates on the plain leg, falls back inside the try.",
+      "tests": [
+        "test_c08_steam_admin_fetch_cache_bust_registration",
+        "test_all_c08_steam_admin_fetch_cache_bust_input_evidence_is_exact",
+        "test_steam_admin_fetch_cache_bust_state",
+        "test_reference_graph_and_actual_c08_steam_admin_fetch_cache_bust"
+      ],
+      "runtime_proof": "/root/C08SteamAdminFetchCacheBustProof"
+    },
+    "source_steam_admin_fetch_cache_bust_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_steam_admin_fetch_cache_bust_state",
+      "godot_symbol": "source_steam_admin_fetch_cache_bust_state_result.ops",
+      "java_source": "core/src/mindustry/net/SteamAdmin.java",
+      "java_method": "SteamAdmin.fetch(boolean)",
+      "java_expr": "            Http.get(Vars.ghApi + \"/repos/Anuken/MindustrySteamBans/commits?path=data.json&per_page=1\").submit(res -> { //fetch latest commit from api",
+      "rule": "Synchronous ops: plain fetchImpl, or the commits API get plus submit.",
+      "tests": [
+        "test_c08_steam_admin_fetch_cache_bust_registration",
+        "test_all_c08_steam_admin_fetch_cache_bust_input_evidence_is_exact",
+        "test_steam_admin_fetch_cache_bust_state",
+        "test_reference_graph_and_actual_c08_steam_admin_fetch_cache_bust"
+      ],
+      "runtime_proof": "/root/C08SteamAdminFetchCacheBustProof"
+    },
+    "source_steam_admin_fetch_cache_bust_state_result.callback_ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_steam_admin_fetch_cache_bust_state",
+      "godot_symbol": "source_steam_admin_fetch_cache_bust_state_result.callback_ops",
+      "java_source": "core/src/mindustry/net/SteamAdmin.java",
+      "java_method": "SteamAdmin.fetch(boolean)",
+      "java_expr": "                    fetchImpl(Vars.steamBansURLs[0].replace(\"master\", Jval.read(res.getResultAsString()).asArray().first().getString(\"sha\")));",
+      "rule": "Submit callback ops: sha fetchImpl, or log plus fallback fetchImpl.",
+      "tests": [
+        "test_c08_steam_admin_fetch_cache_bust_registration",
+        "test_all_c08_steam_admin_fetch_cache_bust_input_evidence_is_exact",
+        "test_steam_admin_fetch_cache_bust_state",
+        "test_reference_graph_and_actual_c08_steam_admin_fetch_cache_bust"
+      ],
+      "runtime_proof": "/root/C08SteamAdminFetchCacheBustProof"
+    },
+    "source_steam_admin_fetch_cache_bust_state_result.fetched_url": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_steam_admin_fetch_cache_bust_state",
+      "godot_symbol": "source_steam_admin_fetch_cache_bust_state_result.fetched_url",
+      "java_source": "core/src/mindustry/net/SteamAdmin.java",
+      "java_method": "SteamAdmin.fetch(boolean)",
+      "java_expr": "            fetchImpl(Vars.steamBansURLs[0]);",
+      "rule": "URL handed to the final fetchImpl, or null when not steam.",
+      "tests": [
+        "test_c08_steam_admin_fetch_cache_bust_registration",
+        "test_all_c08_steam_admin_fetch_cache_bust_input_evidence_is_exact",
+        "test_steam_admin_fetch_cache_bust_state",
+        "test_reference_graph_and_actual_c08_steam_admin_fetch_cache_bust"
+      ],
+      "runtime_proof": "/root/C08SteamAdminFetchCacheBustProof"
+    },
+    "source_steam_admin_fetch_cache_bust_state_result.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_steam_admin_fetch_cache_bust_state",
+      "godot_symbol": "source_steam_admin_fetch_cache_bust_state_result.error",
+      "java_source": "core/src/mindustry/net/SteamAdmin.java",
+      "java_method": "SteamAdmin.fetch(boolean)",
+      "java_expr": "        if(!Vars.steam) return;",
+      "rule": "Propagated plain-leg impl error descriptor, else null.",
+      "tests": [
+        "test_c08_steam_admin_fetch_cache_bust_registration",
+        "test_all_c08_steam_admin_fetch_cache_bust_input_evidence_is_exact",
+        "test_steam_admin_fetch_cache_bust_state",
+        "test_reference_graph_and_actual_c08_steam_admin_fetch_cache_bust"
+      ],
+      "runtime_proof": "/root/C08SteamAdminFetchCacheBustProof"
+    },
+    "source_steam_admin_fetch_impl_state_input.github_url": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_steam_admin_fetch_impl_state",
+      "godot_symbol": "source_steam_admin_fetch_impl_state_input.github_url",
+      "java_source": "core/src/mindustry/net/SteamAdmin.java",
+      "java_method": "SteamAdmin.fetchImpl(String)",
+      "java_expr": "    private static void fetchImpl(String githubURL){",
+      "rule": "Primary bans URL handed to fetch first.",
+      "tests": [
+        "test_c08_steam_admin_fetch_impl_registration",
+        "test_all_c08_steam_admin_fetch_impl_input_evidence_is_exact",
+        "test_steam_admin_fetch_impl_state",
+        "test_reference_graph_and_actual_c08_steam_admin_fetch_impl"
+      ],
+      "runtime_proof": "/root/C08SteamAdminFetchImplProof"
+    },
+    "source_steam_admin_fetch_impl_state_input.url1": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_steam_admin_fetch_impl_state",
+      "godot_symbol": "source_steam_admin_fetch_impl_state_input.url1",
+      "java_source": "core/src/mindustry/net/SteamAdmin.java",
+      "java_method": "SteamAdmin.fetchImpl(String)",
+      "java_expr": "        fetch(githubURL, () -> fetch(Vars.steamBansURLs[1], () -> {}));",
+      "rule": "Vars.steamBansURLs[1], retried by the fail leg before giving up.",
+      "tests": [
+        "test_c08_steam_admin_fetch_impl_registration",
+        "test_all_c08_steam_admin_fetch_impl_input_evidence_is_exact",
+        "test_steam_admin_fetch_impl_state",
+        "test_reference_graph_and_actual_c08_steam_admin_fetch_impl"
+      ],
+      "runtime_proof": "/root/C08SteamAdminFetchImplProof"
+    },
+    "source_steam_admin_fetch_impl_state_input.scheduled": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_steam_admin_fetch_impl_state",
+      "godot_symbol": "source_steam_admin_fetch_impl_state_input.scheduled",
+      "java_source": "core/src/mindustry/net/SteamAdmin.java",
+      "java_method": "SteamAdmin.fetchImpl(String)",
+      "java_expr": "        if(!scheduled){",
+      "rule": "Current scheduled flag gating the one-time Timer schedule.",
+      "tests": [
+        "test_c08_steam_admin_fetch_impl_registration",
+        "test_all_c08_steam_admin_fetch_impl_input_evidence_is_exact",
+        "test_steam_admin_fetch_impl_state",
+        "test_reference_graph_and_actual_c08_steam_admin_fetch_impl"
+      ],
+      "runtime_proof": "/root/C08SteamAdminFetchImplProof"
+    },
+    "source_steam_admin_fetch_impl_state_input.fetch_error": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_steam_admin_fetch_impl_state",
+      "godot_symbol": "source_steam_admin_fetch_impl_state_input.fetch_error",
+      "java_source": "core/src/mindustry/net/SteamAdmin.java",
+      "java_method": "SteamAdmin.fetchImpl(String)",
+      "java_expr": "        fetch(githubURL, () -> fetch(Vars.steamBansURLs[1], () -> {}));",
+      "rule": "Synchronous fetch failure descriptor; leaves the timer unscheduled.",
+      "tests": [
+        "test_c08_steam_admin_fetch_impl_registration",
+        "test_all_c08_steam_admin_fetch_impl_input_evidence_is_exact",
+        "test_steam_admin_fetch_impl_state",
+        "test_reference_graph_and_actual_c08_steam_admin_fetch_impl"
+      ],
+      "runtime_proof": "/root/C08SteamAdminFetchImplProof"
+    },
+    "source_steam_admin_fetch_impl_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_steam_admin_fetch_impl_state",
+      "godot_symbol": "source_steam_admin_fetch_impl_state_result.ops",
+      "java_source": "core/src/mindustry/net/SteamAdmin.java",
+      "java_method": "SteamAdmin.fetchImpl(String)",
+      "java_expr": "        fetch(githubURL, () -> fetch(Vars.steamBansURLs[1], () -> {}));",
+      "rule": "Fetch with nested fail chain, then the one-time timer schedule.",
+      "tests": [
+        "test_c08_steam_admin_fetch_impl_registration",
+        "test_all_c08_steam_admin_fetch_impl_input_evidence_is_exact",
+        "test_steam_admin_fetch_impl_state",
+        "test_reference_graph_and_actual_c08_steam_admin_fetch_impl"
+      ],
+      "runtime_proof": "/root/C08SteamAdminFetchImplProof"
+    },
+    "source_steam_admin_fetch_impl_state_result.scheduled": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_steam_admin_fetch_impl_state",
+      "godot_symbol": "source_steam_admin_fetch_impl_state_result.scheduled",
+      "java_source": "core/src/mindustry/net/SteamAdmin.java",
+      "java_method": "SteamAdmin.fetchImpl(String)",
+      "java_expr": "            scheduled = true;",
+      "rule": "Scheduled flag after the call; set before Timer.schedule.",
+      "tests": [
+        "test_c08_steam_admin_fetch_impl_registration",
+        "test_all_c08_steam_admin_fetch_impl_input_evidence_is_exact",
+        "test_steam_admin_fetch_impl_state",
+        "test_reference_graph_and_actual_c08_steam_admin_fetch_impl"
+      ],
+      "runtime_proof": "/root/C08SteamAdminFetchImplProof"
+    },
+    "source_steam_admin_fetch_impl_state_result.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_steam_admin_fetch_impl_state",
+      "godot_symbol": "source_steam_admin_fetch_impl_state_result.error",
+      "java_source": "core/src/mindustry/net/SteamAdmin.java",
+      "java_method": "SteamAdmin.fetchImpl(String)",
+      "java_expr": "    private static void fetchImpl(String githubURL){",
+      "rule": "Propagated synchronous fetch error descriptor, else null.",
+      "tests": [
+        "test_c08_steam_admin_fetch_impl_registration",
+        "test_all_c08_steam_admin_fetch_impl_input_evidence_is_exact",
+        "test_steam_admin_fetch_impl_state",
+        "test_reference_graph_and_actual_c08_steam_admin_fetch_impl"
+      ],
+      "runtime_proof": "/root/C08SteamAdminFetchImplProof"
+    },
+    "source_steam_admin_fetch_url_state_input.url": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_steam_admin_fetch_url_state",
+      "godot_symbol": "source_steam_admin_fetch_url_state_input.url",
+      "java_source": "core/src/mindustry/net/SteamAdmin.java",
+      "java_method": "SteamAdmin.fetch(String,Runnable)",
+      "java_expr": "    private static void fetch(String url, Runnable fail){",
+      "rule": "Bans URL fetched over Http.",
+      "tests": [
+        "test_c08_steam_admin_fetch_url_registration",
+        "test_all_c08_steam_admin_fetch_url_input_evidence_is_exact",
+        "test_steam_admin_fetch_url_state",
+        "test_reference_graph_and_actual_c08_steam_admin_fetch_url"
+      ],
+      "runtime_proof": "/root/C08SteamAdminFetchUrlProof"
+    },
+    "source_steam_admin_fetch_url_state_input.fail": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_steam_admin_fetch_url_state",
+      "godot_symbol": "source_steam_admin_fetch_url_state_input.fail",
+      "java_source": "core/src/mindustry/net/SteamAdmin.java",
+      "java_method": "SteamAdmin.fetch(String,Runnable)",
+      "java_expr": "            fail.run();",
+      "rule": "Fail callback token run after the error log.",
+      "tests": [
+        "test_c08_steam_admin_fetch_url_registration",
+        "test_all_c08_steam_admin_fetch_url_input_evidence_is_exact",
+        "test_steam_admin_fetch_url_state",
+        "test_reference_graph_and_actual_c08_steam_admin_fetch_url"
+      ],
+      "runtime_proof": "/root/C08SteamAdminFetchUrlProof"
+    },
+    "source_steam_admin_fetch_url_state_input.outcome": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_steam_admin_fetch_url_state",
+      "godot_symbol": "source_steam_admin_fetch_url_state_input.outcome",
+      "java_source": "core/src/mindustry/net/SteamAdmin.java",
+      "java_method": "SteamAdmin.fetch(String,Runnable)",
+      "java_expr": "        Http.get(url)",
+      "rule": "Http outcome descriptor: error leg or submit leg.",
+      "tests": [
+        "test_c08_steam_admin_fetch_url_registration",
+        "test_all_c08_steam_admin_fetch_url_input_evidence_is_exact",
+        "test_steam_admin_fetch_url_state",
+        "test_reference_graph_and_actual_c08_steam_admin_fetch_url"
+      ],
+      "runtime_proof": "/root/C08SteamAdminFetchUrlProof"
+    },
+    "source_steam_admin_fetch_url_state_input.http_error": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_steam_admin_fetch_url_state",
+      "godot_symbol": "source_steam_admin_fetch_url_state_input.http_error",
+      "java_source": "core/src/mindustry/net/SteamAdmin.java",
+      "java_method": "SteamAdmin.fetch(String,Runnable)",
+      "java_expr": "            Log.err(\"Failed to fetch Steam bans\", t);",
+      "rule": "Http error descriptor logged before fail runs.",
+      "tests": [
+        "test_c08_steam_admin_fetch_url_registration",
+        "test_all_c08_steam_admin_fetch_url_input_evidence_is_exact",
+        "test_steam_admin_fetch_url_state",
+        "test_reference_graph_and_actual_c08_steam_admin_fetch_url"
+      ],
+      "runtime_proof": "/root/C08SteamAdminFetchUrlProof"
+    },
+    "source_steam_admin_fetch_url_state_input.result_text": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_steam_admin_fetch_url_state",
+      "godot_symbol": "source_steam_admin_fetch_url_state_input.result_text",
+      "java_source": "core/src/mindustry/net/SteamAdmin.java",
+      "java_method": "SteamAdmin.fetch(String,Runnable)",
+      "java_expr": "            String text = result.getResultAsString();",
+      "rule": "Response body text handed to JsonIO.read in the post.",
+      "tests": [
+        "test_c08_steam_admin_fetch_url_registration",
+        "test_all_c08_steam_admin_fetch_url_input_evidence_is_exact",
+        "test_steam_admin_fetch_url_state",
+        "test_reference_graph_and_actual_c08_steam_admin_fetch_url"
+      ],
+      "runtime_proof": "/root/C08SteamAdminFetchUrlProof"
+    },
+    "source_steam_admin_fetch_url_state_input.parse_ok": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_steam_admin_fetch_url_state",
+      "godot_symbol": "source_steam_admin_fetch_url_state_input.parse_ok",
+      "java_source": "core/src/mindustry/net/SteamAdmin.java",
+      "java_method": "SteamAdmin.fetch(String,Runnable)",
+      "java_expr": "                    data = JsonIO.read(SteamAdminData.class, text);",
+      "rule": "Whether JsonIO.read returned instead of throwing.",
+      "tests": [
+        "test_c08_steam_admin_fetch_url_registration",
+        "test_all_c08_steam_admin_fetch_url_input_evidence_is_exact",
+        "test_steam_admin_fetch_url_state",
+        "test_reference_graph_and_actual_c08_steam_admin_fetch_url"
+      ],
+      "runtime_proof": "/root/C08SteamAdminFetchUrlProof"
+    },
+    "source_steam_admin_fetch_url_state_input.parsed_is_null": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_steam_admin_fetch_url_state",
+      "godot_symbol": "source_steam_admin_fetch_url_state_input.parsed_is_null",
+      "java_source": "core/src/mindustry/net/SteamAdmin.java",
+      "java_method": "SteamAdmin.fetch(String,Runnable)",
+      "java_expr": "                    data = JsonIO.read(SteamAdminData.class, text);",
+      "rule": "Whether JsonIO.read returned null, assigning data=null before the ban check throws.",
+      "tests": [
+        "test_c08_steam_admin_fetch_url_registration",
+        "test_all_c08_steam_admin_fetch_url_input_evidence_is_exact",
+        "test_steam_admin_fetch_url_state",
+        "test_reference_graph_and_actual_c08_steam_admin_fetch_url"
+      ],
+      "runtime_proof": "/root/C08SteamAdminFetchUrlProof"
+    },
+    "source_steam_admin_fetch_url_state_input.parsed_bans": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_steam_admin_fetch_url_state",
+      "godot_symbol": "source_steam_admin_fetch_url_state_input.parsed_bans",
+      "java_source": "core/src/mindustry/net/SteamAdmin.java",
+      "java_method": "SteamAdmin.fetch(String,Runnable)",
+      "java_expr": "                    Groups.player.each(p -> data.bans.contains(p.uuid()), p -> p.kick(Packets.KickReason.banned));",
+      "rule": "Ban uuid set from the parsed SteamAdminData.",
+      "tests": [
+        "test_c08_steam_admin_fetch_url_registration",
+        "test_all_c08_steam_admin_fetch_url_input_evidence_is_exact",
+        "test_steam_admin_fetch_url_state",
+        "test_reference_graph_and_actual_c08_steam_admin_fetch_url"
+      ],
+      "runtime_proof": "/root/C08SteamAdminFetchUrlProof"
+    },
+    "source_steam_admin_fetch_url_state_input.parsed_admins": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_steam_admin_fetch_url_state",
+      "godot_symbol": "source_steam_admin_fetch_url_state_input.parsed_admins",
+      "java_source": "core/src/mindustry/net/SteamAdmin.java",
+      "java_method": "SteamAdmin.fetch(String,Runnable)",
+      "java_expr": "                    data = JsonIO.read(SteamAdminData.class, text);",
+      "rule": "Admin uuid set from the parsed SteamAdminData.",
+      "tests": [
+        "test_c08_steam_admin_fetch_url_registration",
+        "test_all_c08_steam_admin_fetch_url_input_evidence_is_exact",
+        "test_steam_admin_fetch_url_state",
+        "test_reference_graph_and_actual_c08_steam_admin_fetch_url"
+      ],
+      "runtime_proof": "/root/C08SteamAdminFetchUrlProof"
+    },
+    "source_steam_admin_fetch_url_state_input.parse_error": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_steam_admin_fetch_url_state",
+      "godot_symbol": "source_steam_admin_fetch_url_state_input.parse_error",
+      "java_source": "core/src/mindustry/net/SteamAdmin.java",
+      "java_method": "SteamAdmin.fetch(String,Runnable)",
+      "java_expr": "                    Log.err(\"Failed to parse Steam ban data\", e);",
+      "rule": "Parse or null-data exception descriptor logged in the catch.",
+      "tests": [
+        "test_c08_steam_admin_fetch_url_registration",
+        "test_all_c08_steam_admin_fetch_url_input_evidence_is_exact",
+        "test_steam_admin_fetch_url_state",
+        "test_reference_graph_and_actual_c08_steam_admin_fetch_url"
+      ],
+      "runtime_proof": "/root/C08SteamAdminFetchUrlProof"
+    },
+    "source_steam_admin_fetch_url_state_input.players": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_steam_admin_fetch_url_state",
+      "godot_symbol": "source_steam_admin_fetch_url_state_input.players",
+      "java_source": "core/src/mindustry/net/SteamAdmin.java",
+      "java_method": "SteamAdmin.fetch(String,Runnable)",
+      "java_expr": "                    Groups.player.each(p -> data.bans.contains(p.uuid()), p -> p.kick(Packets.KickReason.banned));",
+      "rule": "Online player uuid descriptors in iteration order.",
+      "tests": [
+        "test_c08_steam_admin_fetch_url_registration",
+        "test_all_c08_steam_admin_fetch_url_input_evidence_is_exact",
+        "test_steam_admin_fetch_url_state",
+        "test_reference_graph_and_actual_c08_steam_admin_fetch_url"
+      ],
+      "runtime_proof": "/root/C08SteamAdminFetchUrlProof"
+    },
+    "source_steam_admin_fetch_url_state_input.old_bans": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_steam_admin_fetch_url_state",
+      "godot_symbol": "source_steam_admin_fetch_url_state_input.old_bans",
+      "java_source": "core/src/mindustry/net/SteamAdmin.java",
+      "java_method": "SteamAdmin.fetch(String,Runnable)",
+      "java_expr": "                    Groups.player.each(p -> data.bans.contains(p.uuid()), p -> p.kick(Packets.KickReason.banned));",
+      "rule": "Ban set of the previous data, kept on error or parse throw.",
+      "tests": [
+        "test_c08_steam_admin_fetch_url_registration",
+        "test_all_c08_steam_admin_fetch_url_input_evidence_is_exact",
+        "test_steam_admin_fetch_url_state",
+        "test_reference_graph_and_actual_c08_steam_admin_fetch_url"
+      ],
+      "runtime_proof": "/root/C08SteamAdminFetchUrlProof"
+    },
+    "source_steam_admin_fetch_url_state_input.old_admins": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_steam_admin_fetch_url_state",
+      "godot_symbol": "source_steam_admin_fetch_url_state_input.old_admins",
+      "java_source": "core/src/mindustry/net/SteamAdmin.java",
+      "java_method": "SteamAdmin.fetch(String,Runnable)",
+      "java_expr": "                    data = JsonIO.read(SteamAdminData.class, text);",
+      "rule": "Admin set of the previous data, kept on error or parse throw.",
+      "tests": [
+        "test_c08_steam_admin_fetch_url_registration",
+        "test_all_c08_steam_admin_fetch_url_input_evidence_is_exact",
+        "test_steam_admin_fetch_url_state",
+        "test_reference_graph_and_actual_c08_steam_admin_fetch_url"
+      ],
+      "runtime_proof": "/root/C08SteamAdminFetchUrlProof"
+    },
+    "source_steam_admin_fetch_url_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_steam_admin_fetch_url_state",
+      "godot_symbol": "source_steam_admin_fetch_url_state_result.ops",
+      "java_source": "core/src/mindustry/net/SteamAdmin.java",
+      "java_method": "SteamAdmin.fetch(String,Runnable)",
+      "java_expr": "        Http.get(url)",
+      "rule": "Http chain ops, then error log plus fail, or the app post.",
+      "tests": [
+        "test_c08_steam_admin_fetch_url_registration",
+        "test_all_c08_steam_admin_fetch_url_input_evidence_is_exact",
+        "test_steam_admin_fetch_url_state",
+        "test_reference_graph_and_actual_c08_steam_admin_fetch_url"
+      ],
+      "runtime_proof": "/root/C08SteamAdminFetchUrlProof"
+    },
+    "source_steam_admin_fetch_url_state_result.callback_ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_steam_admin_fetch_url_state",
+      "godot_symbol": "source_steam_admin_fetch_url_state_result.callback_ops",
+      "java_source": "core/src/mindustry/net/SteamAdmin.java",
+      "java_method": "SteamAdmin.fetch(String,Runnable)",
+      "java_expr": "                    data = JsonIO.read(SteamAdminData.class, text);",
+      "rule": "Posted parse ops: json read, then kicks or the parse error log.",
+      "tests": [
+        "test_c08_steam_admin_fetch_url_registration",
+        "test_all_c08_steam_admin_fetch_url_input_evidence_is_exact",
+        "test_steam_admin_fetch_url_state",
+        "test_reference_graph_and_actual_c08_steam_admin_fetch_url"
+      ],
+      "runtime_proof": "/root/C08SteamAdminFetchUrlProof"
+    },
+    "source_steam_admin_fetch_url_state_result.bans": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_steam_admin_fetch_url_state",
+      "godot_symbol": "source_steam_admin_fetch_url_state_result.bans",
+      "java_source": "core/src/mindustry/net/SteamAdmin.java",
+      "java_method": "SteamAdmin.fetch(String,Runnable)",
+      "java_expr": "                    Groups.player.each(p -> data.bans.contains(p.uuid()), p -> p.kick(Packets.KickReason.banned));",
+      "rule": "Ban set after the call: parsed, old, or null after a null parse.",
+      "tests": [
+        "test_c08_steam_admin_fetch_url_registration",
+        "test_all_c08_steam_admin_fetch_url_input_evidence_is_exact",
+        "test_steam_admin_fetch_url_state",
+        "test_reference_graph_and_actual_c08_steam_admin_fetch_url"
+      ],
+      "runtime_proof": "/root/C08SteamAdminFetchUrlProof"
+    },
+    "source_steam_admin_fetch_url_state_result.admins": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_steam_admin_fetch_url_state",
+      "godot_symbol": "source_steam_admin_fetch_url_state_result.admins",
+      "java_source": "core/src/mindustry/net/SteamAdmin.java",
+      "java_method": "SteamAdmin.fetch(String,Runnable)",
+      "java_expr": "                    data = JsonIO.read(SteamAdminData.class, text);",
+      "rule": "Admin set after the call: parsed, old, or null after a null parse.",
+      "tests": [
+        "test_c08_steam_admin_fetch_url_registration",
+        "test_all_c08_steam_admin_fetch_url_input_evidence_is_exact",
+        "test_steam_admin_fetch_url_state",
+        "test_reference_graph_and_actual_c08_steam_admin_fetch_url"
+      ],
+      "runtime_proof": "/root/C08SteamAdminFetchUrlProof"
+    },
+    "source_steam_admin_fetch_url_state_result.kicked": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_steam_admin_fetch_url_state",
+      "godot_symbol": "source_steam_admin_fetch_url_state_result.kicked",
+      "java_source": "core/src/mindustry/net/SteamAdmin.java",
+      "java_method": "SteamAdmin.fetch(String,Runnable)",
+      "java_expr": "                    Groups.player.each(p -> data.bans.contains(p.uuid()), p -> p.kick(Packets.KickReason.banned));",
+      "rule": "Online uuids kicked as banned, in player order.",
+      "tests": [
+        "test_c08_steam_admin_fetch_url_registration",
+        "test_all_c08_steam_admin_fetch_url_input_evidence_is_exact",
+        "test_steam_admin_fetch_url_state",
+        "test_reference_graph_and_actual_c08_steam_admin_fetch_url"
+      ],
+      "runtime_proof": "/root/C08SteamAdminFetchUrlProof"
     }
   },
   "version": 1

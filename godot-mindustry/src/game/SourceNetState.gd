@@ -1104,6 +1104,84 @@ static func source_net_provider_dispose_state() -> Dictionary:
 static func source_steam_admin_fetch_state() -> Dictionary:
 	return {"ops": [["fetch", false]], "cache_bust": false}
 
+# SteamAdmin.fetch(boolean) (N2905, SteamAdmin.java:21-36):
+# descriptor frame. Non-steam is an absolute no-op; the
+# plain leg fetches the first bans URL directly, the
+# cache-bust leg asks the commits API for the latest sha
+# and swaps it into that URL inside the submit callback.
+# A sha extraction failure logs and falls back to the
+# original URL; the impl call sits inside the same try,
+# so its failure takes the same fallback. The plain leg
+# impl failure propagates to the caller.
+static func source_steam_admin_fetch_cache_bust_state(steam: bool, cache_bust: bool, gh_api: String, url0: String, sha: Variant, parse_error: Variant, impl_error: Variant) -> Dictionary:
+	if not steam:
+		return {"ops": [], "callback_ops": [], "fetched_url": null, "error": null}
+	if not cache_bust:
+		return {"ops": [["fetch_impl", url0]], "callback_ops": [], "fetched_url": url0, "error": impl_error}
+	var ops: Array = [["http_get", gh_api + "/repos/Anuken/MindustrySteamBans/commits?path=data.json&per_page=1"], ["http_submit"]]
+	var callback_ops: Array = []
+	var fetched_url: Variant = null
+	if sha == null:
+		callback_ops.append(["log_err", "Failed to fetch latest commit", parse_error])
+		callback_ops.append(["fetch_impl", url0])
+		fetched_url = url0
+	else:
+		var replaced: String = url0.replace("master", str(sha))
+		callback_ops.append(["fetch_impl", replaced])
+		fetched_url = replaced
+		if impl_error != null:
+			callback_ops.append(["log_err", "Failed to fetch latest commit", impl_error])
+			callback_ops.append(["fetch_impl", url0])
+			fetched_url = url0
+	return {"ops": ops, "callback_ops": callback_ops, "fetched_url": fetched_url, "error": null}
+
+# SteamAdmin.fetchImpl(String) (N2905,
+# SteamAdmin.java:38-44): descriptor frame. The fetch
+# runs first with a fail leg that retries the second
+# bans URL and then gives up silently; only afterwards
+# is the repeating 300 second timer scheduled, and only
+# once thanks to the scheduled flag. A synchronous
+# fetch failure therefore leaves the timer unscheduled.
+static func source_steam_admin_fetch_impl_state(github_url: String, url1: String, scheduled: bool, fetch_error: Variant) -> Dictionary:
+	var ops: Array = [["fetch", github_url, ["fetch", url1, ["noop"]]]]
+	if fetch_error != null:
+		return {"ops": ops, "scheduled": scheduled, "error": fetch_error}
+	var now_scheduled: bool = scheduled
+	if not scheduled:
+		now_scheduled = true
+		ops.append(["timer_schedule", "SteamAdmin::fetch", 300.0, 300.0])
+	return {"ops": ops, "scheduled": now_scheduled, "error": null}
+
+# SteamAdmin.fetch(String,Runnable) (N2905,
+# SteamAdmin.java:46-63): descriptor frame. The error
+# leg logs and runs the fail callback, keeping the old
+# data. The submit leg posts the parse to the app
+# thread: a parse failure logs and keeps the old data,
+# a null parse result replaces the data with null and
+# then fails on the ban check, and a good parse
+# replaces bans/admins and kicks every online player
+# whose uuid is newly banned, in player order.
+static func source_steam_admin_fetch_url_state(url: String, fail: Variant, outcome: String, http_error: Variant, result_text: String, parse_ok: bool, parsed_is_null: bool, parsed_bans: Array, parsed_admins: Array, parse_error: Variant, players: Array, old_bans: Array, old_admins: Array) -> Dictionary:
+	var ops: Array = [["http_get", url], ["http_error_handler"], ["http_submit"]]
+	if outcome == "error":
+		ops.append(["log_err", "Failed to fetch Steam bans", http_error])
+		ops.append(["fail_run", fail])
+		return {"ops": ops, "callback_ops": [], "bans": old_bans, "admins": old_admins, "kicked": []}
+	ops.append(["core_app_post"])
+	var callback_ops: Array = [["json_read", "SteamAdminData", result_text]]
+	if not parse_ok:
+		callback_ops.append(["log_err", "Failed to parse Steam ban data", parse_error])
+		return {"ops": ops, "callback_ops": callback_ops, "bans": old_bans, "admins": old_admins, "kicked": []}
+	if parsed_is_null:
+		callback_ops.append(["log_err", "Failed to parse Steam ban data", parse_error])
+		return {"ops": ops, "callback_ops": callback_ops, "bans": null, "admins": null, "kicked": []}
+	var kicked: Array = []
+	for uuid in players:
+		if parsed_bans.has(uuid):
+			kicked.append(uuid)
+			callback_ops.append(["kick", uuid, "banned"])
+	return {"ops": ops, "callback_ops": callback_ops, "bans": parsed_bans, "admins": parsed_admins, "kicked": kicked}
+
 # SteamAdmin.isBanned(String) (N2651, SteamAdmin.java:65-69):
 #     public static boolean isBanned(String id){
 #         //bans are ignored with private lobbies
