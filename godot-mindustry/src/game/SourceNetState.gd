@@ -3068,6 +3068,74 @@ static func source_arc_net_provider_packet_serializer_write_state(kind: String, 
 	return {"ops": ops, "error": error, "final_position": final_position, "length": length}
 
 
+# ArcNetProvider.PacketSerializer.writeFramework
+# (N2894, ArcNetProvider.java:536-552): stream
+# descriptor. Type byte 0 ping (int id, reply byte
+# 1/0), 1 discover host, 2 keep alive, 3 register
+# UDP and 4 register TCP (int connection id). The
+# -2 prefix belongs to the caller, not here. An
+# unrecognized message kind falls through every
+# branch and writes nothing, silently -- unlike
+# the reader, which throws on an unknown id.
+static func source_arc_net_provider_packet_serializer_write_framework_state(kind: String, ping_id: int, is_reply: bool, connection_id: int, buffer_position: int, throw_at: int, throw_error: String) -> Dictionary:
+	var ops: Array = []
+	if kind == "ping":
+		ops = [["put_byte", 0], ["put_int", wrapi(ping_id, -2147483648, 2147483648)], ["put_byte", 1 if is_reply else 0]]
+	elif kind == "discover_host":
+		ops = [["put_byte", 1]]
+	elif kind == "keep_alive":
+		ops = [["put_byte", 2]]
+	elif kind == "register_udp":
+		ops = [["put_byte", 3], ["put_int", wrapi(connection_id, -2147483648, 2147483648)]]
+	elif kind == "register_tcp":
+		ops = [["put_byte", 4], ["put_int", wrapi(connection_id, -2147483648, 2147483648)]]
+	var written: int = 0
+	for op in ops:
+		written += 4 if op[0] == "put_int" else 1
+	if throw_at >= 0 and throw_at < ops.size():
+		return {"ops": ops.slice(0, throw_at + 1), "error": throw_error, "written": null, "final_position": null}
+	return {"ops": ops, "error": null, "written": written, "final_position": buffer_position + written}
+
+
+# ArcNetProvider.PacketSerializer.readFramework
+# (N2894, ArcNetProvider.java:554-577): stream
+# descriptor. The -2 prefix was already consumed
+# by the caller. Id 0 ping (int id, reply only
+# when the byte is exactly 1), 1/2 return the
+# shared discover-host / keep-alive singletons,
+# 3/4 register UDP/TCP with an int connection id.
+# Any other id throws after consuming that byte.
+static func source_arc_net_provider_packet_serializer_read_framework_state(framework_id: int, ping_id: int, is_reply_byte: int, connection_id: int, buffer_position: int, throw_at: int, throw_error: String) -> Dictionary:
+	var id: int = wrapi(framework_id, -128, 128)
+	var ops: Array = [["get_byte", id]]
+	var result: Variant = null
+	var error: Variant = null
+	var consumed: int = 1
+	if id == 0:
+		var reply_byte: int = wrapi(is_reply_byte, -128, 128)
+		ops.append(["get_int", wrapi(ping_id, -2147483648, 2147483648)])
+		ops.append(["get_byte", reply_byte])
+		result = {"kind": "ping", "id": wrapi(ping_id, -2147483648, 2147483648), "is_reply": reply_byte == 1, "singleton": false}
+		consumed = 6
+	elif id == 1:
+		result = {"kind": "discover_host", "singleton": true}
+	elif id == 2:
+		result = {"kind": "keep_alive", "singleton": true}
+	elif id == 3:
+		ops.append(["get_int", wrapi(connection_id, -2147483648, 2147483648)])
+		result = {"kind": "register_udp", "connection_id": wrapi(connection_id, -2147483648, 2147483648), "singleton": false}
+		consumed = 5
+	elif id == 4:
+		ops.append(["get_int", wrapi(connection_id, -2147483648, 2147483648)])
+		result = {"kind": "register_tcp", "connection_id": wrapi(connection_id, -2147483648, 2147483648), "singleton": false}
+		consumed = 5
+	else:
+		error = "RuntimeException: Unknown framework message!"
+	if throw_at >= 0 and throw_at < ops.size():
+		return {"ops": ops.slice(0, throw_at + 1), "result": null, "error": throw_error, "final_position": null}
+	return {"ops": ops, "result": result, "error": error, "final_position": buffer_position + consumed}
+
+
 # NetServer.VoteSession.vote(Player, int) (NetServer.java:1321-1333):
 # Frame: voted is the session ObjectIntMap as a Dictionary keyed by uuid
 # and lastIP strings; lastVote is the bitwise OR of the uuid and lastIP

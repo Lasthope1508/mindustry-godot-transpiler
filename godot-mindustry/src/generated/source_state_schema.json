@@ -408681,6 +408681,262 @@
       },
       "runtime_proof": "/root/C08ArcNetProviderArcConnectionCloseProof",
       "rule": "Source-backed ArcNetProvider.ArcConnection.close() state."
+    },
+    "source_arc_net_provider_packet_serializer_write_framework_state_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_arc_net_provider_packet_serializer_write_framework_state",
+      "source_slice": "N2894",
+      "keys": {
+        "kind": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+          "java_expr": "            if(message instanceof Ping p){",
+          "rule": "Message kind: ping, discover_host, keep_alive, register_udp, register_tcp, other, or null.",
+          "used_by": [
+            "SourceNetState.source_arc_net_provider_packet_serializer_write_framework_state"
+          ]
+        },
+        "ping_id": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+          "java_expr": "                buffer.putInt(p.id);",
+          "rule": "Ping.id written as int.",
+          "used_by": [
+            "SourceNetState.source_arc_net_provider_packet_serializer_write_framework_state"
+          ]
+        },
+        "is_reply": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+          "java_expr": "                buffer.put(p.isReply ? 1 : (byte)0);",
+          "rule": "Ping.isReply written as byte 1 or 0.",
+          "used_by": [
+            "SourceNetState.source_arc_net_provider_packet_serializer_write_framework_state"
+          ]
+        },
+        "connection_id": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+          "java_expr": "                buffer.putInt(p.connectionID);",
+          "rule": "RegisterUDP/RegisterTCP connectionID written as int.",
+          "used_by": [
+            "SourceNetState.source_arc_net_provider_packet_serializer_write_framework_state"
+          ]
+        },
+        "buffer_position": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+          "java_expr": "        public void writeFramework(ByteBuffer buffer, FrameworkMessage message){",
+          "rule": "Buffer position at entry.",
+          "used_by": [
+            "SourceNetState.source_arc_net_provider_packet_serializer_write_framework_state"
+          ]
+        },
+        "throw_at": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+          "java_expr": "                buffer.putInt(p.id);",
+          "rule": "Descriptor throw leg index; -1 = no throw.",
+          "used_by": [
+            "SourceNetState.source_arc_net_provider_packet_serializer_write_framework_state"
+          ]
+        },
+        "throw_error": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+          "java_expr": "                buffer.putInt(p.id);",
+          "rule": "Error name when throw_at leg throws (buffer overflow).",
+          "used_by": [
+            "SourceNetState.source_arc_net_provider_packet_serializer_write_framework_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ArcNetProviderPacketSerializerWriteFrameworkProof",
+      "rule": "Source-backed ArcNetProvider.PacketSerializer.writeFramework(ByteBuffer,FrameworkMessage) state."
+    },
+    "source_arc_net_provider_packet_serializer_write_framework_state_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_arc_net_provider_packet_serializer_write_framework_state",
+      "source_slice": "N2894",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+          "java_expr": "        public void writeFramework(ByteBuffer buffer, FrameworkMessage message){",
+          "rule": "Write ops in exact Java order.",
+          "used_by": [
+            "SourceNetState.source_arc_net_provider_packet_serializer_write_framework_state"
+          ]
+        },
+        "error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+          "java_expr": "                buffer.putInt(p.id);",
+          "rule": "Thrown error descriptor, or null.",
+          "used_by": [
+            "SourceNetState.source_arc_net_provider_packet_serializer_write_framework_state"
+          ]
+        },
+        "written": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+          "java_expr": "                buffer.put((byte)0);",
+          "rule": "Bytes written, or null when thrown.",
+          "used_by": [
+            "SourceNetState.source_arc_net_provider_packet_serializer_write_framework_state"
+          ]
+        },
+        "final_position": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+          "java_expr": "        public void writeFramework(ByteBuffer buffer, FrameworkMessage message){",
+          "rule": "Buffer position after the call, or null when thrown.",
+          "used_by": [
+            "SourceNetState.source_arc_net_provider_packet_serializer_write_framework_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ArcNetProviderPacketSerializerWriteFrameworkProof",
+      "rule": "Source-backed ArcNetProvider.PacketSerializer.writeFramework(ByteBuffer,FrameworkMessage) state."
+    },
+    "source_arc_net_provider_packet_serializer_read_framework_state_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_arc_net_provider_packet_serializer_read_framework_state",
+      "source_slice": "N2894",
+      "keys": {
+        "framework_id": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+          "java_expr": "            byte id = buffer.get();",
+          "rule": "Framework type byte read first.",
+          "used_by": [
+            "SourceNetState.source_arc_net_provider_packet_serializer_read_framework_state"
+          ]
+        },
+        "ping_id": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+          "java_expr": "                p.id = buffer.getInt();",
+          "rule": "Precomputed buffer.getInt() for Ping.id.",
+          "used_by": [
+            "SourceNetState.source_arc_net_provider_packet_serializer_read_framework_state"
+          ]
+        },
+        "is_reply_byte": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+          "java_expr": "                p.isReply = buffer.get() == 1;",
+          "rule": "Reply byte; isReply only when exactly 1.",
+          "used_by": [
+            "SourceNetState.source_arc_net_provider_packet_serializer_read_framework_state"
+          ]
+        },
+        "connection_id": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+          "java_expr": "                p.connectionID = buffer.getInt();",
+          "rule": "Precomputed buffer.getInt() for connectionID.",
+          "used_by": [
+            "SourceNetState.source_arc_net_provider_packet_serializer_read_framework_state"
+          ]
+        },
+        "buffer_position": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+          "java_expr": "        public FrameworkMessage readFramework(ByteBuffer buffer){",
+          "rule": "Buffer position at entry.",
+          "used_by": [
+            "SourceNetState.source_arc_net_provider_packet_serializer_read_framework_state"
+          ]
+        },
+        "throw_at": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+          "java_expr": "            byte id = buffer.get();",
+          "rule": "Descriptor throw leg index; -1 = no throw.",
+          "used_by": [
+            "SourceNetState.source_arc_net_provider_packet_serializer_read_framework_state"
+          ]
+        },
+        "throw_error": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+          "java_expr": "            byte id = buffer.get();",
+          "rule": "Error name when throw_at leg throws (buffer underflow).",
+          "used_by": [
+            "SourceNetState.source_arc_net_provider_packet_serializer_read_framework_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ArcNetProviderPacketSerializerReadFrameworkProof",
+      "rule": "Source-backed ArcNetProvider.PacketSerializer.readFramework(ByteBuffer) state."
+    },
+    "source_arc_net_provider_packet_serializer_read_framework_state_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_arc_net_provider_packet_serializer_read_framework_state",
+      "source_slice": "N2894",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+          "java_expr": "        public FrameworkMessage readFramework(ByteBuffer buffer){",
+          "rule": "Read ops in exact Java order.",
+          "used_by": [
+            "SourceNetState.source_arc_net_provider_packet_serializer_read_framework_state"
+          ]
+        },
+        "result": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+          "java_expr": "                return p;",
+          "rule": "FrameworkMessage descriptor, or null when thrown.",
+          "used_by": [
+            "SourceNetState.source_arc_net_provider_packet_serializer_read_framework_state"
+          ]
+        },
+        "error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+          "java_expr": "                throw new RuntimeException(\"Unknown framework message!\");",
+          "rule": "Thrown error descriptor, or null.",
+          "used_by": [
+            "SourceNetState.source_arc_net_provider_packet_serializer_read_framework_state"
+          ]
+        },
+        "final_position": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+          "java_expr": "        public FrameworkMessage readFramework(ByteBuffer buffer){",
+          "rule": "Buffer position after the call, or null on descriptor throw; unknown id still advances past the id byte.",
+          "used_by": [
+            "SourceNetState.source_arc_net_provider_packet_serializer_read_framework_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ArcNetProviderPacketSerializerReadFrameworkProof",
+      "rule": "Source-backed ArcNetProvider.PacketSerializer.readFramework(ByteBuffer) state."
     }
   },
   "version": 1
