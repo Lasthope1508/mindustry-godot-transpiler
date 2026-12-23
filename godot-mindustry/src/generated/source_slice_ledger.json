@@ -167185,6 +167185,60 @@
         "ArcNetProvider.PacketSerializer.readFramework(ByteBuffer) Windows Godot proof -- debt in GOAL.md section 5: the N2894 proof runs headless on Linux here and waits for a Windows Godot run.",
         "Stream descriptor (F1 precedent): id byte first; ping 0 getInt id + reply byte == 1 exactly (2/-1 are false); discover host 1 and keep alive 2 return shared singletons; register UDP 3 / TCP 4 getInt connectionID (shared getInt line claimed once, return p line claimed once for the three fresh-instance legs); unknown id throws RuntimeException after consuming the id byte. The -2 prefix belongs to caller read() (N2891), not re-claimed. Generic else/closing-brace lines already exact-owned elsewhere, not re-claimed."
       ]
+    },
+    "N2895": {
+      "status": "done",
+      "java_source": "core/src/mindustry/net/NetworkIO.java",
+      "java_class": "mindustry.net.NetworkIO",
+      "java_method": "NetworkIO.writeRequiredAssets(OutputStream,Seq<DataAsset>); NetworkIO.readRequiredAssets(InputStream)",
+      "godot_owner": "SourceNetState.source_network_io_write_required_assets_state; SourceNetState.source_network_io_read_required_assets_state",
+      "exact_exprs": [
+        "    public static void writeRequiredAssets(OutputStream os, Seq<DataAsset> assets){",
+        "            stream.writeInt(assets.size);",
+        "            //can't use iterator as this seq might be accessed by multiple threads",
+        "            for(int i = 0; i < assets.size; i ++){",
+        "                var asset = assets.get(i);",
+        "                if(asset.byteHash == null) throw new RuntimeException(\"Invalid asset (missing hash): \" + asset.path);",
+        "                stream.write(asset.byteHash);",
+        "    public static Seq<String> readRequiredAssets(InputStream is){",
+        "        Seq<String> result = new Seq<>();",
+        "        byte[] bytes = new byte[32];",
+        "            int amount = stream.readInt();",
+        "                stream.readFully(bytes);",
+        "                result.add(DataAssetCache.encodeHash(bytes));"
+      ],
+      "source_symbols": [
+        "source_network_io_write_required_assets_state_input.assets",
+        "source_network_io_write_required_assets_state_input.throw_at",
+        "source_network_io_write_required_assets_state_result.ops",
+        "source_network_io_write_required_assets_state_result.written",
+        "source_network_io_write_required_assets_state_result.error",
+        "source_network_io_read_required_assets_state_input.amount",
+        "source_network_io_read_required_assets_state_input.hash_chunks",
+        "source_network_io_read_required_assets_state_input.throw_at",
+        "source_network_io_read_required_assets_state_result.ops",
+        "source_network_io_read_required_assets_state_result.result",
+        "source_network_io_read_required_assets_state_result.error"
+      ],
+      "tests": [
+        "test_c08_network_io_write_required_assets_registration",
+        "test_all_c08_network_io_write_required_assets_input_evidence_is_exact",
+        "test_network_io_write_required_assets_state",
+        "test_reference_graph_and_actual_c08_network_io_write_required_assets",
+        "test_c08_network_io_read_required_assets_registration",
+        "test_all_c08_network_io_read_required_assets_input_evidence_is_exact",
+        "test_network_io_read_required_assets_state",
+        "test_reference_graph_and_actual_c08_network_io_read_required_assets"
+      ],
+      "runtime_proof": "/root/C08NetworkIOWriteRequiredAssetsProof; /root/C08NetworkIOReadRequiredAssetsProof",
+      "deferred_exprs": [
+        "NetworkIO.writeRequiredAssets(OutputStream,Seq<DataAsset>) Windows Godot proof -- debt in GOAL.md section 5: the N2895 proof runs headless on Linux here and waits for a Windows Godot run.",
+        "Stream descriptor (F1 precedent): count int, then byteHash bytes verbatim in index order with no length check; null byteHash throws RuntimeException naming asset.path after earlier writes; null asset/seq NPE uncaught; IOException wrapped. Generic try/catch lines are not re-claimed.",
+        "FREE-check at HEAD 679d5ae5: java_method 0-hit exact/prefix/bare, decl+body literals 0-hit in exact_exprs (call line only as N2770 descriptor evidence), registry stem and GD symbol 0-hit, planned files absent, N2895 free, ledger 2358 / registry 23670 before slice. Canonical-only (net/ source, no /type/), mirror contracts untouched (127).",
+        "NetworkIO.readRequiredAssets(InputStream) Windows Godot proof -- debt in GOAL.md section 5: the N2895 proof runs headless on Linux here and waits for a Windows Godot run.",
+        "Stream descriptor (F1 precedent): amount int then fixed 32-byte readFully hashes encoded by the ported encodeHash callee; negative amount empty result; short chunk wrapped EOF with partial result. Generic amount-loop (N724/N1183/N1189) and return result (N1802/N2114) lines are not re-claimed.",
+        "FREE-check at HEAD 679d5ae5: java_method 0-hit exact/prefix/bare, decl+body literals 0-hit in exact_exprs, registry stem and GD symbol 0-hit, planned files absent, N2895 free, ledger 2358 / registry 23670 before slice. Canonical-only (net/ source, no /type/), mirror contracts untouched (127)."
+      ]
     }
   },
   "version": 1

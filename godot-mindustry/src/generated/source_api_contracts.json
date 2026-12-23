@@ -163715,6 +163715,75 @@
       ],
       "runtime_proof": "/root/C08ArcNetProviderPacketSerializerReadFrameworkProof",
       "rule": "Source-backed ArcNetProvider.PacketSerializer.readFramework(ByteBuffer) state."
+    },
+    "SourceNetState.source_network_io_write_required_assets_state": {
+      "status": "active",
+      "source_slice": "N2895",
+      "java_source": "core/src/mindustry/net/NetworkIO.java",
+      "source_method": "NetworkIO.writeRequiredAssets(OutputStream,Seq<DataAsset>)",
+      "params": [
+        {
+          "name": "assets",
+          "type": "Variant",
+          "schema": "source_network_io_write_required_assets_state_input.assets"
+        },
+        {
+          "name": "throw_at",
+          "type": "int",
+          "schema": "source_network_io_write_required_assets_state_input.throw_at"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "written",
+        "error"
+      ],
+      "tests": [
+        "test_c08_network_io_write_required_assets_registration",
+        "test_all_c08_network_io_write_required_assets_input_evidence_is_exact",
+        "test_network_io_write_required_assets_state",
+        "test_reference_graph_and_actual_c08_network_io_write_required_assets"
+      ],
+      "runtime_proof": "/root/C08NetworkIOWriteRequiredAssetsProof",
+      "rule": "Source-backed NetworkIO.writeRequiredAssets(OutputStream,Seq<DataAsset>) state."
+    },
+    "SourceNetState.source_network_io_read_required_assets_state": {
+      "status": "active",
+      "source_slice": "N2895",
+      "java_source": "core/src/mindustry/net/NetworkIO.java",
+      "source_method": "NetworkIO.readRequiredAssets(InputStream)",
+      "params": [
+        {
+          "name": "amount",
+          "type": "int",
+          "schema": "source_network_io_read_required_assets_state_input.amount"
+        },
+        {
+          "name": "hash_chunks",
+          "type": "Array",
+          "schema": "source_network_io_read_required_assets_state_input.hash_chunks"
+        },
+        {
+          "name": "throw_at",
+          "type": "int",
+          "schema": "source_network_io_read_required_assets_state_input.throw_at"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "result",
+        "error"
+      ],
+      "tests": [
+        "test_c08_network_io_read_required_assets_registration",
+        "test_all_c08_network_io_read_required_assets_input_evidence_is_exact",
+        "test_network_io_read_required_assets_state",
+        "test_reference_graph_and_actual_c08_network_io_read_required_assets"
+      ],
+      "runtime_proof": "/root/C08NetworkIOReadRequiredAssetsProof",
+      "rule": "Source-backed NetworkIO.readRequiredAssets(InputStream) state."
     }
   },
   "policy": {

@@ -1,6 +1,8 @@
 extends RefCounted
 class_name SourceNetState
 
+const source_data_asset_state := preload("res://src/game/SourceDataAssetState.gd")
+
 # Net packet family (N2602, batch C8-25 SLOT-B --
 # the first slice of the net cluster). Packet
 # first (the base class), then Streamable (the
@@ -1061,6 +1063,51 @@ static func source_network_io_load_world_state(rules_utf: Variant, map_locales_u
 			state[fields[i]] = legs[i][1]
 	ops.append(["set_temporary_mapper", null])
 	return {"ops": ops, "state": state, "error": error, "temporary_mapper_cleared": true}
+
+# NetworkIO.writeRequiredAssets(OutputStream, Seq<DataAsset>)
+# (N2895, NetworkIO.java:105-118): stream descriptor. The
+# count int goes first, then each hash verbatim in index
+# order (no length check on the hash bytes); a missing
+# hash throws with the asset path after earlier writes.
+static func source_network_io_write_required_assets_state(assets: Variant, throw_at: int) -> Dictionary:
+	if assets == null:
+		return {"ops": [], "written": 0, "error": "NullPointerException"}
+	var ops: Array = [["write_int", assets.size()]]
+	if throw_at == 0:
+		return {"ops": ops, "written": 0, "error": "RuntimeException"}
+	var written := 0
+	for i in assets.size():
+		var asset: Variant = assets[i]
+		if asset == null:
+			return {"ops": ops, "written": written, "error": "NullPointerException"}
+		if asset.get("byte_hash") == null:
+			return {"ops": ops, "written": written, "error": "RuntimeException: Invalid asset (missing hash): " + str(asset.get("path"))}
+		ops.append(["write", asset.get("byte_hash")])
+		if throw_at == i + 1:
+			return {"ops": ops, "written": written, "error": "RuntimeException"}
+		written += 1
+	return {"ops": ops, "written": written, "error": null}
+
+# NetworkIO.readRequiredAssets(InputStream) (N2895,
+# NetworkIO.java:120-133): stream descriptor. Amount int,
+# then that many fixed 32-byte hashes, each encoded by
+# the already-ported hash encoder callee; a short chunk
+# is the wrapped EOF leg with the partial result kept.
+static func source_network_io_read_required_assets_state(amount: int, hash_chunks: Array, throw_at: int) -> Dictionary:
+	var ops: Array = [["read_int", amount]]
+	var result: Array = []
+	if throw_at == 0:
+		return {"ops": ops, "result": result, "error": "RuntimeException"}
+	for i in maxi(amount, 0):
+		var chunk: Array = hash_chunks[i] if i < hash_chunks.size() else []
+		if chunk.size() < 32:
+			ops.append(["read_fully", chunk.size()])
+			return {"ops": ops, "result": result, "error": "RuntimeException"}
+		ops.append(["read_fully", 32])
+		if throw_at == i + 1:
+			return {"ops": ops, "result": result, "error": "RuntimeException"}
+		result.append(source_data_asset_state.source_data_asset_cache_encode_hash_state(chunk.slice(0, 32)).get("hash"))
+	return {"ops": ops, "result": result, "error": null}
 
 # NetworkIO.writeString(ByteBuffer, String) (N2887,
 # NetworkIO.java:219-221): delegate to writeString(buffer, string,
