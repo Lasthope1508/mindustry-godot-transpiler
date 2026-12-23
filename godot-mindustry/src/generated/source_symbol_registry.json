@@ -372553,6 +372553,390 @@
         "test_reference_graph_and_actual_c08_net_handle_server_received"
       ],
       "runtime_proof": "/root/C08NetHandleServerReceivedProof"
+    },
+    "source_arc_net_provider_ping_host_state_input.address": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_arc_net_provider_ping_host_state",
+      "godot_symbol": "source_arc_net_provider_ping_host_state_input.address",
+      "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+      "java_method": "ArcNetProvider.pingHost(String,int,Cons<Host>,Cons<Exception>)",
+      "java_expr": "    public void pingHost(String address, int port, Cons<Host> valid, Cons<Exception> invalid){",
+      "rule": "Target address.",
+      "tests": [
+        "test_c08_arc_net_provider_ping_host_registration",
+        "test_all_c08_arc_net_provider_ping_host_input_evidence_is_exact",
+        "test_arc_net_provider_ping_host_state",
+        "test_reference_graph_and_actual_c08_arc_net_provider_ping_host"
+      ],
+      "runtime_proof": "/root/C08ArcNetProviderPingHostProof"
+    },
+    "source_arc_net_provider_ping_host_state_input.port": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_arc_net_provider_ping_host_state",
+      "godot_symbol": "source_arc_net_provider_ping_host_state_input.port",
+      "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+      "java_method": "ArcNetProvider.pingHost(String,int,Cons<Host>,Cons<Exception>)",
+      "java_expr": "            if(port == Vars.port){",
+      "rule": "Target port; SRV fallback gate compares it to Vars.port.",
+      "tests": [
+        "test_c08_arc_net_provider_ping_host_registration",
+        "test_all_c08_arc_net_provider_ping_host_input_evidence_is_exact",
+        "test_arc_net_provider_ping_host_state",
+        "test_reference_graph_and_actual_c08_arc_net_provider_ping_host"
+      ],
+      "runtime_proof": "/root/C08ArcNetProviderPingHostProof"
+    },
+    "source_arc_net_provider_ping_host_state_input.vars_port": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_arc_net_provider_ping_host_state",
+      "godot_symbol": "source_arc_net_provider_ping_host_state_input.vars_port",
+      "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+      "java_method": "ArcNetProvider.pingHost(String,int,Cons<Host>,Cons<Exception>)",
+      "java_expr": "            if(port == Vars.port){",
+      "rule": "Vars.port default (6567) supplied by frame.",
+      "tests": [
+        "test_c08_arc_net_provider_ping_host_registration",
+        "test_all_c08_arc_net_provider_ping_host_input_evidence_is_exact",
+        "test_arc_net_provider_ping_host_state",
+        "test_reference_graph_and_actual_c08_arc_net_provider_ping_host"
+      ],
+      "runtime_proof": "/root/C08ArcNetProviderPingHostProof"
+    },
+    "source_arc_net_provider_ping_host_state_input.direct": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_arc_net_provider_ping_host_state",
+      "godot_symbol": "source_arc_net_provider_ping_host_state_input.direct",
+      "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+      "java_method": "ArcNetProvider.pingHost(String,int,Cons<Host>,Cons<Exception>)",
+      "java_expr": "            var host = pingHostImpl(address, port);",
+      "rule": "Direct impl callee result: host or IOException error.",
+      "tests": [
+        "test_c08_arc_net_provider_ping_host_registration",
+        "test_all_c08_arc_net_provider_ping_host_input_evidence_is_exact",
+        "test_arc_net_provider_ping_host_state",
+        "test_reference_graph_and_actual_c08_arc_net_provider_ping_host"
+      ],
+      "runtime_proof": "/root/C08ArcNetProviderPingHostProof"
+    },
+    "source_arc_net_provider_ping_host_state_input.srv_records": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_arc_net_provider_ping_host_state",
+      "godot_symbol": "source_arc_net_provider_ping_host_state_input.srv_records",
+      "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+      "java_method": "ArcNetProvider.pingHost(String,int,Cons<Host>,Cons<Exception>)",
+      "java_expr": "                for(var record : ArcDns.getSrvRecords(\"_mindustry._tcp.\" + address)){",
+      "rule": "SRV records with target/port/result callee descriptors.",
+      "tests": [
+        "test_c08_arc_net_provider_ping_host_registration",
+        "test_all_c08_arc_net_provider_ping_host_input_evidence_is_exact",
+        "test_arc_net_provider_ping_host_state",
+        "test_reference_graph_and_actual_c08_arc_net_provider_ping_host"
+      ],
+      "runtime_proof": "/root/C08ArcNetProviderPingHostProof"
+    },
+    "source_arc_net_provider_ping_host_state_input.valid": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_arc_net_provider_ping_host_state",
+      "godot_symbol": "source_arc_net_provider_ping_host_state_input.valid",
+      "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+      "java_method": "ArcNetProvider.pingHost(String,int,Cons<Host>,Cons<Exception>)",
+      "java_expr": "            Core.app.post(() -> valid.get(host));",
+      "rule": "Valid callback token.",
+      "tests": [
+        "test_c08_arc_net_provider_ping_host_registration",
+        "test_all_c08_arc_net_provider_ping_host_input_evidence_is_exact",
+        "test_arc_net_provider_ping_host_state",
+        "test_reference_graph_and_actual_c08_arc_net_provider_ping_host"
+      ],
+      "runtime_proof": "/root/C08ArcNetProviderPingHostProof"
+    },
+    "source_arc_net_provider_ping_host_state_input.invalid": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_arc_net_provider_ping_host_state",
+      "godot_symbol": "source_arc_net_provider_ping_host_state_input.invalid",
+      "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+      "java_method": "ArcNetProvider.pingHost(String,int,Cons<Host>,Cons<Exception>)",
+      "java_expr": "            Core.app.post(() -> invalid.get(e));",
+      "rule": "Invalid callback token.",
+      "tests": [
+        "test_c08_arc_net_provider_ping_host_registration",
+        "test_all_c08_arc_net_provider_ping_host_input_evidence_is_exact",
+        "test_arc_net_provider_ping_host_state",
+        "test_reference_graph_and_actual_c08_arc_net_provider_ping_host"
+      ],
+      "runtime_proof": "/root/C08ArcNetProviderPingHostProof"
+    },
+    "source_arc_net_provider_ping_host_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_arc_net_provider_ping_host_state",
+      "godot_symbol": "source_arc_net_provider_ping_host_state_result.ops",
+      "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+      "java_method": "ArcNetProvider.pingHost(String,int,Cons<Host>,Cons<Exception>)",
+      "java_expr": "                        var host = pingHostImpl(record.target, record.port);",
+      "rule": "Impl attempts, SRV query and posts in Java order.",
+      "tests": [
+        "test_c08_arc_net_provider_ping_host_registration",
+        "test_all_c08_arc_net_provider_ping_host_input_evidence_is_exact",
+        "test_arc_net_provider_ping_host_state",
+        "test_reference_graph_and_actual_c08_arc_net_provider_ping_host"
+      ],
+      "runtime_proof": "/root/C08ArcNetProviderPingHostProof"
+    },
+    "source_arc_net_provider_ping_host_state_result.posted": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_arc_net_provider_ping_host_state",
+      "godot_symbol": "source_arc_net_provider_ping_host_state_result.posted",
+      "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+      "java_method": "ArcNetProvider.pingHost(String,int,Cons<Host>,Cons<Exception>)",
+      "java_expr": "            Core.app.post(() -> valid.get(host));",
+      "rule": "Which callback was posted: valid or invalid.",
+      "tests": [
+        "test_c08_arc_net_provider_ping_host_registration",
+        "test_all_c08_arc_net_provider_ping_host_input_evidence_is_exact",
+        "test_arc_net_provider_ping_host_state",
+        "test_reference_graph_and_actual_c08_arc_net_provider_ping_host"
+      ],
+      "runtime_proof": "/root/C08ArcNetProviderPingHostProof"
+    },
+    "source_arc_net_provider_ping_host_state_result.host": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_arc_net_provider_ping_host_state",
+      "godot_symbol": "source_arc_net_provider_ping_host_state_result.host",
+      "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+      "java_method": "ArcNetProvider.pingHost(String,int,Cons<Host>,Cons<Exception>)",
+      "java_expr": "            var host = pingHostImpl(address, port);",
+      "rule": "Posted host or null.",
+      "tests": [
+        "test_c08_arc_net_provider_ping_host_registration",
+        "test_all_c08_arc_net_provider_ping_host_input_evidence_is_exact",
+        "test_arc_net_provider_ping_host_state",
+        "test_reference_graph_and_actual_c08_arc_net_provider_ping_host"
+      ],
+      "runtime_proof": "/root/C08ArcNetProviderPingHostProof"
+    },
+    "source_arc_net_provider_ping_host_state_result.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_arc_net_provider_ping_host_state",
+      "godot_symbol": "source_arc_net_provider_ping_host_state_result.error",
+      "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+      "java_method": "ArcNetProvider.pingHost(String,int,Cons<Host>,Cons<Exception>)",
+      "java_expr": "            Core.app.post(() -> invalid.get(e));",
+      "rule": "Original IOException descriptor or null.",
+      "tests": [
+        "test_c08_arc_net_provider_ping_host_registration",
+        "test_all_c08_arc_net_provider_ping_host_input_evidence_is_exact",
+        "test_arc_net_provider_ping_host_state",
+        "test_reference_graph_and_actual_c08_arc_net_provider_ping_host"
+      ],
+      "runtime_proof": "/root/C08ArcNetProviderPingHostProof"
+    },
+    "source_arc_net_provider_ping_host_impl_state_input.address": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_arc_net_provider_ping_host_impl_state",
+      "godot_symbol": "source_arc_net_provider_ping_host_impl_state_input.address",
+      "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+      "java_method": "ArcNetProvider.pingHostImpl(String,int)",
+      "java_expr": "    private Host pingHostImpl(String address, int port) throws IOException{",
+      "rule": "Target address.",
+      "tests": [
+        "test_c08_arc_net_provider_ping_host_impl_registration",
+        "test_all_c08_arc_net_provider_ping_host_impl_input_evidence_is_exact",
+        "test_arc_net_provider_ping_host_impl_state",
+        "test_reference_graph_and_actual_c08_arc_net_provider_ping_host_impl"
+      ],
+      "runtime_proof": "/root/C08ArcNetProviderPingHostImplProof"
+    },
+    "source_arc_net_provider_ping_host_impl_state_input.port": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_arc_net_provider_ping_host_impl_state",
+      "godot_symbol": "source_arc_net_provider_ping_host_impl_state_input.port",
+      "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+      "java_method": "ArcNetProvider.pingHostImpl(String,int)",
+      "java_expr": "            host.port = port;",
+      "rule": "Destination port, overwritten onto the host.",
+      "tests": [
+        "test_c08_arc_net_provider_ping_host_impl_registration",
+        "test_all_c08_arc_net_provider_ping_host_impl_input_evidence_is_exact",
+        "test_arc_net_provider_ping_host_impl_state",
+        "test_reference_graph_and_actual_c08_arc_net_provider_ping_host_impl"
+      ],
+      "runtime_proof": "/root/C08ArcNetProviderPingHostImplProof"
+    },
+    "source_arc_net_provider_ping_host_impl_state_input.start_millis": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_arc_net_provider_ping_host_impl_state",
+      "godot_symbol": "source_arc_net_provider_ping_host_impl_state_input.start_millis",
+      "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+      "java_method": "ArcNetProvider.pingHostImpl(String,int)",
+      "java_expr": "            long time = Time.millis();",
+      "rule": "Start timestamp descriptor.",
+      "tests": [
+        "test_c08_arc_net_provider_ping_host_impl_registration",
+        "test_all_c08_arc_net_provider_ping_host_impl_input_evidence_is_exact",
+        "test_arc_net_provider_ping_host_impl_state",
+        "test_reference_graph_and_actual_c08_arc_net_provider_ping_host_impl"
+      ],
+      "runtime_proof": "/root/C08ArcNetProviderPingHostImplProof"
+    },
+    "source_arc_net_provider_ping_host_impl_state_input.end_millis": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_arc_net_provider_ping_host_impl_state",
+      "godot_symbol": "source_arc_net_provider_ping_host_impl_state_input.end_millis",
+      "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+      "java_method": "ArcNetProvider.pingHostImpl(String,int)",
+      "java_expr": "            Host host = NetworkIO.readServerData((int)Time.timeSinceMillis(time), packet.getAddress().getHostAddress(), buffer);",
+      "rule": "End timestamp descriptor for the ping delta.",
+      "tests": [
+        "test_c08_arc_net_provider_ping_host_impl_registration",
+        "test_all_c08_arc_net_provider_ping_host_impl_input_evidence_is_exact",
+        "test_arc_net_provider_ping_host_impl_state",
+        "test_reference_graph_and_actual_c08_arc_net_provider_ping_host_impl"
+      ],
+      "runtime_proof": "/root/C08ArcNetProviderPingHostImplProof"
+    },
+    "source_arc_net_provider_ping_host_impl_state_input.packet_data": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_arc_net_provider_ping_host_impl_state",
+      "godot_symbol": "source_arc_net_provider_ping_host_impl_state_input.packet_data",
+      "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+      "java_method": "ArcNetProvider.pingHostImpl(String,int)",
+      "java_expr": "            ByteBuffer buffer = ByteBuffer.wrap(packet.getData());",
+      "rule": "Received packet data descriptor.",
+      "tests": [
+        "test_c08_arc_net_provider_ping_host_impl_registration",
+        "test_all_c08_arc_net_provider_ping_host_impl_input_evidence_is_exact",
+        "test_arc_net_provider_ping_host_impl_state",
+        "test_reference_graph_and_actual_c08_arc_net_provider_ping_host_impl"
+      ],
+      "runtime_proof": "/root/C08ArcNetProviderPingHostImplProof"
+    },
+    "source_arc_net_provider_ping_host_impl_state_input.packet_address": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_arc_net_provider_ping_host_impl_state",
+      "godot_symbol": "source_arc_net_provider_ping_host_impl_state_input.packet_address",
+      "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+      "java_method": "ArcNetProvider.pingHostImpl(String,int)",
+      "java_expr": "            Host host = NetworkIO.readServerData((int)Time.timeSinceMillis(time), packet.getAddress().getHostAddress(), buffer);",
+      "rule": "Packet source host address.",
+      "tests": [
+        "test_c08_arc_net_provider_ping_host_impl_registration",
+        "test_all_c08_arc_net_provider_ping_host_impl_input_evidence_is_exact",
+        "test_arc_net_provider_ping_host_impl_state",
+        "test_reference_graph_and_actual_c08_arc_net_provider_ping_host_impl"
+      ],
+      "runtime_proof": "/root/C08ArcNetProviderPingHostImplProof"
+    },
+    "source_arc_net_provider_ping_host_impl_state_input.read_result": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_arc_net_provider_ping_host_impl_state",
+      "godot_symbol": "source_arc_net_provider_ping_host_impl_state_input.read_result",
+      "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+      "java_method": "ArcNetProvider.pingHostImpl(String,int)",
+      "java_expr": "            Host host = NetworkIO.readServerData((int)Time.timeSinceMillis(time), packet.getAddress().getHostAddress(), buffer);",
+      "rule": "readServerData callee result: host or error.",
+      "tests": [
+        "test_c08_arc_net_provider_ping_host_impl_registration",
+        "test_all_c08_arc_net_provider_ping_host_impl_input_evidence_is_exact",
+        "test_arc_net_provider_ping_host_impl_state",
+        "test_reference_graph_and_actual_c08_arc_net_provider_ping_host_impl"
+      ],
+      "runtime_proof": "/root/C08ArcNetProviderPingHostImplProof"
+    },
+    "source_arc_net_provider_ping_host_impl_state_input.throw_at": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_arc_net_provider_ping_host_impl_state",
+      "godot_symbol": "source_arc_net_provider_ping_host_impl_state_input.throw_at",
+      "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+      "java_method": "ArcNetProvider.pingHostImpl(String,int)",
+      "java_expr": "            socket.receive(packet);",
+      "rule": "Leg that throws IOException: send, receive, read or empty.",
+      "tests": [
+        "test_c08_arc_net_provider_ping_host_impl_registration",
+        "test_all_c08_arc_net_provider_ping_host_impl_input_evidence_is_exact",
+        "test_arc_net_provider_ping_host_impl_state",
+        "test_reference_graph_and_actual_c08_arc_net_provider_ping_host_impl"
+      ],
+      "runtime_proof": "/root/C08ArcNetProviderPingHostImplProof"
+    },
+    "source_arc_net_provider_ping_host_impl_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_arc_net_provider_ping_host_impl_state",
+      "godot_symbol": "source_arc_net_provider_ping_host_impl_state_result.ops",
+      "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+      "java_method": "ArcNetProvider.pingHostImpl(String,int)",
+      "java_expr": "            socket.send(new DatagramPacket(new byte[]{-2, 1}, 2, InetAddress.getByName(address), port));",
+      "rule": "Socket ops in Java order.",
+      "tests": [
+        "test_c08_arc_net_provider_ping_host_impl_registration",
+        "test_all_c08_arc_net_provider_ping_host_impl_input_evidence_is_exact",
+        "test_arc_net_provider_ping_host_impl_state",
+        "test_reference_graph_and_actual_c08_arc_net_provider_ping_host_impl"
+      ],
+      "runtime_proof": "/root/C08ArcNetProviderPingHostImplProof"
+    },
+    "source_arc_net_provider_ping_host_impl_state_result.host": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_arc_net_provider_ping_host_impl_state",
+      "godot_symbol": "source_arc_net_provider_ping_host_impl_state_result.host",
+      "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+      "java_method": "ArcNetProvider.pingHostImpl(String,int)",
+      "java_expr": "            return host;",
+      "rule": "Host with overwritten port, or null on error.",
+      "tests": [
+        "test_c08_arc_net_provider_ping_host_impl_registration",
+        "test_all_c08_arc_net_provider_ping_host_impl_input_evidence_is_exact",
+        "test_arc_net_provider_ping_host_impl_state",
+        "test_reference_graph_and_actual_c08_arc_net_provider_ping_host_impl"
+      ],
+      "runtime_proof": "/root/C08ArcNetProviderPingHostImplProof"
+    },
+    "source_arc_net_provider_ping_host_impl_state_result.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_arc_net_provider_ping_host_impl_state",
+      "godot_symbol": "source_arc_net_provider_ping_host_impl_state_result.error",
+      "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+      "java_method": "ArcNetProvider.pingHostImpl(String,int)",
+      "java_expr": "    private Host pingHostImpl(String address, int port) throws IOException{",
+      "rule": "Propagated IOException descriptor or null.",
+      "tests": [
+        "test_c08_arc_net_provider_ping_host_impl_registration",
+        "test_all_c08_arc_net_provider_ping_host_impl_input_evidence_is_exact",
+        "test_arc_net_provider_ping_host_impl_state",
+        "test_reference_graph_and_actual_c08_arc_net_provider_ping_host_impl"
+      ],
+      "runtime_proof": "/root/C08ArcNetProviderPingHostImplProof"
+    },
+    "source_arc_net_provider_ping_host_impl_state_result.socket_closed": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_arc_net_provider_ping_host_impl_state",
+      "godot_symbol": "source_arc_net_provider_ping_host_impl_state_result.socket_closed",
+      "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+      "java_method": "ArcNetProvider.pingHostImpl(String,int)",
+      "java_expr": "        try(DatagramSocket socket = new DatagramSocket()){",
+      "rule": "Try-with-resources closes the socket on every leg.",
+      "tests": [
+        "test_c08_arc_net_provider_ping_host_impl_registration",
+        "test_all_c08_arc_net_provider_ping_host_impl_input_evidence_is_exact",
+        "test_arc_net_provider_ping_host_impl_state",
+        "test_reference_graph_and_actual_c08_arc_net_provider_ping_host_impl"
+      ],
+      "runtime_proof": "/root/C08ArcNetProviderPingHostImplProof"
+    },
+    "source_arc_net_provider_ping_host_impl_state_result.ping_millis": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_arc_net_provider_ping_host_impl_state",
+      "godot_symbol": "source_arc_net_provider_ping_host_impl_state_result.ping_millis",
+      "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+      "java_method": "ArcNetProvider.pingHostImpl(String,int)",
+      "java_expr": "            Host host = NetworkIO.readServerData((int)Time.timeSinceMillis(time), packet.getAddress().getHostAddress(), buffer);",
+      "rule": "Elapsed millis passed to readServerData.",
+      "tests": [
+        "test_c08_arc_net_provider_ping_host_impl_registration",
+        "test_all_c08_arc_net_provider_ping_host_impl_input_evidence_is_exact",
+        "test_arc_net_provider_ping_host_impl_state",
+        "test_reference_graph_and_actual_c08_arc_net_provider_ping_host_impl"
+      ],
+      "runtime_proof": "/root/C08ArcNetProviderPingHostImplProof"
     }
   },
   "version": 1

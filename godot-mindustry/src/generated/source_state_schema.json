@@ -409875,6 +409875,282 @@
       },
       "runtime_proof": "/root/C08NetHandleServerReceivedProof",
       "rule": "Source-backed Net.handleServerReceived(NetConnection,Packet) state."
+    },
+    "source_arc_net_provider_ping_host_state_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_arc_net_provider_ping_host_state",
+      "source_slice": "N2899",
+      "keys": {
+        "address": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+          "java_expr": "    public void pingHost(String address, int port, Cons<Host> valid, Cons<Exception> invalid){",
+          "rule": "Target address.",
+          "used_by": [
+            "SourceNetState.source_arc_net_provider_ping_host_state"
+          ]
+        },
+        "port": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+          "java_expr": "            if(port == Vars.port){",
+          "rule": "Target port; SRV fallback gate compares it to Vars.port.",
+          "used_by": [
+            "SourceNetState.source_arc_net_provider_ping_host_state"
+          ]
+        },
+        "vars_port": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+          "java_expr": "            if(port == Vars.port){",
+          "rule": "Vars.port default (6567) supplied by frame.",
+          "used_by": [
+            "SourceNetState.source_arc_net_provider_ping_host_state"
+          ]
+        },
+        "direct": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+          "java_expr": "            var host = pingHostImpl(address, port);",
+          "rule": "Direct impl callee result: host or IOException error.",
+          "used_by": [
+            "SourceNetState.source_arc_net_provider_ping_host_state"
+          ]
+        },
+        "srv_records": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+          "java_expr": "                for(var record : ArcDns.getSrvRecords(\"_mindustry._tcp.\" + address)){",
+          "rule": "SRV records with target/port/result callee descriptors.",
+          "used_by": [
+            "SourceNetState.source_arc_net_provider_ping_host_state"
+          ]
+        },
+        "valid": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+          "java_expr": "            Core.app.post(() -> valid.get(host));",
+          "rule": "Valid callback token.",
+          "used_by": [
+            "SourceNetState.source_arc_net_provider_ping_host_state"
+          ]
+        },
+        "invalid": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+          "java_expr": "            Core.app.post(() -> invalid.get(e));",
+          "rule": "Invalid callback token.",
+          "used_by": [
+            "SourceNetState.source_arc_net_provider_ping_host_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ArcNetProviderPingHostProof",
+      "rule": "Source-backed ArcNetProvider.pingHost(String,int,Cons<Host>,Cons<Exception>) state."
+    },
+    "source_arc_net_provider_ping_host_state_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_arc_net_provider_ping_host_state",
+      "source_slice": "N2899",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+          "java_expr": "                        var host = pingHostImpl(record.target, record.port);",
+          "rule": "Impl attempts, SRV query and posts in Java order.",
+          "used_by": [
+            "SourceNetState.source_arc_net_provider_ping_host_state"
+          ]
+        },
+        "posted": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+          "java_expr": "            Core.app.post(() -> valid.get(host));",
+          "rule": "Which callback was posted: valid or invalid.",
+          "used_by": [
+            "SourceNetState.source_arc_net_provider_ping_host_state"
+          ]
+        },
+        "host": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+          "java_expr": "            var host = pingHostImpl(address, port);",
+          "rule": "Posted host or null.",
+          "used_by": [
+            "SourceNetState.source_arc_net_provider_ping_host_state"
+          ]
+        },
+        "error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+          "java_expr": "            Core.app.post(() -> invalid.get(e));",
+          "rule": "Original IOException descriptor or null.",
+          "used_by": [
+            "SourceNetState.source_arc_net_provider_ping_host_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ArcNetProviderPingHostProof",
+      "rule": "Source-backed ArcNetProvider.pingHost(String,int,Cons<Host>,Cons<Exception>) state."
+    },
+    "source_arc_net_provider_ping_host_impl_state_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_arc_net_provider_ping_host_impl_state",
+      "source_slice": "N2899",
+      "keys": {
+        "address": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+          "java_expr": "    private Host pingHostImpl(String address, int port) throws IOException{",
+          "rule": "Target address.",
+          "used_by": [
+            "SourceNetState.source_arc_net_provider_ping_host_impl_state"
+          ]
+        },
+        "port": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+          "java_expr": "            host.port = port;",
+          "rule": "Destination port, overwritten onto the host.",
+          "used_by": [
+            "SourceNetState.source_arc_net_provider_ping_host_impl_state"
+          ]
+        },
+        "start_millis": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+          "java_expr": "            long time = Time.millis();",
+          "rule": "Start timestamp descriptor.",
+          "used_by": [
+            "SourceNetState.source_arc_net_provider_ping_host_impl_state"
+          ]
+        },
+        "end_millis": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+          "java_expr": "            Host host = NetworkIO.readServerData((int)Time.timeSinceMillis(time), packet.getAddress().getHostAddress(), buffer);",
+          "rule": "End timestamp descriptor for the ping delta.",
+          "used_by": [
+            "SourceNetState.source_arc_net_provider_ping_host_impl_state"
+          ]
+        },
+        "packet_data": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+          "java_expr": "            ByteBuffer buffer = ByteBuffer.wrap(packet.getData());",
+          "rule": "Received packet data descriptor.",
+          "used_by": [
+            "SourceNetState.source_arc_net_provider_ping_host_impl_state"
+          ]
+        },
+        "packet_address": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+          "java_expr": "            Host host = NetworkIO.readServerData((int)Time.timeSinceMillis(time), packet.getAddress().getHostAddress(), buffer);",
+          "rule": "Packet source host address.",
+          "used_by": [
+            "SourceNetState.source_arc_net_provider_ping_host_impl_state"
+          ]
+        },
+        "read_result": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+          "java_expr": "            Host host = NetworkIO.readServerData((int)Time.timeSinceMillis(time), packet.getAddress().getHostAddress(), buffer);",
+          "rule": "readServerData callee result: host or error.",
+          "used_by": [
+            "SourceNetState.source_arc_net_provider_ping_host_impl_state"
+          ]
+        },
+        "throw_at": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+          "java_expr": "            socket.receive(packet);",
+          "rule": "Leg that throws IOException: send, receive, read or empty.",
+          "used_by": [
+            "SourceNetState.source_arc_net_provider_ping_host_impl_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ArcNetProviderPingHostImplProof",
+      "rule": "Source-backed ArcNetProvider.pingHostImpl(String,int) state."
+    },
+    "source_arc_net_provider_ping_host_impl_state_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_arc_net_provider_ping_host_impl_state",
+      "source_slice": "N2899",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+          "java_expr": "            socket.send(new DatagramPacket(new byte[]{-2, 1}, 2, InetAddress.getByName(address), port));",
+          "rule": "Socket ops in Java order.",
+          "used_by": [
+            "SourceNetState.source_arc_net_provider_ping_host_impl_state"
+          ]
+        },
+        "host": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+          "java_expr": "            return host;",
+          "rule": "Host with overwritten port, or null on error.",
+          "used_by": [
+            "SourceNetState.source_arc_net_provider_ping_host_impl_state"
+          ]
+        },
+        "error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+          "java_expr": "    private Host pingHostImpl(String address, int port) throws IOException{",
+          "rule": "Propagated IOException descriptor or null.",
+          "used_by": [
+            "SourceNetState.source_arc_net_provider_ping_host_impl_state"
+          ]
+        },
+        "socket_closed": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+          "java_expr": "        try(DatagramSocket socket = new DatagramSocket()){",
+          "rule": "Try-with-resources closes the socket on every leg.",
+          "used_by": [
+            "SourceNetState.source_arc_net_provider_ping_host_impl_state"
+          ]
+        },
+        "ping_millis": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+          "java_expr": "            Host host = NetworkIO.readServerData((int)Time.timeSinceMillis(time), packet.getAddress().getHostAddress(), buffer);",
+          "rule": "Elapsed millis passed to readServerData.",
+          "used_by": [
+            "SourceNetState.source_arc_net_provider_ping_host_impl_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ArcNetProviderPingHostImplProof",
+      "rule": "Source-backed ArcNetProvider.pingHostImpl(String,int) state."
     }
   },
   "version": 1

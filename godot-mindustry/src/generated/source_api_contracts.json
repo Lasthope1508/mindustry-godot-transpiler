@@ -164146,6 +164146,128 @@
       ],
       "runtime_proof": "/root/C08NetHandleServerReceivedProof",
       "rule": "Source-backed Net.handleServerReceived(NetConnection,Packet) state."
+    },
+    "SourceNetState.source_arc_net_provider_ping_host_state": {
+      "status": "active",
+      "source_slice": "N2899",
+      "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+      "source_method": "ArcNetProvider.pingHost(String,int,Cons<Host>,Cons<Exception>)",
+      "params": [
+        {
+          "name": "address",
+          "type": "String",
+          "schema": "source_arc_net_provider_ping_host_state_input.address"
+        },
+        {
+          "name": "port",
+          "type": "int",
+          "schema": "source_arc_net_provider_ping_host_state_input.port"
+        },
+        {
+          "name": "vars_port",
+          "type": "int",
+          "schema": "source_arc_net_provider_ping_host_state_input.vars_port"
+        },
+        {
+          "name": "direct",
+          "type": "Dictionary",
+          "schema": "source_arc_net_provider_ping_host_state_input.direct"
+        },
+        {
+          "name": "srv_records",
+          "type": "Array",
+          "schema": "source_arc_net_provider_ping_host_state_input.srv_records"
+        },
+        {
+          "name": "valid",
+          "type": "Variant",
+          "schema": "source_arc_net_provider_ping_host_state_input.valid"
+        },
+        {
+          "name": "invalid",
+          "type": "Variant",
+          "schema": "source_arc_net_provider_ping_host_state_input.invalid"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "posted",
+        "host",
+        "error"
+      ],
+      "tests": [
+        "test_c08_arc_net_provider_ping_host_registration",
+        "test_all_c08_arc_net_provider_ping_host_input_evidence_is_exact",
+        "test_arc_net_provider_ping_host_state",
+        "test_reference_graph_and_actual_c08_arc_net_provider_ping_host"
+      ],
+      "runtime_proof": "/root/C08ArcNetProviderPingHostProof",
+      "rule": "Source-backed ArcNetProvider.pingHost(String,int,Cons<Host>,Cons<Exception>) state."
+    },
+    "SourceNetState.source_arc_net_provider_ping_host_impl_state": {
+      "status": "active",
+      "source_slice": "N2899",
+      "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+      "source_method": "ArcNetProvider.pingHostImpl(String,int)",
+      "params": [
+        {
+          "name": "address",
+          "type": "String",
+          "schema": "source_arc_net_provider_ping_host_impl_state_input.address"
+        },
+        {
+          "name": "port",
+          "type": "int",
+          "schema": "source_arc_net_provider_ping_host_impl_state_input.port"
+        },
+        {
+          "name": "start_millis",
+          "type": "int",
+          "schema": "source_arc_net_provider_ping_host_impl_state_input.start_millis"
+        },
+        {
+          "name": "end_millis",
+          "type": "int",
+          "schema": "source_arc_net_provider_ping_host_impl_state_input.end_millis"
+        },
+        {
+          "name": "packet_data",
+          "type": "Array",
+          "schema": "source_arc_net_provider_ping_host_impl_state_input.packet_data"
+        },
+        {
+          "name": "packet_address",
+          "type": "String",
+          "schema": "source_arc_net_provider_ping_host_impl_state_input.packet_address"
+        },
+        {
+          "name": "read_result",
+          "type": "Dictionary",
+          "schema": "source_arc_net_provider_ping_host_impl_state_input.read_result"
+        },
+        {
+          "name": "throw_at",
+          "type": "String",
+          "schema": "source_arc_net_provider_ping_host_impl_state_input.throw_at"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "host",
+        "error",
+        "socket_closed",
+        "ping_millis"
+      ],
+      "tests": [
+        "test_c08_arc_net_provider_ping_host_impl_registration",
+        "test_all_c08_arc_net_provider_ping_host_impl_input_evidence_is_exact",
+        "test_arc_net_provider_ping_host_impl_state",
+        "test_reference_graph_and_actual_c08_arc_net_provider_ping_host_impl"
+      ],
+      "runtime_proof": "/root/C08ArcNetProviderPingHostImplProof",
+      "rule": "Source-backed ArcNetProvider.pingHostImpl(String,int) state."
     }
   },
   "policy": {

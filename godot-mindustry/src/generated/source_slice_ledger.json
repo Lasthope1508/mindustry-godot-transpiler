@@ -167492,6 +167492,78 @@
         "Net.handleServerReceived(NetConnection,Packet) Windows Godot proof -- debt in GOAL.md section 5: the N2898 proof runs headless on Linux here and waits for a Windows Godot run.",
         "Event descriptor frame: ValidateException swallowed direct or wrapped; packet error descriptor models the dispatch throw; handled runs before the throw."
       ]
+    },
+    "N2899": {
+      "status": "done",
+      "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+      "java_class": "mindustry.net.ArcNetProvider",
+      "java_method": "ArcNetProvider.pingHost(String,int,Cons<Host>,Cons<Exception>); ArcNetProvider.pingHostImpl(String,int)",
+      "godot_owner": "SourceNetState.source_arc_net_provider_ping_host_state; SourceNetState.source_arc_net_provider_ping_host_impl_state",
+      "exact_exprs": [
+        "    public void pingHost(String address, int port, Cons<Host> valid, Cons<Exception> invalid){",
+        "            var host = pingHostImpl(address, port);",
+        "            Core.app.post(() -> valid.get(host));",
+        "            if(port == Vars.port){",
+        "                for(var record : ArcDns.getSrvRecords(\"_mindustry._tcp.\" + address)){",
+        "                        var host = pingHostImpl(record.target, record.port);",
+        "            Core.app.post(() -> invalid.get(e));",
+        "    private Host pingHostImpl(String address, int port) throws IOException{",
+        "        try(DatagramSocket socket = new DatagramSocket()){",
+        "            long time = Time.millis();",
+        "            socket.send(new DatagramPacket(new byte[]{-2, 1}, 2, InetAddress.getByName(address), port));",
+        "            socket.setSoTimeout(2000);",
+        "            DatagramPacket packet = packetSupplier.get();",
+        "            socket.receive(packet);",
+        "            ByteBuffer buffer = ByteBuffer.wrap(packet.getData());",
+        "            Host host = NetworkIO.readServerData((int)Time.timeSinceMillis(time), packet.getAddress().getHostAddress(), buffer);",
+        "            host.port = port;",
+        "            return host;"
+      ],
+      "source_symbols": [
+        "source_arc_net_provider_ping_host_state_input.address",
+        "source_arc_net_provider_ping_host_state_input.port",
+        "source_arc_net_provider_ping_host_state_input.vars_port",
+        "source_arc_net_provider_ping_host_state_input.direct",
+        "source_arc_net_provider_ping_host_state_input.srv_records",
+        "source_arc_net_provider_ping_host_state_input.valid",
+        "source_arc_net_provider_ping_host_state_input.invalid",
+        "source_arc_net_provider_ping_host_state_result.ops",
+        "source_arc_net_provider_ping_host_state_result.posted",
+        "source_arc_net_provider_ping_host_state_result.host",
+        "source_arc_net_provider_ping_host_state_result.error",
+        "source_arc_net_provider_ping_host_impl_state_input.address",
+        "source_arc_net_provider_ping_host_impl_state_input.port",
+        "source_arc_net_provider_ping_host_impl_state_input.start_millis",
+        "source_arc_net_provider_ping_host_impl_state_input.end_millis",
+        "source_arc_net_provider_ping_host_impl_state_input.packet_data",
+        "source_arc_net_provider_ping_host_impl_state_input.packet_address",
+        "source_arc_net_provider_ping_host_impl_state_input.read_result",
+        "source_arc_net_provider_ping_host_impl_state_input.throw_at",
+        "source_arc_net_provider_ping_host_impl_state_result.ops",
+        "source_arc_net_provider_ping_host_impl_state_result.host",
+        "source_arc_net_provider_ping_host_impl_state_result.error",
+        "source_arc_net_provider_ping_host_impl_state_result.socket_closed",
+        "source_arc_net_provider_ping_host_impl_state_result.ping_millis"
+      ],
+      "tests": [
+        "test_c08_arc_net_provider_ping_host_registration",
+        "test_all_c08_arc_net_provider_ping_host_input_evidence_is_exact",
+        "test_arc_net_provider_ping_host_state",
+        "test_reference_graph_and_actual_c08_arc_net_provider_ping_host",
+        "test_c08_arc_net_provider_ping_host_impl_registration",
+        "test_all_c08_arc_net_provider_ping_host_impl_input_evidence_is_exact",
+        "test_arc_net_provider_ping_host_impl_state",
+        "test_reference_graph_and_actual_c08_arc_net_provider_ping_host_impl"
+      ],
+      "runtime_proof": "/root/C08ArcNetProviderPingHostProof; /root/C08ArcNetProviderPingHostImplProof",
+      "deferred_exprs": [
+        "ArcNetProvider.pingHost(String,int,Cons<Host>,Cons<Exception>) Windows Godot proof -- debt in GOAL.md section 5: the N2899 proof runs headless on Linux here and waits for a Windows Godot run.",
+        "Descriptor frame: SRV fallback only when port == Vars.port; pingHostImpl and ArcDns.getSrvRecords are callee-result descriptors, bodies not ported here; second Core.app.post valid line inside the SRV loop is the same literal claimed once in exact_exprs.",
+        "FREE-check at HEAD ade7eae9: java_method exact/prefix 0-hit (Net.pingHost N2887 is a different class), body literals checked in exact_exprs (owned generic catch/return lines not re-claimed), registry stem and GD symbol 0-hit, planned files absent, N2899 free, ledger 2362 / registry 23744 before slice. Canonical-only (net/ source, no /type/), mirror contracts untouched at 127.",
+        "ArcNetProvider.pingHostImpl(String,int) Windows Godot proof -- debt in GOAL.md section 5: the N2899 proof runs headless on Linux here and waits for a Windows Godot run.",
+        "Descriptor frame: NetworkIO.readServerData is a callee-result descriptor, its body is not ported here and remains in the net pool; host.port is overwritten with the destination port, not the source port.",
+        "FREE-check at HEAD ade7eae9: java_method exact/prefix 0-hit, body literals checked in exact_exprs (owned generic lines not re-claimed), registry stem and GD symbol 0-hit, planned files absent, N2899 free, ledger 2362 / registry 23744 before slice. Canonical-only (net/ source, no /type/), mirror contracts untouched at 127."
+      ]
     }
   },
   "version": 1

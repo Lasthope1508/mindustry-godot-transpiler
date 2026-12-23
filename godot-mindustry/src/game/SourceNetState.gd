@@ -3153,6 +3153,53 @@ static func source_arc_net_provider_send_client_state(object: Variant, reliable:
 		return {"ops": ops, "error": null, "shown_error": true}
 	return {"ops": ops, "error": send_error, "shown_error": false}
 
+# ArcNetProvider.pingHost(String,int,Cons,Cons)
+# (N2899, ArcNetProvider.java:257-275): direct
+# impl result posts valid; on IOException the SRV
+# fallback runs only at the default port, each
+# record tried in order with failures swallowed,
+# first success posts valid and returns; otherwise
+# invalid receives the original exception.
+static func source_arc_net_provider_ping_host_state(address: String, port: int, vars_port: int, direct: Dictionary, srv_records: Array, valid: Variant, invalid: Variant) -> Dictionary:
+	var ops: Array = [["ping_host_impl", address, port]]
+	if direct.has("host"):
+		ops.append(["post_valid", valid, direct["host"]])
+		return {"ops": ops, "posted": "valid", "host": direct["host"], "error": null}
+	var original_error: Variant = direct.get("error")
+	if port == vars_port:
+		ops.append(["srv_records", "_mindustry._tcp." + address])
+		for record in srv_records:
+			ops.append(["ping_host_impl", record["target"], record["port"]])
+			var result: Dictionary = record["result"]
+			if result.has("host"):
+				ops.append(["post_valid", valid, result["host"]])
+				return {"ops": ops, "posted": "valid", "host": result["host"], "error": null}
+	ops.append(["post_invalid", invalid, original_error])
+	return {"ops": ops, "posted": "invalid", "host": null, "error": original_error}
+
+# ArcNetProvider.pingHostImpl(String,int) (N2899,
+# ArcNetProvider.java:277-292): two-byte datagram,
+# 2000ms timeout set after send, supplier packet,
+# server-data callee result with the destination
+# port overwritten onto the host; the socket closes
+# on every leg (try-with-resources).
+static func source_arc_net_provider_ping_host_impl_state(address: String, port: int, start_millis: int, end_millis: int, packet_data: Array, packet_address: String, read_result: Dictionary, throw_at: String) -> Dictionary:
+	var ping_millis: int = end_millis - start_millis
+	var ops: Array = [["time_millis", start_millis], ["socket_send", [-2, 1], 2, address, port]]
+	if throw_at == "send":
+		return {"ops": ops, "host": null, "error": "send", "socket_closed": true, "ping_millis": ping_millis}
+	ops.append(["set_so_timeout", 2000])
+	ops.append(["packet_supplier_get"])
+	ops.append(["socket_receive"])
+	if throw_at == "receive":
+		return {"ops": ops, "host": null, "error": "receive", "socket_closed": true, "ping_millis": ping_millis}
+	ops.append(["read_server_data", ping_millis, packet_address, packet_data])
+	if throw_at == "read":
+		return {"ops": ops, "host": null, "error": read_result.get("error"), "socket_closed": true, "ping_millis": ping_millis}
+	var host: Dictionary = (read_result["host"] as Dictionary).duplicate()
+	host["port"] = port
+	return {"ops": ops, "host": host, "error": null, "socket_closed": true, "ping_millis": ping_millis}
+
 # ArcNetProvider.dispose() (N2893,
 # ArcNetProvider.java:317-325): client leg first,
 # server leg second, then the client itself; an
