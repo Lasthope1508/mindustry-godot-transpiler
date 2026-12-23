@@ -164268,6 +164268,115 @@
       ],
       "runtime_proof": "/root/C08ArcNetProviderPingHostImplProof",
       "rule": "Source-backed ArcNetProvider.pingHostImpl(String,int) state."
+    },
+    "SourceNetState.source_arc_net_provider_arc_connection_send_stream_state": {
+      "status": "active",
+      "source_slice": "N2900",
+      "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+      "source_method": "ArcNetProvider.ArcConnection.sendStream(Streamable)",
+      "params": [
+        {
+          "name": "stream",
+          "type": "Variant",
+          "schema": "source_arc_net_provider_arc_connection_send_stream_state_input.stream"
+        },
+        {
+          "name": "available",
+          "type": "int",
+          "schema": "source_arc_net_provider_arc_connection_send_stream_state_input.available"
+        },
+        {
+          "name": "packet_id",
+          "type": "int",
+          "schema": "source_arc_net_provider_arc_connection_send_stream_state_input.packet_id"
+        },
+        {
+          "name": "begin_id",
+          "type": "int",
+          "schema": "source_arc_net_provider_arc_connection_send_stream_state_input.begin_id"
+        },
+        {
+          "name": "chunks",
+          "type": "Array",
+          "schema": "source_arc_net_provider_arc_connection_send_stream_state_input.chunks"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "listener_chunk_size",
+        "begin_total",
+        "begin_type",
+        "stream_id",
+        "chunk_count"
+      ],
+      "tests": [
+        "test_c08_arc_net_provider_arc_connection_send_stream_registration",
+        "test_all_c08_arc_net_provider_arc_connection_send_stream_input_evidence_is_exact",
+        "test_arc_net_provider_arc_connection_send_stream_state",
+        "test_reference_graph_and_actual_c08_arc_net_provider_arc_connection_send_stream"
+      ],
+      "runtime_proof": "/root/C08ArcNetProviderArcConnectionSendStreamProof",
+      "rule": "Source-backed ArcNetProvider.ArcConnection.sendStream(Streamable) state."
+    },
+    "SourceNetState.source_arc_net_provider_arc_connection_send_state": {
+      "status": "active",
+      "source_slice": "N2900",
+      "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+      "source_method": "ArcNetProvider.ArcConnection.send(Object,boolean)",
+      "params": [
+        {
+          "name": "object",
+          "type": "Variant",
+          "schema": "source_arc_net_provider_arc_connection_send_state_input.object"
+        },
+        {
+          "name": "reliable",
+          "type": "bool",
+          "schema": "source_arc_net_provider_arc_connection_send_state_input.reliable"
+        },
+        {
+          "name": "connected",
+          "type": "bool",
+          "schema": "source_arc_net_provider_arc_connection_send_state_input.connected"
+        },
+        {
+          "name": "send_error",
+          "type": "String",
+          "schema": "source_arc_net_provider_arc_connection_send_state_input.send_error"
+        },
+        {
+          "name": "arbitrary_data",
+          "type": "Variant",
+          "schema": "source_arc_net_provider_arc_connection_send_state_input.arbitrary_data"
+        },
+        {
+          "name": "arbitrary_is_arc_connection",
+          "type": "bool",
+          "schema": "source_arc_net_provider_arc_connection_send_state_input.arbitrary_is_arc_connection"
+        },
+        {
+          "name": "connections",
+          "type": "Array",
+          "schema": "source_arc_net_provider_arc_connection_send_state_input.connections"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "sent",
+        "closed",
+        "remaining_connections",
+        "error"
+      ],
+      "tests": [
+        "test_c08_arc_net_provider_arc_connection_send_registration",
+        "test_all_c08_arc_net_provider_arc_connection_send_input_evidence_is_exact",
+        "test_arc_net_provider_arc_connection_send_state",
+        "test_reference_graph_and_actual_c08_arc_net_provider_arc_connection_send"
+      ],
+      "runtime_proof": "/root/C08ArcNetProviderArcConnectionSendProof",
+      "rule": "Source-backed ArcNetProvider.ArcConnection.send(Object,boolean) state."
     }
   },
   "policy": {

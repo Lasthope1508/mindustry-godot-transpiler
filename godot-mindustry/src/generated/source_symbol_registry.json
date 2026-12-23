@@ -372937,6 +372937,374 @@
         "test_reference_graph_and_actual_c08_arc_net_provider_ping_host_impl"
       ],
       "runtime_proof": "/root/C08ArcNetProviderPingHostImplProof"
+    },
+    "source_arc_net_provider_arc_connection_send_stream_state_input.stream": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_arc_net_provider_arc_connection_send_stream_state",
+      "godot_symbol": "source_arc_net_provider_arc_connection_send_stream_state_input.stream",
+      "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+      "java_method": "ArcNetProvider.ArcConnection.sendStream(Streamable)",
+      "java_expr": "        public void sendStream(Streamable stream){",
+      "rule": "Streamable descriptor.",
+      "tests": [
+        "test_c08_arc_net_provider_arc_connection_send_stream_registration",
+        "test_all_c08_arc_net_provider_arc_connection_send_stream_input_evidence_is_exact",
+        "test_arc_net_provider_arc_connection_send_stream_state",
+        "test_reference_graph_and_actual_c08_arc_net_provider_arc_connection_send_stream"
+      ],
+      "runtime_proof": "/root/C08ArcNetProviderArcConnectionSendStreamProof"
+    },
+    "source_arc_net_provider_arc_connection_send_stream_state_input.available": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_arc_net_provider_arc_connection_send_stream_state",
+      "godot_symbol": "source_arc_net_provider_arc_connection_send_stream_state_input.available",
+      "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+      "java_method": "ArcNetProvider.ArcConnection.sendStream(Streamable)",
+      "java_expr": "                    begin.total = stream.stream.available();",
+      "rule": "stream.available() result for begin.total.",
+      "tests": [
+        "test_c08_arc_net_provider_arc_connection_send_stream_registration",
+        "test_all_c08_arc_net_provider_arc_connection_send_stream_input_evidence_is_exact",
+        "test_arc_net_provider_arc_connection_send_stream_state",
+        "test_reference_graph_and_actual_c08_arc_net_provider_arc_connection_send_stream"
+      ],
+      "runtime_proof": "/root/C08ArcNetProviderArcConnectionSendStreamProof"
+    },
+    "source_arc_net_provider_arc_connection_send_stream_state_input.packet_id": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_arc_net_provider_arc_connection_send_stream_state",
+      "godot_symbol": "source_arc_net_provider_arc_connection_send_stream_state_input.packet_id",
+      "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+      "java_method": "ArcNetProvider.ArcConnection.sendStream(Streamable)",
+      "java_expr": "                    begin.type = Net.getPacketId(stream);",
+      "rule": "Net.getPacketId(stream) result for begin.type.",
+      "tests": [
+        "test_c08_arc_net_provider_arc_connection_send_stream_registration",
+        "test_all_c08_arc_net_provider_arc_connection_send_stream_input_evidence_is_exact",
+        "test_arc_net_provider_arc_connection_send_stream_state",
+        "test_reference_graph_and_actual_c08_arc_net_provider_arc_connection_send_stream"
+      ],
+      "runtime_proof": "/root/C08ArcNetProviderArcConnectionSendStreamProof"
+    },
+    "source_arc_net_provider_arc_connection_send_stream_state_input.begin_id": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_arc_net_provider_arc_connection_send_stream_state",
+      "godot_symbol": "source_arc_net_provider_arc_connection_send_stream_state_input.begin_id",
+      "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+      "java_method": "ArcNetProvider.ArcConnection.sendStream(Streamable)",
+      "java_expr": "                    id = begin.id;",
+      "rule": "begin.id assigned during sendTCP(begin).",
+      "tests": [
+        "test_c08_arc_net_provider_arc_connection_send_stream_registration",
+        "test_all_c08_arc_net_provider_arc_connection_send_stream_input_evidence_is_exact",
+        "test_arc_net_provider_arc_connection_send_stream_state",
+        "test_reference_graph_and_actual_c08_arc_net_provider_arc_connection_send_stream"
+      ],
+      "runtime_proof": "/root/C08ArcNetProviderArcConnectionSendStreamProof"
+    },
+    "source_arc_net_provider_arc_connection_send_stream_state_input.chunks": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_arc_net_provider_arc_connection_send_stream_state",
+      "godot_symbol": "source_arc_net_provider_arc_connection_send_stream_state_input.chunks",
+      "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+      "java_method": "ArcNetProvider.ArcConnection.sendStream(Streamable)",
+      "java_expr": "                protected Object next(byte[] bytes){",
+      "rule": "Byte arrays handed to next() by the sender.",
+      "tests": [
+        "test_c08_arc_net_provider_arc_connection_send_stream_registration",
+        "test_all_c08_arc_net_provider_arc_connection_send_stream_input_evidence_is_exact",
+        "test_arc_net_provider_arc_connection_send_stream_state",
+        "test_reference_graph_and_actual_c08_arc_net_provider_arc_connection_send_stream"
+      ],
+      "runtime_proof": "/root/C08ArcNetProviderArcConnectionSendStreamProof"
+    },
+    "source_arc_net_provider_arc_connection_send_stream_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_arc_net_provider_arc_connection_send_stream_state",
+      "godot_symbol": "source_arc_net_provider_arc_connection_send_stream_state_result.ops",
+      "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+      "java_method": "ArcNetProvider.ArcConnection.sendStream(Streamable)",
+      "java_expr": "            connection.addListener(new InputStreamSender(stream.stream, 1024){",
+      "rule": "Listener, begin and chunk ops in Java order.",
+      "tests": [
+        "test_c08_arc_net_provider_arc_connection_send_stream_registration",
+        "test_all_c08_arc_net_provider_arc_connection_send_stream_input_evidence_is_exact",
+        "test_arc_net_provider_arc_connection_send_stream_state",
+        "test_reference_graph_and_actual_c08_arc_net_provider_arc_connection_send_stream"
+      ],
+      "runtime_proof": "/root/C08ArcNetProviderArcConnectionSendStreamProof"
+    },
+    "source_arc_net_provider_arc_connection_send_stream_state_result.listener_chunk_size": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_arc_net_provider_arc_connection_send_stream_state",
+      "godot_symbol": "source_arc_net_provider_arc_connection_send_stream_state_result.listener_chunk_size",
+      "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+      "java_method": "ArcNetProvider.ArcConnection.sendStream(Streamable)",
+      "java_expr": "            connection.addListener(new InputStreamSender(stream.stream, 1024){",
+      "rule": "InputStreamSender chunk size 1024.",
+      "tests": [
+        "test_c08_arc_net_provider_arc_connection_send_stream_registration",
+        "test_all_c08_arc_net_provider_arc_connection_send_stream_input_evidence_is_exact",
+        "test_arc_net_provider_arc_connection_send_stream_state",
+        "test_reference_graph_and_actual_c08_arc_net_provider_arc_connection_send_stream"
+      ],
+      "runtime_proof": "/root/C08ArcNetProviderArcConnectionSendStreamProof"
+    },
+    "source_arc_net_provider_arc_connection_send_stream_state_result.begin_total": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_arc_net_provider_arc_connection_send_stream_state",
+      "godot_symbol": "source_arc_net_provider_arc_connection_send_stream_state_result.begin_total",
+      "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+      "java_method": "ArcNetProvider.ArcConnection.sendStream(Streamable)",
+      "java_expr": "                    begin.total = stream.stream.available();",
+      "rule": "StreamBegin.total.",
+      "tests": [
+        "test_c08_arc_net_provider_arc_connection_send_stream_registration",
+        "test_all_c08_arc_net_provider_arc_connection_send_stream_input_evidence_is_exact",
+        "test_arc_net_provider_arc_connection_send_stream_state",
+        "test_reference_graph_and_actual_c08_arc_net_provider_arc_connection_send_stream"
+      ],
+      "runtime_proof": "/root/C08ArcNetProviderArcConnectionSendStreamProof"
+    },
+    "source_arc_net_provider_arc_connection_send_stream_state_result.begin_type": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_arc_net_provider_arc_connection_send_stream_state",
+      "godot_symbol": "source_arc_net_provider_arc_connection_send_stream_state_result.begin_type",
+      "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+      "java_method": "ArcNetProvider.ArcConnection.sendStream(Streamable)",
+      "java_expr": "                    begin.type = Net.getPacketId(stream);",
+      "rule": "StreamBegin.type.",
+      "tests": [
+        "test_c08_arc_net_provider_arc_connection_send_stream_registration",
+        "test_all_c08_arc_net_provider_arc_connection_send_stream_input_evidence_is_exact",
+        "test_arc_net_provider_arc_connection_send_stream_state",
+        "test_reference_graph_and_actual_c08_arc_net_provider_arc_connection_send_stream"
+      ],
+      "runtime_proof": "/root/C08ArcNetProviderArcConnectionSendStreamProof"
+    },
+    "source_arc_net_provider_arc_connection_send_stream_state_result.stream_id": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_arc_net_provider_arc_connection_send_stream_state",
+      "godot_symbol": "source_arc_net_provider_arc_connection_send_stream_state_result.stream_id",
+      "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+      "java_method": "ArcNetProvider.ArcConnection.sendStream(Streamable)",
+      "java_expr": "                    id = begin.id;",
+      "rule": "Id read after sendTCP(begin), stamped on chunks.",
+      "tests": [
+        "test_c08_arc_net_provider_arc_connection_send_stream_registration",
+        "test_all_c08_arc_net_provider_arc_connection_send_stream_input_evidence_is_exact",
+        "test_arc_net_provider_arc_connection_send_stream_state",
+        "test_reference_graph_and_actual_c08_arc_net_provider_arc_connection_send_stream"
+      ],
+      "runtime_proof": "/root/C08ArcNetProviderArcConnectionSendStreamProof"
+    },
+    "source_arc_net_provider_arc_connection_send_stream_state_result.chunk_count": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_arc_net_provider_arc_connection_send_stream_state",
+      "godot_symbol": "source_arc_net_provider_arc_connection_send_stream_state_result.chunk_count",
+      "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+      "java_method": "ArcNetProvider.ArcConnection.sendStream(Streamable)",
+      "java_expr": "                    StreamChunk chunk = new StreamChunk();",
+      "rule": "StreamChunk count produced.",
+      "tests": [
+        "test_c08_arc_net_provider_arc_connection_send_stream_registration",
+        "test_all_c08_arc_net_provider_arc_connection_send_stream_input_evidence_is_exact",
+        "test_arc_net_provider_arc_connection_send_stream_state",
+        "test_reference_graph_and_actual_c08_arc_net_provider_arc_connection_send_stream"
+      ],
+      "runtime_proof": "/root/C08ArcNetProviderArcConnectionSendStreamProof"
+    },
+    "source_arc_net_provider_arc_connection_send_state_input.object": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_arc_net_provider_arc_connection_send_state",
+      "godot_symbol": "source_arc_net_provider_arc_connection_send_state_input.object",
+      "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+      "java_method": "ArcNetProvider.ArcConnection.send(Object,boolean)",
+      "java_expr": "        public void send(Object object, boolean reliable){",
+      "rule": "Packet object descriptor.",
+      "tests": [
+        "test_c08_arc_net_provider_arc_connection_send_registration",
+        "test_all_c08_arc_net_provider_arc_connection_send_input_evidence_is_exact",
+        "test_arc_net_provider_arc_connection_send_state",
+        "test_reference_graph_and_actual_c08_arc_net_provider_arc_connection_send"
+      ],
+      "runtime_proof": "/root/C08ArcNetProviderArcConnectionSendProof"
+    },
+    "source_arc_net_provider_arc_connection_send_state_input.reliable": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_arc_net_provider_arc_connection_send_state",
+      "godot_symbol": "source_arc_net_provider_arc_connection_send_state_input.reliable",
+      "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+      "java_method": "ArcNetProvider.ArcConnection.send(Object,boolean)",
+      "java_expr": "                    if(reliable){",
+      "rule": "Reliable flag selecting TCP over UDP.",
+      "tests": [
+        "test_c08_arc_net_provider_arc_connection_send_registration",
+        "test_all_c08_arc_net_provider_arc_connection_send_input_evidence_is_exact",
+        "test_arc_net_provider_arc_connection_send_state",
+        "test_reference_graph_and_actual_c08_arc_net_provider_arc_connection_send"
+      ],
+      "runtime_proof": "/root/C08ArcNetProviderArcConnectionSendProof"
+    },
+    "source_arc_net_provider_arc_connection_send_state_input.connected": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_arc_net_provider_arc_connection_send_state",
+      "godot_symbol": "source_arc_net_provider_arc_connection_send_state_input.connected",
+      "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+      "java_method": "ArcNetProvider.ArcConnection.send(Object,boolean)",
+      "java_expr": "                if(connection.isConnected()){",
+      "rule": "connection.isConnected() result.",
+      "tests": [
+        "test_c08_arc_net_provider_arc_connection_send_registration",
+        "test_all_c08_arc_net_provider_arc_connection_send_input_evidence_is_exact",
+        "test_arc_net_provider_arc_connection_send_state",
+        "test_reference_graph_and_actual_c08_arc_net_provider_arc_connection_send"
+      ],
+      "runtime_proof": "/root/C08ArcNetProviderArcConnectionSendProof"
+    },
+    "source_arc_net_provider_arc_connection_send_state_input.send_error": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_arc_net_provider_arc_connection_send_state",
+      "godot_symbol": "source_arc_net_provider_arc_connection_send_state_input.send_error",
+      "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+      "java_method": "ArcNetProvider.ArcConnection.send(Object,boolean)",
+      "java_expr": "                Log.err(e);",
+      "rule": "Exception descriptor from the send leg, empty when none.",
+      "tests": [
+        "test_c08_arc_net_provider_arc_connection_send_registration",
+        "test_all_c08_arc_net_provider_arc_connection_send_input_evidence_is_exact",
+        "test_arc_net_provider_arc_connection_send_state",
+        "test_reference_graph_and_actual_c08_arc_net_provider_arc_connection_send"
+      ],
+      "runtime_proof": "/root/C08ArcNetProviderArcConnectionSendProof"
+    },
+    "source_arc_net_provider_arc_connection_send_state_input.arbitrary_data": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_arc_net_provider_arc_connection_send_state",
+      "godot_symbol": "source_arc_net_provider_arc_connection_send_state_input.arbitrary_data",
+      "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+      "java_method": "ArcNetProvider.ArcConnection.send(Object,boolean)",
+      "java_expr": "                if(connection.getArbitraryData() instanceof ArcConnection k){",
+      "rule": "connection.getArbitraryData() result.",
+      "tests": [
+        "test_c08_arc_net_provider_arc_connection_send_registration",
+        "test_all_c08_arc_net_provider_arc_connection_send_input_evidence_is_exact",
+        "test_arc_net_provider_arc_connection_send_state",
+        "test_reference_graph_and_actual_c08_arc_net_provider_arc_connection_send"
+      ],
+      "runtime_proof": "/root/C08ArcNetProviderArcConnectionSendProof"
+    },
+    "source_arc_net_provider_arc_connection_send_state_input.arbitrary_is_arc_connection": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_arc_net_provider_arc_connection_send_state",
+      "godot_symbol": "source_arc_net_provider_arc_connection_send_state_input.arbitrary_is_arc_connection",
+      "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+      "java_method": "ArcNetProvider.ArcConnection.send(Object,boolean)",
+      "java_expr": "                if(connection.getArbitraryData() instanceof ArcConnection k){",
+      "rule": "Whether arbitrary data is an ArcConnection.",
+      "tests": [
+        "test_c08_arc_net_provider_arc_connection_send_registration",
+        "test_all_c08_arc_net_provider_arc_connection_send_input_evidence_is_exact",
+        "test_arc_net_provider_arc_connection_send_state",
+        "test_reference_graph_and_actual_c08_arc_net_provider_arc_connection_send"
+      ],
+      "runtime_proof": "/root/C08ArcNetProviderArcConnectionSendProof"
+    },
+    "source_arc_net_provider_arc_connection_send_state_input.connections": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_arc_net_provider_arc_connection_send_state",
+      "godot_symbol": "source_arc_net_provider_arc_connection_send_state_input.connections",
+      "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+      "java_method": "ArcNetProvider.ArcConnection.send(Object,boolean)",
+      "java_expr": "                    connections.remove(k);",
+      "rule": "Provider connections list descriptor.",
+      "tests": [
+        "test_c08_arc_net_provider_arc_connection_send_registration",
+        "test_all_c08_arc_net_provider_arc_connection_send_input_evidence_is_exact",
+        "test_arc_net_provider_arc_connection_send_state",
+        "test_reference_graph_and_actual_c08_arc_net_provider_arc_connection_send"
+      ],
+      "runtime_proof": "/root/C08ArcNetProviderArcConnectionSendProof"
+    },
+    "source_arc_net_provider_arc_connection_send_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_arc_net_provider_arc_connection_send_state",
+      "godot_symbol": "source_arc_net_provider_arc_connection_send_state_result.ops",
+      "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+      "java_method": "ArcNetProvider.ArcConnection.send(Object,boolean)",
+      "java_expr": "                        connection.sendTCP(object);",
+      "rule": "Send, log, close and remove ops in Java order.",
+      "tests": [
+        "test_c08_arc_net_provider_arc_connection_send_registration",
+        "test_all_c08_arc_net_provider_arc_connection_send_input_evidence_is_exact",
+        "test_arc_net_provider_arc_connection_send_state",
+        "test_reference_graph_and_actual_c08_arc_net_provider_arc_connection_send"
+      ],
+      "runtime_proof": "/root/C08ArcNetProviderArcConnectionSendProof"
+    },
+    "source_arc_net_provider_arc_connection_send_state_result.sent": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_arc_net_provider_arc_connection_send_state",
+      "godot_symbol": "source_arc_net_provider_arc_connection_send_state_result.sent",
+      "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+      "java_method": "ArcNetProvider.ArcConnection.send(Object,boolean)",
+      "java_expr": "                        connection.sendTCP(object);",
+      "rule": "Whether the packet was sent without error.",
+      "tests": [
+        "test_c08_arc_net_provider_arc_connection_send_registration",
+        "test_all_c08_arc_net_provider_arc_connection_send_input_evidence_is_exact",
+        "test_arc_net_provider_arc_connection_send_state",
+        "test_reference_graph_and_actual_c08_arc_net_provider_arc_connection_send"
+      ],
+      "runtime_proof": "/root/C08ArcNetProviderArcConnectionSendProof"
+    },
+    "source_arc_net_provider_arc_connection_send_state_result.closed": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_arc_net_provider_arc_connection_send_state",
+      "godot_symbol": "source_arc_net_provider_arc_connection_send_state_result.closed",
+      "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+      "java_method": "ArcNetProvider.ArcConnection.send(Object,boolean)",
+      "java_expr": "                connection.close(DcReason.error);",
+      "rule": "Whether the error leg closed the connection.",
+      "tests": [
+        "test_c08_arc_net_provider_arc_connection_send_registration",
+        "test_all_c08_arc_net_provider_arc_connection_send_input_evidence_is_exact",
+        "test_arc_net_provider_arc_connection_send_state",
+        "test_reference_graph_and_actual_c08_arc_net_provider_arc_connection_send"
+      ],
+      "runtime_proof": "/root/C08ArcNetProviderArcConnectionSendProof"
+    },
+    "source_arc_net_provider_arc_connection_send_state_result.remaining_connections": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_arc_net_provider_arc_connection_send_state",
+      "godot_symbol": "source_arc_net_provider_arc_connection_send_state_result.remaining_connections",
+      "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+      "java_method": "ArcNetProvider.ArcConnection.send(Object,boolean)",
+      "java_expr": "                    connections.remove(k);",
+      "rule": "Connections after any removal.",
+      "tests": [
+        "test_c08_arc_net_provider_arc_connection_send_registration",
+        "test_all_c08_arc_net_provider_arc_connection_send_input_evidence_is_exact",
+        "test_arc_net_provider_arc_connection_send_state",
+        "test_reference_graph_and_actual_c08_arc_net_provider_arc_connection_send"
+      ],
+      "runtime_proof": "/root/C08ArcNetProviderArcConnectionSendProof"
+    },
+    "source_arc_net_provider_arc_connection_send_state_result.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_arc_net_provider_arc_connection_send_state",
+      "godot_symbol": "source_arc_net_provider_arc_connection_send_state_result.error",
+      "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+      "java_method": "ArcNetProvider.ArcConnection.send(Object,boolean)",
+      "java_expr": "                Log.err(e);",
+      "rule": "Caught exception descriptor or null.",
+      "tests": [
+        "test_c08_arc_net_provider_arc_connection_send_registration",
+        "test_all_c08_arc_net_provider_arc_connection_send_input_evidence_is_exact",
+        "test_arc_net_provider_arc_connection_send_state",
+        "test_reference_graph_and_actual_c08_arc_net_provider_arc_connection_send"
+      ],
+      "runtime_proof": "/root/C08ArcNetProviderArcConnectionSendProof"
     }
   },
   "version": 1

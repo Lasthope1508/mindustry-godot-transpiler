@@ -3253,6 +3253,44 @@ static func source_arc_net_provider_host_server_state(port: int, bind_error: Str
 static func source_arc_net_provider_close_server_state() -> Dictionary:
 	return {"ops": [["connections_clear"], ["submit_server_stop"]], "connections": [], "stop_submitted": true}
 
+# ArcNetProvider.ArcConnection.sendStream (N2900,
+# ArcNetProvider.java:369-392): stream descriptor.
+# The sender listener uses 1024-byte chunks; start
+# stamps the begin packet with the available total
+# and packet type, sends it, and only then reads
+# back the assigned id for wrapping later chunks.
+static func source_arc_net_provider_arc_connection_send_stream_state(stream: Variant, available: int, packet_id: int, begin_id: int, chunks: Array) -> Dictionary:
+	var ops: Array = [["add_listener", "input_stream_sender", stream, 1024], ["stream_begin", available, packet_id], ["send_tcp_begin"], ["read_begin_id", begin_id]]
+	for chunk in chunks:
+		ops.append(["stream_chunk", begin_id, chunk])
+	return {"ops": ops, "listener_chunk_size": 1024, "begin_total": available, "begin_type": packet_id, "stream_id": begin_id, "chunk_count": chunks.size()}
+
+# ArcNetProvider.ArcConnection.send (N2900,
+# ArcNetProvider.java:394-413): a disconnected
+# connection silently drops the packet; reliable
+# goes over TCP, unreliable over UDP. A send error
+# is caught, logged, closes the connection with
+# the error reason, and removes the arbitrary data
+# from the provider list only when it is itself
+# one of these connections.
+static func source_arc_net_provider_arc_connection_send_state(object: Variant, reliable: bool, connected: bool, send_error: String, arbitrary_data: Variant, arbitrary_is_arc_connection: bool, connections: Array) -> Dictionary:
+	var remaining: Array = connections.duplicate()
+	if not connected:
+		return {"ops": [], "sent": false, "closed": false, "remaining_connections": remaining, "error": null}
+	var ops: Array = [["send_tcp", object] if reliable else ["send_udp", object]]
+	if send_error == "":
+		return {"ops": ops, "sent": true, "closed": false, "remaining_connections": remaining, "error": null}
+	ops.append(["log_err", send_error])
+	ops.append(["log_info", "Error sending packet. Disconnecting invalid client!"])
+	ops.append(["connection_close", "error"])
+	if arbitrary_is_arc_connection:
+		for i in range(remaining.size()):
+			if is_same(remaining[i], arbitrary_data):
+				remaining.remove_at(i)
+				break
+		ops.append(["connections_remove", arbitrary_data])
+	return {"ops": ops, "sent": false, "closed": true, "remaining_connections": remaining, "error": send_error}
+
 # ArcNetProvider.ArcConnection.close() (N2893,
 # ArcNetProvider.java:415-418): a connected
 # connection closes with the closed reason; an

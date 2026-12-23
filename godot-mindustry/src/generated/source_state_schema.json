@@ -410151,6 +410151,272 @@
       },
       "runtime_proof": "/root/C08ArcNetProviderPingHostImplProof",
       "rule": "Source-backed ArcNetProvider.pingHostImpl(String,int) state."
+    },
+    "source_arc_net_provider_arc_connection_send_stream_state_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_arc_net_provider_arc_connection_send_stream_state",
+      "source_slice": "N2900",
+      "keys": {
+        "stream": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+          "java_expr": "        public void sendStream(Streamable stream){",
+          "rule": "Streamable descriptor.",
+          "used_by": [
+            "SourceNetState.source_arc_net_provider_arc_connection_send_stream_state"
+          ]
+        },
+        "available": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+          "java_expr": "                    begin.total = stream.stream.available();",
+          "rule": "stream.available() result for begin.total.",
+          "used_by": [
+            "SourceNetState.source_arc_net_provider_arc_connection_send_stream_state"
+          ]
+        },
+        "packet_id": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+          "java_expr": "                    begin.type = Net.getPacketId(stream);",
+          "rule": "Net.getPacketId(stream) result for begin.type.",
+          "used_by": [
+            "SourceNetState.source_arc_net_provider_arc_connection_send_stream_state"
+          ]
+        },
+        "begin_id": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+          "java_expr": "                    id = begin.id;",
+          "rule": "begin.id assigned during sendTCP(begin).",
+          "used_by": [
+            "SourceNetState.source_arc_net_provider_arc_connection_send_stream_state"
+          ]
+        },
+        "chunks": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+          "java_expr": "                protected Object next(byte[] bytes){",
+          "rule": "Byte arrays handed to next() by the sender.",
+          "used_by": [
+            "SourceNetState.source_arc_net_provider_arc_connection_send_stream_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ArcNetProviderArcConnectionSendStreamProof",
+      "rule": "Source-backed ArcNetProvider.ArcConnection.sendStream(Streamable) state."
+    },
+    "source_arc_net_provider_arc_connection_send_stream_state_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_arc_net_provider_arc_connection_send_stream_state",
+      "source_slice": "N2900",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+          "java_expr": "            connection.addListener(new InputStreamSender(stream.stream, 1024){",
+          "rule": "Listener, begin and chunk ops in Java order.",
+          "used_by": [
+            "SourceNetState.source_arc_net_provider_arc_connection_send_stream_state"
+          ]
+        },
+        "listener_chunk_size": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+          "java_expr": "            connection.addListener(new InputStreamSender(stream.stream, 1024){",
+          "rule": "InputStreamSender chunk size 1024.",
+          "used_by": [
+            "SourceNetState.source_arc_net_provider_arc_connection_send_stream_state"
+          ]
+        },
+        "begin_total": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+          "java_expr": "                    begin.total = stream.stream.available();",
+          "rule": "StreamBegin.total.",
+          "used_by": [
+            "SourceNetState.source_arc_net_provider_arc_connection_send_stream_state"
+          ]
+        },
+        "begin_type": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+          "java_expr": "                    begin.type = Net.getPacketId(stream);",
+          "rule": "StreamBegin.type.",
+          "used_by": [
+            "SourceNetState.source_arc_net_provider_arc_connection_send_stream_state"
+          ]
+        },
+        "stream_id": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+          "java_expr": "                    id = begin.id;",
+          "rule": "Id read after sendTCP(begin), stamped on chunks.",
+          "used_by": [
+            "SourceNetState.source_arc_net_provider_arc_connection_send_stream_state"
+          ]
+        },
+        "chunk_count": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+          "java_expr": "                    StreamChunk chunk = new StreamChunk();",
+          "rule": "StreamChunk count produced.",
+          "used_by": [
+            "SourceNetState.source_arc_net_provider_arc_connection_send_stream_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ArcNetProviderArcConnectionSendStreamProof",
+      "rule": "Source-backed ArcNetProvider.ArcConnection.sendStream(Streamable) state."
+    },
+    "source_arc_net_provider_arc_connection_send_state_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_arc_net_provider_arc_connection_send_state",
+      "source_slice": "N2900",
+      "keys": {
+        "object": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+          "java_expr": "        public void send(Object object, boolean reliable){",
+          "rule": "Packet object descriptor.",
+          "used_by": [
+            "SourceNetState.source_arc_net_provider_arc_connection_send_state"
+          ]
+        },
+        "reliable": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+          "java_expr": "                    if(reliable){",
+          "rule": "Reliable flag selecting TCP over UDP.",
+          "used_by": [
+            "SourceNetState.source_arc_net_provider_arc_connection_send_state"
+          ]
+        },
+        "connected": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+          "java_expr": "                if(connection.isConnected()){",
+          "rule": "connection.isConnected() result.",
+          "used_by": [
+            "SourceNetState.source_arc_net_provider_arc_connection_send_state"
+          ]
+        },
+        "send_error": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+          "java_expr": "                Log.err(e);",
+          "rule": "Exception descriptor from the send leg, empty when none.",
+          "used_by": [
+            "SourceNetState.source_arc_net_provider_arc_connection_send_state"
+          ]
+        },
+        "arbitrary_data": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+          "java_expr": "                if(connection.getArbitraryData() instanceof ArcConnection k){",
+          "rule": "connection.getArbitraryData() result.",
+          "used_by": [
+            "SourceNetState.source_arc_net_provider_arc_connection_send_state"
+          ]
+        },
+        "arbitrary_is_arc_connection": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+          "java_expr": "                if(connection.getArbitraryData() instanceof ArcConnection k){",
+          "rule": "Whether arbitrary data is an ArcConnection.",
+          "used_by": [
+            "SourceNetState.source_arc_net_provider_arc_connection_send_state"
+          ]
+        },
+        "connections": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+          "java_expr": "                    connections.remove(k);",
+          "rule": "Provider connections list descriptor.",
+          "used_by": [
+            "SourceNetState.source_arc_net_provider_arc_connection_send_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ArcNetProviderArcConnectionSendProof",
+      "rule": "Source-backed ArcNetProvider.ArcConnection.send(Object,boolean) state."
+    },
+    "source_arc_net_provider_arc_connection_send_state_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_arc_net_provider_arc_connection_send_state",
+      "source_slice": "N2900",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+          "java_expr": "                        connection.sendTCP(object);",
+          "rule": "Send, log, close and remove ops in Java order.",
+          "used_by": [
+            "SourceNetState.source_arc_net_provider_arc_connection_send_state"
+          ]
+        },
+        "sent": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+          "java_expr": "                        connection.sendTCP(object);",
+          "rule": "Whether the packet was sent without error.",
+          "used_by": [
+            "SourceNetState.source_arc_net_provider_arc_connection_send_state"
+          ]
+        },
+        "closed": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+          "java_expr": "                connection.close(DcReason.error);",
+          "rule": "Whether the error leg closed the connection.",
+          "used_by": [
+            "SourceNetState.source_arc_net_provider_arc_connection_send_state"
+          ]
+        },
+        "remaining_connections": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+          "java_expr": "                    connections.remove(k);",
+          "rule": "Connections after any removal.",
+          "used_by": [
+            "SourceNetState.source_arc_net_provider_arc_connection_send_state"
+          ]
+        },
+        "error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+          "java_expr": "                Log.err(e);",
+          "rule": "Caught exception descriptor or null.",
+          "used_by": [
+            "SourceNetState.source_arc_net_provider_arc_connection_send_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ArcNetProviderArcConnectionSendProof",
+      "rule": "Source-backed ArcNetProvider.ArcConnection.send(Object,boolean) state."
     }
   },
   "version": 1
