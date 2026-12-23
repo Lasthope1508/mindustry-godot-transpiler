@@ -163429,6 +163429,176 @@
       ],
       "runtime_proof": "/root/C08NetProviderDisposeProof",
       "rule": "Source-backed Net.NetProvider.dispose() state."
+    },
+    "SourceNetState.source_arc_net_provider_disconnect_client_state": {
+      "status": "active",
+      "source_slice": "N2893",
+      "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+      "source_method": "ArcNetProvider.disconnectClient()",
+      "params": [],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "udp_error_rate_reset",
+        "client_closed"
+      ],
+      "tests": [
+        "test_c08_arc_net_provider_disconnect_client_registration",
+        "test_all_c08_arc_net_provider_disconnect_client_input_evidence_is_exact",
+        "test_arc_net_provider_disconnect_client_state",
+        "test_reference_graph_and_actual_c08_arc_net_provider_disconnect_client"
+      ],
+      "runtime_proof": "/root/C08ArcNetProviderDisconnectClientProof",
+      "rule": "Source-backed ArcNetProvider.disconnectClient() state."
+    },
+    "SourceNetState.source_arc_net_provider_send_client_state": {
+      "status": "active",
+      "source_slice": "N2893",
+      "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+      "source_method": "ArcNetProvider.sendClient(Object,boolean)",
+      "params": [
+        {
+          "name": "object",
+          "type": "Variant",
+          "schema": "source_arc_net_provider_send_client_state_input.object"
+        },
+        {
+          "name": "reliable",
+          "type": "bool",
+          "schema": "source_arc_net_provider_send_client_state_input.reliable"
+        },
+        {
+          "name": "send_error",
+          "type": "String",
+          "schema": "source_arc_net_provider_send_client_state_input.send_error"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "error",
+        "shown_error"
+      ],
+      "tests": [
+        "test_c08_arc_net_provider_send_client_registration",
+        "test_all_c08_arc_net_provider_send_client_input_evidence_is_exact",
+        "test_arc_net_provider_send_client_state",
+        "test_reference_graph_and_actual_c08_arc_net_provider_send_client"
+      ],
+      "runtime_proof": "/root/C08ArcNetProviderSendClientProof",
+      "rule": "Source-backed ArcNetProvider.sendClient(Object,boolean) state."
+    },
+    "SourceNetState.source_arc_net_provider_dispose_state": {
+      "status": "active",
+      "source_slice": "N2893",
+      "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+      "source_method": "ArcNetProvider.dispose()",
+      "params": [
+        {
+          "name": "client_dispose_error",
+          "type": "String",
+          "schema": "source_arc_net_provider_dispose_state_input.client_dispose_error"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "error",
+        "io_swallowed"
+      ],
+      "tests": [
+        "test_c08_arc_net_provider_dispose_registration",
+        "test_all_c08_arc_net_provider_dispose_input_evidence_is_exact",
+        "test_arc_net_provider_dispose_state",
+        "test_reference_graph_and_actual_c08_arc_net_provider_dispose"
+      ],
+      "runtime_proof": "/root/C08ArcNetProviderDisposeProof",
+      "rule": "Source-backed ArcNetProvider.dispose() state."
+    },
+    "SourceNetState.source_arc_net_provider_host_server_state": {
+      "status": "active",
+      "source_slice": "N2893",
+      "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+      "source_method": "ArcNetProvider.hostServer(int)",
+      "params": [
+        {
+          "name": "port",
+          "type": "int",
+          "schema": "source_arc_net_provider_host_server_state_input.port"
+        },
+        {
+          "name": "bind_error",
+          "type": "String",
+          "schema": "source_arc_net_provider_host_server_state_input.bind_error"
+        },
+        {
+          "name": "run_error",
+          "type": "String",
+          "schema": "source_arc_net_provider_host_server_state_input.run_error"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "error",
+        "thread_started",
+        "run_error_handling"
+      ],
+      "tests": [
+        "test_c08_arc_net_provider_host_server_registration",
+        "test_all_c08_arc_net_provider_host_server_input_evidence_is_exact",
+        "test_arc_net_provider_host_server_state",
+        "test_reference_graph_and_actual_c08_arc_net_provider_host_server"
+      ],
+      "runtime_proof": "/root/C08ArcNetProviderHostServerProof",
+      "rule": "Source-backed ArcNetProvider.hostServer(int) state."
+    },
+    "SourceNetState.source_arc_net_provider_close_server_state": {
+      "status": "active",
+      "source_slice": "N2893",
+      "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+      "source_method": "ArcNetProvider.closeServer()",
+      "params": [],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "connections",
+        "stop_submitted"
+      ],
+      "tests": [
+        "test_c08_arc_net_provider_close_server_registration",
+        "test_all_c08_arc_net_provider_close_server_input_evidence_is_exact",
+        "test_arc_net_provider_close_server_state",
+        "test_reference_graph_and_actual_c08_arc_net_provider_close_server"
+      ],
+      "runtime_proof": "/root/C08ArcNetProviderCloseServerProof",
+      "rule": "Source-backed ArcNetProvider.closeServer() state."
+    },
+    "SourceNetState.source_arc_net_provider_arc_connection_close_state": {
+      "status": "active",
+      "source_slice": "N2893",
+      "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+      "source_method": "ArcNetProvider.ArcConnection.close()",
+      "params": [
+        {
+          "name": "connected",
+          "type": "bool",
+          "schema": "source_arc_net_provider_arc_connection_close_state_input.connected"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "closed"
+      ],
+      "tests": [
+        "test_c08_arc_net_provider_arc_connection_close_registration",
+        "test_all_c08_arc_net_provider_arc_connection_close_input_evidence_is_exact",
+        "test_arc_net_provider_arc_connection_close_state",
+        "test_reference_graph_and_actual_c08_arc_net_provider_arc_connection_close"
+      ],
+      "runtime_proof": "/root/C08ArcNetProviderArcConnectionCloseProof",
+      "rule": "Source-backed ArcNetProvider.ArcConnection.close() state."
     }
   },
   "policy": {

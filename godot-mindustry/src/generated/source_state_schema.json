@@ -408331,6 +408331,356 @@
       },
       "runtime_proof": "/root/C08NetProviderDisposeProof",
       "rule": "Source-backed Net.NetProvider.dispose() state."
+    },
+    "source_arc_net_provider_disconnect_client_state_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_arc_net_provider_disconnect_client_state",
+      "source_slice": "N2893",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+          "java_expr": "        clientUdpErrorRate.reset();",
+          "rule": "Reset-then-close op sequence.",
+          "used_by": [
+            "SourceNetState.source_arc_net_provider_disconnect_client_state"
+          ]
+        },
+        "udp_error_rate_reset": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+          "java_expr": "        clientUdpErrorRate.reset();",
+          "rule": "Error-rate window reset before close.",
+          "used_by": [
+            "SourceNetState.source_arc_net_provider_disconnect_client_state"
+          ]
+        },
+        "client_closed": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+          "java_expr": "        client.close();",
+          "rule": "Client leg closed after the reset.",
+          "used_by": [
+            "SourceNetState.source_arc_net_provider_disconnect_client_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ArcNetProviderDisconnectClientProof",
+      "rule": "Source-backed ArcNetProvider.disconnectClient() state."
+    },
+    "source_arc_net_provider_send_client_state_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_arc_net_provider_send_client_state",
+      "source_slice": "N2893",
+      "keys": {
+        "object": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+          "java_expr": "    public void sendClient(Object object, boolean reliable){",
+          "rule": "Packet object passed through by identity.",
+          "used_by": [
+            "SourceNetState.source_arc_net_provider_send_client_state"
+          ]
+        },
+        "reliable": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+          "java_expr": "    public void sendClient(Object object, boolean reliable){",
+          "rule": "Reliable selects TCP over UDP.",
+          "used_by": [
+            "SourceNetState.source_arc_net_provider_send_client_state"
+          ]
+        },
+        "send_error": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+          "java_expr": "        }catch(BufferOverflowException | BufferUnderflowException e){",
+          "rule": "Precomputed send failure kind, empty when the send succeeds.",
+          "used_by": [
+            "SourceNetState.source_arc_net_provider_send_client_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ArcNetProviderSendClientProof",
+      "rule": "Source-backed ArcNetProvider.sendClient(Object,boolean) state."
+    },
+    "source_arc_net_provider_send_client_state_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_arc_net_provider_send_client_state",
+      "source_slice": "N2893",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+          "java_expr": "                client.sendTCP(object);",
+          "rule": "Send op, plus show_error op on buffer failure.",
+          "used_by": [
+            "SourceNetState.source_arc_net_provider_send_client_state"
+          ]
+        },
+        "error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+          "java_expr": "            net.showError(e);",
+          "rule": "Null on success or swallowed buffer failure; the error kind otherwise.",
+          "used_by": [
+            "SourceNetState.source_arc_net_provider_send_client_state"
+          ]
+        },
+        "shown_error": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+          "java_expr": "            net.showError(e);",
+          "rule": "True only when the buffer failure was shown and swallowed.",
+          "used_by": [
+            "SourceNetState.source_arc_net_provider_send_client_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ArcNetProviderSendClientProof",
+      "rule": "Source-backed ArcNetProvider.sendClient(Object,boolean) state."
+    },
+    "source_arc_net_provider_dispose_state_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_arc_net_provider_dispose_state",
+      "source_slice": "N2893",
+      "keys": {
+        "client_dispose_error": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+          "java_expr": "        }catch(IOException ignored){",
+          "rule": "Precomputed client dispose failure kind, empty on success.",
+          "used_by": [
+            "SourceNetState.source_arc_net_provider_dispose_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ArcNetProviderDisposeProof",
+      "rule": "Source-backed ArcNetProvider.dispose() state."
+    },
+    "source_arc_net_provider_dispose_state_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_arc_net_provider_dispose_state",
+      "source_slice": "N2893",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+          "java_expr": "        disconnectClient();",
+          "rule": "Client leg, server leg, client dispose op sequence.",
+          "used_by": [
+            "SourceNetState.source_arc_net_provider_dispose_state"
+          ]
+        },
+        "error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+          "java_expr": "        }catch(IOException ignored){",
+          "rule": "Null on success or ignored IOException; the error kind otherwise.",
+          "used_by": [
+            "SourceNetState.source_arc_net_provider_dispose_state"
+          ]
+        },
+        "io_swallowed": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+          "java_expr": "        }catch(IOException ignored){",
+          "rule": "True only when an IOException was ignored.",
+          "used_by": [
+            "SourceNetState.source_arc_net_provider_dispose_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ArcNetProviderDisposeProof",
+      "rule": "Source-backed ArcNetProvider.dispose() state."
+    },
+    "source_arc_net_provider_host_server_state_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_arc_net_provider_host_server_state",
+      "source_slice": "N2893",
+      "keys": {
+        "port": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+          "java_expr": "        server.bind(port, port);",
+          "rule": "Port bound for both legs.",
+          "used_by": [
+            "SourceNetState.source_arc_net_provider_host_server_state"
+          ]
+        },
+        "bind_error": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+          "java_expr": "    public void hostServer(int port) throws IOException{",
+          "rule": "Precomputed bind failure kind, empty on success.",
+          "used_by": [
+            "SourceNetState.source_arc_net_provider_host_server_state"
+          ]
+        },
+        "run_error": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+          "java_expr": "                if(!(e instanceof ClosedSelectorException)) Threads.throwAppException(e);",
+          "rule": "Precomputed server-thread failure kind, empty when it runs clean.",
+          "used_by": [
+            "SourceNetState.source_arc_net_provider_host_server_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ArcNetProviderHostServerProof",
+      "rule": "Source-backed ArcNetProvider.hostServer(int) state."
+    },
+    "source_arc_net_provider_host_server_state_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_arc_net_provider_host_server_state",
+      "source_slice": "N2893",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+          "java_expr": "        connections.clear();",
+          "rule": "Clear, bind, then thread create/daemon/start ops.",
+          "used_by": [
+            "SourceNetState.source_arc_net_provider_host_server_state"
+          ]
+        },
+        "error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+          "java_expr": "    public void hostServer(int port) throws IOException{",
+          "rule": "Bind failure kind, null on success.",
+          "used_by": [
+            "SourceNetState.source_arc_net_provider_host_server_state"
+          ]
+        },
+        "thread_started": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+          "java_expr": "        serverThread.start();",
+          "rule": "True only when the bind succeeded and the thread started.",
+          "used_by": [
+            "SourceNetState.source_arc_net_provider_host_server_state"
+          ]
+        },
+        "run_error_handling": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+          "java_expr": "                if(!(e instanceof ClosedSelectorException)) Threads.throwAppException(e);",
+          "rule": "none, swallowed, throw_app_exception, or not_started.",
+          "used_by": [
+            "SourceNetState.source_arc_net_provider_host_server_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ArcNetProviderHostServerProof",
+      "rule": "Source-backed ArcNetProvider.hostServer(int) state."
+    },
+    "source_arc_net_provider_close_server_state_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_arc_net_provider_close_server_state",
+      "source_slice": "N2893",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+          "java_expr": "        mainExecutor.submit(server::stop);",
+          "rule": "Clear then submit-stop op sequence.",
+          "used_by": [
+            "SourceNetState.source_arc_net_provider_close_server_state"
+          ]
+        },
+        "connections": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+          "java_expr": "    public void closeServer(){",
+          "rule": "Connections after the clear: empty.",
+          "used_by": [
+            "SourceNetState.source_arc_net_provider_close_server_state"
+          ]
+        },
+        "stop_submitted": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+          "java_expr": "        mainExecutor.submit(server::stop);",
+          "rule": "Stop submitted to the executor, not executed inline.",
+          "used_by": [
+            "SourceNetState.source_arc_net_provider_close_server_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ArcNetProviderCloseServerProof",
+      "rule": "Source-backed ArcNetProvider.closeServer() state."
+    },
+    "source_arc_net_provider_arc_connection_close_state_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_arc_net_provider_arc_connection_close_state",
+      "source_slice": "N2893",
+      "keys": {
+        "connected": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+          "java_expr": "            if(connection.isConnected()) connection.close(DcReason.closed);",
+          "rule": "Precomputed connection.isConnected() read.",
+          "used_by": [
+            "SourceNetState.source_arc_net_provider_arc_connection_close_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ArcNetProviderArcConnectionCloseProof",
+      "rule": "Source-backed ArcNetProvider.ArcConnection.close() state."
+    },
+    "source_arc_net_provider_arc_connection_close_state_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_arc_net_provider_arc_connection_close_state",
+      "source_slice": "N2893",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+          "java_expr": "            if(connection.isConnected()) connection.close(DcReason.closed);",
+          "rule": "Close op only when connected.",
+          "used_by": [
+            "SourceNetState.source_arc_net_provider_arc_connection_close_state"
+          ]
+        },
+        "closed": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+          "java_expr": "            if(connection.isConnected()) connection.close(DcReason.closed);",
+          "rule": "True only when the close actually ran.",
+          "used_by": [
+            "SourceNetState.source_arc_net_provider_arc_connection_close_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ArcNetProviderArcConnectionCloseProof",
+      "rule": "Source-backed ArcNetProvider.ArcConnection.close() state."
     }
   },
   "version": 1

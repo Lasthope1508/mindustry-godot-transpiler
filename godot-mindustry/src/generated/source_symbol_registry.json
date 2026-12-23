@@ -370601,6 +370601,422 @@
         "test_reference_graph_and_actual_c08_net_provider_dispose"
       ],
       "runtime_proof": "/root/C08NetProviderDisposeProof"
+    },
+    "source_arc_net_provider_disconnect_client_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_arc_net_provider_disconnect_client_state",
+      "godot_symbol": "source_arc_net_provider_disconnect_client_state_result.ops",
+      "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+      "java_method": "ArcNetProvider.disconnectClient()",
+      "java_expr": "        clientUdpErrorRate.reset();",
+      "rule": "Reset-then-close op sequence.",
+      "tests": [
+        "test_c08_arc_net_provider_disconnect_client_registration",
+        "test_all_c08_arc_net_provider_disconnect_client_input_evidence_is_exact",
+        "test_arc_net_provider_disconnect_client_state",
+        "test_reference_graph_and_actual_c08_arc_net_provider_disconnect_client"
+      ],
+      "runtime_proof": "/root/C08ArcNetProviderDisconnectClientProof"
+    },
+    "source_arc_net_provider_disconnect_client_state_result.udp_error_rate_reset": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_arc_net_provider_disconnect_client_state",
+      "godot_symbol": "source_arc_net_provider_disconnect_client_state_result.udp_error_rate_reset",
+      "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+      "java_method": "ArcNetProvider.disconnectClient()",
+      "java_expr": "        clientUdpErrorRate.reset();",
+      "rule": "Error-rate window reset before close.",
+      "tests": [
+        "test_c08_arc_net_provider_disconnect_client_registration",
+        "test_all_c08_arc_net_provider_disconnect_client_input_evidence_is_exact",
+        "test_arc_net_provider_disconnect_client_state",
+        "test_reference_graph_and_actual_c08_arc_net_provider_disconnect_client"
+      ],
+      "runtime_proof": "/root/C08ArcNetProviderDisconnectClientProof"
+    },
+    "source_arc_net_provider_disconnect_client_state_result.client_closed": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_arc_net_provider_disconnect_client_state",
+      "godot_symbol": "source_arc_net_provider_disconnect_client_state_result.client_closed",
+      "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+      "java_method": "ArcNetProvider.disconnectClient()",
+      "java_expr": "        client.close();",
+      "rule": "Client leg closed after the reset.",
+      "tests": [
+        "test_c08_arc_net_provider_disconnect_client_registration",
+        "test_all_c08_arc_net_provider_disconnect_client_input_evidence_is_exact",
+        "test_arc_net_provider_disconnect_client_state",
+        "test_reference_graph_and_actual_c08_arc_net_provider_disconnect_client"
+      ],
+      "runtime_proof": "/root/C08ArcNetProviderDisconnectClientProof"
+    },
+    "source_arc_net_provider_send_client_state_input.object": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_arc_net_provider_send_client_state",
+      "godot_symbol": "source_arc_net_provider_send_client_state_input.object",
+      "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+      "java_method": "ArcNetProvider.sendClient(Object,boolean)",
+      "java_expr": "    public void sendClient(Object object, boolean reliable){",
+      "rule": "Packet object passed through by identity.",
+      "tests": [
+        "test_c08_arc_net_provider_send_client_registration",
+        "test_all_c08_arc_net_provider_send_client_input_evidence_is_exact",
+        "test_arc_net_provider_send_client_state",
+        "test_reference_graph_and_actual_c08_arc_net_provider_send_client"
+      ],
+      "runtime_proof": "/root/C08ArcNetProviderSendClientProof"
+    },
+    "source_arc_net_provider_send_client_state_input.reliable": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_arc_net_provider_send_client_state",
+      "godot_symbol": "source_arc_net_provider_send_client_state_input.reliable",
+      "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+      "java_method": "ArcNetProvider.sendClient(Object,boolean)",
+      "java_expr": "    public void sendClient(Object object, boolean reliable){",
+      "rule": "Reliable selects TCP over UDP.",
+      "tests": [
+        "test_c08_arc_net_provider_send_client_registration",
+        "test_all_c08_arc_net_provider_send_client_input_evidence_is_exact",
+        "test_arc_net_provider_send_client_state",
+        "test_reference_graph_and_actual_c08_arc_net_provider_send_client"
+      ],
+      "runtime_proof": "/root/C08ArcNetProviderSendClientProof"
+    },
+    "source_arc_net_provider_send_client_state_input.send_error": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_arc_net_provider_send_client_state",
+      "godot_symbol": "source_arc_net_provider_send_client_state_input.send_error",
+      "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+      "java_method": "ArcNetProvider.sendClient(Object,boolean)",
+      "java_expr": "        }catch(BufferOverflowException | BufferUnderflowException e){",
+      "rule": "Precomputed send failure kind, empty when the send succeeds.",
+      "tests": [
+        "test_c08_arc_net_provider_send_client_registration",
+        "test_all_c08_arc_net_provider_send_client_input_evidence_is_exact",
+        "test_arc_net_provider_send_client_state",
+        "test_reference_graph_and_actual_c08_arc_net_provider_send_client"
+      ],
+      "runtime_proof": "/root/C08ArcNetProviderSendClientProof"
+    },
+    "source_arc_net_provider_send_client_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_arc_net_provider_send_client_state",
+      "godot_symbol": "source_arc_net_provider_send_client_state_result.ops",
+      "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+      "java_method": "ArcNetProvider.sendClient(Object,boolean)",
+      "java_expr": "                client.sendTCP(object);",
+      "rule": "Send op, plus show_error op on buffer failure.",
+      "tests": [
+        "test_c08_arc_net_provider_send_client_registration",
+        "test_all_c08_arc_net_provider_send_client_input_evidence_is_exact",
+        "test_arc_net_provider_send_client_state",
+        "test_reference_graph_and_actual_c08_arc_net_provider_send_client"
+      ],
+      "runtime_proof": "/root/C08ArcNetProviderSendClientProof"
+    },
+    "source_arc_net_provider_send_client_state_result.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_arc_net_provider_send_client_state",
+      "godot_symbol": "source_arc_net_provider_send_client_state_result.error",
+      "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+      "java_method": "ArcNetProvider.sendClient(Object,boolean)",
+      "java_expr": "            net.showError(e);",
+      "rule": "Null on success or swallowed buffer failure; the error kind otherwise.",
+      "tests": [
+        "test_c08_arc_net_provider_send_client_registration",
+        "test_all_c08_arc_net_provider_send_client_input_evidence_is_exact",
+        "test_arc_net_provider_send_client_state",
+        "test_reference_graph_and_actual_c08_arc_net_provider_send_client"
+      ],
+      "runtime_proof": "/root/C08ArcNetProviderSendClientProof"
+    },
+    "source_arc_net_provider_send_client_state_result.shown_error": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_arc_net_provider_send_client_state",
+      "godot_symbol": "source_arc_net_provider_send_client_state_result.shown_error",
+      "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+      "java_method": "ArcNetProvider.sendClient(Object,boolean)",
+      "java_expr": "            net.showError(e);",
+      "rule": "True only when the buffer failure was shown and swallowed.",
+      "tests": [
+        "test_c08_arc_net_provider_send_client_registration",
+        "test_all_c08_arc_net_provider_send_client_input_evidence_is_exact",
+        "test_arc_net_provider_send_client_state",
+        "test_reference_graph_and_actual_c08_arc_net_provider_send_client"
+      ],
+      "runtime_proof": "/root/C08ArcNetProviderSendClientProof"
+    },
+    "source_arc_net_provider_dispose_state_input.client_dispose_error": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_arc_net_provider_dispose_state",
+      "godot_symbol": "source_arc_net_provider_dispose_state_input.client_dispose_error",
+      "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+      "java_method": "ArcNetProvider.dispose()",
+      "java_expr": "        }catch(IOException ignored){",
+      "rule": "Precomputed client dispose failure kind, empty on success.",
+      "tests": [
+        "test_c08_arc_net_provider_dispose_registration",
+        "test_all_c08_arc_net_provider_dispose_input_evidence_is_exact",
+        "test_arc_net_provider_dispose_state",
+        "test_reference_graph_and_actual_c08_arc_net_provider_dispose"
+      ],
+      "runtime_proof": "/root/C08ArcNetProviderDisposeProof"
+    },
+    "source_arc_net_provider_dispose_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_arc_net_provider_dispose_state",
+      "godot_symbol": "source_arc_net_provider_dispose_state_result.ops",
+      "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+      "java_method": "ArcNetProvider.dispose()",
+      "java_expr": "        disconnectClient();",
+      "rule": "Client leg, server leg, client dispose op sequence.",
+      "tests": [
+        "test_c08_arc_net_provider_dispose_registration",
+        "test_all_c08_arc_net_provider_dispose_input_evidence_is_exact",
+        "test_arc_net_provider_dispose_state",
+        "test_reference_graph_and_actual_c08_arc_net_provider_dispose"
+      ],
+      "runtime_proof": "/root/C08ArcNetProviderDisposeProof"
+    },
+    "source_arc_net_provider_dispose_state_result.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_arc_net_provider_dispose_state",
+      "godot_symbol": "source_arc_net_provider_dispose_state_result.error",
+      "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+      "java_method": "ArcNetProvider.dispose()",
+      "java_expr": "        }catch(IOException ignored){",
+      "rule": "Null on success or ignored IOException; the error kind otherwise.",
+      "tests": [
+        "test_c08_arc_net_provider_dispose_registration",
+        "test_all_c08_arc_net_provider_dispose_input_evidence_is_exact",
+        "test_arc_net_provider_dispose_state",
+        "test_reference_graph_and_actual_c08_arc_net_provider_dispose"
+      ],
+      "runtime_proof": "/root/C08ArcNetProviderDisposeProof"
+    },
+    "source_arc_net_provider_dispose_state_result.io_swallowed": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_arc_net_provider_dispose_state",
+      "godot_symbol": "source_arc_net_provider_dispose_state_result.io_swallowed",
+      "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+      "java_method": "ArcNetProvider.dispose()",
+      "java_expr": "        }catch(IOException ignored){",
+      "rule": "True only when an IOException was ignored.",
+      "tests": [
+        "test_c08_arc_net_provider_dispose_registration",
+        "test_all_c08_arc_net_provider_dispose_input_evidence_is_exact",
+        "test_arc_net_provider_dispose_state",
+        "test_reference_graph_and_actual_c08_arc_net_provider_dispose"
+      ],
+      "runtime_proof": "/root/C08ArcNetProviderDisposeProof"
+    },
+    "source_arc_net_provider_host_server_state_input.port": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_arc_net_provider_host_server_state",
+      "godot_symbol": "source_arc_net_provider_host_server_state_input.port",
+      "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+      "java_method": "ArcNetProvider.hostServer(int)",
+      "java_expr": "        server.bind(port, port);",
+      "rule": "Port bound for both legs.",
+      "tests": [
+        "test_c08_arc_net_provider_host_server_registration",
+        "test_all_c08_arc_net_provider_host_server_input_evidence_is_exact",
+        "test_arc_net_provider_host_server_state",
+        "test_reference_graph_and_actual_c08_arc_net_provider_host_server"
+      ],
+      "runtime_proof": "/root/C08ArcNetProviderHostServerProof"
+    },
+    "source_arc_net_provider_host_server_state_input.bind_error": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_arc_net_provider_host_server_state",
+      "godot_symbol": "source_arc_net_provider_host_server_state_input.bind_error",
+      "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+      "java_method": "ArcNetProvider.hostServer(int)",
+      "java_expr": "    public void hostServer(int port) throws IOException{",
+      "rule": "Precomputed bind failure kind, empty on success.",
+      "tests": [
+        "test_c08_arc_net_provider_host_server_registration",
+        "test_all_c08_arc_net_provider_host_server_input_evidence_is_exact",
+        "test_arc_net_provider_host_server_state",
+        "test_reference_graph_and_actual_c08_arc_net_provider_host_server"
+      ],
+      "runtime_proof": "/root/C08ArcNetProviderHostServerProof"
+    },
+    "source_arc_net_provider_host_server_state_input.run_error": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_arc_net_provider_host_server_state",
+      "godot_symbol": "source_arc_net_provider_host_server_state_input.run_error",
+      "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+      "java_method": "ArcNetProvider.hostServer(int)",
+      "java_expr": "                if(!(e instanceof ClosedSelectorException)) Threads.throwAppException(e);",
+      "rule": "Precomputed server-thread failure kind, empty when it runs clean.",
+      "tests": [
+        "test_c08_arc_net_provider_host_server_registration",
+        "test_all_c08_arc_net_provider_host_server_input_evidence_is_exact",
+        "test_arc_net_provider_host_server_state",
+        "test_reference_graph_and_actual_c08_arc_net_provider_host_server"
+      ],
+      "runtime_proof": "/root/C08ArcNetProviderHostServerProof"
+    },
+    "source_arc_net_provider_host_server_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_arc_net_provider_host_server_state",
+      "godot_symbol": "source_arc_net_provider_host_server_state_result.ops",
+      "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+      "java_method": "ArcNetProvider.hostServer(int)",
+      "java_expr": "        connections.clear();",
+      "rule": "Clear, bind, then thread create/daemon/start ops.",
+      "tests": [
+        "test_c08_arc_net_provider_host_server_registration",
+        "test_all_c08_arc_net_provider_host_server_input_evidence_is_exact",
+        "test_arc_net_provider_host_server_state",
+        "test_reference_graph_and_actual_c08_arc_net_provider_host_server"
+      ],
+      "runtime_proof": "/root/C08ArcNetProviderHostServerProof"
+    },
+    "source_arc_net_provider_host_server_state_result.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_arc_net_provider_host_server_state",
+      "godot_symbol": "source_arc_net_provider_host_server_state_result.error",
+      "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+      "java_method": "ArcNetProvider.hostServer(int)",
+      "java_expr": "    public void hostServer(int port) throws IOException{",
+      "rule": "Bind failure kind, null on success.",
+      "tests": [
+        "test_c08_arc_net_provider_host_server_registration",
+        "test_all_c08_arc_net_provider_host_server_input_evidence_is_exact",
+        "test_arc_net_provider_host_server_state",
+        "test_reference_graph_and_actual_c08_arc_net_provider_host_server"
+      ],
+      "runtime_proof": "/root/C08ArcNetProviderHostServerProof"
+    },
+    "source_arc_net_provider_host_server_state_result.thread_started": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_arc_net_provider_host_server_state",
+      "godot_symbol": "source_arc_net_provider_host_server_state_result.thread_started",
+      "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+      "java_method": "ArcNetProvider.hostServer(int)",
+      "java_expr": "        serverThread.start();",
+      "rule": "True only when the bind succeeded and the thread started.",
+      "tests": [
+        "test_c08_arc_net_provider_host_server_registration",
+        "test_all_c08_arc_net_provider_host_server_input_evidence_is_exact",
+        "test_arc_net_provider_host_server_state",
+        "test_reference_graph_and_actual_c08_arc_net_provider_host_server"
+      ],
+      "runtime_proof": "/root/C08ArcNetProviderHostServerProof"
+    },
+    "source_arc_net_provider_host_server_state_result.run_error_handling": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_arc_net_provider_host_server_state",
+      "godot_symbol": "source_arc_net_provider_host_server_state_result.run_error_handling",
+      "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+      "java_method": "ArcNetProvider.hostServer(int)",
+      "java_expr": "                if(!(e instanceof ClosedSelectorException)) Threads.throwAppException(e);",
+      "rule": "none, swallowed, throw_app_exception, or not_started.",
+      "tests": [
+        "test_c08_arc_net_provider_host_server_registration",
+        "test_all_c08_arc_net_provider_host_server_input_evidence_is_exact",
+        "test_arc_net_provider_host_server_state",
+        "test_reference_graph_and_actual_c08_arc_net_provider_host_server"
+      ],
+      "runtime_proof": "/root/C08ArcNetProviderHostServerProof"
+    },
+    "source_arc_net_provider_close_server_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_arc_net_provider_close_server_state",
+      "godot_symbol": "source_arc_net_provider_close_server_state_result.ops",
+      "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+      "java_method": "ArcNetProvider.closeServer()",
+      "java_expr": "        mainExecutor.submit(server::stop);",
+      "rule": "Clear then submit-stop op sequence.",
+      "tests": [
+        "test_c08_arc_net_provider_close_server_registration",
+        "test_all_c08_arc_net_provider_close_server_input_evidence_is_exact",
+        "test_arc_net_provider_close_server_state",
+        "test_reference_graph_and_actual_c08_arc_net_provider_close_server"
+      ],
+      "runtime_proof": "/root/C08ArcNetProviderCloseServerProof"
+    },
+    "source_arc_net_provider_close_server_state_result.connections": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_arc_net_provider_close_server_state",
+      "godot_symbol": "source_arc_net_provider_close_server_state_result.connections",
+      "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+      "java_method": "ArcNetProvider.closeServer()",
+      "java_expr": "    public void closeServer(){",
+      "rule": "Connections after the clear: empty.",
+      "tests": [
+        "test_c08_arc_net_provider_close_server_registration",
+        "test_all_c08_arc_net_provider_close_server_input_evidence_is_exact",
+        "test_arc_net_provider_close_server_state",
+        "test_reference_graph_and_actual_c08_arc_net_provider_close_server"
+      ],
+      "runtime_proof": "/root/C08ArcNetProviderCloseServerProof"
+    },
+    "source_arc_net_provider_close_server_state_result.stop_submitted": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_arc_net_provider_close_server_state",
+      "godot_symbol": "source_arc_net_provider_close_server_state_result.stop_submitted",
+      "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+      "java_method": "ArcNetProvider.closeServer()",
+      "java_expr": "        mainExecutor.submit(server::stop);",
+      "rule": "Stop submitted to the executor, not executed inline.",
+      "tests": [
+        "test_c08_arc_net_provider_close_server_registration",
+        "test_all_c08_arc_net_provider_close_server_input_evidence_is_exact",
+        "test_arc_net_provider_close_server_state",
+        "test_reference_graph_and_actual_c08_arc_net_provider_close_server"
+      ],
+      "runtime_proof": "/root/C08ArcNetProviderCloseServerProof"
+    },
+    "source_arc_net_provider_arc_connection_close_state_input.connected": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_arc_net_provider_arc_connection_close_state",
+      "godot_symbol": "source_arc_net_provider_arc_connection_close_state_input.connected",
+      "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+      "java_method": "ArcNetProvider.ArcConnection.close()",
+      "java_expr": "            if(connection.isConnected()) connection.close(DcReason.closed);",
+      "rule": "Precomputed connection.isConnected() read.",
+      "tests": [
+        "test_c08_arc_net_provider_arc_connection_close_registration",
+        "test_all_c08_arc_net_provider_arc_connection_close_input_evidence_is_exact",
+        "test_arc_net_provider_arc_connection_close_state",
+        "test_reference_graph_and_actual_c08_arc_net_provider_arc_connection_close"
+      ],
+      "runtime_proof": "/root/C08ArcNetProviderArcConnectionCloseProof"
+    },
+    "source_arc_net_provider_arc_connection_close_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_arc_net_provider_arc_connection_close_state",
+      "godot_symbol": "source_arc_net_provider_arc_connection_close_state_result.ops",
+      "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+      "java_method": "ArcNetProvider.ArcConnection.close()",
+      "java_expr": "            if(connection.isConnected()) connection.close(DcReason.closed);",
+      "rule": "Close op only when connected.",
+      "tests": [
+        "test_c08_arc_net_provider_arc_connection_close_registration",
+        "test_all_c08_arc_net_provider_arc_connection_close_input_evidence_is_exact",
+        "test_arc_net_provider_arc_connection_close_state",
+        "test_reference_graph_and_actual_c08_arc_net_provider_arc_connection_close"
+      ],
+      "runtime_proof": "/root/C08ArcNetProviderArcConnectionCloseProof"
+    },
+    "source_arc_net_provider_arc_connection_close_state_result.closed": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_arc_net_provider_arc_connection_close_state",
+      "godot_symbol": "source_arc_net_provider_arc_connection_close_state_result.closed",
+      "java_source": "core/src/mindustry/net/ArcNetProvider.java",
+      "java_method": "ArcNetProvider.ArcConnection.close()",
+      "java_expr": "            if(connection.isConnected()) connection.close(DcReason.closed);",
+      "rule": "True only when the close actually ran.",
+      "tests": [
+        "test_c08_arc_net_provider_arc_connection_close_registration",
+        "test_all_c08_arc_net_provider_arc_connection_close_input_evidence_is_exact",
+        "test_arc_net_provider_arc_connection_close_state",
+        "test_reference_graph_and_actual_c08_arc_net_provider_arc_connection_close"
+      ],
+      "runtime_proof": "/root/C08ArcNetProviderArcConnectionCloseProof"
     }
   },
   "version": 1

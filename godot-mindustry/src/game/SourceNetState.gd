@@ -2898,6 +2898,41 @@ static func source_arc_net_provider_is_local_state(any_local: bool, loopback: bo
 	return {"is_local": interface_present}
 
 
+# ArcNetProvider.disconnectClient() (N2893,
+# ArcNetProvider.java:237-241): the UDP error-rate
+# window resets before the client leg closes, in
+# that order; no server state is touched.
+static func source_arc_net_provider_disconnect_client_state() -> Dictionary:
+	return {"ops": [["client_udp_error_rate_reset"], ["client_close"]], "udp_error_rate_reset": true, "client_closed": true}
+
+# ArcNetProvider.sendClient(Object,boolean) (N2893,
+# ArcNetProvider.java:243-255): reliable sends go
+# TCP, unreliable UDP; a buffer over/underflow is
+# routed to the error display and swallowed so a
+# bad send disconnects instead of crashing, while
+# any other error propagates.
+static func source_arc_net_provider_send_client_state(object: Variant, reliable: bool, send_error: String) -> Dictionary:
+	var ops: Array = [["client_send_tcp", object] if reliable else ["client_send_udp", object]]
+	if send_error == "":
+		return {"ops": ops, "error": null, "shown_error": false}
+	if send_error == "BufferOverflowException" or send_error == "BufferUnderflowException":
+		ops.append(["show_error", send_error])
+		return {"ops": ops, "error": null, "shown_error": true}
+	return {"ops": ops, "error": send_error, "shown_error": false}
+
+# ArcNetProvider.dispose() (N2893,
+# ArcNetProvider.java:317-325): client leg first,
+# server leg second, then the client itself; an
+# IOException from that last step is ignored,
+# anything else propagates.
+static func source_arc_net_provider_dispose_state(client_dispose_error: String) -> Dictionary:
+	var ops: Array = [["disconnect_client"], ["close_server"], ["client_dispose"]]
+	if client_dispose_error == "IOException":
+		return {"ops": ops, "error": null, "io_swallowed": true}
+	if client_dispose_error == "":
+		return {"ops": ops, "error": null, "io_swallowed": false}
+	return {"ops": ops, "error": client_dispose_error, "io_swallowed": false}
+
 # ArcNetProvider.getConnections() (ArcNetProvider.java):
 # public Iterable<ArcConnection> getConnections(){
 # return connections;
@@ -2907,6 +2942,45 @@ static func source_arc_net_provider_is_local_state(any_local: bool, loopback: bo
 static func source_arc_net_provider_get_connections_state(connections: Array) -> Dictionary:
 	return {"connections": connections}
 
+
+# ArcNetProvider.hostServer(int) (N2893,
+# ArcNetProvider.java:332-346): connections clear
+# before the bind, and the bind uses the same port
+# for both legs; a bind failure leaves the clear
+# done but no thread. On success a daemon thread
+# runs the server; a closed-selector failure in
+# that thread is swallowed, any other throwable is
+# rethrown to the app.
+static func source_arc_net_provider_host_server_state(port: int, bind_error: String, run_error: String) -> Dictionary:
+	var ops: Array = [["connections_clear"], ["server_bind", port, port]]
+	if bind_error != "":
+		return {"ops": ops, "error": bind_error, "thread_started": false, "run_error_handling": "not_started"}
+	ops.append(["thread_create", "Net Server"])
+	ops.append(["thread_set_daemon", true])
+	ops.append(["thread_start"])
+	var handling := "none"
+	if run_error == "ClosedSelectorException":
+		handling = "swallowed"
+	elif run_error != "":
+		handling = "throw_app_exception"
+	return {"ops": ops, "error": null, "thread_started": true, "run_error_handling": handling}
+
+# ArcNetProvider.closeServer() (N2893,
+# ArcNetProvider.java:348-352): connections clear
+# immediately, but the stop itself is only
+# submitted to the main executor -- it does not
+# run inline on this call.
+static func source_arc_net_provider_close_server_state() -> Dictionary:
+	return {"ops": [["connections_clear"], ["submit_server_stop"]], "connections": [], "stop_submitted": true}
+
+# ArcNetProvider.ArcConnection.close() (N2893,
+# ArcNetProvider.java:415-418): a connected
+# connection closes with the closed reason; an
+# already-disconnected one is a pure no-op.
+static func source_arc_net_provider_arc_connection_close_state(connected: bool) -> Dictionary:
+	if connected:
+		return {"ops": [["connection_close", "closed"]], "closed": true}
+	return {"ops": [], "closed": false}
 
 # ArcNetProvider.PacketSerializer.read (N2891,
 # ArcNetProvider.java:435-482): stream descriptor.
