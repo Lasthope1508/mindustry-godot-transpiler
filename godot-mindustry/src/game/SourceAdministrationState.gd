@@ -547,6 +547,15 @@ static func source_administration_config_set_state(key: String, value: Variant) 
 static func source_administration_config_is_default_state(current_value: Variant, default_value: Variant) -> Dictionary:
 	return {"is_default": current_value == default_value}
 
+# Administration.Config.debug() (N2887 twin-register, owner N2630,
+# Administration.java:611-613): private static delegate to
+# Config.debug.bool(); N2630 already owns both lines and ported the
+# body as source_administration_debug_state below -- this registers
+# the method under its real Config name, exact-empty, no re-claim.
+# Frame supplies the resolved settings bool.
+static func source_administration_config_debug_state(debug_value: bool) -> Dictionary:
+	return {"debug": debug_value}
+
 # Administration.debug() (Administration.java:611-612):
 #     private static boolean debug(){
 #         return Config.debug.bool();
@@ -750,6 +759,18 @@ static func source_administration_force_save_state(state: Dictionary) -> Diction
 	if persisted:
 		state["modified"] = false
 	return {"state": state, "modified": bool(state.get("modified", false)), "persisted": persisted}
+
+# Administration.banPlayer(String) (N2887, Administration.java:216-218):
+# banPlayerID(uuid) runs first; a true result short-circuits the
+# || and getInfo/banPlayerIP never evaluate. On a false ID leg,
+# getInfo(uuid).lastIP feeds banPlayerIP; getInfo is getCreateInfo,
+# so absent info is created with lastIP "<unknown>" and that literal
+# is IP-banned. Frame supplies both callee results precomputed.
+static func source_administration_ban_player_state(uuid: String, ban_id_result: bool, info_present: bool, last_ip: Variant, ban_ip_result: bool) -> Dictionary:
+	if ban_id_result:
+		return {"banned": true, "ops": [["ban_player_id", uuid]], "ip_leg_evaluated": false, "info_created": false}
+	var ip: Variant = last_ip if info_present else "<unknown>"
+	return {"banned": ban_ip_result, "ops": [["ban_player_id", uuid], ["get_info", uuid], ["ban_player_ip", ip]], "ip_leg_evaluated": true, "info_created": not info_present}
 
 # Administration.banPlayerIP(String) (Administration.java:224-239): an
 # already-banned IP returns false without saving; otherwise every PlayerInfo

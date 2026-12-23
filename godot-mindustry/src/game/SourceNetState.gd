@@ -784,6 +784,13 @@ static func source_net_new_packet_state(packet_id: int, packet_types: Array) -> 
 static func source_net_set_client_connected_state() -> Dictionary:
 	return {"active": true, "server": false}
 
+# Net.discoverServers(Cons<Host>, Runnable) (N2887, Net.java:232-234):
+# one-line provider delegate; both callbacks pass through uninvoked
+# and no discovery thread starts in GD. Null descriptors pass
+# through (Java would only fail inside the provider).
+static func source_net_discover_servers_state(cons: Variant, done: Variant) -> Dictionary:
+	return {"ops": [["provider_discover_servers", cons, done]]}
+
 # Net.getConnections() (N2671, Net.java:239-241):
 #     public Iterable<NetConnection> getConnections(){
 #         return (Iterable<NetConnection>)provider.getConnections();
@@ -821,6 +828,14 @@ static func source_net_set_connect_filter_state(connect_filter: Variant) -> Dict
 static func source_net_get_connect_filter_state(connect_filter: Variant) -> Dictionary:
 	return {"connect_filter": connect_filter}
 
+# Net.pingHost(String, int, Cons<Host>, Cons<Exception>) (N2887,
+# Net.java:383-385): only submits a lambda to pingExecutor; the
+# provider.pingHost call inside runs later on the pooled thread.
+# Ops nest submit(provider_ping_host(...)); port passes through
+# unvalidated and neither callback fires in GD.
+static func source_net_ping_host_state(address: String, port: int, valid: Variant, failed: Variant) -> Dictionary:
+	return {"ops": [["ping_executor_submit", ["provider_ping_host", address, port, valid, failed]]]}
+
 # Net.active() (Net.java:390-391):
 #     public boolean active(){
 #         return active;
@@ -841,6 +856,20 @@ static func source_net_active_state(active: bool) -> Dictionary:
 # both fields already read.
 static func source_net_server_state(server: bool, active: bool) -> Dictionary:
 	return {"server": server and active}
+
+# Net.client() (N2887 twin-register, owner N804, Net.java:404-406):
+# N804 quoted the net.client() call line only as dependency
+# evidence and no GD function existed; decl+return claimed here.
+# !server && active over precomputed field reads -- an inactive
+# non-server and an active server are both not clients.
+static func source_net_is_client_state(server: bool, active: bool) -> Dictionary:
+	return {"client": not server and active}
+
+# SteamAdmin.fetch() (N2887, SteamAdmin.java:17-19): no-arg
+# delegate to fetch(false), so the cache-bust leg is never taken
+# from this overload; the fetch(boolean) body is a later slice.
+static func source_steam_admin_fetch_state() -> Dictionary:
+	return {"ops": [["fetch", false]], "cache_bust": false}
 
 # SteamAdmin.isBanned(String) (N2651, SteamAdmin.java:65-69):
 #     public static boolean isBanned(String id){
@@ -874,6 +903,14 @@ static func source_steam_admin_is_banned_state(id: String, steampublichost2: boo
 # (SteamAdmin.java:65) in Java order.
 static func source_steam_admin_is_admin_state(id: String, admins: Array) -> Dictionary:
 	return {"is_admin": id.begins_with("steam:") and admins.has(id.substr(6))}
+
+# NetworkIO.writeString(ByteBuffer, String) (N2887,
+# NetworkIO.java:219-221): delegate to writeString(buffer, string,
+# 32) with hard-coded maxlen 32; the callee truncation/length-byte
+# body is a later NetworkIO slice. Distinct from the TypeIO
+# writeString(ByteBuffer, String) of N2712.
+static func source_network_io_write_string_state(buffer: Variant, string: Variant) -> Dictionary:
+	return {"ops": [["write_string", buffer, string, 32]], "maxlen": 32}
 
 # NetworkIO.readString(ByteBuffer) (N2655, NetworkIO.java:223-228):
 #     private static String readString(ByteBuffer buffer){

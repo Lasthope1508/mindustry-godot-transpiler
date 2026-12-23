@@ -221042,7 +221042,7 @@
           "status": "source-backed",
           "java_source": "core/src/mindustry/world/blocks/defense/turrets/ContinuousLiquidTurret.java",
           "java_expr": "ammoTypes.get(b.liquids.current())",
-          "rule": "The building's current liquid, b.liquids.current() — the last received/loaded liquid (LiquidModule.java:80-83); the port reads it from the liquid module's \"current\" via SourceLiquidModuleState.source_current_state and passes the liquid name on the frame.",
+          "rule": "The building's current liquid, b.liquids.current() \u2014 the last received/loaded liquid (LiquidModule.java:80-83); the port reads it from the liquid module's \"current\" via SourceLiquidModuleState.source_current_state and passes the liquid name on the frame.",
           "used_by": [
             "SourceConsumeState.source_cost_multiplier_for_block_state"
           ]
@@ -243364,7 +243364,7 @@
           "status": "source-backed",
           "java_source": "core/src/mindustry/world/blocks/production/Drill.java",
           "java_expr": "Item item = to == null ? null : to.drop();",
-          "rule": "The drop of the linked tile found by the tier-req search (`Item item = to == null ? null : to.drop();`, Drill.java:163), or null when no linked tile drops an item; the search itself (`Tile to = tile.getLinkedTilesAs(this, tempTiles).find(...)`, :162) is deferred to the caller (the batch-8 scope §2.6) -- this slice never ports it.",
+          "rule": "The drop of the linked tile found by the tier-req search (`Item item = to == null ? null : to.drop();`, Drill.java:163), or null when no linked tile drops an item; the search itself (`Tile to = tile.getLinkedTilesAs(this, tempTiles).find(...)`, :162) is deferred to the caller (the batch-8 scope \u00a72.6) -- this slice never ports it.",
           "used_by": [
             "SourceBurstDrillBuildState.source_drill_draw_place_state"
           ]
@@ -260906,7 +260906,7 @@
           "status": "source-backed",
           "java_source": "core/src/mindustry/entities/comp/BuildingComp.java",
           "java_expr": "public double sense(LAccess sensor){",
-          "rule": "The stamped frame, with the 4 live graph keys set (`last_scaled_power_in` / `last_scaled_power_out` / `last_power_stored` / `last_capacity`, copied from the owner's snapshot — a key absent from the update stays untouched, so the frame keeps the previous tick's value on the cheat branch and the dispatch keeps handled:false when no update ran) plus every key the frame already carried (`public double sense(LAccess sensor){`, BuildingComp.java:2093-2126).",
+          "rule": "The stamped frame, with the 4 live graph keys set (`last_scaled_power_in` / `last_scaled_power_out` / `last_power_stored` / `last_capacity`, copied from the owner's snapshot \u2014 a key absent from the update stays untouched, so the frame keeps the previous tick's value on the cheat branch and the dispatch keeps handled:false when no update ran) plus every key the frame already carried (`public double sense(LAccess sensor){`, BuildingComp.java:2093-2126).",
           "used_by": [
             "SourceTurretBuildState.source_turret_power_graph_last_values_stamp_state"
           ]
@@ -281941,7 +281941,7 @@
           "status": "source-backed",
           "java_source": "core/src/mindustry/maps/generators/PlanetGenerator.java",
           "java_expr": "sector.hasBase()",
-          "rule": "Whether the sector itself has a base (PlanetGenerator.java:56, `sector.hasBase()`): the precomputed live sector state -- Sector.hasBase is live and NOT ported here (draft C8-28 §4).",
+          "rule": "Whether the sector itself has a base (PlanetGenerator.java:56, `sector.hasBase()`): the precomputed live sector state -- Sector.hasBase is live and NOT ported here (draft C8-28 \u00a74).",
           "used_by": [
             "SourcePlanetGeneratorState.source_planet_generator_allow_landing_state"
           ]
@@ -281999,7 +281999,7 @@
           "status": "source-backed",
           "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
           "java_expr": "sector.hasBase()",
-          "rule": "Whether the sector itself has a base (SerpuloPlanetGenerator.java:97, `sector.hasBase()`): the precomputed live sector state -- Sector.hasBase is live and NOT ported here (draft C8-28 §4).",
+          "rule": "Whether the sector itself has a base (SerpuloPlanetGenerator.java:97, `sector.hasBase()`): the precomputed live sector state -- Sector.hasBase is live and NOT ported here (draft C8-28 \u00a74).",
           "used_by": [
             "SourcePlanetGeneratorState.source_serpulo_planet_generator_allow_landing_state"
           ]
@@ -405581,6 +405581,403 @@
       },
       "runtime_proof": "/root/C08BlocksLoadProof",
       "rule": "Source-backed Blocks.load() state."
+    },
+    "source_administration_ban_player_state_input": {
+      "status": "active",
+      "owner": "SourceAdministrationState.source_administration_ban_player_state",
+      "source_slice": "N2887",
+      "keys": {
+        "uuid": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "    public boolean banPlayer(String uuid){",
+          "rule": "Player UUID passed to banPlayerID and getInfo.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_ban_player_state"
+          ]
+        },
+        "ban_id_result": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        return banPlayerID(uuid) || banPlayerIP(getInfo(uuid).lastIP);",
+          "rule": "Precomputed banPlayerID(uuid) result; true short-circuits the IP leg.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_ban_player_state"
+          ]
+        },
+        "info_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        return banPlayerID(uuid) || banPlayerIP(getInfo(uuid).lastIP);",
+          "rule": "Whether getInfo(uuid) finds an existing PlayerInfo; absent info is created by getCreateInfo with lastIP \"<unknown>\".",
+          "used_by": [
+            "SourceAdministrationState.source_administration_ban_player_state"
+          ]
+        },
+        "last_ip": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        return banPlayerID(uuid) || banPlayerIP(getInfo(uuid).lastIP);",
+          "rule": "Precomputed getInfo(uuid).lastIP when info is present.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_ban_player_state"
+          ]
+        },
+        "ban_ip_result": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        return banPlayerID(uuid) || banPlayerIP(getInfo(uuid).lastIP);",
+          "rule": "Precomputed banPlayerIP(lastIP) result, only evaluated when the ID leg is false.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_ban_player_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08AdministrationBanPlayerProof",
+      "rule": "Source-backed Administration.banPlayer(String) state."
+    },
+    "source_administration_ban_player_state_result": {
+      "status": "active",
+      "owner": "SourceAdministrationState.source_administration_ban_player_state",
+      "source_slice": "N2887",
+      "keys": {
+        "banned": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        return banPlayerID(uuid) || banPlayerIP(getInfo(uuid).lastIP);",
+          "rule": "banPlayerID(uuid) || banPlayerIP(getInfo(uuid).lastIP) with Java short-circuit.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_ban_player_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        return banPlayerID(uuid) || banPlayerIP(getInfo(uuid).lastIP);",
+          "rule": "Call order: ban_player_id first; get_info and ban_player_ip only when the ID leg is false.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_ban_player_state"
+          ]
+        },
+        "ip_leg_evaluated": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        return banPlayerID(uuid) || banPlayerIP(getInfo(uuid).lastIP);",
+          "rule": "False when banPlayerID already returned true (|| short-circuit).",
+          "used_by": [
+            "SourceAdministrationState.source_administration_ban_player_state"
+          ]
+        },
+        "info_created": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        return banPlayerID(uuid) || banPlayerIP(getInfo(uuid).lastIP);",
+          "rule": "True when the IP leg runs and getInfo had to create the PlayerInfo (lastIP defaults to \"<unknown>\").",
+          "used_by": [
+            "SourceAdministrationState.source_administration_ban_player_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08AdministrationBanPlayerProof",
+      "rule": "Source-backed Administration.banPlayer(String) state."
+    },
+    "source_administration_config_debug_state_input": {
+      "status": "active",
+      "owner": "SourceAdministrationState.source_administration_config_debug_state",
+      "source_slice": "N2887",
+      "keys": {
+        "debug_value": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "            return Config.debug.bool();",
+          "rule": "Precomputed Config.debug.bool() settings read.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_config_debug_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08AdministrationConfigDebugProof",
+      "rule": "Source-backed Administration.Config.debug() state."
+    },
+    "source_administration_config_debug_state_result": {
+      "status": "active",
+      "owner": "SourceAdministrationState.source_administration_config_debug_state",
+      "source_slice": "N2887",
+      "keys": {
+        "debug": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "            return Config.debug.bool();",
+          "rule": "The debug config value, returned as-is.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_config_debug_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08AdministrationConfigDebugProof",
+      "rule": "Source-backed Administration.Config.debug() state."
+    },
+    "source_net_discover_servers_state_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_discover_servers_state",
+      "source_slice": "N2887",
+      "keys": {
+        "cons": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Net.java",
+          "java_expr": "    public void discoverServers(Cons<Host> cons, Runnable done){",
+          "rule": "Host consumer callback descriptor, passed through uninvoked.",
+          "used_by": [
+            "SourceNetState.source_net_discover_servers_state"
+          ]
+        },
+        "done": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Net.java",
+          "java_expr": "    public void discoverServers(Cons<Host> cons, Runnable done){",
+          "rule": "Completion runnable descriptor, passed through uninvoked.",
+          "used_by": [
+            "SourceNetState.source_net_discover_servers_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetDiscoverServersProof",
+      "rule": "Source-backed Net.discoverServers(Cons<Host>,Runnable) state."
+    },
+    "source_net_discover_servers_state_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_discover_servers_state",
+      "source_slice": "N2887",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Net.java",
+          "java_expr": "        provider.discoverServers(cons, done);",
+          "rule": "Single provider delegate op carrying both callback descriptors in Java order.",
+          "used_by": [
+            "SourceNetState.source_net_discover_servers_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetDiscoverServersProof",
+      "rule": "Source-backed Net.discoverServers(Cons<Host>,Runnable) state."
+    },
+    "source_net_ping_host_state_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_ping_host_state",
+      "source_slice": "N2887",
+      "keys": {
+        "address": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Net.java",
+          "java_expr": "    public void pingHost(String address, int port, Cons<Host> valid, Cons<Exception> failed){",
+          "rule": "Host address passed to provider.pingHost inside the submitted lambda.",
+          "used_by": [
+            "SourceNetState.source_net_ping_host_state"
+          ]
+        },
+        "port": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Net.java",
+          "java_expr": "    public void pingHost(String address, int port, Cons<Host> valid, Cons<Exception> failed){",
+          "rule": "Port passed through unchanged, including 0 and negative values.",
+          "used_by": [
+            "SourceNetState.source_net_ping_host_state"
+          ]
+        },
+        "valid": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Net.java",
+          "java_expr": "    public void pingHost(String address, int port, Cons<Host> valid, Cons<Exception> failed){",
+          "rule": "Success callback descriptor, passed through uninvoked.",
+          "used_by": [
+            "SourceNetState.source_net_ping_host_state"
+          ]
+        },
+        "failed": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Net.java",
+          "java_expr": "    public void pingHost(String address, int port, Cons<Host> valid, Cons<Exception> failed){",
+          "rule": "Failure callback descriptor, passed through uninvoked.",
+          "used_by": [
+            "SourceNetState.source_net_ping_host_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetPingHostProof",
+      "rule": "Source-backed Net.pingHost(String,int,Cons<Host>,Cons<Exception>) state."
+    },
+    "source_net_ping_host_state_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_ping_host_state",
+      "source_slice": "N2887",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Net.java",
+          "java_expr": "        pingExecutor.submit(() -> provider.pingHost(address, port, valid, failed));",
+          "rule": "pingExecutor.submit wrapping the provider.pingHost call with all four arguments in Java order.",
+          "used_by": [
+            "SourceNetState.source_net_ping_host_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetPingHostProof",
+      "rule": "Source-backed Net.pingHost(String,int,Cons<Host>,Cons<Exception>) state."
+    },
+    "source_net_is_client_state_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_is_client_state",
+      "source_slice": "N2887",
+      "keys": {
+        "server": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Net.java",
+          "java_expr": "        return !server && active;",
+          "rule": "Precomputed server field read.",
+          "used_by": [
+            "SourceNetState.source_net_is_client_state"
+          ]
+        },
+        "active": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Net.java",
+          "java_expr": "        return !server && active;",
+          "rule": "Precomputed active field read.",
+          "used_by": [
+            "SourceNetState.source_net_is_client_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetIsClientProof",
+      "rule": "Source-backed Net.client() state."
+    },
+    "source_net_is_client_state_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_is_client_state",
+      "source_slice": "N2887",
+      "keys": {
+        "client": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Net.java",
+          "java_expr": "        return !server && active;",
+          "rule": "!server && active: true only for an active non-server.",
+          "used_by": [
+            "SourceNetState.source_net_is_client_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetIsClientProof",
+      "rule": "Source-backed Net.client() state."
+    },
+    "source_network_io_write_string_state_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_network_io_write_string_state",
+      "source_slice": "N2887",
+      "keys": {
+        "buffer": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/NetworkIO.java",
+          "java_expr": "    private static void writeString(ByteBuffer buffer, String string){",
+          "rule": "ByteBuffer descriptor passed to the three-arg writeString callee.",
+          "used_by": [
+            "SourceNetState.source_network_io_write_string_state"
+          ]
+        },
+        "string": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/NetworkIO.java",
+          "java_expr": "    private static void writeString(ByteBuffer buffer, String string){",
+          "rule": "String passed through; null only fails inside the callee.",
+          "used_by": [
+            "SourceNetState.source_network_io_write_string_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetworkIOWriteStringProof",
+      "rule": "Source-backed NetworkIO.writeString(ByteBuffer,String) state."
+    },
+    "source_network_io_write_string_state_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_network_io_write_string_state",
+      "source_slice": "N2887",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/NetworkIO.java",
+          "java_expr": "        writeString(buffer, string, 32);",
+          "rule": "Single delegate op to writeString(buffer, string, 32).",
+          "used_by": [
+            "SourceNetState.source_network_io_write_string_state"
+          ]
+        },
+        "maxlen": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/NetworkIO.java",
+          "java_expr": "        writeString(buffer, string, 32);",
+          "rule": "The hard-coded maxlen 32 of the two-arg overload.",
+          "used_by": [
+            "SourceNetState.source_network_io_write_string_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetworkIOWriteStringProof",
+      "rule": "Source-backed NetworkIO.writeString(ByteBuffer,String) state."
+    },
+    "source_steam_admin_fetch_state_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_steam_admin_fetch_state",
+      "source_slice": "N2887",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/SteamAdmin.java",
+          "java_expr": "        fetch(false);",
+          "rule": "Single delegate op fetch(false).",
+          "used_by": [
+            "SourceNetState.source_steam_admin_fetch_state"
+          ]
+        },
+        "cache_bust": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/SteamAdmin.java",
+          "java_expr": "        fetch(false);",
+          "rule": "Always false: the no-arg overload never busts the cache.",
+          "used_by": [
+            "SourceNetState.source_steam_admin_fetch_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SteamAdminFetchProof",
+      "rule": "Source-backed SteamAdmin.fetch() state."
     }
   },
   "version": 1

@@ -56593,7 +56593,7 @@
         "test_lifecycle_golden_runtime_and_initialized_consumption"
       ],
       "runtime_proof": "/root/Main.LiquidModuleLifecycleProof",
-      "rule": "Same canonical storage frame/ID representation as N1993–N1995. Explicit field initializer allocates a fresh zeroed array and null instance flow; lifecycle methods preserve source assignment order and existing flow identity."
+      "rule": "Same canonical storage frame/ID representation as N1993\u2013N1995. Explicit field initializer allocates a fresh zeroed array and null instance flow; lifecycle methods preserve source assignment order and existing flow identity."
     },
     "SourceLiquidModuleState.source_current_state": {
       "status": "active",
@@ -56616,7 +56616,7 @@
         "test_lifecycle_golden_runtime_and_initialized_consumption"
       ],
       "runtime_proof": "/root/Main.LiquidModuleLifecycleProof",
-      "rule": "Same canonical storage frame/ID representation as N1993–N1995. Explicit field initializer allocates a fresh zeroed array and null instance flow; lifecycle methods preserve source assignment order and existing flow identity."
+      "rule": "Same canonical storage frame/ID representation as N1993\u2013N1995. Explicit field initializer allocates a fresh zeroed array and null instance flow; lifecycle methods preserve source assignment order and existing flow identity."
     },
     "SourceLiquidModuleState.source_current_amount_state": {
       "status": "active",
@@ -56639,7 +56639,7 @@
         "test_lifecycle_golden_runtime_and_initialized_consumption"
       ],
       "runtime_proof": "/root/Main.LiquidModuleLifecycleProof",
-      "rule": "Same canonical storage frame/ID representation as N1993–N1995. Explicit field initializer allocates a fresh zeroed array and null instance flow; lifecycle methods preserve source assignment order and existing flow identity."
+      "rule": "Same canonical storage frame/ID representation as N1993\u2013N1995. Explicit field initializer allocates a fresh zeroed array and null instance flow; lifecycle methods preserve source assignment order and existing flow identity."
     },
     "SourceLiquidModuleState.source_clear_state": {
       "status": "active",
@@ -56664,7 +56664,7 @@
         "test_lifecycle_golden_runtime_and_initialized_consumption"
       ],
       "runtime_proof": "/root/Main.LiquidModuleLifecycleProof",
-      "rule": "Same canonical storage frame/ID representation as N1993–N1995. Explicit field initializer allocates a fresh zeroed array and null instance flow; lifecycle methods preserve source assignment order and existing flow identity."
+      "rule": "Same canonical storage frame/ID representation as N1993\u2013N1995. Explicit field initializer allocates a fresh zeroed array and null instance flow; lifecycle methods preserve source assignment order and existing flow identity."
     },
     "SourceLiquidModuleState.source_reset_state": {
       "status": "active",
@@ -56699,7 +56699,7 @@
         "test_lifecycle_golden_runtime_and_initialized_consumption"
       ],
       "runtime_proof": "/root/Main.LiquidModuleLifecycleProof",
-      "rule": "Same canonical storage frame/ID representation as N1993–N1995. Explicit field initializer allocates a fresh zeroed array and null instance flow; lifecycle methods preserve source assignment order and existing flow identity."
+      "rule": "Same canonical storage frame/ID representation as N1993\u2013N1995. Explicit field initializer allocates a fresh zeroed array and null instance flow; lifecycle methods preserve source assignment order and existing flow identity."
     },
     "SourceLiquidModuleState.source_set_state": {
       "status": "active",
@@ -56734,7 +56734,7 @@
         "test_lifecycle_golden_runtime_and_initialized_consumption"
       ],
       "runtime_proof": "/root/Main.LiquidModuleLifecycleProof",
-      "rule": "Same canonical storage frame/ID representation as N1993–N1995. Explicit field initializer allocates a fresh zeroed array and null instance flow; lifecycle methods preserve source assignment order and existing flow identity."
+      "rule": "Same canonical storage frame/ID representation as N1993\u2013N1995. Explicit field initializer allocates a fresh zeroed array and null instance flow; lifecycle methods preserve source assignment order and existing flow identity."
     },
     "SourceContentRegistryRuntimeState.source_liquid_catalog_state": {
       "status": "active",
@@ -61922,7 +61922,7 @@
         "test_turret_live_loop_registration"
       ],
       "runtime_proof": "/root/TurretLiveLoopProof",
-      "rule": "Source-backed turret tick frame wiring; the tick refreshes the frame keys the ammo path reads (block_implementation, team_id, rules_state, cheating from TeamComp.cheating()) and preserves the frame's enabled flag (Building.enabled, BuildingComp.java:77 — what shouldConsume() returns), so a disabled turret stays disabled across ticks and the power graph reads it live."
+      "rule": "Source-backed turret tick frame wiring; the tick refreshes the frame keys the ammo path reads (block_implementation, team_id, rules_state, cheating from TeamComp.cheating()) and preserves the frame's enabled flag (Building.enabled, BuildingComp.java:77 \u2014 what shouldConsume() returns), so a disabled turret stays disabled across ticks and the power graph reads it live."
     },
     "SourceTurretBuildState.source_turret_bind_frame_state": {
       "status": "active",
@@ -64016,7 +64016,7 @@
         "test_stamp_reads_factory_should_consume_and_first_pass_flag"
       ],
       "runtime_proof": "/root/C06PowerShouldConsumeProof",
-      "rule": "Source-backed power-graph consumer live should-consume value; the helper reads a placed building's live frame enabled flag, so the grouped consumer dict carries what ConsumePower.requestedPower() and PowerGraph.getPowerNeeded() read. For a factory-family frame the should_consume value is the family's per-class shouldConsume() body — the GenericCrafter output-full gate (an output item over itemCapacity, or every output liquid full) or the adjacent family's own body — and shouldConsumePower is the frame's live updateConsumption first-pass flag, false when a non-power consumer fails (source exhaustion) and true when cheating or no consumer fails."
+      "rule": "Source-backed power-graph consumer live should-consume value; the helper reads a placed building's live frame enabled flag, so the grouped consumer dict carries what ConsumePower.requestedPower() and PowerGraph.getPowerNeeded() read. For a factory-family frame the should_consume value is the family's per-class shouldConsume() body \u2014 the GenericCrafter output-full gate (an output item over itemCapacity, or every output liquid full) or the adjacent family's own body \u2014 and shouldConsumePower is the frame's live updateConsumption first-pass flag, false when a non-power consumer fails (source exhaustion) and true when cheating or no consumer fails."
     },
     "SourceUnitFactoryBuildState.source_unit_factory_consume_state": {
       "status": "active",
@@ -162218,6 +162218,230 @@
       ],
       "runtime_proof": "/root/C08BlocksLoadProof",
       "rule": "Source-backed Blocks.load() state."
+    },
+    "SourceAdministrationState.source_administration_ban_player_state": {
+      "status": "active",
+      "source_slice": "N2887",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "source_method": "Administration.banPlayer(String)",
+      "params": [
+        {
+          "name": "uuid",
+          "type": "String",
+          "schema": "source_administration_ban_player_state_input.uuid"
+        },
+        {
+          "name": "ban_id_result",
+          "type": "bool",
+          "schema": "source_administration_ban_player_state_input.ban_id_result"
+        },
+        {
+          "name": "info_present",
+          "type": "bool",
+          "schema": "source_administration_ban_player_state_input.info_present"
+        },
+        {
+          "name": "last_ip",
+          "type": "Variant",
+          "schema": "source_administration_ban_player_state_input.last_ip"
+        },
+        {
+          "name": "ban_ip_result",
+          "type": "bool",
+          "schema": "source_administration_ban_player_state_input.ban_ip_result"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "banned",
+        "ops",
+        "ip_leg_evaluated",
+        "info_created"
+      ],
+      "tests": [
+        "test_c08_administration_ban_player_registration",
+        "test_all_c08_administration_ban_player_input_evidence_is_exact",
+        "test_administration_ban_player_state",
+        "test_reference_graph_and_actual_c08_administration_ban_player"
+      ],
+      "runtime_proof": "/root/C08AdministrationBanPlayerProof",
+      "rule": "Source-backed Administration.banPlayer(String) state."
+    },
+    "SourceAdministrationState.source_administration_config_debug_state": {
+      "status": "active",
+      "source_slice": "N2887",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "source_method": "Administration.Config.debug()",
+      "params": [
+        {
+          "name": "debug_value",
+          "type": "bool",
+          "schema": "source_administration_config_debug_state_input.debug_value"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "debug"
+      ],
+      "tests": [
+        "test_c08_administration_config_debug_registration",
+        "test_all_c08_administration_config_debug_input_evidence_is_exact",
+        "test_administration_config_debug_state",
+        "test_reference_graph_and_actual_c08_administration_config_debug"
+      ],
+      "runtime_proof": "/root/C08AdministrationConfigDebugProof",
+      "rule": "Source-backed Administration.Config.debug() state."
+    },
+    "SourceNetState.source_net_discover_servers_state": {
+      "status": "active",
+      "source_slice": "N2887",
+      "java_source": "core/src/mindustry/net/Net.java",
+      "source_method": "Net.discoverServers(Cons<Host>,Runnable)",
+      "params": [
+        {
+          "name": "cons",
+          "type": "Variant",
+          "schema": "source_net_discover_servers_state_input.cons"
+        },
+        {
+          "name": "done",
+          "type": "Variant",
+          "schema": "source_net_discover_servers_state_input.done"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops"
+      ],
+      "tests": [
+        "test_c08_net_discover_servers_registration",
+        "test_all_c08_net_discover_servers_input_evidence_is_exact",
+        "test_net_discover_servers_state",
+        "test_reference_graph_and_actual_c08_net_discover_servers"
+      ],
+      "runtime_proof": "/root/C08NetDiscoverServersProof",
+      "rule": "Source-backed Net.discoverServers(Cons<Host>,Runnable) state."
+    },
+    "SourceNetState.source_net_ping_host_state": {
+      "status": "active",
+      "source_slice": "N2887",
+      "java_source": "core/src/mindustry/net/Net.java",
+      "source_method": "Net.pingHost(String,int,Cons<Host>,Cons<Exception>)",
+      "params": [
+        {
+          "name": "address",
+          "type": "String",
+          "schema": "source_net_ping_host_state_input.address"
+        },
+        {
+          "name": "port",
+          "type": "int",
+          "schema": "source_net_ping_host_state_input.port"
+        },
+        {
+          "name": "valid",
+          "type": "Variant",
+          "schema": "source_net_ping_host_state_input.valid"
+        },
+        {
+          "name": "failed",
+          "type": "Variant",
+          "schema": "source_net_ping_host_state_input.failed"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops"
+      ],
+      "tests": [
+        "test_c08_net_ping_host_registration",
+        "test_all_c08_net_ping_host_input_evidence_is_exact",
+        "test_net_ping_host_state",
+        "test_reference_graph_and_actual_c08_net_ping_host"
+      ],
+      "runtime_proof": "/root/C08NetPingHostProof",
+      "rule": "Source-backed Net.pingHost(String,int,Cons<Host>,Cons<Exception>) state."
+    },
+    "SourceNetState.source_net_is_client_state": {
+      "status": "active",
+      "source_slice": "N2887",
+      "java_source": "core/src/mindustry/net/Net.java",
+      "source_method": "Net.client()",
+      "params": [
+        {
+          "name": "server",
+          "type": "bool",
+          "schema": "source_net_is_client_state_input.server"
+        },
+        {
+          "name": "active",
+          "type": "bool",
+          "schema": "source_net_is_client_state_input.active"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "client"
+      ],
+      "tests": [
+        "test_c08_net_is_client_registration",
+        "test_all_c08_net_is_client_input_evidence_is_exact",
+        "test_net_is_client_state",
+        "test_reference_graph_and_actual_c08_net_is_client"
+      ],
+      "runtime_proof": "/root/C08NetIsClientProof",
+      "rule": "Source-backed Net.client() state."
+    },
+    "SourceNetState.source_network_io_write_string_state": {
+      "status": "active",
+      "source_slice": "N2887",
+      "java_source": "core/src/mindustry/net/NetworkIO.java",
+      "source_method": "NetworkIO.writeString(ByteBuffer,String)",
+      "params": [
+        {
+          "name": "buffer",
+          "type": "Variant",
+          "schema": "source_network_io_write_string_state_input.buffer"
+        },
+        {
+          "name": "string",
+          "type": "Variant",
+          "schema": "source_network_io_write_string_state_input.string"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "maxlen"
+      ],
+      "tests": [
+        "test_c08_network_io_write_string_registration",
+        "test_all_c08_network_io_write_string_input_evidence_is_exact",
+        "test_network_io_write_string_state",
+        "test_reference_graph_and_actual_c08_network_io_write_string"
+      ],
+      "runtime_proof": "/root/C08NetworkIOWriteStringProof",
+      "rule": "Source-backed NetworkIO.writeString(ByteBuffer,String) state."
+    },
+    "SourceNetState.source_steam_admin_fetch_state": {
+      "status": "active",
+      "source_slice": "N2887",
+      "java_source": "core/src/mindustry/net/SteamAdmin.java",
+      "source_method": "SteamAdmin.fetch()",
+      "params": [],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "cache_bust"
+      ],
+      "tests": [
+        "test_c08_steam_admin_fetch_registration",
+        "test_all_c08_steam_admin_fetch_input_evidence_is_exact",
+        "test_steam_admin_fetch_state",
+        "test_reference_graph_and_actual_c08_steam_admin_fetch"
+      ],
+      "runtime_proof": "/root/C08SteamAdminFetchProof",
+      "rule": "Source-backed SteamAdmin.fetch() state."
     }
   },
   "policy": {

@@ -164265,7 +164265,7 @@
       "java_source": "core/src/mindustry/world/blocks/defense/turrets/ContinuousLiquidTurret.java",
       "java_method": "init()",
       "java_expr": "ammoTypes.get(b.liquids.current())",
-      "rule": "The building's current liquid, b.liquids.current() — the last received/loaded liquid (LiquidModule.java:80-83); the port reads it from the liquid module's \"current\" via SourceLiquidModuleState.source_current_state and passes the liquid name on the frame.",
+      "rule": "The building's current liquid, b.liquids.current() \u2014 the last received/loaded liquid (LiquidModule.java:80-83); the port reads it from the liquid module's \"current\" via SourceLiquidModuleState.source_current_state and passes the liquid name on the frame.",
       "tests": [
         "test_continuous_liquid_turret_cost_multiplier_registration",
         "test_all_continuous_liquid_turret_cost_multiplier_input_evidence_is_exact",
@@ -188528,7 +188528,7 @@
       "java_source": "core/src/mindustry/entities/comp/BuildingComp.java",
       "java_method": "BuildingComp.sense(LAccess)",
       "java_expr": "public double sense(LAccess sensor){",
-      "rule": "The stamped frame, with the 4 live graph keys set (`last_scaled_power_in` / `last_scaled_power_out` / `last_power_stored` / `last_capacity`, copied from the owner's snapshot — a key absent from the update stays untouched, so the frame keeps the previous tick's value on the cheat branch and the dispatch keeps handled:false when no update ran) plus every key the frame already carried (`public double sense(LAccess sensor){`, BuildingComp.java:2093-2126).",
+      "rule": "The stamped frame, with the 4 live graph keys set (`last_scaled_power_in` / `last_scaled_power_out` / `last_power_stored` / `last_capacity`, copied from the owner's snapshot \u2014 a key absent from the update stays untouched, so the frame keeps the previous tick's value on the cheat branch and the dispatch keeps handled:false when no update ran) plus every key the frame already carried (`public double sense(LAccess sensor){`, BuildingComp.java:2093-2126).",
       "tests": [
         "test_c07_turret_power_graph_last_values_stamp_registration",
         "test_all_c07_turret_power_graph_last_values_stamp_input_evidence_is_exact",
@@ -209730,7 +209730,7 @@
       "java_source": "core/src/mindustry/maps/generators/PlanetGenerator.java",
       "java_method": "PlanetGenerator.allowLanding(Sector)",
       "java_expr": "sector.hasBase()",
-      "rule": "Whether the sector itself has a base (PlanetGenerator.java:56, `sector.hasBase()`): the precomputed live sector state -- Sector.hasBase is live and NOT ported here (draft C8-28 §4).",
+      "rule": "Whether the sector itself has a base (PlanetGenerator.java:56, `sector.hasBase()`): the precomputed live sector state -- Sector.hasBase is live and NOT ported here (draft C8-28 \u00a74).",
       "tests": [
         "test_c08_planet_generator_allow_landing_registration",
         "test_all_c08_planet_generator_allow_landing_input_evidence_is_exact",
@@ -209794,7 +209794,7 @@
       "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
       "java_method": "SerpuloPlanetGenerator.allowLanding(Sector)",
       "java_expr": "sector.hasBase()",
-      "rule": "Whether the sector itself has a base (SerpuloPlanetGenerator.java:97, `sector.hasBase()`): the precomputed live sector state -- Sector.hasBase is live and NOT ported here (draft C8-28 §4).",
+      "rule": "Whether the sector itself has a base (SerpuloPlanetGenerator.java:97, `sector.hasBase()`): the precomputed live sector state -- Sector.hasBase is live and NOT ported here (draft C8-28 \u00a74).",
       "tests": [
         "test_c08_serpulo_planet_generator_allow_landing_registration",
         "test_all_c08_serpulo_planet_generator_allow_landing_input_evidence_is_exact",
@@ -366921,6 +366921,454 @@
         "test_reference_graph_and_actual_c08_blocks_load"
       ],
       "runtime_proof": "/root/C08BlocksLoadProof"
+    },
+    "source_administration_ban_player_state_input.uuid": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_ban_player_state",
+      "godot_symbol": "source_administration_ban_player_state_input.uuid",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.banPlayer(String)",
+      "java_expr": "    public boolean banPlayer(String uuid){",
+      "rule": "Player UUID passed to banPlayerID and getInfo.",
+      "tests": [
+        "test_c08_administration_ban_player_registration",
+        "test_all_c08_administration_ban_player_input_evidence_is_exact",
+        "test_administration_ban_player_state",
+        "test_reference_graph_and_actual_c08_administration_ban_player"
+      ],
+      "runtime_proof": "/root/C08AdministrationBanPlayerProof"
+    },
+    "source_administration_ban_player_state_input.ban_id_result": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_ban_player_state",
+      "godot_symbol": "source_administration_ban_player_state_input.ban_id_result",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.banPlayer(String)",
+      "java_expr": "        return banPlayerID(uuid) || banPlayerIP(getInfo(uuid).lastIP);",
+      "rule": "Precomputed banPlayerID(uuid) result; true short-circuits the IP leg.",
+      "tests": [
+        "test_c08_administration_ban_player_registration",
+        "test_all_c08_administration_ban_player_input_evidence_is_exact",
+        "test_administration_ban_player_state",
+        "test_reference_graph_and_actual_c08_administration_ban_player"
+      ],
+      "runtime_proof": "/root/C08AdministrationBanPlayerProof"
+    },
+    "source_administration_ban_player_state_input.info_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_ban_player_state",
+      "godot_symbol": "source_administration_ban_player_state_input.info_present",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.banPlayer(String)",
+      "java_expr": "        return banPlayerID(uuid) || banPlayerIP(getInfo(uuid).lastIP);",
+      "rule": "Whether getInfo(uuid) finds an existing PlayerInfo; absent info is created by getCreateInfo with lastIP \"<unknown>\".",
+      "tests": [
+        "test_c08_administration_ban_player_registration",
+        "test_all_c08_administration_ban_player_input_evidence_is_exact",
+        "test_administration_ban_player_state",
+        "test_reference_graph_and_actual_c08_administration_ban_player"
+      ],
+      "runtime_proof": "/root/C08AdministrationBanPlayerProof"
+    },
+    "source_administration_ban_player_state_input.last_ip": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_ban_player_state",
+      "godot_symbol": "source_administration_ban_player_state_input.last_ip",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.banPlayer(String)",
+      "java_expr": "        return banPlayerID(uuid) || banPlayerIP(getInfo(uuid).lastIP);",
+      "rule": "Precomputed getInfo(uuid).lastIP when info is present.",
+      "tests": [
+        "test_c08_administration_ban_player_registration",
+        "test_all_c08_administration_ban_player_input_evidence_is_exact",
+        "test_administration_ban_player_state",
+        "test_reference_graph_and_actual_c08_administration_ban_player"
+      ],
+      "runtime_proof": "/root/C08AdministrationBanPlayerProof"
+    },
+    "source_administration_ban_player_state_input.ban_ip_result": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_ban_player_state",
+      "godot_symbol": "source_administration_ban_player_state_input.ban_ip_result",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.banPlayer(String)",
+      "java_expr": "        return banPlayerID(uuid) || banPlayerIP(getInfo(uuid).lastIP);",
+      "rule": "Precomputed banPlayerIP(lastIP) result, only evaluated when the ID leg is false.",
+      "tests": [
+        "test_c08_administration_ban_player_registration",
+        "test_all_c08_administration_ban_player_input_evidence_is_exact",
+        "test_administration_ban_player_state",
+        "test_reference_graph_and_actual_c08_administration_ban_player"
+      ],
+      "runtime_proof": "/root/C08AdministrationBanPlayerProof"
+    },
+    "source_administration_ban_player_state_result.banned": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_ban_player_state",
+      "godot_symbol": "source_administration_ban_player_state_result.banned",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.banPlayer(String)",
+      "java_expr": "        return banPlayerID(uuid) || banPlayerIP(getInfo(uuid).lastIP);",
+      "rule": "banPlayerID(uuid) || banPlayerIP(getInfo(uuid).lastIP) with Java short-circuit.",
+      "tests": [
+        "test_c08_administration_ban_player_registration",
+        "test_all_c08_administration_ban_player_input_evidence_is_exact",
+        "test_administration_ban_player_state",
+        "test_reference_graph_and_actual_c08_administration_ban_player"
+      ],
+      "runtime_proof": "/root/C08AdministrationBanPlayerProof"
+    },
+    "source_administration_ban_player_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_ban_player_state",
+      "godot_symbol": "source_administration_ban_player_state_result.ops",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.banPlayer(String)",
+      "java_expr": "        return banPlayerID(uuid) || banPlayerIP(getInfo(uuid).lastIP);",
+      "rule": "Call order: ban_player_id first; get_info and ban_player_ip only when the ID leg is false.",
+      "tests": [
+        "test_c08_administration_ban_player_registration",
+        "test_all_c08_administration_ban_player_input_evidence_is_exact",
+        "test_administration_ban_player_state",
+        "test_reference_graph_and_actual_c08_administration_ban_player"
+      ],
+      "runtime_proof": "/root/C08AdministrationBanPlayerProof"
+    },
+    "source_administration_ban_player_state_result.ip_leg_evaluated": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_ban_player_state",
+      "godot_symbol": "source_administration_ban_player_state_result.ip_leg_evaluated",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.banPlayer(String)",
+      "java_expr": "        return banPlayerID(uuid) || banPlayerIP(getInfo(uuid).lastIP);",
+      "rule": "False when banPlayerID already returned true (|| short-circuit).",
+      "tests": [
+        "test_c08_administration_ban_player_registration",
+        "test_all_c08_administration_ban_player_input_evidence_is_exact",
+        "test_administration_ban_player_state",
+        "test_reference_graph_and_actual_c08_administration_ban_player"
+      ],
+      "runtime_proof": "/root/C08AdministrationBanPlayerProof"
+    },
+    "source_administration_ban_player_state_result.info_created": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_ban_player_state",
+      "godot_symbol": "source_administration_ban_player_state_result.info_created",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.banPlayer(String)",
+      "java_expr": "        return banPlayerID(uuid) || banPlayerIP(getInfo(uuid).lastIP);",
+      "rule": "True when the IP leg runs and getInfo had to create the PlayerInfo (lastIP defaults to \"<unknown>\").",
+      "tests": [
+        "test_c08_administration_ban_player_registration",
+        "test_all_c08_administration_ban_player_input_evidence_is_exact",
+        "test_administration_ban_player_state",
+        "test_reference_graph_and_actual_c08_administration_ban_player"
+      ],
+      "runtime_proof": "/root/C08AdministrationBanPlayerProof"
+    },
+    "source_administration_config_debug_state_input.debug_value": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_config_debug_state",
+      "godot_symbol": "source_administration_config_debug_state_input.debug_value",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.Config.debug()",
+      "java_expr": "            return Config.debug.bool();",
+      "rule": "Precomputed Config.debug.bool() settings read.",
+      "tests": [
+        "test_c08_administration_config_debug_registration",
+        "test_all_c08_administration_config_debug_input_evidence_is_exact",
+        "test_administration_config_debug_state",
+        "test_reference_graph_and_actual_c08_administration_config_debug"
+      ],
+      "runtime_proof": "/root/C08AdministrationConfigDebugProof"
+    },
+    "source_administration_config_debug_state_result.debug": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_config_debug_state",
+      "godot_symbol": "source_administration_config_debug_state_result.debug",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.Config.debug()",
+      "java_expr": "            return Config.debug.bool();",
+      "rule": "The debug config value, returned as-is.",
+      "tests": [
+        "test_c08_administration_config_debug_registration",
+        "test_all_c08_administration_config_debug_input_evidence_is_exact",
+        "test_administration_config_debug_state",
+        "test_reference_graph_and_actual_c08_administration_config_debug"
+      ],
+      "runtime_proof": "/root/C08AdministrationConfigDebugProof"
+    },
+    "source_net_discover_servers_state_input.cons": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_discover_servers_state",
+      "godot_symbol": "source_net_discover_servers_state_input.cons",
+      "java_source": "core/src/mindustry/net/Net.java",
+      "java_method": "Net.discoverServers(Cons<Host>,Runnable)",
+      "java_expr": "    public void discoverServers(Cons<Host> cons, Runnable done){",
+      "rule": "Host consumer callback descriptor, passed through uninvoked.",
+      "tests": [
+        "test_c08_net_discover_servers_registration",
+        "test_all_c08_net_discover_servers_input_evidence_is_exact",
+        "test_net_discover_servers_state",
+        "test_reference_graph_and_actual_c08_net_discover_servers"
+      ],
+      "runtime_proof": "/root/C08NetDiscoverServersProof"
+    },
+    "source_net_discover_servers_state_input.done": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_discover_servers_state",
+      "godot_symbol": "source_net_discover_servers_state_input.done",
+      "java_source": "core/src/mindustry/net/Net.java",
+      "java_method": "Net.discoverServers(Cons<Host>,Runnable)",
+      "java_expr": "    public void discoverServers(Cons<Host> cons, Runnable done){",
+      "rule": "Completion runnable descriptor, passed through uninvoked.",
+      "tests": [
+        "test_c08_net_discover_servers_registration",
+        "test_all_c08_net_discover_servers_input_evidence_is_exact",
+        "test_net_discover_servers_state",
+        "test_reference_graph_and_actual_c08_net_discover_servers"
+      ],
+      "runtime_proof": "/root/C08NetDiscoverServersProof"
+    },
+    "source_net_discover_servers_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_discover_servers_state",
+      "godot_symbol": "source_net_discover_servers_state_result.ops",
+      "java_source": "core/src/mindustry/net/Net.java",
+      "java_method": "Net.discoverServers(Cons<Host>,Runnable)",
+      "java_expr": "        provider.discoverServers(cons, done);",
+      "rule": "Single provider delegate op carrying both callback descriptors in Java order.",
+      "tests": [
+        "test_c08_net_discover_servers_registration",
+        "test_all_c08_net_discover_servers_input_evidence_is_exact",
+        "test_net_discover_servers_state",
+        "test_reference_graph_and_actual_c08_net_discover_servers"
+      ],
+      "runtime_proof": "/root/C08NetDiscoverServersProof"
+    },
+    "source_net_ping_host_state_input.address": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_ping_host_state",
+      "godot_symbol": "source_net_ping_host_state_input.address",
+      "java_source": "core/src/mindustry/net/Net.java",
+      "java_method": "Net.pingHost(String,int,Cons<Host>,Cons<Exception>)",
+      "java_expr": "    public void pingHost(String address, int port, Cons<Host> valid, Cons<Exception> failed){",
+      "rule": "Host address passed to provider.pingHost inside the submitted lambda.",
+      "tests": [
+        "test_c08_net_ping_host_registration",
+        "test_all_c08_net_ping_host_input_evidence_is_exact",
+        "test_net_ping_host_state",
+        "test_reference_graph_and_actual_c08_net_ping_host"
+      ],
+      "runtime_proof": "/root/C08NetPingHostProof"
+    },
+    "source_net_ping_host_state_input.port": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_ping_host_state",
+      "godot_symbol": "source_net_ping_host_state_input.port",
+      "java_source": "core/src/mindustry/net/Net.java",
+      "java_method": "Net.pingHost(String,int,Cons<Host>,Cons<Exception>)",
+      "java_expr": "    public void pingHost(String address, int port, Cons<Host> valid, Cons<Exception> failed){",
+      "rule": "Port passed through unchanged, including 0 and negative values.",
+      "tests": [
+        "test_c08_net_ping_host_registration",
+        "test_all_c08_net_ping_host_input_evidence_is_exact",
+        "test_net_ping_host_state",
+        "test_reference_graph_and_actual_c08_net_ping_host"
+      ],
+      "runtime_proof": "/root/C08NetPingHostProof"
+    },
+    "source_net_ping_host_state_input.valid": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_ping_host_state",
+      "godot_symbol": "source_net_ping_host_state_input.valid",
+      "java_source": "core/src/mindustry/net/Net.java",
+      "java_method": "Net.pingHost(String,int,Cons<Host>,Cons<Exception>)",
+      "java_expr": "    public void pingHost(String address, int port, Cons<Host> valid, Cons<Exception> failed){",
+      "rule": "Success callback descriptor, passed through uninvoked.",
+      "tests": [
+        "test_c08_net_ping_host_registration",
+        "test_all_c08_net_ping_host_input_evidence_is_exact",
+        "test_net_ping_host_state",
+        "test_reference_graph_and_actual_c08_net_ping_host"
+      ],
+      "runtime_proof": "/root/C08NetPingHostProof"
+    },
+    "source_net_ping_host_state_input.failed": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_ping_host_state",
+      "godot_symbol": "source_net_ping_host_state_input.failed",
+      "java_source": "core/src/mindustry/net/Net.java",
+      "java_method": "Net.pingHost(String,int,Cons<Host>,Cons<Exception>)",
+      "java_expr": "    public void pingHost(String address, int port, Cons<Host> valid, Cons<Exception> failed){",
+      "rule": "Failure callback descriptor, passed through uninvoked.",
+      "tests": [
+        "test_c08_net_ping_host_registration",
+        "test_all_c08_net_ping_host_input_evidence_is_exact",
+        "test_net_ping_host_state",
+        "test_reference_graph_and_actual_c08_net_ping_host"
+      ],
+      "runtime_proof": "/root/C08NetPingHostProof"
+    },
+    "source_net_ping_host_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_ping_host_state",
+      "godot_symbol": "source_net_ping_host_state_result.ops",
+      "java_source": "core/src/mindustry/net/Net.java",
+      "java_method": "Net.pingHost(String,int,Cons<Host>,Cons<Exception>)",
+      "java_expr": "        pingExecutor.submit(() -> provider.pingHost(address, port, valid, failed));",
+      "rule": "pingExecutor.submit wrapping the provider.pingHost call with all four arguments in Java order.",
+      "tests": [
+        "test_c08_net_ping_host_registration",
+        "test_all_c08_net_ping_host_input_evidence_is_exact",
+        "test_net_ping_host_state",
+        "test_reference_graph_and_actual_c08_net_ping_host"
+      ],
+      "runtime_proof": "/root/C08NetPingHostProof"
+    },
+    "source_net_is_client_state_input.server": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_is_client_state",
+      "godot_symbol": "source_net_is_client_state_input.server",
+      "java_source": "core/src/mindustry/net/Net.java",
+      "java_method": "Net.client()",
+      "java_expr": "        return !server && active;",
+      "rule": "Precomputed server field read.",
+      "tests": [
+        "test_c08_net_is_client_registration",
+        "test_all_c08_net_is_client_input_evidence_is_exact",
+        "test_net_is_client_state",
+        "test_reference_graph_and_actual_c08_net_is_client"
+      ],
+      "runtime_proof": "/root/C08NetIsClientProof"
+    },
+    "source_net_is_client_state_input.active": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_is_client_state",
+      "godot_symbol": "source_net_is_client_state_input.active",
+      "java_source": "core/src/mindustry/net/Net.java",
+      "java_method": "Net.client()",
+      "java_expr": "        return !server && active;",
+      "rule": "Precomputed active field read.",
+      "tests": [
+        "test_c08_net_is_client_registration",
+        "test_all_c08_net_is_client_input_evidence_is_exact",
+        "test_net_is_client_state",
+        "test_reference_graph_and_actual_c08_net_is_client"
+      ],
+      "runtime_proof": "/root/C08NetIsClientProof"
+    },
+    "source_net_is_client_state_result.client": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_is_client_state",
+      "godot_symbol": "source_net_is_client_state_result.client",
+      "java_source": "core/src/mindustry/net/Net.java",
+      "java_method": "Net.client()",
+      "java_expr": "        return !server && active;",
+      "rule": "!server && active: true only for an active non-server.",
+      "tests": [
+        "test_c08_net_is_client_registration",
+        "test_all_c08_net_is_client_input_evidence_is_exact",
+        "test_net_is_client_state",
+        "test_reference_graph_and_actual_c08_net_is_client"
+      ],
+      "runtime_proof": "/root/C08NetIsClientProof"
+    },
+    "source_network_io_write_string_state_input.buffer": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_network_io_write_string_state",
+      "godot_symbol": "source_network_io_write_string_state_input.buffer",
+      "java_source": "core/src/mindustry/net/NetworkIO.java",
+      "java_method": "NetworkIO.writeString(ByteBuffer,String)",
+      "java_expr": "    private static void writeString(ByteBuffer buffer, String string){",
+      "rule": "ByteBuffer descriptor passed to the three-arg writeString callee.",
+      "tests": [
+        "test_c08_network_io_write_string_registration",
+        "test_all_c08_network_io_write_string_input_evidence_is_exact",
+        "test_network_io_write_string_state",
+        "test_reference_graph_and_actual_c08_network_io_write_string"
+      ],
+      "runtime_proof": "/root/C08NetworkIOWriteStringProof"
+    },
+    "source_network_io_write_string_state_input.string": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_network_io_write_string_state",
+      "godot_symbol": "source_network_io_write_string_state_input.string",
+      "java_source": "core/src/mindustry/net/NetworkIO.java",
+      "java_method": "NetworkIO.writeString(ByteBuffer,String)",
+      "java_expr": "    private static void writeString(ByteBuffer buffer, String string){",
+      "rule": "String passed through; null only fails inside the callee.",
+      "tests": [
+        "test_c08_network_io_write_string_registration",
+        "test_all_c08_network_io_write_string_input_evidence_is_exact",
+        "test_network_io_write_string_state",
+        "test_reference_graph_and_actual_c08_network_io_write_string"
+      ],
+      "runtime_proof": "/root/C08NetworkIOWriteStringProof"
+    },
+    "source_network_io_write_string_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_network_io_write_string_state",
+      "godot_symbol": "source_network_io_write_string_state_result.ops",
+      "java_source": "core/src/mindustry/net/NetworkIO.java",
+      "java_method": "NetworkIO.writeString(ByteBuffer,String)",
+      "java_expr": "        writeString(buffer, string, 32);",
+      "rule": "Single delegate op to writeString(buffer, string, 32).",
+      "tests": [
+        "test_c08_network_io_write_string_registration",
+        "test_all_c08_network_io_write_string_input_evidence_is_exact",
+        "test_network_io_write_string_state",
+        "test_reference_graph_and_actual_c08_network_io_write_string"
+      ],
+      "runtime_proof": "/root/C08NetworkIOWriteStringProof"
+    },
+    "source_network_io_write_string_state_result.maxlen": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_network_io_write_string_state",
+      "godot_symbol": "source_network_io_write_string_state_result.maxlen",
+      "java_source": "core/src/mindustry/net/NetworkIO.java",
+      "java_method": "NetworkIO.writeString(ByteBuffer,String)",
+      "java_expr": "        writeString(buffer, string, 32);",
+      "rule": "The hard-coded maxlen 32 of the two-arg overload.",
+      "tests": [
+        "test_c08_network_io_write_string_registration",
+        "test_all_c08_network_io_write_string_input_evidence_is_exact",
+        "test_network_io_write_string_state",
+        "test_reference_graph_and_actual_c08_network_io_write_string"
+      ],
+      "runtime_proof": "/root/C08NetworkIOWriteStringProof"
+    },
+    "source_steam_admin_fetch_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_steam_admin_fetch_state",
+      "godot_symbol": "source_steam_admin_fetch_state_result.ops",
+      "java_source": "core/src/mindustry/net/SteamAdmin.java",
+      "java_method": "SteamAdmin.fetch()",
+      "java_expr": "        fetch(false);",
+      "rule": "Single delegate op fetch(false).",
+      "tests": [
+        "test_c08_steam_admin_fetch_registration",
+        "test_all_c08_steam_admin_fetch_input_evidence_is_exact",
+        "test_steam_admin_fetch_state",
+        "test_reference_graph_and_actual_c08_steam_admin_fetch"
+      ],
+      "runtime_proof": "/root/C08SteamAdminFetchProof"
+    },
+    "source_steam_admin_fetch_state_result.cache_bust": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_steam_admin_fetch_state",
+      "godot_symbol": "source_steam_admin_fetch_state_result.cache_bust",
+      "java_source": "core/src/mindustry/net/SteamAdmin.java",
+      "java_method": "SteamAdmin.fetch()",
+      "java_expr": "        fetch(false);",
+      "rule": "Always false: the no-arg overload never busts the cache.",
+      "tests": [
+        "test_c08_steam_admin_fetch_registration",
+        "test_all_c08_steam_admin_fetch_input_evidence_is_exact",
+        "test_steam_admin_fetch_state",
+        "test_reference_graph_and_actual_c08_steam_admin_fetch"
+      ],
+      "runtime_proof": "/root/C08SteamAdminFetchProof"
     }
   },
   "version": 1
