@@ -412591,6 +412591,748 @@
       },
       "runtime_proof": "/root/C08WorldReloaderEndProof",
       "rule": "Source-backed WorldReloader.end() state."
+    },
+    "source_crash_handler_create_report_state_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_crash_handler_create_report_state",
+      "source_slice": "N2907",
+      "keys": {
+        "error": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/CrashHandler.java",
+          "java_expr": "        String error = writeException(exception);",
+          "rule": "writeException(exception) callee result text.",
+          "used_by": [
+            "SourceNetState.source_crash_handler_create_report_state"
+          ]
+        },
+        "cause": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/CrashHandler.java",
+          "java_expr": "        LoadedMod cause = getModCause(exception);",
+          "rule": "getModCause(exception) callee result: null or {display_name, name, version}.",
+          "used_by": [
+            "SourceNetState.source_crash_handler_create_report_state"
+          ]
+        },
+        "mods": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/CrashHandler.java",
+          "java_expr": "        var enabledMods = mods == null ? null : mods.list().select(m -> m.shouldBeEnabled() && m.isSupported());",
+          "rule": "Vars.mods: null or mod descriptors {name, version, should_be_enabled, is_supported} in mods.list() order.",
+          "used_by": [
+            "SourceNetState.source_crash_handler_create_report_state"
+          ]
+        },
+        "version_build": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/CrashHandler.java",
+          "java_expr": "        if(mods != null && mods.list().size == 0 && Version.build != -1){",
+          "rule": "Version.build, read only when mods is non-null and its list is empty.",
+          "used_by": [
+            "SourceNetState.source_crash_handler_create_report_state"
+          ]
+        },
+        "report_issue_url": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/CrashHandler.java",
+          "java_expr": "            report += \"Report this at \" + Vars.reportIssueURL + \"\\n\\n\";",
+          "rule": "Vars.reportIssueURL for the report-issue line.",
+          "used_by": [
+            "SourceNetState.source_crash_handler_create_report_state"
+          ]
+        },
+        "version_combined": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/CrashHandler.java",
+          "java_expr": "        + \"Version: \" + Version.combined() + (Version.buildDate.equals(\"unknown\") ? \"\" : \" (Built \" + Version.buildDate + \")\") + (Vars.headless ? \" (Server)\" : \"\") + \"\\n\"",
+          "rule": "Version.combined() callee result.",
+          "used_by": [
+            "SourceNetState.source_crash_handler_create_report_state"
+          ]
+        },
+        "build_date": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/CrashHandler.java",
+          "java_expr": "        + \"Version: \" + Version.combined() + (Version.buildDate.equals(\"unknown\") ? \"\" : \" (Built \" + Version.buildDate + \")\") + (Vars.headless ? \" (Server)\" : \"\") + \"\\n\"",
+          "rule": "Version.buildDate; \"unknown\" drops the Built suffix.",
+          "used_by": [
+            "SourceNetState.source_crash_handler_create_report_state"
+          ]
+        },
+        "headless": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/CrashHandler.java",
+          "java_expr": "        + \"Version: \" + Version.combined() + (Version.buildDate.equals(\"unknown\") ? \"\" : \" (Built \" + Version.buildDate + \")\") + (Vars.headless ? \" (Server)\" : \"\") + \"\\n\"",
+          "rule": "Vars.headless; adds the (Server) suffix.",
+          "used_by": [
+            "SourceNetState.source_crash_handler_create_report_state"
+          ]
+        },
+        "date_string": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/CrashHandler.java",
+          "java_expr": "        + \"Date: \" + new SimpleDateFormat(\"MMMM d, yyyy HH:mm:ss a\", Locale.getDefault()).format(new Date()) + \"\\n\"",
+          "rule": "SimpleDateFormat MMMM d, yyyy HH:mm:ss a Locale.getDefault() result descriptor.",
+          "used_by": [
+            "SourceNetState.source_crash_handler_create_report_state"
+          ]
+        },
+        "os_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/CrashHandler.java",
+          "java_expr": "        + \"OS: \" + OS.osName + (OS.osArchBits != null ? \" x\" + (OS.osArchBits) : \"\") + \" (\" + OS.osArch + \")\\n\" +",
+          "rule": "OS.osName.",
+          "used_by": [
+            "SourceNetState.source_crash_handler_create_report_state"
+          ]
+        },
+        "os_arch_bits": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/CrashHandler.java",
+          "java_expr": "        + \"OS: \" + OS.osName + (OS.osArchBits != null ? \" x\" + (OS.osArchBits) : \"\") + \" (\" + OS.osArch + \")\\n\" +",
+          "rule": "OS.osArchBits: null drops the x<bits> segment.",
+          "used_by": [
+            "SourceNetState.source_crash_handler_create_report_state"
+          ]
+        },
+        "os_arch": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/CrashHandler.java",
+          "java_expr": "        + \"OS: \" + OS.osName + (OS.osArchBits != null ? \" x\" + (OS.osArchBits) : \"\") + \" (\" + OS.osArch + \")\\n\" +",
+          "rule": "OS.osArch.",
+          "used_by": [
+            "SourceNetState.source_crash_handler_create_report_state"
+          ]
+        },
+        "graphics_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/CrashHandler.java",
+          "java_expr": "        (graphics == null || graphics.getGLVersion() == null ? \"\" : \"GL Version: \" + graphics.getGLVersion() + \"\\n\")",
+          "rule": "graphics != null; absent graphics never evaluates the GL version.",
+          "used_by": [
+            "SourceNetState.source_crash_handler_create_report_state"
+          ]
+        },
+        "gl_version": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/CrashHandler.java",
+          "java_expr": "        (graphics == null || graphics.getGLVersion() == null ? \"\" : \"GL Version: \" + graphics.getGLVersion() + \"\\n\")",
+          "rule": "graphics.getGLVersion() result: null drops the GL line.",
+          "used_by": [
+            "SourceNetState.source_crash_handler_create_report_state"
+          ]
+        },
+        "is_android": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/CrashHandler.java",
+          "java_expr": "        + ((OS.isAndroid || OS.isIos) && app != null ? \"Android API level: \" + Core.app.getVersion() + \"\\n\" : \"\")",
+          "rule": "OS.isAndroid.",
+          "used_by": [
+            "SourceNetState.source_crash_handler_create_report_state"
+          ]
+        },
+        "is_ios": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/CrashHandler.java",
+          "java_expr": "        + ((OS.isAndroid || OS.isIos) && app != null ? \"Android API level: \" + Core.app.getVersion() + \"\\n\" : \"\")",
+          "rule": "OS.isIos; iOS also prints the Android API level label.",
+          "used_by": [
+            "SourceNetState.source_crash_handler_create_report_state"
+          ]
+        },
+        "app_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/CrashHandler.java",
+          "java_expr": "        + ((OS.isAndroid || OS.isIos) && app != null ? \"Android API level: \" + Core.app.getVersion() + \"\\n\" : \"\")",
+          "rule": "app != null for the API level line.",
+          "used_by": [
+            "SourceNetState.source_crash_handler_create_report_state"
+          ]
+        },
+        "app_version": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/CrashHandler.java",
+          "java_expr": "        + ((OS.isAndroid || OS.isIos) && app != null ? \"Android API level: \" + Core.app.getVersion() + \"\\n\" : \"\")",
+          "rule": "Core.app.getVersion() result for the API level line.",
+          "used_by": [
+            "SourceNetState.source_crash_handler_create_report_state"
+          ]
+        },
+        "java_version": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/CrashHandler.java",
+          "java_expr": "        + \"Java Version: \" + OS.javaVersion + \"\\n\"",
+          "rule": "OS.javaVersion.",
+          "used_by": [
+            "SourceNetState.source_crash_handler_create_report_state"
+          ]
+        },
+        "max_memory": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/CrashHandler.java",
+          "java_expr": "        + \"Runtime Available Memory: \" + (Runtime.getRuntime().maxMemory() / 1024 / 1024) + \"mb\\n\"",
+          "rule": "Runtime maxMemory bytes; divided by 1024 twice with integer truncation.",
+          "used_by": [
+            "SourceNetState.source_crash_handler_create_report_state"
+          ]
+        },
+        "cores": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/CrashHandler.java",
+          "java_expr": "        + \"Cores: \" + OS.cores + \"\\n\"",
+          "rule": "OS.cores.",
+          "used_by": [
+            "SourceNetState.source_crash_handler_create_report_state"
+          ]
+        },
+        "state_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/CrashHandler.java",
+          "java_expr": "        + (state != null && state.data != null && state.data.getPatches().size > 0 ? \"Patches: \\n\" + state.data.getPatches().toString(\"\\n---\\n\", p -> p.patch) + \"\\n\" : \"\")",
+          "rule": "state != null for the patches section.",
+          "used_by": [
+            "SourceNetState.source_crash_handler_create_report_state"
+          ]
+        },
+        "state_data_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/CrashHandler.java",
+          "java_expr": "        + (state != null && state.data != null && state.data.getPatches().size > 0 ? \"Patches: \\n\" + state.data.getPatches().toString(\"\\n---\\n\", p -> p.patch) + \"\\n\" : \"\")",
+          "rule": "state.data != null, read only when state is present.",
+          "used_by": [
+            "SourceNetState.source_crash_handler_create_report_state"
+          ]
+        },
+        "patches": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/CrashHandler.java",
+          "java_expr": "        + (state != null && state.data != null && state.data.getPatches().size > 0 ? \"Patches: \\n\" + state.data.getPatches().toString(\"\\n---\\n\", p -> p.patch) + \"\\n\" : \"\")",
+          "rule": "state.data.getPatches() patch strings in order.",
+          "used_by": [
+            "SourceNetState.source_crash_handler_create_report_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08CrashHandlerCreateReportProof",
+      "rule": "Source-backed CrashHandler.createReport(Throwable) state."
+    },
+    "source_crash_handler_create_report_state_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_crash_handler_create_report_state",
+      "source_slice": "N2907",
+      "keys": {
+        "report": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/CrashHandler.java",
+          "java_expr": "        return report",
+          "rule": "The full crash report text.",
+          "used_by": [
+            "SourceNetState.source_crash_handler_create_report_state"
+          ]
+        },
+        "report_issue_included": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/CrashHandler.java",
+          "java_expr": "        if(mods != null && mods.list().size == 0 && Version.build != -1){",
+          "rule": "Whether the Report this at line was appended.",
+          "used_by": [
+            "SourceNetState.source_crash_handler_create_report_state"
+          ]
+        },
+        "mods_size_evaluated": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/CrashHandler.java",
+          "java_expr": "        if(mods != null && mods.list().size == 0 && Version.build != -1){",
+          "rule": "Whether mods.list().size was read; false when mods is null.",
+          "used_by": [
+            "SourceNetState.source_crash_handler_create_report_state"
+          ]
+        },
+        "build_evaluated": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/CrashHandler.java",
+          "java_expr": "        if(mods != null && mods.list().size == 0 && Version.build != -1){",
+          "rule": "Whether Version.build was read; only for a non-null empty mod list.",
+          "used_by": [
+            "SourceNetState.source_crash_handler_create_report_state"
+          ]
+        },
+        "gl_evaluated": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/CrashHandler.java",
+          "java_expr": "        (graphics == null || graphics.getGLVersion() == null ? \"\" : \"GL Version: \" + graphics.getGLVersion() + \"\\n\")",
+          "rule": "Whether graphics.getGLVersion() was evaluated; false without graphics.",
+          "used_by": [
+            "SourceNetState.source_crash_handler_create_report_state"
+          ]
+        },
+        "patches_evaluated": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/CrashHandler.java",
+          "java_expr": "        + (state != null && state.data != null && state.data.getPatches().size > 0 ? \"Patches: \\n\" + state.data.getPatches().toString(\"\\n---\\n\", p -> p.patch) + \"\\n\" : \"\")",
+          "rule": "Whether getPatches() was read; only with state and state.data present.",
+          "used_by": [
+            "SourceNetState.source_crash_handler_create_report_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08CrashHandlerCreateReportProof",
+      "rule": "Source-backed CrashHandler.createReport(Throwable) state."
+    },
+    "source_crash_handler_log_state_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_crash_handler_log_state",
+      "source_slice": "N2907",
+      "keys": {
+        "data_directory": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/CrashHandler.java",
+          "java_expr": "            Core.settings.getDataDirectory().child(\"crashes\").child(\"crash_\" + System.currentTimeMillis() + \".txt\")",
+          "rule": "Core.settings.getDataDirectory() path descriptor.",
+          "used_by": [
+            "SourceNetState.source_crash_handler_log_state"
+          ]
+        },
+        "current_time_millis": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/CrashHandler.java",
+          "java_expr": "            Core.settings.getDataDirectory().child(\"crashes\").child(\"crash_\" + System.currentTimeMillis() + \".txt\")",
+          "rule": "System.currentTimeMillis() descriptor in the file name.",
+          "used_by": [
+            "SourceNetState.source_crash_handler_log_state"
+          ]
+        },
+        "report": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/CrashHandler.java",
+          "java_expr": "            .writeString(createReport(exception));",
+          "rule": "createReport(exception) callee result written to the file.",
+          "used_by": [
+            "SourceNetState.source_crash_handler_log_state"
+          ]
+        },
+        "failure_stage": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/CrashHandler.java",
+          "java_expr": "        }catch(Throwable ignored){",
+          "rule": "Where the swallowed Throwable raises: \"\", data_directory, create_report or write_string.",
+          "used_by": [
+            "SourceNetState.source_crash_handler_log_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08CrashHandlerLogProof",
+      "rule": "Source-backed CrashHandler.log(Throwable) state."
+    },
+    "source_crash_handler_log_state_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_crash_handler_log_state",
+      "source_slice": "N2907",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/CrashHandler.java",
+          "java_expr": "            .writeString(createReport(exception));",
+          "rule": "Ordered ops: the single write_string on success, empty on any swallowed failure.",
+          "used_by": [
+            "SourceNetState.source_crash_handler_log_state"
+          ]
+        },
+        "path": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/CrashHandler.java",
+          "java_expr": "            Core.settings.getDataDirectory().child(\"crashes\").child(\"crash_\" + System.currentTimeMillis() + \".txt\")",
+          "rule": "The crashes/crash_<millis>.txt path, or null when the data directory leg threw first.",
+          "used_by": [
+            "SourceNetState.source_crash_handler_log_state"
+          ]
+        },
+        "report_evaluated": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/CrashHandler.java",
+          "java_expr": "            .writeString(createReport(exception));",
+          "rule": "Whether createReport was evaluated; false when the data directory leg threw.",
+          "used_by": [
+            "SourceNetState.source_crash_handler_log_state"
+          ]
+        },
+        "swallowed": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/CrashHandler.java",
+          "java_expr": "        }catch(Throwable ignored){",
+          "rule": "Whether catch(Throwable ignored) swallowed a failure.",
+          "used_by": [
+            "SourceNetState.source_crash_handler_log_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08CrashHandlerLogProof",
+      "rule": "Source-backed CrashHandler.log(Throwable) state."
+    },
+    "source_crash_handler_write_exception_state_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_crash_handler_write_exception_state",
+      "source_slice": "N2907",
+      "keys": {
+        "exception_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/CrashHandler.java",
+          "java_expr": "    private static String writeException(Throwable e){",
+          "rule": "Whether e is non-null; null NPEs at e.printStackTrace(pw).",
+          "used_by": [
+            "SourceNetState.source_crash_handler_write_exception_state"
+          ]
+        },
+        "stack_trace_text": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/CrashHandler.java",
+          "java_expr": "        e.printStackTrace(pw);",
+          "rule": "The printStackTrace(PrintWriter) output text descriptor.",
+          "used_by": [
+            "SourceNetState.source_crash_handler_write_exception_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08CrashHandlerWriteExceptionProof",
+      "rule": "Source-backed CrashHandler.writeException(Throwable) state."
+    },
+    "source_crash_handler_write_exception_state_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_crash_handler_write_exception_state",
+      "source_slice": "N2907",
+      "keys": {
+        "text": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/CrashHandler.java",
+          "java_expr": "        return sw.toString();",
+          "rule": "sw.toString() result, or null when the null exception threw.",
+          "used_by": [
+            "SourceNetState.source_crash_handler_write_exception_state"
+          ]
+        },
+        "threw": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/CrashHandler.java",
+          "java_expr": "        e.printStackTrace(pw);",
+          "rule": "Whether e.printStackTrace(pw) threw on a null exception.",
+          "used_by": [
+            "SourceNetState.source_crash_handler_write_exception_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/CrashHandler.java",
+          "java_expr": "        StringWriter sw = new StringWriter();",
+          "rule": "Ordered ops: string_writer, print_writer, print_stack_trace; never close or flush.",
+          "used_by": [
+            "SourceNetState.source_crash_handler_write_exception_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08CrashHandlerWriteExceptionProof",
+      "rule": "Source-backed CrashHandler.writeException(Throwable) state."
+    },
+    "source_crash_handler_handle_state_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_crash_handler_handle_state",
+      "source_slice": "N2907",
+      "keys": {
+        "log_err_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/CrashHandler.java",
+          "java_expr": "                Log.err(exception);",
+          "rule": "Whether Log.err(exception) throws into the printStackTrace fallback.",
+          "used_by": [
+            "SourceNetState.source_crash_handler_handle_state"
+          ]
+        },
+        "manual_save_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/CrashHandler.java",
+          "java_expr": "                settings.manualSave();",
+          "rule": "Whether settings.manualSave() throws into its swallowed catch.",
+          "used_by": [
+            "SourceNetState.source_crash_handler_handle_state"
+          ]
+        },
+        "username": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/CrashHandler.java",
+          "java_expr": "            if(OS.username.equals(\"anuke\") && !\"steam\".equals(Version.modifier)){",
+          "rule": "OS.username; null NPEs on equals into the outer death catch.",
+          "used_by": [
+            "SourceNetState.source_crash_handler_handle_state"
+          ]
+        },
+        "version_modifier": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/CrashHandler.java",
+          "java_expr": "            if(OS.username.equals(\"anuke\") && !\"steam\".equals(Version.modifier)){",
+          "rule": "Version.modifier before any load; \"steam\" spares the anuke early exit.",
+          "used_by": [
+            "SourceNetState.source_crash_handler_handle_state"
+          ]
+        },
+        "version_type": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/CrashHandler.java",
+          "java_expr": "                    Version.type = map.get(\"type\");",
+          "rule": "Version.type before any load.",
+          "used_by": [
+            "SourceNetState.source_crash_handler_handle_state"
+          ]
+        },
+        "version_number": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/CrashHandler.java",
+          "java_expr": "            if(Version.number == 0){",
+          "rule": "Version.number; 0 triggers the version.properties load.",
+          "used_by": [
+            "SourceNetState.source_crash_handler_handle_state"
+          ]
+        },
+        "version_build": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/CrashHandler.java",
+          "java_expr": "                        Version.build = Integer.parseInt(split[0]);",
+          "rule": "Version.build before any load.",
+          "used_by": [
+            "SourceNetState.source_crash_handler_handle_state"
+          ]
+        },
+        "version_revision": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/CrashHandler.java",
+          "java_expr": "                        Version.revision = Integer.parseInt(split[1]);",
+          "rule": "Version.revision before any load.",
+          "used_by": [
+            "SourceNetState.source_crash_handler_handle_state"
+          ]
+        },
+        "version_properties": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/CrashHandler.java",
+          "java_expr": "                    PropertiesUtils.load(map, new InputStreamReader(CrashHandler.class.getResourceAsStream(\"/version.properties\")));",
+          "rule": "Loaded /version.properties map descriptor, or null when the resource is missing.",
+          "used_by": [
+            "SourceNetState.source_crash_handler_handle_state"
+          ]
+        },
+        "properties_load_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/CrashHandler.java",
+          "java_expr": "                    PropertiesUtils.load(map, new InputStreamReader(CrashHandler.class.getResourceAsStream(\"/version.properties\")));",
+          "rule": "Whether PropertiesUtils.load throws before any field assignment.",
+          "used_by": [
+            "SourceNetState.source_crash_handler_handle_state"
+          ]
+        },
+        "app_data_directory": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/CrashHandler.java",
+          "java_expr": "                File file = new File(OS.getAppDataDirectoryString(Vars.appName), \"crashes/crash-report-\" + new SimpleDateFormat(\"MM_dd_yyyy_HH_mm_ss\").format(new Date()) + \".txt\");",
+          "rule": "OS.getAppDataDirectoryString(Vars.appName) result descriptor.",
+          "used_by": [
+            "SourceNetState.source_crash_handler_handle_state"
+          ]
+        },
+        "app_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/CrashHandler.java",
+          "java_expr": "                File file = new File(OS.getAppDataDirectoryString(Vars.appName), \"crashes/crash-report-\" + new SimpleDateFormat(\"MM_dd_yyyy_HH_mm_ss\").format(new Date()) + \".txt\");",
+          "rule": "Vars.appName passed to getAppDataDirectoryString.",
+          "used_by": [
+            "SourceNetState.source_crash_handler_handle_state"
+          ]
+        },
+        "date_string": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/CrashHandler.java",
+          "java_expr": "                File file = new File(OS.getAppDataDirectoryString(Vars.appName), \"crashes/crash-report-\" + new SimpleDateFormat(\"MM_dd_yyyy_HH_mm_ss\").format(new Date()) + \".txt\");",
+          "rule": "SimpleDateFormat MM_dd_yyyy_HH_mm_ss result descriptor in the file name.",
+          "used_by": [
+            "SourceNetState.source_crash_handler_handle_state"
+          ]
+        },
+        "report": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/CrashHandler.java",
+          "java_expr": "                new Fi(file).writeString(createReport(exception));",
+          "rule": "createReport(exception) callee result written to the report file.",
+          "used_by": [
+            "SourceNetState.source_crash_handler_handle_state"
+          ]
+        },
+        "write_failure_stage": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/CrashHandler.java",
+          "java_expr": "                Log.err(\"Failed to save local crash report.\", e);",
+          "rule": "Where the save try throws: \"\", create_report, write_string or write_listener.",
+          "used_by": [
+            "SourceNetState.source_crash_handler_handle_state"
+          ]
+        },
+        "net_dispose_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/CrashHandler.java",
+          "java_expr": "                net.dispose();",
+          "rule": "Whether net.dispose() throws into its swallowed catch.",
+          "used_by": [
+            "SourceNetState.source_crash_handler_handle_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08CrashHandlerHandleProof",
+      "rule": "Source-backed CrashHandler.handle(Throwable,Cons<File>) state."
+    },
+    "source_crash_handler_handle_state_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_crash_handler_handle_state",
+      "source_slice": "N2907",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/CrashHandler.java",
+          "java_expr": "        System.exit(1);",
+          "rule": "Ordered ops: log/manual-save, optional early exit, version load, mkdirs/write/listener or save error, net dispose, final exit.",
+          "used_by": [
+            "SourceNetState.source_crash_handler_handle_state"
+          ]
+        },
+        "version_type": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/CrashHandler.java",
+          "java_expr": "                    Version.type = map.get(\"type\");",
+          "rule": "Version.type after the call; assigned before number parses.",
+          "used_by": [
+            "SourceNetState.source_crash_handler_handle_state"
+          ]
+        },
+        "version_number": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/CrashHandler.java",
+          "java_expr": "                    Version.number = Integer.parseInt(map.get(\"number\"));",
+          "rule": "Version.number after the call; unchanged when its parse throws.",
+          "used_by": [
+            "SourceNetState.source_crash_handler_handle_state"
+          ]
+        },
+        "version_modifier": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/CrashHandler.java",
+          "java_expr": "                    Version.modifier = map.get(\"modifier\");",
+          "rule": "Version.modifier after the call; assigned before build parses.",
+          "used_by": [
+            "SourceNetState.source_crash_handler_handle_state"
+          ]
+        },
+        "version_build": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/CrashHandler.java",
+          "java_expr": "                        Version.build = Integer.parseInt(split[0]);",
+          "rule": "Version.build after the call; assigned before revision parses.",
+          "used_by": [
+            "SourceNetState.source_crash_handler_handle_state"
+          ]
+        },
+        "version_revision": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/CrashHandler.java",
+          "java_expr": "                        Version.revision = Integer.parseInt(split[1]);",
+          "rule": "Version.revision after the call.",
+          "used_by": [
+            "SourceNetState.source_crash_handler_handle_state"
+          ]
+        },
+        "report_path": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/CrashHandler.java",
+          "java_expr": "                File file = new File(OS.getAppDataDirectoryString(Vars.appName), \"crashes/crash-report-\" + new SimpleDateFormat(\"MM_dd_yyyy_HH_mm_ss\").format(new Date()) + \".txt\");",
+          "rule": "The crash-report file path, or null when an early exit or death preceded it.",
+          "used_by": [
+            "SourceNetState.source_crash_handler_handle_state"
+          ]
+        },
+        "exited_early": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/CrashHandler.java",
+          "java_expr": "                System.exit(1);",
+          "rule": "Whether the anuke custom-build System.exit(1) fired.",
+          "used_by": [
+            "SourceNetState.source_crash_handler_handle_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08CrashHandlerHandleProof",
+      "rule": "Source-backed CrashHandler.handle(Throwable,Cons<File>) state."
     }
   },
   "version": 1

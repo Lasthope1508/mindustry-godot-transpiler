@@ -1537,6 +1537,168 @@ static func source_network_io_write_string_state(buffer: Variant, string: Varian
 static func source_network_io_read_string_state(length: int, bytes: PackedByteArray) -> Dictionary:
 	return {"string": bytes.get_string_from_utf8()}
 
+# CrashHandler.createReport/log/handle (N2907, CrashHandler.java:22-117):
+# descriptor frame. writeException/getModCause/createReport are callee
+# results; mods is null or the mod list descriptors filtered here by
+# shouldBeEnabled() && isSupported(); the date strings are the
+# SimpleDateFormat results, never wall-clock; System.exit is an op
+# descriptor only and never exits. The report-issue line needs a
+# non-null empty mod list and Version.build != -1, while mods null
+# renders the no-mod-init line with no Mods prefix. In handle, the
+# anuke non-steam leg exits before version load, report write and
+# net dispose; version fields keep partial assignments when a parse
+# throws; a plain build goes through the arc canParseInt quirk where
+# the minimum int value itself reads as unparseable. Inserted before
+# getModCause in Java order.
+static func source_crash_handler_create_report_state(error: String, cause: Variant, mods: Variant, version_build: int, report_issue_url: String, version_combined: String, build_date: String, headless: bool, date_string: String, os_name: String, os_arch_bits: Variant, os_arch: String, graphics_present: bool, gl_version: Variant, is_android: bool, is_ios: bool, app_present: bool, app_version: Variant, java_version: String, max_memory: int, cores: int, state_present: bool, state_data_present: bool, patches: Array) -> Dictionary:
+	var report: String
+	if cause == null:
+		report = "Mindustry has crashed. How unfortunate.\n"
+	else:
+		report = "The mod '" + str(cause.get("display_name", "")) + "' (" + str(cause.get("name", "")) + ")" + " has caused Mindustry to crash.\n"
+	var mods_size_evaluated := false
+	var build_evaluated := false
+	var report_issue_included := false
+	if mods != null:
+		mods_size_evaluated = true
+		if mods.size() == 0:
+			build_evaluated = true
+			if version_build != -1:
+				report += "Report this at " + report_issue_url + "\n\n"
+				report_issue_included = true
+	var enabled: Array = []
+	if mods != null:
+		for mod in mods:
+			if mod.get("should_be_enabled") == true and mod.get("is_supported") == true:
+				enabled.append(mod)
+	var mods_segment: String
+	if mods == null:
+		mods_segment = "<no mod init>"
+	elif enabled.is_empty():
+		mods_segment = "Mods: none (vanilla)"
+	else:
+		var joined := ""
+		for i in enabled.size():
+			if i > 0:
+				joined += ", "
+			joined += str(enabled[i].get("name", "")) + ":" + str(enabled[i].get("version", ""))
+		mods_segment = "Mods: " + joined
+	var patches_evaluated := state_present == true and state_data_present == true
+	var patch_segment := ""
+	if patches_evaluated and patches.size() > 0:
+		var joined_patches := ""
+		for i in patches.size():
+			if i > 0:
+				joined_patches += "\n---\n"
+			joined_patches += str(patches[i])
+		patch_segment = "Patches: \n" + joined_patches + "\n"
+	report += "Version: " + version_combined + ("" if build_date == "unknown" else " (Built " + build_date + ")") + (" (Server)" if headless == true else "") + "\n"
+	report += "Date: " + date_string + "\n"
+	report += "OS: " + os_name + ((" x" + str(os_arch_bits)) if os_arch_bits != null else "") + " (" + os_arch + ")\n"
+	if graphics_present == true and gl_version != null:
+		report += "GL Version: " + str(gl_version) + "\n"
+	if (is_android == true or is_ios == true) and app_present == true:
+		report += "Android API level: " + str(app_version) + "\n"
+	report += "Java Version: " + java_version + "\n"
+	report += "Runtime Available Memory: " + str(max_memory / 1024 / 1024) + "mb\n"
+	report += "Cores: " + str(cores) + "\n"
+	if cause != null:
+		report += "Likely Cause: " + str(cause.get("display_name", "")) + " (" + str(cause.get("name", "")) + " v" + str(cause.get("version", "")) + ")\n"
+	report += mods_segment + "\n" + patch_segment + "\n\n" + error
+	return {"report": report, "report_issue_included": report_issue_included, "mods_size_evaluated": mods_size_evaluated, "build_evaluated": build_evaluated, "gl_evaluated": graphics_present == true, "patches_evaluated": patches_evaluated}
+
+
+static func source_crash_handler_log_state(data_directory: String, current_time_millis: int, report: String, failure_stage: String) -> Dictionary:
+	if failure_stage == "data_directory":
+		return {"ops": [], "path": null, "report_evaluated": false, "swallowed": true}
+	var path := data_directory + "/crashes/crash_" + str(current_time_millis) + ".txt"
+	if failure_stage == "create_report" or failure_stage == "write_string":
+		return {"ops": [], "path": path, "report_evaluated": true, "swallowed": true}
+	return {"ops": [["write_string", path, report]], "path": path, "report_evaluated": true, "swallowed": false}
+
+
+static func source_crash_handler_handle_state(log_err_throws: bool, manual_save_throws: bool, username: Variant, version_modifier: Variant, version_type: Variant, version_number: int, version_build: int, version_revision: int, version_properties: Variant, properties_load_throws: bool, app_data_directory: String, app_name: String, date_string: String, report: String, write_failure_stage: String, net_dispose_throws: bool) -> Dictionary:
+	var ops: Array = [["log_err_exception"]]
+	if log_err_throws == true:
+		ops.append(["print_stack_trace", "exception"])
+	ops.append(["manual_save"])
+	if manual_save_throws == true:
+		ops.append(["manual_save_error_swallowed"])
+	var result := {"ops": ops, "version_type": version_type, "version_number": version_number, "version_modifier": version_modifier, "version_build": version_build, "version_revision": version_revision, "report_path": null, "exited_early": false}
+	if username == null:
+		ops.append(["print_stack_trace", "death"])
+		ops.append(["exit", 1])
+		return result
+	if str(username) == "anuke" and not (version_modifier is String and version_modifier == "steam"):
+		ops.append(["exit", 1])
+		result["exited_early"] = true
+		return result
+	if version_number == 0:
+		ops.append(["load_version_properties", "/version.properties"])
+		var parse_failed := false
+		if version_properties == null or properties_load_throws == true:
+			parse_failed = true
+		else:
+			result["version_type"] = version_properties.get("type", null)
+			var parsed_number := _crash_handler_java_parse_int(version_properties.get("number", null))
+			if parsed_number.get("ok") != true:
+				parse_failed = true
+			else:
+				result["version_number"] = parsed_number.get("value")
+				result["version_modifier"] = version_properties.get("modifier", null)
+				var build_value: Variant = version_properties.get("build", null)
+				if build_value == null or not (build_value is String):
+					parse_failed = true
+				elif build_value.contains("."):
+					var parts: Array = []
+					for part in build_value.split("."):
+						parts.append(part)
+					while not parts.is_empty() and parts[parts.size() - 1] == "":
+						parts.remove_at(parts.size() - 1)
+					if parts.is_empty():
+						parse_failed = true
+					else:
+						var parsed_build := _crash_handler_java_parse_int(parts[0])
+						if parsed_build.get("ok") != true:
+							parse_failed = true
+						else:
+							result["version_build"] = parsed_build.get("value")
+							if parts.size() < 2:
+								parse_failed = true
+							else:
+								var parsed_revision := _crash_handler_java_parse_int(parts[1])
+								if parsed_revision.get("ok") != true:
+									parse_failed = true
+								else:
+									result["version_revision"] = parsed_revision.get("value")
+				else:
+					var arc_value := _crash_handler_arc_parse_int(build_value)
+					result["version_build"] = arc_value if arc_value != -2147483648 else -1
+		if parse_failed:
+			ops.append(["print_stack_trace", "parse_error"])
+			ops.append(["log_err", "Failed to parse version."])
+	var path := app_data_directory + "/crashes/crash-report-" + date_string + ".txt"
+	result["report_path"] = path
+	ops.append(["mkdirs", app_data_directory + "/crashes"])
+	if write_failure_stage == "create_report":
+		ops.append(["log_err", "Failed to save local crash report."])
+	elif write_failure_stage == "write_string":
+		ops.append(["write_string", path, report])
+		ops.append(["log_err", "Failed to save local crash report."])
+	elif write_failure_stage == "write_listener":
+		ops.append(["write_string", path, report])
+		ops.append(["write_listener", path])
+		ops.append(["log_err", "Failed to save local crash report."])
+	else:
+		ops.append(["write_string", path, report])
+		ops.append(["write_listener", path])
+	ops.append(["net_dispose"])
+	if net_dispose_throws == true:
+		ops.append(["net_dispose_error_swallowed"])
+	ops.append(["exit", 1])
+	return result
+
+
 # CrashHandler.getModCause(Throwable) (N2661, CrashHandler.java:120-137):
 #     public static @Nullable LoadedMod getModCause(Throwable e){
 #         if(Vars.mods == null) return null;
@@ -1633,6 +1795,49 @@ static func source_crash_handler_get_matches_state(name1: String, name2: String)
 		elif arr1[i] != "net" and arr1[i] != "org" and arr1[i] != "com" and arr1[i] != "io":
 			matches += 1
 	return {"matches": matches}
+
+# CrashHandler.writeException (N2907, CrashHandler.java:153-158):
+# descriptor frame. The stack-trace text is the printStackTrace
+# output descriptor; both writers are ops only with no explicit
+# close or flush. A null exception throws after both writers
+# exist. After getMatches in Java order.
+static func source_crash_handler_write_exception_state(exception_present: bool, stack_trace_text: String) -> Dictionary:
+	var ops: Array = [["string_writer"], ["print_writer"], ["print_stack_trace"]]
+	if exception_present != true:
+		return {"text": null, "threw": true, "ops": ops}
+	return {"text": stack_trace_text, "threw": false, "ops": ops}
+
+
+static func _crash_handler_java_parse_int(value: Variant) -> Dictionary:
+	if value == null or not (value is String) or value.is_empty():
+		return {"ok": false, "value": 0}
+	var text: String = value
+	var index := 0
+	var negative := false
+	if text[0] == "-" or text[0] == "+":
+		negative = text[0] == "-"
+		index = 1
+		if text.length() == 1:
+			return {"ok": false, "value": 0}
+	var limit := 2147483648 if negative else 2147483647
+	var accumulated := 0
+	while index < text.length():
+		var code := text.unicode_at(index)
+		if code < 48 or code > 57:
+			return {"ok": false, "value": 0}
+		accumulated = accumulated * 10 + (code - 48)
+		if accumulated > limit:
+			return {"ok": false, "value": 0}
+		index += 1
+	return {"ok": true, "value": -accumulated if negative else accumulated}
+
+
+static func _crash_handler_arc_parse_int(value: Variant) -> int:
+	var parsed := _crash_handler_java_parse_int(value)
+	if parsed.get("ok") != true:
+		return -2147483648
+	return parsed.get("value")
+
 
 static func _crash_handler_is_system_class(element_class_name: String) -> bool:
 	return element_class_name.begins_with("mindustry.") or element_class_name.begins_with("arc.") or element_class_name.begins_with("java.") or element_class_name.begins_with("javax.") or element_class_name.begins_with("sun.") or element_class_name.begins_with("jdk.")

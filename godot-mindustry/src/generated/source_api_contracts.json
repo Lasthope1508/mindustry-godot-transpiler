@@ -165300,6 +165300,333 @@
       ],
       "runtime_proof": "/root/C08WorldReloaderEndProof",
       "rule": "Source-backed WorldReloader.end() state."
+    },
+    "SourceNetState.source_crash_handler_create_report_state": {
+      "status": "active",
+      "source_slice": "N2907",
+      "java_source": "core/src/mindustry/net/CrashHandler.java",
+      "source_method": "CrashHandler.createReport(Throwable)",
+      "params": [
+        {
+          "name": "error",
+          "type": "String",
+          "schema": "source_crash_handler_create_report_state_input.error"
+        },
+        {
+          "name": "cause",
+          "type": "Variant",
+          "schema": "source_crash_handler_create_report_state_input.cause"
+        },
+        {
+          "name": "mods",
+          "type": "Variant",
+          "schema": "source_crash_handler_create_report_state_input.mods"
+        },
+        {
+          "name": "version_build",
+          "type": "int",
+          "schema": "source_crash_handler_create_report_state_input.version_build"
+        },
+        {
+          "name": "report_issue_url",
+          "type": "String",
+          "schema": "source_crash_handler_create_report_state_input.report_issue_url"
+        },
+        {
+          "name": "version_combined",
+          "type": "String",
+          "schema": "source_crash_handler_create_report_state_input.version_combined"
+        },
+        {
+          "name": "build_date",
+          "type": "String",
+          "schema": "source_crash_handler_create_report_state_input.build_date"
+        },
+        {
+          "name": "headless",
+          "type": "bool",
+          "schema": "source_crash_handler_create_report_state_input.headless"
+        },
+        {
+          "name": "date_string",
+          "type": "String",
+          "schema": "source_crash_handler_create_report_state_input.date_string"
+        },
+        {
+          "name": "os_name",
+          "type": "String",
+          "schema": "source_crash_handler_create_report_state_input.os_name"
+        },
+        {
+          "name": "os_arch_bits",
+          "type": "Variant",
+          "schema": "source_crash_handler_create_report_state_input.os_arch_bits"
+        },
+        {
+          "name": "os_arch",
+          "type": "String",
+          "schema": "source_crash_handler_create_report_state_input.os_arch"
+        },
+        {
+          "name": "graphics_present",
+          "type": "bool",
+          "schema": "source_crash_handler_create_report_state_input.graphics_present"
+        },
+        {
+          "name": "gl_version",
+          "type": "Variant",
+          "schema": "source_crash_handler_create_report_state_input.gl_version"
+        },
+        {
+          "name": "is_android",
+          "type": "bool",
+          "schema": "source_crash_handler_create_report_state_input.is_android"
+        },
+        {
+          "name": "is_ios",
+          "type": "bool",
+          "schema": "source_crash_handler_create_report_state_input.is_ios"
+        },
+        {
+          "name": "app_present",
+          "type": "bool",
+          "schema": "source_crash_handler_create_report_state_input.app_present"
+        },
+        {
+          "name": "app_version",
+          "type": "Variant",
+          "schema": "source_crash_handler_create_report_state_input.app_version"
+        },
+        {
+          "name": "java_version",
+          "type": "String",
+          "schema": "source_crash_handler_create_report_state_input.java_version"
+        },
+        {
+          "name": "max_memory",
+          "type": "int",
+          "schema": "source_crash_handler_create_report_state_input.max_memory"
+        },
+        {
+          "name": "cores",
+          "type": "int",
+          "schema": "source_crash_handler_create_report_state_input.cores"
+        },
+        {
+          "name": "state_present",
+          "type": "bool",
+          "schema": "source_crash_handler_create_report_state_input.state_present"
+        },
+        {
+          "name": "state_data_present",
+          "type": "bool",
+          "schema": "source_crash_handler_create_report_state_input.state_data_present"
+        },
+        {
+          "name": "patches",
+          "type": "Array",
+          "schema": "source_crash_handler_create_report_state_input.patches"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "report",
+        "report_issue_included",
+        "mods_size_evaluated",
+        "build_evaluated",
+        "gl_evaluated",
+        "patches_evaluated"
+      ],
+      "tests": [
+        "test_c08_crash_handler_create_report_registration",
+        "test_all_c08_crash_handler_create_report_input_evidence_is_exact",
+        "test_crash_handler_create_report_state",
+        "test_reference_graph_and_actual_c08_crash_handler_create_report"
+      ],
+      "runtime_proof": "/root/C08CrashHandlerCreateReportProof",
+      "rule": "Source-backed CrashHandler.createReport(Throwable) state."
+    },
+    "SourceNetState.source_crash_handler_log_state": {
+      "status": "active",
+      "source_slice": "N2907",
+      "java_source": "core/src/mindustry/net/CrashHandler.java",
+      "source_method": "CrashHandler.log(Throwable)",
+      "params": [
+        {
+          "name": "data_directory",
+          "type": "String",
+          "schema": "source_crash_handler_log_state_input.data_directory"
+        },
+        {
+          "name": "current_time_millis",
+          "type": "int",
+          "schema": "source_crash_handler_log_state_input.current_time_millis"
+        },
+        {
+          "name": "report",
+          "type": "String",
+          "schema": "source_crash_handler_log_state_input.report"
+        },
+        {
+          "name": "failure_stage",
+          "type": "String",
+          "schema": "source_crash_handler_log_state_input.failure_stage"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "path",
+        "report_evaluated",
+        "swallowed"
+      ],
+      "tests": [
+        "test_c08_crash_handler_log_registration",
+        "test_all_c08_crash_handler_log_input_evidence_is_exact",
+        "test_crash_handler_log_state",
+        "test_reference_graph_and_actual_c08_crash_handler_log"
+      ],
+      "runtime_proof": "/root/C08CrashHandlerLogProof",
+      "rule": "Source-backed CrashHandler.log(Throwable) state."
+    },
+    "SourceNetState.source_crash_handler_write_exception_state": {
+      "status": "active",
+      "source_slice": "N2907",
+      "java_source": "core/src/mindustry/net/CrashHandler.java",
+      "source_method": "CrashHandler.writeException(Throwable)",
+      "params": [
+        {
+          "name": "exception_present",
+          "type": "bool",
+          "schema": "source_crash_handler_write_exception_state_input.exception_present"
+        },
+        {
+          "name": "stack_trace_text",
+          "type": "String",
+          "schema": "source_crash_handler_write_exception_state_input.stack_trace_text"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "text",
+        "threw",
+        "ops"
+      ],
+      "tests": [
+        "test_c08_crash_handler_write_exception_registration",
+        "test_all_c08_crash_handler_write_exception_input_evidence_is_exact",
+        "test_crash_handler_write_exception_state",
+        "test_reference_graph_and_actual_c08_crash_handler_write_exception"
+      ],
+      "runtime_proof": "/root/C08CrashHandlerWriteExceptionProof",
+      "rule": "Source-backed CrashHandler.writeException(Throwable) state."
+    },
+    "SourceNetState.source_crash_handler_handle_state": {
+      "status": "active",
+      "source_slice": "N2907",
+      "java_source": "core/src/mindustry/net/CrashHandler.java",
+      "source_method": "CrashHandler.handle(Throwable,Cons<File>)",
+      "params": [
+        {
+          "name": "log_err_throws",
+          "type": "bool",
+          "schema": "source_crash_handler_handle_state_input.log_err_throws"
+        },
+        {
+          "name": "manual_save_throws",
+          "type": "bool",
+          "schema": "source_crash_handler_handle_state_input.manual_save_throws"
+        },
+        {
+          "name": "username",
+          "type": "Variant",
+          "schema": "source_crash_handler_handle_state_input.username"
+        },
+        {
+          "name": "version_modifier",
+          "type": "Variant",
+          "schema": "source_crash_handler_handle_state_input.version_modifier"
+        },
+        {
+          "name": "version_type",
+          "type": "Variant",
+          "schema": "source_crash_handler_handle_state_input.version_type"
+        },
+        {
+          "name": "version_number",
+          "type": "int",
+          "schema": "source_crash_handler_handle_state_input.version_number"
+        },
+        {
+          "name": "version_build",
+          "type": "int",
+          "schema": "source_crash_handler_handle_state_input.version_build"
+        },
+        {
+          "name": "version_revision",
+          "type": "int",
+          "schema": "source_crash_handler_handle_state_input.version_revision"
+        },
+        {
+          "name": "version_properties",
+          "type": "Variant",
+          "schema": "source_crash_handler_handle_state_input.version_properties"
+        },
+        {
+          "name": "properties_load_throws",
+          "type": "bool",
+          "schema": "source_crash_handler_handle_state_input.properties_load_throws"
+        },
+        {
+          "name": "app_data_directory",
+          "type": "String",
+          "schema": "source_crash_handler_handle_state_input.app_data_directory"
+        },
+        {
+          "name": "app_name",
+          "type": "String",
+          "schema": "source_crash_handler_handle_state_input.app_name"
+        },
+        {
+          "name": "date_string",
+          "type": "String",
+          "schema": "source_crash_handler_handle_state_input.date_string"
+        },
+        {
+          "name": "report",
+          "type": "String",
+          "schema": "source_crash_handler_handle_state_input.report"
+        },
+        {
+          "name": "write_failure_stage",
+          "type": "String",
+          "schema": "source_crash_handler_handle_state_input.write_failure_stage"
+        },
+        {
+          "name": "net_dispose_throws",
+          "type": "bool",
+          "schema": "source_crash_handler_handle_state_input.net_dispose_throws"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "version_type",
+        "version_number",
+        "version_modifier",
+        "version_build",
+        "version_revision",
+        "report_path",
+        "exited_early"
+      ],
+      "tests": [
+        "test_c08_crash_handler_handle_registration",
+        "test_all_c08_crash_handler_handle_input_evidence_is_exact",
+        "test_crash_handler_handle_state",
+        "test_reference_graph_and_actual_c08_crash_handler_handle"
+      ],
+      "runtime_proof": "/root/C08CrashHandlerHandleProof",
+      "rule": "Source-backed CrashHandler.handle(Throwable,Cons<File>) state."
     }
   },
   "policy": {

@@ -376265,6 +376265,1078 @@
         "test_reference_graph_and_actual_c08_world_reloader_end"
       ],
       "runtime_proof": "/root/C08WorldReloaderEndProof"
+    },
+    "source_crash_handler_create_report_state_input.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_crash_handler_create_report_state",
+      "godot_symbol": "source_crash_handler_create_report_state_input.error",
+      "java_source": "core/src/mindustry/net/CrashHandler.java",
+      "java_method": "CrashHandler.createReport(Throwable)",
+      "java_expr": "        String error = writeException(exception);",
+      "rule": "writeException(exception) callee result text.",
+      "tests": [
+        "test_c08_crash_handler_create_report_registration",
+        "test_all_c08_crash_handler_create_report_input_evidence_is_exact",
+        "test_crash_handler_create_report_state",
+        "test_reference_graph_and_actual_c08_crash_handler_create_report"
+      ],
+      "runtime_proof": "/root/C08CrashHandlerCreateReportProof"
+    },
+    "source_crash_handler_create_report_state_input.cause": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_crash_handler_create_report_state",
+      "godot_symbol": "source_crash_handler_create_report_state_input.cause",
+      "java_source": "core/src/mindustry/net/CrashHandler.java",
+      "java_method": "CrashHandler.createReport(Throwable)",
+      "java_expr": "        LoadedMod cause = getModCause(exception);",
+      "rule": "getModCause(exception) callee result: null or {display_name, name, version}.",
+      "tests": [
+        "test_c08_crash_handler_create_report_registration",
+        "test_all_c08_crash_handler_create_report_input_evidence_is_exact",
+        "test_crash_handler_create_report_state",
+        "test_reference_graph_and_actual_c08_crash_handler_create_report"
+      ],
+      "runtime_proof": "/root/C08CrashHandlerCreateReportProof"
+    },
+    "source_crash_handler_create_report_state_input.mods": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_crash_handler_create_report_state",
+      "godot_symbol": "source_crash_handler_create_report_state_input.mods",
+      "java_source": "core/src/mindustry/net/CrashHandler.java",
+      "java_method": "CrashHandler.createReport(Throwable)",
+      "java_expr": "        var enabledMods = mods == null ? null : mods.list().select(m -> m.shouldBeEnabled() && m.isSupported());",
+      "rule": "Vars.mods: null or mod descriptors {name, version, should_be_enabled, is_supported} in mods.list() order.",
+      "tests": [
+        "test_c08_crash_handler_create_report_registration",
+        "test_all_c08_crash_handler_create_report_input_evidence_is_exact",
+        "test_crash_handler_create_report_state",
+        "test_reference_graph_and_actual_c08_crash_handler_create_report"
+      ],
+      "runtime_proof": "/root/C08CrashHandlerCreateReportProof"
+    },
+    "source_crash_handler_create_report_state_input.version_build": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_crash_handler_create_report_state",
+      "godot_symbol": "source_crash_handler_create_report_state_input.version_build",
+      "java_source": "core/src/mindustry/net/CrashHandler.java",
+      "java_method": "CrashHandler.createReport(Throwable)",
+      "java_expr": "        if(mods != null && mods.list().size == 0 && Version.build != -1){",
+      "rule": "Version.build, read only when mods is non-null and its list is empty.",
+      "tests": [
+        "test_c08_crash_handler_create_report_registration",
+        "test_all_c08_crash_handler_create_report_input_evidence_is_exact",
+        "test_crash_handler_create_report_state",
+        "test_reference_graph_and_actual_c08_crash_handler_create_report"
+      ],
+      "runtime_proof": "/root/C08CrashHandlerCreateReportProof"
+    },
+    "source_crash_handler_create_report_state_input.report_issue_url": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_crash_handler_create_report_state",
+      "godot_symbol": "source_crash_handler_create_report_state_input.report_issue_url",
+      "java_source": "core/src/mindustry/net/CrashHandler.java",
+      "java_method": "CrashHandler.createReport(Throwable)",
+      "java_expr": "            report += \"Report this at \" + Vars.reportIssueURL + \"\\n\\n\";",
+      "rule": "Vars.reportIssueURL for the report-issue line.",
+      "tests": [
+        "test_c08_crash_handler_create_report_registration",
+        "test_all_c08_crash_handler_create_report_input_evidence_is_exact",
+        "test_crash_handler_create_report_state",
+        "test_reference_graph_and_actual_c08_crash_handler_create_report"
+      ],
+      "runtime_proof": "/root/C08CrashHandlerCreateReportProof"
+    },
+    "source_crash_handler_create_report_state_input.version_combined": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_crash_handler_create_report_state",
+      "godot_symbol": "source_crash_handler_create_report_state_input.version_combined",
+      "java_source": "core/src/mindustry/net/CrashHandler.java",
+      "java_method": "CrashHandler.createReport(Throwable)",
+      "java_expr": "        + \"Version: \" + Version.combined() + (Version.buildDate.equals(\"unknown\") ? \"\" : \" (Built \" + Version.buildDate + \")\") + (Vars.headless ? \" (Server)\" : \"\") + \"\\n\"",
+      "rule": "Version.combined() callee result.",
+      "tests": [
+        "test_c08_crash_handler_create_report_registration",
+        "test_all_c08_crash_handler_create_report_input_evidence_is_exact",
+        "test_crash_handler_create_report_state",
+        "test_reference_graph_and_actual_c08_crash_handler_create_report"
+      ],
+      "runtime_proof": "/root/C08CrashHandlerCreateReportProof"
+    },
+    "source_crash_handler_create_report_state_input.build_date": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_crash_handler_create_report_state",
+      "godot_symbol": "source_crash_handler_create_report_state_input.build_date",
+      "java_source": "core/src/mindustry/net/CrashHandler.java",
+      "java_method": "CrashHandler.createReport(Throwable)",
+      "java_expr": "        + \"Version: \" + Version.combined() + (Version.buildDate.equals(\"unknown\") ? \"\" : \" (Built \" + Version.buildDate + \")\") + (Vars.headless ? \" (Server)\" : \"\") + \"\\n\"",
+      "rule": "Version.buildDate; \"unknown\" drops the Built suffix.",
+      "tests": [
+        "test_c08_crash_handler_create_report_registration",
+        "test_all_c08_crash_handler_create_report_input_evidence_is_exact",
+        "test_crash_handler_create_report_state",
+        "test_reference_graph_and_actual_c08_crash_handler_create_report"
+      ],
+      "runtime_proof": "/root/C08CrashHandlerCreateReportProof"
+    },
+    "source_crash_handler_create_report_state_input.headless": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_crash_handler_create_report_state",
+      "godot_symbol": "source_crash_handler_create_report_state_input.headless",
+      "java_source": "core/src/mindustry/net/CrashHandler.java",
+      "java_method": "CrashHandler.createReport(Throwable)",
+      "java_expr": "        + \"Version: \" + Version.combined() + (Version.buildDate.equals(\"unknown\") ? \"\" : \" (Built \" + Version.buildDate + \")\") + (Vars.headless ? \" (Server)\" : \"\") + \"\\n\"",
+      "rule": "Vars.headless; adds the (Server) suffix.",
+      "tests": [
+        "test_c08_crash_handler_create_report_registration",
+        "test_all_c08_crash_handler_create_report_input_evidence_is_exact",
+        "test_crash_handler_create_report_state",
+        "test_reference_graph_and_actual_c08_crash_handler_create_report"
+      ],
+      "runtime_proof": "/root/C08CrashHandlerCreateReportProof"
+    },
+    "source_crash_handler_create_report_state_input.date_string": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_crash_handler_create_report_state",
+      "godot_symbol": "source_crash_handler_create_report_state_input.date_string",
+      "java_source": "core/src/mindustry/net/CrashHandler.java",
+      "java_method": "CrashHandler.createReport(Throwable)",
+      "java_expr": "        + \"Date: \" + new SimpleDateFormat(\"MMMM d, yyyy HH:mm:ss a\", Locale.getDefault()).format(new Date()) + \"\\n\"",
+      "rule": "SimpleDateFormat MMMM d, yyyy HH:mm:ss a Locale.getDefault() result descriptor.",
+      "tests": [
+        "test_c08_crash_handler_create_report_registration",
+        "test_all_c08_crash_handler_create_report_input_evidence_is_exact",
+        "test_crash_handler_create_report_state",
+        "test_reference_graph_and_actual_c08_crash_handler_create_report"
+      ],
+      "runtime_proof": "/root/C08CrashHandlerCreateReportProof"
+    },
+    "source_crash_handler_create_report_state_input.os_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_crash_handler_create_report_state",
+      "godot_symbol": "source_crash_handler_create_report_state_input.os_name",
+      "java_source": "core/src/mindustry/net/CrashHandler.java",
+      "java_method": "CrashHandler.createReport(Throwable)",
+      "java_expr": "        + \"OS: \" + OS.osName + (OS.osArchBits != null ? \" x\" + (OS.osArchBits) : \"\") + \" (\" + OS.osArch + \")\\n\" +",
+      "rule": "OS.osName.",
+      "tests": [
+        "test_c08_crash_handler_create_report_registration",
+        "test_all_c08_crash_handler_create_report_input_evidence_is_exact",
+        "test_crash_handler_create_report_state",
+        "test_reference_graph_and_actual_c08_crash_handler_create_report"
+      ],
+      "runtime_proof": "/root/C08CrashHandlerCreateReportProof"
+    },
+    "source_crash_handler_create_report_state_input.os_arch_bits": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_crash_handler_create_report_state",
+      "godot_symbol": "source_crash_handler_create_report_state_input.os_arch_bits",
+      "java_source": "core/src/mindustry/net/CrashHandler.java",
+      "java_method": "CrashHandler.createReport(Throwable)",
+      "java_expr": "        + \"OS: \" + OS.osName + (OS.osArchBits != null ? \" x\" + (OS.osArchBits) : \"\") + \" (\" + OS.osArch + \")\\n\" +",
+      "rule": "OS.osArchBits: null drops the x<bits> segment.",
+      "tests": [
+        "test_c08_crash_handler_create_report_registration",
+        "test_all_c08_crash_handler_create_report_input_evidence_is_exact",
+        "test_crash_handler_create_report_state",
+        "test_reference_graph_and_actual_c08_crash_handler_create_report"
+      ],
+      "runtime_proof": "/root/C08CrashHandlerCreateReportProof"
+    },
+    "source_crash_handler_create_report_state_input.os_arch": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_crash_handler_create_report_state",
+      "godot_symbol": "source_crash_handler_create_report_state_input.os_arch",
+      "java_source": "core/src/mindustry/net/CrashHandler.java",
+      "java_method": "CrashHandler.createReport(Throwable)",
+      "java_expr": "        + \"OS: \" + OS.osName + (OS.osArchBits != null ? \" x\" + (OS.osArchBits) : \"\") + \" (\" + OS.osArch + \")\\n\" +",
+      "rule": "OS.osArch.",
+      "tests": [
+        "test_c08_crash_handler_create_report_registration",
+        "test_all_c08_crash_handler_create_report_input_evidence_is_exact",
+        "test_crash_handler_create_report_state",
+        "test_reference_graph_and_actual_c08_crash_handler_create_report"
+      ],
+      "runtime_proof": "/root/C08CrashHandlerCreateReportProof"
+    },
+    "source_crash_handler_create_report_state_input.graphics_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_crash_handler_create_report_state",
+      "godot_symbol": "source_crash_handler_create_report_state_input.graphics_present",
+      "java_source": "core/src/mindustry/net/CrashHandler.java",
+      "java_method": "CrashHandler.createReport(Throwable)",
+      "java_expr": "        (graphics == null || graphics.getGLVersion() == null ? \"\" : \"GL Version: \" + graphics.getGLVersion() + \"\\n\")",
+      "rule": "graphics != null; absent graphics never evaluates the GL version.",
+      "tests": [
+        "test_c08_crash_handler_create_report_registration",
+        "test_all_c08_crash_handler_create_report_input_evidence_is_exact",
+        "test_crash_handler_create_report_state",
+        "test_reference_graph_and_actual_c08_crash_handler_create_report"
+      ],
+      "runtime_proof": "/root/C08CrashHandlerCreateReportProof"
+    },
+    "source_crash_handler_create_report_state_input.gl_version": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_crash_handler_create_report_state",
+      "godot_symbol": "source_crash_handler_create_report_state_input.gl_version",
+      "java_source": "core/src/mindustry/net/CrashHandler.java",
+      "java_method": "CrashHandler.createReport(Throwable)",
+      "java_expr": "        (graphics == null || graphics.getGLVersion() == null ? \"\" : \"GL Version: \" + graphics.getGLVersion() + \"\\n\")",
+      "rule": "graphics.getGLVersion() result: null drops the GL line.",
+      "tests": [
+        "test_c08_crash_handler_create_report_registration",
+        "test_all_c08_crash_handler_create_report_input_evidence_is_exact",
+        "test_crash_handler_create_report_state",
+        "test_reference_graph_and_actual_c08_crash_handler_create_report"
+      ],
+      "runtime_proof": "/root/C08CrashHandlerCreateReportProof"
+    },
+    "source_crash_handler_create_report_state_input.is_android": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_crash_handler_create_report_state",
+      "godot_symbol": "source_crash_handler_create_report_state_input.is_android",
+      "java_source": "core/src/mindustry/net/CrashHandler.java",
+      "java_method": "CrashHandler.createReport(Throwable)",
+      "java_expr": "        + ((OS.isAndroid || OS.isIos) && app != null ? \"Android API level: \" + Core.app.getVersion() + \"\\n\" : \"\")",
+      "rule": "OS.isAndroid.",
+      "tests": [
+        "test_c08_crash_handler_create_report_registration",
+        "test_all_c08_crash_handler_create_report_input_evidence_is_exact",
+        "test_crash_handler_create_report_state",
+        "test_reference_graph_and_actual_c08_crash_handler_create_report"
+      ],
+      "runtime_proof": "/root/C08CrashHandlerCreateReportProof"
+    },
+    "source_crash_handler_create_report_state_input.is_ios": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_crash_handler_create_report_state",
+      "godot_symbol": "source_crash_handler_create_report_state_input.is_ios",
+      "java_source": "core/src/mindustry/net/CrashHandler.java",
+      "java_method": "CrashHandler.createReport(Throwable)",
+      "java_expr": "        + ((OS.isAndroid || OS.isIos) && app != null ? \"Android API level: \" + Core.app.getVersion() + \"\\n\" : \"\")",
+      "rule": "OS.isIos; iOS also prints the Android API level label.",
+      "tests": [
+        "test_c08_crash_handler_create_report_registration",
+        "test_all_c08_crash_handler_create_report_input_evidence_is_exact",
+        "test_crash_handler_create_report_state",
+        "test_reference_graph_and_actual_c08_crash_handler_create_report"
+      ],
+      "runtime_proof": "/root/C08CrashHandlerCreateReportProof"
+    },
+    "source_crash_handler_create_report_state_input.app_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_crash_handler_create_report_state",
+      "godot_symbol": "source_crash_handler_create_report_state_input.app_present",
+      "java_source": "core/src/mindustry/net/CrashHandler.java",
+      "java_method": "CrashHandler.createReport(Throwable)",
+      "java_expr": "        + ((OS.isAndroid || OS.isIos) && app != null ? \"Android API level: \" + Core.app.getVersion() + \"\\n\" : \"\")",
+      "rule": "app != null for the API level line.",
+      "tests": [
+        "test_c08_crash_handler_create_report_registration",
+        "test_all_c08_crash_handler_create_report_input_evidence_is_exact",
+        "test_crash_handler_create_report_state",
+        "test_reference_graph_and_actual_c08_crash_handler_create_report"
+      ],
+      "runtime_proof": "/root/C08CrashHandlerCreateReportProof"
+    },
+    "source_crash_handler_create_report_state_input.app_version": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_crash_handler_create_report_state",
+      "godot_symbol": "source_crash_handler_create_report_state_input.app_version",
+      "java_source": "core/src/mindustry/net/CrashHandler.java",
+      "java_method": "CrashHandler.createReport(Throwable)",
+      "java_expr": "        + ((OS.isAndroid || OS.isIos) && app != null ? \"Android API level: \" + Core.app.getVersion() + \"\\n\" : \"\")",
+      "rule": "Core.app.getVersion() result for the API level line.",
+      "tests": [
+        "test_c08_crash_handler_create_report_registration",
+        "test_all_c08_crash_handler_create_report_input_evidence_is_exact",
+        "test_crash_handler_create_report_state",
+        "test_reference_graph_and_actual_c08_crash_handler_create_report"
+      ],
+      "runtime_proof": "/root/C08CrashHandlerCreateReportProof"
+    },
+    "source_crash_handler_create_report_state_input.java_version": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_crash_handler_create_report_state",
+      "godot_symbol": "source_crash_handler_create_report_state_input.java_version",
+      "java_source": "core/src/mindustry/net/CrashHandler.java",
+      "java_method": "CrashHandler.createReport(Throwable)",
+      "java_expr": "        + \"Java Version: \" + OS.javaVersion + \"\\n\"",
+      "rule": "OS.javaVersion.",
+      "tests": [
+        "test_c08_crash_handler_create_report_registration",
+        "test_all_c08_crash_handler_create_report_input_evidence_is_exact",
+        "test_crash_handler_create_report_state",
+        "test_reference_graph_and_actual_c08_crash_handler_create_report"
+      ],
+      "runtime_proof": "/root/C08CrashHandlerCreateReportProof"
+    },
+    "source_crash_handler_create_report_state_input.max_memory": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_crash_handler_create_report_state",
+      "godot_symbol": "source_crash_handler_create_report_state_input.max_memory",
+      "java_source": "core/src/mindustry/net/CrashHandler.java",
+      "java_method": "CrashHandler.createReport(Throwable)",
+      "java_expr": "        + \"Runtime Available Memory: \" + (Runtime.getRuntime().maxMemory() / 1024 / 1024) + \"mb\\n\"",
+      "rule": "Runtime maxMemory bytes; divided by 1024 twice with integer truncation.",
+      "tests": [
+        "test_c08_crash_handler_create_report_registration",
+        "test_all_c08_crash_handler_create_report_input_evidence_is_exact",
+        "test_crash_handler_create_report_state",
+        "test_reference_graph_and_actual_c08_crash_handler_create_report"
+      ],
+      "runtime_proof": "/root/C08CrashHandlerCreateReportProof"
+    },
+    "source_crash_handler_create_report_state_input.cores": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_crash_handler_create_report_state",
+      "godot_symbol": "source_crash_handler_create_report_state_input.cores",
+      "java_source": "core/src/mindustry/net/CrashHandler.java",
+      "java_method": "CrashHandler.createReport(Throwable)",
+      "java_expr": "        + \"Cores: \" + OS.cores + \"\\n\"",
+      "rule": "OS.cores.",
+      "tests": [
+        "test_c08_crash_handler_create_report_registration",
+        "test_all_c08_crash_handler_create_report_input_evidence_is_exact",
+        "test_crash_handler_create_report_state",
+        "test_reference_graph_and_actual_c08_crash_handler_create_report"
+      ],
+      "runtime_proof": "/root/C08CrashHandlerCreateReportProof"
+    },
+    "source_crash_handler_create_report_state_input.state_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_crash_handler_create_report_state",
+      "godot_symbol": "source_crash_handler_create_report_state_input.state_present",
+      "java_source": "core/src/mindustry/net/CrashHandler.java",
+      "java_method": "CrashHandler.createReport(Throwable)",
+      "java_expr": "        + (state != null && state.data != null && state.data.getPatches().size > 0 ? \"Patches: \\n\" + state.data.getPatches().toString(\"\\n---\\n\", p -> p.patch) + \"\\n\" : \"\")",
+      "rule": "state != null for the patches section.",
+      "tests": [
+        "test_c08_crash_handler_create_report_registration",
+        "test_all_c08_crash_handler_create_report_input_evidence_is_exact",
+        "test_crash_handler_create_report_state",
+        "test_reference_graph_and_actual_c08_crash_handler_create_report"
+      ],
+      "runtime_proof": "/root/C08CrashHandlerCreateReportProof"
+    },
+    "source_crash_handler_create_report_state_input.state_data_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_crash_handler_create_report_state",
+      "godot_symbol": "source_crash_handler_create_report_state_input.state_data_present",
+      "java_source": "core/src/mindustry/net/CrashHandler.java",
+      "java_method": "CrashHandler.createReport(Throwable)",
+      "java_expr": "        + (state != null && state.data != null && state.data.getPatches().size > 0 ? \"Patches: \\n\" + state.data.getPatches().toString(\"\\n---\\n\", p -> p.patch) + \"\\n\" : \"\")",
+      "rule": "state.data != null, read only when state is present.",
+      "tests": [
+        "test_c08_crash_handler_create_report_registration",
+        "test_all_c08_crash_handler_create_report_input_evidence_is_exact",
+        "test_crash_handler_create_report_state",
+        "test_reference_graph_and_actual_c08_crash_handler_create_report"
+      ],
+      "runtime_proof": "/root/C08CrashHandlerCreateReportProof"
+    },
+    "source_crash_handler_create_report_state_input.patches": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_crash_handler_create_report_state",
+      "godot_symbol": "source_crash_handler_create_report_state_input.patches",
+      "java_source": "core/src/mindustry/net/CrashHandler.java",
+      "java_method": "CrashHandler.createReport(Throwable)",
+      "java_expr": "        + (state != null && state.data != null && state.data.getPatches().size > 0 ? \"Patches: \\n\" + state.data.getPatches().toString(\"\\n---\\n\", p -> p.patch) + \"\\n\" : \"\")",
+      "rule": "state.data.getPatches() patch strings in order.",
+      "tests": [
+        "test_c08_crash_handler_create_report_registration",
+        "test_all_c08_crash_handler_create_report_input_evidence_is_exact",
+        "test_crash_handler_create_report_state",
+        "test_reference_graph_and_actual_c08_crash_handler_create_report"
+      ],
+      "runtime_proof": "/root/C08CrashHandlerCreateReportProof"
+    },
+    "source_crash_handler_create_report_state_result.report": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_crash_handler_create_report_state",
+      "godot_symbol": "source_crash_handler_create_report_state_result.report",
+      "java_source": "core/src/mindustry/net/CrashHandler.java",
+      "java_method": "CrashHandler.createReport(Throwable)",
+      "java_expr": "        return report",
+      "rule": "The full crash report text.",
+      "tests": [
+        "test_c08_crash_handler_create_report_registration",
+        "test_all_c08_crash_handler_create_report_input_evidence_is_exact",
+        "test_crash_handler_create_report_state",
+        "test_reference_graph_and_actual_c08_crash_handler_create_report"
+      ],
+      "runtime_proof": "/root/C08CrashHandlerCreateReportProof"
+    },
+    "source_crash_handler_create_report_state_result.report_issue_included": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_crash_handler_create_report_state",
+      "godot_symbol": "source_crash_handler_create_report_state_result.report_issue_included",
+      "java_source": "core/src/mindustry/net/CrashHandler.java",
+      "java_method": "CrashHandler.createReport(Throwable)",
+      "java_expr": "        if(mods != null && mods.list().size == 0 && Version.build != -1){",
+      "rule": "Whether the Report this at line was appended.",
+      "tests": [
+        "test_c08_crash_handler_create_report_registration",
+        "test_all_c08_crash_handler_create_report_input_evidence_is_exact",
+        "test_crash_handler_create_report_state",
+        "test_reference_graph_and_actual_c08_crash_handler_create_report"
+      ],
+      "runtime_proof": "/root/C08CrashHandlerCreateReportProof"
+    },
+    "source_crash_handler_create_report_state_result.mods_size_evaluated": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_crash_handler_create_report_state",
+      "godot_symbol": "source_crash_handler_create_report_state_result.mods_size_evaluated",
+      "java_source": "core/src/mindustry/net/CrashHandler.java",
+      "java_method": "CrashHandler.createReport(Throwable)",
+      "java_expr": "        if(mods != null && mods.list().size == 0 && Version.build != -1){",
+      "rule": "Whether mods.list().size was read; false when mods is null.",
+      "tests": [
+        "test_c08_crash_handler_create_report_registration",
+        "test_all_c08_crash_handler_create_report_input_evidence_is_exact",
+        "test_crash_handler_create_report_state",
+        "test_reference_graph_and_actual_c08_crash_handler_create_report"
+      ],
+      "runtime_proof": "/root/C08CrashHandlerCreateReportProof"
+    },
+    "source_crash_handler_create_report_state_result.build_evaluated": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_crash_handler_create_report_state",
+      "godot_symbol": "source_crash_handler_create_report_state_result.build_evaluated",
+      "java_source": "core/src/mindustry/net/CrashHandler.java",
+      "java_method": "CrashHandler.createReport(Throwable)",
+      "java_expr": "        if(mods != null && mods.list().size == 0 && Version.build != -1){",
+      "rule": "Whether Version.build was read; only for a non-null empty mod list.",
+      "tests": [
+        "test_c08_crash_handler_create_report_registration",
+        "test_all_c08_crash_handler_create_report_input_evidence_is_exact",
+        "test_crash_handler_create_report_state",
+        "test_reference_graph_and_actual_c08_crash_handler_create_report"
+      ],
+      "runtime_proof": "/root/C08CrashHandlerCreateReportProof"
+    },
+    "source_crash_handler_create_report_state_result.gl_evaluated": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_crash_handler_create_report_state",
+      "godot_symbol": "source_crash_handler_create_report_state_result.gl_evaluated",
+      "java_source": "core/src/mindustry/net/CrashHandler.java",
+      "java_method": "CrashHandler.createReport(Throwable)",
+      "java_expr": "        (graphics == null || graphics.getGLVersion() == null ? \"\" : \"GL Version: \" + graphics.getGLVersion() + \"\\n\")",
+      "rule": "Whether graphics.getGLVersion() was evaluated; false without graphics.",
+      "tests": [
+        "test_c08_crash_handler_create_report_registration",
+        "test_all_c08_crash_handler_create_report_input_evidence_is_exact",
+        "test_crash_handler_create_report_state",
+        "test_reference_graph_and_actual_c08_crash_handler_create_report"
+      ],
+      "runtime_proof": "/root/C08CrashHandlerCreateReportProof"
+    },
+    "source_crash_handler_create_report_state_result.patches_evaluated": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_crash_handler_create_report_state",
+      "godot_symbol": "source_crash_handler_create_report_state_result.patches_evaluated",
+      "java_source": "core/src/mindustry/net/CrashHandler.java",
+      "java_method": "CrashHandler.createReport(Throwable)",
+      "java_expr": "        + (state != null && state.data != null && state.data.getPatches().size > 0 ? \"Patches: \\n\" + state.data.getPatches().toString(\"\\n---\\n\", p -> p.patch) + \"\\n\" : \"\")",
+      "rule": "Whether getPatches() was read; only with state and state.data present.",
+      "tests": [
+        "test_c08_crash_handler_create_report_registration",
+        "test_all_c08_crash_handler_create_report_input_evidence_is_exact",
+        "test_crash_handler_create_report_state",
+        "test_reference_graph_and_actual_c08_crash_handler_create_report"
+      ],
+      "runtime_proof": "/root/C08CrashHandlerCreateReportProof"
+    },
+    "source_crash_handler_log_state_input.data_directory": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_crash_handler_log_state",
+      "godot_symbol": "source_crash_handler_log_state_input.data_directory",
+      "java_source": "core/src/mindustry/net/CrashHandler.java",
+      "java_method": "CrashHandler.log(Throwable)",
+      "java_expr": "            Core.settings.getDataDirectory().child(\"crashes\").child(\"crash_\" + System.currentTimeMillis() + \".txt\")",
+      "rule": "Core.settings.getDataDirectory() path descriptor.",
+      "tests": [
+        "test_c08_crash_handler_log_registration",
+        "test_all_c08_crash_handler_log_input_evidence_is_exact",
+        "test_crash_handler_log_state",
+        "test_reference_graph_and_actual_c08_crash_handler_log"
+      ],
+      "runtime_proof": "/root/C08CrashHandlerLogProof"
+    },
+    "source_crash_handler_log_state_input.current_time_millis": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_crash_handler_log_state",
+      "godot_symbol": "source_crash_handler_log_state_input.current_time_millis",
+      "java_source": "core/src/mindustry/net/CrashHandler.java",
+      "java_method": "CrashHandler.log(Throwable)",
+      "java_expr": "            Core.settings.getDataDirectory().child(\"crashes\").child(\"crash_\" + System.currentTimeMillis() + \".txt\")",
+      "rule": "System.currentTimeMillis() descriptor in the file name.",
+      "tests": [
+        "test_c08_crash_handler_log_registration",
+        "test_all_c08_crash_handler_log_input_evidence_is_exact",
+        "test_crash_handler_log_state",
+        "test_reference_graph_and_actual_c08_crash_handler_log"
+      ],
+      "runtime_proof": "/root/C08CrashHandlerLogProof"
+    },
+    "source_crash_handler_log_state_input.report": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_crash_handler_log_state",
+      "godot_symbol": "source_crash_handler_log_state_input.report",
+      "java_source": "core/src/mindustry/net/CrashHandler.java",
+      "java_method": "CrashHandler.log(Throwable)",
+      "java_expr": "            .writeString(createReport(exception));",
+      "rule": "createReport(exception) callee result written to the file.",
+      "tests": [
+        "test_c08_crash_handler_log_registration",
+        "test_all_c08_crash_handler_log_input_evidence_is_exact",
+        "test_crash_handler_log_state",
+        "test_reference_graph_and_actual_c08_crash_handler_log"
+      ],
+      "runtime_proof": "/root/C08CrashHandlerLogProof"
+    },
+    "source_crash_handler_log_state_input.failure_stage": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_crash_handler_log_state",
+      "godot_symbol": "source_crash_handler_log_state_input.failure_stage",
+      "java_source": "core/src/mindustry/net/CrashHandler.java",
+      "java_method": "CrashHandler.log(Throwable)",
+      "java_expr": "        }catch(Throwable ignored){",
+      "rule": "Where the swallowed Throwable raises: \"\", data_directory, create_report or write_string.",
+      "tests": [
+        "test_c08_crash_handler_log_registration",
+        "test_all_c08_crash_handler_log_input_evidence_is_exact",
+        "test_crash_handler_log_state",
+        "test_reference_graph_and_actual_c08_crash_handler_log"
+      ],
+      "runtime_proof": "/root/C08CrashHandlerLogProof"
+    },
+    "source_crash_handler_log_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_crash_handler_log_state",
+      "godot_symbol": "source_crash_handler_log_state_result.ops",
+      "java_source": "core/src/mindustry/net/CrashHandler.java",
+      "java_method": "CrashHandler.log(Throwable)",
+      "java_expr": "            .writeString(createReport(exception));",
+      "rule": "Ordered ops: the single write_string on success, empty on any swallowed failure.",
+      "tests": [
+        "test_c08_crash_handler_log_registration",
+        "test_all_c08_crash_handler_log_input_evidence_is_exact",
+        "test_crash_handler_log_state",
+        "test_reference_graph_and_actual_c08_crash_handler_log"
+      ],
+      "runtime_proof": "/root/C08CrashHandlerLogProof"
+    },
+    "source_crash_handler_log_state_result.path": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_crash_handler_log_state",
+      "godot_symbol": "source_crash_handler_log_state_result.path",
+      "java_source": "core/src/mindustry/net/CrashHandler.java",
+      "java_method": "CrashHandler.log(Throwable)",
+      "java_expr": "            Core.settings.getDataDirectory().child(\"crashes\").child(\"crash_\" + System.currentTimeMillis() + \".txt\")",
+      "rule": "The crashes/crash_<millis>.txt path, or null when the data directory leg threw first.",
+      "tests": [
+        "test_c08_crash_handler_log_registration",
+        "test_all_c08_crash_handler_log_input_evidence_is_exact",
+        "test_crash_handler_log_state",
+        "test_reference_graph_and_actual_c08_crash_handler_log"
+      ],
+      "runtime_proof": "/root/C08CrashHandlerLogProof"
+    },
+    "source_crash_handler_log_state_result.report_evaluated": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_crash_handler_log_state",
+      "godot_symbol": "source_crash_handler_log_state_result.report_evaluated",
+      "java_source": "core/src/mindustry/net/CrashHandler.java",
+      "java_method": "CrashHandler.log(Throwable)",
+      "java_expr": "            .writeString(createReport(exception));",
+      "rule": "Whether createReport was evaluated; false when the data directory leg threw.",
+      "tests": [
+        "test_c08_crash_handler_log_registration",
+        "test_all_c08_crash_handler_log_input_evidence_is_exact",
+        "test_crash_handler_log_state",
+        "test_reference_graph_and_actual_c08_crash_handler_log"
+      ],
+      "runtime_proof": "/root/C08CrashHandlerLogProof"
+    },
+    "source_crash_handler_log_state_result.swallowed": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_crash_handler_log_state",
+      "godot_symbol": "source_crash_handler_log_state_result.swallowed",
+      "java_source": "core/src/mindustry/net/CrashHandler.java",
+      "java_method": "CrashHandler.log(Throwable)",
+      "java_expr": "        }catch(Throwable ignored){",
+      "rule": "Whether catch(Throwable ignored) swallowed a failure.",
+      "tests": [
+        "test_c08_crash_handler_log_registration",
+        "test_all_c08_crash_handler_log_input_evidence_is_exact",
+        "test_crash_handler_log_state",
+        "test_reference_graph_and_actual_c08_crash_handler_log"
+      ],
+      "runtime_proof": "/root/C08CrashHandlerLogProof"
+    },
+    "source_crash_handler_write_exception_state_input.exception_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_crash_handler_write_exception_state",
+      "godot_symbol": "source_crash_handler_write_exception_state_input.exception_present",
+      "java_source": "core/src/mindustry/net/CrashHandler.java",
+      "java_method": "CrashHandler.writeException(Throwable)",
+      "java_expr": "    private static String writeException(Throwable e){",
+      "rule": "Whether e is non-null; null NPEs at e.printStackTrace(pw).",
+      "tests": [
+        "test_c08_crash_handler_write_exception_registration",
+        "test_all_c08_crash_handler_write_exception_input_evidence_is_exact",
+        "test_crash_handler_write_exception_state",
+        "test_reference_graph_and_actual_c08_crash_handler_write_exception"
+      ],
+      "runtime_proof": "/root/C08CrashHandlerWriteExceptionProof"
+    },
+    "source_crash_handler_write_exception_state_input.stack_trace_text": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_crash_handler_write_exception_state",
+      "godot_symbol": "source_crash_handler_write_exception_state_input.stack_trace_text",
+      "java_source": "core/src/mindustry/net/CrashHandler.java",
+      "java_method": "CrashHandler.writeException(Throwable)",
+      "java_expr": "        e.printStackTrace(pw);",
+      "rule": "The printStackTrace(PrintWriter) output text descriptor.",
+      "tests": [
+        "test_c08_crash_handler_write_exception_registration",
+        "test_all_c08_crash_handler_write_exception_input_evidence_is_exact",
+        "test_crash_handler_write_exception_state",
+        "test_reference_graph_and_actual_c08_crash_handler_write_exception"
+      ],
+      "runtime_proof": "/root/C08CrashHandlerWriteExceptionProof"
+    },
+    "source_crash_handler_write_exception_state_result.text": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_crash_handler_write_exception_state",
+      "godot_symbol": "source_crash_handler_write_exception_state_result.text",
+      "java_source": "core/src/mindustry/net/CrashHandler.java",
+      "java_method": "CrashHandler.writeException(Throwable)",
+      "java_expr": "        return sw.toString();",
+      "rule": "sw.toString() result, or null when the null exception threw.",
+      "tests": [
+        "test_c08_crash_handler_write_exception_registration",
+        "test_all_c08_crash_handler_write_exception_input_evidence_is_exact",
+        "test_crash_handler_write_exception_state",
+        "test_reference_graph_and_actual_c08_crash_handler_write_exception"
+      ],
+      "runtime_proof": "/root/C08CrashHandlerWriteExceptionProof"
+    },
+    "source_crash_handler_write_exception_state_result.threw": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_crash_handler_write_exception_state",
+      "godot_symbol": "source_crash_handler_write_exception_state_result.threw",
+      "java_source": "core/src/mindustry/net/CrashHandler.java",
+      "java_method": "CrashHandler.writeException(Throwable)",
+      "java_expr": "        e.printStackTrace(pw);",
+      "rule": "Whether e.printStackTrace(pw) threw on a null exception.",
+      "tests": [
+        "test_c08_crash_handler_write_exception_registration",
+        "test_all_c08_crash_handler_write_exception_input_evidence_is_exact",
+        "test_crash_handler_write_exception_state",
+        "test_reference_graph_and_actual_c08_crash_handler_write_exception"
+      ],
+      "runtime_proof": "/root/C08CrashHandlerWriteExceptionProof"
+    },
+    "source_crash_handler_write_exception_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_crash_handler_write_exception_state",
+      "godot_symbol": "source_crash_handler_write_exception_state_result.ops",
+      "java_source": "core/src/mindustry/net/CrashHandler.java",
+      "java_method": "CrashHandler.writeException(Throwable)",
+      "java_expr": "        StringWriter sw = new StringWriter();",
+      "rule": "Ordered ops: string_writer, print_writer, print_stack_trace; never close or flush.",
+      "tests": [
+        "test_c08_crash_handler_write_exception_registration",
+        "test_all_c08_crash_handler_write_exception_input_evidence_is_exact",
+        "test_crash_handler_write_exception_state",
+        "test_reference_graph_and_actual_c08_crash_handler_write_exception"
+      ],
+      "runtime_proof": "/root/C08CrashHandlerWriteExceptionProof"
+    },
+    "source_crash_handler_handle_state_input.log_err_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_crash_handler_handle_state",
+      "godot_symbol": "source_crash_handler_handle_state_input.log_err_throws",
+      "java_source": "core/src/mindustry/net/CrashHandler.java",
+      "java_method": "CrashHandler.handle(Throwable,Cons<File>)",
+      "java_expr": "                Log.err(exception);",
+      "rule": "Whether Log.err(exception) throws into the printStackTrace fallback.",
+      "tests": [
+        "test_c08_crash_handler_handle_registration",
+        "test_all_c08_crash_handler_handle_input_evidence_is_exact",
+        "test_crash_handler_handle_state",
+        "test_reference_graph_and_actual_c08_crash_handler_handle"
+      ],
+      "runtime_proof": "/root/C08CrashHandlerHandleProof"
+    },
+    "source_crash_handler_handle_state_input.manual_save_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_crash_handler_handle_state",
+      "godot_symbol": "source_crash_handler_handle_state_input.manual_save_throws",
+      "java_source": "core/src/mindustry/net/CrashHandler.java",
+      "java_method": "CrashHandler.handle(Throwable,Cons<File>)",
+      "java_expr": "                settings.manualSave();",
+      "rule": "Whether settings.manualSave() throws into its swallowed catch.",
+      "tests": [
+        "test_c08_crash_handler_handle_registration",
+        "test_all_c08_crash_handler_handle_input_evidence_is_exact",
+        "test_crash_handler_handle_state",
+        "test_reference_graph_and_actual_c08_crash_handler_handle"
+      ],
+      "runtime_proof": "/root/C08CrashHandlerHandleProof"
+    },
+    "source_crash_handler_handle_state_input.username": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_crash_handler_handle_state",
+      "godot_symbol": "source_crash_handler_handle_state_input.username",
+      "java_source": "core/src/mindustry/net/CrashHandler.java",
+      "java_method": "CrashHandler.handle(Throwable,Cons<File>)",
+      "java_expr": "            if(OS.username.equals(\"anuke\") && !\"steam\".equals(Version.modifier)){",
+      "rule": "OS.username; null NPEs on equals into the outer death catch.",
+      "tests": [
+        "test_c08_crash_handler_handle_registration",
+        "test_all_c08_crash_handler_handle_input_evidence_is_exact",
+        "test_crash_handler_handle_state",
+        "test_reference_graph_and_actual_c08_crash_handler_handle"
+      ],
+      "runtime_proof": "/root/C08CrashHandlerHandleProof"
+    },
+    "source_crash_handler_handle_state_input.version_modifier": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_crash_handler_handle_state",
+      "godot_symbol": "source_crash_handler_handle_state_input.version_modifier",
+      "java_source": "core/src/mindustry/net/CrashHandler.java",
+      "java_method": "CrashHandler.handle(Throwable,Cons<File>)",
+      "java_expr": "            if(OS.username.equals(\"anuke\") && !\"steam\".equals(Version.modifier)){",
+      "rule": "Version.modifier before any load; \"steam\" spares the anuke early exit.",
+      "tests": [
+        "test_c08_crash_handler_handle_registration",
+        "test_all_c08_crash_handler_handle_input_evidence_is_exact",
+        "test_crash_handler_handle_state",
+        "test_reference_graph_and_actual_c08_crash_handler_handle"
+      ],
+      "runtime_proof": "/root/C08CrashHandlerHandleProof"
+    },
+    "source_crash_handler_handle_state_input.version_type": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_crash_handler_handle_state",
+      "godot_symbol": "source_crash_handler_handle_state_input.version_type",
+      "java_source": "core/src/mindustry/net/CrashHandler.java",
+      "java_method": "CrashHandler.handle(Throwable,Cons<File>)",
+      "java_expr": "                    Version.type = map.get(\"type\");",
+      "rule": "Version.type before any load.",
+      "tests": [
+        "test_c08_crash_handler_handle_registration",
+        "test_all_c08_crash_handler_handle_input_evidence_is_exact",
+        "test_crash_handler_handle_state",
+        "test_reference_graph_and_actual_c08_crash_handler_handle"
+      ],
+      "runtime_proof": "/root/C08CrashHandlerHandleProof"
+    },
+    "source_crash_handler_handle_state_input.version_number": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_crash_handler_handle_state",
+      "godot_symbol": "source_crash_handler_handle_state_input.version_number",
+      "java_source": "core/src/mindustry/net/CrashHandler.java",
+      "java_method": "CrashHandler.handle(Throwable,Cons<File>)",
+      "java_expr": "            if(Version.number == 0){",
+      "rule": "Version.number; 0 triggers the version.properties load.",
+      "tests": [
+        "test_c08_crash_handler_handle_registration",
+        "test_all_c08_crash_handler_handle_input_evidence_is_exact",
+        "test_crash_handler_handle_state",
+        "test_reference_graph_and_actual_c08_crash_handler_handle"
+      ],
+      "runtime_proof": "/root/C08CrashHandlerHandleProof"
+    },
+    "source_crash_handler_handle_state_input.version_build": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_crash_handler_handle_state",
+      "godot_symbol": "source_crash_handler_handle_state_input.version_build",
+      "java_source": "core/src/mindustry/net/CrashHandler.java",
+      "java_method": "CrashHandler.handle(Throwable,Cons<File>)",
+      "java_expr": "                        Version.build = Integer.parseInt(split[0]);",
+      "rule": "Version.build before any load.",
+      "tests": [
+        "test_c08_crash_handler_handle_registration",
+        "test_all_c08_crash_handler_handle_input_evidence_is_exact",
+        "test_crash_handler_handle_state",
+        "test_reference_graph_and_actual_c08_crash_handler_handle"
+      ],
+      "runtime_proof": "/root/C08CrashHandlerHandleProof"
+    },
+    "source_crash_handler_handle_state_input.version_revision": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_crash_handler_handle_state",
+      "godot_symbol": "source_crash_handler_handle_state_input.version_revision",
+      "java_source": "core/src/mindustry/net/CrashHandler.java",
+      "java_method": "CrashHandler.handle(Throwable,Cons<File>)",
+      "java_expr": "                        Version.revision = Integer.parseInt(split[1]);",
+      "rule": "Version.revision before any load.",
+      "tests": [
+        "test_c08_crash_handler_handle_registration",
+        "test_all_c08_crash_handler_handle_input_evidence_is_exact",
+        "test_crash_handler_handle_state",
+        "test_reference_graph_and_actual_c08_crash_handler_handle"
+      ],
+      "runtime_proof": "/root/C08CrashHandlerHandleProof"
+    },
+    "source_crash_handler_handle_state_input.version_properties": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_crash_handler_handle_state",
+      "godot_symbol": "source_crash_handler_handle_state_input.version_properties",
+      "java_source": "core/src/mindustry/net/CrashHandler.java",
+      "java_method": "CrashHandler.handle(Throwable,Cons<File>)",
+      "java_expr": "                    PropertiesUtils.load(map, new InputStreamReader(CrashHandler.class.getResourceAsStream(\"/version.properties\")));",
+      "rule": "Loaded /version.properties map descriptor, or null when the resource is missing.",
+      "tests": [
+        "test_c08_crash_handler_handle_registration",
+        "test_all_c08_crash_handler_handle_input_evidence_is_exact",
+        "test_crash_handler_handle_state",
+        "test_reference_graph_and_actual_c08_crash_handler_handle"
+      ],
+      "runtime_proof": "/root/C08CrashHandlerHandleProof"
+    },
+    "source_crash_handler_handle_state_input.properties_load_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_crash_handler_handle_state",
+      "godot_symbol": "source_crash_handler_handle_state_input.properties_load_throws",
+      "java_source": "core/src/mindustry/net/CrashHandler.java",
+      "java_method": "CrashHandler.handle(Throwable,Cons<File>)",
+      "java_expr": "                    PropertiesUtils.load(map, new InputStreamReader(CrashHandler.class.getResourceAsStream(\"/version.properties\")));",
+      "rule": "Whether PropertiesUtils.load throws before any field assignment.",
+      "tests": [
+        "test_c08_crash_handler_handle_registration",
+        "test_all_c08_crash_handler_handle_input_evidence_is_exact",
+        "test_crash_handler_handle_state",
+        "test_reference_graph_and_actual_c08_crash_handler_handle"
+      ],
+      "runtime_proof": "/root/C08CrashHandlerHandleProof"
+    },
+    "source_crash_handler_handle_state_input.app_data_directory": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_crash_handler_handle_state",
+      "godot_symbol": "source_crash_handler_handle_state_input.app_data_directory",
+      "java_source": "core/src/mindustry/net/CrashHandler.java",
+      "java_method": "CrashHandler.handle(Throwable,Cons<File>)",
+      "java_expr": "                File file = new File(OS.getAppDataDirectoryString(Vars.appName), \"crashes/crash-report-\" + new SimpleDateFormat(\"MM_dd_yyyy_HH_mm_ss\").format(new Date()) + \".txt\");",
+      "rule": "OS.getAppDataDirectoryString(Vars.appName) result descriptor.",
+      "tests": [
+        "test_c08_crash_handler_handle_registration",
+        "test_all_c08_crash_handler_handle_input_evidence_is_exact",
+        "test_crash_handler_handle_state",
+        "test_reference_graph_and_actual_c08_crash_handler_handle"
+      ],
+      "runtime_proof": "/root/C08CrashHandlerHandleProof"
+    },
+    "source_crash_handler_handle_state_input.app_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_crash_handler_handle_state",
+      "godot_symbol": "source_crash_handler_handle_state_input.app_name",
+      "java_source": "core/src/mindustry/net/CrashHandler.java",
+      "java_method": "CrashHandler.handle(Throwable,Cons<File>)",
+      "java_expr": "                File file = new File(OS.getAppDataDirectoryString(Vars.appName), \"crashes/crash-report-\" + new SimpleDateFormat(\"MM_dd_yyyy_HH_mm_ss\").format(new Date()) + \".txt\");",
+      "rule": "Vars.appName passed to getAppDataDirectoryString.",
+      "tests": [
+        "test_c08_crash_handler_handle_registration",
+        "test_all_c08_crash_handler_handle_input_evidence_is_exact",
+        "test_crash_handler_handle_state",
+        "test_reference_graph_and_actual_c08_crash_handler_handle"
+      ],
+      "runtime_proof": "/root/C08CrashHandlerHandleProof"
+    },
+    "source_crash_handler_handle_state_input.date_string": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_crash_handler_handle_state",
+      "godot_symbol": "source_crash_handler_handle_state_input.date_string",
+      "java_source": "core/src/mindustry/net/CrashHandler.java",
+      "java_method": "CrashHandler.handle(Throwable,Cons<File>)",
+      "java_expr": "                File file = new File(OS.getAppDataDirectoryString(Vars.appName), \"crashes/crash-report-\" + new SimpleDateFormat(\"MM_dd_yyyy_HH_mm_ss\").format(new Date()) + \".txt\");",
+      "rule": "SimpleDateFormat MM_dd_yyyy_HH_mm_ss result descriptor in the file name.",
+      "tests": [
+        "test_c08_crash_handler_handle_registration",
+        "test_all_c08_crash_handler_handle_input_evidence_is_exact",
+        "test_crash_handler_handle_state",
+        "test_reference_graph_and_actual_c08_crash_handler_handle"
+      ],
+      "runtime_proof": "/root/C08CrashHandlerHandleProof"
+    },
+    "source_crash_handler_handle_state_input.report": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_crash_handler_handle_state",
+      "godot_symbol": "source_crash_handler_handle_state_input.report",
+      "java_source": "core/src/mindustry/net/CrashHandler.java",
+      "java_method": "CrashHandler.handle(Throwable,Cons<File>)",
+      "java_expr": "                new Fi(file).writeString(createReport(exception));",
+      "rule": "createReport(exception) callee result written to the report file.",
+      "tests": [
+        "test_c08_crash_handler_handle_registration",
+        "test_all_c08_crash_handler_handle_input_evidence_is_exact",
+        "test_crash_handler_handle_state",
+        "test_reference_graph_and_actual_c08_crash_handler_handle"
+      ],
+      "runtime_proof": "/root/C08CrashHandlerHandleProof"
+    },
+    "source_crash_handler_handle_state_input.write_failure_stage": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_crash_handler_handle_state",
+      "godot_symbol": "source_crash_handler_handle_state_input.write_failure_stage",
+      "java_source": "core/src/mindustry/net/CrashHandler.java",
+      "java_method": "CrashHandler.handle(Throwable,Cons<File>)",
+      "java_expr": "                Log.err(\"Failed to save local crash report.\", e);",
+      "rule": "Where the save try throws: \"\", create_report, write_string or write_listener.",
+      "tests": [
+        "test_c08_crash_handler_handle_registration",
+        "test_all_c08_crash_handler_handle_input_evidence_is_exact",
+        "test_crash_handler_handle_state",
+        "test_reference_graph_and_actual_c08_crash_handler_handle"
+      ],
+      "runtime_proof": "/root/C08CrashHandlerHandleProof"
+    },
+    "source_crash_handler_handle_state_input.net_dispose_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_crash_handler_handle_state",
+      "godot_symbol": "source_crash_handler_handle_state_input.net_dispose_throws",
+      "java_source": "core/src/mindustry/net/CrashHandler.java",
+      "java_method": "CrashHandler.handle(Throwable,Cons<File>)",
+      "java_expr": "                net.dispose();",
+      "rule": "Whether net.dispose() throws into its swallowed catch.",
+      "tests": [
+        "test_c08_crash_handler_handle_registration",
+        "test_all_c08_crash_handler_handle_input_evidence_is_exact",
+        "test_crash_handler_handle_state",
+        "test_reference_graph_and_actual_c08_crash_handler_handle"
+      ],
+      "runtime_proof": "/root/C08CrashHandlerHandleProof"
+    },
+    "source_crash_handler_handle_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_crash_handler_handle_state",
+      "godot_symbol": "source_crash_handler_handle_state_result.ops",
+      "java_source": "core/src/mindustry/net/CrashHandler.java",
+      "java_method": "CrashHandler.handle(Throwable,Cons<File>)",
+      "java_expr": "        System.exit(1);",
+      "rule": "Ordered ops: log/manual-save, optional early exit, version load, mkdirs/write/listener or save error, net dispose, final exit.",
+      "tests": [
+        "test_c08_crash_handler_handle_registration",
+        "test_all_c08_crash_handler_handle_input_evidence_is_exact",
+        "test_crash_handler_handle_state",
+        "test_reference_graph_and_actual_c08_crash_handler_handle"
+      ],
+      "runtime_proof": "/root/C08CrashHandlerHandleProof"
+    },
+    "source_crash_handler_handle_state_result.version_type": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_crash_handler_handle_state",
+      "godot_symbol": "source_crash_handler_handle_state_result.version_type",
+      "java_source": "core/src/mindustry/net/CrashHandler.java",
+      "java_method": "CrashHandler.handle(Throwable,Cons<File>)",
+      "java_expr": "                    Version.type = map.get(\"type\");",
+      "rule": "Version.type after the call; assigned before number parses.",
+      "tests": [
+        "test_c08_crash_handler_handle_registration",
+        "test_all_c08_crash_handler_handle_input_evidence_is_exact",
+        "test_crash_handler_handle_state",
+        "test_reference_graph_and_actual_c08_crash_handler_handle"
+      ],
+      "runtime_proof": "/root/C08CrashHandlerHandleProof"
+    },
+    "source_crash_handler_handle_state_result.version_number": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_crash_handler_handle_state",
+      "godot_symbol": "source_crash_handler_handle_state_result.version_number",
+      "java_source": "core/src/mindustry/net/CrashHandler.java",
+      "java_method": "CrashHandler.handle(Throwable,Cons<File>)",
+      "java_expr": "                    Version.number = Integer.parseInt(map.get(\"number\"));",
+      "rule": "Version.number after the call; unchanged when its parse throws.",
+      "tests": [
+        "test_c08_crash_handler_handle_registration",
+        "test_all_c08_crash_handler_handle_input_evidence_is_exact",
+        "test_crash_handler_handle_state",
+        "test_reference_graph_and_actual_c08_crash_handler_handle"
+      ],
+      "runtime_proof": "/root/C08CrashHandlerHandleProof"
+    },
+    "source_crash_handler_handle_state_result.version_modifier": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_crash_handler_handle_state",
+      "godot_symbol": "source_crash_handler_handle_state_result.version_modifier",
+      "java_source": "core/src/mindustry/net/CrashHandler.java",
+      "java_method": "CrashHandler.handle(Throwable,Cons<File>)",
+      "java_expr": "                    Version.modifier = map.get(\"modifier\");",
+      "rule": "Version.modifier after the call; assigned before build parses.",
+      "tests": [
+        "test_c08_crash_handler_handle_registration",
+        "test_all_c08_crash_handler_handle_input_evidence_is_exact",
+        "test_crash_handler_handle_state",
+        "test_reference_graph_and_actual_c08_crash_handler_handle"
+      ],
+      "runtime_proof": "/root/C08CrashHandlerHandleProof"
+    },
+    "source_crash_handler_handle_state_result.version_build": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_crash_handler_handle_state",
+      "godot_symbol": "source_crash_handler_handle_state_result.version_build",
+      "java_source": "core/src/mindustry/net/CrashHandler.java",
+      "java_method": "CrashHandler.handle(Throwable,Cons<File>)",
+      "java_expr": "                        Version.build = Integer.parseInt(split[0]);",
+      "rule": "Version.build after the call; assigned before revision parses.",
+      "tests": [
+        "test_c08_crash_handler_handle_registration",
+        "test_all_c08_crash_handler_handle_input_evidence_is_exact",
+        "test_crash_handler_handle_state",
+        "test_reference_graph_and_actual_c08_crash_handler_handle"
+      ],
+      "runtime_proof": "/root/C08CrashHandlerHandleProof"
+    },
+    "source_crash_handler_handle_state_result.version_revision": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_crash_handler_handle_state",
+      "godot_symbol": "source_crash_handler_handle_state_result.version_revision",
+      "java_source": "core/src/mindustry/net/CrashHandler.java",
+      "java_method": "CrashHandler.handle(Throwable,Cons<File>)",
+      "java_expr": "                        Version.revision = Integer.parseInt(split[1]);",
+      "rule": "Version.revision after the call.",
+      "tests": [
+        "test_c08_crash_handler_handle_registration",
+        "test_all_c08_crash_handler_handle_input_evidence_is_exact",
+        "test_crash_handler_handle_state",
+        "test_reference_graph_and_actual_c08_crash_handler_handle"
+      ],
+      "runtime_proof": "/root/C08CrashHandlerHandleProof"
+    },
+    "source_crash_handler_handle_state_result.report_path": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_crash_handler_handle_state",
+      "godot_symbol": "source_crash_handler_handle_state_result.report_path",
+      "java_source": "core/src/mindustry/net/CrashHandler.java",
+      "java_method": "CrashHandler.handle(Throwable,Cons<File>)",
+      "java_expr": "                File file = new File(OS.getAppDataDirectoryString(Vars.appName), \"crashes/crash-report-\" + new SimpleDateFormat(\"MM_dd_yyyy_HH_mm_ss\").format(new Date()) + \".txt\");",
+      "rule": "The crash-report file path, or null when an early exit or death preceded it.",
+      "tests": [
+        "test_c08_crash_handler_handle_registration",
+        "test_all_c08_crash_handler_handle_input_evidence_is_exact",
+        "test_crash_handler_handle_state",
+        "test_reference_graph_and_actual_c08_crash_handler_handle"
+      ],
+      "runtime_proof": "/root/C08CrashHandlerHandleProof"
+    },
+    "source_crash_handler_handle_state_result.exited_early": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_crash_handler_handle_state",
+      "godot_symbol": "source_crash_handler_handle_state_result.exited_early",
+      "java_source": "core/src/mindustry/net/CrashHandler.java",
+      "java_method": "CrashHandler.handle(Throwable,Cons<File>)",
+      "java_expr": "                System.exit(1);",
+      "rule": "Whether the anuke custom-build System.exit(1) fired.",
+      "tests": [
+        "test_c08_crash_handler_handle_registration",
+        "test_all_c08_crash_handler_handle_input_evidence_is_exact",
+        "test_crash_handler_handle_state",
+        "test_reference_graph_and_actual_c08_crash_handler_handle"
+      ],
+      "runtime_proof": "/root/C08CrashHandlerHandleProof"
     }
   },
   "version": 1
