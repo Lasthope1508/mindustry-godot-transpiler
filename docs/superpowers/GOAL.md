@@ -1115,6 +1115,7 @@ nhãn slot — số thật cấp lúc spawn từ allocations.json.
 - [ ] N2887 `C08AdministrationBanPlayerProof` + `C08AdministrationConfigDebugProof` + `C08NetDiscoverServersProof` + `C08NetPingHostProof` + `C08NetIsClientProof` + `C08NetworkIOWriteStringProof` + `C08SteamAdminFetchProof` — Linux GREEN 2026-12-23 (8 key each). First commit: d1e95b26.
 - [ ] N2888 `C08AdministrationPlayerActionSetTileProof` + `C08AdministrationPlayerActionSetUnitProof` + `C08AdministrationPlayerActionResetProof` + `C08AdministrationLoadProof` — Linux GREEN 2026-12-23 (8 key each). First commit: 8caf49ba.
 - [ ] N2889 `C08PacketsStreamBeginWriteProof` + `C08PacketsStreamBeginReadProof` + `C08PacketsStreamChunkWriteProof` + `C08PacketsStreamChunkReadProof` + `C08PacketsConnectPacketWriteProof` + `C08PacketsConnectPacketReadProof` — Linux GREEN 2026-12-23 (8 key each). First commit: 250a1fc8.
+- [ ] N2890 `C08NetworkIOWriteWorldProof` + `C08NetworkIOLoadWorldProof` — Linux GREEN 2026-12-23 (8 key each). First commit: 990d5797.
 - [ ] N2886 `C08BlocksLoadProof` — Linux GREEN 2026-12-22 (8 key). First commit: c382eaad.
 - [ ] N2881 `C08UnitTypeInitProof` — Linux GREEN 2026-12-22 (8 key each). First commit: 40ab4fc1.
 - [ ] N2880 `C08ShortChunkSaveVersionReadWorldEntitiesProof` — Linux GREEN 2026-12-22 (8 key each). First commit: f83234ae.

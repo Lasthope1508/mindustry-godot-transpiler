@@ -956,6 +956,50 @@ static func source_steam_admin_is_banned_state(id: String, steampublichost2: boo
 static func source_steam_admin_is_admin_state(id: String, admins: Array) -> Dictionary:
 	return {"is_admin": id.begins_with("steam:") and admins.has(id.substr(6))}
 
+# NetworkIO.writeWorld(Player, OutputStream) (N2890,
+# NetworkIO.java:30-67): stream descriptor. Campaign-only
+# researched rebuild first (clear, then unlockable +
+# unlocked + tech node entries in content order), then
+# write ops in Java order; callee results are precomputed
+# descriptor inputs. A throw leg truncates ops and wraps
+# the IOException; the researched rebuild already applied.
+static func source_network_io_write_world_state(is_campaign: bool, content_entries: Array, existing_researched: Array, rules_json: Variant, map_locales_json: Variant, map_tags: Variant, wave: int, wavetime: float, tick: float, seed0: int, seed1: int, player_id: int, player: Variant, throw_at: int) -> Dictionary:
+	var researched: Array = existing_researched.duplicate()
+	if is_campaign:
+		researched = []
+		for entry in content_entries:
+			if entry.get("unlockable") == true and entry.get("unlocked") == true and entry.get("has_tech_node") == true:
+				researched.append(entry.get("name"))
+	var ops: Array = [["write_utf", rules_json], ["write_utf", map_locales_json], ["write_string_map", map_tags], ["write_int", wave], ["write_float", PackedFloat32Array([wavetime])[0]], ["write_double", tick], ["write_long", seed0], ["write_long", seed1], ["write_int", player_id], ["player_write", player], ["write_data_patches", false], ["write_content_header"], ["write_map"], ["write_team_blocks"], ["write_markers"], ["write_custom_chunks", true]]
+	var error: Variant = null
+	if throw_at >= 0 and throw_at < ops.size():
+		ops = ops.slice(0, throw_at + 1)
+		error = "RuntimeException"
+	return {"ops": ops, "researched": researched, "error": error}
+
+# NetworkIO.loadWorld(InputStream) (N2890,
+# NetworkIO.java:69-103): stream descriptor. Read ops in
+# Java order with state applied from completed legs only;
+# the stream player id is assigned after the player read
+# leg. A throw leg stops application and wraps the
+# IOException; the finally leg always clears the
+# temporary mapper.
+static func source_network_io_load_world_state(rules_utf: Variant, map_locales_utf: Variant, map_tags: Variant, wave: int, wavetime: float, tick: float, seed0: int, seed1: int, player_id: int, throw_at: int) -> Dictionary:
+	var legs: Array = [["time_clear"], ["read_rules_utf", rules_utf], ["read_map_locales_utf", map_locales_utf], ["read_string_map", map_tags], ["read_wave", wave], ["read_wavetime", PackedFloat32Array([wavetime])[0]], ["read_tick", tick], ["read_seed0", seed0], ["read_seed1", seed1], ["groups_clear"], ["read_player_id", player_id], ["player_reset"], ["player_read"], ["assign_player_id", player_id], ["player_add"], ["read_data_patches"], ["read_content_header"], ["read_map", "world.context"], ["read_team_blocks"], ["read_markers"], ["read_custom_chunks"]]
+	var fields: Array = ["", "rules_utf", "map_locales_utf", "map_tags", "wave", "wavetime", "tick", "seed0", "seed1", "", "", "", "", "player_id", "", "", "", "", "", "", ""]
+	var state: Dictionary = {"rules_utf": null, "map_locales_utf": null, "map_tags": null, "wave": null, "wavetime": null, "tick": null, "seed0": null, "seed1": null, "player_id": null}
+	var ops: Array = []
+	var error: Variant = null
+	for i in legs.size():
+		ops.append(legs[i])
+		if i == throw_at:
+			error = "RuntimeException"
+			break
+		if fields[i] != "":
+			state[fields[i]] = legs[i][1]
+	ops.append(["set_temporary_mapper", null])
+	return {"ops": ops, "state": state, "error": error, "temporary_mapper_cleared": true}
+
 # NetworkIO.writeString(ByteBuffer, String) (N2887,
 # NetworkIO.java:219-221): delegate to writeString(buffer, string,
 # 32) with hard-coded maxlen 32; the callee truncation/length-byte

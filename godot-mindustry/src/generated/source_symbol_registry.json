@@ -369177,6 +369177,502 @@
         "test_reference_graph_and_actual_c08_packets_connect_packet_read"
       ],
       "runtime_proof": "/root/C08PacketsConnectPacketReadProof"
+    },
+    "source_network_io_write_world_state_input.is_campaign": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_network_io_write_world_state",
+      "godot_symbol": "source_network_io_write_world_state_input.is_campaign",
+      "java_source": "core/src/mindustry/net/NetworkIO.java",
+      "java_method": "NetworkIO.writeWorld(Player,OutputStream)",
+      "java_expr": "            if(state.isCampaign()){",
+      "rule": "state.isCampaign() gate for researched rebuild.",
+      "tests": [
+        "test_c08_network_io_write_world_registration",
+        "test_all_c08_network_io_write_world_input_evidence_is_exact",
+        "test_network_io_write_world_state",
+        "test_reference_graph_and_actual_c08_network_io_write_world"
+      ],
+      "runtime_proof": "/root/C08NetworkIOWriteWorldProof"
+    },
+    "source_network_io_write_world_state_input.content_entries": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_network_io_write_world_state",
+      "godot_symbol": "source_network_io_write_world_state_input.content_entries",
+      "java_source": "core/src/mindustry/net/NetworkIO.java",
+      "java_method": "NetworkIO.writeWorld(Player,OutputStream)",
+      "java_expr": "                    for(Content c : content.getBy(type)){",
+      "rule": "Precomputed content.getBy(type) entries in ContentType.all order.",
+      "tests": [
+        "test_c08_network_io_write_world_registration",
+        "test_all_c08_network_io_write_world_input_evidence_is_exact",
+        "test_network_io_write_world_state",
+        "test_reference_graph_and_actual_c08_network_io_write_world"
+      ],
+      "runtime_proof": "/root/C08NetworkIOWriteWorldProof"
+    },
+    "source_network_io_write_world_state_input.existing_researched": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_network_io_write_world_state",
+      "godot_symbol": "source_network_io_write_world_state_input.existing_researched",
+      "java_source": "core/src/mindustry/net/NetworkIO.java",
+      "java_method": "NetworkIO.writeWorld(Player,OutputStream)",
+      "java_expr": "                state.rules.researched.clear();",
+      "rule": "state.rules.researched before the call; cleared only in campaign.",
+      "tests": [
+        "test_c08_network_io_write_world_registration",
+        "test_all_c08_network_io_write_world_input_evidence_is_exact",
+        "test_network_io_write_world_state",
+        "test_reference_graph_and_actual_c08_network_io_write_world"
+      ],
+      "runtime_proof": "/root/C08NetworkIOWriteWorldProof"
+    },
+    "source_network_io_write_world_state_input.rules_json": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_network_io_write_world_state",
+      "godot_symbol": "source_network_io_write_world_state_input.rules_json",
+      "java_source": "core/src/mindustry/net/NetworkIO.java",
+      "java_method": "NetworkIO.writeWorld(Player,OutputStream)",
+      "java_expr": "            stream.writeUTF(JsonIO.write(state.rules));",
+      "rule": "Precomputed JsonIO.write(state.rules).",
+      "tests": [
+        "test_c08_network_io_write_world_registration",
+        "test_all_c08_network_io_write_world_input_evidence_is_exact",
+        "test_network_io_write_world_state",
+        "test_reference_graph_and_actual_c08_network_io_write_world"
+      ],
+      "runtime_proof": "/root/C08NetworkIOWriteWorldProof"
+    },
+    "source_network_io_write_world_state_input.map_locales_json": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_network_io_write_world_state",
+      "godot_symbol": "source_network_io_write_world_state_input.map_locales_json",
+      "java_source": "core/src/mindustry/net/NetworkIO.java",
+      "java_method": "NetworkIO.writeWorld(Player,OutputStream)",
+      "java_expr": "            stream.writeUTF(JsonIO.write(state.mapLocales));",
+      "rule": "Precomputed JsonIO.write(state.mapLocales).",
+      "tests": [
+        "test_c08_network_io_write_world_registration",
+        "test_all_c08_network_io_write_world_input_evidence_is_exact",
+        "test_network_io_write_world_state",
+        "test_reference_graph_and_actual_c08_network_io_write_world"
+      ],
+      "runtime_proof": "/root/C08NetworkIOWriteWorldProof"
+    },
+    "source_network_io_write_world_state_input.map_tags": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_network_io_write_world_state",
+      "godot_symbol": "source_network_io_write_world_state_input.map_tags",
+      "java_source": "core/src/mindustry/net/NetworkIO.java",
+      "java_method": "NetworkIO.writeWorld(Player,OutputStream)",
+      "java_expr": "            SaveIO.getSaveWriter().writeStringMap(stream, state.map.tags);",
+      "rule": "state.map.tags for writeStringMap.",
+      "tests": [
+        "test_c08_network_io_write_world_registration",
+        "test_all_c08_network_io_write_world_input_evidence_is_exact",
+        "test_network_io_write_world_state",
+        "test_reference_graph_and_actual_c08_network_io_write_world"
+      ],
+      "runtime_proof": "/root/C08NetworkIOWriteWorldProof"
+    },
+    "source_network_io_write_world_state_input.wave": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_network_io_write_world_state",
+      "godot_symbol": "source_network_io_write_world_state_input.wave",
+      "java_source": "core/src/mindustry/net/NetworkIO.java",
+      "java_method": "NetworkIO.writeWorld(Player,OutputStream)",
+      "java_expr": "            stream.writeInt(state.wave);",
+      "rule": "state.wave.",
+      "tests": [
+        "test_c08_network_io_write_world_registration",
+        "test_all_c08_network_io_write_world_input_evidence_is_exact",
+        "test_network_io_write_world_state",
+        "test_reference_graph_and_actual_c08_network_io_write_world"
+      ],
+      "runtime_proof": "/root/C08NetworkIOWriteWorldProof"
+    },
+    "source_network_io_write_world_state_input.wavetime": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_network_io_write_world_state",
+      "godot_symbol": "source_network_io_write_world_state_input.wavetime",
+      "java_source": "core/src/mindustry/net/NetworkIO.java",
+      "java_method": "NetworkIO.writeWorld(Player,OutputStream)",
+      "java_expr": "            stream.writeFloat(state.wavetime);",
+      "rule": "state.wavetime, written as float32.",
+      "tests": [
+        "test_c08_network_io_write_world_registration",
+        "test_all_c08_network_io_write_world_input_evidence_is_exact",
+        "test_network_io_write_world_state",
+        "test_reference_graph_and_actual_c08_network_io_write_world"
+      ],
+      "runtime_proof": "/root/C08NetworkIOWriteWorldProof"
+    },
+    "source_network_io_write_world_state_input.tick": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_network_io_write_world_state",
+      "godot_symbol": "source_network_io_write_world_state_input.tick",
+      "java_source": "core/src/mindustry/net/NetworkIO.java",
+      "java_method": "NetworkIO.writeWorld(Player,OutputStream)",
+      "java_expr": "            stream.writeDouble(state.tick);",
+      "rule": "state.tick, written as double.",
+      "tests": [
+        "test_c08_network_io_write_world_registration",
+        "test_all_c08_network_io_write_world_input_evidence_is_exact",
+        "test_network_io_write_world_state",
+        "test_reference_graph_and_actual_c08_network_io_write_world"
+      ],
+      "runtime_proof": "/root/C08NetworkIOWriteWorldProof"
+    },
+    "source_network_io_write_world_state_input.seed0": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_network_io_write_world_state",
+      "godot_symbol": "source_network_io_write_world_state_input.seed0",
+      "java_source": "core/src/mindustry/net/NetworkIO.java",
+      "java_method": "NetworkIO.writeWorld(Player,OutputStream)",
+      "java_expr": "            stream.writeLong(GlobalVars.rand.seed0);",
+      "rule": "GlobalVars.rand.seed0.",
+      "tests": [
+        "test_c08_network_io_write_world_registration",
+        "test_all_c08_network_io_write_world_input_evidence_is_exact",
+        "test_network_io_write_world_state",
+        "test_reference_graph_and_actual_c08_network_io_write_world"
+      ],
+      "runtime_proof": "/root/C08NetworkIOWriteWorldProof"
+    },
+    "source_network_io_write_world_state_input.seed1": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_network_io_write_world_state",
+      "godot_symbol": "source_network_io_write_world_state_input.seed1",
+      "java_source": "core/src/mindustry/net/NetworkIO.java",
+      "java_method": "NetworkIO.writeWorld(Player,OutputStream)",
+      "java_expr": "            stream.writeLong(GlobalVars.rand.seed1);",
+      "rule": "GlobalVars.rand.seed1.",
+      "tests": [
+        "test_c08_network_io_write_world_registration",
+        "test_all_c08_network_io_write_world_input_evidence_is_exact",
+        "test_network_io_write_world_state",
+        "test_reference_graph_and_actual_c08_network_io_write_world"
+      ],
+      "runtime_proof": "/root/C08NetworkIOWriteWorldProof"
+    },
+    "source_network_io_write_world_state_input.player_id": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_network_io_write_world_state",
+      "godot_symbol": "source_network_io_write_world_state_input.player_id",
+      "java_source": "core/src/mindustry/net/NetworkIO.java",
+      "java_method": "NetworkIO.writeWorld(Player,OutputStream)",
+      "java_expr": "            stream.writeInt(player.id);",
+      "rule": "player.id written before player body.",
+      "tests": [
+        "test_c08_network_io_write_world_registration",
+        "test_all_c08_network_io_write_world_input_evidence_is_exact",
+        "test_network_io_write_world_state",
+        "test_reference_graph_and_actual_c08_network_io_write_world"
+      ],
+      "runtime_proof": "/root/C08NetworkIOWriteWorldProof"
+    },
+    "source_network_io_write_world_state_input.player": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_network_io_write_world_state",
+      "godot_symbol": "source_network_io_write_world_state_input.player",
+      "java_source": "core/src/mindustry/net/NetworkIO.java",
+      "java_method": "NetworkIO.writeWorld(Player,OutputStream)",
+      "java_expr": "            player.write(new Writes(stream));",
+      "rule": "Player descriptor written via new Writes(stream).",
+      "tests": [
+        "test_c08_network_io_write_world_registration",
+        "test_all_c08_network_io_write_world_input_evidence_is_exact",
+        "test_network_io_write_world_state",
+        "test_reference_graph_and_actual_c08_network_io_write_world"
+      ],
+      "runtime_proof": "/root/C08NetworkIOWriteWorldProof"
+    },
+    "source_network_io_write_world_state_input.throw_at": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_network_io_write_world_state",
+      "godot_symbol": "source_network_io_write_world_state_input.throw_at",
+      "java_source": "core/src/mindustry/net/NetworkIO.java",
+      "java_method": "NetworkIO.writeWorld(Player,OutputStream)",
+      "java_expr": "        }catch(IOException e){",
+      "rule": "Descriptor throw leg index; -1 = no IOException.",
+      "tests": [
+        "test_c08_network_io_write_world_registration",
+        "test_all_c08_network_io_write_world_input_evidence_is_exact",
+        "test_network_io_write_world_state",
+        "test_reference_graph_and_actual_c08_network_io_write_world"
+      ],
+      "runtime_proof": "/root/C08NetworkIOWriteWorldProof"
+    },
+    "source_network_io_write_world_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_network_io_write_world_state",
+      "godot_symbol": "source_network_io_write_world_state_result.ops",
+      "java_source": "core/src/mindustry/net/NetworkIO.java",
+      "java_method": "NetworkIO.writeWorld(Player,OutputStream)",
+      "java_expr": "    public static void writeWorld(Player player, OutputStream os){",
+      "rule": "Write ops in exact Java order.",
+      "tests": [
+        "test_c08_network_io_write_world_registration",
+        "test_all_c08_network_io_write_world_input_evidence_is_exact",
+        "test_network_io_write_world_state",
+        "test_reference_graph_and_actual_c08_network_io_write_world"
+      ],
+      "runtime_proof": "/root/C08NetworkIOWriteWorldProof"
+    },
+    "source_network_io_write_world_state_result.researched": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_network_io_write_world_state",
+      "godot_symbol": "source_network_io_write_world_state_result.researched",
+      "java_source": "core/src/mindustry/net/NetworkIO.java",
+      "java_method": "NetworkIO.writeWorld(Player,OutputStream)",
+      "java_expr": "                state.rules.researched.clear();",
+      "rule": "Researched list after campaign rebuild or passthrough.",
+      "tests": [
+        "test_c08_network_io_write_world_registration",
+        "test_all_c08_network_io_write_world_input_evidence_is_exact",
+        "test_network_io_write_world_state",
+        "test_reference_graph_and_actual_c08_network_io_write_world"
+      ],
+      "runtime_proof": "/root/C08NetworkIOWriteWorldProof"
+    },
+    "source_network_io_write_world_state_result.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_network_io_write_world_state",
+      "godot_symbol": "source_network_io_write_world_state_result.error",
+      "java_source": "core/src/mindustry/net/NetworkIO.java",
+      "java_method": "NetworkIO.writeWorld(Player,OutputStream)",
+      "java_expr": "            throw new RuntimeException(e);",
+      "rule": "RuntimeException wrapping IOException, or null.",
+      "tests": [
+        "test_c08_network_io_write_world_registration",
+        "test_all_c08_network_io_write_world_input_evidence_is_exact",
+        "test_network_io_write_world_state",
+        "test_reference_graph_and_actual_c08_network_io_write_world"
+      ],
+      "runtime_proof": "/root/C08NetworkIOWriteWorldProof"
+    },
+    "source_network_io_load_world_state_input.rules_utf": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_network_io_load_world_state",
+      "godot_symbol": "source_network_io_load_world_state_input.rules_utf",
+      "java_source": "core/src/mindustry/net/NetworkIO.java",
+      "java_method": "NetworkIO.loadWorld(InputStream)",
+      "java_expr": "            state.rules = JsonIO.read(Rules.class, stream.readUTF());",
+      "rule": "readUTF payload for JsonIO.read(Rules.class).",
+      "tests": [
+        "test_c08_network_io_load_world_registration",
+        "test_all_c08_network_io_load_world_input_evidence_is_exact",
+        "test_network_io_load_world_state",
+        "test_reference_graph_and_actual_c08_network_io_load_world"
+      ],
+      "runtime_proof": "/root/C08NetworkIOLoadWorldProof"
+    },
+    "source_network_io_load_world_state_input.map_locales_utf": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_network_io_load_world_state",
+      "godot_symbol": "source_network_io_load_world_state_input.map_locales_utf",
+      "java_source": "core/src/mindustry/net/NetworkIO.java",
+      "java_method": "NetworkIO.loadWorld(InputStream)",
+      "java_expr": "            state.mapLocales = JsonIO.read(MapLocales.class, stream.readUTF());",
+      "rule": "readUTF payload for JsonIO.read(MapLocales.class).",
+      "tests": [
+        "test_c08_network_io_load_world_registration",
+        "test_all_c08_network_io_load_world_input_evidence_is_exact",
+        "test_network_io_load_world_state",
+        "test_reference_graph_and_actual_c08_network_io_load_world"
+      ],
+      "runtime_proof": "/root/C08NetworkIOLoadWorldProof"
+    },
+    "source_network_io_load_world_state_input.map_tags": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_network_io_load_world_state",
+      "godot_symbol": "source_network_io_load_world_state_input.map_tags",
+      "java_source": "core/src/mindustry/net/NetworkIO.java",
+      "java_method": "NetworkIO.loadWorld(InputStream)",
+      "java_expr": "            state.map = new Map(SaveIO.getSaveWriter().readStringMap(stream));",
+      "rule": "Precomputed readStringMap result wrapped in new Map.",
+      "tests": [
+        "test_c08_network_io_load_world_registration",
+        "test_all_c08_network_io_load_world_input_evidence_is_exact",
+        "test_network_io_load_world_state",
+        "test_reference_graph_and_actual_c08_network_io_load_world"
+      ],
+      "runtime_proof": "/root/C08NetworkIOLoadWorldProof"
+    },
+    "source_network_io_load_world_state_input.wave": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_network_io_load_world_state",
+      "godot_symbol": "source_network_io_load_world_state_input.wave",
+      "java_source": "core/src/mindustry/net/NetworkIO.java",
+      "java_method": "NetworkIO.loadWorld(InputStream)",
+      "java_expr": "            state.wave = stream.readInt();",
+      "rule": "state.wave readInt.",
+      "tests": [
+        "test_c08_network_io_load_world_registration",
+        "test_all_c08_network_io_load_world_input_evidence_is_exact",
+        "test_network_io_load_world_state",
+        "test_reference_graph_and_actual_c08_network_io_load_world"
+      ],
+      "runtime_proof": "/root/C08NetworkIOLoadWorldProof"
+    },
+    "source_network_io_load_world_state_input.wavetime": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_network_io_load_world_state",
+      "godot_symbol": "source_network_io_load_world_state_input.wavetime",
+      "java_source": "core/src/mindustry/net/NetworkIO.java",
+      "java_method": "NetworkIO.loadWorld(InputStream)",
+      "java_expr": "            state.wavetime = stream.readFloat();",
+      "rule": "state.wavetime readFloat (float32).",
+      "tests": [
+        "test_c08_network_io_load_world_registration",
+        "test_all_c08_network_io_load_world_input_evidence_is_exact",
+        "test_network_io_load_world_state",
+        "test_reference_graph_and_actual_c08_network_io_load_world"
+      ],
+      "runtime_proof": "/root/C08NetworkIOLoadWorldProof"
+    },
+    "source_network_io_load_world_state_input.tick": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_network_io_load_world_state",
+      "godot_symbol": "source_network_io_load_world_state_input.tick",
+      "java_source": "core/src/mindustry/net/NetworkIO.java",
+      "java_method": "NetworkIO.loadWorld(InputStream)",
+      "java_expr": "            state.tick = stream.readDouble();",
+      "rule": "state.tick readDouble.",
+      "tests": [
+        "test_c08_network_io_load_world_registration",
+        "test_all_c08_network_io_load_world_input_evidence_is_exact",
+        "test_network_io_load_world_state",
+        "test_reference_graph_and_actual_c08_network_io_load_world"
+      ],
+      "runtime_proof": "/root/C08NetworkIOLoadWorldProof"
+    },
+    "source_network_io_load_world_state_input.seed0": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_network_io_load_world_state",
+      "godot_symbol": "source_network_io_load_world_state_input.seed0",
+      "java_source": "core/src/mindustry/net/NetworkIO.java",
+      "java_method": "NetworkIO.loadWorld(InputStream)",
+      "java_expr": "            GlobalVars.rand.seed0 = stream.readLong();",
+      "rule": "GlobalVars.rand.seed0 readLong.",
+      "tests": [
+        "test_c08_network_io_load_world_registration",
+        "test_all_c08_network_io_load_world_input_evidence_is_exact",
+        "test_network_io_load_world_state",
+        "test_reference_graph_and_actual_c08_network_io_load_world"
+      ],
+      "runtime_proof": "/root/C08NetworkIOLoadWorldProof"
+    },
+    "source_network_io_load_world_state_input.seed1": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_network_io_load_world_state",
+      "godot_symbol": "source_network_io_load_world_state_input.seed1",
+      "java_source": "core/src/mindustry/net/NetworkIO.java",
+      "java_method": "NetworkIO.loadWorld(InputStream)",
+      "java_expr": "            GlobalVars.rand.seed1 = stream.readLong();",
+      "rule": "GlobalVars.rand.seed1 readLong.",
+      "tests": [
+        "test_c08_network_io_load_world_registration",
+        "test_all_c08_network_io_load_world_input_evidence_is_exact",
+        "test_network_io_load_world_state",
+        "test_reference_graph_and_actual_c08_network_io_load_world"
+      ],
+      "runtime_proof": "/root/C08NetworkIOLoadWorldProof"
+    },
+    "source_network_io_load_world_state_input.player_id": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_network_io_load_world_state",
+      "godot_symbol": "source_network_io_load_world_state_input.player_id",
+      "java_source": "core/src/mindustry/net/NetworkIO.java",
+      "java_method": "NetworkIO.loadWorld(InputStream)",
+      "java_expr": "            int id = stream.readInt();",
+      "rule": "Stream player id, assigned only after player.read.",
+      "tests": [
+        "test_c08_network_io_load_world_registration",
+        "test_all_c08_network_io_load_world_input_evidence_is_exact",
+        "test_network_io_load_world_state",
+        "test_reference_graph_and_actual_c08_network_io_load_world"
+      ],
+      "runtime_proof": "/root/C08NetworkIOLoadWorldProof"
+    },
+    "source_network_io_load_world_state_input.throw_at": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_network_io_load_world_state",
+      "godot_symbol": "source_network_io_load_world_state_input.throw_at",
+      "java_source": "core/src/mindustry/net/NetworkIO.java",
+      "java_method": "NetworkIO.loadWorld(InputStream)",
+      "java_expr": "        }catch(IOException e){",
+      "rule": "Descriptor throw leg index; -1 = no IOException.",
+      "tests": [
+        "test_c08_network_io_load_world_registration",
+        "test_all_c08_network_io_load_world_input_evidence_is_exact",
+        "test_network_io_load_world_state",
+        "test_reference_graph_and_actual_c08_network_io_load_world"
+      ],
+      "runtime_proof": "/root/C08NetworkIOLoadWorldProof"
+    },
+    "source_network_io_load_world_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_network_io_load_world_state",
+      "godot_symbol": "source_network_io_load_world_state_result.ops",
+      "java_source": "core/src/mindustry/net/NetworkIO.java",
+      "java_method": "NetworkIO.loadWorld(InputStream)",
+      "java_expr": "    public static void loadWorld(InputStream is){",
+      "rule": "Read ops in exact Java order, finally leg last.",
+      "tests": [
+        "test_c08_network_io_load_world_registration",
+        "test_all_c08_network_io_load_world_input_evidence_is_exact",
+        "test_network_io_load_world_state",
+        "test_reference_graph_and_actual_c08_network_io_load_world"
+      ],
+      "runtime_proof": "/root/C08NetworkIOLoadWorldProof"
+    },
+    "source_network_io_load_world_state_result.state": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_network_io_load_world_state",
+      "godot_symbol": "source_network_io_load_world_state_result.state",
+      "java_source": "core/src/mindustry/net/NetworkIO.java",
+      "java_method": "NetworkIO.loadWorld(InputStream)",
+      "java_expr": "            state.wave = stream.readInt();",
+      "rule": "Assigned state fields from completed legs only.",
+      "tests": [
+        "test_c08_network_io_load_world_registration",
+        "test_all_c08_network_io_load_world_input_evidence_is_exact",
+        "test_network_io_load_world_state",
+        "test_reference_graph_and_actual_c08_network_io_load_world"
+      ],
+      "runtime_proof": "/root/C08NetworkIOLoadWorldProof"
+    },
+    "source_network_io_load_world_state_result.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_network_io_load_world_state",
+      "godot_symbol": "source_network_io_load_world_state_result.error",
+      "java_source": "core/src/mindustry/net/NetworkIO.java",
+      "java_method": "NetworkIO.loadWorld(InputStream)",
+      "java_expr": "            throw new RuntimeException(e);",
+      "rule": "RuntimeException wrapping IOException, or null.",
+      "tests": [
+        "test_c08_network_io_load_world_registration",
+        "test_all_c08_network_io_load_world_input_evidence_is_exact",
+        "test_network_io_load_world_state",
+        "test_reference_graph_and_actual_c08_network_io_load_world"
+      ],
+      "runtime_proof": "/root/C08NetworkIOLoadWorldProof"
+    },
+    "source_network_io_load_world_state_result.temporary_mapper_cleared": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_network_io_load_world_state",
+      "godot_symbol": "source_network_io_load_world_state_result.temporary_mapper_cleared",
+      "java_source": "core/src/mindustry/net/NetworkIO.java",
+      "java_method": "NetworkIO.loadWorld(InputStream)",
+      "java_expr": "            content.setTemporaryMapper(null);",
+      "rule": "finally content.setTemporaryMapper(null) always runs.",
+      "tests": [
+        "test_c08_network_io_load_world_registration",
+        "test_all_c08_network_io_load_world_input_evidence_is_exact",
+        "test_network_io_load_world_state",
+        "test_reference_graph_and_actual_c08_network_io_load_world"
+      ],
+      "runtime_proof": "/root/C08NetworkIOLoadWorldProof"
     }
   },
   "version": 1

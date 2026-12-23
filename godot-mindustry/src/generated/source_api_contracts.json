@@ -162921,6 +162921,171 @@
       ],
       "runtime_proof": "/root/C08PacketsConnectPacketReadProof",
       "rule": "Source-backed Packets.ConnectPacket.read(Reads) state."
+    },
+    "SourceNetState.source_network_io_write_world_state": {
+      "status": "active",
+      "source_slice": "N2890",
+      "java_source": "core/src/mindustry/net/NetworkIO.java",
+      "source_method": "NetworkIO.writeWorld(Player,OutputStream)",
+      "params": [
+        {
+          "name": "is_campaign",
+          "type": "bool",
+          "schema": "source_network_io_write_world_state_input.is_campaign"
+        },
+        {
+          "name": "content_entries",
+          "type": "Array",
+          "schema": "source_network_io_write_world_state_input.content_entries"
+        },
+        {
+          "name": "existing_researched",
+          "type": "Array",
+          "schema": "source_network_io_write_world_state_input.existing_researched"
+        },
+        {
+          "name": "rules_json",
+          "type": "Variant",
+          "schema": "source_network_io_write_world_state_input.rules_json"
+        },
+        {
+          "name": "map_locales_json",
+          "type": "Variant",
+          "schema": "source_network_io_write_world_state_input.map_locales_json"
+        },
+        {
+          "name": "map_tags",
+          "type": "Variant",
+          "schema": "source_network_io_write_world_state_input.map_tags"
+        },
+        {
+          "name": "wave",
+          "type": "int",
+          "schema": "source_network_io_write_world_state_input.wave"
+        },
+        {
+          "name": "wavetime",
+          "type": "float",
+          "schema": "source_network_io_write_world_state_input.wavetime"
+        },
+        {
+          "name": "tick",
+          "type": "float",
+          "schema": "source_network_io_write_world_state_input.tick"
+        },
+        {
+          "name": "seed0",
+          "type": "int",
+          "schema": "source_network_io_write_world_state_input.seed0"
+        },
+        {
+          "name": "seed1",
+          "type": "int",
+          "schema": "source_network_io_write_world_state_input.seed1"
+        },
+        {
+          "name": "player_id",
+          "type": "int",
+          "schema": "source_network_io_write_world_state_input.player_id"
+        },
+        {
+          "name": "player",
+          "type": "Variant",
+          "schema": "source_network_io_write_world_state_input.player"
+        },
+        {
+          "name": "throw_at",
+          "type": "int",
+          "schema": "source_network_io_write_world_state_input.throw_at"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "researched",
+        "error"
+      ],
+      "tests": [
+        "test_c08_network_io_write_world_registration",
+        "test_all_c08_network_io_write_world_input_evidence_is_exact",
+        "test_network_io_write_world_state",
+        "test_reference_graph_and_actual_c08_network_io_write_world"
+      ],
+      "runtime_proof": "/root/C08NetworkIOWriteWorldProof",
+      "rule": "Source-backed NetworkIO.writeWorld(Player,OutputStream) state."
+    },
+    "SourceNetState.source_network_io_load_world_state": {
+      "status": "active",
+      "source_slice": "N2890",
+      "java_source": "core/src/mindustry/net/NetworkIO.java",
+      "source_method": "NetworkIO.loadWorld(InputStream)",
+      "params": [
+        {
+          "name": "rules_utf",
+          "type": "Variant",
+          "schema": "source_network_io_load_world_state_input.rules_utf"
+        },
+        {
+          "name": "map_locales_utf",
+          "type": "Variant",
+          "schema": "source_network_io_load_world_state_input.map_locales_utf"
+        },
+        {
+          "name": "map_tags",
+          "type": "Variant",
+          "schema": "source_network_io_load_world_state_input.map_tags"
+        },
+        {
+          "name": "wave",
+          "type": "int",
+          "schema": "source_network_io_load_world_state_input.wave"
+        },
+        {
+          "name": "wavetime",
+          "type": "float",
+          "schema": "source_network_io_load_world_state_input.wavetime"
+        },
+        {
+          "name": "tick",
+          "type": "float",
+          "schema": "source_network_io_load_world_state_input.tick"
+        },
+        {
+          "name": "seed0",
+          "type": "int",
+          "schema": "source_network_io_load_world_state_input.seed0"
+        },
+        {
+          "name": "seed1",
+          "type": "int",
+          "schema": "source_network_io_load_world_state_input.seed1"
+        },
+        {
+          "name": "player_id",
+          "type": "int",
+          "schema": "source_network_io_load_world_state_input.player_id"
+        },
+        {
+          "name": "throw_at",
+          "type": "int",
+          "schema": "source_network_io_load_world_state_input.throw_at"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "state",
+        "error",
+        "temporary_mapper_cleared"
+      ],
+      "tests": [
+        "test_c08_network_io_load_world_registration",
+        "test_all_c08_network_io_load_world_input_evidence_is_exact",
+        "test_network_io_load_world_state",
+        "test_reference_graph_and_actual_c08_network_io_load_world"
+      ],
+      "runtime_proof": "/root/C08NetworkIOLoadWorldProof",
+      "rule": "Source-backed NetworkIO.loadWorld(InputStream) state."
     }
   },
   "policy": {
