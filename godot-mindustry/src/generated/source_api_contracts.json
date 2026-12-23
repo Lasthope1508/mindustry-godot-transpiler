@@ -165627,6 +165627,141 @@
       ],
       "runtime_proof": "/root/C08CrashHandlerHandleProof",
       "rule": "Source-backed CrashHandler.handle(Throwable,Cons<File>) state."
+    },
+    "SourceNetState.source_streamable_incremental_stream_read_bytes_state": {
+      "status": "active",
+      "source_slice": "N2908",
+      "java_source": "core/src/mindustry/net/Streamable.java",
+      "source_method": "Streamable.IncrementalStream.read(byte[],int,int)",
+      "params": [
+        {
+          "name": "b",
+          "type": "Variant",
+          "schema": "source_streamable_incremental_stream_read_bytes_state_input.b"
+        },
+        {
+          "name": "off",
+          "type": "int",
+          "schema": "source_streamable_incremental_stream_read_bytes_state_input.off"
+        },
+        {
+          "name": "len",
+          "type": "int",
+          "schema": "source_streamable_incremental_stream_read_bytes_state_input.len"
+        },
+        {
+          "name": "is_closed",
+          "type": "bool",
+          "schema": "source_streamable_incremental_stream_read_bytes_state_input.is_closed"
+        },
+        {
+          "name": "is_finished",
+          "type": "bool",
+          "schema": "source_streamable_incremental_stream_read_bytes_state_input.is_finished"
+        },
+        {
+          "name": "current_buffer",
+          "type": "Variant",
+          "schema": "source_streamable_incremental_stream_read_bytes_state_input.current_buffer"
+        },
+        {
+          "name": "current_offset",
+          "type": "int",
+          "schema": "source_streamable_incremental_stream_read_bytes_state_input.current_offset"
+        },
+        {
+          "name": "queue",
+          "type": "Array",
+          "schema": "source_streamable_incremental_stream_read_bytes_state_input.queue"
+        },
+        {
+          "name": "take_interrupted",
+          "type": "bool",
+          "schema": "source_streamable_incremental_stream_read_bytes_state_input.take_interrupted"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "result",
+        "error",
+        "b",
+        "current_buffer",
+        "current_offset",
+        "queue",
+        "ops",
+        "blocked",
+        "b_length_evaluated"
+      ],
+      "tests": [
+        "test_c08_streamable_incremental_stream_read_bytes_registration",
+        "test_all_c08_streamable_incremental_stream_read_bytes_input_evidence_is_exact",
+        "test_streamable_incremental_stream_read_bytes_state",
+        "test_reference_graph_and_actual_c08_streamable_incremental_stream_read_bytes"
+      ],
+      "runtime_proof": "/root/C08StreamableIncrementalStreamReadBytesProof",
+      "rule": "Source-backed Streamable.IncrementalStream.read(byte[],int,int) state."
+    },
+    "SourceNetState.source_streamable_incremental_stream_read_single_state": {
+      "status": "active",
+      "source_slice": "N2908",
+      "java_source": "core/src/mindustry/net/Streamable.java",
+      "source_method": "Streamable.IncrementalStream.read()",
+      "params": [
+        {
+          "name": "is_closed",
+          "type": "bool",
+          "schema": "source_streamable_incremental_stream_read_single_state_input.is_closed"
+        },
+        {
+          "name": "is_finished",
+          "type": "bool",
+          "schema": "source_streamable_incremental_stream_read_single_state_input.is_finished"
+        },
+        {
+          "name": "current_buffer",
+          "type": "Variant",
+          "schema": "source_streamable_incremental_stream_read_single_state_input.current_buffer"
+        },
+        {
+          "name": "current_offset",
+          "type": "int",
+          "schema": "source_streamable_incremental_stream_read_single_state_input.current_offset"
+        },
+        {
+          "name": "queue",
+          "type": "Array",
+          "schema": "source_streamable_incremental_stream_read_single_state_input.queue"
+        },
+        {
+          "name": "take_interrupted",
+          "type": "bool",
+          "schema": "source_streamable_incremental_stream_read_single_state_input.take_interrupted"
+        },
+        {
+          "name": "single_byte",
+          "type": "PackedByteArray",
+          "schema": "source_streamable_incremental_stream_read_single_state_input.single_byte"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "result",
+        "error",
+        "single_byte",
+        "current_buffer",
+        "current_offset",
+        "queue",
+        "ops",
+        "blocked"
+      ],
+      "tests": [
+        "test_c08_streamable_incremental_stream_read_single_registration",
+        "test_all_c08_streamable_incremental_stream_read_single_input_evidence_is_exact",
+        "test_streamable_incremental_stream_read_single_state",
+        "test_reference_graph_and_actual_c08_streamable_incremental_stream_read_single"
+      ],
+      "runtime_proof": "/root/C08StreamableIncrementalStreamReadSingleProof",
+      "rule": "Source-backed Streamable.IncrementalStream.read() state."
     }
   },
   "policy": {

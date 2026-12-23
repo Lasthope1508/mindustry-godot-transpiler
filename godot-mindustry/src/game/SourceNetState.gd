@@ -129,6 +129,74 @@ static func source_streamable_incremental_stream_add_state(is_closed: bool, is_f
 	result_queue.append(bytes)
 	return {"queue": result_queue, "added": true, "ops": [["enqueue", bytes]]}
 
+# Streamable.IncrementalStream.read(byte[],int,int)
+# (Streamable.java:102-137): bounds check first (negative off/len
+# short-circuits before b.length, null b then throws NPE, len 0
+# past the end still throws), len 0 returns 0 even when closed,
+# closed throws even with buffer left. Queue take only when the
+# current buffer is null or exhausted; the closedSignal token is
+# requeued at the tail, then finished returns -1 and unfinished
+# throws, so later reads repeat. Copy never crosses a chunk
+# boundary. Frame: queue entries are PackedByteArray chunks or
+# the "closed_signal" token (same token finish/close enqueue);
+# current_buffer is null, a chunk, or that token after a signal
+# take. take_interrupted models InterruptedException wrapped in
+# IOException with state kept; an empty queue on take would block
+# in Java, modeled as blocked with no result. Input b and queue
+# are never mutated; the updated copies come back in the result.
+static func source_streamable_incremental_stream_read_bytes_state(b: Variant, off: int, len: int, is_closed: bool, is_finished: bool, current_buffer: Variant, current_offset: int, queue: Array, take_interrupted: bool) -> Dictionary:
+	var ops: Array = []
+	var result_queue: Array = queue.duplicate()
+	var evaluated: bool = not (off < 0 or len < 0)
+	if off < 0 or len < 0:
+		return {"result": null, "error": "IndexOutOfBoundsException", "b": b, "current_buffer": current_buffer, "current_offset": current_offset, "queue": result_queue, "ops": ops, "blocked": false, "b_length_evaluated": evaluated}
+	if b == null:
+		return {"result": null, "error": "NullPointerException", "b": b, "current_buffer": current_buffer, "current_offset": current_offset, "queue": result_queue, "ops": ops, "blocked": false, "b_length_evaluated": evaluated}
+	if len > b.size() - off:
+		return {"result": null, "error": "IndexOutOfBoundsException", "b": b, "current_buffer": current_buffer, "current_offset": current_offset, "queue": result_queue, "ops": ops, "blocked": false, "b_length_evaluated": evaluated}
+	if len == 0:
+		return {"result": 0, "error": null, "b": b, "current_buffer": current_buffer, "current_offset": current_offset, "queue": result_queue, "ops": ops, "blocked": false, "b_length_evaluated": evaluated}
+	if is_closed:
+		return {"result": null, "error": "ClosedChannelException", "b": b, "current_buffer": current_buffer, "current_offset": current_offset, "queue": result_queue, "ops": ops, "blocked": false, "b_length_evaluated": evaluated}
+	var buffer: Variant = current_buffer
+	var offset: int = current_offset
+	var buffer_length: int = 0
+	if buffer is PackedByteArray:
+		buffer_length = buffer.size()
+	if buffer == null or offset >= buffer_length:
+		ops.append(["queue_take"])
+		if take_interrupted:
+			return {"result": null, "error": "IOException: InterruptedException", "b": b, "current_buffer": current_buffer, "current_offset": current_offset, "queue": result_queue, "ops": ops, "blocked": false, "b_length_evaluated": evaluated}
+		if result_queue.is_empty():
+			return {"result": null, "error": null, "b": b, "current_buffer": current_buffer, "current_offset": current_offset, "queue": result_queue, "ops": ops, "blocked": true, "b_length_evaluated": evaluated}
+		buffer = result_queue.pop_front()
+		offset = 0
+		if buffer is String and buffer == "closed_signal":
+			result_queue.append("closed_signal")
+			ops.append(["requeue_closed_signal"])
+			if is_finished:
+				return {"result": -1, "error": null, "b": b, "current_buffer": buffer, "current_offset": offset, "queue": result_queue, "ops": ops, "blocked": false, "b_length_evaluated": evaluated}
+			return {"result": null, "error": "ClosedChannelException", "b": b, "current_buffer": buffer, "current_offset": offset, "queue": result_queue, "ops": ops, "blocked": false, "b_length_evaluated": evaluated}
+	var available: int = buffer.size() - offset
+	var bytes_to_copy: int = mini(len, available)
+	var out_b: PackedByteArray = b.duplicate()
+	for i in range(bytes_to_copy):
+		out_b[off + i] = buffer[offset + i]
+	ops.append(["arraycopy", offset, off, bytes_to_copy])
+	return {"result": bytes_to_copy, "error": null, "b": out_b, "current_buffer": buffer, "current_offset": offset + bytes_to_copy, "queue": result_queue, "ops": ops, "blocked": false, "b_length_evaluated": evaluated}
+
+# Streamable.IncrementalStream.read() (Streamable.java:139-143):
+# delegates to the byte-array read over the shared singleByte;
+# -1 stays -1 (singleByte untouched), otherwise the byte is
+# unsigned via & 0xFF and singleByte is overwritten. Exceptions
+# and the blocked take propagate from the delegate unchanged.
+static func source_streamable_incremental_stream_read_single_state(is_closed: bool, is_finished: bool, current_buffer: Variant, current_offset: int, queue: Array, take_interrupted: bool, single_byte: PackedByteArray) -> Dictionary:
+	var inner: Dictionary = source_streamable_incremental_stream_read_bytes_state(single_byte, 0, 1, is_closed, is_finished, current_buffer, current_offset, queue, take_interrupted)
+	var mapped: Variant = null
+	if inner.get("error") == null and inner.get("blocked") != true:
+		mapped = -1 if inner.get("result") == -1 else (inner.get("b")[0] & 0xFF)
+	return {"result": mapped, "error": inner.get("error"), "single_byte": inner.get("b"), "current_buffer": inner.get("current_buffer"), "current_offset": inner.get("current_offset"), "queue": inner.get("queue"), "ops": inner.get("ops"), "blocked": inner.get("blocked")}
+
 # Streamable.IncrementalStream.finish() (Streamable.java:145-148):
 # isFinished set, then the empty closedSignal enqueued; calling
 # again enqueues a second signal. Queue entries stay readable.

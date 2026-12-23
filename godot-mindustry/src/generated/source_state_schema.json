@@ -413333,6 +413333,372 @@
       },
       "runtime_proof": "/root/C08CrashHandlerHandleProof",
       "rule": "Source-backed CrashHandler.handle(Throwable,Cons<File>) state."
+    },
+    "source_streamable_incremental_stream_read_bytes_state_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_streamable_incremental_stream_read_bytes_state",
+      "source_slice": "N2908",
+      "keys": {
+        "b": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Streamable.java",
+          "java_expr": "        public int read(byte[] b, int off, int len) throws IOException{",
+          "rule": "Destination byte array or null; null with non-negative off/len throws NPE at b.length.",
+          "used_by": [
+            "SourceNetState.source_streamable_incremental_stream_read_bytes_state"
+          ]
+        },
+        "off": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Streamable.java",
+          "java_expr": "        public int read(byte[] b, int off, int len) throws IOException{",
+          "rule": "Destination offset; negative short-circuits before b.length.",
+          "used_by": [
+            "SourceNetState.source_streamable_incremental_stream_read_bytes_state"
+          ]
+        },
+        "len": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Streamable.java",
+          "java_expr": "        public int read(byte[] b, int off, int len) throws IOException{",
+          "rule": "Max bytes to copy; negative short-circuits, zero returns 0 even when closed unless off is past the end.",
+          "used_by": [
+            "SourceNetState.source_streamable_incremental_stream_read_bytes_state"
+          ]
+        },
+        "is_closed": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Streamable.java",
+          "java_expr": "            if(isClosed) throw new ClosedChannelException();",
+          "rule": "isClosed flag; checked after bounds and len==0, throws even with buffer left.",
+          "used_by": [
+            "SourceNetState.source_streamable_incremental_stream_read_bytes_state"
+          ]
+        },
+        "is_finished": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Streamable.java",
+          "java_expr": "                        if(isFinished) return -1;",
+          "rule": "isFinished flag; signal take returns -1 when finished, throws ClosedChannelException otherwise.",
+          "used_by": [
+            "SourceNetState.source_streamable_incremental_stream_read_bytes_state"
+          ]
+        },
+        "current_buffer": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Streamable.java",
+          "java_expr": "            if(currentBuffer == null || currentOffset >= currentBuffer.length){",
+          "rule": "Current chunk, null, or the closed_signal token left by a signal take.",
+          "used_by": [
+            "SourceNetState.source_streamable_incremental_stream_read_bytes_state"
+          ]
+        },
+        "current_offset": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Streamable.java",
+          "java_expr": "            if(currentBuffer == null || currentOffset >= currentBuffer.length){",
+          "rule": "Read offset into current_buffer; take only when null or offset >= length.",
+          "used_by": [
+            "SourceNetState.source_streamable_incremental_stream_read_bytes_state"
+          ]
+        },
+        "queue": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Streamable.java",
+          "java_expr": "                    currentBuffer = queue.take();",
+          "rule": "Blocking queue contents: PackedByteArray chunks or the closed_signal token; input never mutated.",
+          "used_by": [
+            "SourceNetState.source_streamable_incremental_stream_read_bytes_state"
+          ]
+        },
+        "take_interrupted": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Streamable.java",
+          "java_expr": "                }catch(InterruptedException e){",
+          "rule": "Models InterruptedException from queue.take, wrapped in IOException with state kept.",
+          "used_by": [
+            "SourceNetState.source_streamable_incremental_stream_read_bytes_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08StreamableIncrementalStreamReadBytesProof",
+      "rule": "Source-backed Streamable.IncrementalStream.read(byte[],int,int) state."
+    },
+    "source_streamable_incremental_stream_read_bytes_state_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_streamable_incremental_stream_read_bytes_state",
+      "source_slice": "N2908",
+      "keys": {
+        "result": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Streamable.java",
+          "java_expr": "            return bytesToCopy;",
+          "rule": "Bytes copied (never crosses a chunk boundary), 0 for len==0, -1 on finished signal, null on throw or blocked take.",
+          "used_by": [
+            "SourceNetState.source_streamable_incremental_stream_read_bytes_state"
+          ]
+        },
+        "error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Streamable.java",
+          "java_expr": "                    throw new IOException(e);",
+          "rule": "Thrown exception name (IndexOutOfBounds/NullPointer/ClosedChannel/IOException: InterruptedException) or null.",
+          "used_by": [
+            "SourceNetState.source_streamable_incremental_stream_read_bytes_state"
+          ]
+        },
+        "b": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Streamable.java",
+          "java_expr": "            System.arraycopy(currentBuffer, currentOffset, b, off, bytesToCopy);",
+          "rule": "Destination copy with bytes written at off; input b never mutated, unchanged on throw.",
+          "used_by": [
+            "SourceNetState.source_streamable_incremental_stream_read_bytes_state"
+          ]
+        },
+        "current_buffer": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Streamable.java",
+          "java_expr": "                    currentBuffer = queue.take();",
+          "rule": "Buffer after read: taken chunk, closed_signal token after a signal take, or passthrough.",
+          "used_by": [
+            "SourceNetState.source_streamable_incremental_stream_read_bytes_state"
+          ]
+        },
+        "current_offset": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Streamable.java",
+          "java_expr": "            currentOffset += bytesToCopy;",
+          "rule": "Offset after copy; reset to 0 by a take, kept on interrupted/blocked take.",
+          "used_by": [
+            "SourceNetState.source_streamable_incremental_stream_read_bytes_state"
+          ]
+        },
+        "queue": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Streamable.java",
+          "java_expr": "                        queue.add(closedSignal);",
+          "rule": "Queue after read; signal requeued at the tail so later reads repeat EOF/throw.",
+          "used_by": [
+            "SourceNetState.source_streamable_incremental_stream_read_bytes_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Streamable.java",
+          "java_expr": "            System.arraycopy(currentBuffer, currentOffset, b, off, bytesToCopy);",
+          "rule": "Ordered ops: queue_take, requeue_closed_signal, arraycopy with source offset, destination offset, count.",
+          "used_by": [
+            "SourceNetState.source_streamable_incremental_stream_read_bytes_state"
+          ]
+        },
+        "blocked": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Streamable.java",
+          "java_expr": "                    currentBuffer = queue.take();",
+          "rule": "True when a take is needed but the queue is empty: Java blocks in queue.take, descriptor reports blocked with no result.",
+          "used_by": [
+            "SourceNetState.source_streamable_incremental_stream_read_bytes_state"
+          ]
+        },
+        "b_length_evaluated": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Streamable.java",
+          "java_expr": "            if(off < 0 || len < 0 || len > b.length - off){",
+          "rule": "Whether the b.length leg evaluated: false when off or len is negative (short-circuit), true otherwise including null b.",
+          "used_by": [
+            "SourceNetState.source_streamable_incremental_stream_read_bytes_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08StreamableIncrementalStreamReadBytesProof",
+      "rule": "Source-backed Streamable.IncrementalStream.read(byte[],int,int) state."
+    },
+    "source_streamable_incremental_stream_read_single_state_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_streamable_incremental_stream_read_single_state",
+      "source_slice": "N2908",
+      "keys": {
+        "is_closed": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Streamable.java",
+          "java_expr": "            if(isClosed) throw new ClosedChannelException();",
+          "rule": "isClosed flag passed to the delegate read; closed throws before any copy.",
+          "used_by": [
+            "SourceNetState.source_streamable_incremental_stream_read_single_state"
+          ]
+        },
+        "is_finished": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Streamable.java",
+          "java_expr": "                        if(isFinished) return -1;",
+          "rule": "isFinished flag passed to the delegate; finished signal is EOF -1.",
+          "used_by": [
+            "SourceNetState.source_streamable_incremental_stream_read_single_state"
+          ]
+        },
+        "current_buffer": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Streamable.java",
+          "java_expr": "            if(currentBuffer == null || currentOffset >= currentBuffer.length){",
+          "rule": "Current chunk, null, or the closed_signal token, as in the delegate frame.",
+          "used_by": [
+            "SourceNetState.source_streamable_incremental_stream_read_single_state"
+          ]
+        },
+        "current_offset": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Streamable.java",
+          "java_expr": "            if(currentBuffer == null || currentOffset >= currentBuffer.length){",
+          "rule": "Read offset into current_buffer.",
+          "used_by": [
+            "SourceNetState.source_streamable_incremental_stream_read_single_state"
+          ]
+        },
+        "queue": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Streamable.java",
+          "java_expr": "                    currentBuffer = queue.take();",
+          "rule": "Blocking queue contents: chunks or the closed_signal token; input never mutated.",
+          "used_by": [
+            "SourceNetState.source_streamable_incremental_stream_read_single_state"
+          ]
+        },
+        "take_interrupted": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Streamable.java",
+          "java_expr": "                }catch(InterruptedException e){",
+          "rule": "Models InterruptedException from the delegate queue.take, wrapped in IOException.",
+          "used_by": [
+            "SourceNetState.source_streamable_incremental_stream_read_single_state"
+          ]
+        },
+        "single_byte": {
+          "type": "PackedByteArray",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Streamable.java",
+          "java_expr": "            int result = read(singleByte, 0, 1);",
+          "rule": "Shared one-byte field contents before the read; overwritten on success, kept on EOF/throw/blocked.",
+          "used_by": [
+            "SourceNetState.source_streamable_incremental_stream_read_single_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08StreamableIncrementalStreamReadSingleProof",
+      "rule": "Source-backed Streamable.IncrementalStream.read() state."
+    },
+    "source_streamable_incremental_stream_read_single_state_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_streamable_incremental_stream_read_single_state",
+      "source_slice": "N2908",
+      "keys": {
+        "result": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Streamable.java",
+          "java_expr": "            return result == -1 ? -1 : (singleByte[0] & 0xFF);",
+          "rule": "Unsigned byte 0-255 via & 0xFF, -1 on finished EOF, null on throw or blocked take.",
+          "used_by": [
+            "SourceNetState.source_streamable_incremental_stream_read_single_state"
+          ]
+        },
+        "error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Streamable.java",
+          "java_expr": "                        throw new ClosedChannelException();",
+          "rule": "Delegate exception name propagated unchanged, or null.",
+          "used_by": [
+            "SourceNetState.source_streamable_incremental_stream_read_single_state"
+          ]
+        },
+        "single_byte": {
+          "type": "PackedByteArray",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Streamable.java",
+          "java_expr": "            int result = read(singleByte, 0, 1);",
+          "rule": "singleByte after the read: overwritten with the byte read, unchanged otherwise.",
+          "used_by": [
+            "SourceNetState.source_streamable_incremental_stream_read_single_state"
+          ]
+        },
+        "current_buffer": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Streamable.java",
+          "java_expr": "                    currentBuffer = queue.take();",
+          "rule": "Buffer after the delegate read.",
+          "used_by": [
+            "SourceNetState.source_streamable_incremental_stream_read_single_state"
+          ]
+        },
+        "current_offset": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Streamable.java",
+          "java_expr": "            currentOffset += bytesToCopy;",
+          "rule": "Offset after the delegate copy; reset by a take, kept on interrupted/blocked.",
+          "used_by": [
+            "SourceNetState.source_streamable_incremental_stream_read_single_state"
+          ]
+        },
+        "queue": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Streamable.java",
+          "java_expr": "                        queue.add(closedSignal);",
+          "rule": "Queue after the delegate read; signal requeued at the tail.",
+          "used_by": [
+            "SourceNetState.source_streamable_incremental_stream_read_single_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Streamable.java",
+          "java_expr": "            System.arraycopy(currentBuffer, currentOffset, b, off, bytesToCopy);",
+          "rule": "Delegate ops in order: queue_take, requeue_closed_signal, arraycopy.",
+          "used_by": [
+            "SourceNetState.source_streamable_incremental_stream_read_single_state"
+          ]
+        },
+        "blocked": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Streamable.java",
+          "java_expr": "                    currentBuffer = queue.take();",
+          "rule": "True when the delegate take would block on an empty queue.",
+          "used_by": [
+            "SourceNetState.source_streamable_incremental_stream_read_single_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08StreamableIncrementalStreamReadSingleProof",
+      "rule": "Source-backed Streamable.IncrementalStream.read() state."
     }
   },
   "version": 1
