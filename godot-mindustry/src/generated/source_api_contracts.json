@@ -166424,6 +166424,112 @@
       ],
       "runtime_proof": "/root/C08NetShowErrorProof",
       "rule": "Source-backed Net.showError(Throwable) state."
+    },
+    "SourceUIState.source_ui_show_text_input_state": {
+      "status": "active",
+      "source_slice": "N2912",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "source_method": "UI.showTextInput(String,String,int,String,boolean,boolean,Cons<String>,Runnable)",
+      "params": [
+        {
+          "name": "mobile",
+          "type": "bool",
+          "schema": "source_ui_show_text_input_state_input.mobile"
+        },
+        {
+          "name": "title_text",
+          "type": "Variant",
+          "schema": "source_ui_show_text_input_state_input.title_text"
+        },
+        {
+          "name": "text",
+          "type": "Variant",
+          "schema": "source_ui_show_text_input_state_input.text"
+        },
+        {
+          "name": "text_length",
+          "type": "int",
+          "schema": "source_ui_show_text_input_state_input.text_length"
+        },
+        {
+          "name": "def",
+          "type": "Variant",
+          "schema": "source_ui_show_text_input_state_input.def"
+        },
+        {
+          "name": "numbers",
+          "type": "bool",
+          "schema": "source_ui_show_text_input_state_input.numbers"
+        },
+        {
+          "name": "allow_empty",
+          "type": "bool",
+          "schema": "source_ui_show_text_input_state_input.allow_empty"
+        },
+        {
+          "name": "confirmed",
+          "type": "Variant",
+          "schema": "source_ui_show_text_input_state_input.confirmed"
+        },
+        {
+          "name": "closed",
+          "type": "Variant",
+          "schema": "source_ui_show_text_input_state_input.closed"
+        },
+        {
+          "name": "bundle_texts",
+          "type": "Dictionary",
+          "schema": "source_ui_show_text_input_state_input.bundle_texts"
+        },
+        {
+          "name": "event",
+          "type": "String",
+          "schema": "source_ui_show_text_input_state_input.event"
+        },
+        {
+          "name": "field_text",
+          "type": "Variant",
+          "schema": "source_ui_show_text_input_state_input.field_text"
+        },
+        {
+          "name": "callback_throws",
+          "type": "bool",
+          "schema": "source_ui_show_text_input_state_input.callback_throws"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "leg",
+        "thrown_error",
+        "thrown_stage",
+        "description",
+        "title",
+        "title_display",
+        "cont_text_display",
+        "text_input",
+        "dialog",
+        "filter",
+        "field_initial_text",
+        "ok_disabled",
+        "confirmed_called",
+        "confirmed_arg",
+        "closed_called",
+        "hidden",
+        "hide_posted",
+        "shown",
+        "keyboard_focus",
+        "cursor_position",
+        "bundle_lookups"
+      ],
+      "tests": [
+        "test_c08_ui_show_text_input_registration",
+        "test_all_c08_ui_show_text_input_input_evidence_is_exact",
+        "test_ui_show_text_input_state",
+        "test_reference_graph_and_actual_c08_ui_show_text_input"
+      ],
+      "runtime_proof": "/root/C08UIShowTextInputProof",
+      "rule": "Source-backed UI.showTextInput(String,String,int,String,boolean,boolean,Cons<String>,Runnable) state."
     }
   },
   "policy": {

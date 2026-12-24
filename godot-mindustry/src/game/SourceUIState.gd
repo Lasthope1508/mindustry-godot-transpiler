@@ -78,6 +78,184 @@ static func source_ui_load_and_text_state(text: String, call: Variant) -> Dictio
 	return {"ops": [["loadfrag_show", text], ["run_task", 7.0], ["call_run", call], ["loadfrag_hide"]], "delay": 7.0}
 
 
+# UI.showTextInput 8-arg (N2912, UI.java:305-351):
+# presentation descriptor. Mobile resolves the
+# description before the title, both only for a
+# leading at-sign, missing keys reading as the
+# arc placeholder; the native input fields copy
+# def, numbers, textLength and allowEmpty
+# verbatim, callbacks only exploding when the
+# platform invokes them. Non-mobile builds a
+# dialog whose title and content labels resolve
+# a leading at-sign or dollar through the
+# bundle with the raw text as fallback, a null
+# title throwing in the dialog constructor and
+# a null def only at the cursor call after the
+# dialog is shown and focused. Cancel and ok
+# run their callback before hiding, enter
+# re-reads the field and does nothing when
+# empty without allowEmpty, and back posts the
+# hide before running closed. Between
+# loadAnd(String, Runnable) (292) and
+# hasAnnouncement (616) in Java order.
+static func source_ui_show_text_input_state(mobile: bool, title_text: Variant, text: Variant, text_length: int, def: Variant, numbers: bool, allow_empty: bool, confirmed: Variant, closed: Variant, bundle_texts: Dictionary, event: String, field_text: Variant, callback_throws: bool) -> Dictionary:
+	var ops: Array = []
+	var bundle_lookups: Array = []
+	var result := {"ops": ops, "leg": "mobile" if mobile else "non_mobile", "thrown_error": null, "thrown_stage": null, "description": null, "title": null, "title_display": null, "cont_text_display": null, "text_input": null, "dialog": null, "filter": null, "field_initial_text": null, "ok_disabled": null, "confirmed_called": false, "confirmed_arg": null, "closed_called": false, "hidden": false, "hide_posted": false, "shown": false, "keyboard_focus": false, "cursor_position": null, "bundle_lookups": bundle_lookups}
+	var current_text: String = "" if field_text == null else field_text
+	if mobile:
+		if text == null:
+			result["thrown_error"] = "NullPointerException"
+			result["thrown_stage"] = "description"
+			return result
+		var description: String = text
+		if description.begins_with("@"):
+			var desc_key := description.substr(1)
+			bundle_lookups.append(desc_key)
+			ops.append(["bundle_get", desc_key])
+			description = bundle_texts.get(desc_key, "???" + desc_key + "???")
+		result["description"] = description
+		if title_text == null:
+			result["thrown_error"] = "NullPointerException"
+			result["thrown_stage"] = "title"
+			return result
+		var title: String = title_text
+		if title.begins_with("@"):
+			var title_key := title.substr(1)
+			bundle_lookups.append(title_key)
+			ops.append(["bundle_get", title_key])
+			title = bundle_texts.get(title_key, "???" + title_key + "???")
+		result["title"] = title
+		result["title_display"] = title
+		var text_input := {"title": title, "text": def, "numeric": numbers, "max_length": text_length, "accepted": confirmed, "canceled": closed, "allow_empty": allow_empty, "message": description, "multiline": false}
+		result["text_input"] = text_input
+		ops.append(["get_text_input", text_input])
+		if event == "accepted":
+			ops.append(["confirmed_get", confirmed, current_text])
+			result["confirmed_called"] = true
+			result["confirmed_arg"] = current_text
+			if confirmed == null:
+				result["thrown_error"] = "NullPointerException"
+				result["thrown_stage"] = "accepted_callback"
+			elif callback_throws:
+				result["thrown_error"] = "callback_throw"
+				result["thrown_stage"] = "accepted_callback"
+		elif event == "canceled":
+			ops.append(["closed_run", closed])
+			result["closed_called"] = true
+			if closed == null:
+				result["thrown_error"] = "NullPointerException"
+				result["thrown_stage"] = "canceled_callback"
+			elif callback_throws:
+				result["thrown_error"] = "callback_throw"
+				result["thrown_stage"] = "canceled_callback"
+		return result
+	if title_text == null:
+		result["thrown_error"] = "IllegalArgumentException"
+		result["thrown_stage"] = "dialog_create"
+		return result
+	var label_display = func(s: Variant) -> String:
+		if s == null:
+			return ""
+		var raw: String = s
+		if raw.length() > 0 and (raw.begins_with("@") or raw.begins_with("$")):
+			var key := raw.substr(1)
+			bundle_lookups.append(key)
+			return bundle_texts.get(key, raw)
+		return raw
+	var title_display: String = label_display.call(title_text)
+	var cont_display: String = label_display.call(text)
+	result["title"] = title_text
+	result["title_display"] = title_display
+	result["cont_text_display"] = cont_display
+	var filter_kind := "digits_only" if numbers else "always_true"
+	result["filter"] = filter_kind
+	var initial_text: String = "" if def == null else def
+	result["field_initial_text"] = initial_text
+	ops.append(["dialog_create", title_text, title_display])
+	ops.append(["cont_add_text", text, cont_display, 30, 6.0])
+	ops.append(["field_create", initial_text, 330.0, 50.0])
+	ops.append(["field_set_max_length", text_length])
+	ops.append(["field_set_filter", filter_kind])
+	ops.append(["buttons_defaults", 120, 54, 4])
+	var cancel_display: String = label_display.call("@cancel")
+	var ok_display: String = label_display.call("@ok")
+	ops.append(["button", "@cancel", cancel_display])
+	ops.append(["button", "@ok", ok_display])
+	ops.append(["disabled_predicate"])
+	var predicate_text: String = initial_text if event == "none" else current_text
+	result["ok_disabled"] = (not allow_empty) and predicate_text == ""
+	ops.append(["key_down_enter"])
+	ops.append(["close_on_back", closed])
+	ops.append(["show"])
+	result["shown"] = true
+	ops.append(["set_keyboard_focus"])
+	result["keyboard_focus"] = true
+	result["dialog"] = {"title": title_text, "title_display": title_display, "cont_margin": 30, "cont_text": text, "cont_text_display": cont_display, "pad_right": 6.0, "filter": filter_kind, "field_text": initial_text, "field_width": 330.0, "field_height": 50.0, "max_length": text_length, "buttons_size": [120, 54], "buttons_pad": 4, "cancel_text": "@cancel", "cancel_display": cancel_display, "ok_text": "@ok", "ok_display": ok_display, "shown": true}
+	if def == null:
+		result["thrown_error"] = "NullPointerException"
+		result["thrown_stage"] = "cursor_position"
+		return result
+	var def_str: String = def
+	var cursor := 0
+	for i in def_str.length():
+		cursor += 2 if def_str.unicode_at(i) > 0xFFFF else 1
+	result["cursor_position"] = cursor
+	ops.append(["set_cursor_position", cursor])
+	if event == "cancel":
+		ops.append(["closed_run", closed])
+		result["closed_called"] = true
+		if closed == null:
+			result["thrown_error"] = "NullPointerException"
+			result["thrown_stage"] = "cancel_callback"
+		elif callback_throws:
+			result["thrown_error"] = "callback_throw"
+			result["thrown_stage"] = "cancel_callback"
+		else:
+			ops.append(["hide"])
+			result["hidden"] = true
+	elif event == "ok":
+		if result["ok_disabled"] == false:
+			ops.append(["confirmed_get", confirmed, current_text])
+			result["confirmed_called"] = true
+			result["confirmed_arg"] = current_text
+			if confirmed == null:
+				result["thrown_error"] = "NullPointerException"
+				result["thrown_stage"] = "ok_callback"
+			elif callback_throws:
+				result["thrown_error"] = "callback_throw"
+				result["thrown_stage"] = "ok_callback"
+			else:
+				ops.append(["hide"])
+				result["hidden"] = true
+	elif event == "enter":
+		if allow_empty or current_text != "":
+			ops.append(["confirmed_get", confirmed, current_text])
+			result["confirmed_called"] = true
+			result["confirmed_arg"] = current_text
+			if confirmed == null:
+				result["thrown_error"] = "NullPointerException"
+				result["thrown_stage"] = "enter_callback"
+			elif callback_throws:
+				result["thrown_error"] = "callback_throw"
+				result["thrown_stage"] = "enter_callback"
+			else:
+				ops.append(["hide"])
+				result["hidden"] = true
+	elif event == "back":
+		ops.append(["post_hide"])
+		result["hide_posted"] = true
+		ops.append(["closed_run", closed])
+		result["closed_called"] = true
+		if closed == null:
+			result["thrown_error"] = "NullPointerException"
+			result["thrown_stage"] = "back_callback"
+		elif callback_throws:
+			result["thrown_error"] = "callback_throw"
+			result["thrown_stage"] = "back_callback"
+	return result
+
+
 # UI.hasAnnouncement() (N2628, UI.java:616-617):
 #     public boolean hasAnnouncement(){
 #         return lastAnnouncement != null && lastAnnouncement.parent != null;

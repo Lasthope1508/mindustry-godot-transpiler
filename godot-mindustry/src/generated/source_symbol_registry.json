@@ -380985,6 +380985,566 @@
         "test_reference_graph_and_actual_c08_net_show_error"
       ],
       "runtime_proof": "/root/C08NetShowErrorProof"
+    },
+    "source_ui_show_text_input_state_input.mobile": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_text_input_state",
+      "godot_symbol": "source_ui_show_text_input_state_input.mobile",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showTextInput(String,String,int,String,boolean,boolean,Cons<String>,Runnable)",
+      "java_expr": "        if(mobile){",
+      "rule": "Vars.mobile leg selector: true builds a native TextInput descriptor, false builds the Dialog descriptor; the legs share almost nothing.",
+      "tests": [
+        "test_c08_ui_show_text_input_registration",
+        "test_all_c08_ui_show_text_input_input_evidence_is_exact",
+        "test_ui_show_text_input_state",
+        "test_reference_graph_and_actual_c08_ui_show_text_input"
+      ],
+      "runtime_proof": "/root/C08UIShowTextInputProof"
+    },
+    "source_ui_show_text_input_state_input.title_text": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_text_input_state",
+      "godot_symbol": "source_ui_show_text_input_state_input.title_text",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showTextInput(String,String,int,String,boolean,boolean,Cons<String>,Runnable)",
+      "java_expr": "    public void showTextInput(String titleText, String text, int textLength, String def, boolean numbers, boolean allowEmpty, Cons<String> confirmed, Runnable closed){",
+      "rule": "Title String or null. Mobile resolves a leading at-sign through the bundle after the description, null throwing there; non-mobile passes it raw to the Dialog constructor, whose arc callee throws IllegalArgumentException on null while its title label resolves a leading at-sign or dollar with raw fallback.",
+      "tests": [
+        "test_c08_ui_show_text_input_registration",
+        "test_all_c08_ui_show_text_input_input_evidence_is_exact",
+        "test_ui_show_text_input_state",
+        "test_reference_graph_and_actual_c08_ui_show_text_input"
+      ],
+      "runtime_proof": "/root/C08UIShowTextInputProof"
+    },
+    "source_ui_show_text_input_state_input.text": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_text_input_state",
+      "godot_symbol": "source_ui_show_text_input_state_input.text",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showTextInput(String,String,int,String,boolean,boolean,Cons<String>,Runnable)",
+      "java_expr": "            var description = (text.startsWith(\"@\") ? Core.bundle.get(text.substring(1)) : text);",
+      "rule": "Description String or null, touched first on mobile so null throws before the title is read; a leading at-sign bundle-resolves with the arc placeholder for a missing key, a dollar prefix stays raw. Non-mobile it is the content label text, null reading as empty, at-sign or dollar resolving with raw fallback.",
+      "tests": [
+        "test_c08_ui_show_text_input_registration",
+        "test_all_c08_ui_show_text_input_input_evidence_is_exact",
+        "test_ui_show_text_input_state",
+        "test_reference_graph_and_actual_c08_ui_show_text_input"
+      ],
+      "runtime_proof": "/root/C08UIShowTextInputProof"
+    },
+    "source_ui_show_text_input_state_input.text_length": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_text_input_state",
+      "godot_symbol": "source_ui_show_text_input_state_input.text_length",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showTextInput(String,String,int,String,boolean,boolean,Cons<String>,Runnable)",
+      "java_expr": "                this.maxLength = textLength;",
+      "rule": "Copied verbatim to the mobile maxLength and the field setMaxLength with no clamp: zero and negative values survive, and an over-long def is not truncated at setup.",
+      "tests": [
+        "test_c08_ui_show_text_input_registration",
+        "test_all_c08_ui_show_text_input_input_evidence_is_exact",
+        "test_ui_show_text_input_state",
+        "test_reference_graph_and_actual_c08_ui_show_text_input"
+      ],
+      "runtime_proof": "/root/C08UIShowTextInputProof"
+    },
+    "source_ui_show_text_input_state_input.def": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_text_input_state",
+      "godot_symbol": "source_ui_show_text_input_state_input.def",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showTextInput(String,String,int,String,boolean,boolean,Cons<String>,Runnable)",
+      "java_expr": "                this.text = def;",
+      "rule": "Initial text String or null. Mobile assigns it straight to the input text, null included; non-mobile the field starts from it with null reading as empty, and null only throws at the cursor call after show and keyboard focus. Cursor position counts Java UTF-16 code units.",
+      "tests": [
+        "test_c08_ui_show_text_input_registration",
+        "test_all_c08_ui_show_text_input_input_evidence_is_exact",
+        "test_ui_show_text_input_state",
+        "test_reference_graph_and_actual_c08_ui_show_text_input"
+      ],
+      "runtime_proof": "/root/C08UIShowTextInputProof"
+    },
+    "source_ui_show_text_input_state_input.numbers": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_text_input_state",
+      "godot_symbol": "source_ui_show_text_input_state_input.numbers",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showTextInput(String,String,int,String,boolean,boolean,Cons<String>,Runnable)",
+      "java_expr": "                this.numeric = numbers;",
+      "rule": "Mobile numeric flag verbatim; non-mobile selects the digitsOnly filter (arc Character.isDigit, Unicode digits) instead of the always-true lambda.",
+      "tests": [
+        "test_c08_ui_show_text_input_registration",
+        "test_all_c08_ui_show_text_input_input_evidence_is_exact",
+        "test_ui_show_text_input_state",
+        "test_reference_graph_and_actual_c08_ui_show_text_input"
+      ],
+      "runtime_proof": "/root/C08UIShowTextInputProof"
+    },
+    "source_ui_show_text_input_state_input.allow_empty": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_text_input_state",
+      "godot_symbol": "source_ui_show_text_input_state_input.allow_empty",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showTextInput(String,String,int,String,boolean,boolean,Cons<String>,Runnable)",
+      "java_expr": "            var empty = allowEmpty;",
+      "rule": "Mobile copies it through the empty intermediate into the input; non-mobile it drives both the ok disabled predicate and the enter empty check.",
+      "tests": [
+        "test_c08_ui_show_text_input_registration",
+        "test_all_c08_ui_show_text_input_input_evidence_is_exact",
+        "test_ui_show_text_input_state",
+        "test_reference_graph_and_actual_c08_ui_show_text_input"
+      ],
+      "runtime_proof": "/root/C08UIShowTextInputProof"
+    },
+    "source_ui_show_text_input_state_input.confirmed": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_text_input_state",
+      "godot_symbol": "source_ui_show_text_input_state_input.confirmed",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showTextInput(String,String,int,String,boolean,boolean,Cons<String>,Runnable)",
+      "java_expr": "                this.accepted = confirmed;",
+      "rule": "Cons token or null: mobile accepted, non-mobile ok and enter callback. Null only throws when invoked, never at setup; a throwing callback skips the hide that follows it.",
+      "tests": [
+        "test_c08_ui_show_text_input_registration",
+        "test_all_c08_ui_show_text_input_input_evidence_is_exact",
+        "test_ui_show_text_input_state",
+        "test_reference_graph_and_actual_c08_ui_show_text_input"
+      ],
+      "runtime_proof": "/root/C08UIShowTextInputProof"
+    },
+    "source_ui_show_text_input_state_input.closed": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_text_input_state",
+      "godot_symbol": "source_ui_show_text_input_state_input.closed",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showTextInput(String,String,int,String,boolean,boolean,Cons<String>,Runnable)",
+      "java_expr": "                this.canceled = closed;",
+      "rule": "Runnable token or null: mobile canceled, non-mobile cancel button and closeOnBack callback. Null only throws when invoked; back posts the hide before running it, the cancel button hides only after it returns.",
+      "tests": [
+        "test_c08_ui_show_text_input_registration",
+        "test_all_c08_ui_show_text_input_input_evidence_is_exact",
+        "test_ui_show_text_input_state",
+        "test_reference_graph_and_actual_c08_ui_show_text_input"
+      ],
+      "runtime_proof": "/root/C08UIShowTextInputProof"
+    },
+    "source_ui_show_text_input_state_input.bundle_texts": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_text_input_state",
+      "godot_symbol": "source_ui_show_text_input_state_input.bundle_texts",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showTextInput(String,String,int,String,boolean,boolean,Cons<String>,Runnable)",
+      "java_expr": "Core.bundle.get(text.substring(1))",
+      "rule": "Core.bundle callee results by key. Mobile get of a missing key reads as the arc placeholder with the key between triple question marks; arc label lookup of a missing key falls back to the raw at-sign or dollar text. Bundle presence assumed.",
+      "tests": [
+        "test_c08_ui_show_text_input_registration",
+        "test_all_c08_ui_show_text_input_input_evidence_is_exact",
+        "test_ui_show_text_input_state",
+        "test_reference_graph_and_actual_c08_ui_show_text_input"
+      ],
+      "runtime_proof": "/root/C08UIShowTextInputProof"
+    },
+    "source_ui_show_text_input_state_input.event": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_text_input_state",
+      "godot_symbol": "source_ui_show_text_input_state_input.event",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showTextInput(String,String,int,String,boolean,boolean,Cons<String>,Runnable)",
+      "java_expr": "                keyDown(KeyCode.enter, () -> {",
+      "rule": "Descriptor event to simulate after setup: accepted or canceled on mobile, cancel, ok, enter or back non-mobile, none for setup only. An event from the other leg is a no-op. A setup throw precedes any event.",
+      "tests": [
+        "test_c08_ui_show_text_input_registration",
+        "test_all_c08_ui_show_text_input_input_evidence_is_exact",
+        "test_ui_show_text_input_state",
+        "test_reference_graph_and_actual_c08_ui_show_text_input"
+      ],
+      "runtime_proof": "/root/C08UIShowTextInputProof"
+    },
+    "source_ui_show_text_input_state_input.field_text": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_text_input_state",
+      "godot_symbol": "source_ui_show_text_input_state_input.field_text",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showTextInput(String,String,int,String,boolean,boolean,Cons<String>,Runnable)",
+      "java_expr": "                    String text = field.getText();",
+      "rule": "Current field text at the event, read fresh by enter and by the ok callback argument; null reads as empty since arc getText never returns null. Also feeds the dynamic ok disabled predicate for non-none events.",
+      "tests": [
+        "test_c08_ui_show_text_input_registration",
+        "test_all_c08_ui_show_text_input_input_evidence_is_exact",
+        "test_ui_show_text_input_state",
+        "test_reference_graph_and_actual_c08_ui_show_text_input"
+      ],
+      "runtime_proof": "/root/C08UIShowTextInputProof"
+    },
+    "source_ui_show_text_input_state_input.callback_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_text_input_state",
+      "godot_symbol": "source_ui_show_text_input_state_input.callback_throws",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showTextInput(String,String,int,String,boolean,boolean,Cons<String>,Runnable)",
+      "java_expr": "                    closed.run();",
+      "rule": "Whether the invoked confirmed or closed callback throws, pinning that the following hide is skipped on cancel, ok and enter while the back hide is already posted.",
+      "tests": [
+        "test_c08_ui_show_text_input_registration",
+        "test_all_c08_ui_show_text_input_input_evidence_is_exact",
+        "test_ui_show_text_input_state",
+        "test_reference_graph_and_actual_c08_ui_show_text_input"
+      ],
+      "runtime_proof": "/root/C08UIShowTextInputProof"
+    },
+    "source_ui_show_text_input_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_text_input_state",
+      "godot_symbol": "source_ui_show_text_input_state_result.ops",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showTextInput(String,String,int,String,boolean,boolean,Cons<String>,Runnable)",
+      "java_expr": "                cont.margin(30).add(text).padRight(6f);",
+      "rule": "Ordered descriptor ops: bundle_get lookups then get_text_input on mobile; dialog_create, cont_add_text, field_create, field_set_max_length, field_set_filter, buttons_defaults, both buttons, disabled_predicate, key_down_enter, close_on_back, show, set_keyboard_focus, set_cursor_position non-mobile, then the event ops.",
+      "tests": [
+        "test_c08_ui_show_text_input_registration",
+        "test_all_c08_ui_show_text_input_input_evidence_is_exact",
+        "test_ui_show_text_input_state",
+        "test_reference_graph_and_actual_c08_ui_show_text_input"
+      ],
+      "runtime_proof": "/root/C08UIShowTextInputProof"
+    },
+    "source_ui_show_text_input_state_result.leg": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_text_input_state",
+      "godot_symbol": "source_ui_show_text_input_state_result.leg",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showTextInput(String,String,int,String,boolean,boolean,Cons<String>,Runnable)",
+      "java_expr": "        if(mobile){",
+      "rule": "mobile or non_mobile, decided before any argument is touched.",
+      "tests": [
+        "test_c08_ui_show_text_input_registration",
+        "test_all_c08_ui_show_text_input_input_evidence_is_exact",
+        "test_ui_show_text_input_state",
+        "test_reference_graph_and_actual_c08_ui_show_text_input"
+      ],
+      "runtime_proof": "/root/C08UIShowTextInputProof"
+    },
+    "source_ui_show_text_input_state_result.thrown_error": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_text_input_state",
+      "godot_symbol": "source_ui_show_text_input_state_result.thrown_error",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showTextInput(String,String,int,String,boolean,boolean,Cons<String>,Runnable)",
+      "java_expr": "                field.setCursorPosition(def.length());",
+      "rule": "NullPointerException for mobile null text or title, non-mobile null def at the cursor call, or a null invoked callback; IllegalArgumentException for a non-mobile null title in the Dialog constructor; callback_throw token for a throwing callback; else null.",
+      "tests": [
+        "test_c08_ui_show_text_input_registration",
+        "test_all_c08_ui_show_text_input_input_evidence_is_exact",
+        "test_ui_show_text_input_state",
+        "test_reference_graph_and_actual_c08_ui_show_text_input"
+      ],
+      "runtime_proof": "/root/C08UIShowTextInputProof"
+    },
+    "source_ui_show_text_input_state_result.thrown_stage": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_text_input_state",
+      "godot_symbol": "source_ui_show_text_input_state_result.thrown_stage",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showTextInput(String,String,int,String,boolean,boolean,Cons<String>,Runnable)",
+      "java_expr": "                field.setCursorPosition(def.length());",
+      "rule": "Stage of the throw: description, title, dialog_create, cursor_position, or the invoked callback stage; null when nothing throws.",
+      "tests": [
+        "test_c08_ui_show_text_input_registration",
+        "test_all_c08_ui_show_text_input_input_evidence_is_exact",
+        "test_ui_show_text_input_state",
+        "test_reference_graph_and_actual_c08_ui_show_text_input"
+      ],
+      "runtime_proof": "/root/C08UIShowTextInputProof"
+    },
+    "source_ui_show_text_input_state_result.description": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_text_input_state",
+      "godot_symbol": "source_ui_show_text_input_state_result.description",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showTextInput(String,String,int,String,boolean,boolean,Cons<String>,Runnable)",
+      "java_expr": "            var description = (text.startsWith(\"@\") ? Core.bundle.get(text.substring(1)) : text);",
+      "rule": "Mobile resolved description, bundle placeholder included for a missing key; null non-mobile or when the mobile text itself is null.",
+      "tests": [
+        "test_c08_ui_show_text_input_registration",
+        "test_all_c08_ui_show_text_input_input_evidence_is_exact",
+        "test_ui_show_text_input_state",
+        "test_reference_graph_and_actual_c08_ui_show_text_input"
+      ],
+      "runtime_proof": "/root/C08UIShowTextInputProof"
+    },
+    "source_ui_show_text_input_state_result.title": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_text_input_state",
+      "godot_symbol": "source_ui_show_text_input_state_result.title",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showTextInput(String,String,int,String,boolean,boolean,Cons<String>,Runnable)",
+      "java_expr": "                this.title = (titleText.startsWith(\"@\") ? Core.bundle.get(titleText.substring(1)) : titleText);",
+      "rule": "Mobile resolved title, or the raw title_text non-mobile; null when the mobile title throw or the dialog constructor throw precedes it.",
+      "tests": [
+        "test_c08_ui_show_text_input_registration",
+        "test_all_c08_ui_show_text_input_input_evidence_is_exact",
+        "test_ui_show_text_input_state",
+        "test_reference_graph_and_actual_c08_ui_show_text_input"
+      ],
+      "runtime_proof": "/root/C08UIShowTextInputProof"
+    },
+    "source_ui_show_text_input_state_result.title_display": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_text_input_state",
+      "godot_symbol": "source_ui_show_text_input_state_result.title_display",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showTextInput(String,String,int,String,boolean,boolean,Cons<String>,Runnable)",
+      "java_expr": "            new Dialog(titleText){{",
+      "rule": "What the title label shows: the mobile resolved title, or the arc label resolution of the raw title with raw fallback for a missing key; null on a setup throw before the dialog exists.",
+      "tests": [
+        "test_c08_ui_show_text_input_registration",
+        "test_all_c08_ui_show_text_input_input_evidence_is_exact",
+        "test_ui_show_text_input_state",
+        "test_reference_graph_and_actual_c08_ui_show_text_input"
+      ],
+      "runtime_proof": "/root/C08UIShowTextInputProof"
+    },
+    "source_ui_show_text_input_state_result.cont_text_display": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_text_input_state",
+      "godot_symbol": "source_ui_show_text_input_state_result.cont_text_display",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showTextInput(String,String,int,String,boolean,boolean,Cons<String>,Runnable)",
+      "java_expr": "                cont.margin(30).add(text).padRight(6f);",
+      "rule": "Non-mobile content label text after arc label resolution, null text reading as empty; null on mobile.",
+      "tests": [
+        "test_c08_ui_show_text_input_registration",
+        "test_all_c08_ui_show_text_input_input_evidence_is_exact",
+        "test_ui_show_text_input_state",
+        "test_reference_graph_and_actual_c08_ui_show_text_input"
+      ],
+      "runtime_proof": "/root/C08UIShowTextInputProof"
+    },
+    "source_ui_show_text_input_state_result.text_input": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_text_input_state",
+      "godot_symbol": "source_ui_show_text_input_state_result.text_input",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showTextInput(String,String,int,String,boolean,boolean,Cons<String>,Runnable)",
+      "java_expr": "            Core.input.getTextInput(new TextInput(){{",
+      "rule": "Mobile native input descriptor: title, text as def verbatim including null, numeric, max_length unclamped, accepted, canceled, allow_empty, message as description, multiline untouched false. Null non-mobile or on a mobile setup throw.",
+      "tests": [
+        "test_c08_ui_show_text_input_registration",
+        "test_all_c08_ui_show_text_input_input_evidence_is_exact",
+        "test_ui_show_text_input_state",
+        "test_reference_graph_and_actual_c08_ui_show_text_input"
+      ],
+      "runtime_proof": "/root/C08UIShowTextInputProof"
+    },
+    "source_ui_show_text_input_state_result.dialog": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_text_input_state",
+      "godot_symbol": "source_ui_show_text_input_state_result.dialog",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showTextInput(String,String,int,String,boolean,boolean,Cons<String>,Runnable)",
+      "java_expr": "            new Dialog(titleText){{",
+      "rule": "Non-mobile dialog descriptor: raw and display title, cont margin 30, raw and display content text, pad_right 6, filter kind, initial field text, 330 by 50 field, max_length unclamped, button defaults 120 by 54 pad 4, cancel and ok raw and display labels, shown. Present even when a null def throws at the cursor call.",
+      "tests": [
+        "test_c08_ui_show_text_input_registration",
+        "test_all_c08_ui_show_text_input_input_evidence_is_exact",
+        "test_ui_show_text_input_state",
+        "test_reference_graph_and_actual_c08_ui_show_text_input"
+      ],
+      "runtime_proof": "/root/C08UIShowTextInputProof"
+    },
+    "source_ui_show_text_input_state_result.filter": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_text_input_state",
+      "godot_symbol": "source_ui_show_text_input_state_result.filter",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showTextInput(String,String,int,String,boolean,boolean,Cons<String>,Runnable)",
+      "java_expr": "                TextFieldFilter filter = numbers ? TextFieldFilter.digitsOnly : (f, c) -> true;",
+      "rule": "digits_only when numbers, always_true otherwise, non-mobile only; null on mobile where numeric carries the flag.",
+      "tests": [
+        "test_c08_ui_show_text_input_registration",
+        "test_all_c08_ui_show_text_input_input_evidence_is_exact",
+        "test_ui_show_text_input_state",
+        "test_reference_graph_and_actual_c08_ui_show_text_input"
+      ],
+      "runtime_proof": "/root/C08UIShowTextInputProof"
+    },
+    "source_ui_show_text_input_state_result.field_initial_text": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_text_input_state",
+      "godot_symbol": "source_ui_show_text_input_state_result.field_initial_text",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showTextInput(String,String,int,String,boolean,boolean,Cons<String>,Runnable)",
+      "java_expr": "                TextField field = cont.field(def, t -> {}).size(330f, 50f).get();",
+      "rule": "Field text at creation: def verbatim, null reading as empty, never truncated by text_length or filtered at setup. Null on mobile.",
+      "tests": [
+        "test_c08_ui_show_text_input_registration",
+        "test_all_c08_ui_show_text_input_input_evidence_is_exact",
+        "test_ui_show_text_input_state",
+        "test_reference_graph_and_actual_c08_ui_show_text_input"
+      ],
+      "runtime_proof": "/root/C08UIShowTextInputProof"
+    },
+    "source_ui_show_text_input_state_result.ok_disabled": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_text_input_state",
+      "godot_symbol": "source_ui_show_text_input_state_result.ok_disabled",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showTextInput(String,String,int,String,boolean,boolean,Cons<String>,Runnable)",
+      "java_expr": "                }).disabled(b -> !allowEmpty && field.getText().isEmpty());",
+      "rule": "Dynamic predicate value: true only when allow_empty is false and the current field text is empty, current meaning the initial text for event none and field_text otherwise. Null on mobile or before the buttons exist. A disabled ok click is a no-op.",
+      "tests": [
+        "test_c08_ui_show_text_input_registration",
+        "test_all_c08_ui_show_text_input_input_evidence_is_exact",
+        "test_ui_show_text_input_state",
+        "test_reference_graph_and_actual_c08_ui_show_text_input"
+      ],
+      "runtime_proof": "/root/C08UIShowTextInputProof"
+    },
+    "source_ui_show_text_input_state_result.confirmed_called": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_text_input_state",
+      "godot_symbol": "source_ui_show_text_input_state_result.confirmed_called",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showTextInput(String,String,int,String,boolean,boolean,Cons<String>,Runnable)",
+      "java_expr": "                    confirmed.get(field.getText());",
+      "rule": "True when accepted, ok or enter actually invokes confirmed, including the null or throwing attempt; enter on empty without allow_empty and a disabled ok click never call it.",
+      "tests": [
+        "test_c08_ui_show_text_input_registration",
+        "test_all_c08_ui_show_text_input_input_evidence_is_exact",
+        "test_ui_show_text_input_state",
+        "test_reference_graph_and_actual_c08_ui_show_text_input"
+      ],
+      "runtime_proof": "/root/C08UIShowTextInputProof"
+    },
+    "source_ui_show_text_input_state_result.confirmed_arg": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_text_input_state",
+      "godot_symbol": "source_ui_show_text_input_state_result.confirmed_arg",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showTextInput(String,String,int,String,boolean,boolean,Cons<String>,Runnable)",
+      "java_expr": "                    confirmed.get(field.getText());",
+      "rule": "Field text passed to confirmed when called, empty string included on the allow_empty enter leg; null when never called.",
+      "tests": [
+        "test_c08_ui_show_text_input_registration",
+        "test_all_c08_ui_show_text_input_input_evidence_is_exact",
+        "test_ui_show_text_input_state",
+        "test_reference_graph_and_actual_c08_ui_show_text_input"
+      ],
+      "runtime_proof": "/root/C08UIShowTextInputProof"
+    },
+    "source_ui_show_text_input_state_result.closed_called": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_text_input_state",
+      "godot_symbol": "source_ui_show_text_input_state_result.closed_called",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showTextInput(String,String,int,String,boolean,boolean,Cons<String>,Runnable)",
+      "java_expr": "                    closed.run();",
+      "rule": "True when canceled, cancel or back invokes closed, including the null or throwing attempt.",
+      "tests": [
+        "test_c08_ui_show_text_input_registration",
+        "test_all_c08_ui_show_text_input_input_evidence_is_exact",
+        "test_ui_show_text_input_state",
+        "test_reference_graph_and_actual_c08_ui_show_text_input"
+      ],
+      "runtime_proof": "/root/C08UIShowTextInputProof"
+    },
+    "source_ui_show_text_input_state_result.hidden": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_text_input_state",
+      "godot_symbol": "source_ui_show_text_input_state_result.hidden",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showTextInput(String,String,int,String,boolean,boolean,Cons<String>,Runnable)",
+      "java_expr": "                    hide();",
+      "rule": "True only when the synchronous hide after a returning cancel, ok or enter callback runs; a throwing or null callback, an empty enter, a disabled ok and the posted back hide all leave it false. Owned generic line, deferred.",
+      "tests": [
+        "test_c08_ui_show_text_input_registration",
+        "test_all_c08_ui_show_text_input_input_evidence_is_exact",
+        "test_ui_show_text_input_state",
+        "test_reference_graph_and_actual_c08_ui_show_text_input"
+      ],
+      "runtime_proof": "/root/C08UIShowTextInputProof"
+    },
+    "source_ui_show_text_input_state_result.hide_posted": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_text_input_state",
+      "godot_symbol": "source_ui_show_text_input_state_result.hide_posted",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showTextInput(String,String,int,String,boolean,boolean,Cons<String>,Runnable)",
+      "java_expr": "                closeOnBack(closed);",
+      "rule": "True on the back event: arc closeOnBack posts the hide to the app queue before running closed, so it stays posted even when closed is null or throws.",
+      "tests": [
+        "test_c08_ui_show_text_input_registration",
+        "test_all_c08_ui_show_text_input_input_evidence_is_exact",
+        "test_ui_show_text_input_state",
+        "test_reference_graph_and_actual_c08_ui_show_text_input"
+      ],
+      "runtime_proof": "/root/C08UIShowTextInputProof"
+    },
+    "source_ui_show_text_input_state_result.shown": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_text_input_state",
+      "godot_symbol": "source_ui_show_text_input_state_result.shown",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showTextInput(String,String,int,String,boolean,boolean,Cons<String>,Runnable)",
+      "java_expr": "                show();",
+      "rule": "True once the non-mobile dialog show runs, before keyboard focus and the cursor call, so a null def throws with the dialog already shown. Owned generic line, deferred.",
+      "tests": [
+        "test_c08_ui_show_text_input_registration",
+        "test_all_c08_ui_show_text_input_input_evidence_is_exact",
+        "test_ui_show_text_input_state",
+        "test_reference_graph_and_actual_c08_ui_show_text_input"
+      ],
+      "runtime_proof": "/root/C08UIShowTextInputProof"
+    },
+    "source_ui_show_text_input_state_result.keyboard_focus": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_text_input_state",
+      "godot_symbol": "source_ui_show_text_input_state_result.keyboard_focus",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showTextInput(String,String,int,String,boolean,boolean,Cons<String>,Runnable)",
+      "java_expr": "                Core.scene.setKeyboardFocus(field);",
+      "rule": "True when the scene keyboard focus is set on the field after show, before the cursor call that a null def breaks.",
+      "tests": [
+        "test_c08_ui_show_text_input_registration",
+        "test_all_c08_ui_show_text_input_input_evidence_is_exact",
+        "test_ui_show_text_input_state",
+        "test_reference_graph_and_actual_c08_ui_show_text_input"
+      ],
+      "runtime_proof": "/root/C08UIShowTextInputProof"
+    },
+    "source_ui_show_text_input_state_result.cursor_position": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_text_input_state",
+      "godot_symbol": "source_ui_show_text_input_state_result.cursor_position",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showTextInput(String,String,int,String,boolean,boolean,Cons<String>,Runnable)",
+      "java_expr": "                field.setCursorPosition(def.length());",
+      "rule": "Java def length in UTF-16 code units, astral characters counting two; null on mobile, on a setup throw, or when def itself is null.",
+      "tests": [
+        "test_c08_ui_show_text_input_registration",
+        "test_all_c08_ui_show_text_input_input_evidence_is_exact",
+        "test_ui_show_text_input_state",
+        "test_reference_graph_and_actual_c08_ui_show_text_input"
+      ],
+      "runtime_proof": "/root/C08UIShowTextInputProof"
+    },
+    "source_ui_show_text_input_state_result.bundle_lookups": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_text_input_state",
+      "godot_symbol": "source_ui_show_text_input_state_result.bundle_lookups",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showTextInput(String,String,int,String,boolean,boolean,Cons<String>,Runnable)",
+      "java_expr": "Core.bundle.get(text.substring(1))",
+      "rule": "Bundle keys looked up in order: mobile description then title; non-mobile title label, content label, cancel label, ok label. Empty when nothing carries a lookup prefix.",
+      "tests": [
+        "test_c08_ui_show_text_input_registration",
+        "test_all_c08_ui_show_text_input_input_evidence_is_exact",
+        "test_ui_show_text_input_state",
+        "test_reference_graph_and_actual_c08_ui_show_text_input"
+      ],
+      "runtime_proof": "/root/C08UIShowTextInputProof"
     }
   },
   "version": 1
