@@ -170396,6 +170396,59 @@
         "MIRROR: java_source contains /type/ (type/weapons/), single-owner bundle; register rebuilds type_slices and type_api_contracts shards (slices before contracts) and the mirror key is verified at JSON level.",
         "FREE-check at HEAD 30991e60: java_method exact/prefix-anchored/shorthand 0-hit, declaration and characteristic body literals 0-hit in exact_exprs (owned generic lines deferred, see above), registry stem and GD symbol 0-hit, planned register/test/proof files absent, N2925 free in ledger/GOAL/registry/git log, ledger 2388 / registry 24994 before slice."
       ]
+    },
+    "N2926": {
+      "status": "done",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_class": "mindustry.core.UI",
+      "java_method": "UI.showInfoFade(String,float)",
+      "godot_owner": "SourceUIState.source_ui_show_info_fade_duration_state",
+      "exact_exprs": [
+        "    public void showInfoFade(String info, float duration){",
+        "        var cinfo = Core.scene.find(\"coreinfo\");",
+        "        Table table = new Table();",
+        "        table.touchable = Touchable.disabled;",
+        "        table.setFillParent(true);",
+        "        if(cinfo.visible && !state.isMenu()) table.marginTop(cinfo.getPrefHeight() / Scl.scl() / 2);",
+        "        table.actions(Actions.fadeOut(duration, Interp.fade), Actions.remove());",
+        "        table.top().add(info).style(Styles.outlineLabel).padTop(10);",
+        "        Core.scene.add(table);"
+      ],
+      "source_symbols": [
+        "source_ui_show_info_fade_duration_state_input.info",
+        "source_ui_show_info_fade_duration_state_input.duration",
+        "source_ui_show_info_fade_duration_state_input.bundle_texts",
+        "source_ui_show_info_fade_duration_state_input.cinfo",
+        "source_ui_show_info_fade_duration_state_input.scl_factor",
+        "source_ui_show_info_fade_duration_state_input.is_menu",
+        "source_ui_show_info_fade_duration_state_input.last_announcement",
+        "source_ui_show_info_fade_duration_state_result.ops",
+        "source_ui_show_info_fade_duration_state_result.table",
+        "source_ui_show_info_fade_duration_state_result.info_display",
+        "source_ui_show_info_fade_duration_state_result.duration",
+        "source_ui_show_info_fade_duration_state_result.margin_top",
+        "source_ui_show_info_fade_duration_state_result.margin_applied",
+        "source_ui_show_info_fade_duration_state_result.is_menu_read",
+        "source_ui_show_info_fade_duration_state_result.added_to_scene",
+        "source_ui_show_info_fade_duration_state_result.last_announcement",
+        "source_ui_show_info_fade_duration_state_result.last_announcement_assigned",
+        "source_ui_show_info_fade_duration_state_result.update_registered",
+        "source_ui_show_info_fade_duration_state_result.thrown_error",
+        "source_ui_show_info_fade_duration_state_result.thrown_stage"
+      ],
+      "tests": [
+        "test_c08_ui_show_info_fade_duration_registration",
+        "test_all_c08_ui_show_info_fade_duration_input_evidence_is_exact",
+        "test_ui_show_info_fade_duration_state",
+        "test_reference_graph_and_actual_c08_ui_show_info_fade_duration"
+      ],
+      "runtime_proof": "/root/C08UIShowInfoFadeDurationProof",
+      "deferred_exprs": [
+        "UI.showInfoFade(String,float) Windows Godot proof -- debt in GOAL.md section 5: the N2926 proof runs headless on Linux here and waits for a Windows Godot run.",
+        "Presentation-descriptor frame (main-thread confirmed precedent): scene find, table, actions and scene add are ops descriptors. The one-arg delegate showInfoFade(String) at UI.java:365-367 is not ported in this slice and its stem ui_show_info_fade stays reserved; this slice registers only the two-arg body. Insertion deviation from the C8-52 draft: the draft placed this function after a delegate function that does not exist in the GD home, so it sits between show_text_input (305) and add_desc_tooltip (380) by Java order over the functions actually present.",
+        "Arc callee facts pinned from upstream: Group.find returns null when no descendant carries the name; Scl.scl() is scl(1f), a callee result here; arc Label setText resolves a leading at-sign or dollar with raw fallback and reads null as empty. The fade action frames after setup, table layout and the scene graph are not modeled; no last announcement assignment and no update registration exist in this body to model.",
+        "FREE-check at HEAD 68cc3216: java_method exact/prefix/bare 0-hit, declaration and all eight body literals 0-hit in exact_exprs, registry stem and GD symbol 0-hit, planned files absent, N2926 free in ledger/GOAL/registry/git log, ledger 2389 / registry 25049 before slice. Canonical-only (core/ source, no /type/), mirror contracts untouched at 135."
+      ]
     }
   },
   "version": 1

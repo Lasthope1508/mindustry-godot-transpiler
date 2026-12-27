@@ -393433,6 +393433,326 @@
         "test_reference_graph_and_actual_c08_repair_beam_weapon_update"
       ],
       "runtime_proof": "/root/C08RepairBeamWeaponUpdateProof"
+    },
+    "source_ui_show_info_fade_duration_state_input.info": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_info_fade_duration_state",
+      "godot_symbol": "source_ui_show_info_fade_duration_state_input.info",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showInfoFade(String,float)",
+      "java_expr": "        table.top().add(info).style(Styles.outlineLabel).padTop(10);",
+      "rule": "Info String or null; null reads as empty in the label, a leading at-sign or dollar bundle-resolves with raw fallback.",
+      "tests": [
+        "test_c08_ui_show_info_fade_duration_registration",
+        "test_all_c08_ui_show_info_fade_duration_input_evidence_is_exact",
+        "test_ui_show_info_fade_duration_state",
+        "test_reference_graph_and_actual_c08_ui_show_info_fade_duration"
+      ],
+      "runtime_proof": "/root/C08UIShowInfoFadeDurationProof"
+    },
+    "source_ui_show_info_fade_duration_state_input.duration": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_info_fade_duration_state",
+      "godot_symbol": "source_ui_show_info_fade_duration_state_input.duration",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showInfoFade(String,float)",
+      "java_expr": "        table.actions(Actions.fadeOut(duration, Interp.fade), Actions.remove());",
+      "rule": "Fade duration verbatim into fadeOut, negative, zero and NaN kept with no validation.",
+      "tests": [
+        "test_c08_ui_show_info_fade_duration_registration",
+        "test_all_c08_ui_show_info_fade_duration_input_evidence_is_exact",
+        "test_ui_show_info_fade_duration_state",
+        "test_reference_graph_and_actual_c08_ui_show_info_fade_duration"
+      ],
+      "runtime_proof": "/root/C08UIShowInfoFadeDurationProof"
+    },
+    "source_ui_show_info_fade_duration_state_input.bundle_texts": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_info_fade_duration_state",
+      "godot_symbol": "source_ui_show_info_fade_duration_state_input.bundle_texts",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showInfoFade(String,float)",
+      "java_expr": "        table.top().add(info).style(Styles.outlineLabel).padTop(10);",
+      "rule": "Core.bundle callee results by key for the arc label resolution; a missing key falls back to the raw text.",
+      "tests": [
+        "test_c08_ui_show_info_fade_duration_registration",
+        "test_all_c08_ui_show_info_fade_duration_input_evidence_is_exact",
+        "test_ui_show_info_fade_duration_state",
+        "test_reference_graph_and_actual_c08_ui_show_info_fade_duration"
+      ],
+      "runtime_proof": "/root/C08UIShowInfoFadeDurationProof"
+    },
+    "source_ui_show_info_fade_duration_state_input.cinfo": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_info_fade_duration_state",
+      "godot_symbol": "source_ui_show_info_fade_duration_state_input.cinfo",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showInfoFade(String,float)",
+      "java_expr": "        var cinfo = Core.scene.find(\"coreinfo\");",
+      "rule": "Core.scene.find callee result: null when no coreinfo element exists, else a descriptor with visible and pref_height; null throws at the guard after the table setup.",
+      "tests": [
+        "test_c08_ui_show_info_fade_duration_registration",
+        "test_all_c08_ui_show_info_fade_duration_input_evidence_is_exact",
+        "test_ui_show_info_fade_duration_state",
+        "test_reference_graph_and_actual_c08_ui_show_info_fade_duration"
+      ],
+      "runtime_proof": "/root/C08UIShowInfoFadeDurationProof"
+    },
+    "source_ui_show_info_fade_duration_state_input.scl_factor": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_info_fade_duration_state",
+      "godot_symbol": "source_ui_show_info_fade_duration_state_input.scl_factor",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showInfoFade(String,float)",
+      "java_expr": "        if(cinfo.visible && !state.isMenu()) table.marginTop(cinfo.getPrefHeight() / Scl.scl() / 2);",
+      "rule": "Scl.scl() callee result; zero reads infinite in the margin division, nothing is clamped.",
+      "tests": [
+        "test_c08_ui_show_info_fade_duration_registration",
+        "test_all_c08_ui_show_info_fade_duration_input_evidence_is_exact",
+        "test_ui_show_info_fade_duration_state",
+        "test_reference_graph_and_actual_c08_ui_show_info_fade_duration"
+      ],
+      "runtime_proof": "/root/C08UIShowInfoFadeDurationProof"
+    },
+    "source_ui_show_info_fade_duration_state_input.is_menu": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_info_fade_duration_state",
+      "godot_symbol": "source_ui_show_info_fade_duration_state_input.is_menu",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showInfoFade(String,float)",
+      "java_expr": "        if(cinfo.visible && !state.isMenu()) table.marginTop(cinfo.getPrefHeight() / Scl.scl() / 2);",
+      "rule": "Menu state, read only when coreinfo is visible; in the menu no margin is applied.",
+      "tests": [
+        "test_c08_ui_show_info_fade_duration_registration",
+        "test_all_c08_ui_show_info_fade_duration_input_evidence_is_exact",
+        "test_ui_show_info_fade_duration_state",
+        "test_reference_graph_and_actual_c08_ui_show_info_fade_duration"
+      ],
+      "runtime_proof": "/root/C08UIShowInfoFadeDurationProof"
+    },
+    "source_ui_show_info_fade_duration_state_input.last_announcement": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_info_fade_duration_state",
+      "godot_symbol": "source_ui_show_info_fade_duration_state_input.last_announcement",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showInfoFade(String,float)",
+      "java_expr": "    public void showInfoFade(String info, float duration){",
+      "rule": "Previous last announcement token or null, never assigned or removed by this body.",
+      "tests": [
+        "test_c08_ui_show_info_fade_duration_registration",
+        "test_all_c08_ui_show_info_fade_duration_input_evidence_is_exact",
+        "test_ui_show_info_fade_duration_state",
+        "test_reference_graph_and_actual_c08_ui_show_info_fade_duration"
+      ],
+      "runtime_proof": "/root/C08UIShowInfoFadeDurationProof"
+    },
+    "source_ui_show_info_fade_duration_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_info_fade_duration_state",
+      "godot_symbol": "source_ui_show_info_fade_duration_state_result.ops",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showInfoFade(String,float)",
+      "java_expr": "        Core.scene.add(table);",
+      "rule": "Ordered descriptor ops: find coreinfo, table create, touchable, fill parent, optional margin top, actions, top, add text, scene add; a missing coreinfo stops after the fill parent op.",
+      "tests": [
+        "test_c08_ui_show_info_fade_duration_registration",
+        "test_all_c08_ui_show_info_fade_duration_input_evidence_is_exact",
+        "test_ui_show_info_fade_duration_state",
+        "test_reference_graph_and_actual_c08_ui_show_info_fade_duration"
+      ],
+      "runtime_proof": "/root/C08UIShowInfoFadeDurationProof"
+    },
+    "source_ui_show_info_fade_duration_state_result.table": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_info_fade_duration_state",
+      "godot_symbol": "source_ui_show_info_fade_duration_state_result.table",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showInfoFade(String,float)",
+      "java_expr": "        Table table = new Table();",
+      "rule": "Table descriptor: touchable disabled, fill parent true, margin top value or null, raw and display info, outline label style, pad top 10.",
+      "tests": [
+        "test_c08_ui_show_info_fade_duration_registration",
+        "test_all_c08_ui_show_info_fade_duration_input_evidence_is_exact",
+        "test_ui_show_info_fade_duration_state",
+        "test_reference_graph_and_actual_c08_ui_show_info_fade_duration"
+      ],
+      "runtime_proof": "/root/C08UIShowInfoFadeDurationProof"
+    },
+    "source_ui_show_info_fade_duration_state_result.info_display": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_info_fade_duration_state",
+      "godot_symbol": "source_ui_show_info_fade_duration_state_result.info_display",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showInfoFade(String,float)",
+      "java_expr": "        table.top().add(info).style(Styles.outlineLabel).padTop(10);",
+      "rule": "Label text after arc resolution, null reading as empty and a missing key falling back to the raw text.",
+      "tests": [
+        "test_c08_ui_show_info_fade_duration_registration",
+        "test_all_c08_ui_show_info_fade_duration_input_evidence_is_exact",
+        "test_ui_show_info_fade_duration_state",
+        "test_reference_graph_and_actual_c08_ui_show_info_fade_duration"
+      ],
+      "runtime_proof": "/root/C08UIShowInfoFadeDurationProof"
+    },
+    "source_ui_show_info_fade_duration_state_result.duration": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_info_fade_duration_state",
+      "godot_symbol": "source_ui_show_info_fade_duration_state_result.duration",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showInfoFade(String,float)",
+      "java_expr": "        table.actions(Actions.fadeOut(duration, Interp.fade), Actions.remove());",
+      "rule": "Fade duration verbatim, negative and NaN kept.",
+      "tests": [
+        "test_c08_ui_show_info_fade_duration_registration",
+        "test_all_c08_ui_show_info_fade_duration_input_evidence_is_exact",
+        "test_ui_show_info_fade_duration_state",
+        "test_reference_graph_and_actual_c08_ui_show_info_fade_duration"
+      ],
+      "runtime_proof": "/root/C08UIShowInfoFadeDurationProof"
+    },
+    "source_ui_show_info_fade_duration_state_result.margin_top": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_info_fade_duration_state",
+      "godot_symbol": "source_ui_show_info_fade_duration_state_result.margin_top",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showInfoFade(String,float)",
+      "java_expr": "        if(cinfo.visible && !state.isMenu()) table.marginTop(cinfo.getPrefHeight() / Scl.scl() / 2);",
+      "rule": "Applied margin top, preferred height over scale over two in float32, or null when the guard skips it.",
+      "tests": [
+        "test_c08_ui_show_info_fade_duration_registration",
+        "test_all_c08_ui_show_info_fade_duration_input_evidence_is_exact",
+        "test_ui_show_info_fade_duration_state",
+        "test_reference_graph_and_actual_c08_ui_show_info_fade_duration"
+      ],
+      "runtime_proof": "/root/C08UIShowInfoFadeDurationProof"
+    },
+    "source_ui_show_info_fade_duration_state_result.margin_applied": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_info_fade_duration_state",
+      "godot_symbol": "source_ui_show_info_fade_duration_state_result.margin_applied",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showInfoFade(String,float)",
+      "java_expr": "        if(cinfo.visible && !state.isMenu()) table.marginTop(cinfo.getPrefHeight() / Scl.scl() / 2);",
+      "rule": "True only when coreinfo is visible and the state is not the menu.",
+      "tests": [
+        "test_c08_ui_show_info_fade_duration_registration",
+        "test_all_c08_ui_show_info_fade_duration_input_evidence_is_exact",
+        "test_ui_show_info_fade_duration_state",
+        "test_reference_graph_and_actual_c08_ui_show_info_fade_duration"
+      ],
+      "runtime_proof": "/root/C08UIShowInfoFadeDurationProof"
+    },
+    "source_ui_show_info_fade_duration_state_result.is_menu_read": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_info_fade_duration_state",
+      "godot_symbol": "source_ui_show_info_fade_duration_state_result.is_menu_read",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showInfoFade(String,float)",
+      "java_expr": "        if(cinfo.visible && !state.isMenu()) table.marginTop(cinfo.getPrefHeight() / Scl.scl() / 2);",
+      "rule": "True when the guard reaches the menu test, false when a hidden or missing coreinfo short-circuits it.",
+      "tests": [
+        "test_c08_ui_show_info_fade_duration_registration",
+        "test_all_c08_ui_show_info_fade_duration_input_evidence_is_exact",
+        "test_ui_show_info_fade_duration_state",
+        "test_reference_graph_and_actual_c08_ui_show_info_fade_duration"
+      ],
+      "runtime_proof": "/root/C08UIShowInfoFadeDurationProof"
+    },
+    "source_ui_show_info_fade_duration_state_result.added_to_scene": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_info_fade_duration_state",
+      "godot_symbol": "source_ui_show_info_fade_duration_state_result.added_to_scene",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showInfoFade(String,float)",
+      "java_expr": "        Core.scene.add(table);",
+      "rule": "True once the scene add runs last; false when a missing coreinfo throws at the guard.",
+      "tests": [
+        "test_c08_ui_show_info_fade_duration_registration",
+        "test_all_c08_ui_show_info_fade_duration_input_evidence_is_exact",
+        "test_ui_show_info_fade_duration_state",
+        "test_reference_graph_and_actual_c08_ui_show_info_fade_duration"
+      ],
+      "runtime_proof": "/root/C08UIShowInfoFadeDurationProof"
+    },
+    "source_ui_show_info_fade_duration_state_result.last_announcement": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_info_fade_duration_state",
+      "godot_symbol": "source_ui_show_info_fade_duration_state_result.last_announcement",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showInfoFade(String,float)",
+      "java_expr": "    public void showInfoFade(String info, float duration){",
+      "rule": "The previous announcement, unchanged: this body assigns nothing.",
+      "tests": [
+        "test_c08_ui_show_info_fade_duration_registration",
+        "test_all_c08_ui_show_info_fade_duration_input_evidence_is_exact",
+        "test_ui_show_info_fade_duration_state",
+        "test_reference_graph_and_actual_c08_ui_show_info_fade_duration"
+      ],
+      "runtime_proof": "/root/C08UIShowInfoFadeDurationProof"
+    },
+    "source_ui_show_info_fade_duration_state_result.last_announcement_assigned": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_info_fade_duration_state",
+      "godot_symbol": "source_ui_show_info_fade_duration_state_result.last_announcement_assigned",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showInfoFade(String,float)",
+      "java_expr": "    public void showInfoFade(String info, float duration){",
+      "rule": "Always false, unlike the toast body that assigns after its scene add.",
+      "tests": [
+        "test_c08_ui_show_info_fade_duration_registration",
+        "test_all_c08_ui_show_info_fade_duration_input_evidence_is_exact",
+        "test_ui_show_info_fade_duration_state",
+        "test_reference_graph_and_actual_c08_ui_show_info_fade_duration"
+      ],
+      "runtime_proof": "/root/C08UIShowInfoFadeDurationProof"
+    },
+    "source_ui_show_info_fade_duration_state_result.update_registered": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_info_fade_duration_state",
+      "godot_symbol": "source_ui_show_info_fade_duration_state_result.update_registered",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showInfoFade(String,float)",
+      "java_expr": "    public void showInfoFade(String info, float duration){",
+      "rule": "Always false: no update lambda self-removes this table in the menu.",
+      "tests": [
+        "test_c08_ui_show_info_fade_duration_registration",
+        "test_all_c08_ui_show_info_fade_duration_input_evidence_is_exact",
+        "test_ui_show_info_fade_duration_state",
+        "test_reference_graph_and_actual_c08_ui_show_info_fade_duration"
+      ],
+      "runtime_proof": "/root/C08UIShowInfoFadeDurationProof"
+    },
+    "source_ui_show_info_fade_duration_state_result.thrown_error": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_info_fade_duration_state",
+      "godot_symbol": "source_ui_show_info_fade_duration_state_result.thrown_error",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showInfoFade(String,float)",
+      "java_expr": "        if(cinfo.visible && !state.isMenu()) table.marginTop(cinfo.getPrefHeight() / Scl.scl() / 2);",
+      "rule": "NullPointerException for a missing coreinfo at the guard, else null.",
+      "tests": [
+        "test_c08_ui_show_info_fade_duration_registration",
+        "test_all_c08_ui_show_info_fade_duration_input_evidence_is_exact",
+        "test_ui_show_info_fade_duration_state",
+        "test_reference_graph_and_actual_c08_ui_show_info_fade_duration"
+      ],
+      "runtime_proof": "/root/C08UIShowInfoFadeDurationProof"
+    },
+    "source_ui_show_info_fade_duration_state_result.thrown_stage": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_info_fade_duration_state",
+      "godot_symbol": "source_ui_show_info_fade_duration_state_result.thrown_stage",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showInfoFade(String,float)",
+      "java_expr": "        if(cinfo.visible && !state.isMenu()) table.marginTop(cinfo.getPrefHeight() / Scl.scl() / 2);",
+      "rule": "cinfo_visible when the guard throws, else null.",
+      "tests": [
+        "test_c08_ui_show_info_fade_duration_registration",
+        "test_all_c08_ui_show_info_fade_duration_input_evidence_is_exact",
+        "test_ui_show_info_fade_duration_state",
+        "test_reference_graph_and_actual_c08_ui_show_info_fade_duration"
+      ],
+      "runtime_proof": "/root/C08UIShowInfoFadeDurationProof"
     }
   },
   "version": 1

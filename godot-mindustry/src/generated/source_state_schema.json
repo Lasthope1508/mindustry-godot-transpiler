@@ -424329,6 +424329,224 @@
       },
       "runtime_proof": "/root/C08RepairBeamWeaponUpdateProof",
       "rule": "Source-backed RepairBeamWeapon.update(Unit,WeaponMount) state."
+    },
+    "source_ui_show_info_fade_duration_state_input": {
+      "status": "active",
+      "owner": "SourceUIState.source_ui_show_info_fade_duration_state",
+      "source_slice": "N2926",
+      "keys": {
+        "info": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        table.top().add(info).style(Styles.outlineLabel).padTop(10);",
+          "rule": "Info String or null; null reads as empty in the label, a leading at-sign or dollar bundle-resolves with raw fallback.",
+          "used_by": [
+            "SourceUIState.source_ui_show_info_fade_duration_state"
+          ]
+        },
+        "duration": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        table.actions(Actions.fadeOut(duration, Interp.fade), Actions.remove());",
+          "rule": "Fade duration verbatim into fadeOut, negative, zero and NaN kept with no validation.",
+          "used_by": [
+            "SourceUIState.source_ui_show_info_fade_duration_state"
+          ]
+        },
+        "bundle_texts": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        table.top().add(info).style(Styles.outlineLabel).padTop(10);",
+          "rule": "Core.bundle callee results by key for the arc label resolution; a missing key falls back to the raw text.",
+          "used_by": [
+            "SourceUIState.source_ui_show_info_fade_duration_state"
+          ]
+        },
+        "cinfo": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        var cinfo = Core.scene.find(\"coreinfo\");",
+          "rule": "Core.scene.find callee result: null when no coreinfo element exists, else a descriptor with visible and pref_height; null throws at the guard after the table setup.",
+          "used_by": [
+            "SourceUIState.source_ui_show_info_fade_duration_state"
+          ]
+        },
+        "scl_factor": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        if(cinfo.visible && !state.isMenu()) table.marginTop(cinfo.getPrefHeight() / Scl.scl() / 2);",
+          "rule": "Scl.scl() callee result; zero reads infinite in the margin division, nothing is clamped.",
+          "used_by": [
+            "SourceUIState.source_ui_show_info_fade_duration_state"
+          ]
+        },
+        "is_menu": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        if(cinfo.visible && !state.isMenu()) table.marginTop(cinfo.getPrefHeight() / Scl.scl() / 2);",
+          "rule": "Menu state, read only when coreinfo is visible; in the menu no margin is applied.",
+          "used_by": [
+            "SourceUIState.source_ui_show_info_fade_duration_state"
+          ]
+        },
+        "last_announcement": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "    public void showInfoFade(String info, float duration){",
+          "rule": "Previous last announcement token or null, never assigned or removed by this body.",
+          "used_by": [
+            "SourceUIState.source_ui_show_info_fade_duration_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UIShowInfoFadeDurationProof",
+      "rule": "Source-backed UI.showInfoFade(String,float) state."
+    },
+    "source_ui_show_info_fade_duration_state_result": {
+      "status": "active",
+      "owner": "SourceUIState.source_ui_show_info_fade_duration_state",
+      "source_slice": "N2926",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        Core.scene.add(table);",
+          "rule": "Ordered descriptor ops: find coreinfo, table create, touchable, fill parent, optional margin top, actions, top, add text, scene add; a missing coreinfo stops after the fill parent op.",
+          "used_by": [
+            "SourceUIState.source_ui_show_info_fade_duration_state"
+          ]
+        },
+        "table": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        Table table = new Table();",
+          "rule": "Table descriptor: touchable disabled, fill parent true, margin top value or null, raw and display info, outline label style, pad top 10.",
+          "used_by": [
+            "SourceUIState.source_ui_show_info_fade_duration_state"
+          ]
+        },
+        "info_display": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        table.top().add(info).style(Styles.outlineLabel).padTop(10);",
+          "rule": "Label text after arc resolution, null reading as empty and a missing key falling back to the raw text.",
+          "used_by": [
+            "SourceUIState.source_ui_show_info_fade_duration_state"
+          ]
+        },
+        "duration": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        table.actions(Actions.fadeOut(duration, Interp.fade), Actions.remove());",
+          "rule": "Fade duration verbatim, negative and NaN kept.",
+          "used_by": [
+            "SourceUIState.source_ui_show_info_fade_duration_state"
+          ]
+        },
+        "margin_top": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        if(cinfo.visible && !state.isMenu()) table.marginTop(cinfo.getPrefHeight() / Scl.scl() / 2);",
+          "rule": "Applied margin top, preferred height over scale over two in float32, or null when the guard skips it.",
+          "used_by": [
+            "SourceUIState.source_ui_show_info_fade_duration_state"
+          ]
+        },
+        "margin_applied": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        if(cinfo.visible && !state.isMenu()) table.marginTop(cinfo.getPrefHeight() / Scl.scl() / 2);",
+          "rule": "True only when coreinfo is visible and the state is not the menu.",
+          "used_by": [
+            "SourceUIState.source_ui_show_info_fade_duration_state"
+          ]
+        },
+        "is_menu_read": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        if(cinfo.visible && !state.isMenu()) table.marginTop(cinfo.getPrefHeight() / Scl.scl() / 2);",
+          "rule": "True when the guard reaches the menu test, false when a hidden or missing coreinfo short-circuits it.",
+          "used_by": [
+            "SourceUIState.source_ui_show_info_fade_duration_state"
+          ]
+        },
+        "added_to_scene": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        Core.scene.add(table);",
+          "rule": "True once the scene add runs last; false when a missing coreinfo throws at the guard.",
+          "used_by": [
+            "SourceUIState.source_ui_show_info_fade_duration_state"
+          ]
+        },
+        "last_announcement": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "    public void showInfoFade(String info, float duration){",
+          "rule": "The previous announcement, unchanged: this body assigns nothing.",
+          "used_by": [
+            "SourceUIState.source_ui_show_info_fade_duration_state"
+          ]
+        },
+        "last_announcement_assigned": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "    public void showInfoFade(String info, float duration){",
+          "rule": "Always false, unlike the toast body that assigns after its scene add.",
+          "used_by": [
+            "SourceUIState.source_ui_show_info_fade_duration_state"
+          ]
+        },
+        "update_registered": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "    public void showInfoFade(String info, float duration){",
+          "rule": "Always false: no update lambda self-removes this table in the menu.",
+          "used_by": [
+            "SourceUIState.source_ui_show_info_fade_duration_state"
+          ]
+        },
+        "thrown_error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        if(cinfo.visible && !state.isMenu()) table.marginTop(cinfo.getPrefHeight() / Scl.scl() / 2);",
+          "rule": "NullPointerException for a missing coreinfo at the guard, else null.",
+          "used_by": [
+            "SourceUIState.source_ui_show_info_fade_duration_state"
+          ]
+        },
+        "thrown_stage": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        if(cinfo.visible && !state.isMenu()) table.marginTop(cinfo.getPrefHeight() / Scl.scl() / 2);",
+          "rule": "cinfo_visible when the guard throws, else null.",
+          "used_by": [
+            "SourceUIState.source_ui_show_info_fade_duration_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UIShowInfoFadeDurationProof",
+      "rule": "Source-backed UI.showInfoFade(String,float) state."
     }
   },
   "version": 1

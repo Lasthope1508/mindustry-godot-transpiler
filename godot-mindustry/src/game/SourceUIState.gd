@@ -319,6 +319,62 @@ static func source_ui_show_text_input_state(mobile: bool, title_text: Variant, t
 	return result
 
 
+# UI.showInfoFade(String, float) (N2926,
+# UI.java:369-378): presentation descriptor.
+# The coreinfo element is found first, then
+# the table is built touchable-disabled and
+# fill-parent before the margin guard reads
+# it, so a missing coreinfo throws after the
+# table setup but before any action or scene
+# add. The guard short-circuits: a hidden
+# coreinfo never reads the menu state, and
+# the margin is the preferred height over the
+# scale factor over two, float32 left to
+# right, unclamped. The fade-out then remove
+# actions take the duration verbatim, the
+# info label resolves a leading at-sign or
+# dollar through the bundle with raw fallback
+# and reads null as empty, and the table is
+# added last. No last announcement is
+# assigned and no update lambda is
+# registered, unlike the toast that follows
+# later. Between showTextInput (305) and
+# addDescTooltip (380) in Java order; the
+# one-arg delegate at 365 is not ported.
+static func source_ui_show_info_fade_duration_state(info: Variant, duration: float, bundle_texts: Dictionary, cinfo: Variant, scl_factor: float, is_menu: bool, last_announcement: Variant) -> Dictionary:
+	var ops: Array = []
+	var display: String = ""
+	if info != null:
+		display = info
+		if info.begins_with("@") or info.begins_with("$"):
+			var key: String = info.substr(1)
+			display = bundle_texts.get(key, info)
+	var table := {"touchable": "disabled", "fill_parent": true, "margin_top": null, "info": info, "info_display": display, "label_style": "outline_label", "pad_top": 10}
+	var result := {"ops": ops, "table": table, "info_display": display, "duration": duration, "margin_top": null, "margin_applied": false, "is_menu_read": false, "added_to_scene": false, "last_announcement": last_announcement, "last_announcement_assigned": false, "update_registered": false, "thrown_error": null, "thrown_stage": null}
+	ops.append(["find_coreinfo", "coreinfo"])
+	ops.append(["table_create"])
+	ops.append(["touchable", "disabled"])
+	ops.append(["set_fill_parent", true])
+	if cinfo == null:
+		result["thrown_error"] = "NullPointerException"
+		result["thrown_stage"] = "cinfo_visible"
+		return result
+	if cinfo.get("visible") == true:
+		result["is_menu_read"] = true
+		if not is_menu:
+			var margin_top: float = PackedFloat32Array([PackedFloat32Array([float(cinfo.get("pref_height")) / scl_factor])[0] / 2.0])[0]
+			result["margin_top"] = margin_top
+			result["margin_applied"] = true
+			table["margin_top"] = margin_top
+			ops.append(["margin_top", margin_top])
+	ops.append(["actions", ["fade_out", duration, "fade"], ["remove"]])
+	ops.append(["top"])
+	ops.append(["add_text", display, "outline_label", 10])
+	ops.append(["scene_add"])
+	result["added_to_scene"] = true
+	return result
+
+
 # UI.addDescTooltip(Element, String) (N2913,
 # UI.java:380-396): presentation descriptor. A
 # null description returns before the element
