@@ -417177,6 +417177,274 @@
       },
       "runtime_proof": "/root/C08RendererShowLandingProof",
       "rule": "Source-backed Renderer.showLanding(LaunchAnimator) state."
+    },
+    "source_renderer_show_launch_state_input": {
+      "status": "active",
+      "owner": "SourceRendererState.source_renderer_show_launch_state",
+      "source_slice": "N2915",
+      "keys": {
+        "land_core": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "    public void showLaunch(LaunchAnimator landCore){",
+          "rule": "Animator token assigned to launchAnimator after the hides; null throws at the duration read after the assignment.",
+          "used_by": [
+            "SourceRendererState.source_renderer_show_launch_state"
+          ]
+        },
+        "hide_config_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        control.input.config.hideConfig();",
+          "rule": "Whether config.hideConfig throws first; no later hide runs and every field keeps its old value.",
+          "used_by": [
+            "SourceRendererState.source_renderer_show_launch_state"
+          ]
+        },
+        "hide_plan_config_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        control.input.planConfig.hide();",
+          "rule": "Whether planConfig.hide throws second; inv.hide never runs and every field keeps its old value.",
+          "used_by": [
+            "SourceRendererState.source_renderer_show_launch_state"
+          ]
+        },
+        "hide_inv_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        control.input.inv.hide();",
+          "rule": "Whether inv.hide throws third; no field is assigned yet.",
+          "used_by": [
+            "SourceRendererState.source_renderer_show_launch_state"
+          ]
+        },
+        "launch_duration": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        landTime = landCore.launchDuration();",
+          "rule": "landCore.launchDuration() callee result, read only for a non-null animator after the hides.",
+          "used_by": [
+            "SourceRendererState.source_renderer_show_launch_state"
+          ]
+        },
+        "launch_duration_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        landTime = landCore.launchDuration();",
+          "rule": "Whether launchDuration throws; the old landTime is kept.",
+          "used_by": [
+            "SourceRendererState.source_renderer_show_launch_state"
+          ]
+        },
+        "begin_launch_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        landCore.beginLaunch(true);",
+          "rule": "Whether beginLaunch(true), the last call, throws after landTime is assigned.",
+          "used_by": [
+            "SourceRendererState.source_renderer_show_launch_state"
+          ]
+        },
+        "previous_launch_animator": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "    private @Nullable LaunchAnimator launchAnimator;",
+          "rule": "launchAnimator before the call, kept on a hide throw, overwritten after the hides.",
+          "used_by": [
+            "SourceRendererState.source_renderer_show_launch_state"
+          ]
+        },
+        "previous_launching": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "    private boolean launching;",
+          "rule": "launching before the call, kept on a hide throw, overwritten with true after the hides.",
+          "used_by": [
+            "SourceRendererState.source_renderer_show_launch_state"
+          ]
+        },
+        "previous_land_time": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "    landTime,",
+          "rule": "landTime before the call, kept until the duration read returns.",
+          "used_by": [
+            "SourceRendererState.source_renderer_show_launch_state"
+          ]
+        },
+        "previous_camerascale": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "    camerascale = targetscale,",
+          "rule": "camerascale before the call, never assigned on this leg.",
+          "used_by": [
+            "SourceRendererState.source_renderer_show_launch_state"
+          ]
+        },
+        "previous_targetscale": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "    targetscale = Scl.scl(4),",
+          "rule": "targetscale before the call, never touched by this leg.",
+          "used_by": [
+            "SourceRendererState.source_renderer_show_launch_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08RendererShowLaunchProof",
+      "rule": "Source-backed Renderer.showLaunch(LaunchAnimator) state."
+    },
+    "source_renderer_show_launch_state_result": {
+      "status": "active",
+      "owner": "SourceRendererState.source_renderer_show_launch_state",
+      "source_slice": "N2915",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        control.input.planConfig.hide();",
+          "rule": "Ordered descriptor ops attempted: hide_config, hide_plan_config, hide_inv, launch_duration, begin_launch with true, stopping at the throwing stage.",
+          "used_by": [
+            "SourceRendererState.source_renderer_show_launch_state"
+          ]
+        },
+        "launch_animator": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        this.launchAnimator = landCore;",
+          "rule": "launchAnimator after the call: the old value on a hide throw, else the passed landCore, null included.",
+          "used_by": [
+            "SourceRendererState.source_renderer_show_launch_state"
+          ]
+        },
+        "launching": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        launching = true;",
+          "rule": "launching after the call: the old value on a hide throw, else true, even on the null throw.",
+          "used_by": [
+            "SourceRendererState.source_renderer_show_launch_state"
+          ]
+        },
+        "land_time": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        landTime = landCore.launchDuration();",
+          "rule": "landTime after the call: float32 duration on success, the old value on any earlier throw.",
+          "used_by": [
+            "SourceRendererState.source_renderer_show_launch_state"
+          ]
+        },
+        "camerascale": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "    camerascale = targetscale,",
+          "rule": "camerascale after the call, always unchanged on this leg.",
+          "used_by": [
+            "SourceRendererState.source_renderer_show_launch_state"
+          ]
+        },
+        "targetscale": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "    targetscale = Scl.scl(4),",
+          "rule": "targetscale after the call, always unchanged.",
+          "used_by": [
+            "SourceRendererState.source_renderer_show_launch_state"
+          ]
+        },
+        "hide_config_called": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        control.input.config.hideConfig();",
+          "rule": "True when config.hideConfig is invoked, always first.",
+          "used_by": [
+            "SourceRendererState.source_renderer_show_launch_state"
+          ]
+        },
+        "hide_plan_config_called": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        control.input.planConfig.hide();",
+          "rule": "True when planConfig.hide is invoked, after hideConfig returns.",
+          "used_by": [
+            "SourceRendererState.source_renderer_show_launch_state"
+          ]
+        },
+        "hide_inv_called": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        control.input.inv.hide();",
+          "rule": "True when inv.hide is invoked, after planConfig.hide returns.",
+          "used_by": [
+            "SourceRendererState.source_renderer_show_launch_state"
+          ]
+        },
+        "launch_duration_called": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        landTime = landCore.launchDuration();",
+          "rule": "True when the duration read is attempted, after all hides and both assignments.",
+          "used_by": [
+            "SourceRendererState.source_renderer_show_launch_state"
+          ]
+        },
+        "begin_launch_called": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        landCore.beginLaunch(true);",
+          "rule": "True when beginLaunch(true) is invoked, after landTime is assigned.",
+          "used_by": [
+            "SourceRendererState.source_renderer_show_launch_state"
+          ]
+        },
+        "thrown_error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        landTime = landCore.launchDuration();",
+          "rule": "NullPointerException for a null landCore, the stage throw token otherwise, else null.",
+          "used_by": [
+            "SourceRendererState.source_renderer_show_launch_state"
+          ]
+        },
+        "thrown_stage": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        landTime = landCore.launchDuration();",
+          "rule": "hide_config, hide_plan_config, hide_inv, launch_duration or begin_launch when the throw happens, else null.",
+          "used_by": [
+            "SourceRendererState.source_renderer_show_launch_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08RendererShowLaunchProof",
+      "rule": "Source-backed Renderer.showLaunch(LaunchAnimator) state."
     }
   },
   "version": 1

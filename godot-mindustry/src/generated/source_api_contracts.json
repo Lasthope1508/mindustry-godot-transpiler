@@ -166887,6 +166887,98 @@
       ],
       "runtime_proof": "/root/C08RendererShowLandingProof",
       "rule": "Source-backed Renderer.showLanding(LaunchAnimator) state."
+    },
+    "SourceRendererState.source_renderer_show_launch_state": {
+      "status": "active",
+      "source_slice": "N2915",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "source_method": "Renderer.showLaunch(LaunchAnimator)",
+      "params": [
+        {
+          "name": "land_core",
+          "type": "Variant",
+          "schema": "source_renderer_show_launch_state_input.land_core"
+        },
+        {
+          "name": "hide_config_throws",
+          "type": "bool",
+          "schema": "source_renderer_show_launch_state_input.hide_config_throws"
+        },
+        {
+          "name": "hide_plan_config_throws",
+          "type": "bool",
+          "schema": "source_renderer_show_launch_state_input.hide_plan_config_throws"
+        },
+        {
+          "name": "hide_inv_throws",
+          "type": "bool",
+          "schema": "source_renderer_show_launch_state_input.hide_inv_throws"
+        },
+        {
+          "name": "launch_duration",
+          "type": "float",
+          "schema": "source_renderer_show_launch_state_input.launch_duration"
+        },
+        {
+          "name": "launch_duration_throws",
+          "type": "bool",
+          "schema": "source_renderer_show_launch_state_input.launch_duration_throws"
+        },
+        {
+          "name": "begin_launch_throws",
+          "type": "bool",
+          "schema": "source_renderer_show_launch_state_input.begin_launch_throws"
+        },
+        {
+          "name": "previous_launch_animator",
+          "type": "Variant",
+          "schema": "source_renderer_show_launch_state_input.previous_launch_animator"
+        },
+        {
+          "name": "previous_launching",
+          "type": "bool",
+          "schema": "source_renderer_show_launch_state_input.previous_launching"
+        },
+        {
+          "name": "previous_land_time",
+          "type": "float",
+          "schema": "source_renderer_show_launch_state_input.previous_land_time"
+        },
+        {
+          "name": "previous_camerascale",
+          "type": "float",
+          "schema": "source_renderer_show_launch_state_input.previous_camerascale"
+        },
+        {
+          "name": "previous_targetscale",
+          "type": "float",
+          "schema": "source_renderer_show_launch_state_input.previous_targetscale"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "launch_animator",
+        "launching",
+        "land_time",
+        "camerascale",
+        "targetscale",
+        "hide_config_called",
+        "hide_plan_config_called",
+        "hide_inv_called",
+        "launch_duration_called",
+        "begin_launch_called",
+        "thrown_error",
+        "thrown_stage"
+      ],
+      "tests": [
+        "test_c08_renderer_show_launch_registration",
+        "test_all_c08_renderer_show_launch_input_evidence_is_exact",
+        "test_renderer_show_launch_state",
+        "test_reference_graph_and_actual_c08_renderer_show_launch"
+      ],
+      "runtime_proof": "/root/C08RendererShowLaunchProof",
+      "rule": "Source-backed Renderer.showLaunch(LaunchAnimator) state."
     }
   },
   "policy": {

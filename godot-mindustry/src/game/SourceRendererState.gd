@@ -375,3 +375,60 @@ static func source_renderer_show_landing_state(land_core: Variant, launch_durati
 		return result
 	result["camerascale"] = _renderer_f32(zoom_launch)
 	return result
+
+# Renderer.showLaunch(LaunchAnimator) (N2915,
+# Renderer.java:564-574): descriptor frame.
+# The three input hides are ops attempted in
+# order before any field assignment, so a hide
+# throw keeps every field at its old value and
+# later hides never run. Only then the animator
+# field and launching=true land, so a null
+# animator throws at the duration read with the
+# hides done and both fields overwritten while
+# landTime keeps its old value. beginLaunch
+# with true is the last call. camerascale is
+# never assigned on this leg, unlike the
+# landing leg before it, and targetscale is
+# never touched. After showLanding (555) in
+# Java order.
+static func source_renderer_show_launch_state(land_core: Variant, hide_config_throws: bool, hide_plan_config_throws: bool, hide_inv_throws: bool, launch_duration: float, launch_duration_throws: bool, begin_launch_throws: bool, previous_launch_animator: Variant, previous_launching: bool, previous_land_time: float, previous_camerascale: float, previous_targetscale: float) -> Dictionary:
+	var ops: Array = []
+	var result := {"ops": ops, "launch_animator": previous_launch_animator, "launching": previous_launching, "land_time": previous_land_time, "camerascale": previous_camerascale, "targetscale": previous_targetscale, "hide_config_called": false, "hide_plan_config_called": false, "hide_inv_called": false, "launch_duration_called": false, "begin_launch_called": false, "thrown_error": null, "thrown_stage": null}
+	result["hide_config_called"] = true
+	ops.append(["hide_config"])
+	if hide_config_throws:
+		result["thrown_error"] = "hide_config_throw"
+		result["thrown_stage"] = "hide_config"
+		return result
+	result["hide_plan_config_called"] = true
+	ops.append(["hide_plan_config"])
+	if hide_plan_config_throws:
+		result["thrown_error"] = "hide_plan_config_throw"
+		result["thrown_stage"] = "hide_plan_config"
+		return result
+	result["hide_inv_called"] = true
+	ops.append(["hide_inv"])
+	if hide_inv_throws:
+		result["thrown_error"] = "hide_inv_throw"
+		result["thrown_stage"] = "hide_inv"
+		return result
+	result["launch_animator"] = land_core
+	result["launching"] = true
+	result["launch_duration_called"] = true
+	ops.append(["launch_duration"])
+	if land_core == null:
+		result["thrown_error"] = "NullPointerException"
+		result["thrown_stage"] = "launch_duration"
+		return result
+	if launch_duration_throws:
+		result["thrown_error"] = "launch_duration_throw"
+		result["thrown_stage"] = "launch_duration"
+		return result
+	result["land_time"] = _renderer_f32(launch_duration)
+	result["begin_launch_called"] = true
+	ops.append(["begin_launch", true])
+	if begin_launch_throws:
+		result["thrown_error"] = "begin_launch_throw"
+		result["thrown_stage"] = "begin_launch"
+		return result
+	return result

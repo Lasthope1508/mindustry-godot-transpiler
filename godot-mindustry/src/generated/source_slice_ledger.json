@@ -169137,6 +169137,59 @@
         "Descriptor frame: landCore is a LaunchAnimator token, launchDuration/zoomLaunch callee-result values, beginLaunch an op descriptor, each with a throw flag. Owned generic lines not re-claimed: the blank line and the closing brace line; the shared assignment lines with showLaunch are claimed here first and that leg must defer them when it lands.",
         "FREE-check at HEAD c6fa33a3: java_method exact/prefix/bare 0-hit, all six characteristic body literals and the declaration 0-hit in exact_exprs, registry stem and GD symbol 0-hit, planned files absent, N2914 free in ledger/GOAL/registry, ledger 2377 / registry 24382 before slice. Canonical-only (core/ source, no /type/), mirror contracts untouched at 127."
       ]
+    },
+    "N2915": {
+      "status": "done",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_class": "mindustry.core.Renderer",
+      "java_method": "Renderer.showLaunch(LaunchAnimator)",
+      "godot_owner": "SourceRendererState.source_renderer_show_launch_state",
+      "exact_exprs": [
+        "    public void showLaunch(LaunchAnimator landCore){",
+        "        control.input.planConfig.hide();",
+        "        control.input.inv.hide();",
+        "        launching = true;",
+        "        landCore.beginLaunch(true);"
+      ],
+      "source_symbols": [
+        "source_renderer_show_launch_state_input.land_core",
+        "source_renderer_show_launch_state_input.hide_config_throws",
+        "source_renderer_show_launch_state_input.hide_plan_config_throws",
+        "source_renderer_show_launch_state_input.hide_inv_throws",
+        "source_renderer_show_launch_state_input.launch_duration",
+        "source_renderer_show_launch_state_input.launch_duration_throws",
+        "source_renderer_show_launch_state_input.begin_launch_throws",
+        "source_renderer_show_launch_state_input.previous_launch_animator",
+        "source_renderer_show_launch_state_input.previous_launching",
+        "source_renderer_show_launch_state_input.previous_land_time",
+        "source_renderer_show_launch_state_input.previous_camerascale",
+        "source_renderer_show_launch_state_input.previous_targetscale",
+        "source_renderer_show_launch_state_result.ops",
+        "source_renderer_show_launch_state_result.launch_animator",
+        "source_renderer_show_launch_state_result.launching",
+        "source_renderer_show_launch_state_result.land_time",
+        "source_renderer_show_launch_state_result.camerascale",
+        "source_renderer_show_launch_state_result.targetscale",
+        "source_renderer_show_launch_state_result.hide_config_called",
+        "source_renderer_show_launch_state_result.hide_plan_config_called",
+        "source_renderer_show_launch_state_result.hide_inv_called",
+        "source_renderer_show_launch_state_result.launch_duration_called",
+        "source_renderer_show_launch_state_result.begin_launch_called",
+        "source_renderer_show_launch_state_result.thrown_error",
+        "source_renderer_show_launch_state_result.thrown_stage"
+      ],
+      "tests": [
+        "test_c08_renderer_show_launch_registration",
+        "test_all_c08_renderer_show_launch_input_evidence_is_exact",
+        "test_renderer_show_launch_state",
+        "test_reference_graph_and_actual_c08_renderer_show_launch"
+      ],
+      "runtime_proof": "/root/C08RendererShowLaunchProof",
+      "deferred_exprs": [
+        "Renderer.showLaunch(LaunchAnimator) Windows Godot proof -- debt in GOAL.md section 5: the N2915 proof runs headless on Linux here and waits for a Windows Godot run.",
+        "Descriptor frame: three input hides are ops descriptors, landCore is a LaunchAnimator token, launchDuration a callee-result value, beginLaunch an op descriptor, each with a throw flag. Owned lines not re-claimed: control.input.config.hideConfig(); owned by N1919; this.launchAnimator = landCore; and landTime = landCore.launchDuration(); claimed by N2914 showLanding; the blank lines and the closing brace line are generic.",
+        "FREE-check at HEAD 6ae46b88: java_method exact/prefix/bare 0-hit, declaration and characteristic lines 0-hit in exact_exprs, registry stem and GD symbol 0-hit, planned files absent, N2915 free in ledger/GOAL/registry/git log, ledger 2378 / registry 24404 before slice. Canonical-only (core/ source, no /type/), mirror contracts untouched at 127."
+      ]
     }
   },
   "version": 1

@@ -383113,6 +383113,406 @@
         "test_reference_graph_and_actual_c08_renderer_show_landing"
       ],
       "runtime_proof": "/root/C08RendererShowLandingProof"
+    },
+    "source_renderer_show_launch_state_input.land_core": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_show_launch_state",
+      "godot_symbol": "source_renderer_show_launch_state_input.land_core",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.showLaunch(LaunchAnimator)",
+      "java_expr": "    public void showLaunch(LaunchAnimator landCore){",
+      "rule": "Animator token assigned to launchAnimator after the hides; null throws at the duration read after the assignment.",
+      "tests": [
+        "test_c08_renderer_show_launch_registration",
+        "test_all_c08_renderer_show_launch_input_evidence_is_exact",
+        "test_renderer_show_launch_state",
+        "test_reference_graph_and_actual_c08_renderer_show_launch"
+      ],
+      "runtime_proof": "/root/C08RendererShowLaunchProof"
+    },
+    "source_renderer_show_launch_state_input.hide_config_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_show_launch_state",
+      "godot_symbol": "source_renderer_show_launch_state_input.hide_config_throws",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.showLaunch(LaunchAnimator)",
+      "java_expr": "        control.input.config.hideConfig();",
+      "rule": "Whether config.hideConfig throws first; no later hide runs and every field keeps its old value.",
+      "tests": [
+        "test_c08_renderer_show_launch_registration",
+        "test_all_c08_renderer_show_launch_input_evidence_is_exact",
+        "test_renderer_show_launch_state",
+        "test_reference_graph_and_actual_c08_renderer_show_launch"
+      ],
+      "runtime_proof": "/root/C08RendererShowLaunchProof"
+    },
+    "source_renderer_show_launch_state_input.hide_plan_config_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_show_launch_state",
+      "godot_symbol": "source_renderer_show_launch_state_input.hide_plan_config_throws",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.showLaunch(LaunchAnimator)",
+      "java_expr": "        control.input.planConfig.hide();",
+      "rule": "Whether planConfig.hide throws second; inv.hide never runs and every field keeps its old value.",
+      "tests": [
+        "test_c08_renderer_show_launch_registration",
+        "test_all_c08_renderer_show_launch_input_evidence_is_exact",
+        "test_renderer_show_launch_state",
+        "test_reference_graph_and_actual_c08_renderer_show_launch"
+      ],
+      "runtime_proof": "/root/C08RendererShowLaunchProof"
+    },
+    "source_renderer_show_launch_state_input.hide_inv_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_show_launch_state",
+      "godot_symbol": "source_renderer_show_launch_state_input.hide_inv_throws",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.showLaunch(LaunchAnimator)",
+      "java_expr": "        control.input.inv.hide();",
+      "rule": "Whether inv.hide throws third; no field is assigned yet.",
+      "tests": [
+        "test_c08_renderer_show_launch_registration",
+        "test_all_c08_renderer_show_launch_input_evidence_is_exact",
+        "test_renderer_show_launch_state",
+        "test_reference_graph_and_actual_c08_renderer_show_launch"
+      ],
+      "runtime_proof": "/root/C08RendererShowLaunchProof"
+    },
+    "source_renderer_show_launch_state_input.launch_duration": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_show_launch_state",
+      "godot_symbol": "source_renderer_show_launch_state_input.launch_duration",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.showLaunch(LaunchAnimator)",
+      "java_expr": "        landTime = landCore.launchDuration();",
+      "rule": "landCore.launchDuration() callee result, read only for a non-null animator after the hides.",
+      "tests": [
+        "test_c08_renderer_show_launch_registration",
+        "test_all_c08_renderer_show_launch_input_evidence_is_exact",
+        "test_renderer_show_launch_state",
+        "test_reference_graph_and_actual_c08_renderer_show_launch"
+      ],
+      "runtime_proof": "/root/C08RendererShowLaunchProof"
+    },
+    "source_renderer_show_launch_state_input.launch_duration_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_show_launch_state",
+      "godot_symbol": "source_renderer_show_launch_state_input.launch_duration_throws",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.showLaunch(LaunchAnimator)",
+      "java_expr": "        landTime = landCore.launchDuration();",
+      "rule": "Whether launchDuration throws; the old landTime is kept.",
+      "tests": [
+        "test_c08_renderer_show_launch_registration",
+        "test_all_c08_renderer_show_launch_input_evidence_is_exact",
+        "test_renderer_show_launch_state",
+        "test_reference_graph_and_actual_c08_renderer_show_launch"
+      ],
+      "runtime_proof": "/root/C08RendererShowLaunchProof"
+    },
+    "source_renderer_show_launch_state_input.begin_launch_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_show_launch_state",
+      "godot_symbol": "source_renderer_show_launch_state_input.begin_launch_throws",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.showLaunch(LaunchAnimator)",
+      "java_expr": "        landCore.beginLaunch(true);",
+      "rule": "Whether beginLaunch(true), the last call, throws after landTime is assigned.",
+      "tests": [
+        "test_c08_renderer_show_launch_registration",
+        "test_all_c08_renderer_show_launch_input_evidence_is_exact",
+        "test_renderer_show_launch_state",
+        "test_reference_graph_and_actual_c08_renderer_show_launch"
+      ],
+      "runtime_proof": "/root/C08RendererShowLaunchProof"
+    },
+    "source_renderer_show_launch_state_input.previous_launch_animator": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_show_launch_state",
+      "godot_symbol": "source_renderer_show_launch_state_input.previous_launch_animator",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.showLaunch(LaunchAnimator)",
+      "java_expr": "    private @Nullable LaunchAnimator launchAnimator;",
+      "rule": "launchAnimator before the call, kept on a hide throw, overwritten after the hides.",
+      "tests": [
+        "test_c08_renderer_show_launch_registration",
+        "test_all_c08_renderer_show_launch_input_evidence_is_exact",
+        "test_renderer_show_launch_state",
+        "test_reference_graph_and_actual_c08_renderer_show_launch"
+      ],
+      "runtime_proof": "/root/C08RendererShowLaunchProof"
+    },
+    "source_renderer_show_launch_state_input.previous_launching": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_show_launch_state",
+      "godot_symbol": "source_renderer_show_launch_state_input.previous_launching",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.showLaunch(LaunchAnimator)",
+      "java_expr": "    private boolean launching;",
+      "rule": "launching before the call, kept on a hide throw, overwritten with true after the hides.",
+      "tests": [
+        "test_c08_renderer_show_launch_registration",
+        "test_all_c08_renderer_show_launch_input_evidence_is_exact",
+        "test_renderer_show_launch_state",
+        "test_reference_graph_and_actual_c08_renderer_show_launch"
+      ],
+      "runtime_proof": "/root/C08RendererShowLaunchProof"
+    },
+    "source_renderer_show_launch_state_input.previous_land_time": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_show_launch_state",
+      "godot_symbol": "source_renderer_show_launch_state_input.previous_land_time",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.showLaunch(LaunchAnimator)",
+      "java_expr": "    landTime,",
+      "rule": "landTime before the call, kept until the duration read returns.",
+      "tests": [
+        "test_c08_renderer_show_launch_registration",
+        "test_all_c08_renderer_show_launch_input_evidence_is_exact",
+        "test_renderer_show_launch_state",
+        "test_reference_graph_and_actual_c08_renderer_show_launch"
+      ],
+      "runtime_proof": "/root/C08RendererShowLaunchProof"
+    },
+    "source_renderer_show_launch_state_input.previous_camerascale": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_show_launch_state",
+      "godot_symbol": "source_renderer_show_launch_state_input.previous_camerascale",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.showLaunch(LaunchAnimator)",
+      "java_expr": "    camerascale = targetscale,",
+      "rule": "camerascale before the call, never assigned on this leg.",
+      "tests": [
+        "test_c08_renderer_show_launch_registration",
+        "test_all_c08_renderer_show_launch_input_evidence_is_exact",
+        "test_renderer_show_launch_state",
+        "test_reference_graph_and_actual_c08_renderer_show_launch"
+      ],
+      "runtime_proof": "/root/C08RendererShowLaunchProof"
+    },
+    "source_renderer_show_launch_state_input.previous_targetscale": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_show_launch_state",
+      "godot_symbol": "source_renderer_show_launch_state_input.previous_targetscale",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.showLaunch(LaunchAnimator)",
+      "java_expr": "    targetscale = Scl.scl(4),",
+      "rule": "targetscale before the call, never touched by this leg.",
+      "tests": [
+        "test_c08_renderer_show_launch_registration",
+        "test_all_c08_renderer_show_launch_input_evidence_is_exact",
+        "test_renderer_show_launch_state",
+        "test_reference_graph_and_actual_c08_renderer_show_launch"
+      ],
+      "runtime_proof": "/root/C08RendererShowLaunchProof"
+    },
+    "source_renderer_show_launch_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_show_launch_state",
+      "godot_symbol": "source_renderer_show_launch_state_result.ops",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.showLaunch(LaunchAnimator)",
+      "java_expr": "        control.input.planConfig.hide();",
+      "rule": "Ordered descriptor ops attempted: hide_config, hide_plan_config, hide_inv, launch_duration, begin_launch with true, stopping at the throwing stage.",
+      "tests": [
+        "test_c08_renderer_show_launch_registration",
+        "test_all_c08_renderer_show_launch_input_evidence_is_exact",
+        "test_renderer_show_launch_state",
+        "test_reference_graph_and_actual_c08_renderer_show_launch"
+      ],
+      "runtime_proof": "/root/C08RendererShowLaunchProof"
+    },
+    "source_renderer_show_launch_state_result.launch_animator": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_show_launch_state",
+      "godot_symbol": "source_renderer_show_launch_state_result.launch_animator",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.showLaunch(LaunchAnimator)",
+      "java_expr": "        this.launchAnimator = landCore;",
+      "rule": "launchAnimator after the call: the old value on a hide throw, else the passed landCore, null included.",
+      "tests": [
+        "test_c08_renderer_show_launch_registration",
+        "test_all_c08_renderer_show_launch_input_evidence_is_exact",
+        "test_renderer_show_launch_state",
+        "test_reference_graph_and_actual_c08_renderer_show_launch"
+      ],
+      "runtime_proof": "/root/C08RendererShowLaunchProof"
+    },
+    "source_renderer_show_launch_state_result.launching": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_show_launch_state",
+      "godot_symbol": "source_renderer_show_launch_state_result.launching",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.showLaunch(LaunchAnimator)",
+      "java_expr": "        launching = true;",
+      "rule": "launching after the call: the old value on a hide throw, else true, even on the null throw.",
+      "tests": [
+        "test_c08_renderer_show_launch_registration",
+        "test_all_c08_renderer_show_launch_input_evidence_is_exact",
+        "test_renderer_show_launch_state",
+        "test_reference_graph_and_actual_c08_renderer_show_launch"
+      ],
+      "runtime_proof": "/root/C08RendererShowLaunchProof"
+    },
+    "source_renderer_show_launch_state_result.land_time": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_show_launch_state",
+      "godot_symbol": "source_renderer_show_launch_state_result.land_time",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.showLaunch(LaunchAnimator)",
+      "java_expr": "        landTime = landCore.launchDuration();",
+      "rule": "landTime after the call: float32 duration on success, the old value on any earlier throw.",
+      "tests": [
+        "test_c08_renderer_show_launch_registration",
+        "test_all_c08_renderer_show_launch_input_evidence_is_exact",
+        "test_renderer_show_launch_state",
+        "test_reference_graph_and_actual_c08_renderer_show_launch"
+      ],
+      "runtime_proof": "/root/C08RendererShowLaunchProof"
+    },
+    "source_renderer_show_launch_state_result.camerascale": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_show_launch_state",
+      "godot_symbol": "source_renderer_show_launch_state_result.camerascale",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.showLaunch(LaunchAnimator)",
+      "java_expr": "    camerascale = targetscale,",
+      "rule": "camerascale after the call, always unchanged on this leg.",
+      "tests": [
+        "test_c08_renderer_show_launch_registration",
+        "test_all_c08_renderer_show_launch_input_evidence_is_exact",
+        "test_renderer_show_launch_state",
+        "test_reference_graph_and_actual_c08_renderer_show_launch"
+      ],
+      "runtime_proof": "/root/C08RendererShowLaunchProof"
+    },
+    "source_renderer_show_launch_state_result.targetscale": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_show_launch_state",
+      "godot_symbol": "source_renderer_show_launch_state_result.targetscale",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.showLaunch(LaunchAnimator)",
+      "java_expr": "    targetscale = Scl.scl(4),",
+      "rule": "targetscale after the call, always unchanged.",
+      "tests": [
+        "test_c08_renderer_show_launch_registration",
+        "test_all_c08_renderer_show_launch_input_evidence_is_exact",
+        "test_renderer_show_launch_state",
+        "test_reference_graph_and_actual_c08_renderer_show_launch"
+      ],
+      "runtime_proof": "/root/C08RendererShowLaunchProof"
+    },
+    "source_renderer_show_launch_state_result.hide_config_called": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_show_launch_state",
+      "godot_symbol": "source_renderer_show_launch_state_result.hide_config_called",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.showLaunch(LaunchAnimator)",
+      "java_expr": "        control.input.config.hideConfig();",
+      "rule": "True when config.hideConfig is invoked, always first.",
+      "tests": [
+        "test_c08_renderer_show_launch_registration",
+        "test_all_c08_renderer_show_launch_input_evidence_is_exact",
+        "test_renderer_show_launch_state",
+        "test_reference_graph_and_actual_c08_renderer_show_launch"
+      ],
+      "runtime_proof": "/root/C08RendererShowLaunchProof"
+    },
+    "source_renderer_show_launch_state_result.hide_plan_config_called": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_show_launch_state",
+      "godot_symbol": "source_renderer_show_launch_state_result.hide_plan_config_called",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.showLaunch(LaunchAnimator)",
+      "java_expr": "        control.input.planConfig.hide();",
+      "rule": "True when planConfig.hide is invoked, after hideConfig returns.",
+      "tests": [
+        "test_c08_renderer_show_launch_registration",
+        "test_all_c08_renderer_show_launch_input_evidence_is_exact",
+        "test_renderer_show_launch_state",
+        "test_reference_graph_and_actual_c08_renderer_show_launch"
+      ],
+      "runtime_proof": "/root/C08RendererShowLaunchProof"
+    },
+    "source_renderer_show_launch_state_result.hide_inv_called": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_show_launch_state",
+      "godot_symbol": "source_renderer_show_launch_state_result.hide_inv_called",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.showLaunch(LaunchAnimator)",
+      "java_expr": "        control.input.inv.hide();",
+      "rule": "True when inv.hide is invoked, after planConfig.hide returns.",
+      "tests": [
+        "test_c08_renderer_show_launch_registration",
+        "test_all_c08_renderer_show_launch_input_evidence_is_exact",
+        "test_renderer_show_launch_state",
+        "test_reference_graph_and_actual_c08_renderer_show_launch"
+      ],
+      "runtime_proof": "/root/C08RendererShowLaunchProof"
+    },
+    "source_renderer_show_launch_state_result.launch_duration_called": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_show_launch_state",
+      "godot_symbol": "source_renderer_show_launch_state_result.launch_duration_called",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.showLaunch(LaunchAnimator)",
+      "java_expr": "        landTime = landCore.launchDuration();",
+      "rule": "True when the duration read is attempted, after all hides and both assignments.",
+      "tests": [
+        "test_c08_renderer_show_launch_registration",
+        "test_all_c08_renderer_show_launch_input_evidence_is_exact",
+        "test_renderer_show_launch_state",
+        "test_reference_graph_and_actual_c08_renderer_show_launch"
+      ],
+      "runtime_proof": "/root/C08RendererShowLaunchProof"
+    },
+    "source_renderer_show_launch_state_result.begin_launch_called": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_show_launch_state",
+      "godot_symbol": "source_renderer_show_launch_state_result.begin_launch_called",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.showLaunch(LaunchAnimator)",
+      "java_expr": "        landCore.beginLaunch(true);",
+      "rule": "True when beginLaunch(true) is invoked, after landTime is assigned.",
+      "tests": [
+        "test_c08_renderer_show_launch_registration",
+        "test_all_c08_renderer_show_launch_input_evidence_is_exact",
+        "test_renderer_show_launch_state",
+        "test_reference_graph_and_actual_c08_renderer_show_launch"
+      ],
+      "runtime_proof": "/root/C08RendererShowLaunchProof"
+    },
+    "source_renderer_show_launch_state_result.thrown_error": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_show_launch_state",
+      "godot_symbol": "source_renderer_show_launch_state_result.thrown_error",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.showLaunch(LaunchAnimator)",
+      "java_expr": "        landTime = landCore.launchDuration();",
+      "rule": "NullPointerException for a null landCore, the stage throw token otherwise, else null.",
+      "tests": [
+        "test_c08_renderer_show_launch_registration",
+        "test_all_c08_renderer_show_launch_input_evidence_is_exact",
+        "test_renderer_show_launch_state",
+        "test_reference_graph_and_actual_c08_renderer_show_launch"
+      ],
+      "runtime_proof": "/root/C08RendererShowLaunchProof"
+    },
+    "source_renderer_show_launch_state_result.thrown_stage": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_show_launch_state",
+      "godot_symbol": "source_renderer_show_launch_state_result.thrown_stage",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.showLaunch(LaunchAnimator)",
+      "java_expr": "        landTime = landCore.launchDuration();",
+      "rule": "hide_config, hide_plan_config, hide_inv, launch_duration or begin_launch when the throw happens, else null.",
+      "tests": [
+        "test_c08_renderer_show_launch_registration",
+        "test_all_c08_renderer_show_launch_input_evidence_is_exact",
+        "test_renderer_show_launch_state",
+        "test_reference_graph_and_actual_c08_renderer_show_launch"
+      ],
+      "runtime_proof": "/root/C08RendererShowLaunchProof"
     }
   },
   "version": 1
