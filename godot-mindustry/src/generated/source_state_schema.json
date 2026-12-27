@@ -418333,6 +418333,806 @@
       },
       "runtime_proof": "/root/C08WeaponBulletRotationProof",
       "rule": "Source-backed Weapon.bulletRotation(Unit,WeaponMount,float,float) state."
+    },
+    "source_weapon_add_stats_state_input": {
+      "status": "active",
+      "owner": "SourceWeaponsCoreState.source_weapon_add_stats_state",
+      "source_slice": "N2917",
+      "keys": {
+        "unit_type": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weapon.java",
+          "java_expr": "    public void addStats(UnitType u, Table t){",
+          "rule": "UnitType argument token or null; packed into the ammo map verbatim.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_weapon_add_stats_state"
+          ]
+        },
+        "table_null": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weapon.java",
+          "java_expr": "    public void addStats(UnitType u, Table t){",
+          "rule": "True for a null table, which throws at the first row call.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_weapon_add_stats_state"
+          ]
+        },
+        "inaccuracy": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weapon.java",
+          "java_expr": "        if(inaccuracy > 0){",
+          "rule": "Weapon inaccuracy field; the block runs only when strictly positive.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_weapon_add_stats_state"
+          ]
+        },
+        "stat_inaccuracy_localized": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weapon.java",
+          "java_expr": "            t.add(\"[lightgray]\" + Stat.inaccuracy.localized() + \": [white]\" + (int)inaccuracy + \" \" + StatUnit.degrees.localized());",
+          "rule": "Stat.inaccuracy localized callee result, null stringifies in the concat.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_weapon_add_stats_state"
+          ]
+        },
+        "stat_degrees_localized": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weapon.java",
+          "java_expr": "            t.add(\"[lightgray]\" + Stat.inaccuracy.localized() + \": [white]\" + (int)inaccuracy + \" \" + StatUnit.degrees.localized());",
+          "rule": "StatUnit.degrees localized callee result.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_weapon_add_stats_state"
+          ]
+        },
+        "always_continuous": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weapon.java",
+          "java_expr": "        if(!alwaysContinuous && reload > 0 && !bullet.killShooter){",
+          "rule": "Always-continuous flag; true short-circuits the reload guard before bullet is read.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_weapon_add_stats_state"
+          ]
+        },
+        "reload": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weapon.java",
+          "java_expr": "        if(!alwaysContinuous && reload > 0 && !bullet.killShooter){",
+          "rule": "Weapon reload field; the block runs only when strictly positive.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_weapon_add_stats_state"
+          ]
+        },
+        "bullet": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weapon.java",
+          "java_expr": "        if(!alwaysContinuous && reload > 0 && !bullet.killShooter){",
+          "rule": "Bullet token or null; null throws at killShooter when the guard reaches it, and packs into the ammo map.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_weapon_add_stats_state"
+          ]
+        },
+        "bullet_kill_shooter": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weapon.java",
+          "java_expr": "        if(!alwaysContinuous && reload > 0 && !bullet.killShooter){",
+          "rule": "bullet.killShooter flag read only after the first two guard legs pass.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_weapon_add_stats_state"
+          ]
+        },
+        "stat_reload_localized": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weapon.java",
+          "java_expr": "            t.add(\"[lightgray]\" + Stat.reload.localized() + \": \" + (mirror ? \"2x \" : \"\") + \"[white]\" + Strings.autoFixed(60f / reload * shoot.shots, 2) + \" \" + StatUnit.perSecond.localized());",
+          "rule": "Stat.reload localized callee result.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_weapon_add_stats_state"
+          ]
+        },
+        "mirror": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weapon.java",
+          "java_expr": "            t.add(\"[lightgray]\" + Stat.reload.localized() + \": \" + (mirror ? \"2x \" : \"\") + \"[white]\" + Strings.autoFixed(60f / reload * shoot.shots, 2) + \" \" + StatUnit.perSecond.localized());",
+          "rule": "Mirror flag; true prefixes the rate with 2x.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_weapon_add_stats_state"
+          ]
+        },
+        "shoot": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weapon.java",
+          "java_expr": "            t.add(\"[lightgray]\" + Stat.reload.localized() + \": \" + (mirror ? \"2x \" : \"\") + \"[white]\" + Strings.autoFixed(60f / reload * shoot.shots, 2) + \" \" + StatUnit.perSecond.localized());",
+          "rule": "Shoot pattern token or null; null throws at shoot.shots after the row.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_weapon_add_stats_state"
+          ]
+        },
+        "shoot_shots": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weapon.java",
+          "java_expr": "            t.add(\"[lightgray]\" + Stat.reload.localized() + \": \" + (mirror ? \"2x \" : \"\") + \"[white]\" + Strings.autoFixed(60f / reload * shoot.shots, 2) + \" \" + StatUnit.perSecond.localized());",
+          "rule": "Shoot pattern shot count in the rate formula.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_weapon_add_stats_state"
+          ]
+        },
+        "stat_per_second_localized": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weapon.java",
+          "java_expr": "            t.add(\"[lightgray]\" + Stat.reload.localized() + \": \" + (mirror ? \"2x \" : \"\") + \"[white]\" + Strings.autoFixed(60f / reload * shoot.shots, 2) + \" \" + StatUnit.perSecond.localized());",
+          "rule": "StatUnit.perSecond localized callee result.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_weapon_add_stats_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WeaponAddStatsProof",
+      "rule": "Source-backed Weapon.addStats(UnitType,Table) state."
+    },
+    "source_weapon_add_stats_state_result": {
+      "status": "active",
+      "owner": "SourceWeaponsCoreState.source_weapon_add_stats_state",
+      "source_slice": "N2917",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weapon.java",
+          "java_expr": "        StatValues.ammo(ObjectMap.of(u, bullet)).display(t);",
+          "rule": "Ordered descriptor ops: row/add per block, then the ammo display with unit, bullet and table-null flag.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_weapon_add_stats_state"
+          ]
+        },
+        "inaccuracy_block": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weapon.java",
+          "java_expr": "        if(inaccuracy > 0){",
+          "rule": "True when inaccuracy is strictly positive.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_weapon_add_stats_state"
+          ]
+        },
+        "inaccuracy_int": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weapon.java",
+          "java_expr": "            t.add(\"[lightgray]\" + Stat.inaccuracy.localized() + \": [white]\" + (int)inaccuracy + \" \" + StatUnit.degrees.localized());",
+          "rule": "The truncating int cast of inaccuracy, null when the block is skipped or throws at the row.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_weapon_add_stats_state"
+          ]
+        },
+        "reload_block": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weapon.java",
+          "java_expr": "        if(!alwaysContinuous && reload > 0 && !bullet.killShooter){",
+          "rule": "True when the reload block runs, false when the guard skips, null when the guard itself throws.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_weapon_add_stats_state"
+          ]
+        },
+        "auto_fixed": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weapon.java",
+          "java_expr": "            t.add(\"[lightgray]\" + Stat.reload.localized() + \": \" + (mirror ? \"2x \" : \"\") + \"[white]\" + Strings.autoFixed(60f / reload * shoot.shots, 2) + \" \" + StatUnit.perSecond.localized());",
+          "rule": "Arc autoFixed(rate, 2) truncation text, null when the block does not produce it.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_weapon_add_stats_state"
+          ]
+        },
+        "ammo_displayed": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weapon.java",
+          "java_expr": "        StatValues.ammo(ObjectMap.of(u, bullet)).display(t);",
+          "rule": "True when the ammo display op runs; it always runs unless an earlier leg throws.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_weapon_add_stats_state"
+          ]
+        },
+        "thrown_error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weapon.java",
+          "java_expr": "    public void addStats(UnitType u, Table t){",
+          "rule": "NullPointerException for a null table row, null bullet guard read or null shoot, else null.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_weapon_add_stats_state"
+          ]
+        },
+        "thrown_stage": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weapon.java",
+          "java_expr": "    public void addStats(UnitType u, Table t){",
+          "rule": "table_row, bullet_kill_shooter or shoot_shots, else null.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_weapon_add_stats_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WeaponAddStatsProof",
+      "rule": "Source-backed Weapon.addStats(UnitType,Table) state."
+    },
+    "source_weapon_flip_state_input": {
+      "status": "active",
+      "owner": "SourceWeaponsCoreState.source_weapon_flip_state",
+      "source_slice": "N2917",
+      "keys": {
+        "x": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weapon.java",
+          "java_expr": "        x *= -1;",
+          "rule": "Weapon x field, negated in float32.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_weapon_flip_state"
+          ]
+        },
+        "shoot_x": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weapon.java",
+          "java_expr": "        shootX *= -1;",
+          "rule": "Weapon shootX field, negated in float32.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_weapon_flip_state"
+          ]
+        },
+        "base_rotation": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weapon.java",
+          "java_expr": "        baseRotation *= -1f;",
+          "rule": "Weapon baseRotation field, negated in float32 with signed zero kept.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_weapon_flip_state"
+          ]
+        },
+        "flip_sprite": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weapon.java",
+          "java_expr": "        flipSprite = !flipSprite;",
+          "rule": "Weapon flipSprite field, toggled.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_weapon_flip_state"
+          ]
+        },
+        "shoot": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weapon.java",
+          "java_expr": "        shoot = shoot.copy();",
+          "rule": "Shoot pattern token or null; null throws at shoot.copy after the four assignments.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_weapon_flip_state"
+          ]
+        },
+        "shoot_copy_result": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weapon.java",
+          "java_expr": "        shoot = shoot.copy();",
+          "rule": "shoot.copy callee result assigned before the flip.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_weapon_flip_state"
+          ]
+        },
+        "shoot_copy_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weapon.java",
+          "java_expr": "        shoot = shoot.copy();",
+          "rule": "True when shoot.copy throws, keeping the original pattern assigned.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_weapon_flip_state"
+          ]
+        },
+        "shoot_flip_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weapon.java",
+          "java_expr": "        shoot.flip();",
+          "rule": "True when the copy flip throws, keeping the copy assigned.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_weapon_flip_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WeaponFlipProof",
+      "rule": "Source-backed Weapon.flip() state."
+    },
+    "source_weapon_flip_state_result": {
+      "status": "active",
+      "owner": "SourceWeaponsCoreState.source_weapon_flip_state",
+      "source_slice": "N2917",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weapon.java",
+          "java_expr": "        shoot = shoot.copy();",
+          "rule": "Ordered descriptor ops: shoot_copy on the original, then shoot_flip on the copy.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_weapon_flip_state"
+          ]
+        },
+        "x": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weapon.java",
+          "java_expr": "        x *= -1;",
+          "rule": "Negated x in float32.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_weapon_flip_state"
+          ]
+        },
+        "shoot_x": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weapon.java",
+          "java_expr": "        shootX *= -1;",
+          "rule": "Negated shootX in float32.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_weapon_flip_state"
+          ]
+        },
+        "base_rotation": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weapon.java",
+          "java_expr": "        baseRotation *= -1f;",
+          "rule": "Negated baseRotation in float32, negative zero from positive zero.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_weapon_flip_state"
+          ]
+        },
+        "flip_sprite": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weapon.java",
+          "java_expr": "        flipSprite = !flipSprite;",
+          "rule": "Toggled flipSprite.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_weapon_flip_state"
+          ]
+        },
+        "shoot": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weapon.java",
+          "java_expr": "        shoot = shoot.copy();",
+          "rule": "The copy after assignment, the original when copy throws, null when shoot was null.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_weapon_flip_state"
+          ]
+        },
+        "original_shoot_flipped": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weapon.java",
+          "java_expr": "        shoot.flip();",
+          "rule": "True only if the copy result is the original pattern itself.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_weapon_flip_state"
+          ]
+        },
+        "thrown_error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weapon.java",
+          "java_expr": "    public void flip(){",
+          "rule": "NullPointerException for a null shoot, RuntimeException for a callee throw, else null.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_weapon_flip_state"
+          ]
+        },
+        "thrown_stage": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weapon.java",
+          "java_expr": "    public void flip(){",
+          "rule": "shoot_copy or shoot_flip, else null.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_weapon_flip_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WeaponFlipProof",
+      "rule": "Source-backed Weapon.flip() state."
+    },
+    "source_weapon_copy_state_input": {
+      "status": "active",
+      "owner": "SourceWeaponsCoreState.source_weapon_copy_state",
+      "source_slice": "N2917",
+      "keys": {
+        "weapon": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weapon.java",
+          "java_expr": "    public Weapon copy(){",
+          "rule": "The weapon token being cloned.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_weapon_copy_state"
+          ]
+        },
+        "clone_result": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weapon.java",
+          "java_expr": "            return (Weapon)clone();",
+          "rule": "clone callee result returned verbatim, null included.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_weapon_copy_state"
+          ]
+        },
+        "clone_throws_clone_not_supported": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weapon.java",
+          "java_expr": "        }catch(CloneNotSupportedException suck){",
+          "rule": "True when clone throws CloneNotSupportedException, the only wrapped leg.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_weapon_copy_state"
+          ]
+        },
+        "clone_throws_other": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weapon.java",
+          "java_expr": "            return (Weapon)clone();",
+          "rule": "Another clone throw name, propagated verbatim, or null.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_weapon_copy_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WeaponCopyProof",
+      "rule": "Source-backed Weapon.copy() state."
+    },
+    "source_weapon_copy_state_result": {
+      "status": "active",
+      "owner": "SourceWeaponsCoreState.source_weapon_copy_state",
+      "source_slice": "N2917",
+      "keys": {
+        "result": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weapon.java",
+          "java_expr": "            return (Weapon)clone();",
+          "rule": "The clone result verbatim, null on any throw.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_weapon_copy_state"
+          ]
+        },
+        "shallow_shared_fields": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weapon.java",
+          "java_expr": "            return (Weapon)clone();",
+          "rule": "Object fields shared with the original by the shallow clone.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_weapon_copy_state"
+          ]
+        },
+        "thrown_error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weapon.java",
+          "java_expr": "            throw new RuntimeException(\"very good language design\", suck);",
+          "rule": "RuntimeException on the wrap, the other throw verbatim, else null.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_weapon_copy_state"
+          ]
+        },
+        "thrown_message": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weapon.java",
+          "java_expr": "            throw new RuntimeException(\"very good language design\", suck);",
+          "rule": "The wrap message, else null.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_weapon_copy_state"
+          ]
+        },
+        "thrown_cause": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weapon.java",
+          "java_expr": "            throw new RuntimeException(\"very good language design\", suck);",
+          "rule": "CloneNotSupportedException kept as cause on the wrap, else null.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_weapon_copy_state"
+          ]
+        },
+        "thrown_stage": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weapon.java",
+          "java_expr": "    public Weapon copy(){",
+          "rule": "clone on any throw, else null.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_weapon_copy_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WeaponCopyProof",
+      "rule": "Source-backed Weapon.copy() state."
+    },
+    "source_weapon_load_state_input": {
+      "status": "active",
+      "owner": "SourceWeaponsCoreState.source_weapon_load_state",
+      "source_slice": "N2917",
+      "keys": {
+        "name": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weapon.java",
+          "java_expr": "        region = Core.atlas.find(name);",
+          "rule": "Weapon name or null; stringified for atlas finds, forwarded raw to parts.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_weapon_load_state"
+          ]
+        },
+        "atlas_find_results": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weapon.java",
+          "java_expr": "        region = Core.atlas.find(name);",
+          "rule": "The four atlas find callee results in region, heat, cell, outline order.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_weapon_load_state"
+          ]
+        },
+        "atlas_find_throw_index": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weapon.java",
+          "java_expr": "        region = Core.atlas.find(name);",
+          "rule": "Index of the find that throws, or -1; earlier regions stay assigned.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_weapon_load_state"
+          ]
+        },
+        "current_region": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weapon.java",
+          "java_expr": "        region = Core.atlas.find(name);",
+          "rule": "Region value kept when its find throws or never runs.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_weapon_load_state"
+          ]
+        },
+        "current_heat_region": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weapon.java",
+          "java_expr": "        heatRegion = Core.atlas.find(name + \"-heat\");",
+          "rule": "Heat region value kept when its find throws or never runs.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_weapon_load_state"
+          ]
+        },
+        "current_cell_region": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weapon.java",
+          "java_expr": "        cellRegion = Core.atlas.find(name + \"-cell\");",
+          "rule": "Cell region value kept when its find throws or never runs.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_weapon_load_state"
+          ]
+        },
+        "current_outline_region": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weapon.java",
+          "java_expr": "        outlineRegion = Core.atlas.find(name + \"-outline\");",
+          "rule": "Outline region value kept when its find throws.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_weapon_load_state"
+          ]
+        },
+        "parts": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weapon.java",
+          "java_expr": "        for(var part : parts){",
+          "rule": "Draw part tokens in order, null entries throw at the shading assignment.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_weapon_load_state"
+          ]
+        },
+        "part_load_throw_index": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weapon.java",
+          "java_expr": "            part.load(name);",
+          "rule": "Index of the part whose load throws, or -1; its shading is already cleared.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_weapon_load_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WeaponLoadProof",
+      "rule": "Source-backed Weapon.load() state."
+    },
+    "source_weapon_load_state_result": {
+      "status": "active",
+      "owner": "SourceWeaponsCoreState.source_weapon_load_state",
+      "source_slice": "N2917",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weapon.java",
+          "java_expr": "            part.load(name);",
+          "rule": "Ordered descriptor ops: four atlas finds, then one part_load per part reached.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_weapon_load_state"
+          ]
+        },
+        "region": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weapon.java",
+          "java_expr": "        region = Core.atlas.find(name);",
+          "rule": "Region after the first find, or the kept value on throw.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_weapon_load_state"
+          ]
+        },
+        "heat_region": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weapon.java",
+          "java_expr": "        heatRegion = Core.atlas.find(name + \"-heat\");",
+          "rule": "Heat region after the second find, or the kept value.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_weapon_load_state"
+          ]
+        },
+        "cell_region": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weapon.java",
+          "java_expr": "        cellRegion = Core.atlas.find(name + \"-cell\");",
+          "rule": "Cell region after the third find, or the kept value.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_weapon_load_state"
+          ]
+        },
+        "outline_region": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weapon.java",
+          "java_expr": "        outlineRegion = Core.atlas.find(name + \"-outline\");",
+          "rule": "Outline region after the fourth find, or the kept value.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_weapon_load_state"
+          ]
+        },
+        "parts_state": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weapon.java",
+          "java_expr": "            part.turretShading = false;",
+          "rule": "Per-part shading and status: untouched, shading_cleared or loaded.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_weapon_load_state"
+          ]
+        },
+        "thrown_error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weapon.java",
+          "java_expr": "    public void load(){",
+          "rule": "NullPointerException for a null part, RuntimeException for a callee throw, else null.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_weapon_load_state"
+          ]
+        },
+        "thrown_stage": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weapon.java",
+          "java_expr": "    public void load(){",
+          "rule": "atlas_find, part_turret_shading or part_load, else null.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_weapon_load_state"
+          ]
+        },
+        "thrown_index": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weapon.java",
+          "java_expr": "    public void load(){",
+          "rule": "Index of the throwing find or part, else null.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_weapon_load_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WeaponLoadProof",
+      "rule": "Source-backed Weapon.load() state."
+    },
+    "source_weapon_to_string_state_input": {
+      "status": "active",
+      "owner": "SourceWeaponsCoreState.source_weapon_to_string_state",
+      "source_slice": "N2917",
+      "keys": {
+        "name": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weapon.java",
+          "java_expr": "        return name == null || name.isEmpty() ? \"Weapon\" : \"Weapon: \" + name;",
+          "rule": "Weapon name or null.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_weapon_to_string_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WeaponToStringProof",
+      "rule": "Source-backed Weapon.toString() state."
+    },
+    "source_weapon_to_string_state_result": {
+      "status": "active",
+      "owner": "SourceWeaponsCoreState.source_weapon_to_string_state",
+      "source_slice": "N2917",
+      "keys": {
+        "result": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weapon.java",
+          "java_expr": "        return name == null || name.isEmpty() ? \"Weapon\" : \"Weapon: \" + name;",
+          "rule": "Bare Weapon for a null or empty name, else the prefixed name verbatim.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_weapon_to_string_state"
+          ]
+        },
+        "name_null": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weapon.java",
+          "java_expr": "        return name == null || name.isEmpty() ? \"Weapon\" : \"Weapon: \" + name;",
+          "rule": "True for a null name.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_weapon_to_string_state"
+          ]
+        },
+        "name_empty": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weapon.java",
+          "java_expr": "        return name == null || name.isEmpty() ? \"Weapon\" : \"Weapon: \" + name;",
+          "rule": "True for an empty non-null name; whitespace is not empty.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_weapon_to_string_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WeaponToStringProof",
+      "rule": "Source-backed Weapon.toString() state."
     }
   },
   "version": 1

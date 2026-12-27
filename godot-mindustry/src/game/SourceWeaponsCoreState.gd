@@ -30,6 +30,78 @@ static func setup_mounts_state(weapon_states: Array) -> Dictionary:
 static func source_weapon_has_stats_state(display: bool, unit_type: Variant) -> Dictionary:
 	return {"has_stats": display, "display": display, "unit_type_ignored": true}
 
+# Weapon.addStats (N2917, Weapon.java:175-186):
+# presentation descriptor; two independent blocks
+# then the ammo display always runs. The reload
+# guard short-circuits left to right, the inaccuracy
+# cast truncates toward zero, and the rate text is
+# arc autoFixed truncation, not rounding.
+static func _weapon_java_int_cast(value: float) -> int:
+	if is_nan(value):
+		return 0
+	if value >= 2147483647.0:
+		return 2147483647
+	if value <= -2147483648.0:
+		return -2147483648
+	return int(value)
+
+static func _weapon_auto_fixed_2(value: float) -> String:
+	var scaled: float = PackedFloat32Array([PackedFloat32Array([value * 100.0])[0] + 0.001])[0]
+	var v: float = PackedFloat32Array([float(_weapon_java_int_cast(scaled + 16384.0) - 16384) / 100.0])[0]
+	var precision := 4
+	if abs(float(_weapon_java_int_cast(v + 16384.0) - 16384) - v) < 0.0001:
+		precision = 0
+	elif abs(float(_weapon_java_int_cast(v * 10.0 + 16384.0) - 16384) - v * 10.0) < 0.0001:
+		precision = 1
+	elif abs(float(_weapon_java_int_cast(v * 100.0 + 16384.0) - 16384) - v * 100.0) < 0.0001:
+		precision = 2
+	elif abs(float(_weapon_java_int_cast(v * 1000.0 + 16384.0) - 16384) - v * 1000.0) < 0.0001:
+		precision = 3
+	var places: int = mini(2, precision)
+	var negative := v < 0.0
+	var dec := str(_weapon_java_int_cast(PackedFloat32Array([abs(v) * pow(10.0, places) + 0.0001])[0]))
+	if places == 0:
+		return ("-" if negative else "") + dec
+	var decimal_position: int = dec.length() - places
+	var out := "-" if negative else ""
+	if decimal_position > 0:
+		out += dec.substr(0, decimal_position) + "." + dec.substr(decimal_position)
+	else:
+		out += "0."
+		while decimal_position < 0:
+			out += "0"
+			decimal_position += 1
+		out += dec
+	return out
+
+static func source_weapon_add_stats_state(unit_type: Variant, table_null: bool, inaccuracy: float, stat_inaccuracy_localized: Variant, stat_degrees_localized: Variant, always_continuous: bool, reload: float, bullet: Variant, bullet_kill_shooter: Variant, stat_reload_localized: Variant, mirror: bool, shoot: Variant, shoot_shots: int, stat_per_second_localized: Variant) -> Dictionary:
+	var ops: Array = []
+	var inaccuracy_block := inaccuracy > 0.0
+	var inaccuracy_int: Variant = null
+	if inaccuracy_block:
+		if table_null:
+			return {"ops": ops, "inaccuracy_block": true, "inaccuracy_int": null, "reload_block": null, "auto_fixed": null, "ammo_displayed": false, "thrown_error": "NullPointerException", "thrown_stage": "table_row"}
+		ops.append(["row"])
+		inaccuracy_int = _weapon_java_int_cast(inaccuracy)
+		ops.append(["add", "[lightgray]" + ("null" if stat_inaccuracy_localized == null else str(stat_inaccuracy_localized)) + ": [white]" + str(inaccuracy_int) + " " + ("null" if stat_degrees_localized == null else str(stat_degrees_localized))])
+	var reload_block: Variant = false
+	var auto_fixed: Variant = null
+	if not always_continuous and reload > 0.0:
+		if bullet == null:
+			return {"ops": ops, "inaccuracy_block": inaccuracy_block, "inaccuracy_int": inaccuracy_int, "reload_block": null, "auto_fixed": null, "ammo_displayed": false, "thrown_error": "NullPointerException", "thrown_stage": "bullet_kill_shooter"}
+		if bullet_kill_shooter != true:
+			reload_block = true
+			if table_null:
+				return {"ops": ops, "inaccuracy_block": inaccuracy_block, "inaccuracy_int": inaccuracy_int, "reload_block": true, "auto_fixed": null, "ammo_displayed": false, "thrown_error": "NullPointerException", "thrown_stage": "table_row"}
+			ops.append(["row"])
+			if shoot == null:
+				return {"ops": ops, "inaccuracy_block": inaccuracy_block, "inaccuracy_int": inaccuracy_int, "reload_block": true, "auto_fixed": null, "ammo_displayed": false, "thrown_error": "NullPointerException", "thrown_stage": "shoot_shots"}
+			var rate: float = PackedFloat32Array([PackedFloat32Array([60.0 / reload])[0] * float(shoot_shots)])[0]
+			auto_fixed = _weapon_auto_fixed_2(rate)
+			ops.append(["add", "[lightgray]" + ("null" if stat_reload_localized == null else str(stat_reload_localized)) + ": " + ("2x " if mirror else "") + "[white]" + auto_fixed + " " + ("null" if stat_per_second_localized == null else str(stat_per_second_localized))])
+	ops.append(["ammo_display", unit_type, bullet, table_null])
+	return {"ops": ops, "inaccuracy_block": inaccuracy_block, "inaccuracy_int": inaccuracy_int, "reload_block": reload_block, "auto_fixed": auto_fixed, "ammo_displayed": true, "thrown_error": null, "thrown_stage": null}
+
 static func source_weapon_dps_state(bullet_estimate_dps: float, reload: float, shoot_shots: int) -> Dictionary:
 	# Weapon.dps() (Weapon.java:188-190,
 	# `public float dps(){` /
@@ -575,6 +647,37 @@ static func source_weapon_cooldown_time_defaults_state() -> Dictionary:
 static func source_weapon_side_flip_defaults_state() -> Dictionary:
 	return {"other_side": -1, "alternate": true, "flip_sprite": false, "side": false}
 
+# Weapon.flip (N2917, Weapon.java:544-551): the
+# four field assignments land before the pattern is
+# copied, and the copy is assigned before it flips,
+# so the original pattern is never flipped and a
+# throw keeps whichever assignment already ran.
+static func source_weapon_flip_state(x: float, shoot_x: float, base_rotation: float, flip_sprite: bool, shoot: Variant, shoot_copy_result: Variant, shoot_copy_throws: bool, shoot_flip_throws: bool) -> Dictionary:
+	var out_x: float = PackedFloat32Array([-x])[0]
+	var out_shoot_x: float = PackedFloat32Array([-shoot_x])[0]
+	var out_base_rotation: float = PackedFloat32Array([-base_rotation])[0]
+	var out_flip_sprite := not flip_sprite
+	if shoot == null:
+		return {"ops": [], "x": out_x, "shoot_x": out_shoot_x, "base_rotation": out_base_rotation, "flip_sprite": out_flip_sprite, "shoot": null, "original_shoot_flipped": false, "thrown_error": "NullPointerException", "thrown_stage": "shoot_copy"}
+	var ops: Array = [["shoot_copy", shoot]]
+	if shoot_copy_throws:
+		return {"ops": ops, "x": out_x, "shoot_x": out_shoot_x, "base_rotation": out_base_rotation, "flip_sprite": out_flip_sprite, "shoot": shoot, "original_shoot_flipped": false, "thrown_error": "RuntimeException", "thrown_stage": "shoot_copy"}
+	ops.append(["shoot_flip", shoot_copy_result])
+	if shoot_flip_throws:
+		return {"ops": ops, "x": out_x, "shoot_x": out_shoot_x, "base_rotation": out_base_rotation, "flip_sprite": out_flip_sprite, "shoot": shoot_copy_result, "original_shoot_flipped": shoot_copy_result == shoot, "thrown_error": "RuntimeException", "thrown_stage": "shoot_flip"}
+	return {"ops": ops, "x": out_x, "shoot_x": out_shoot_x, "base_rotation": out_base_rotation, "flip_sprite": out_flip_sprite, "shoot": shoot_copy_result, "original_shoot_flipped": shoot_copy_result == shoot, "thrown_error": null, "thrown_stage": null}
+
+# Weapon.copy (N2917, Weapon.java:553-559): a
+# shallow clone; only CloneNotSupportedException is
+# wrapped, with its cause kept, and any other throw
+# propagates verbatim.
+static func source_weapon_copy_state(weapon: Variant, clone_result: Variant, clone_throws_clone_not_supported: bool, clone_throws_other: Variant) -> Dictionary:
+	if clone_throws_clone_not_supported:
+		return {"result": null, "shallow_shared_fields": [], "thrown_error": "RuntimeException", "thrown_message": "very good language design", "thrown_cause": "CloneNotSupportedException", "thrown_stage": "clone"}
+	if clone_throws_other != null:
+		return {"result": null, "shallow_shared_fields": [], "thrown_error": clone_throws_other, "thrown_message": null, "thrown_cause": null, "thrown_stage": "clone"}
+	return {"result": clone_result, "shallow_shared_fields": ["bullet", "shoot", "parts"], "thrown_error": null, "thrown_message": null, "thrown_cause": null, "thrown_stage": null}
+
 static func source_weapon_init_state(always_continuous: bool, continuous: bool) -> Dictionary:
 	# Weapon.init() (Weapon.java:561-566,
 	# `@CallSuper` /
@@ -602,6 +705,43 @@ static func source_weapon_init_state(always_continuous: bool, continuous: bool) 
 	# NOT change.
 	var out_continuous: bool = true if always_continuous else continuous
 	return {"continuous": out_continuous}
+
+# Weapon.load (N2917, Weapon.java:568-578): four
+# atlas finds in order, each region assigned as its
+# find returns, then every part has its shading
+# cleared before it loads with the raw name. A null
+# name stringifies for the finds but forwards raw
+# to the parts.
+static func source_weapon_load_state(name: Variant, atlas_find_results: Array, atlas_find_throw_index: int, current_region: Variant, current_heat_region: Variant, current_cell_region: Variant, current_outline_region: Variant, parts: Array, part_load_throw_index: int) -> Dictionary:
+	var name_str: String = "null" if name == null else str(name)
+	var find_names: Array = [name_str, name_str + "-heat", name_str + "-cell", name_str + "-outline"]
+	var regions: Array = [current_region, current_heat_region, current_cell_region, current_outline_region]
+	var parts_state: Array = []
+	for part in parts:
+		parts_state.append({"part": part, "turret_shading": null, "status": "untouched"})
+	var ops: Array = []
+	for i in 4:
+		ops.append(["atlas_find", find_names[i]])
+		if i == atlas_find_throw_index:
+			return {"ops": ops, "region": regions[0], "heat_region": regions[1], "cell_region": regions[2], "outline_region": regions[3], "parts_state": parts_state, "thrown_error": "RuntimeException", "thrown_stage": "atlas_find", "thrown_index": i}
+		regions[i] = atlas_find_results[i] if i < atlas_find_results.size() else null
+	for i in parts.size():
+		if parts[i] == null:
+			return {"ops": ops, "region": regions[0], "heat_region": regions[1], "cell_region": regions[2], "outline_region": regions[3], "parts_state": parts_state, "thrown_error": "NullPointerException", "thrown_stage": "part_turret_shading", "thrown_index": i}
+		parts_state[i] = {"part": parts[i], "turret_shading": false, "status": "shading_cleared"}
+		ops.append(["part_load", parts[i], name])
+		if i == part_load_throw_index:
+			return {"ops": ops, "region": regions[0], "heat_region": regions[1], "cell_region": regions[2], "outline_region": regions[3], "parts_state": parts_state, "thrown_error": "RuntimeException", "thrown_stage": "part_load", "thrown_index": i}
+		parts_state[i] = {"part": parts[i], "turret_shading": false, "status": "loaded"}
+	return {"ops": ops, "region": regions[0], "heat_region": regions[1], "cell_region": regions[2], "outline_region": regions[3], "parts_state": parts_state, "thrown_error": null, "thrown_stage": null, "thrown_index": null}
+
+# Weapon.toString (N2917, Weapon.java:581-583):
+# a null or empty name is the bare class name, any
+# other name, whitespace included, is kept verbatim.
+static func source_weapon_to_string_state(name: Variant) -> Dictionary:
+	var name_null: bool = name == null
+	var name_empty: bool = not name_null and str(name).is_empty()
+	return {"result": "Weapon" if name_null or name_empty else "Weapon: " + str(name), "name_null": name_null, "name_empty": name_empty}
 
 static func set_rotation_state(mount_states: Array, source_rotation: float) -> Dictionary:
 	var mounts: Array = []

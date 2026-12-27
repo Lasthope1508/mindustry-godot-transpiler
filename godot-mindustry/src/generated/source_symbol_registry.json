@@ -384761,6 +384761,1142 @@
         "test_reference_graph_and_actual_c08_weapon_bullet_rotation"
       ],
       "runtime_proof": "/root/C08WeaponBulletRotationProof"
+    },
+    "source_weapon_add_stats_state_input.unit_type": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_weapon_add_stats_state",
+      "godot_symbol": "source_weapon_add_stats_state_input.unit_type",
+      "java_source": "core/src/mindustry/type/Weapon.java",
+      "java_method": "Weapon.addStats(UnitType,Table)",
+      "java_expr": "    public void addStats(UnitType u, Table t){",
+      "rule": "UnitType argument token or null; packed into the ammo map verbatim.",
+      "tests": [
+        "test_c08_weapon_add_stats_registration",
+        "test_all_c08_weapon_add_stats_input_evidence_is_exact",
+        "test_weapon_add_stats_state",
+        "test_reference_graph_and_actual_c08_weapon_add_stats"
+      ],
+      "runtime_proof": "/root/C08WeaponAddStatsProof"
+    },
+    "source_weapon_add_stats_state_input.table_null": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_weapon_add_stats_state",
+      "godot_symbol": "source_weapon_add_stats_state_input.table_null",
+      "java_source": "core/src/mindustry/type/Weapon.java",
+      "java_method": "Weapon.addStats(UnitType,Table)",
+      "java_expr": "    public void addStats(UnitType u, Table t){",
+      "rule": "True for a null table, which throws at the first row call.",
+      "tests": [
+        "test_c08_weapon_add_stats_registration",
+        "test_all_c08_weapon_add_stats_input_evidence_is_exact",
+        "test_weapon_add_stats_state",
+        "test_reference_graph_and_actual_c08_weapon_add_stats"
+      ],
+      "runtime_proof": "/root/C08WeaponAddStatsProof"
+    },
+    "source_weapon_add_stats_state_input.inaccuracy": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_weapon_add_stats_state",
+      "godot_symbol": "source_weapon_add_stats_state_input.inaccuracy",
+      "java_source": "core/src/mindustry/type/Weapon.java",
+      "java_method": "Weapon.addStats(UnitType,Table)",
+      "java_expr": "        if(inaccuracy > 0){",
+      "rule": "Weapon inaccuracy field; the block runs only when strictly positive.",
+      "tests": [
+        "test_c08_weapon_add_stats_registration",
+        "test_all_c08_weapon_add_stats_input_evidence_is_exact",
+        "test_weapon_add_stats_state",
+        "test_reference_graph_and_actual_c08_weapon_add_stats"
+      ],
+      "runtime_proof": "/root/C08WeaponAddStatsProof"
+    },
+    "source_weapon_add_stats_state_input.stat_inaccuracy_localized": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_weapon_add_stats_state",
+      "godot_symbol": "source_weapon_add_stats_state_input.stat_inaccuracy_localized",
+      "java_source": "core/src/mindustry/type/Weapon.java",
+      "java_method": "Weapon.addStats(UnitType,Table)",
+      "java_expr": "            t.add(\"[lightgray]\" + Stat.inaccuracy.localized() + \": [white]\" + (int)inaccuracy + \" \" + StatUnit.degrees.localized());",
+      "rule": "Stat.inaccuracy localized callee result, null stringifies in the concat.",
+      "tests": [
+        "test_c08_weapon_add_stats_registration",
+        "test_all_c08_weapon_add_stats_input_evidence_is_exact",
+        "test_weapon_add_stats_state",
+        "test_reference_graph_and_actual_c08_weapon_add_stats"
+      ],
+      "runtime_proof": "/root/C08WeaponAddStatsProof"
+    },
+    "source_weapon_add_stats_state_input.stat_degrees_localized": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_weapon_add_stats_state",
+      "godot_symbol": "source_weapon_add_stats_state_input.stat_degrees_localized",
+      "java_source": "core/src/mindustry/type/Weapon.java",
+      "java_method": "Weapon.addStats(UnitType,Table)",
+      "java_expr": "            t.add(\"[lightgray]\" + Stat.inaccuracy.localized() + \": [white]\" + (int)inaccuracy + \" \" + StatUnit.degrees.localized());",
+      "rule": "StatUnit.degrees localized callee result.",
+      "tests": [
+        "test_c08_weapon_add_stats_registration",
+        "test_all_c08_weapon_add_stats_input_evidence_is_exact",
+        "test_weapon_add_stats_state",
+        "test_reference_graph_and_actual_c08_weapon_add_stats"
+      ],
+      "runtime_proof": "/root/C08WeaponAddStatsProof"
+    },
+    "source_weapon_add_stats_state_input.always_continuous": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_weapon_add_stats_state",
+      "godot_symbol": "source_weapon_add_stats_state_input.always_continuous",
+      "java_source": "core/src/mindustry/type/Weapon.java",
+      "java_method": "Weapon.addStats(UnitType,Table)",
+      "java_expr": "        if(!alwaysContinuous && reload > 0 && !bullet.killShooter){",
+      "rule": "Always-continuous flag; true short-circuits the reload guard before bullet is read.",
+      "tests": [
+        "test_c08_weapon_add_stats_registration",
+        "test_all_c08_weapon_add_stats_input_evidence_is_exact",
+        "test_weapon_add_stats_state",
+        "test_reference_graph_and_actual_c08_weapon_add_stats"
+      ],
+      "runtime_proof": "/root/C08WeaponAddStatsProof"
+    },
+    "source_weapon_add_stats_state_input.reload": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_weapon_add_stats_state",
+      "godot_symbol": "source_weapon_add_stats_state_input.reload",
+      "java_source": "core/src/mindustry/type/Weapon.java",
+      "java_method": "Weapon.addStats(UnitType,Table)",
+      "java_expr": "        if(!alwaysContinuous && reload > 0 && !bullet.killShooter){",
+      "rule": "Weapon reload field; the block runs only when strictly positive.",
+      "tests": [
+        "test_c08_weapon_add_stats_registration",
+        "test_all_c08_weapon_add_stats_input_evidence_is_exact",
+        "test_weapon_add_stats_state",
+        "test_reference_graph_and_actual_c08_weapon_add_stats"
+      ],
+      "runtime_proof": "/root/C08WeaponAddStatsProof"
+    },
+    "source_weapon_add_stats_state_input.bullet": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_weapon_add_stats_state",
+      "godot_symbol": "source_weapon_add_stats_state_input.bullet",
+      "java_source": "core/src/mindustry/type/Weapon.java",
+      "java_method": "Weapon.addStats(UnitType,Table)",
+      "java_expr": "        if(!alwaysContinuous && reload > 0 && !bullet.killShooter){",
+      "rule": "Bullet token or null; null throws at killShooter when the guard reaches it, and packs into the ammo map.",
+      "tests": [
+        "test_c08_weapon_add_stats_registration",
+        "test_all_c08_weapon_add_stats_input_evidence_is_exact",
+        "test_weapon_add_stats_state",
+        "test_reference_graph_and_actual_c08_weapon_add_stats"
+      ],
+      "runtime_proof": "/root/C08WeaponAddStatsProof"
+    },
+    "source_weapon_add_stats_state_input.bullet_kill_shooter": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_weapon_add_stats_state",
+      "godot_symbol": "source_weapon_add_stats_state_input.bullet_kill_shooter",
+      "java_source": "core/src/mindustry/type/Weapon.java",
+      "java_method": "Weapon.addStats(UnitType,Table)",
+      "java_expr": "        if(!alwaysContinuous && reload > 0 && !bullet.killShooter){",
+      "rule": "bullet.killShooter flag read only after the first two guard legs pass.",
+      "tests": [
+        "test_c08_weapon_add_stats_registration",
+        "test_all_c08_weapon_add_stats_input_evidence_is_exact",
+        "test_weapon_add_stats_state",
+        "test_reference_graph_and_actual_c08_weapon_add_stats"
+      ],
+      "runtime_proof": "/root/C08WeaponAddStatsProof"
+    },
+    "source_weapon_add_stats_state_input.stat_reload_localized": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_weapon_add_stats_state",
+      "godot_symbol": "source_weapon_add_stats_state_input.stat_reload_localized",
+      "java_source": "core/src/mindustry/type/Weapon.java",
+      "java_method": "Weapon.addStats(UnitType,Table)",
+      "java_expr": "            t.add(\"[lightgray]\" + Stat.reload.localized() + \": \" + (mirror ? \"2x \" : \"\") + \"[white]\" + Strings.autoFixed(60f / reload * shoot.shots, 2) + \" \" + StatUnit.perSecond.localized());",
+      "rule": "Stat.reload localized callee result.",
+      "tests": [
+        "test_c08_weapon_add_stats_registration",
+        "test_all_c08_weapon_add_stats_input_evidence_is_exact",
+        "test_weapon_add_stats_state",
+        "test_reference_graph_and_actual_c08_weapon_add_stats"
+      ],
+      "runtime_proof": "/root/C08WeaponAddStatsProof"
+    },
+    "source_weapon_add_stats_state_input.mirror": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_weapon_add_stats_state",
+      "godot_symbol": "source_weapon_add_stats_state_input.mirror",
+      "java_source": "core/src/mindustry/type/Weapon.java",
+      "java_method": "Weapon.addStats(UnitType,Table)",
+      "java_expr": "            t.add(\"[lightgray]\" + Stat.reload.localized() + \": \" + (mirror ? \"2x \" : \"\") + \"[white]\" + Strings.autoFixed(60f / reload * shoot.shots, 2) + \" \" + StatUnit.perSecond.localized());",
+      "rule": "Mirror flag; true prefixes the rate with 2x.",
+      "tests": [
+        "test_c08_weapon_add_stats_registration",
+        "test_all_c08_weapon_add_stats_input_evidence_is_exact",
+        "test_weapon_add_stats_state",
+        "test_reference_graph_and_actual_c08_weapon_add_stats"
+      ],
+      "runtime_proof": "/root/C08WeaponAddStatsProof"
+    },
+    "source_weapon_add_stats_state_input.shoot": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_weapon_add_stats_state",
+      "godot_symbol": "source_weapon_add_stats_state_input.shoot",
+      "java_source": "core/src/mindustry/type/Weapon.java",
+      "java_method": "Weapon.addStats(UnitType,Table)",
+      "java_expr": "            t.add(\"[lightgray]\" + Stat.reload.localized() + \": \" + (mirror ? \"2x \" : \"\") + \"[white]\" + Strings.autoFixed(60f / reload * shoot.shots, 2) + \" \" + StatUnit.perSecond.localized());",
+      "rule": "Shoot pattern token or null; null throws at shoot.shots after the row.",
+      "tests": [
+        "test_c08_weapon_add_stats_registration",
+        "test_all_c08_weapon_add_stats_input_evidence_is_exact",
+        "test_weapon_add_stats_state",
+        "test_reference_graph_and_actual_c08_weapon_add_stats"
+      ],
+      "runtime_proof": "/root/C08WeaponAddStatsProof"
+    },
+    "source_weapon_add_stats_state_input.shoot_shots": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_weapon_add_stats_state",
+      "godot_symbol": "source_weapon_add_stats_state_input.shoot_shots",
+      "java_source": "core/src/mindustry/type/Weapon.java",
+      "java_method": "Weapon.addStats(UnitType,Table)",
+      "java_expr": "            t.add(\"[lightgray]\" + Stat.reload.localized() + \": \" + (mirror ? \"2x \" : \"\") + \"[white]\" + Strings.autoFixed(60f / reload * shoot.shots, 2) + \" \" + StatUnit.perSecond.localized());",
+      "rule": "Shoot pattern shot count in the rate formula.",
+      "tests": [
+        "test_c08_weapon_add_stats_registration",
+        "test_all_c08_weapon_add_stats_input_evidence_is_exact",
+        "test_weapon_add_stats_state",
+        "test_reference_graph_and_actual_c08_weapon_add_stats"
+      ],
+      "runtime_proof": "/root/C08WeaponAddStatsProof"
+    },
+    "source_weapon_add_stats_state_input.stat_per_second_localized": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_weapon_add_stats_state",
+      "godot_symbol": "source_weapon_add_stats_state_input.stat_per_second_localized",
+      "java_source": "core/src/mindustry/type/Weapon.java",
+      "java_method": "Weapon.addStats(UnitType,Table)",
+      "java_expr": "            t.add(\"[lightgray]\" + Stat.reload.localized() + \": \" + (mirror ? \"2x \" : \"\") + \"[white]\" + Strings.autoFixed(60f / reload * shoot.shots, 2) + \" \" + StatUnit.perSecond.localized());",
+      "rule": "StatUnit.perSecond localized callee result.",
+      "tests": [
+        "test_c08_weapon_add_stats_registration",
+        "test_all_c08_weapon_add_stats_input_evidence_is_exact",
+        "test_weapon_add_stats_state",
+        "test_reference_graph_and_actual_c08_weapon_add_stats"
+      ],
+      "runtime_proof": "/root/C08WeaponAddStatsProof"
+    },
+    "source_weapon_add_stats_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_weapon_add_stats_state",
+      "godot_symbol": "source_weapon_add_stats_state_result.ops",
+      "java_source": "core/src/mindustry/type/Weapon.java",
+      "java_method": "Weapon.addStats(UnitType,Table)",
+      "java_expr": "        StatValues.ammo(ObjectMap.of(u, bullet)).display(t);",
+      "rule": "Ordered descriptor ops: row/add per block, then the ammo display with unit, bullet and table-null flag.",
+      "tests": [
+        "test_c08_weapon_add_stats_registration",
+        "test_all_c08_weapon_add_stats_input_evidence_is_exact",
+        "test_weapon_add_stats_state",
+        "test_reference_graph_and_actual_c08_weapon_add_stats"
+      ],
+      "runtime_proof": "/root/C08WeaponAddStatsProof"
+    },
+    "source_weapon_add_stats_state_result.inaccuracy_block": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_weapon_add_stats_state",
+      "godot_symbol": "source_weapon_add_stats_state_result.inaccuracy_block",
+      "java_source": "core/src/mindustry/type/Weapon.java",
+      "java_method": "Weapon.addStats(UnitType,Table)",
+      "java_expr": "        if(inaccuracy > 0){",
+      "rule": "True when inaccuracy is strictly positive.",
+      "tests": [
+        "test_c08_weapon_add_stats_registration",
+        "test_all_c08_weapon_add_stats_input_evidence_is_exact",
+        "test_weapon_add_stats_state",
+        "test_reference_graph_and_actual_c08_weapon_add_stats"
+      ],
+      "runtime_proof": "/root/C08WeaponAddStatsProof"
+    },
+    "source_weapon_add_stats_state_result.inaccuracy_int": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_weapon_add_stats_state",
+      "godot_symbol": "source_weapon_add_stats_state_result.inaccuracy_int",
+      "java_source": "core/src/mindustry/type/Weapon.java",
+      "java_method": "Weapon.addStats(UnitType,Table)",
+      "java_expr": "            t.add(\"[lightgray]\" + Stat.inaccuracy.localized() + \": [white]\" + (int)inaccuracy + \" \" + StatUnit.degrees.localized());",
+      "rule": "The truncating int cast of inaccuracy, null when the block is skipped or throws at the row.",
+      "tests": [
+        "test_c08_weapon_add_stats_registration",
+        "test_all_c08_weapon_add_stats_input_evidence_is_exact",
+        "test_weapon_add_stats_state",
+        "test_reference_graph_and_actual_c08_weapon_add_stats"
+      ],
+      "runtime_proof": "/root/C08WeaponAddStatsProof"
+    },
+    "source_weapon_add_stats_state_result.reload_block": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_weapon_add_stats_state",
+      "godot_symbol": "source_weapon_add_stats_state_result.reload_block",
+      "java_source": "core/src/mindustry/type/Weapon.java",
+      "java_method": "Weapon.addStats(UnitType,Table)",
+      "java_expr": "        if(!alwaysContinuous && reload > 0 && !bullet.killShooter){",
+      "rule": "True when the reload block runs, false when the guard skips, null when the guard itself throws.",
+      "tests": [
+        "test_c08_weapon_add_stats_registration",
+        "test_all_c08_weapon_add_stats_input_evidence_is_exact",
+        "test_weapon_add_stats_state",
+        "test_reference_graph_and_actual_c08_weapon_add_stats"
+      ],
+      "runtime_proof": "/root/C08WeaponAddStatsProof"
+    },
+    "source_weapon_add_stats_state_result.auto_fixed": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_weapon_add_stats_state",
+      "godot_symbol": "source_weapon_add_stats_state_result.auto_fixed",
+      "java_source": "core/src/mindustry/type/Weapon.java",
+      "java_method": "Weapon.addStats(UnitType,Table)",
+      "java_expr": "            t.add(\"[lightgray]\" + Stat.reload.localized() + \": \" + (mirror ? \"2x \" : \"\") + \"[white]\" + Strings.autoFixed(60f / reload * shoot.shots, 2) + \" \" + StatUnit.perSecond.localized());",
+      "rule": "Arc autoFixed(rate, 2) truncation text, null when the block does not produce it.",
+      "tests": [
+        "test_c08_weapon_add_stats_registration",
+        "test_all_c08_weapon_add_stats_input_evidence_is_exact",
+        "test_weapon_add_stats_state",
+        "test_reference_graph_and_actual_c08_weapon_add_stats"
+      ],
+      "runtime_proof": "/root/C08WeaponAddStatsProof"
+    },
+    "source_weapon_add_stats_state_result.ammo_displayed": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_weapon_add_stats_state",
+      "godot_symbol": "source_weapon_add_stats_state_result.ammo_displayed",
+      "java_source": "core/src/mindustry/type/Weapon.java",
+      "java_method": "Weapon.addStats(UnitType,Table)",
+      "java_expr": "        StatValues.ammo(ObjectMap.of(u, bullet)).display(t);",
+      "rule": "True when the ammo display op runs; it always runs unless an earlier leg throws.",
+      "tests": [
+        "test_c08_weapon_add_stats_registration",
+        "test_all_c08_weapon_add_stats_input_evidence_is_exact",
+        "test_weapon_add_stats_state",
+        "test_reference_graph_and_actual_c08_weapon_add_stats"
+      ],
+      "runtime_proof": "/root/C08WeaponAddStatsProof"
+    },
+    "source_weapon_add_stats_state_result.thrown_error": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_weapon_add_stats_state",
+      "godot_symbol": "source_weapon_add_stats_state_result.thrown_error",
+      "java_source": "core/src/mindustry/type/Weapon.java",
+      "java_method": "Weapon.addStats(UnitType,Table)",
+      "java_expr": "    public void addStats(UnitType u, Table t){",
+      "rule": "NullPointerException for a null table row, null bullet guard read or null shoot, else null.",
+      "tests": [
+        "test_c08_weapon_add_stats_registration",
+        "test_all_c08_weapon_add_stats_input_evidence_is_exact",
+        "test_weapon_add_stats_state",
+        "test_reference_graph_and_actual_c08_weapon_add_stats"
+      ],
+      "runtime_proof": "/root/C08WeaponAddStatsProof"
+    },
+    "source_weapon_add_stats_state_result.thrown_stage": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_weapon_add_stats_state",
+      "godot_symbol": "source_weapon_add_stats_state_result.thrown_stage",
+      "java_source": "core/src/mindustry/type/Weapon.java",
+      "java_method": "Weapon.addStats(UnitType,Table)",
+      "java_expr": "    public void addStats(UnitType u, Table t){",
+      "rule": "table_row, bullet_kill_shooter or shoot_shots, else null.",
+      "tests": [
+        "test_c08_weapon_add_stats_registration",
+        "test_all_c08_weapon_add_stats_input_evidence_is_exact",
+        "test_weapon_add_stats_state",
+        "test_reference_graph_and_actual_c08_weapon_add_stats"
+      ],
+      "runtime_proof": "/root/C08WeaponAddStatsProof"
+    },
+    "source_weapon_flip_state_input.x": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_weapon_flip_state",
+      "godot_symbol": "source_weapon_flip_state_input.x",
+      "java_source": "core/src/mindustry/type/Weapon.java",
+      "java_method": "Weapon.flip()",
+      "java_expr": "        x *= -1;",
+      "rule": "Weapon x field, negated in float32.",
+      "tests": [
+        "test_c08_weapon_flip_registration",
+        "test_all_c08_weapon_flip_input_evidence_is_exact",
+        "test_weapon_flip_state",
+        "test_reference_graph_and_actual_c08_weapon_flip"
+      ],
+      "runtime_proof": "/root/C08WeaponFlipProof"
+    },
+    "source_weapon_flip_state_input.shoot_x": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_weapon_flip_state",
+      "godot_symbol": "source_weapon_flip_state_input.shoot_x",
+      "java_source": "core/src/mindustry/type/Weapon.java",
+      "java_method": "Weapon.flip()",
+      "java_expr": "        shootX *= -1;",
+      "rule": "Weapon shootX field, negated in float32.",
+      "tests": [
+        "test_c08_weapon_flip_registration",
+        "test_all_c08_weapon_flip_input_evidence_is_exact",
+        "test_weapon_flip_state",
+        "test_reference_graph_and_actual_c08_weapon_flip"
+      ],
+      "runtime_proof": "/root/C08WeaponFlipProof"
+    },
+    "source_weapon_flip_state_input.base_rotation": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_weapon_flip_state",
+      "godot_symbol": "source_weapon_flip_state_input.base_rotation",
+      "java_source": "core/src/mindustry/type/Weapon.java",
+      "java_method": "Weapon.flip()",
+      "java_expr": "        baseRotation *= -1f;",
+      "rule": "Weapon baseRotation field, negated in float32 with signed zero kept.",
+      "tests": [
+        "test_c08_weapon_flip_registration",
+        "test_all_c08_weapon_flip_input_evidence_is_exact",
+        "test_weapon_flip_state",
+        "test_reference_graph_and_actual_c08_weapon_flip"
+      ],
+      "runtime_proof": "/root/C08WeaponFlipProof"
+    },
+    "source_weapon_flip_state_input.flip_sprite": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_weapon_flip_state",
+      "godot_symbol": "source_weapon_flip_state_input.flip_sprite",
+      "java_source": "core/src/mindustry/type/Weapon.java",
+      "java_method": "Weapon.flip()",
+      "java_expr": "        flipSprite = !flipSprite;",
+      "rule": "Weapon flipSprite field, toggled.",
+      "tests": [
+        "test_c08_weapon_flip_registration",
+        "test_all_c08_weapon_flip_input_evidence_is_exact",
+        "test_weapon_flip_state",
+        "test_reference_graph_and_actual_c08_weapon_flip"
+      ],
+      "runtime_proof": "/root/C08WeaponFlipProof"
+    },
+    "source_weapon_flip_state_input.shoot": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_weapon_flip_state",
+      "godot_symbol": "source_weapon_flip_state_input.shoot",
+      "java_source": "core/src/mindustry/type/Weapon.java",
+      "java_method": "Weapon.flip()",
+      "java_expr": "        shoot = shoot.copy();",
+      "rule": "Shoot pattern token or null; null throws at shoot.copy after the four assignments.",
+      "tests": [
+        "test_c08_weapon_flip_registration",
+        "test_all_c08_weapon_flip_input_evidence_is_exact",
+        "test_weapon_flip_state",
+        "test_reference_graph_and_actual_c08_weapon_flip"
+      ],
+      "runtime_proof": "/root/C08WeaponFlipProof"
+    },
+    "source_weapon_flip_state_input.shoot_copy_result": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_weapon_flip_state",
+      "godot_symbol": "source_weapon_flip_state_input.shoot_copy_result",
+      "java_source": "core/src/mindustry/type/Weapon.java",
+      "java_method": "Weapon.flip()",
+      "java_expr": "        shoot = shoot.copy();",
+      "rule": "shoot.copy callee result assigned before the flip.",
+      "tests": [
+        "test_c08_weapon_flip_registration",
+        "test_all_c08_weapon_flip_input_evidence_is_exact",
+        "test_weapon_flip_state",
+        "test_reference_graph_and_actual_c08_weapon_flip"
+      ],
+      "runtime_proof": "/root/C08WeaponFlipProof"
+    },
+    "source_weapon_flip_state_input.shoot_copy_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_weapon_flip_state",
+      "godot_symbol": "source_weapon_flip_state_input.shoot_copy_throws",
+      "java_source": "core/src/mindustry/type/Weapon.java",
+      "java_method": "Weapon.flip()",
+      "java_expr": "        shoot = shoot.copy();",
+      "rule": "True when shoot.copy throws, keeping the original pattern assigned.",
+      "tests": [
+        "test_c08_weapon_flip_registration",
+        "test_all_c08_weapon_flip_input_evidence_is_exact",
+        "test_weapon_flip_state",
+        "test_reference_graph_and_actual_c08_weapon_flip"
+      ],
+      "runtime_proof": "/root/C08WeaponFlipProof"
+    },
+    "source_weapon_flip_state_input.shoot_flip_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_weapon_flip_state",
+      "godot_symbol": "source_weapon_flip_state_input.shoot_flip_throws",
+      "java_source": "core/src/mindustry/type/Weapon.java",
+      "java_method": "Weapon.flip()",
+      "java_expr": "        shoot.flip();",
+      "rule": "True when the copy flip throws, keeping the copy assigned.",
+      "tests": [
+        "test_c08_weapon_flip_registration",
+        "test_all_c08_weapon_flip_input_evidence_is_exact",
+        "test_weapon_flip_state",
+        "test_reference_graph_and_actual_c08_weapon_flip"
+      ],
+      "runtime_proof": "/root/C08WeaponFlipProof"
+    },
+    "source_weapon_flip_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_weapon_flip_state",
+      "godot_symbol": "source_weapon_flip_state_result.ops",
+      "java_source": "core/src/mindustry/type/Weapon.java",
+      "java_method": "Weapon.flip()",
+      "java_expr": "        shoot = shoot.copy();",
+      "rule": "Ordered descriptor ops: shoot_copy on the original, then shoot_flip on the copy.",
+      "tests": [
+        "test_c08_weapon_flip_registration",
+        "test_all_c08_weapon_flip_input_evidence_is_exact",
+        "test_weapon_flip_state",
+        "test_reference_graph_and_actual_c08_weapon_flip"
+      ],
+      "runtime_proof": "/root/C08WeaponFlipProof"
+    },
+    "source_weapon_flip_state_result.x": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_weapon_flip_state",
+      "godot_symbol": "source_weapon_flip_state_result.x",
+      "java_source": "core/src/mindustry/type/Weapon.java",
+      "java_method": "Weapon.flip()",
+      "java_expr": "        x *= -1;",
+      "rule": "Negated x in float32.",
+      "tests": [
+        "test_c08_weapon_flip_registration",
+        "test_all_c08_weapon_flip_input_evidence_is_exact",
+        "test_weapon_flip_state",
+        "test_reference_graph_and_actual_c08_weapon_flip"
+      ],
+      "runtime_proof": "/root/C08WeaponFlipProof"
+    },
+    "source_weapon_flip_state_result.shoot_x": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_weapon_flip_state",
+      "godot_symbol": "source_weapon_flip_state_result.shoot_x",
+      "java_source": "core/src/mindustry/type/Weapon.java",
+      "java_method": "Weapon.flip()",
+      "java_expr": "        shootX *= -1;",
+      "rule": "Negated shootX in float32.",
+      "tests": [
+        "test_c08_weapon_flip_registration",
+        "test_all_c08_weapon_flip_input_evidence_is_exact",
+        "test_weapon_flip_state",
+        "test_reference_graph_and_actual_c08_weapon_flip"
+      ],
+      "runtime_proof": "/root/C08WeaponFlipProof"
+    },
+    "source_weapon_flip_state_result.base_rotation": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_weapon_flip_state",
+      "godot_symbol": "source_weapon_flip_state_result.base_rotation",
+      "java_source": "core/src/mindustry/type/Weapon.java",
+      "java_method": "Weapon.flip()",
+      "java_expr": "        baseRotation *= -1f;",
+      "rule": "Negated baseRotation in float32, negative zero from positive zero.",
+      "tests": [
+        "test_c08_weapon_flip_registration",
+        "test_all_c08_weapon_flip_input_evidence_is_exact",
+        "test_weapon_flip_state",
+        "test_reference_graph_and_actual_c08_weapon_flip"
+      ],
+      "runtime_proof": "/root/C08WeaponFlipProof"
+    },
+    "source_weapon_flip_state_result.flip_sprite": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_weapon_flip_state",
+      "godot_symbol": "source_weapon_flip_state_result.flip_sprite",
+      "java_source": "core/src/mindustry/type/Weapon.java",
+      "java_method": "Weapon.flip()",
+      "java_expr": "        flipSprite = !flipSprite;",
+      "rule": "Toggled flipSprite.",
+      "tests": [
+        "test_c08_weapon_flip_registration",
+        "test_all_c08_weapon_flip_input_evidence_is_exact",
+        "test_weapon_flip_state",
+        "test_reference_graph_and_actual_c08_weapon_flip"
+      ],
+      "runtime_proof": "/root/C08WeaponFlipProof"
+    },
+    "source_weapon_flip_state_result.shoot": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_weapon_flip_state",
+      "godot_symbol": "source_weapon_flip_state_result.shoot",
+      "java_source": "core/src/mindustry/type/Weapon.java",
+      "java_method": "Weapon.flip()",
+      "java_expr": "        shoot = shoot.copy();",
+      "rule": "The copy after assignment, the original when copy throws, null when shoot was null.",
+      "tests": [
+        "test_c08_weapon_flip_registration",
+        "test_all_c08_weapon_flip_input_evidence_is_exact",
+        "test_weapon_flip_state",
+        "test_reference_graph_and_actual_c08_weapon_flip"
+      ],
+      "runtime_proof": "/root/C08WeaponFlipProof"
+    },
+    "source_weapon_flip_state_result.original_shoot_flipped": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_weapon_flip_state",
+      "godot_symbol": "source_weapon_flip_state_result.original_shoot_flipped",
+      "java_source": "core/src/mindustry/type/Weapon.java",
+      "java_method": "Weapon.flip()",
+      "java_expr": "        shoot.flip();",
+      "rule": "True only if the copy result is the original pattern itself.",
+      "tests": [
+        "test_c08_weapon_flip_registration",
+        "test_all_c08_weapon_flip_input_evidence_is_exact",
+        "test_weapon_flip_state",
+        "test_reference_graph_and_actual_c08_weapon_flip"
+      ],
+      "runtime_proof": "/root/C08WeaponFlipProof"
+    },
+    "source_weapon_flip_state_result.thrown_error": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_weapon_flip_state",
+      "godot_symbol": "source_weapon_flip_state_result.thrown_error",
+      "java_source": "core/src/mindustry/type/Weapon.java",
+      "java_method": "Weapon.flip()",
+      "java_expr": "    public void flip(){",
+      "rule": "NullPointerException for a null shoot, RuntimeException for a callee throw, else null.",
+      "tests": [
+        "test_c08_weapon_flip_registration",
+        "test_all_c08_weapon_flip_input_evidence_is_exact",
+        "test_weapon_flip_state",
+        "test_reference_graph_and_actual_c08_weapon_flip"
+      ],
+      "runtime_proof": "/root/C08WeaponFlipProof"
+    },
+    "source_weapon_flip_state_result.thrown_stage": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_weapon_flip_state",
+      "godot_symbol": "source_weapon_flip_state_result.thrown_stage",
+      "java_source": "core/src/mindustry/type/Weapon.java",
+      "java_method": "Weapon.flip()",
+      "java_expr": "    public void flip(){",
+      "rule": "shoot_copy or shoot_flip, else null.",
+      "tests": [
+        "test_c08_weapon_flip_registration",
+        "test_all_c08_weapon_flip_input_evidence_is_exact",
+        "test_weapon_flip_state",
+        "test_reference_graph_and_actual_c08_weapon_flip"
+      ],
+      "runtime_proof": "/root/C08WeaponFlipProof"
+    },
+    "source_weapon_copy_state_input.weapon": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_weapon_copy_state",
+      "godot_symbol": "source_weapon_copy_state_input.weapon",
+      "java_source": "core/src/mindustry/type/Weapon.java",
+      "java_method": "Weapon.copy()",
+      "java_expr": "    public Weapon copy(){",
+      "rule": "The weapon token being cloned.",
+      "tests": [
+        "test_c08_weapon_copy_registration",
+        "test_all_c08_weapon_copy_input_evidence_is_exact",
+        "test_weapon_copy_state",
+        "test_reference_graph_and_actual_c08_weapon_copy"
+      ],
+      "runtime_proof": "/root/C08WeaponCopyProof"
+    },
+    "source_weapon_copy_state_input.clone_result": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_weapon_copy_state",
+      "godot_symbol": "source_weapon_copy_state_input.clone_result",
+      "java_source": "core/src/mindustry/type/Weapon.java",
+      "java_method": "Weapon.copy()",
+      "java_expr": "            return (Weapon)clone();",
+      "rule": "clone callee result returned verbatim, null included.",
+      "tests": [
+        "test_c08_weapon_copy_registration",
+        "test_all_c08_weapon_copy_input_evidence_is_exact",
+        "test_weapon_copy_state",
+        "test_reference_graph_and_actual_c08_weapon_copy"
+      ],
+      "runtime_proof": "/root/C08WeaponCopyProof"
+    },
+    "source_weapon_copy_state_input.clone_throws_clone_not_supported": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_weapon_copy_state",
+      "godot_symbol": "source_weapon_copy_state_input.clone_throws_clone_not_supported",
+      "java_source": "core/src/mindustry/type/Weapon.java",
+      "java_method": "Weapon.copy()",
+      "java_expr": "        }catch(CloneNotSupportedException suck){",
+      "rule": "True when clone throws CloneNotSupportedException, the only wrapped leg.",
+      "tests": [
+        "test_c08_weapon_copy_registration",
+        "test_all_c08_weapon_copy_input_evidence_is_exact",
+        "test_weapon_copy_state",
+        "test_reference_graph_and_actual_c08_weapon_copy"
+      ],
+      "runtime_proof": "/root/C08WeaponCopyProof"
+    },
+    "source_weapon_copy_state_input.clone_throws_other": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_weapon_copy_state",
+      "godot_symbol": "source_weapon_copy_state_input.clone_throws_other",
+      "java_source": "core/src/mindustry/type/Weapon.java",
+      "java_method": "Weapon.copy()",
+      "java_expr": "            return (Weapon)clone();",
+      "rule": "Another clone throw name, propagated verbatim, or null.",
+      "tests": [
+        "test_c08_weapon_copy_registration",
+        "test_all_c08_weapon_copy_input_evidence_is_exact",
+        "test_weapon_copy_state",
+        "test_reference_graph_and_actual_c08_weapon_copy"
+      ],
+      "runtime_proof": "/root/C08WeaponCopyProof"
+    },
+    "source_weapon_copy_state_result.result": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_weapon_copy_state",
+      "godot_symbol": "source_weapon_copy_state_result.result",
+      "java_source": "core/src/mindustry/type/Weapon.java",
+      "java_method": "Weapon.copy()",
+      "java_expr": "            return (Weapon)clone();",
+      "rule": "The clone result verbatim, null on any throw.",
+      "tests": [
+        "test_c08_weapon_copy_registration",
+        "test_all_c08_weapon_copy_input_evidence_is_exact",
+        "test_weapon_copy_state",
+        "test_reference_graph_and_actual_c08_weapon_copy"
+      ],
+      "runtime_proof": "/root/C08WeaponCopyProof"
+    },
+    "source_weapon_copy_state_result.shallow_shared_fields": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_weapon_copy_state",
+      "godot_symbol": "source_weapon_copy_state_result.shallow_shared_fields",
+      "java_source": "core/src/mindustry/type/Weapon.java",
+      "java_method": "Weapon.copy()",
+      "java_expr": "            return (Weapon)clone();",
+      "rule": "Object fields shared with the original by the shallow clone.",
+      "tests": [
+        "test_c08_weapon_copy_registration",
+        "test_all_c08_weapon_copy_input_evidence_is_exact",
+        "test_weapon_copy_state",
+        "test_reference_graph_and_actual_c08_weapon_copy"
+      ],
+      "runtime_proof": "/root/C08WeaponCopyProof"
+    },
+    "source_weapon_copy_state_result.thrown_error": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_weapon_copy_state",
+      "godot_symbol": "source_weapon_copy_state_result.thrown_error",
+      "java_source": "core/src/mindustry/type/Weapon.java",
+      "java_method": "Weapon.copy()",
+      "java_expr": "            throw new RuntimeException(\"very good language design\", suck);",
+      "rule": "RuntimeException on the wrap, the other throw verbatim, else null.",
+      "tests": [
+        "test_c08_weapon_copy_registration",
+        "test_all_c08_weapon_copy_input_evidence_is_exact",
+        "test_weapon_copy_state",
+        "test_reference_graph_and_actual_c08_weapon_copy"
+      ],
+      "runtime_proof": "/root/C08WeaponCopyProof"
+    },
+    "source_weapon_copy_state_result.thrown_message": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_weapon_copy_state",
+      "godot_symbol": "source_weapon_copy_state_result.thrown_message",
+      "java_source": "core/src/mindustry/type/Weapon.java",
+      "java_method": "Weapon.copy()",
+      "java_expr": "            throw new RuntimeException(\"very good language design\", suck);",
+      "rule": "The wrap message, else null.",
+      "tests": [
+        "test_c08_weapon_copy_registration",
+        "test_all_c08_weapon_copy_input_evidence_is_exact",
+        "test_weapon_copy_state",
+        "test_reference_graph_and_actual_c08_weapon_copy"
+      ],
+      "runtime_proof": "/root/C08WeaponCopyProof"
+    },
+    "source_weapon_copy_state_result.thrown_cause": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_weapon_copy_state",
+      "godot_symbol": "source_weapon_copy_state_result.thrown_cause",
+      "java_source": "core/src/mindustry/type/Weapon.java",
+      "java_method": "Weapon.copy()",
+      "java_expr": "            throw new RuntimeException(\"very good language design\", suck);",
+      "rule": "CloneNotSupportedException kept as cause on the wrap, else null.",
+      "tests": [
+        "test_c08_weapon_copy_registration",
+        "test_all_c08_weapon_copy_input_evidence_is_exact",
+        "test_weapon_copy_state",
+        "test_reference_graph_and_actual_c08_weapon_copy"
+      ],
+      "runtime_proof": "/root/C08WeaponCopyProof"
+    },
+    "source_weapon_copy_state_result.thrown_stage": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_weapon_copy_state",
+      "godot_symbol": "source_weapon_copy_state_result.thrown_stage",
+      "java_source": "core/src/mindustry/type/Weapon.java",
+      "java_method": "Weapon.copy()",
+      "java_expr": "    public Weapon copy(){",
+      "rule": "clone on any throw, else null.",
+      "tests": [
+        "test_c08_weapon_copy_registration",
+        "test_all_c08_weapon_copy_input_evidence_is_exact",
+        "test_weapon_copy_state",
+        "test_reference_graph_and_actual_c08_weapon_copy"
+      ],
+      "runtime_proof": "/root/C08WeaponCopyProof"
+    },
+    "source_weapon_load_state_input.name": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_weapon_load_state",
+      "godot_symbol": "source_weapon_load_state_input.name",
+      "java_source": "core/src/mindustry/type/Weapon.java",
+      "java_method": "Weapon.load()",
+      "java_expr": "        region = Core.atlas.find(name);",
+      "rule": "Weapon name or null; stringified for atlas finds, forwarded raw to parts.",
+      "tests": [
+        "test_c08_weapon_load_registration",
+        "test_all_c08_weapon_load_input_evidence_is_exact",
+        "test_weapon_load_state",
+        "test_reference_graph_and_actual_c08_weapon_load"
+      ],
+      "runtime_proof": "/root/C08WeaponLoadProof"
+    },
+    "source_weapon_load_state_input.atlas_find_results": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_weapon_load_state",
+      "godot_symbol": "source_weapon_load_state_input.atlas_find_results",
+      "java_source": "core/src/mindustry/type/Weapon.java",
+      "java_method": "Weapon.load()",
+      "java_expr": "        region = Core.atlas.find(name);",
+      "rule": "The four atlas find callee results in region, heat, cell, outline order.",
+      "tests": [
+        "test_c08_weapon_load_registration",
+        "test_all_c08_weapon_load_input_evidence_is_exact",
+        "test_weapon_load_state",
+        "test_reference_graph_and_actual_c08_weapon_load"
+      ],
+      "runtime_proof": "/root/C08WeaponLoadProof"
+    },
+    "source_weapon_load_state_input.atlas_find_throw_index": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_weapon_load_state",
+      "godot_symbol": "source_weapon_load_state_input.atlas_find_throw_index",
+      "java_source": "core/src/mindustry/type/Weapon.java",
+      "java_method": "Weapon.load()",
+      "java_expr": "        region = Core.atlas.find(name);",
+      "rule": "Index of the find that throws, or -1; earlier regions stay assigned.",
+      "tests": [
+        "test_c08_weapon_load_registration",
+        "test_all_c08_weapon_load_input_evidence_is_exact",
+        "test_weapon_load_state",
+        "test_reference_graph_and_actual_c08_weapon_load"
+      ],
+      "runtime_proof": "/root/C08WeaponLoadProof"
+    },
+    "source_weapon_load_state_input.current_region": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_weapon_load_state",
+      "godot_symbol": "source_weapon_load_state_input.current_region",
+      "java_source": "core/src/mindustry/type/Weapon.java",
+      "java_method": "Weapon.load()",
+      "java_expr": "        region = Core.atlas.find(name);",
+      "rule": "Region value kept when its find throws or never runs.",
+      "tests": [
+        "test_c08_weapon_load_registration",
+        "test_all_c08_weapon_load_input_evidence_is_exact",
+        "test_weapon_load_state",
+        "test_reference_graph_and_actual_c08_weapon_load"
+      ],
+      "runtime_proof": "/root/C08WeaponLoadProof"
+    },
+    "source_weapon_load_state_input.current_heat_region": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_weapon_load_state",
+      "godot_symbol": "source_weapon_load_state_input.current_heat_region",
+      "java_source": "core/src/mindustry/type/Weapon.java",
+      "java_method": "Weapon.load()",
+      "java_expr": "        heatRegion = Core.atlas.find(name + \"-heat\");",
+      "rule": "Heat region value kept when its find throws or never runs.",
+      "tests": [
+        "test_c08_weapon_load_registration",
+        "test_all_c08_weapon_load_input_evidence_is_exact",
+        "test_weapon_load_state",
+        "test_reference_graph_and_actual_c08_weapon_load"
+      ],
+      "runtime_proof": "/root/C08WeaponLoadProof"
+    },
+    "source_weapon_load_state_input.current_cell_region": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_weapon_load_state",
+      "godot_symbol": "source_weapon_load_state_input.current_cell_region",
+      "java_source": "core/src/mindustry/type/Weapon.java",
+      "java_method": "Weapon.load()",
+      "java_expr": "        cellRegion = Core.atlas.find(name + \"-cell\");",
+      "rule": "Cell region value kept when its find throws or never runs.",
+      "tests": [
+        "test_c08_weapon_load_registration",
+        "test_all_c08_weapon_load_input_evidence_is_exact",
+        "test_weapon_load_state",
+        "test_reference_graph_and_actual_c08_weapon_load"
+      ],
+      "runtime_proof": "/root/C08WeaponLoadProof"
+    },
+    "source_weapon_load_state_input.current_outline_region": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_weapon_load_state",
+      "godot_symbol": "source_weapon_load_state_input.current_outline_region",
+      "java_source": "core/src/mindustry/type/Weapon.java",
+      "java_method": "Weapon.load()",
+      "java_expr": "        outlineRegion = Core.atlas.find(name + \"-outline\");",
+      "rule": "Outline region value kept when its find throws.",
+      "tests": [
+        "test_c08_weapon_load_registration",
+        "test_all_c08_weapon_load_input_evidence_is_exact",
+        "test_weapon_load_state",
+        "test_reference_graph_and_actual_c08_weapon_load"
+      ],
+      "runtime_proof": "/root/C08WeaponLoadProof"
+    },
+    "source_weapon_load_state_input.parts": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_weapon_load_state",
+      "godot_symbol": "source_weapon_load_state_input.parts",
+      "java_source": "core/src/mindustry/type/Weapon.java",
+      "java_method": "Weapon.load()",
+      "java_expr": "        for(var part : parts){",
+      "rule": "Draw part tokens in order, null entries throw at the shading assignment.",
+      "tests": [
+        "test_c08_weapon_load_registration",
+        "test_all_c08_weapon_load_input_evidence_is_exact",
+        "test_weapon_load_state",
+        "test_reference_graph_and_actual_c08_weapon_load"
+      ],
+      "runtime_proof": "/root/C08WeaponLoadProof"
+    },
+    "source_weapon_load_state_input.part_load_throw_index": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_weapon_load_state",
+      "godot_symbol": "source_weapon_load_state_input.part_load_throw_index",
+      "java_source": "core/src/mindustry/type/Weapon.java",
+      "java_method": "Weapon.load()",
+      "java_expr": "            part.load(name);",
+      "rule": "Index of the part whose load throws, or -1; its shading is already cleared.",
+      "tests": [
+        "test_c08_weapon_load_registration",
+        "test_all_c08_weapon_load_input_evidence_is_exact",
+        "test_weapon_load_state",
+        "test_reference_graph_and_actual_c08_weapon_load"
+      ],
+      "runtime_proof": "/root/C08WeaponLoadProof"
+    },
+    "source_weapon_load_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_weapon_load_state",
+      "godot_symbol": "source_weapon_load_state_result.ops",
+      "java_source": "core/src/mindustry/type/Weapon.java",
+      "java_method": "Weapon.load()",
+      "java_expr": "            part.load(name);",
+      "rule": "Ordered descriptor ops: four atlas finds, then one part_load per part reached.",
+      "tests": [
+        "test_c08_weapon_load_registration",
+        "test_all_c08_weapon_load_input_evidence_is_exact",
+        "test_weapon_load_state",
+        "test_reference_graph_and_actual_c08_weapon_load"
+      ],
+      "runtime_proof": "/root/C08WeaponLoadProof"
+    },
+    "source_weapon_load_state_result.region": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_weapon_load_state",
+      "godot_symbol": "source_weapon_load_state_result.region",
+      "java_source": "core/src/mindustry/type/Weapon.java",
+      "java_method": "Weapon.load()",
+      "java_expr": "        region = Core.atlas.find(name);",
+      "rule": "Region after the first find, or the kept value on throw.",
+      "tests": [
+        "test_c08_weapon_load_registration",
+        "test_all_c08_weapon_load_input_evidence_is_exact",
+        "test_weapon_load_state",
+        "test_reference_graph_and_actual_c08_weapon_load"
+      ],
+      "runtime_proof": "/root/C08WeaponLoadProof"
+    },
+    "source_weapon_load_state_result.heat_region": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_weapon_load_state",
+      "godot_symbol": "source_weapon_load_state_result.heat_region",
+      "java_source": "core/src/mindustry/type/Weapon.java",
+      "java_method": "Weapon.load()",
+      "java_expr": "        heatRegion = Core.atlas.find(name + \"-heat\");",
+      "rule": "Heat region after the second find, or the kept value.",
+      "tests": [
+        "test_c08_weapon_load_registration",
+        "test_all_c08_weapon_load_input_evidence_is_exact",
+        "test_weapon_load_state",
+        "test_reference_graph_and_actual_c08_weapon_load"
+      ],
+      "runtime_proof": "/root/C08WeaponLoadProof"
+    },
+    "source_weapon_load_state_result.cell_region": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_weapon_load_state",
+      "godot_symbol": "source_weapon_load_state_result.cell_region",
+      "java_source": "core/src/mindustry/type/Weapon.java",
+      "java_method": "Weapon.load()",
+      "java_expr": "        cellRegion = Core.atlas.find(name + \"-cell\");",
+      "rule": "Cell region after the third find, or the kept value.",
+      "tests": [
+        "test_c08_weapon_load_registration",
+        "test_all_c08_weapon_load_input_evidence_is_exact",
+        "test_weapon_load_state",
+        "test_reference_graph_and_actual_c08_weapon_load"
+      ],
+      "runtime_proof": "/root/C08WeaponLoadProof"
+    },
+    "source_weapon_load_state_result.outline_region": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_weapon_load_state",
+      "godot_symbol": "source_weapon_load_state_result.outline_region",
+      "java_source": "core/src/mindustry/type/Weapon.java",
+      "java_method": "Weapon.load()",
+      "java_expr": "        outlineRegion = Core.atlas.find(name + \"-outline\");",
+      "rule": "Outline region after the fourth find, or the kept value.",
+      "tests": [
+        "test_c08_weapon_load_registration",
+        "test_all_c08_weapon_load_input_evidence_is_exact",
+        "test_weapon_load_state",
+        "test_reference_graph_and_actual_c08_weapon_load"
+      ],
+      "runtime_proof": "/root/C08WeaponLoadProof"
+    },
+    "source_weapon_load_state_result.parts_state": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_weapon_load_state",
+      "godot_symbol": "source_weapon_load_state_result.parts_state",
+      "java_source": "core/src/mindustry/type/Weapon.java",
+      "java_method": "Weapon.load()",
+      "java_expr": "            part.turretShading = false;",
+      "rule": "Per-part shading and status: untouched, shading_cleared or loaded.",
+      "tests": [
+        "test_c08_weapon_load_registration",
+        "test_all_c08_weapon_load_input_evidence_is_exact",
+        "test_weapon_load_state",
+        "test_reference_graph_and_actual_c08_weapon_load"
+      ],
+      "runtime_proof": "/root/C08WeaponLoadProof"
+    },
+    "source_weapon_load_state_result.thrown_error": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_weapon_load_state",
+      "godot_symbol": "source_weapon_load_state_result.thrown_error",
+      "java_source": "core/src/mindustry/type/Weapon.java",
+      "java_method": "Weapon.load()",
+      "java_expr": "    public void load(){",
+      "rule": "NullPointerException for a null part, RuntimeException for a callee throw, else null.",
+      "tests": [
+        "test_c08_weapon_load_registration",
+        "test_all_c08_weapon_load_input_evidence_is_exact",
+        "test_weapon_load_state",
+        "test_reference_graph_and_actual_c08_weapon_load"
+      ],
+      "runtime_proof": "/root/C08WeaponLoadProof"
+    },
+    "source_weapon_load_state_result.thrown_stage": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_weapon_load_state",
+      "godot_symbol": "source_weapon_load_state_result.thrown_stage",
+      "java_source": "core/src/mindustry/type/Weapon.java",
+      "java_method": "Weapon.load()",
+      "java_expr": "    public void load(){",
+      "rule": "atlas_find, part_turret_shading or part_load, else null.",
+      "tests": [
+        "test_c08_weapon_load_registration",
+        "test_all_c08_weapon_load_input_evidence_is_exact",
+        "test_weapon_load_state",
+        "test_reference_graph_and_actual_c08_weapon_load"
+      ],
+      "runtime_proof": "/root/C08WeaponLoadProof"
+    },
+    "source_weapon_load_state_result.thrown_index": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_weapon_load_state",
+      "godot_symbol": "source_weapon_load_state_result.thrown_index",
+      "java_source": "core/src/mindustry/type/Weapon.java",
+      "java_method": "Weapon.load()",
+      "java_expr": "    public void load(){",
+      "rule": "Index of the throwing find or part, else null.",
+      "tests": [
+        "test_c08_weapon_load_registration",
+        "test_all_c08_weapon_load_input_evidence_is_exact",
+        "test_weapon_load_state",
+        "test_reference_graph_and_actual_c08_weapon_load"
+      ],
+      "runtime_proof": "/root/C08WeaponLoadProof"
+    },
+    "source_weapon_to_string_state_input.name": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_weapon_to_string_state",
+      "godot_symbol": "source_weapon_to_string_state_input.name",
+      "java_source": "core/src/mindustry/type/Weapon.java",
+      "java_method": "Weapon.toString()",
+      "java_expr": "        return name == null || name.isEmpty() ? \"Weapon\" : \"Weapon: \" + name;",
+      "rule": "Weapon name or null.",
+      "tests": [
+        "test_c08_weapon_to_string_registration",
+        "test_all_c08_weapon_to_string_input_evidence_is_exact",
+        "test_weapon_to_string_state",
+        "test_reference_graph_and_actual_c08_weapon_to_string"
+      ],
+      "runtime_proof": "/root/C08WeaponToStringProof"
+    },
+    "source_weapon_to_string_state_result.result": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_weapon_to_string_state",
+      "godot_symbol": "source_weapon_to_string_state_result.result",
+      "java_source": "core/src/mindustry/type/Weapon.java",
+      "java_method": "Weapon.toString()",
+      "java_expr": "        return name == null || name.isEmpty() ? \"Weapon\" : \"Weapon: \" + name;",
+      "rule": "Bare Weapon for a null or empty name, else the prefixed name verbatim.",
+      "tests": [
+        "test_c08_weapon_to_string_registration",
+        "test_all_c08_weapon_to_string_input_evidence_is_exact",
+        "test_weapon_to_string_state",
+        "test_reference_graph_and_actual_c08_weapon_to_string"
+      ],
+      "runtime_proof": "/root/C08WeaponToStringProof"
+    },
+    "source_weapon_to_string_state_result.name_null": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_weapon_to_string_state",
+      "godot_symbol": "source_weapon_to_string_state_result.name_null",
+      "java_source": "core/src/mindustry/type/Weapon.java",
+      "java_method": "Weapon.toString()",
+      "java_expr": "        return name == null || name.isEmpty() ? \"Weapon\" : \"Weapon: \" + name;",
+      "rule": "True for a null name.",
+      "tests": [
+        "test_c08_weapon_to_string_registration",
+        "test_all_c08_weapon_to_string_input_evidence_is_exact",
+        "test_weapon_to_string_state",
+        "test_reference_graph_and_actual_c08_weapon_to_string"
+      ],
+      "runtime_proof": "/root/C08WeaponToStringProof"
+    },
+    "source_weapon_to_string_state_result.name_empty": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_weapon_to_string_state",
+      "godot_symbol": "source_weapon_to_string_state_result.name_empty",
+      "java_source": "core/src/mindustry/type/Weapon.java",
+      "java_method": "Weapon.toString()",
+      "java_expr": "        return name == null || name.isEmpty() ? \"Weapon\" : \"Weapon: \" + name;",
+      "rule": "True for an empty non-null name; whitespace is not empty.",
+      "tests": [
+        "test_c08_weapon_to_string_registration",
+        "test_all_c08_weapon_to_string_input_evidence_is_exact",
+        "test_weapon_to_string_state",
+        "test_reference_graph_and_actual_c08_weapon_to_string"
+      ],
+      "runtime_proof": "/root/C08WeaponToStringProof"
     }
   },
   "version": 1

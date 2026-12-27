@@ -1140,6 +1140,7 @@ nhãn slot — số thật cấp lúc spawn từ allocations.json.
 - [ ] N2914 `C08RendererShowLandingProof` — Linux GREEN 2026-12-27 (8 key). First commit: f7d63b24.
 - [ ] N2915 `C08RendererShowLaunchProof` — Linux GREEN 2026-12-27 (8 key). First commit: 6aa631b0.
 - [ ] N2916 `C08TypeIoWritePayloadProof` + `C08TypeIoReadPayloadProof` + `C08WeaponHasStatsProof` + `C08WeaponFindTargetProof` + `C08WeaponCheckTargetProof` + `C08WeaponBulletRotationProof` — Linux GREEN 2026-12-27 (8 key each). First commit: d5f4aa7c.
+- [ ] N2917 `C08WeaponAddStatsProof` + `C08WeaponFlipProof` + `C08WeaponCopyProof` + `C08WeaponLoadProof` + `C08WeaponToStringProof` — Linux GREEN 2026-12-27 (8 key each). First commit: fbd5be8c.
 - [ ] N2898 `C08NetHandleClientReceivedProof` + `C08NetHandleServerReceivedProof` — Linux GREEN 2026-12-23 (8 key each). First commit: fa72769e.
 - [ ] N2897 `C08NetConnectProof` + `C08NetCloseServerProof` + `C08NetDisconnectProof` + `C08NetSendProof` + `C08NetSendExceptProof` — Linux GREEN 2026-12-23 (8 key each). First commit: abc5df94.
 - [ ] N2886 `C08BlocksLoadProof` — Linux GREEN 2026-12-22 (8 key). First commit: c382eaad.

@@ -11702,6 +11702,248 @@
       "rule": "Source-backed UnitType weapons.sumf(Weapon::dps) read from UnitType.java:1136.",
       "return_type": "Dictionary"
     },
+    "SourceWeaponsCoreState.source_weapon_add_stats_state; SourceWeaponsCoreState.source_weapon_flip_state; SourceWeaponsCoreState.source_weapon_copy_state; SourceWeaponsCoreState.source_weapon_load_state; SourceWeaponsCoreState.source_weapon_to_string_state": {
+      "canonical_contract": "source_api_contracts.SourceWeaponsCoreState.source_weapon_add_stats_state; SourceWeaponsCoreState.source_weapon_flip_state; SourceWeaponsCoreState.source_weapon_copy_state; SourceWeaponsCoreState.source_weapon_load_state; SourceWeaponsCoreState.source_weapon_to_string_state",
+      "status": "active",
+      "source_slice": "N2917",
+      "java_source": "core/src/mindustry/type/Weapon.java",
+      "source_method": "Weapon.addStats(UnitType,Table); Weapon.flip(); Weapon.copy(); Weapon.load(); Weapon.toString()",
+      "params": [
+        {
+          "name": "unit_type",
+          "type": "Variant",
+          "schema": "source_weapon_add_stats_state_input.unit_type"
+        },
+        {
+          "name": "table_null",
+          "type": "bool",
+          "schema": "source_weapon_add_stats_state_input.table_null"
+        },
+        {
+          "name": "inaccuracy",
+          "type": "float",
+          "schema": "source_weapon_add_stats_state_input.inaccuracy"
+        },
+        {
+          "name": "stat_inaccuracy_localized",
+          "type": "Variant",
+          "schema": "source_weapon_add_stats_state_input.stat_inaccuracy_localized"
+        },
+        {
+          "name": "stat_degrees_localized",
+          "type": "Variant",
+          "schema": "source_weapon_add_stats_state_input.stat_degrees_localized"
+        },
+        {
+          "name": "always_continuous",
+          "type": "bool",
+          "schema": "source_weapon_add_stats_state_input.always_continuous"
+        },
+        {
+          "name": "reload",
+          "type": "float",
+          "schema": "source_weapon_add_stats_state_input.reload"
+        },
+        {
+          "name": "bullet",
+          "type": "Variant",
+          "schema": "source_weapon_add_stats_state_input.bullet"
+        },
+        {
+          "name": "bullet_kill_shooter",
+          "type": "Variant",
+          "schema": "source_weapon_add_stats_state_input.bullet_kill_shooter"
+        },
+        {
+          "name": "stat_reload_localized",
+          "type": "Variant",
+          "schema": "source_weapon_add_stats_state_input.stat_reload_localized"
+        },
+        {
+          "name": "mirror",
+          "type": "bool",
+          "schema": "source_weapon_add_stats_state_input.mirror"
+        },
+        {
+          "name": "shoot",
+          "type": "Variant",
+          "schema": "source_weapon_add_stats_state_input.shoot"
+        },
+        {
+          "name": "shoot_shots",
+          "type": "int",
+          "schema": "source_weapon_add_stats_state_input.shoot_shots"
+        },
+        {
+          "name": "stat_per_second_localized",
+          "type": "Variant",
+          "schema": "source_weapon_add_stats_state_input.stat_per_second_localized"
+        },
+        {
+          "name": "x",
+          "type": "float",
+          "schema": "source_weapon_flip_state_input.x"
+        },
+        {
+          "name": "shoot_x",
+          "type": "float",
+          "schema": "source_weapon_flip_state_input.shoot_x"
+        },
+        {
+          "name": "base_rotation",
+          "type": "float",
+          "schema": "source_weapon_flip_state_input.base_rotation"
+        },
+        {
+          "name": "flip_sprite",
+          "type": "bool",
+          "schema": "source_weapon_flip_state_input.flip_sprite"
+        },
+        {
+          "name": "shoot",
+          "type": "Variant",
+          "schema": "source_weapon_flip_state_input.shoot"
+        },
+        {
+          "name": "shoot_copy_result",
+          "type": "Variant",
+          "schema": "source_weapon_flip_state_input.shoot_copy_result"
+        },
+        {
+          "name": "shoot_copy_throws",
+          "type": "bool",
+          "schema": "source_weapon_flip_state_input.shoot_copy_throws"
+        },
+        {
+          "name": "shoot_flip_throws",
+          "type": "bool",
+          "schema": "source_weapon_flip_state_input.shoot_flip_throws"
+        },
+        {
+          "name": "weapon",
+          "type": "Variant",
+          "schema": "source_weapon_copy_state_input.weapon"
+        },
+        {
+          "name": "clone_result",
+          "type": "Variant",
+          "schema": "source_weapon_copy_state_input.clone_result"
+        },
+        {
+          "name": "clone_throws_clone_not_supported",
+          "type": "bool",
+          "schema": "source_weapon_copy_state_input.clone_throws_clone_not_supported"
+        },
+        {
+          "name": "clone_throws_other",
+          "type": "Variant",
+          "schema": "source_weapon_copy_state_input.clone_throws_other"
+        },
+        {
+          "name": "name",
+          "type": "Variant",
+          "schema": "source_weapon_load_state_input.name"
+        },
+        {
+          "name": "atlas_find_results",
+          "type": "Array",
+          "schema": "source_weapon_load_state_input.atlas_find_results"
+        },
+        {
+          "name": "atlas_find_throw_index",
+          "type": "int",
+          "schema": "source_weapon_load_state_input.atlas_find_throw_index"
+        },
+        {
+          "name": "current_region",
+          "type": "Variant",
+          "schema": "source_weapon_load_state_input.current_region"
+        },
+        {
+          "name": "current_heat_region",
+          "type": "Variant",
+          "schema": "source_weapon_load_state_input.current_heat_region"
+        },
+        {
+          "name": "current_cell_region",
+          "type": "Variant",
+          "schema": "source_weapon_load_state_input.current_cell_region"
+        },
+        {
+          "name": "current_outline_region",
+          "type": "Variant",
+          "schema": "source_weapon_load_state_input.current_outline_region"
+        },
+        {
+          "name": "parts",
+          "type": "Array",
+          "schema": "source_weapon_load_state_input.parts"
+        },
+        {
+          "name": "part_load_throw_index",
+          "type": "int",
+          "schema": "source_weapon_load_state_input.part_load_throw_index"
+        },
+        {
+          "name": "name",
+          "type": "Variant",
+          "schema": "source_weapon_to_string_state_input.name"
+        }
+      ],
+      "return_keys": [
+        "ops",
+        "inaccuracy_block",
+        "inaccuracy_int",
+        "reload_block",
+        "auto_fixed",
+        "ammo_displayed",
+        "thrown_error",
+        "thrown_stage",
+        "x",
+        "shoot_x",
+        "base_rotation",
+        "flip_sprite",
+        "shoot",
+        "original_shoot_flipped",
+        "result",
+        "shallow_shared_fields",
+        "thrown_message",
+        "thrown_cause",
+        "region",
+        "heat_region",
+        "cell_region",
+        "outline_region",
+        "parts_state",
+        "thrown_index",
+        "name_null",
+        "name_empty"
+      ],
+      "tests": [
+        "test_c08_weapon_add_stats_registration",
+        "test_all_c08_weapon_add_stats_input_evidence_is_exact",
+        "test_weapon_add_stats_state",
+        "test_reference_graph_and_actual_c08_weapon_add_stats",
+        "test_c08_weapon_flip_registration",
+        "test_all_c08_weapon_flip_input_evidence_is_exact",
+        "test_weapon_flip_state",
+        "test_reference_graph_and_actual_c08_weapon_flip",
+        "test_c08_weapon_copy_registration",
+        "test_all_c08_weapon_copy_input_evidence_is_exact",
+        "test_weapon_copy_state",
+        "test_reference_graph_and_actual_c08_weapon_copy",
+        "test_c08_weapon_load_registration",
+        "test_all_c08_weapon_load_input_evidence_is_exact",
+        "test_weapon_load_state",
+        "test_reference_graph_and_actual_c08_weapon_load",
+        "test_c08_weapon_to_string_registration",
+        "test_all_c08_weapon_to_string_input_evidence_is_exact",
+        "test_weapon_to_string_state",
+        "test_reference_graph_and_actual_c08_weapon_to_string"
+      ],
+      "runtime_proof": "/root/C08WeaponAddStatsProof; /root/C08WeaponFlipProof; /root/C08WeaponCopyProof; /root/C08WeaponLoadProof; /root/C08WeaponToStringProof",
+      "rule": "Source-backed Weapon.addStats(UnitType,Table); Weapon.flip(); Weapon.copy(); Weapon.load(); Weapon.toString() state.",
+      "return_type": "Dictionary"
+    },
     "SourceWeaponsCoreState.source_weapon_cooldown_time_defaults_state": {
       "canonical_contract": "source_api_contracts.SourceWeaponsCoreState.source_weapon_cooldown_time_defaults_state",
       "status": "active",
