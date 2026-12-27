@@ -422013,6 +422013,606 @@
       },
       "runtime_proof": "/root/C08PointDefenseWeaponShootProof",
       "rule": "Source-backed PointDefenseWeapon.shoot(Unit,WeaponMount,float,float,float) state."
+    },
+    "source_planet_draw_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_planet_draw_state",
+      "source_slice": "N2921",
+      "keys": {
+        "mesh": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        mesh.render(params, projection, transform);",
+          "rule": "The @Nullable mesh field token, or null; no guard, null throws at render.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_draw_state"
+          ]
+        },
+        "params": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        mesh.render(params, projection, transform);",
+          "rule": "PlanetParams forwarded verbatim, null included.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_draw_state"
+          ]
+        },
+        "projection": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        mesh.render(params, projection, transform);",
+          "rule": "Projection Mat3D forwarded verbatim, null included.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_draw_state"
+          ]
+        },
+        "transform": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        mesh.render(params, projection, transform);",
+          "rule": "Transform Mat3D forwarded verbatim, null included.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_draw_state"
+          ]
+        },
+        "render_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        mesh.render(params, projection, transform);",
+          "rule": "True when mesh.render itself throws after the forward.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_draw_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PlanetDrawProof",
+      "rule": "Source-backed Planet.draw(PlanetParams,Mat3D,Mat3D) state."
+    },
+    "source_planet_draw_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_planet_draw_state",
+      "source_slice": "N2921",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        mesh.render(params, projection, transform);",
+          "rule": "The mesh_render op with forwarded args when the mesh is present.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_draw_state"
+          ]
+        },
+        "render_called": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        mesh.render(params, projection, transform);",
+          "rule": "True when mesh.render was reached (mesh non-null).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_draw_state"
+          ]
+        },
+        "thrown_error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        mesh.render(params, projection, transform);",
+          "rule": "NullPointerException or RenderThrow token, else null.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_draw_state"
+          ]
+        },
+        "thrown_stage": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        mesh.render(params, projection, transform);",
+          "rule": "mesh_render when thrown, else null.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_draw_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PlanetDrawProof",
+      "rule": "Source-backed Planet.draw(PlanetParams,Mat3D,Mat3D) state."
+    },
+    "source_planet_project_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_planet_project_state",
+      "source_slice": "N2921",
+      "keys": {
+        "sector_null": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        return cam.project(out.set(sector.tile.v).setLength(outlineRad * radius).rotate(Vec3.Y, -getRotation()).add(position));",
+          "rule": "True for a null sector; sector.tile throws first, out untouched.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_project_state"
+          ]
+        },
+        "tile_null": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        return cam.project(out.set(sector.tile.v).setLength(outlineRad * radius).rotate(Vec3.Y, -getRotation()).add(position));",
+          "rule": "True for a null sector.tile; reading tile.v throws, out untouched.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_project_state"
+          ]
+        },
+        "tile_v": {
+          "type": "Vector3",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        return cam.project(out.set(sector.tile.v).setLength(outlineRad * radius).rotate(Vec3.Y, -getRotation()).add(position));",
+          "rule": "sector.tile.v direction copied into out by set.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_project_state"
+          ]
+        },
+        "out_null": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        return cam.project(out.set(sector.tile.v).setLength(outlineRad * radius).rotate(Vec3.Y, -getRotation()).add(position));",
+          "rule": "True for a null out; the set call throws after tile.v was read.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_project_state"
+          ]
+        },
+        "out_before": {
+          "type": "Vector3",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        return cam.project(out.set(sector.tile.v).setLength(outlineRad * radius).rotate(Vec3.Y, -getRotation()).add(position));",
+          "rule": "Out value before the call, kept when sector/tile throws.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_project_state"
+          ]
+        },
+        "outline_rad": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        return cam.project(out.set(sector.tile.v).setLength(outlineRad * radius).rotate(Vec3.Y, -getRotation()).add(position));",
+          "rule": "PlanetRenderer.outlineRad static, carried by the frame.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_project_state"
+          ]
+        },
+        "radius": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        return cam.project(out.set(sector.tile.v).setLength(outlineRad * radius).rotate(Vec3.Y, -getRotation()).add(position));",
+          "rule": "Planet radius field; outline_rad * radius is float32.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_project_state"
+          ]
+        },
+        "rotation": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        return cam.project(out.set(sector.tile.v).setLength(outlineRad * radius).rotate(Vec3.Y, -getRotation()).add(position));",
+          "rule": "getRotation() result in degrees, negated for the Y rotate.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_project_state"
+          ]
+        },
+        "position": {
+          "type": "Vector3",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        return cam.project(out.set(sector.tile.v).setLength(outlineRad * radius).rotate(Vec3.Y, -getRotation()).add(position));",
+          "rule": "Planet position added last.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_project_state"
+          ]
+        },
+        "cam_null": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        return cam.project(out.set(sector.tile.v).setLength(outlineRad * radius).rotate(Vec3.Y, -getRotation()).add(position));",
+          "rule": "True for a null cam; cam.project throws after out mutated.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_project_state"
+          ]
+        },
+        "cam_project_result": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        return cam.project(out.set(sector.tile.v).setLength(outlineRad * radius).rotate(Vec3.Y, -getRotation()).add(position));",
+          "rule": "cam.project callee result returned verbatim.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_project_state"
+          ]
+        },
+        "cam_project_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        return cam.project(out.set(sector.tile.v).setLength(outlineRad * radius).rotate(Vec3.Y, -getRotation()).add(position));",
+          "rule": "True when cam.project throws after out mutated.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_project_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PlanetProjectProof",
+      "rule": "Source-backed Planet.project(Sector,Camera3D,Vec3) state."
+    },
+    "source_planet_project_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_planet_project_state",
+      "source_slice": "N2921",
+      "keys": {
+        "out_after": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        return cam.project(out.set(sector.tile.v).setLength(outlineRad * radius).rotate(Vec3.Y, -getRotation()).add(position));",
+          "rule": "Mutated out vector, out_before on early throw, null when out was null.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_project_state"
+          ]
+        },
+        "scaled_length": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        return cam.project(out.set(sector.tile.v).setLength(outlineRad * radius).rotate(Vec3.Y, -getRotation()).add(position));",
+          "rule": "outline_rad * radius float32, null before setLength is reached.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_project_state"
+          ]
+        },
+        "result": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        return cam.project(out.set(sector.tile.v).setLength(outlineRad * radius).rotate(Vec3.Y, -getRotation()).add(position));",
+          "rule": "cam.project callee result, else null.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_project_state"
+          ]
+        },
+        "thrown_error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        return cam.project(out.set(sector.tile.v).setLength(outlineRad * radius).rotate(Vec3.Y, -getRotation()).add(position));",
+          "rule": "NullPointerException or CamProjectThrow token, else null.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_project_state"
+          ]
+        },
+        "thrown_stage": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        return cam.project(out.set(sector.tile.v).setLength(outlineRad * radius).rotate(Vec3.Y, -getRotation()).add(position));",
+          "rule": "sector_tile, sector_tile_v, out_set or cam_project.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_project_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PlanetProjectProof",
+      "rule": "Source-backed Planet.project(Sector,Camera3D,Vec3) state."
+    },
+    "source_status_effect_draw_timed_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_status_effect_draw_timed_state",
+      "source_slice": "N2921",
+      "keys": {
+        "unit": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/StatusEffect.java",
+          "java_expr": "        draw(unit); //Backwards compatibility",
+          "rule": "Unit forwarded verbatim to the virtual draw(unit), null included.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_status_effect_draw_timed_state"
+          ]
+        },
+        "time": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/StatusEffect.java",
+          "java_expr": "        draw(unit); //Backwards compatibility",
+          "rule": "Ignored completely, never forwarded.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_status_effect_draw_timed_state"
+          ]
+        },
+        "draw_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/StatusEffect.java",
+          "java_expr": "        draw(unit); //Backwards compatibility",
+          "rule": "True when the virtual draw(unit) override throws.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_status_effect_draw_timed_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08StatusEffectDrawTimedProof",
+      "rule": "Source-backed StatusEffect.draw(Unit,float) state."
+    },
+    "source_status_effect_draw_timed_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_status_effect_draw_timed_state",
+      "source_slice": "N2921",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/StatusEffect.java",
+          "java_expr": "        draw(unit); //Backwards compatibility",
+          "rule": "The virtual draw op with the forwarded unit.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_status_effect_draw_timed_state"
+          ]
+        },
+        "draw_called": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/StatusEffect.java",
+          "java_expr": "        draw(unit); //Backwards compatibility",
+          "rule": "True when draw(unit) was reached, always here.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_status_effect_draw_timed_state"
+          ]
+        },
+        "time_forwarded": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/StatusEffect.java",
+          "java_expr": "        draw(unit); //Backwards compatibility",
+          "rule": "Always false: time is dropped.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_status_effect_draw_timed_state"
+          ]
+        },
+        "thrown_error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/StatusEffect.java",
+          "java_expr": "        draw(unit); //Backwards compatibility",
+          "rule": "DrawThrow token when the override throws, else null.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_status_effect_draw_timed_state"
+          ]
+        },
+        "thrown_stage": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/StatusEffect.java",
+          "java_expr": "        draw(unit); //Backwards compatibility",
+          "rule": "draw_unit when thrown, else null.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_status_effect_draw_timed_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08StatusEffectDrawTimedProof",
+      "rule": "Source-backed StatusEffect.draw(Unit,float) state."
+    },
+    "source_unit_type_draw_soft_shadow_state_input": {
+      "status": "active",
+      "owner": "SourceUnitTypeState.source_unit_type_draw_soft_shadow_state",
+      "source_slice": "N2921",
+      "keys": {
+        "unit": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        drawSoftShadow(unit, 1f);",
+          "rule": "Unit forwarded verbatim, null included; null explodes in the callee.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_draw_soft_shadow_state"
+          ]
+        },
+        "delegate_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        drawSoftShadow(unit, 1f);",
+          "rule": "True when the two-arg delegate throws for a non-null unit.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_draw_soft_shadow_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UnitTypeDrawSoftShadowProof",
+      "rule": "Source-backed UnitType.drawSoftShadow(Unit) state."
+    },
+    "source_unit_type_draw_soft_shadow_state_result": {
+      "status": "active",
+      "owner": "SourceUnitTypeState.source_unit_type_draw_soft_shadow_state",
+      "source_slice": "N2921",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        drawSoftShadow(unit, 1f);",
+          "rule": "The draw_soft_shadow forward op with unit and alpha 1.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_draw_soft_shadow_state"
+          ]
+        },
+        "alpha_forwarded": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        drawSoftShadow(unit, 1f);",
+          "rule": "Always exactly 1, the inserted default.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_draw_soft_shadow_state"
+          ]
+        },
+        "thrown_error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        drawSoftShadow(unit, 1f);",
+          "rule": "NullPointerException or DelegateThrow token, else null.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_draw_soft_shadow_state"
+          ]
+        },
+        "thrown_stage": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        drawSoftShadow(unit, 1f);",
+          "rule": "delegate_unit_x or delegate when thrown, else null.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_draw_soft_shadow_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UnitTypeDrawSoftShadowProof",
+      "rule": "Source-backed UnitType.drawSoftShadow(Unit) state."
+    },
+    "source_unit_type_draw_soft_shadow_alpha_state_input": {
+      "status": "active",
+      "owner": "SourceUnitTypeState.source_unit_type_draw_soft_shadow_alpha_state",
+      "source_slice": "N2921",
+      "keys": {
+        "unit_null": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        drawSoftShadow(unit.x, unit.y, unit.rotation, alpha);",
+          "rule": "True for a null unit; unit.x throws before alpha is read.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_draw_soft_shadow_alpha_state"
+          ]
+        },
+        "unit_x": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        drawSoftShadow(unit.x, unit.y, unit.rotation, alpha);",
+          "rule": "Unit x read first.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_draw_soft_shadow_alpha_state"
+          ]
+        },
+        "unit_y": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        drawSoftShadow(unit.x, unit.y, unit.rotation, alpha);",
+          "rule": "Unit y read second.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_draw_soft_shadow_alpha_state"
+          ]
+        },
+        "unit_rotation": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        drawSoftShadow(unit.x, unit.y, unit.rotation, alpha);",
+          "rule": "Unit rotation read third, forwarded without minus 90.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_draw_soft_shadow_alpha_state"
+          ]
+        },
+        "alpha": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        drawSoftShadow(unit.x, unit.y, unit.rotation, alpha);",
+          "rule": "Alpha forwarded verbatim, never clamped or scaled.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_draw_soft_shadow_alpha_state"
+          ]
+        },
+        "delegate_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        drawSoftShadow(unit.x, unit.y, unit.rotation, alpha);",
+          "rule": "True when the four-arg callee throws after the forward.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_draw_soft_shadow_alpha_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UnitTypeDrawSoftShadowAlphaProof",
+      "rule": "Source-backed UnitType.drawSoftShadow(Unit,float) state."
+    },
+    "source_unit_type_draw_soft_shadow_alpha_state_result": {
+      "status": "active",
+      "owner": "SourceUnitTypeState.source_unit_type_draw_soft_shadow_alpha_state",
+      "source_slice": "N2921",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        drawSoftShadow(unit.x, unit.y, unit.rotation, alpha);",
+          "rule": "The draw_soft_shadow_xy forward op when the unit is present.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_draw_soft_shadow_alpha_state"
+          ]
+        },
+        "alpha_forwarded": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        drawSoftShadow(unit.x, unit.y, unit.rotation, alpha);",
+          "rule": "Alpha as forwarded, null when the unit was null.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_draw_soft_shadow_alpha_state"
+          ]
+        },
+        "rotation_forwarded": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        drawSoftShadow(unit.x, unit.y, unit.rotation, alpha);",
+          "rule": "Rotation as forwarded, null when the unit was null.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_draw_soft_shadow_alpha_state"
+          ]
+        },
+        "thrown_error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        drawSoftShadow(unit.x, unit.y, unit.rotation, alpha);",
+          "rule": "NullPointerException or DelegateThrow token, else null.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_draw_soft_shadow_alpha_state"
+          ]
+        },
+        "thrown_stage": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        drawSoftShadow(unit.x, unit.y, unit.rotation, alpha);",
+          "rule": "unit_x or delegate when thrown, else null.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_draw_soft_shadow_alpha_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UnitTypeDrawSoftShadowAlphaProof",
+      "rule": "Source-backed UnitType.drawSoftShadow(Unit,float) state."
     }
   },
   "version": 1

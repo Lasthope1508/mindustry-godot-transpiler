@@ -390073,6 +390073,822 @@
         "test_reference_graph_and_actual_c08_point_defense_weapon_shoot"
       ],
       "runtime_proof": "/root/C08PointDefenseWeaponShootProof"
+    },
+    "source_planet_draw_state_input.mesh": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_draw_state",
+      "godot_symbol": "source_planet_draw_state_input.mesh",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.draw(PlanetParams,Mat3D,Mat3D)",
+      "java_expr": "        mesh.render(params, projection, transform);",
+      "rule": "The @Nullable mesh field token, or null; no guard, null throws at render.",
+      "tests": [
+        "test_c08_planet_draw_registration",
+        "test_all_c08_planet_draw_input_evidence_is_exact",
+        "test_planet_draw_state",
+        "test_reference_graph_and_actual_c08_planet_draw"
+      ],
+      "runtime_proof": "/root/C08PlanetDrawProof"
+    },
+    "source_planet_draw_state_input.params": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_draw_state",
+      "godot_symbol": "source_planet_draw_state_input.params",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.draw(PlanetParams,Mat3D,Mat3D)",
+      "java_expr": "        mesh.render(params, projection, transform);",
+      "rule": "PlanetParams forwarded verbatim, null included.",
+      "tests": [
+        "test_c08_planet_draw_registration",
+        "test_all_c08_planet_draw_input_evidence_is_exact",
+        "test_planet_draw_state",
+        "test_reference_graph_and_actual_c08_planet_draw"
+      ],
+      "runtime_proof": "/root/C08PlanetDrawProof"
+    },
+    "source_planet_draw_state_input.projection": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_draw_state",
+      "godot_symbol": "source_planet_draw_state_input.projection",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.draw(PlanetParams,Mat3D,Mat3D)",
+      "java_expr": "        mesh.render(params, projection, transform);",
+      "rule": "Projection Mat3D forwarded verbatim, null included.",
+      "tests": [
+        "test_c08_planet_draw_registration",
+        "test_all_c08_planet_draw_input_evidence_is_exact",
+        "test_planet_draw_state",
+        "test_reference_graph_and_actual_c08_planet_draw"
+      ],
+      "runtime_proof": "/root/C08PlanetDrawProof"
+    },
+    "source_planet_draw_state_input.transform": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_draw_state",
+      "godot_symbol": "source_planet_draw_state_input.transform",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.draw(PlanetParams,Mat3D,Mat3D)",
+      "java_expr": "        mesh.render(params, projection, transform);",
+      "rule": "Transform Mat3D forwarded verbatim, null included.",
+      "tests": [
+        "test_c08_planet_draw_registration",
+        "test_all_c08_planet_draw_input_evidence_is_exact",
+        "test_planet_draw_state",
+        "test_reference_graph_and_actual_c08_planet_draw"
+      ],
+      "runtime_proof": "/root/C08PlanetDrawProof"
+    },
+    "source_planet_draw_state_input.render_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_draw_state",
+      "godot_symbol": "source_planet_draw_state_input.render_throws",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.draw(PlanetParams,Mat3D,Mat3D)",
+      "java_expr": "        mesh.render(params, projection, transform);",
+      "rule": "True when mesh.render itself throws after the forward.",
+      "tests": [
+        "test_c08_planet_draw_registration",
+        "test_all_c08_planet_draw_input_evidence_is_exact",
+        "test_planet_draw_state",
+        "test_reference_graph_and_actual_c08_planet_draw"
+      ],
+      "runtime_proof": "/root/C08PlanetDrawProof"
+    },
+    "source_planet_draw_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_draw_state",
+      "godot_symbol": "source_planet_draw_state_result.ops",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.draw(PlanetParams,Mat3D,Mat3D)",
+      "java_expr": "        mesh.render(params, projection, transform);",
+      "rule": "The mesh_render op with forwarded args when the mesh is present.",
+      "tests": [
+        "test_c08_planet_draw_registration",
+        "test_all_c08_planet_draw_input_evidence_is_exact",
+        "test_planet_draw_state",
+        "test_reference_graph_and_actual_c08_planet_draw"
+      ],
+      "runtime_proof": "/root/C08PlanetDrawProof"
+    },
+    "source_planet_draw_state_result.render_called": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_draw_state",
+      "godot_symbol": "source_planet_draw_state_result.render_called",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.draw(PlanetParams,Mat3D,Mat3D)",
+      "java_expr": "        mesh.render(params, projection, transform);",
+      "rule": "True when mesh.render was reached (mesh non-null).",
+      "tests": [
+        "test_c08_planet_draw_registration",
+        "test_all_c08_planet_draw_input_evidence_is_exact",
+        "test_planet_draw_state",
+        "test_reference_graph_and_actual_c08_planet_draw"
+      ],
+      "runtime_proof": "/root/C08PlanetDrawProof"
+    },
+    "source_planet_draw_state_result.thrown_error": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_draw_state",
+      "godot_symbol": "source_planet_draw_state_result.thrown_error",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.draw(PlanetParams,Mat3D,Mat3D)",
+      "java_expr": "        mesh.render(params, projection, transform);",
+      "rule": "NullPointerException or RenderThrow token, else null.",
+      "tests": [
+        "test_c08_planet_draw_registration",
+        "test_all_c08_planet_draw_input_evidence_is_exact",
+        "test_planet_draw_state",
+        "test_reference_graph_and_actual_c08_planet_draw"
+      ],
+      "runtime_proof": "/root/C08PlanetDrawProof"
+    },
+    "source_planet_draw_state_result.thrown_stage": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_draw_state",
+      "godot_symbol": "source_planet_draw_state_result.thrown_stage",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.draw(PlanetParams,Mat3D,Mat3D)",
+      "java_expr": "        mesh.render(params, projection, transform);",
+      "rule": "mesh_render when thrown, else null.",
+      "tests": [
+        "test_c08_planet_draw_registration",
+        "test_all_c08_planet_draw_input_evidence_is_exact",
+        "test_planet_draw_state",
+        "test_reference_graph_and_actual_c08_planet_draw"
+      ],
+      "runtime_proof": "/root/C08PlanetDrawProof"
+    },
+    "source_planet_project_state_input.sector_null": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_project_state",
+      "godot_symbol": "source_planet_project_state_input.sector_null",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.project(Sector,Camera3D,Vec3)",
+      "java_expr": "        return cam.project(out.set(sector.tile.v).setLength(outlineRad * radius).rotate(Vec3.Y, -getRotation()).add(position));",
+      "rule": "True for a null sector; sector.tile throws first, out untouched.",
+      "tests": [
+        "test_c08_planet_project_registration",
+        "test_all_c08_planet_project_input_evidence_is_exact",
+        "test_planet_project_state",
+        "test_reference_graph_and_actual_c08_planet_project"
+      ],
+      "runtime_proof": "/root/C08PlanetProjectProof"
+    },
+    "source_planet_project_state_input.tile_null": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_project_state",
+      "godot_symbol": "source_planet_project_state_input.tile_null",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.project(Sector,Camera3D,Vec3)",
+      "java_expr": "        return cam.project(out.set(sector.tile.v).setLength(outlineRad * radius).rotate(Vec3.Y, -getRotation()).add(position));",
+      "rule": "True for a null sector.tile; reading tile.v throws, out untouched.",
+      "tests": [
+        "test_c08_planet_project_registration",
+        "test_all_c08_planet_project_input_evidence_is_exact",
+        "test_planet_project_state",
+        "test_reference_graph_and_actual_c08_planet_project"
+      ],
+      "runtime_proof": "/root/C08PlanetProjectProof"
+    },
+    "source_planet_project_state_input.tile_v": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_project_state",
+      "godot_symbol": "source_planet_project_state_input.tile_v",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.project(Sector,Camera3D,Vec3)",
+      "java_expr": "        return cam.project(out.set(sector.tile.v).setLength(outlineRad * radius).rotate(Vec3.Y, -getRotation()).add(position));",
+      "rule": "sector.tile.v direction copied into out by set.",
+      "tests": [
+        "test_c08_planet_project_registration",
+        "test_all_c08_planet_project_input_evidence_is_exact",
+        "test_planet_project_state",
+        "test_reference_graph_and_actual_c08_planet_project"
+      ],
+      "runtime_proof": "/root/C08PlanetProjectProof"
+    },
+    "source_planet_project_state_input.out_null": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_project_state",
+      "godot_symbol": "source_planet_project_state_input.out_null",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.project(Sector,Camera3D,Vec3)",
+      "java_expr": "        return cam.project(out.set(sector.tile.v).setLength(outlineRad * radius).rotate(Vec3.Y, -getRotation()).add(position));",
+      "rule": "True for a null out; the set call throws after tile.v was read.",
+      "tests": [
+        "test_c08_planet_project_registration",
+        "test_all_c08_planet_project_input_evidence_is_exact",
+        "test_planet_project_state",
+        "test_reference_graph_and_actual_c08_planet_project"
+      ],
+      "runtime_proof": "/root/C08PlanetProjectProof"
+    },
+    "source_planet_project_state_input.out_before": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_project_state",
+      "godot_symbol": "source_planet_project_state_input.out_before",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.project(Sector,Camera3D,Vec3)",
+      "java_expr": "        return cam.project(out.set(sector.tile.v).setLength(outlineRad * radius).rotate(Vec3.Y, -getRotation()).add(position));",
+      "rule": "Out value before the call, kept when sector/tile throws.",
+      "tests": [
+        "test_c08_planet_project_registration",
+        "test_all_c08_planet_project_input_evidence_is_exact",
+        "test_planet_project_state",
+        "test_reference_graph_and_actual_c08_planet_project"
+      ],
+      "runtime_proof": "/root/C08PlanetProjectProof"
+    },
+    "source_planet_project_state_input.outline_rad": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_project_state",
+      "godot_symbol": "source_planet_project_state_input.outline_rad",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.project(Sector,Camera3D,Vec3)",
+      "java_expr": "        return cam.project(out.set(sector.tile.v).setLength(outlineRad * radius).rotate(Vec3.Y, -getRotation()).add(position));",
+      "rule": "PlanetRenderer.outlineRad static, carried by the frame.",
+      "tests": [
+        "test_c08_planet_project_registration",
+        "test_all_c08_planet_project_input_evidence_is_exact",
+        "test_planet_project_state",
+        "test_reference_graph_and_actual_c08_planet_project"
+      ],
+      "runtime_proof": "/root/C08PlanetProjectProof"
+    },
+    "source_planet_project_state_input.radius": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_project_state",
+      "godot_symbol": "source_planet_project_state_input.radius",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.project(Sector,Camera3D,Vec3)",
+      "java_expr": "        return cam.project(out.set(sector.tile.v).setLength(outlineRad * radius).rotate(Vec3.Y, -getRotation()).add(position));",
+      "rule": "Planet radius field; outline_rad * radius is float32.",
+      "tests": [
+        "test_c08_planet_project_registration",
+        "test_all_c08_planet_project_input_evidence_is_exact",
+        "test_planet_project_state",
+        "test_reference_graph_and_actual_c08_planet_project"
+      ],
+      "runtime_proof": "/root/C08PlanetProjectProof"
+    },
+    "source_planet_project_state_input.rotation": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_project_state",
+      "godot_symbol": "source_planet_project_state_input.rotation",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.project(Sector,Camera3D,Vec3)",
+      "java_expr": "        return cam.project(out.set(sector.tile.v).setLength(outlineRad * radius).rotate(Vec3.Y, -getRotation()).add(position));",
+      "rule": "getRotation() result in degrees, negated for the Y rotate.",
+      "tests": [
+        "test_c08_planet_project_registration",
+        "test_all_c08_planet_project_input_evidence_is_exact",
+        "test_planet_project_state",
+        "test_reference_graph_and_actual_c08_planet_project"
+      ],
+      "runtime_proof": "/root/C08PlanetProjectProof"
+    },
+    "source_planet_project_state_input.position": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_project_state",
+      "godot_symbol": "source_planet_project_state_input.position",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.project(Sector,Camera3D,Vec3)",
+      "java_expr": "        return cam.project(out.set(sector.tile.v).setLength(outlineRad * radius).rotate(Vec3.Y, -getRotation()).add(position));",
+      "rule": "Planet position added last.",
+      "tests": [
+        "test_c08_planet_project_registration",
+        "test_all_c08_planet_project_input_evidence_is_exact",
+        "test_planet_project_state",
+        "test_reference_graph_and_actual_c08_planet_project"
+      ],
+      "runtime_proof": "/root/C08PlanetProjectProof"
+    },
+    "source_planet_project_state_input.cam_null": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_project_state",
+      "godot_symbol": "source_planet_project_state_input.cam_null",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.project(Sector,Camera3D,Vec3)",
+      "java_expr": "        return cam.project(out.set(sector.tile.v).setLength(outlineRad * radius).rotate(Vec3.Y, -getRotation()).add(position));",
+      "rule": "True for a null cam; cam.project throws after out mutated.",
+      "tests": [
+        "test_c08_planet_project_registration",
+        "test_all_c08_planet_project_input_evidence_is_exact",
+        "test_planet_project_state",
+        "test_reference_graph_and_actual_c08_planet_project"
+      ],
+      "runtime_proof": "/root/C08PlanetProjectProof"
+    },
+    "source_planet_project_state_input.cam_project_result": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_project_state",
+      "godot_symbol": "source_planet_project_state_input.cam_project_result",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.project(Sector,Camera3D,Vec3)",
+      "java_expr": "        return cam.project(out.set(sector.tile.v).setLength(outlineRad * radius).rotate(Vec3.Y, -getRotation()).add(position));",
+      "rule": "cam.project callee result returned verbatim.",
+      "tests": [
+        "test_c08_planet_project_registration",
+        "test_all_c08_planet_project_input_evidence_is_exact",
+        "test_planet_project_state",
+        "test_reference_graph_and_actual_c08_planet_project"
+      ],
+      "runtime_proof": "/root/C08PlanetProjectProof"
+    },
+    "source_planet_project_state_input.cam_project_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_project_state",
+      "godot_symbol": "source_planet_project_state_input.cam_project_throws",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.project(Sector,Camera3D,Vec3)",
+      "java_expr": "        return cam.project(out.set(sector.tile.v).setLength(outlineRad * radius).rotate(Vec3.Y, -getRotation()).add(position));",
+      "rule": "True when cam.project throws after out mutated.",
+      "tests": [
+        "test_c08_planet_project_registration",
+        "test_all_c08_planet_project_input_evidence_is_exact",
+        "test_planet_project_state",
+        "test_reference_graph_and_actual_c08_planet_project"
+      ],
+      "runtime_proof": "/root/C08PlanetProjectProof"
+    },
+    "source_planet_project_state_result.out_after": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_project_state",
+      "godot_symbol": "source_planet_project_state_result.out_after",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.project(Sector,Camera3D,Vec3)",
+      "java_expr": "        return cam.project(out.set(sector.tile.v).setLength(outlineRad * radius).rotate(Vec3.Y, -getRotation()).add(position));",
+      "rule": "Mutated out vector, out_before on early throw, null when out was null.",
+      "tests": [
+        "test_c08_planet_project_registration",
+        "test_all_c08_planet_project_input_evidence_is_exact",
+        "test_planet_project_state",
+        "test_reference_graph_and_actual_c08_planet_project"
+      ],
+      "runtime_proof": "/root/C08PlanetProjectProof"
+    },
+    "source_planet_project_state_result.scaled_length": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_project_state",
+      "godot_symbol": "source_planet_project_state_result.scaled_length",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.project(Sector,Camera3D,Vec3)",
+      "java_expr": "        return cam.project(out.set(sector.tile.v).setLength(outlineRad * radius).rotate(Vec3.Y, -getRotation()).add(position));",
+      "rule": "outline_rad * radius float32, null before setLength is reached.",
+      "tests": [
+        "test_c08_planet_project_registration",
+        "test_all_c08_planet_project_input_evidence_is_exact",
+        "test_planet_project_state",
+        "test_reference_graph_and_actual_c08_planet_project"
+      ],
+      "runtime_proof": "/root/C08PlanetProjectProof"
+    },
+    "source_planet_project_state_result.result": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_project_state",
+      "godot_symbol": "source_planet_project_state_result.result",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.project(Sector,Camera3D,Vec3)",
+      "java_expr": "        return cam.project(out.set(sector.tile.v).setLength(outlineRad * radius).rotate(Vec3.Y, -getRotation()).add(position));",
+      "rule": "cam.project callee result, else null.",
+      "tests": [
+        "test_c08_planet_project_registration",
+        "test_all_c08_planet_project_input_evidence_is_exact",
+        "test_planet_project_state",
+        "test_reference_graph_and_actual_c08_planet_project"
+      ],
+      "runtime_proof": "/root/C08PlanetProjectProof"
+    },
+    "source_planet_project_state_result.thrown_error": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_project_state",
+      "godot_symbol": "source_planet_project_state_result.thrown_error",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.project(Sector,Camera3D,Vec3)",
+      "java_expr": "        return cam.project(out.set(sector.tile.v).setLength(outlineRad * radius).rotate(Vec3.Y, -getRotation()).add(position));",
+      "rule": "NullPointerException or CamProjectThrow token, else null.",
+      "tests": [
+        "test_c08_planet_project_registration",
+        "test_all_c08_planet_project_input_evidence_is_exact",
+        "test_planet_project_state",
+        "test_reference_graph_and_actual_c08_planet_project"
+      ],
+      "runtime_proof": "/root/C08PlanetProjectProof"
+    },
+    "source_planet_project_state_result.thrown_stage": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_project_state",
+      "godot_symbol": "source_planet_project_state_result.thrown_stage",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.project(Sector,Camera3D,Vec3)",
+      "java_expr": "        return cam.project(out.set(sector.tile.v).setLength(outlineRad * radius).rotate(Vec3.Y, -getRotation()).add(position));",
+      "rule": "sector_tile, sector_tile_v, out_set or cam_project.",
+      "tests": [
+        "test_c08_planet_project_registration",
+        "test_all_c08_planet_project_input_evidence_is_exact",
+        "test_planet_project_state",
+        "test_reference_graph_and_actual_c08_planet_project"
+      ],
+      "runtime_proof": "/root/C08PlanetProjectProof"
+    },
+    "source_status_effect_draw_timed_state_input.unit": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_status_effect_draw_timed_state",
+      "godot_symbol": "source_status_effect_draw_timed_state_input.unit",
+      "java_source": "core/src/mindustry/type/StatusEffect.java",
+      "java_method": "StatusEffect.draw(Unit,float)",
+      "java_expr": "        draw(unit); //Backwards compatibility",
+      "rule": "Unit forwarded verbatim to the virtual draw(unit), null included.",
+      "tests": [
+        "test_c08_status_effect_draw_timed_registration",
+        "test_all_c08_status_effect_draw_timed_input_evidence_is_exact",
+        "test_status_effect_draw_timed_state",
+        "test_reference_graph_and_actual_c08_status_effect_draw_timed"
+      ],
+      "runtime_proof": "/root/C08StatusEffectDrawTimedProof"
+    },
+    "source_status_effect_draw_timed_state_input.time": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_status_effect_draw_timed_state",
+      "godot_symbol": "source_status_effect_draw_timed_state_input.time",
+      "java_source": "core/src/mindustry/type/StatusEffect.java",
+      "java_method": "StatusEffect.draw(Unit,float)",
+      "java_expr": "        draw(unit); //Backwards compatibility",
+      "rule": "Ignored completely, never forwarded.",
+      "tests": [
+        "test_c08_status_effect_draw_timed_registration",
+        "test_all_c08_status_effect_draw_timed_input_evidence_is_exact",
+        "test_status_effect_draw_timed_state",
+        "test_reference_graph_and_actual_c08_status_effect_draw_timed"
+      ],
+      "runtime_proof": "/root/C08StatusEffectDrawTimedProof"
+    },
+    "source_status_effect_draw_timed_state_input.draw_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_status_effect_draw_timed_state",
+      "godot_symbol": "source_status_effect_draw_timed_state_input.draw_throws",
+      "java_source": "core/src/mindustry/type/StatusEffect.java",
+      "java_method": "StatusEffect.draw(Unit,float)",
+      "java_expr": "        draw(unit); //Backwards compatibility",
+      "rule": "True when the virtual draw(unit) override throws.",
+      "tests": [
+        "test_c08_status_effect_draw_timed_registration",
+        "test_all_c08_status_effect_draw_timed_input_evidence_is_exact",
+        "test_status_effect_draw_timed_state",
+        "test_reference_graph_and_actual_c08_status_effect_draw_timed"
+      ],
+      "runtime_proof": "/root/C08StatusEffectDrawTimedProof"
+    },
+    "source_status_effect_draw_timed_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_status_effect_draw_timed_state",
+      "godot_symbol": "source_status_effect_draw_timed_state_result.ops",
+      "java_source": "core/src/mindustry/type/StatusEffect.java",
+      "java_method": "StatusEffect.draw(Unit,float)",
+      "java_expr": "        draw(unit); //Backwards compatibility",
+      "rule": "The virtual draw op with the forwarded unit.",
+      "tests": [
+        "test_c08_status_effect_draw_timed_registration",
+        "test_all_c08_status_effect_draw_timed_input_evidence_is_exact",
+        "test_status_effect_draw_timed_state",
+        "test_reference_graph_and_actual_c08_status_effect_draw_timed"
+      ],
+      "runtime_proof": "/root/C08StatusEffectDrawTimedProof"
+    },
+    "source_status_effect_draw_timed_state_result.draw_called": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_status_effect_draw_timed_state",
+      "godot_symbol": "source_status_effect_draw_timed_state_result.draw_called",
+      "java_source": "core/src/mindustry/type/StatusEffect.java",
+      "java_method": "StatusEffect.draw(Unit,float)",
+      "java_expr": "        draw(unit); //Backwards compatibility",
+      "rule": "True when draw(unit) was reached, always here.",
+      "tests": [
+        "test_c08_status_effect_draw_timed_registration",
+        "test_all_c08_status_effect_draw_timed_input_evidence_is_exact",
+        "test_status_effect_draw_timed_state",
+        "test_reference_graph_and_actual_c08_status_effect_draw_timed"
+      ],
+      "runtime_proof": "/root/C08StatusEffectDrawTimedProof"
+    },
+    "source_status_effect_draw_timed_state_result.time_forwarded": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_status_effect_draw_timed_state",
+      "godot_symbol": "source_status_effect_draw_timed_state_result.time_forwarded",
+      "java_source": "core/src/mindustry/type/StatusEffect.java",
+      "java_method": "StatusEffect.draw(Unit,float)",
+      "java_expr": "        draw(unit); //Backwards compatibility",
+      "rule": "Always false: time is dropped.",
+      "tests": [
+        "test_c08_status_effect_draw_timed_registration",
+        "test_all_c08_status_effect_draw_timed_input_evidence_is_exact",
+        "test_status_effect_draw_timed_state",
+        "test_reference_graph_and_actual_c08_status_effect_draw_timed"
+      ],
+      "runtime_proof": "/root/C08StatusEffectDrawTimedProof"
+    },
+    "source_status_effect_draw_timed_state_result.thrown_error": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_status_effect_draw_timed_state",
+      "godot_symbol": "source_status_effect_draw_timed_state_result.thrown_error",
+      "java_source": "core/src/mindustry/type/StatusEffect.java",
+      "java_method": "StatusEffect.draw(Unit,float)",
+      "java_expr": "        draw(unit); //Backwards compatibility",
+      "rule": "DrawThrow token when the override throws, else null.",
+      "tests": [
+        "test_c08_status_effect_draw_timed_registration",
+        "test_all_c08_status_effect_draw_timed_input_evidence_is_exact",
+        "test_status_effect_draw_timed_state",
+        "test_reference_graph_and_actual_c08_status_effect_draw_timed"
+      ],
+      "runtime_proof": "/root/C08StatusEffectDrawTimedProof"
+    },
+    "source_status_effect_draw_timed_state_result.thrown_stage": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_status_effect_draw_timed_state",
+      "godot_symbol": "source_status_effect_draw_timed_state_result.thrown_stage",
+      "java_source": "core/src/mindustry/type/StatusEffect.java",
+      "java_method": "StatusEffect.draw(Unit,float)",
+      "java_expr": "        draw(unit); //Backwards compatibility",
+      "rule": "draw_unit when thrown, else null.",
+      "tests": [
+        "test_c08_status_effect_draw_timed_registration",
+        "test_all_c08_status_effect_draw_timed_input_evidence_is_exact",
+        "test_status_effect_draw_timed_state",
+        "test_reference_graph_and_actual_c08_status_effect_draw_timed"
+      ],
+      "runtime_proof": "/root/C08StatusEffectDrawTimedProof"
+    },
+    "source_unit_type_draw_soft_shadow_state_input.unit": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_draw_soft_shadow_state",
+      "godot_symbol": "source_unit_type_draw_soft_shadow_state_input.unit",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.drawSoftShadow(Unit)",
+      "java_expr": "        drawSoftShadow(unit, 1f);",
+      "rule": "Unit forwarded verbatim, null included; null explodes in the callee.",
+      "tests": [
+        "test_c08_unit_type_draw_soft_shadow_registration",
+        "test_all_c08_unit_type_draw_soft_shadow_input_evidence_is_exact",
+        "test_unit_type_draw_soft_shadow_state",
+        "test_reference_graph_and_actual_c08_unit_type_draw_soft_shadow"
+      ],
+      "runtime_proof": "/root/C08UnitTypeDrawSoftShadowProof"
+    },
+    "source_unit_type_draw_soft_shadow_state_input.delegate_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_draw_soft_shadow_state",
+      "godot_symbol": "source_unit_type_draw_soft_shadow_state_input.delegate_throws",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.drawSoftShadow(Unit)",
+      "java_expr": "        drawSoftShadow(unit, 1f);",
+      "rule": "True when the two-arg delegate throws for a non-null unit.",
+      "tests": [
+        "test_c08_unit_type_draw_soft_shadow_registration",
+        "test_all_c08_unit_type_draw_soft_shadow_input_evidence_is_exact",
+        "test_unit_type_draw_soft_shadow_state",
+        "test_reference_graph_and_actual_c08_unit_type_draw_soft_shadow"
+      ],
+      "runtime_proof": "/root/C08UnitTypeDrawSoftShadowProof"
+    },
+    "source_unit_type_draw_soft_shadow_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_draw_soft_shadow_state",
+      "godot_symbol": "source_unit_type_draw_soft_shadow_state_result.ops",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.drawSoftShadow(Unit)",
+      "java_expr": "        drawSoftShadow(unit, 1f);",
+      "rule": "The draw_soft_shadow forward op with unit and alpha 1.",
+      "tests": [
+        "test_c08_unit_type_draw_soft_shadow_registration",
+        "test_all_c08_unit_type_draw_soft_shadow_input_evidence_is_exact",
+        "test_unit_type_draw_soft_shadow_state",
+        "test_reference_graph_and_actual_c08_unit_type_draw_soft_shadow"
+      ],
+      "runtime_proof": "/root/C08UnitTypeDrawSoftShadowProof"
+    },
+    "source_unit_type_draw_soft_shadow_state_result.alpha_forwarded": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_draw_soft_shadow_state",
+      "godot_symbol": "source_unit_type_draw_soft_shadow_state_result.alpha_forwarded",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.drawSoftShadow(Unit)",
+      "java_expr": "        drawSoftShadow(unit, 1f);",
+      "rule": "Always exactly 1, the inserted default.",
+      "tests": [
+        "test_c08_unit_type_draw_soft_shadow_registration",
+        "test_all_c08_unit_type_draw_soft_shadow_input_evidence_is_exact",
+        "test_unit_type_draw_soft_shadow_state",
+        "test_reference_graph_and_actual_c08_unit_type_draw_soft_shadow"
+      ],
+      "runtime_proof": "/root/C08UnitTypeDrawSoftShadowProof"
+    },
+    "source_unit_type_draw_soft_shadow_state_result.thrown_error": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_draw_soft_shadow_state",
+      "godot_symbol": "source_unit_type_draw_soft_shadow_state_result.thrown_error",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.drawSoftShadow(Unit)",
+      "java_expr": "        drawSoftShadow(unit, 1f);",
+      "rule": "NullPointerException or DelegateThrow token, else null.",
+      "tests": [
+        "test_c08_unit_type_draw_soft_shadow_registration",
+        "test_all_c08_unit_type_draw_soft_shadow_input_evidence_is_exact",
+        "test_unit_type_draw_soft_shadow_state",
+        "test_reference_graph_and_actual_c08_unit_type_draw_soft_shadow"
+      ],
+      "runtime_proof": "/root/C08UnitTypeDrawSoftShadowProof"
+    },
+    "source_unit_type_draw_soft_shadow_state_result.thrown_stage": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_draw_soft_shadow_state",
+      "godot_symbol": "source_unit_type_draw_soft_shadow_state_result.thrown_stage",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.drawSoftShadow(Unit)",
+      "java_expr": "        drawSoftShadow(unit, 1f);",
+      "rule": "delegate_unit_x or delegate when thrown, else null.",
+      "tests": [
+        "test_c08_unit_type_draw_soft_shadow_registration",
+        "test_all_c08_unit_type_draw_soft_shadow_input_evidence_is_exact",
+        "test_unit_type_draw_soft_shadow_state",
+        "test_reference_graph_and_actual_c08_unit_type_draw_soft_shadow"
+      ],
+      "runtime_proof": "/root/C08UnitTypeDrawSoftShadowProof"
+    },
+    "source_unit_type_draw_soft_shadow_alpha_state_input.unit_null": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_draw_soft_shadow_alpha_state",
+      "godot_symbol": "source_unit_type_draw_soft_shadow_alpha_state_input.unit_null",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.drawSoftShadow(Unit,float)",
+      "java_expr": "        drawSoftShadow(unit.x, unit.y, unit.rotation, alpha);",
+      "rule": "True for a null unit; unit.x throws before alpha is read.",
+      "tests": [
+        "test_c08_unit_type_draw_soft_shadow_alpha_registration",
+        "test_all_c08_unit_type_draw_soft_shadow_alpha_input_evidence_is_exact",
+        "test_unit_type_draw_soft_shadow_alpha_state",
+        "test_reference_graph_and_actual_c08_unit_type_draw_soft_shadow_alpha"
+      ],
+      "runtime_proof": "/root/C08UnitTypeDrawSoftShadowAlphaProof"
+    },
+    "source_unit_type_draw_soft_shadow_alpha_state_input.unit_x": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_draw_soft_shadow_alpha_state",
+      "godot_symbol": "source_unit_type_draw_soft_shadow_alpha_state_input.unit_x",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.drawSoftShadow(Unit,float)",
+      "java_expr": "        drawSoftShadow(unit.x, unit.y, unit.rotation, alpha);",
+      "rule": "Unit x read first.",
+      "tests": [
+        "test_c08_unit_type_draw_soft_shadow_alpha_registration",
+        "test_all_c08_unit_type_draw_soft_shadow_alpha_input_evidence_is_exact",
+        "test_unit_type_draw_soft_shadow_alpha_state",
+        "test_reference_graph_and_actual_c08_unit_type_draw_soft_shadow_alpha"
+      ],
+      "runtime_proof": "/root/C08UnitTypeDrawSoftShadowAlphaProof"
+    },
+    "source_unit_type_draw_soft_shadow_alpha_state_input.unit_y": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_draw_soft_shadow_alpha_state",
+      "godot_symbol": "source_unit_type_draw_soft_shadow_alpha_state_input.unit_y",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.drawSoftShadow(Unit,float)",
+      "java_expr": "        drawSoftShadow(unit.x, unit.y, unit.rotation, alpha);",
+      "rule": "Unit y read second.",
+      "tests": [
+        "test_c08_unit_type_draw_soft_shadow_alpha_registration",
+        "test_all_c08_unit_type_draw_soft_shadow_alpha_input_evidence_is_exact",
+        "test_unit_type_draw_soft_shadow_alpha_state",
+        "test_reference_graph_and_actual_c08_unit_type_draw_soft_shadow_alpha"
+      ],
+      "runtime_proof": "/root/C08UnitTypeDrawSoftShadowAlphaProof"
+    },
+    "source_unit_type_draw_soft_shadow_alpha_state_input.unit_rotation": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_draw_soft_shadow_alpha_state",
+      "godot_symbol": "source_unit_type_draw_soft_shadow_alpha_state_input.unit_rotation",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.drawSoftShadow(Unit,float)",
+      "java_expr": "        drawSoftShadow(unit.x, unit.y, unit.rotation, alpha);",
+      "rule": "Unit rotation read third, forwarded without minus 90.",
+      "tests": [
+        "test_c08_unit_type_draw_soft_shadow_alpha_registration",
+        "test_all_c08_unit_type_draw_soft_shadow_alpha_input_evidence_is_exact",
+        "test_unit_type_draw_soft_shadow_alpha_state",
+        "test_reference_graph_and_actual_c08_unit_type_draw_soft_shadow_alpha"
+      ],
+      "runtime_proof": "/root/C08UnitTypeDrawSoftShadowAlphaProof"
+    },
+    "source_unit_type_draw_soft_shadow_alpha_state_input.alpha": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_draw_soft_shadow_alpha_state",
+      "godot_symbol": "source_unit_type_draw_soft_shadow_alpha_state_input.alpha",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.drawSoftShadow(Unit,float)",
+      "java_expr": "        drawSoftShadow(unit.x, unit.y, unit.rotation, alpha);",
+      "rule": "Alpha forwarded verbatim, never clamped or scaled.",
+      "tests": [
+        "test_c08_unit_type_draw_soft_shadow_alpha_registration",
+        "test_all_c08_unit_type_draw_soft_shadow_alpha_input_evidence_is_exact",
+        "test_unit_type_draw_soft_shadow_alpha_state",
+        "test_reference_graph_and_actual_c08_unit_type_draw_soft_shadow_alpha"
+      ],
+      "runtime_proof": "/root/C08UnitTypeDrawSoftShadowAlphaProof"
+    },
+    "source_unit_type_draw_soft_shadow_alpha_state_input.delegate_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_draw_soft_shadow_alpha_state",
+      "godot_symbol": "source_unit_type_draw_soft_shadow_alpha_state_input.delegate_throws",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.drawSoftShadow(Unit,float)",
+      "java_expr": "        drawSoftShadow(unit.x, unit.y, unit.rotation, alpha);",
+      "rule": "True when the four-arg callee throws after the forward.",
+      "tests": [
+        "test_c08_unit_type_draw_soft_shadow_alpha_registration",
+        "test_all_c08_unit_type_draw_soft_shadow_alpha_input_evidence_is_exact",
+        "test_unit_type_draw_soft_shadow_alpha_state",
+        "test_reference_graph_and_actual_c08_unit_type_draw_soft_shadow_alpha"
+      ],
+      "runtime_proof": "/root/C08UnitTypeDrawSoftShadowAlphaProof"
+    },
+    "source_unit_type_draw_soft_shadow_alpha_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_draw_soft_shadow_alpha_state",
+      "godot_symbol": "source_unit_type_draw_soft_shadow_alpha_state_result.ops",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.drawSoftShadow(Unit,float)",
+      "java_expr": "        drawSoftShadow(unit.x, unit.y, unit.rotation, alpha);",
+      "rule": "The draw_soft_shadow_xy forward op when the unit is present.",
+      "tests": [
+        "test_c08_unit_type_draw_soft_shadow_alpha_registration",
+        "test_all_c08_unit_type_draw_soft_shadow_alpha_input_evidence_is_exact",
+        "test_unit_type_draw_soft_shadow_alpha_state",
+        "test_reference_graph_and_actual_c08_unit_type_draw_soft_shadow_alpha"
+      ],
+      "runtime_proof": "/root/C08UnitTypeDrawSoftShadowAlphaProof"
+    },
+    "source_unit_type_draw_soft_shadow_alpha_state_result.alpha_forwarded": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_draw_soft_shadow_alpha_state",
+      "godot_symbol": "source_unit_type_draw_soft_shadow_alpha_state_result.alpha_forwarded",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.drawSoftShadow(Unit,float)",
+      "java_expr": "        drawSoftShadow(unit.x, unit.y, unit.rotation, alpha);",
+      "rule": "Alpha as forwarded, null when the unit was null.",
+      "tests": [
+        "test_c08_unit_type_draw_soft_shadow_alpha_registration",
+        "test_all_c08_unit_type_draw_soft_shadow_alpha_input_evidence_is_exact",
+        "test_unit_type_draw_soft_shadow_alpha_state",
+        "test_reference_graph_and_actual_c08_unit_type_draw_soft_shadow_alpha"
+      ],
+      "runtime_proof": "/root/C08UnitTypeDrawSoftShadowAlphaProof"
+    },
+    "source_unit_type_draw_soft_shadow_alpha_state_result.rotation_forwarded": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_draw_soft_shadow_alpha_state",
+      "godot_symbol": "source_unit_type_draw_soft_shadow_alpha_state_result.rotation_forwarded",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.drawSoftShadow(Unit,float)",
+      "java_expr": "        drawSoftShadow(unit.x, unit.y, unit.rotation, alpha);",
+      "rule": "Rotation as forwarded, null when the unit was null.",
+      "tests": [
+        "test_c08_unit_type_draw_soft_shadow_alpha_registration",
+        "test_all_c08_unit_type_draw_soft_shadow_alpha_input_evidence_is_exact",
+        "test_unit_type_draw_soft_shadow_alpha_state",
+        "test_reference_graph_and_actual_c08_unit_type_draw_soft_shadow_alpha"
+      ],
+      "runtime_proof": "/root/C08UnitTypeDrawSoftShadowAlphaProof"
+    },
+    "source_unit_type_draw_soft_shadow_alpha_state_result.thrown_error": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_draw_soft_shadow_alpha_state",
+      "godot_symbol": "source_unit_type_draw_soft_shadow_alpha_state_result.thrown_error",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.drawSoftShadow(Unit,float)",
+      "java_expr": "        drawSoftShadow(unit.x, unit.y, unit.rotation, alpha);",
+      "rule": "NullPointerException or DelegateThrow token, else null.",
+      "tests": [
+        "test_c08_unit_type_draw_soft_shadow_alpha_registration",
+        "test_all_c08_unit_type_draw_soft_shadow_alpha_input_evidence_is_exact",
+        "test_unit_type_draw_soft_shadow_alpha_state",
+        "test_reference_graph_and_actual_c08_unit_type_draw_soft_shadow_alpha"
+      ],
+      "runtime_proof": "/root/C08UnitTypeDrawSoftShadowAlphaProof"
+    },
+    "source_unit_type_draw_soft_shadow_alpha_state_result.thrown_stage": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_draw_soft_shadow_alpha_state",
+      "godot_symbol": "source_unit_type_draw_soft_shadow_alpha_state_result.thrown_stage",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.drawSoftShadow(Unit,float)",
+      "java_expr": "        drawSoftShadow(unit.x, unit.y, unit.rotation, alpha);",
+      "rule": "unit_x or delegate when thrown, else null.",
+      "tests": [
+        "test_c08_unit_type_draw_soft_shadow_alpha_registration",
+        "test_all_c08_unit_type_draw_soft_shadow_alpha_input_evidence_is_exact",
+        "test_unit_type_draw_soft_shadow_alpha_state",
+        "test_reference_graph_and_actual_c08_unit_type_draw_soft_shadow_alpha"
+      ],
+      "runtime_proof": "/root/C08UnitTypeDrawSoftShadowAlphaProof"
     }
   },
   "version": 1

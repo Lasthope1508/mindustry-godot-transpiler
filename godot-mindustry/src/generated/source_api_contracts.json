@@ -170220,6 +170220,463 @@
       ],
       "runtime_proof": "/root/C08BuildWeaponUpdateProof; /root/C08MineWeaponUpdateProof; /root/C08PointDefenseWeaponShootProof",
       "rule": "Source-backed N2920 merged bundle contract."
+    },
+    "SourceContentRegistryRuntimeState.source_planet_draw_state": {
+      "status": "active",
+      "source_slice": "N2921",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "source_method": "Planet.draw(PlanetParams,Mat3D,Mat3D)",
+      "params": [
+        {
+          "name": "mesh",
+          "type": "Variant",
+          "schema": "source_planet_draw_state_input.mesh"
+        },
+        {
+          "name": "params",
+          "type": "Variant",
+          "schema": "source_planet_draw_state_input.params"
+        },
+        {
+          "name": "projection",
+          "type": "Variant",
+          "schema": "source_planet_draw_state_input.projection"
+        },
+        {
+          "name": "transform",
+          "type": "Variant",
+          "schema": "source_planet_draw_state_input.transform"
+        },
+        {
+          "name": "render_throws",
+          "type": "bool",
+          "schema": "source_planet_draw_state_input.render_throws"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "render_called",
+        "thrown_error",
+        "thrown_stage"
+      ],
+      "tests": [
+        "test_c08_planet_draw_registration",
+        "test_all_c08_planet_draw_input_evidence_is_exact",
+        "test_planet_draw_state",
+        "test_reference_graph_and_actual_c08_planet_draw"
+      ],
+      "runtime_proof": "/root/C08PlanetDrawProof",
+      "rule": "Source-backed Planet.draw(PlanetParams,Mat3D,Mat3D) state."
+    },
+    "SourceContentRegistryRuntimeState.source_planet_project_state": {
+      "status": "active",
+      "source_slice": "N2921",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "source_method": "Planet.project(Sector,Camera3D,Vec3)",
+      "params": [
+        {
+          "name": "sector_null",
+          "type": "bool",
+          "schema": "source_planet_project_state_input.sector_null"
+        },
+        {
+          "name": "tile_null",
+          "type": "bool",
+          "schema": "source_planet_project_state_input.tile_null"
+        },
+        {
+          "name": "tile_v",
+          "type": "Vector3",
+          "schema": "source_planet_project_state_input.tile_v"
+        },
+        {
+          "name": "out_null",
+          "type": "bool",
+          "schema": "source_planet_project_state_input.out_null"
+        },
+        {
+          "name": "out_before",
+          "type": "Vector3",
+          "schema": "source_planet_project_state_input.out_before"
+        },
+        {
+          "name": "outline_rad",
+          "type": "float",
+          "schema": "source_planet_project_state_input.outline_rad"
+        },
+        {
+          "name": "radius",
+          "type": "float",
+          "schema": "source_planet_project_state_input.radius"
+        },
+        {
+          "name": "rotation",
+          "type": "float",
+          "schema": "source_planet_project_state_input.rotation"
+        },
+        {
+          "name": "position",
+          "type": "Vector3",
+          "schema": "source_planet_project_state_input.position"
+        },
+        {
+          "name": "cam_null",
+          "type": "bool",
+          "schema": "source_planet_project_state_input.cam_null"
+        },
+        {
+          "name": "cam_project_result",
+          "type": "Variant",
+          "schema": "source_planet_project_state_input.cam_project_result"
+        },
+        {
+          "name": "cam_project_throws",
+          "type": "bool",
+          "schema": "source_planet_project_state_input.cam_project_throws"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "out_after",
+        "scaled_length",
+        "result",
+        "thrown_error",
+        "thrown_stage"
+      ],
+      "tests": [
+        "test_c08_planet_project_registration",
+        "test_all_c08_planet_project_input_evidence_is_exact",
+        "test_planet_project_state",
+        "test_reference_graph_and_actual_c08_planet_project"
+      ],
+      "runtime_proof": "/root/C08PlanetProjectProof",
+      "rule": "Source-backed Planet.project(Sector,Camera3D,Vec3) state."
+    },
+    "SourceContentRegistryRuntimeState.source_status_effect_draw_timed_state": {
+      "status": "active",
+      "source_slice": "N2921",
+      "java_source": "core/src/mindustry/type/StatusEffect.java",
+      "source_method": "StatusEffect.draw(Unit,float)",
+      "params": [
+        {
+          "name": "unit",
+          "type": "Variant",
+          "schema": "source_status_effect_draw_timed_state_input.unit"
+        },
+        {
+          "name": "time",
+          "type": "float",
+          "schema": "source_status_effect_draw_timed_state_input.time"
+        },
+        {
+          "name": "draw_throws",
+          "type": "bool",
+          "schema": "source_status_effect_draw_timed_state_input.draw_throws"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "draw_called",
+        "time_forwarded",
+        "thrown_error",
+        "thrown_stage"
+      ],
+      "tests": [
+        "test_c08_status_effect_draw_timed_registration",
+        "test_all_c08_status_effect_draw_timed_input_evidence_is_exact",
+        "test_status_effect_draw_timed_state",
+        "test_reference_graph_and_actual_c08_status_effect_draw_timed"
+      ],
+      "runtime_proof": "/root/C08StatusEffectDrawTimedProof",
+      "rule": "Source-backed StatusEffect.draw(Unit,float) state."
+    },
+    "SourceUnitTypeState.source_unit_type_draw_soft_shadow_state": {
+      "status": "active",
+      "source_slice": "N2921",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "source_method": "UnitType.drawSoftShadow(Unit)",
+      "params": [
+        {
+          "name": "unit",
+          "type": "Variant",
+          "schema": "source_unit_type_draw_soft_shadow_state_input.unit"
+        },
+        {
+          "name": "delegate_throws",
+          "type": "bool",
+          "schema": "source_unit_type_draw_soft_shadow_state_input.delegate_throws"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "alpha_forwarded",
+        "thrown_error",
+        "thrown_stage"
+      ],
+      "tests": [
+        "test_c08_unit_type_draw_soft_shadow_registration",
+        "test_all_c08_unit_type_draw_soft_shadow_input_evidence_is_exact",
+        "test_unit_type_draw_soft_shadow_state",
+        "test_reference_graph_and_actual_c08_unit_type_draw_soft_shadow"
+      ],
+      "runtime_proof": "/root/C08UnitTypeDrawSoftShadowProof",
+      "rule": "Source-backed UnitType.drawSoftShadow(Unit) state."
+    },
+    "SourceUnitTypeState.source_unit_type_draw_soft_shadow_alpha_state": {
+      "status": "active",
+      "source_slice": "N2921",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "source_method": "UnitType.drawSoftShadow(Unit,float)",
+      "params": [
+        {
+          "name": "unit_null",
+          "type": "bool",
+          "schema": "source_unit_type_draw_soft_shadow_alpha_state_input.unit_null"
+        },
+        {
+          "name": "unit_x",
+          "type": "float",
+          "schema": "source_unit_type_draw_soft_shadow_alpha_state_input.unit_x"
+        },
+        {
+          "name": "unit_y",
+          "type": "float",
+          "schema": "source_unit_type_draw_soft_shadow_alpha_state_input.unit_y"
+        },
+        {
+          "name": "unit_rotation",
+          "type": "float",
+          "schema": "source_unit_type_draw_soft_shadow_alpha_state_input.unit_rotation"
+        },
+        {
+          "name": "alpha",
+          "type": "float",
+          "schema": "source_unit_type_draw_soft_shadow_alpha_state_input.alpha"
+        },
+        {
+          "name": "delegate_throws",
+          "type": "bool",
+          "schema": "source_unit_type_draw_soft_shadow_alpha_state_input.delegate_throws"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "alpha_forwarded",
+        "rotation_forwarded",
+        "thrown_error",
+        "thrown_stage"
+      ],
+      "tests": [
+        "test_c08_unit_type_draw_soft_shadow_alpha_registration",
+        "test_all_c08_unit_type_draw_soft_shadow_alpha_input_evidence_is_exact",
+        "test_unit_type_draw_soft_shadow_alpha_state",
+        "test_reference_graph_and_actual_c08_unit_type_draw_soft_shadow_alpha"
+      ],
+      "runtime_proof": "/root/C08UnitTypeDrawSoftShadowAlphaProof",
+      "rule": "Source-backed UnitType.drawSoftShadow(Unit,float) state."
+    },
+    "SourceContentRegistryRuntimeState.source_planet_draw_state; SourceContentRegistryRuntimeState.source_planet_project_state; SourceContentRegistryRuntimeState.source_status_effect_draw_timed_state; SourceUnitTypeState.source_unit_type_draw_soft_shadow_state; SourceUnitTypeState.source_unit_type_draw_soft_shadow_alpha_state": {
+      "canonical_contract": "source_api_contracts.SourceContentRegistryRuntimeState.source_planet_draw_state; SourceContentRegistryRuntimeState.source_planet_project_state; SourceContentRegistryRuntimeState.source_status_effect_draw_timed_state; SourceUnitTypeState.source_unit_type_draw_soft_shadow_state; SourceUnitTypeState.source_unit_type_draw_soft_shadow_alpha_state",
+      "status": "active",
+      "source_slice": "N2921",
+      "java_source": "core/src/mindustry/type/Planet.java; core/src/mindustry/type/StatusEffect.java; core/src/mindustry/type/UnitType.java",
+      "source_method": "Planet.draw(PlanetParams,Mat3D,Mat3D); Planet.project(Sector,Camera3D,Vec3); StatusEffect.draw(Unit,float); UnitType.drawSoftShadow(Unit); UnitType.drawSoftShadow(Unit,float)",
+      "params": [
+        {
+          "name": "mesh",
+          "type": "Variant",
+          "schema": "source_planet_draw_state_input.mesh"
+        },
+        {
+          "name": "params",
+          "type": "Variant",
+          "schema": "source_planet_draw_state_input.params"
+        },
+        {
+          "name": "projection",
+          "type": "Variant",
+          "schema": "source_planet_draw_state_input.projection"
+        },
+        {
+          "name": "transform",
+          "type": "Variant",
+          "schema": "source_planet_draw_state_input.transform"
+        },
+        {
+          "name": "render_throws",
+          "type": "bool",
+          "schema": "source_planet_draw_state_input.render_throws"
+        },
+        {
+          "name": "sector_null",
+          "type": "bool",
+          "schema": "source_planet_project_state_input.sector_null"
+        },
+        {
+          "name": "tile_null",
+          "type": "bool",
+          "schema": "source_planet_project_state_input.tile_null"
+        },
+        {
+          "name": "tile_v",
+          "type": "Vector3",
+          "schema": "source_planet_project_state_input.tile_v"
+        },
+        {
+          "name": "out_null",
+          "type": "bool",
+          "schema": "source_planet_project_state_input.out_null"
+        },
+        {
+          "name": "out_before",
+          "type": "Vector3",
+          "schema": "source_planet_project_state_input.out_before"
+        },
+        {
+          "name": "outline_rad",
+          "type": "float",
+          "schema": "source_planet_project_state_input.outline_rad"
+        },
+        {
+          "name": "radius",
+          "type": "float",
+          "schema": "source_planet_project_state_input.radius"
+        },
+        {
+          "name": "rotation",
+          "type": "float",
+          "schema": "source_planet_project_state_input.rotation"
+        },
+        {
+          "name": "position",
+          "type": "Vector3",
+          "schema": "source_planet_project_state_input.position"
+        },
+        {
+          "name": "cam_null",
+          "type": "bool",
+          "schema": "source_planet_project_state_input.cam_null"
+        },
+        {
+          "name": "cam_project_result",
+          "type": "Variant",
+          "schema": "source_planet_project_state_input.cam_project_result"
+        },
+        {
+          "name": "cam_project_throws",
+          "type": "bool",
+          "schema": "source_planet_project_state_input.cam_project_throws"
+        },
+        {
+          "name": "unit",
+          "type": "Variant",
+          "schema": "source_status_effect_draw_timed_state_input.unit"
+        },
+        {
+          "name": "time",
+          "type": "float",
+          "schema": "source_status_effect_draw_timed_state_input.time"
+        },
+        {
+          "name": "draw_throws",
+          "type": "bool",
+          "schema": "source_status_effect_draw_timed_state_input.draw_throws"
+        },
+        {
+          "name": "unit",
+          "type": "Variant",
+          "schema": "source_unit_type_draw_soft_shadow_state_input.unit"
+        },
+        {
+          "name": "delegate_throws",
+          "type": "bool",
+          "schema": "source_unit_type_draw_soft_shadow_state_input.delegate_throws"
+        },
+        {
+          "name": "unit_null",
+          "type": "bool",
+          "schema": "source_unit_type_draw_soft_shadow_alpha_state_input.unit_null"
+        },
+        {
+          "name": "unit_x",
+          "type": "float",
+          "schema": "source_unit_type_draw_soft_shadow_alpha_state_input.unit_x"
+        },
+        {
+          "name": "unit_y",
+          "type": "float",
+          "schema": "source_unit_type_draw_soft_shadow_alpha_state_input.unit_y"
+        },
+        {
+          "name": "unit_rotation",
+          "type": "float",
+          "schema": "source_unit_type_draw_soft_shadow_alpha_state_input.unit_rotation"
+        },
+        {
+          "name": "alpha",
+          "type": "float",
+          "schema": "source_unit_type_draw_soft_shadow_alpha_state_input.alpha"
+        },
+        {
+          "name": "delegate_throws",
+          "type": "bool",
+          "schema": "source_unit_type_draw_soft_shadow_alpha_state_input.delegate_throws"
+        }
+      ],
+      "return_keys": [
+        "ops",
+        "render_called",
+        "thrown_error",
+        "thrown_stage",
+        "out_after",
+        "scaled_length",
+        "result",
+        "thrown_error",
+        "thrown_stage",
+        "ops",
+        "draw_called",
+        "time_forwarded",
+        "thrown_error",
+        "thrown_stage",
+        "ops",
+        "alpha_forwarded",
+        "thrown_error",
+        "thrown_stage",
+        "ops",
+        "alpha_forwarded",
+        "rotation_forwarded",
+        "thrown_error",
+        "thrown_stage"
+      ],
+      "tests": [
+        "test_c08_planet_draw_registration",
+        "test_all_c08_planet_draw_input_evidence_is_exact",
+        "test_planet_draw_state",
+        "test_reference_graph_and_actual_c08_planet_draw",
+        "test_c08_planet_project_registration",
+        "test_all_c08_planet_project_input_evidence_is_exact",
+        "test_planet_project_state",
+        "test_reference_graph_and_actual_c08_planet_project",
+        "test_c08_status_effect_draw_timed_registration",
+        "test_all_c08_status_effect_draw_timed_input_evidence_is_exact",
+        "test_status_effect_draw_timed_state",
+        "test_reference_graph_and_actual_c08_status_effect_draw_timed",
+        "test_c08_unit_type_draw_soft_shadow_registration",
+        "test_all_c08_unit_type_draw_soft_shadow_input_evidence_is_exact",
+        "test_unit_type_draw_soft_shadow_state",
+        "test_reference_graph_and_actual_c08_unit_type_draw_soft_shadow",
+        "test_c08_unit_type_draw_soft_shadow_alpha_registration",
+        "test_all_c08_unit_type_draw_soft_shadow_alpha_input_evidence_is_exact",
+        "test_unit_type_draw_soft_shadow_alpha_state",
+        "test_reference_graph_and_actual_c08_unit_type_draw_soft_shadow_alpha"
+      ],
+      "runtime_proof": "/root/C08PlanetDrawProof; /root/C08PlanetProjectProof; /root/C08StatusEffectDrawTimedProof; /root/C08UnitTypeDrawSoftShadowProof; /root/C08UnitTypeDrawSoftShadowAlphaProof",
+      "rule": "Source-backed N2921 merged bundle contract.",
+      "return_type": "Dictionary"
     }
   },
   "policy": {

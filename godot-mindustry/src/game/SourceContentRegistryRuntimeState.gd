@@ -3318,6 +3318,25 @@ static func source_planet_intersect_state(ray_origin: Vector3, ray_direction: Ve
 static func source_planet_visible_state(visible: bool) -> Dictionary:
 	return {"visible": visible}
 
+# Planet.draw(PlanetParams, Mat3D, Mat3D) (N2921,
+# Planet.java:533-535): delegate descriptor; the
+# render call is forwarded verbatim in argument
+# order. TRAP (no guard): the mesh field is
+# nullable (Planet.java:41) yet draw never checks
+# it, so a null mesh throws at the render call
+# and nothing is forwarded -- asymmetric with
+# the cloud draw at Java 555, which guards its
+# cloud mesh. Null params/projection/transform
+# are forwarded untouched. After visible (529)
+# in Java order, before fill (586).
+static func source_planet_draw_state(mesh: Variant, params: Variant, projection: Variant, transform: Variant, render_throws: bool) -> Dictionary:
+	if mesh == null:
+		return {"ops": [], "render_called": false, "thrown_error": "NullPointerException", "thrown_stage": "mesh_render"}
+	var ops: Array = [["mesh_render", params, projection, transform]]
+	if render_throws:
+		return {"ops": ops, "render_called": true, "thrown_error": "RenderThrow", "thrown_stage": "mesh_render"}
+	return {"ops": ops, "render_called": true, "thrown_error": null, "thrown_stage": null}
+
 # Planet.fill/renderSectors/setPlane (N2827, Planet.java:586-712):
 # entity-descriptor frame; batch/shader/projector side
 # effects are descriptor ops in exact Java order, no live
@@ -3398,6 +3417,36 @@ static func source_planet_look_at_state(tile_v: Vector3, rotation: float) -> Dic
 	var c: float = cos(angle)
 	var s: float = sin(angle)
 	return {"look_at": Vector3(c * tile_v.x + s * tile_v.z, tile_v.y, -s * tile_v.x + c * tile_v.z)}
+
+# Planet.project(Sector, Camera3D, Vec3) (N2921,
+# Planet.java:696-698): descriptor frame; the
+# chained mutate runs for real in GD -- set from
+# the sector tile direction, setLength to
+# outlineRad * radius (float32, arc setLength2
+# keeps a zero vector at zero), rotate around Y
+# by the NEGATED rotation, add position -- then
+# the camera project callee result is returned
+# verbatim, never assumed identical to out.
+# TRAP (explosion order): sector null throws at
+# the tile read with out untouched, out null
+# throws at the set call after the tile direction
+# was read, cam null throws only after out was
+# fully mutated. After lookAt (692) in Java
+# order.
+static func source_planet_project_state(sector_null: bool, tile_null: bool, tile_v: Vector3, out_null: bool, out_before: Vector3, outline_rad: float, radius: float, rotation: float, position: Vector3, cam_null: bool, cam_project_result: Variant, cam_project_throws: bool) -> Dictionary:
+	if sector_null:
+		return {"out_after": out_before, "scaled_length": null, "result": null, "thrown_error": "NullPointerException", "thrown_stage": "sector_tile"}
+	if tile_null:
+		return {"out_after": out_before, "scaled_length": null, "result": null, "thrown_error": "NullPointerException", "thrown_stage": "sector_tile_v"}
+	if out_null:
+		return {"out_after": null, "scaled_length": null, "result": null, "thrown_error": "NullPointerException", "thrown_stage": "out_set"}
+	var scaled_length: float = PackedFloat32Array([outline_rad * radius])[0]
+	var mutated: Vector3 = _planet_rotate_y(_planet_set_length(tile_v, scaled_length), -rotation) + position
+	if cam_null:
+		return {"out_after": mutated, "scaled_length": scaled_length, "result": null, "thrown_error": "NullPointerException", "thrown_stage": "cam_project"}
+	if cam_project_throws:
+		return {"out_after": mutated, "scaled_length": scaled_length, "result": null, "thrown_error": "CamProjectThrow", "thrown_stage": "cam_project"}
+	return {"out_after": mutated, "scaled_length": scaled_length, "result": cam_project_result, "thrown_error": null, "thrown_stage": null}
 
 # Planet.applyRules(Rules) (N2701, Planet.java:291-293):
 #     public void applyRules(Rules rules){
@@ -4945,6 +4994,22 @@ static func source_status_effect_init_state(initblock_present: bool) -> Dictiona
 # clears initblock.
 static func source_status_effect_init_runnable_state(run: Variant, previous_initblock: Variant) -> Dictionary:
 	return {"initblock": run, "replaced": previous_initblock != null}
+
+# StatusEffect.draw(Unit, float) (N2921,
+# StatusEffect.java:203-205): backwards
+# compatibility delegate descriptor; time is
+# ignored completely and the virtual one-arg
+# draw is forwarded with the unit untouched,
+# null included. TRAP (reserved stem): the
+# empty base one-arg body at Java 207-209 is
+# NOT ported here, so an override may still
+# throw on a null unit. Last StatusEffect
+# method in this home.
+static func source_status_effect_draw_timed_state(unit: Variant, _time: float, draw_throws: bool) -> Dictionary:
+	var ops: Array = [["draw", unit]]
+	if draw_throws:
+		return {"ops": ops, "draw_called": true, "time_forwarded": false, "thrown_error": "DrawThrow", "thrown_stage": "draw_unit"}
+	return {"ops": ops, "draw_called": true, "time_forwarded": false, "thrown_error": null, "thrown_stage": null}
 
 # MapLocales.write(Json) (N2799, MapLocales.java:15-19):
 # Json descriptor -- one writeValue op per locale

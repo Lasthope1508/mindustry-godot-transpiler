@@ -1391,6 +1391,42 @@ static func source_unit_type_get_regions_to_outline_state(weapons: Array, parts:
 	return {"out": out, "weapon_part_count": weapon_part_count, "part_count": part_count}
 
 
+# UnitType.drawSoftShadow(Unit) (N2921,
+# UnitType.java:1668-1670): delegate descriptor
+# inserting the default alpha of exactly 1; the
+# unit is forwarded untouched. TRAP (forward
+# first): a null unit is forwarded and only
+# explodes inside the callee at its x read, so
+# the forward op is recorded before the throw.
+# After getRegionsToOutline in this home,
+# before the alpha overload (Java order).
+static func source_unit_type_draw_soft_shadow_state(unit: Variant, delegate_throws: bool) -> Dictionary:
+	var ops: Array = [["draw_soft_shadow", unit, 1.0]]
+	if unit == null:
+		return {"ops": ops, "alpha_forwarded": 1.0, "thrown_error": "NullPointerException", "thrown_stage": "delegate_unit_x"}
+	if delegate_throws:
+		return {"ops": ops, "alpha_forwarded": 1.0, "thrown_error": "DelegateThrow", "thrown_stage": "delegate"}
+	return {"ops": ops, "alpha_forwarded": 1.0, "thrown_error": null, "thrown_stage": null}
+
+
+# UnitType.drawSoftShadow(Unit, float) (N2921,
+# UnitType.java:1672-1674): delegate descriptor
+# reading x, y, rotation in argument order and
+# forwarding alpha verbatim. TRAP (no clamp, no
+# adjust): alpha above one or negative passes
+# through, rotation is not reduced by 90 and
+# alpha is not scaled -- both adjustments live
+# in the unported four-arg callee. A null unit
+# throws at the x read before alpha is read.
+static func source_unit_type_draw_soft_shadow_alpha_state(unit_null: bool, unit_x: float, unit_y: float, unit_rotation: float, alpha: float, delegate_throws: bool) -> Dictionary:
+	if unit_null:
+		return {"ops": [], "alpha_forwarded": null, "rotation_forwarded": null, "thrown_error": "NullPointerException", "thrown_stage": "unit_x"}
+	var ops: Array = [["draw_soft_shadow_xy", unit_x, unit_y, unit_rotation, alpha]]
+	if delegate_throws:
+		return {"ops": ops, "alpha_forwarded": alpha, "rotation_forwarded": unit_rotation, "thrown_error": "DelegateThrow", "thrown_stage": "delegate"}
+	return {"ops": ops, "alpha_forwarded": alpha, "rotation_forwarded": unit_rotation, "thrown_error": null, "thrown_stage": null}
+
+
 static func generated_create_controller_bridge_state(controller_get: Callable, unit: Variant) -> Dictionary:
 	var result: Variant = _generated_call(source_text.SOURCE_UNIT_TYPE_CREATE_CONTROLLER_GENERATED_METHOD, [controller_get, unit])
 	var canonical := create_controller_state(controller_get, unit)
