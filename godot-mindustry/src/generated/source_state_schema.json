@@ -420141,6 +420141,964 @@
       },
       "runtime_proof": "/root/C08PointDefenseWeaponCheckTargetProof",
       "rule": "Source-backed PointDefenseWeapon.checkTarget(Unit,Teamc,float,float,float) state."
+    },
+    "source_repair_beam_weapon_add_stats_state_input": {
+      "status": "active",
+      "owner": "SourceWeaponsCoreState.source_repair_beam_weapon_add_stats_state",
+      "source_slice": "N2919",
+      "keys": {
+        "unit_type": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "    public void addStats(UnitType u, Table w){",
+          "rule": "Unit type argument, never read by this override.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_add_stats_state"
+          ]
+        },
+        "table_null": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "        w.row();",
+          "rule": "True for a null table; row throws before the add text is built.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_add_stats_state"
+          ]
+        },
+        "mirror": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "        w.add(\"[lightgray]\" + Stat.repairSpeed.localized() + \": \" + (mirror ? \"2x \" : \"\") + \"[white]\" + (int)(repairSpeed * 60) + \" \" + StatUnit.perSecond.localized());",
+          "rule": "Mirror flag selecting the 2x prefix.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_add_stats_state"
+          ]
+        },
+        "repair_speed": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "        w.add(\"[lightgray]\" + Stat.repairSpeed.localized() + \": \" + (mirror ? \"2x \" : \"\") + \"[white]\" + (int)(repairSpeed * 60) + \" \" + StatUnit.perSecond.localized());",
+          "rule": "Repair speed multiplied by 60 in float32 then cast to int truncating toward zero.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_add_stats_state"
+          ]
+        },
+        "stat_repair_speed_localized": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "        w.add(\"[lightgray]\" + Stat.repairSpeed.localized() + \": \" + (mirror ? \"2x \" : \"\") + \"[white]\" + (int)(repairSpeed * 60) + \" \" + StatUnit.perSecond.localized());",
+          "rule": "Stat.repairSpeed.localized() callee result; null stringifies in the concat.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_add_stats_state"
+          ]
+        },
+        "stat_per_second_localized": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "        w.add(\"[lightgray]\" + Stat.repairSpeed.localized() + \": \" + (mirror ? \"2x \" : \"\") + \"[white]\" + (int)(repairSpeed * 60) + \" \" + StatUnit.perSecond.localized());",
+          "rule": "StatUnit.perSecond.localized() callee result; null stringifies in the concat.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_add_stats_state"
+          ]
+        },
+        "add_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "        w.add(\"[lightgray]\" + Stat.repairSpeed.localized() + \": \" + (mirror ? \"2x \" : \"\") + \"[white]\" + (int)(repairSpeed * 60) + \" \" + StatUnit.perSecond.localized());",
+          "rule": "True when w.add throws after the row.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_add_stats_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08RepairBeamWeaponAddStatsProof",
+      "rule": "Source-backed RepairBeamWeapon.addStats(UnitType,Table) state."
+    },
+    "source_repair_beam_weapon_add_stats_state_result": {
+      "status": "active",
+      "owner": "SourceWeaponsCoreState.source_repair_beam_weapon_add_stats_state",
+      "source_slice": "N2919",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "        w.row();",
+          "rule": "Ordered ops: row then add; super.addStats is never called.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_add_stats_state"
+          ]
+        },
+        "added_text": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "        w.add(\"[lightgray]\" + Stat.repairSpeed.localized() + \": \" + (mirror ? \"2x \" : \"\") + \"[white]\" + (int)(repairSpeed * 60) + \" \" + StatUnit.perSecond.localized());",
+          "rule": "Text passed to w.add, null when the table is null.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_add_stats_state"
+          ]
+        },
+        "repair_speed_int": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "        w.add(\"[lightgray]\" + Stat.repairSpeed.localized() + \": \" + (mirror ? \"2x \" : \"\") + \"[white]\" + (int)(repairSpeed * 60) + \" \" + StatUnit.perSecond.localized());",
+          "rule": "The (int)(repairSpeed * 60) value, null when the table is null.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_add_stats_state"
+          ]
+        },
+        "super_called": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "        w.row();",
+          "rule": "Always false: this override never calls super.addStats.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_add_stats_state"
+          ]
+        },
+        "thrown_error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "        w.row();",
+          "rule": "NullPointerException for a null table or an add throw token, else null.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_add_stats_state"
+          ]
+        },
+        "thrown_stage": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "        w.row();",
+          "rule": "table_row or table_add, else null.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_add_stats_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08RepairBeamWeaponAddStatsProof",
+      "rule": "Source-backed RepairBeamWeapon.addStats(UnitType,Table) state."
+    },
+    "source_repair_beam_weapon_load_state_input": {
+      "status": "active",
+      "owner": "SourceWeaponsCoreState.source_repair_beam_weapon_load_state",
+      "source_slice": "N2919",
+      "keys": {
+        "super_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "        super.load();",
+          "rule": "True when super.load throws; no atlas find runs.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_load_state"
+          ]
+        },
+        "atlas_find_results": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "        laser = Core.atlas.find(\"laser-white\");",
+          "rule": "Atlas find callee results in laser, laserEnd, laserTop, laserTopEnd order.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_load_state"
+          ]
+        },
+        "atlas_find_throw_index": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "        laser = Core.atlas.find(\"laser-white\");",
+          "rule": "Index of the throwing find, -1 for none.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_load_state"
+          ]
+        },
+        "current_laser": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "        laser = Core.atlas.find(\"laser-white\");",
+          "rule": "Laser region before the call, kept when its find never returns.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_load_state"
+          ]
+        },
+        "current_laser_end": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "        laserEnd = Core.atlas.find(\"laser-white-end\");",
+          "rule": "Laser end region before the call.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_load_state"
+          ]
+        },
+        "current_laser_top": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "        laserTop = Core.atlas.find(\"laser-top\");",
+          "rule": "Laser top region before the call.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_load_state"
+          ]
+        },
+        "current_laser_top_end": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "        laserTopEnd = Core.atlas.find(\"laser-top-end\");",
+          "rule": "Laser top end region before the call.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_load_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08RepairBeamWeaponLoadProof",
+      "rule": "Source-backed RepairBeamWeapon.load() state."
+    },
+    "source_repair_beam_weapon_load_state_result": {
+      "status": "active",
+      "owner": "SourceWeaponsCoreState.source_repair_beam_weapon_load_state",
+      "source_slice": "N2919",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "        super.load();",
+          "rule": "Ordered ops: super_load then the four fixed-name atlas finds.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_load_state"
+          ]
+        },
+        "laser": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "        laser = Core.atlas.find(\"laser-white\");",
+          "rule": "Laser region after the call.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_load_state"
+          ]
+        },
+        "laser_end": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "        laserEnd = Core.atlas.find(\"laser-white-end\");",
+          "rule": "Laser end region after the call.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_load_state"
+          ]
+        },
+        "laser_top": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "        laserTop = Core.atlas.find(\"laser-top\");",
+          "rule": "Laser top region after the call.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_load_state"
+          ]
+        },
+        "laser_top_end": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "        laserTopEnd = Core.atlas.find(\"laser-top-end\");",
+          "rule": "Laser top end region after the call.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_load_state"
+          ]
+        },
+        "thrown_error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "        super.load();",
+          "rule": "Throw token for super or a find, else null.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_load_state"
+          ]
+        },
+        "thrown_stage": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "        super.load();",
+          "rule": "super_load or atlas_find, else null.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_load_state"
+          ]
+        },
+        "thrown_index": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "        laser = Core.atlas.find(\"laser-white\");",
+          "rule": "Throwing find index, else null.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_load_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08RepairBeamWeaponLoadProof",
+      "rule": "Source-backed RepairBeamWeapon.load() state."
+    },
+    "source_repair_beam_weapon_find_target_state_input": {
+      "status": "active",
+      "owner": "SourceWeaponsCoreState.source_repair_beam_weapon_find_target_state",
+      "source_slice": "N2919",
+      "keys": {
+        "unit_null": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "        var out = targetUnits ? Units.closest(unit.team, x, y, range, u -> u != unit && u.damaged()) :  null;",
+          "rule": "True for a null unit; unit.team throws in whichever callee leg runs.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_find_target_state"
+          ]
+        },
+        "unit_team": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "        var out = targetUnits ? Units.closest(unit.team, x, y, range, u -> u != unit && u.damaged()) :  null;",
+          "rule": "Unit team forwarded to closest and findAllyTile.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_find_target_state"
+          ]
+        },
+        "x": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "        var out = targetUnits ? Units.closest(unit.team, x, y, range, u -> u != unit && u.damaged()) :  null;",
+          "rule": "Search x forwarded verbatim.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_find_target_state"
+          ]
+        },
+        "y": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "        var out = targetUnits ? Units.closest(unit.team, x, y, range, u -> u != unit && u.damaged()) :  null;",
+          "rule": "Search y forwarded verbatim.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_find_target_state"
+          ]
+        },
+        "target_range": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "        var out = targetUnits ? Units.closest(unit.team, x, y, range, u -> u != unit && u.damaged()) :  null;",
+          "rule": "Search range forwarded verbatim, no shootY widening.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_find_target_state"
+          ]
+        },
+        "air": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "    protected Teamc findTarget(Unit unit, float x, float y, float range, boolean air, boolean ground){",
+          "rule": "Air flag, never read.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_find_target_state"
+          ]
+        },
+        "ground": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "    protected Teamc findTarget(Unit unit, float x, float y, float range, boolean air, boolean ground){",
+          "rule": "Ground flag, never read.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_find_target_state"
+          ]
+        },
+        "target_units": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "        var out = targetUnits ? Units.closest(unit.team, x, y, range, u -> u != unit && u.damaged()) :  null;",
+          "rule": "When false closest never runs and out starts null.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_find_target_state"
+          ]
+        },
+        "target_buildings": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "        if(out != null || !targetBuildings) return out;",
+          "rule": "When false a null out returns without findAllyTile.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_find_target_state"
+          ]
+        },
+        "closest_result": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "        var out = targetUnits ? Units.closest(unit.team, x, y, range, u -> u != unit && u.damaged()) :  null;",
+          "rule": "Units.closest callee result with the u != unit and damaged predicate inside the callee.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_find_target_state"
+          ]
+        },
+        "closest_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "        var out = targetUnits ? Units.closest(unit.team, x, y, range, u -> u != unit && u.damaged()) :  null;",
+          "rule": "True when Units.closest throws.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_find_target_state"
+          ]
+        },
+        "find_ally_tile_result": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "        return Units.findAllyTile(unit.team, x, y, range, Building::damaged);",
+          "rule": "Units.findAllyTile callee result.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_find_target_state"
+          ]
+        },
+        "find_ally_tile_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "        return Units.findAllyTile(unit.team, x, y, range, Building::damaged);",
+          "rule": "True when Units.findAllyTile throws.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_find_target_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08RepairBeamWeaponFindTargetProof",
+      "rule": "Source-backed RepairBeamWeapon.findTarget(Unit,float,float,float,boolean,boolean) state."
+    },
+    "source_repair_beam_weapon_find_target_state_result": {
+      "status": "active",
+      "owner": "SourceWeaponsCoreState.source_repair_beam_weapon_find_target_state",
+      "source_slice": "N2919",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "        var out = targetUnits ? Units.closest(unit.team, x, y, range, u -> u != unit && u.damaged()) :  null;",
+          "rule": "Ordered callee ops actually reached.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_find_target_state"
+          ]
+        },
+        "out": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "        var out = targetUnits ? Units.closest(unit.team, x, y, range, u -> u != unit && u.damaged()) :  null;",
+          "rule": "The closest result or null before the building leg.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_find_target_state"
+          ]
+        },
+        "result": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "        return Units.findAllyTile(unit.team, x, y, range, Building::damaged);",
+          "rule": "Returned target token or null.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_find_target_state"
+          ]
+        },
+        "closest_called": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "        var out = targetUnits ? Units.closest(unit.team, x, y, range, u -> u != unit && u.damaged()) :  null;",
+          "rule": "True when Units.closest was reached.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_find_target_state"
+          ]
+        },
+        "find_ally_tile_called": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "        return Units.findAllyTile(unit.team, x, y, range, Building::damaged);",
+          "rule": "True when Units.findAllyTile was reached.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_find_target_state"
+          ]
+        },
+        "thrown_error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "        var out = targetUnits ? Units.closest(unit.team, x, y, range, u -> u != unit && u.damaged()) :  null;",
+          "rule": "NullPointerException for unit.team or a callee throw token, else null.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_find_target_state"
+          ]
+        },
+        "thrown_stage": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "        var out = targetUnits ? Units.closest(unit.team, x, y, range, u -> u != unit && u.damaged()) :  null;",
+          "rule": "unit_team, closest or find_ally_tile, else null.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_find_target_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08RepairBeamWeaponFindTargetProof",
+      "rule": "Source-backed RepairBeamWeapon.findTarget(Unit,float,float,float,boolean,boolean) state."
+    },
+    "source_repair_beam_weapon_check_target_state_input": {
+      "status": "active",
+      "owner": "SourceWeaponsCoreState.source_repair_beam_weapon_check_target_state",
+      "source_slice": "N2919",
+      "keys": {
+        "unit_null": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "        return !(target.within(unit, range + unit.hitSize/2f) && target.team() == unit.team && target instanceof Healthc u && u.damaged() && u.isValid());",
+          "rule": "True for a null unit; unit.hitSize throws while evaluating the within argument, before within runs.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_check_target_state"
+          ]
+        },
+        "unit_team": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "        return !(target.within(unit, range + unit.hitSize/2f) && target.team() == unit.team && target instanceof Healthc u && u.damaged() && u.isValid());",
+          "rule": "Unit team the target must equal.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_check_target_state"
+          ]
+        },
+        "unit_hit_size": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "        return !(target.within(unit, range + unit.hitSize/2f) && target.team() == unit.team && target instanceof Healthc u && u.damaged() && u.isValid());",
+          "rule": "Unit hit size, half of it widens the range in float32.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_check_target_state"
+          ]
+        },
+        "target": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "        return !(target.within(unit, range + unit.hitSize/2f) && target.team() == unit.team && target instanceof Healthc u && u.damaged() && u.isValid());",
+          "rule": "Target descriptor with token, within, team, is_healthc, damaged and is_valid, or null.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_check_target_state"
+          ]
+        },
+        "x": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "    protected boolean checkTarget(Unit unit, Teamc target, float x, float y, float range){",
+          "rule": "X argument, never read.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_check_target_state"
+          ]
+        },
+        "y": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "    protected boolean checkTarget(Unit unit, Teamc target, float x, float y, float range){",
+          "rule": "Y argument, never read.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_check_target_state"
+          ]
+        },
+        "target_range": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "        return !(target.within(unit, range + unit.hitSize/2f) && target.team() == unit.team && target instanceof Healthc u && u.damaged() && u.isValid());",
+          "rule": "Base range widened by half the unit hit size.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_check_target_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08RepairBeamWeaponCheckTargetProof",
+      "rule": "Source-backed RepairBeamWeapon.checkTarget(Unit,Teamc,float,float,float) state."
+    },
+    "source_repair_beam_weapon_check_target_state_result": {
+      "status": "active",
+      "owner": "SourceWeaponsCoreState.source_repair_beam_weapon_check_target_state",
+      "source_slice": "N2919",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "        return !(target.within(unit, range + unit.hitSize/2f) && target.team() == unit.team && target instanceof Healthc u && u.damaged() && u.isValid());",
+          "rule": "The within op with the widened range when reached.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_check_target_state"
+          ]
+        },
+        "eff_range": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "        return !(target.within(unit, range + unit.hitSize/2f) && target.team() == unit.team && target instanceof Healthc u && u.damaged() && u.isValid());",
+          "rule": "range + unit.hitSize/2f in float32, null when the unit is null.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_check_target_state"
+          ]
+        },
+        "within_result": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "        return !(target.within(unit, range + unit.hitSize/2f) && target.team() == unit.team && target instanceof Healthc u && u.damaged() && u.isValid());",
+          "rule": "Within callee result, null when within never ran.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_check_target_state"
+          ]
+        },
+        "team_read": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "        return !(target.within(unit, range + unit.hitSize/2f) && target.team() == unit.team && target instanceof Healthc u && u.damaged() && u.isValid());",
+          "rule": "True when the team leg was evaluated.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_check_target_state"
+          ]
+        },
+        "healthc_read": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "        return !(target.within(unit, range + unit.hitSize/2f) && target.team() == unit.team && target instanceof Healthc u && u.damaged() && u.isValid());",
+          "rule": "True when the instanceof Healthc leg was evaluated.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_check_target_state"
+          ]
+        },
+        "damaged_read": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "        return !(target.within(unit, range + unit.hitSize/2f) && target.team() == unit.team && target instanceof Healthc u && u.damaged() && u.isValid());",
+          "rule": "True when the damaged leg was evaluated.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_check_target_state"
+          ]
+        },
+        "is_valid_read": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "        return !(target.within(unit, range + unit.hitSize/2f) && target.team() == unit.team && target instanceof Healthc u && u.damaged() && u.isValid());",
+          "rule": "True when the isValid leg was evaluated.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_check_target_state"
+          ]
+        },
+        "valid": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "        return !(target.within(unit, range + unit.hitSize/2f) && target.team() == unit.team && target instanceof Healthc u && u.damaged() && u.isValid());",
+          "rule": "Inner validity before negation, null on a throw.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_check_target_state"
+          ]
+        },
+        "result": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "        return !(target.within(unit, range + unit.hitSize/2f) && target.team() == unit.team && target instanceof Healthc u && u.damaged() && u.isValid());",
+          "rule": "Negated validity: true means the target is invalid.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_check_target_state"
+          ]
+        },
+        "thrown_error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "        return !(target.within(unit, range + unit.hitSize/2f) && target.team() == unit.team && target instanceof Healthc u && u.damaged() && u.isValid());",
+          "rule": "NullPointerException token or null.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_check_target_state"
+          ]
+        },
+        "thrown_stage": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "        return !(target.within(unit, range + unit.hitSize/2f) && target.team() == unit.team && target instanceof Healthc u && u.damaged() && u.isValid());",
+          "rule": "unit_hit_size or target_within, else null.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_check_target_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08RepairBeamWeaponCheckTargetProof",
+      "rule": "Source-backed RepairBeamWeapon.checkTarget(Unit,Teamc,float,float,float) state."
+    },
+    "source_repair_beam_weapon_shoot_state_input": {
+      "status": "active",
+      "owner": "SourceWeaponsCoreState.source_repair_beam_weapon_shoot_state",
+      "source_slice": "N2919",
+      "keys": {
+        "unit": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "    protected void shoot(Unit unit, WeaponMount mount, float shootX, float shootY, float rotation){",
+          "rule": "Unit argument, never read.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_shoot_state"
+          ]
+        },
+        "mount": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "    protected void shoot(Unit unit, WeaponMount mount, float shootX, float shootY, float rotation){",
+          "rule": "Mount argument, never read.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_shoot_state"
+          ]
+        },
+        "shoot_x": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "    protected void shoot(Unit unit, WeaponMount mount, float shootX, float shootY, float rotation){",
+          "rule": "Shoot x, never read.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_shoot_state"
+          ]
+        },
+        "shoot_y": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "    protected void shoot(Unit unit, WeaponMount mount, float shootX, float shootY, float rotation){",
+          "rule": "Shoot y, never read.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_shoot_state"
+          ]
+        },
+        "rotation": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "    protected void shoot(Unit unit, WeaponMount mount, float shootX, float shootY, float rotation){",
+          "rule": "Rotation, never read.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_shoot_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08RepairBeamWeaponShootProof",
+      "rule": "Source-backed RepairBeamWeapon.shoot(Unit,WeaponMount,float,float,float) state."
+    },
+    "source_repair_beam_weapon_shoot_state_result": {
+      "status": "active",
+      "owner": "SourceWeaponsCoreState.source_repair_beam_weapon_shoot_state",
+      "source_slice": "N2919",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "        //does nothing, shooting is handled in update()",
+          "rule": "Always empty: the empty body performs no operation.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_shoot_state"
+          ]
+        },
+        "result": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "        //does nothing, shooting is handled in update()",
+          "rule": "Always null for the void no-op.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_shoot_state"
+          ]
+        },
+        "thrown_error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "        //does nothing, shooting is handled in update()",
+          "rule": "Always null, even for null arguments.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_shoot_state"
+          ]
+        },
+        "thrown_stage": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "        //does nothing, shooting is handled in update()",
+          "rule": "Always null.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_shoot_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08RepairBeamWeaponShootProof",
+      "rule": "Source-backed RepairBeamWeapon.shoot(Unit,WeaponMount,float,float,float) state."
+    },
+    "source_repair_beam_weapon_init_state_input": {
+      "status": "active",
+      "owner": "SourceWeaponsCoreState.source_repair_beam_weapon_init_state",
+      "source_slice": "N2919",
+      "keys": {
+        "always_continuous": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "        super.init();",
+          "rule": "Always-continuous flag read by super.init.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_init_state"
+          ]
+        },
+        "continuous": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "        super.init();",
+          "rule": "Continuous flag before super.init.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_init_state"
+          ]
+        },
+        "bullet_null": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "        bullet.healPercent = fractionRepairSpeed;",
+          "rule": "True for a null bullet; the healPercent write throws after super.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_init_state"
+          ]
+        },
+        "current_heal_percent": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "        bullet.healPercent = fractionRepairSpeed;",
+          "rule": "Bullet heal percent before the call, kept when the bullet is null.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_init_state"
+          ]
+        },
+        "fraction_repair_speed": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "        bullet.healPercent = fractionRepairSpeed;",
+          "rule": "Fraction repair speed assigned verbatim over healPercent.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_init_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08RepairBeamWeaponInitProof",
+      "rule": "Source-backed RepairBeamWeapon.init() state."
+    },
+    "source_repair_beam_weapon_init_state_result": {
+      "status": "active",
+      "owner": "SourceWeaponsCoreState.source_repair_beam_weapon_init_state",
+      "source_slice": "N2919",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "        super.init();",
+          "rule": "The super_init op, always first.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_init_state"
+          ]
+        },
+        "continuous": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "        super.init();",
+          "rule": "Continuous flag after super.init.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_init_state"
+          ]
+        },
+        "heal_percent": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "        bullet.healPercent = fractionRepairSpeed;",
+          "rule": "Bullet heal percent after the call.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_init_state"
+          ]
+        },
+        "thrown_error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "        bullet.healPercent = fractionRepairSpeed;",
+          "rule": "NullPointerException for a null bullet, else null.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_init_state"
+          ]
+        },
+        "thrown_stage": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "        bullet.healPercent = fractionRepairSpeed;",
+          "rule": "bullet_heal_percent or null.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_init_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08RepairBeamWeaponInitProof",
+      "rule": "Source-backed RepairBeamWeapon.init() state."
     }
   },
   "version": 1

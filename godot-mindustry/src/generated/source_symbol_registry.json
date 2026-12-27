@@ -387337,6 +387337,1366 @@
         "test_reference_graph_and_actual_c08_point_defense_weapon_check_target"
       ],
       "runtime_proof": "/root/C08PointDefenseWeaponCheckTargetProof"
+    },
+    "source_repair_beam_weapon_add_stats_state_input.unit_type": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_add_stats_state",
+      "godot_symbol": "source_repair_beam_weapon_add_stats_state_input.unit_type",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.addStats(UnitType,Table)",
+      "java_expr": "    public void addStats(UnitType u, Table w){",
+      "rule": "Unit type argument, never read by this override.",
+      "tests": [
+        "test_c08_repair_beam_weapon_add_stats_registration",
+        "test_all_c08_repair_beam_weapon_add_stats_input_evidence_is_exact",
+        "test_repair_beam_weapon_add_stats_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_add_stats"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponAddStatsProof"
+    },
+    "source_repair_beam_weapon_add_stats_state_input.table_null": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_add_stats_state",
+      "godot_symbol": "source_repair_beam_weapon_add_stats_state_input.table_null",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.addStats(UnitType,Table)",
+      "java_expr": "        w.row();",
+      "rule": "True for a null table; row throws before the add text is built.",
+      "tests": [
+        "test_c08_repair_beam_weapon_add_stats_registration",
+        "test_all_c08_repair_beam_weapon_add_stats_input_evidence_is_exact",
+        "test_repair_beam_weapon_add_stats_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_add_stats"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponAddStatsProof"
+    },
+    "source_repair_beam_weapon_add_stats_state_input.mirror": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_add_stats_state",
+      "godot_symbol": "source_repair_beam_weapon_add_stats_state_input.mirror",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.addStats(UnitType,Table)",
+      "java_expr": "        w.add(\"[lightgray]\" + Stat.repairSpeed.localized() + \": \" + (mirror ? \"2x \" : \"\") + \"[white]\" + (int)(repairSpeed * 60) + \" \" + StatUnit.perSecond.localized());",
+      "rule": "Mirror flag selecting the 2x prefix.",
+      "tests": [
+        "test_c08_repair_beam_weapon_add_stats_registration",
+        "test_all_c08_repair_beam_weapon_add_stats_input_evidence_is_exact",
+        "test_repair_beam_weapon_add_stats_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_add_stats"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponAddStatsProof"
+    },
+    "source_repair_beam_weapon_add_stats_state_input.repair_speed": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_add_stats_state",
+      "godot_symbol": "source_repair_beam_weapon_add_stats_state_input.repair_speed",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.addStats(UnitType,Table)",
+      "java_expr": "        w.add(\"[lightgray]\" + Stat.repairSpeed.localized() + \": \" + (mirror ? \"2x \" : \"\") + \"[white]\" + (int)(repairSpeed * 60) + \" \" + StatUnit.perSecond.localized());",
+      "rule": "Repair speed multiplied by 60 in float32 then cast to int truncating toward zero.",
+      "tests": [
+        "test_c08_repair_beam_weapon_add_stats_registration",
+        "test_all_c08_repair_beam_weapon_add_stats_input_evidence_is_exact",
+        "test_repair_beam_weapon_add_stats_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_add_stats"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponAddStatsProof"
+    },
+    "source_repair_beam_weapon_add_stats_state_input.stat_repair_speed_localized": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_add_stats_state",
+      "godot_symbol": "source_repair_beam_weapon_add_stats_state_input.stat_repair_speed_localized",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.addStats(UnitType,Table)",
+      "java_expr": "        w.add(\"[lightgray]\" + Stat.repairSpeed.localized() + \": \" + (mirror ? \"2x \" : \"\") + \"[white]\" + (int)(repairSpeed * 60) + \" \" + StatUnit.perSecond.localized());",
+      "rule": "Stat.repairSpeed.localized() callee result; null stringifies in the concat.",
+      "tests": [
+        "test_c08_repair_beam_weapon_add_stats_registration",
+        "test_all_c08_repair_beam_weapon_add_stats_input_evidence_is_exact",
+        "test_repair_beam_weapon_add_stats_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_add_stats"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponAddStatsProof"
+    },
+    "source_repair_beam_weapon_add_stats_state_input.stat_per_second_localized": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_add_stats_state",
+      "godot_symbol": "source_repair_beam_weapon_add_stats_state_input.stat_per_second_localized",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.addStats(UnitType,Table)",
+      "java_expr": "        w.add(\"[lightgray]\" + Stat.repairSpeed.localized() + \": \" + (mirror ? \"2x \" : \"\") + \"[white]\" + (int)(repairSpeed * 60) + \" \" + StatUnit.perSecond.localized());",
+      "rule": "StatUnit.perSecond.localized() callee result; null stringifies in the concat.",
+      "tests": [
+        "test_c08_repair_beam_weapon_add_stats_registration",
+        "test_all_c08_repair_beam_weapon_add_stats_input_evidence_is_exact",
+        "test_repair_beam_weapon_add_stats_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_add_stats"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponAddStatsProof"
+    },
+    "source_repair_beam_weapon_add_stats_state_input.add_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_add_stats_state",
+      "godot_symbol": "source_repair_beam_weapon_add_stats_state_input.add_throws",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.addStats(UnitType,Table)",
+      "java_expr": "        w.add(\"[lightgray]\" + Stat.repairSpeed.localized() + \": \" + (mirror ? \"2x \" : \"\") + \"[white]\" + (int)(repairSpeed * 60) + \" \" + StatUnit.perSecond.localized());",
+      "rule": "True when w.add throws after the row.",
+      "tests": [
+        "test_c08_repair_beam_weapon_add_stats_registration",
+        "test_all_c08_repair_beam_weapon_add_stats_input_evidence_is_exact",
+        "test_repair_beam_weapon_add_stats_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_add_stats"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponAddStatsProof"
+    },
+    "source_repair_beam_weapon_add_stats_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_add_stats_state",
+      "godot_symbol": "source_repair_beam_weapon_add_stats_state_result.ops",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.addStats(UnitType,Table)",
+      "java_expr": "        w.row();",
+      "rule": "Ordered ops: row then add; super.addStats is never called.",
+      "tests": [
+        "test_c08_repair_beam_weapon_add_stats_registration",
+        "test_all_c08_repair_beam_weapon_add_stats_input_evidence_is_exact",
+        "test_repair_beam_weapon_add_stats_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_add_stats"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponAddStatsProof"
+    },
+    "source_repair_beam_weapon_add_stats_state_result.added_text": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_add_stats_state",
+      "godot_symbol": "source_repair_beam_weapon_add_stats_state_result.added_text",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.addStats(UnitType,Table)",
+      "java_expr": "        w.add(\"[lightgray]\" + Stat.repairSpeed.localized() + \": \" + (mirror ? \"2x \" : \"\") + \"[white]\" + (int)(repairSpeed * 60) + \" \" + StatUnit.perSecond.localized());",
+      "rule": "Text passed to w.add, null when the table is null.",
+      "tests": [
+        "test_c08_repair_beam_weapon_add_stats_registration",
+        "test_all_c08_repair_beam_weapon_add_stats_input_evidence_is_exact",
+        "test_repair_beam_weapon_add_stats_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_add_stats"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponAddStatsProof"
+    },
+    "source_repair_beam_weapon_add_stats_state_result.repair_speed_int": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_add_stats_state",
+      "godot_symbol": "source_repair_beam_weapon_add_stats_state_result.repair_speed_int",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.addStats(UnitType,Table)",
+      "java_expr": "        w.add(\"[lightgray]\" + Stat.repairSpeed.localized() + \": \" + (mirror ? \"2x \" : \"\") + \"[white]\" + (int)(repairSpeed * 60) + \" \" + StatUnit.perSecond.localized());",
+      "rule": "The (int)(repairSpeed * 60) value, null when the table is null.",
+      "tests": [
+        "test_c08_repair_beam_weapon_add_stats_registration",
+        "test_all_c08_repair_beam_weapon_add_stats_input_evidence_is_exact",
+        "test_repair_beam_weapon_add_stats_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_add_stats"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponAddStatsProof"
+    },
+    "source_repair_beam_weapon_add_stats_state_result.super_called": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_add_stats_state",
+      "godot_symbol": "source_repair_beam_weapon_add_stats_state_result.super_called",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.addStats(UnitType,Table)",
+      "java_expr": "        w.row();",
+      "rule": "Always false: this override never calls super.addStats.",
+      "tests": [
+        "test_c08_repair_beam_weapon_add_stats_registration",
+        "test_all_c08_repair_beam_weapon_add_stats_input_evidence_is_exact",
+        "test_repair_beam_weapon_add_stats_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_add_stats"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponAddStatsProof"
+    },
+    "source_repair_beam_weapon_add_stats_state_result.thrown_error": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_add_stats_state",
+      "godot_symbol": "source_repair_beam_weapon_add_stats_state_result.thrown_error",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.addStats(UnitType,Table)",
+      "java_expr": "        w.row();",
+      "rule": "NullPointerException for a null table or an add throw token, else null.",
+      "tests": [
+        "test_c08_repair_beam_weapon_add_stats_registration",
+        "test_all_c08_repair_beam_weapon_add_stats_input_evidence_is_exact",
+        "test_repair_beam_weapon_add_stats_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_add_stats"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponAddStatsProof"
+    },
+    "source_repair_beam_weapon_add_stats_state_result.thrown_stage": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_add_stats_state",
+      "godot_symbol": "source_repair_beam_weapon_add_stats_state_result.thrown_stage",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.addStats(UnitType,Table)",
+      "java_expr": "        w.row();",
+      "rule": "table_row or table_add, else null.",
+      "tests": [
+        "test_c08_repair_beam_weapon_add_stats_registration",
+        "test_all_c08_repair_beam_weapon_add_stats_input_evidence_is_exact",
+        "test_repair_beam_weapon_add_stats_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_add_stats"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponAddStatsProof"
+    },
+    "source_repair_beam_weapon_load_state_input.super_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_load_state",
+      "godot_symbol": "source_repair_beam_weapon_load_state_input.super_throws",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.load()",
+      "java_expr": "        super.load();",
+      "rule": "True when super.load throws; no atlas find runs.",
+      "tests": [
+        "test_c08_repair_beam_weapon_load_registration",
+        "test_all_c08_repair_beam_weapon_load_input_evidence_is_exact",
+        "test_repair_beam_weapon_load_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_load"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponLoadProof"
+    },
+    "source_repair_beam_weapon_load_state_input.atlas_find_results": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_load_state",
+      "godot_symbol": "source_repair_beam_weapon_load_state_input.atlas_find_results",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.load()",
+      "java_expr": "        laser = Core.atlas.find(\"laser-white\");",
+      "rule": "Atlas find callee results in laser, laserEnd, laserTop, laserTopEnd order.",
+      "tests": [
+        "test_c08_repair_beam_weapon_load_registration",
+        "test_all_c08_repair_beam_weapon_load_input_evidence_is_exact",
+        "test_repair_beam_weapon_load_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_load"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponLoadProof"
+    },
+    "source_repair_beam_weapon_load_state_input.atlas_find_throw_index": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_load_state",
+      "godot_symbol": "source_repair_beam_weapon_load_state_input.atlas_find_throw_index",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.load()",
+      "java_expr": "        laser = Core.atlas.find(\"laser-white\");",
+      "rule": "Index of the throwing find, -1 for none.",
+      "tests": [
+        "test_c08_repair_beam_weapon_load_registration",
+        "test_all_c08_repair_beam_weapon_load_input_evidence_is_exact",
+        "test_repair_beam_weapon_load_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_load"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponLoadProof"
+    },
+    "source_repair_beam_weapon_load_state_input.current_laser": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_load_state",
+      "godot_symbol": "source_repair_beam_weapon_load_state_input.current_laser",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.load()",
+      "java_expr": "        laser = Core.atlas.find(\"laser-white\");",
+      "rule": "Laser region before the call, kept when its find never returns.",
+      "tests": [
+        "test_c08_repair_beam_weapon_load_registration",
+        "test_all_c08_repair_beam_weapon_load_input_evidence_is_exact",
+        "test_repair_beam_weapon_load_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_load"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponLoadProof"
+    },
+    "source_repair_beam_weapon_load_state_input.current_laser_end": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_load_state",
+      "godot_symbol": "source_repair_beam_weapon_load_state_input.current_laser_end",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.load()",
+      "java_expr": "        laserEnd = Core.atlas.find(\"laser-white-end\");",
+      "rule": "Laser end region before the call.",
+      "tests": [
+        "test_c08_repair_beam_weapon_load_registration",
+        "test_all_c08_repair_beam_weapon_load_input_evidence_is_exact",
+        "test_repair_beam_weapon_load_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_load"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponLoadProof"
+    },
+    "source_repair_beam_weapon_load_state_input.current_laser_top": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_load_state",
+      "godot_symbol": "source_repair_beam_weapon_load_state_input.current_laser_top",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.load()",
+      "java_expr": "        laserTop = Core.atlas.find(\"laser-top\");",
+      "rule": "Laser top region before the call.",
+      "tests": [
+        "test_c08_repair_beam_weapon_load_registration",
+        "test_all_c08_repair_beam_weapon_load_input_evidence_is_exact",
+        "test_repair_beam_weapon_load_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_load"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponLoadProof"
+    },
+    "source_repair_beam_weapon_load_state_input.current_laser_top_end": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_load_state",
+      "godot_symbol": "source_repair_beam_weapon_load_state_input.current_laser_top_end",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.load()",
+      "java_expr": "        laserTopEnd = Core.atlas.find(\"laser-top-end\");",
+      "rule": "Laser top end region before the call.",
+      "tests": [
+        "test_c08_repair_beam_weapon_load_registration",
+        "test_all_c08_repair_beam_weapon_load_input_evidence_is_exact",
+        "test_repair_beam_weapon_load_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_load"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponLoadProof"
+    },
+    "source_repair_beam_weapon_load_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_load_state",
+      "godot_symbol": "source_repair_beam_weapon_load_state_result.ops",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.load()",
+      "java_expr": "        super.load();",
+      "rule": "Ordered ops: super_load then the four fixed-name atlas finds.",
+      "tests": [
+        "test_c08_repair_beam_weapon_load_registration",
+        "test_all_c08_repair_beam_weapon_load_input_evidence_is_exact",
+        "test_repair_beam_weapon_load_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_load"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponLoadProof"
+    },
+    "source_repair_beam_weapon_load_state_result.laser": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_load_state",
+      "godot_symbol": "source_repair_beam_weapon_load_state_result.laser",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.load()",
+      "java_expr": "        laser = Core.atlas.find(\"laser-white\");",
+      "rule": "Laser region after the call.",
+      "tests": [
+        "test_c08_repair_beam_weapon_load_registration",
+        "test_all_c08_repair_beam_weapon_load_input_evidence_is_exact",
+        "test_repair_beam_weapon_load_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_load"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponLoadProof"
+    },
+    "source_repair_beam_weapon_load_state_result.laser_end": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_load_state",
+      "godot_symbol": "source_repair_beam_weapon_load_state_result.laser_end",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.load()",
+      "java_expr": "        laserEnd = Core.atlas.find(\"laser-white-end\");",
+      "rule": "Laser end region after the call.",
+      "tests": [
+        "test_c08_repair_beam_weapon_load_registration",
+        "test_all_c08_repair_beam_weapon_load_input_evidence_is_exact",
+        "test_repair_beam_weapon_load_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_load"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponLoadProof"
+    },
+    "source_repair_beam_weapon_load_state_result.laser_top": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_load_state",
+      "godot_symbol": "source_repair_beam_weapon_load_state_result.laser_top",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.load()",
+      "java_expr": "        laserTop = Core.atlas.find(\"laser-top\");",
+      "rule": "Laser top region after the call.",
+      "tests": [
+        "test_c08_repair_beam_weapon_load_registration",
+        "test_all_c08_repair_beam_weapon_load_input_evidence_is_exact",
+        "test_repair_beam_weapon_load_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_load"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponLoadProof"
+    },
+    "source_repair_beam_weapon_load_state_result.laser_top_end": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_load_state",
+      "godot_symbol": "source_repair_beam_weapon_load_state_result.laser_top_end",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.load()",
+      "java_expr": "        laserTopEnd = Core.atlas.find(\"laser-top-end\");",
+      "rule": "Laser top end region after the call.",
+      "tests": [
+        "test_c08_repair_beam_weapon_load_registration",
+        "test_all_c08_repair_beam_weapon_load_input_evidence_is_exact",
+        "test_repair_beam_weapon_load_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_load"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponLoadProof"
+    },
+    "source_repair_beam_weapon_load_state_result.thrown_error": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_load_state",
+      "godot_symbol": "source_repair_beam_weapon_load_state_result.thrown_error",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.load()",
+      "java_expr": "        super.load();",
+      "rule": "Throw token for super or a find, else null.",
+      "tests": [
+        "test_c08_repair_beam_weapon_load_registration",
+        "test_all_c08_repair_beam_weapon_load_input_evidence_is_exact",
+        "test_repair_beam_weapon_load_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_load"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponLoadProof"
+    },
+    "source_repair_beam_weapon_load_state_result.thrown_stage": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_load_state",
+      "godot_symbol": "source_repair_beam_weapon_load_state_result.thrown_stage",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.load()",
+      "java_expr": "        super.load();",
+      "rule": "super_load or atlas_find, else null.",
+      "tests": [
+        "test_c08_repair_beam_weapon_load_registration",
+        "test_all_c08_repair_beam_weapon_load_input_evidence_is_exact",
+        "test_repair_beam_weapon_load_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_load"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponLoadProof"
+    },
+    "source_repair_beam_weapon_load_state_result.thrown_index": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_load_state",
+      "godot_symbol": "source_repair_beam_weapon_load_state_result.thrown_index",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.load()",
+      "java_expr": "        laser = Core.atlas.find(\"laser-white\");",
+      "rule": "Throwing find index, else null.",
+      "tests": [
+        "test_c08_repair_beam_weapon_load_registration",
+        "test_all_c08_repair_beam_weapon_load_input_evidence_is_exact",
+        "test_repair_beam_weapon_load_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_load"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponLoadProof"
+    },
+    "source_repair_beam_weapon_find_target_state_input.unit_null": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_find_target_state",
+      "godot_symbol": "source_repair_beam_weapon_find_target_state_input.unit_null",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.findTarget(Unit,float,float,float,boolean,boolean)",
+      "java_expr": "        var out = targetUnits ? Units.closest(unit.team, x, y, range, u -> u != unit && u.damaged()) :  null;",
+      "rule": "True for a null unit; unit.team throws in whichever callee leg runs.",
+      "tests": [
+        "test_c08_repair_beam_weapon_find_target_registration",
+        "test_all_c08_repair_beam_weapon_find_target_input_evidence_is_exact",
+        "test_repair_beam_weapon_find_target_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_find_target"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponFindTargetProof"
+    },
+    "source_repair_beam_weapon_find_target_state_input.unit_team": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_find_target_state",
+      "godot_symbol": "source_repair_beam_weapon_find_target_state_input.unit_team",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.findTarget(Unit,float,float,float,boolean,boolean)",
+      "java_expr": "        var out = targetUnits ? Units.closest(unit.team, x, y, range, u -> u != unit && u.damaged()) :  null;",
+      "rule": "Unit team forwarded to closest and findAllyTile.",
+      "tests": [
+        "test_c08_repair_beam_weapon_find_target_registration",
+        "test_all_c08_repair_beam_weapon_find_target_input_evidence_is_exact",
+        "test_repair_beam_weapon_find_target_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_find_target"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponFindTargetProof"
+    },
+    "source_repair_beam_weapon_find_target_state_input.x": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_find_target_state",
+      "godot_symbol": "source_repair_beam_weapon_find_target_state_input.x",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.findTarget(Unit,float,float,float,boolean,boolean)",
+      "java_expr": "        var out = targetUnits ? Units.closest(unit.team, x, y, range, u -> u != unit && u.damaged()) :  null;",
+      "rule": "Search x forwarded verbatim.",
+      "tests": [
+        "test_c08_repair_beam_weapon_find_target_registration",
+        "test_all_c08_repair_beam_weapon_find_target_input_evidence_is_exact",
+        "test_repair_beam_weapon_find_target_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_find_target"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponFindTargetProof"
+    },
+    "source_repair_beam_weapon_find_target_state_input.y": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_find_target_state",
+      "godot_symbol": "source_repair_beam_weapon_find_target_state_input.y",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.findTarget(Unit,float,float,float,boolean,boolean)",
+      "java_expr": "        var out = targetUnits ? Units.closest(unit.team, x, y, range, u -> u != unit && u.damaged()) :  null;",
+      "rule": "Search y forwarded verbatim.",
+      "tests": [
+        "test_c08_repair_beam_weapon_find_target_registration",
+        "test_all_c08_repair_beam_weapon_find_target_input_evidence_is_exact",
+        "test_repair_beam_weapon_find_target_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_find_target"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponFindTargetProof"
+    },
+    "source_repair_beam_weapon_find_target_state_input.target_range": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_find_target_state",
+      "godot_symbol": "source_repair_beam_weapon_find_target_state_input.target_range",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.findTarget(Unit,float,float,float,boolean,boolean)",
+      "java_expr": "        var out = targetUnits ? Units.closest(unit.team, x, y, range, u -> u != unit && u.damaged()) :  null;",
+      "rule": "Search range forwarded verbatim, no shootY widening.",
+      "tests": [
+        "test_c08_repair_beam_weapon_find_target_registration",
+        "test_all_c08_repair_beam_weapon_find_target_input_evidence_is_exact",
+        "test_repair_beam_weapon_find_target_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_find_target"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponFindTargetProof"
+    },
+    "source_repair_beam_weapon_find_target_state_input.air": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_find_target_state",
+      "godot_symbol": "source_repair_beam_weapon_find_target_state_input.air",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.findTarget(Unit,float,float,float,boolean,boolean)",
+      "java_expr": "    protected Teamc findTarget(Unit unit, float x, float y, float range, boolean air, boolean ground){",
+      "rule": "Air flag, never read.",
+      "tests": [
+        "test_c08_repair_beam_weapon_find_target_registration",
+        "test_all_c08_repair_beam_weapon_find_target_input_evidence_is_exact",
+        "test_repair_beam_weapon_find_target_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_find_target"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponFindTargetProof"
+    },
+    "source_repair_beam_weapon_find_target_state_input.ground": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_find_target_state",
+      "godot_symbol": "source_repair_beam_weapon_find_target_state_input.ground",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.findTarget(Unit,float,float,float,boolean,boolean)",
+      "java_expr": "    protected Teamc findTarget(Unit unit, float x, float y, float range, boolean air, boolean ground){",
+      "rule": "Ground flag, never read.",
+      "tests": [
+        "test_c08_repair_beam_weapon_find_target_registration",
+        "test_all_c08_repair_beam_weapon_find_target_input_evidence_is_exact",
+        "test_repair_beam_weapon_find_target_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_find_target"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponFindTargetProof"
+    },
+    "source_repair_beam_weapon_find_target_state_input.target_units": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_find_target_state",
+      "godot_symbol": "source_repair_beam_weapon_find_target_state_input.target_units",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.findTarget(Unit,float,float,float,boolean,boolean)",
+      "java_expr": "        var out = targetUnits ? Units.closest(unit.team, x, y, range, u -> u != unit && u.damaged()) :  null;",
+      "rule": "When false closest never runs and out starts null.",
+      "tests": [
+        "test_c08_repair_beam_weapon_find_target_registration",
+        "test_all_c08_repair_beam_weapon_find_target_input_evidence_is_exact",
+        "test_repair_beam_weapon_find_target_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_find_target"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponFindTargetProof"
+    },
+    "source_repair_beam_weapon_find_target_state_input.target_buildings": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_find_target_state",
+      "godot_symbol": "source_repair_beam_weapon_find_target_state_input.target_buildings",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.findTarget(Unit,float,float,float,boolean,boolean)",
+      "java_expr": "        if(out != null || !targetBuildings) return out;",
+      "rule": "When false a null out returns without findAllyTile.",
+      "tests": [
+        "test_c08_repair_beam_weapon_find_target_registration",
+        "test_all_c08_repair_beam_weapon_find_target_input_evidence_is_exact",
+        "test_repair_beam_weapon_find_target_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_find_target"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponFindTargetProof"
+    },
+    "source_repair_beam_weapon_find_target_state_input.closest_result": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_find_target_state",
+      "godot_symbol": "source_repair_beam_weapon_find_target_state_input.closest_result",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.findTarget(Unit,float,float,float,boolean,boolean)",
+      "java_expr": "        var out = targetUnits ? Units.closest(unit.team, x, y, range, u -> u != unit && u.damaged()) :  null;",
+      "rule": "Units.closest callee result with the u != unit and damaged predicate inside the callee.",
+      "tests": [
+        "test_c08_repair_beam_weapon_find_target_registration",
+        "test_all_c08_repair_beam_weapon_find_target_input_evidence_is_exact",
+        "test_repair_beam_weapon_find_target_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_find_target"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponFindTargetProof"
+    },
+    "source_repair_beam_weapon_find_target_state_input.closest_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_find_target_state",
+      "godot_symbol": "source_repair_beam_weapon_find_target_state_input.closest_throws",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.findTarget(Unit,float,float,float,boolean,boolean)",
+      "java_expr": "        var out = targetUnits ? Units.closest(unit.team, x, y, range, u -> u != unit && u.damaged()) :  null;",
+      "rule": "True when Units.closest throws.",
+      "tests": [
+        "test_c08_repair_beam_weapon_find_target_registration",
+        "test_all_c08_repair_beam_weapon_find_target_input_evidence_is_exact",
+        "test_repair_beam_weapon_find_target_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_find_target"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponFindTargetProof"
+    },
+    "source_repair_beam_weapon_find_target_state_input.find_ally_tile_result": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_find_target_state",
+      "godot_symbol": "source_repair_beam_weapon_find_target_state_input.find_ally_tile_result",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.findTarget(Unit,float,float,float,boolean,boolean)",
+      "java_expr": "        return Units.findAllyTile(unit.team, x, y, range, Building::damaged);",
+      "rule": "Units.findAllyTile callee result.",
+      "tests": [
+        "test_c08_repair_beam_weapon_find_target_registration",
+        "test_all_c08_repair_beam_weapon_find_target_input_evidence_is_exact",
+        "test_repair_beam_weapon_find_target_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_find_target"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponFindTargetProof"
+    },
+    "source_repair_beam_weapon_find_target_state_input.find_ally_tile_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_find_target_state",
+      "godot_symbol": "source_repair_beam_weapon_find_target_state_input.find_ally_tile_throws",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.findTarget(Unit,float,float,float,boolean,boolean)",
+      "java_expr": "        return Units.findAllyTile(unit.team, x, y, range, Building::damaged);",
+      "rule": "True when Units.findAllyTile throws.",
+      "tests": [
+        "test_c08_repair_beam_weapon_find_target_registration",
+        "test_all_c08_repair_beam_weapon_find_target_input_evidence_is_exact",
+        "test_repair_beam_weapon_find_target_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_find_target"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponFindTargetProof"
+    },
+    "source_repair_beam_weapon_find_target_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_find_target_state",
+      "godot_symbol": "source_repair_beam_weapon_find_target_state_result.ops",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.findTarget(Unit,float,float,float,boolean,boolean)",
+      "java_expr": "        var out = targetUnits ? Units.closest(unit.team, x, y, range, u -> u != unit && u.damaged()) :  null;",
+      "rule": "Ordered callee ops actually reached.",
+      "tests": [
+        "test_c08_repair_beam_weapon_find_target_registration",
+        "test_all_c08_repair_beam_weapon_find_target_input_evidence_is_exact",
+        "test_repair_beam_weapon_find_target_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_find_target"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponFindTargetProof"
+    },
+    "source_repair_beam_weapon_find_target_state_result.out": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_find_target_state",
+      "godot_symbol": "source_repair_beam_weapon_find_target_state_result.out",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.findTarget(Unit,float,float,float,boolean,boolean)",
+      "java_expr": "        var out = targetUnits ? Units.closest(unit.team, x, y, range, u -> u != unit && u.damaged()) :  null;",
+      "rule": "The closest result or null before the building leg.",
+      "tests": [
+        "test_c08_repair_beam_weapon_find_target_registration",
+        "test_all_c08_repair_beam_weapon_find_target_input_evidence_is_exact",
+        "test_repair_beam_weapon_find_target_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_find_target"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponFindTargetProof"
+    },
+    "source_repair_beam_weapon_find_target_state_result.result": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_find_target_state",
+      "godot_symbol": "source_repair_beam_weapon_find_target_state_result.result",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.findTarget(Unit,float,float,float,boolean,boolean)",
+      "java_expr": "        return Units.findAllyTile(unit.team, x, y, range, Building::damaged);",
+      "rule": "Returned target token or null.",
+      "tests": [
+        "test_c08_repair_beam_weapon_find_target_registration",
+        "test_all_c08_repair_beam_weapon_find_target_input_evidence_is_exact",
+        "test_repair_beam_weapon_find_target_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_find_target"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponFindTargetProof"
+    },
+    "source_repair_beam_weapon_find_target_state_result.closest_called": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_find_target_state",
+      "godot_symbol": "source_repair_beam_weapon_find_target_state_result.closest_called",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.findTarget(Unit,float,float,float,boolean,boolean)",
+      "java_expr": "        var out = targetUnits ? Units.closest(unit.team, x, y, range, u -> u != unit && u.damaged()) :  null;",
+      "rule": "True when Units.closest was reached.",
+      "tests": [
+        "test_c08_repair_beam_weapon_find_target_registration",
+        "test_all_c08_repair_beam_weapon_find_target_input_evidence_is_exact",
+        "test_repair_beam_weapon_find_target_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_find_target"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponFindTargetProof"
+    },
+    "source_repair_beam_weapon_find_target_state_result.find_ally_tile_called": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_find_target_state",
+      "godot_symbol": "source_repair_beam_weapon_find_target_state_result.find_ally_tile_called",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.findTarget(Unit,float,float,float,boolean,boolean)",
+      "java_expr": "        return Units.findAllyTile(unit.team, x, y, range, Building::damaged);",
+      "rule": "True when Units.findAllyTile was reached.",
+      "tests": [
+        "test_c08_repair_beam_weapon_find_target_registration",
+        "test_all_c08_repair_beam_weapon_find_target_input_evidence_is_exact",
+        "test_repair_beam_weapon_find_target_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_find_target"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponFindTargetProof"
+    },
+    "source_repair_beam_weapon_find_target_state_result.thrown_error": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_find_target_state",
+      "godot_symbol": "source_repair_beam_weapon_find_target_state_result.thrown_error",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.findTarget(Unit,float,float,float,boolean,boolean)",
+      "java_expr": "        var out = targetUnits ? Units.closest(unit.team, x, y, range, u -> u != unit && u.damaged()) :  null;",
+      "rule": "NullPointerException for unit.team or a callee throw token, else null.",
+      "tests": [
+        "test_c08_repair_beam_weapon_find_target_registration",
+        "test_all_c08_repair_beam_weapon_find_target_input_evidence_is_exact",
+        "test_repair_beam_weapon_find_target_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_find_target"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponFindTargetProof"
+    },
+    "source_repair_beam_weapon_find_target_state_result.thrown_stage": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_find_target_state",
+      "godot_symbol": "source_repair_beam_weapon_find_target_state_result.thrown_stage",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.findTarget(Unit,float,float,float,boolean,boolean)",
+      "java_expr": "        var out = targetUnits ? Units.closest(unit.team, x, y, range, u -> u != unit && u.damaged()) :  null;",
+      "rule": "unit_team, closest or find_ally_tile, else null.",
+      "tests": [
+        "test_c08_repair_beam_weapon_find_target_registration",
+        "test_all_c08_repair_beam_weapon_find_target_input_evidence_is_exact",
+        "test_repair_beam_weapon_find_target_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_find_target"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponFindTargetProof"
+    },
+    "source_repair_beam_weapon_check_target_state_input.unit_null": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_check_target_state",
+      "godot_symbol": "source_repair_beam_weapon_check_target_state_input.unit_null",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.checkTarget(Unit,Teamc,float,float,float)",
+      "java_expr": "        return !(target.within(unit, range + unit.hitSize/2f) && target.team() == unit.team && target instanceof Healthc u && u.damaged() && u.isValid());",
+      "rule": "True for a null unit; unit.hitSize throws while evaluating the within argument, before within runs.",
+      "tests": [
+        "test_c08_repair_beam_weapon_check_target_registration",
+        "test_all_c08_repair_beam_weapon_check_target_input_evidence_is_exact",
+        "test_repair_beam_weapon_check_target_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_check_target"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponCheckTargetProof"
+    },
+    "source_repair_beam_weapon_check_target_state_input.unit_team": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_check_target_state",
+      "godot_symbol": "source_repair_beam_weapon_check_target_state_input.unit_team",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.checkTarget(Unit,Teamc,float,float,float)",
+      "java_expr": "        return !(target.within(unit, range + unit.hitSize/2f) && target.team() == unit.team && target instanceof Healthc u && u.damaged() && u.isValid());",
+      "rule": "Unit team the target must equal.",
+      "tests": [
+        "test_c08_repair_beam_weapon_check_target_registration",
+        "test_all_c08_repair_beam_weapon_check_target_input_evidence_is_exact",
+        "test_repair_beam_weapon_check_target_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_check_target"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponCheckTargetProof"
+    },
+    "source_repair_beam_weapon_check_target_state_input.unit_hit_size": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_check_target_state",
+      "godot_symbol": "source_repair_beam_weapon_check_target_state_input.unit_hit_size",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.checkTarget(Unit,Teamc,float,float,float)",
+      "java_expr": "        return !(target.within(unit, range + unit.hitSize/2f) && target.team() == unit.team && target instanceof Healthc u && u.damaged() && u.isValid());",
+      "rule": "Unit hit size, half of it widens the range in float32.",
+      "tests": [
+        "test_c08_repair_beam_weapon_check_target_registration",
+        "test_all_c08_repair_beam_weapon_check_target_input_evidence_is_exact",
+        "test_repair_beam_weapon_check_target_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_check_target"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponCheckTargetProof"
+    },
+    "source_repair_beam_weapon_check_target_state_input.target": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_check_target_state",
+      "godot_symbol": "source_repair_beam_weapon_check_target_state_input.target",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.checkTarget(Unit,Teamc,float,float,float)",
+      "java_expr": "        return !(target.within(unit, range + unit.hitSize/2f) && target.team() == unit.team && target instanceof Healthc u && u.damaged() && u.isValid());",
+      "rule": "Target descriptor with token, within, team, is_healthc, damaged and is_valid, or null.",
+      "tests": [
+        "test_c08_repair_beam_weapon_check_target_registration",
+        "test_all_c08_repair_beam_weapon_check_target_input_evidence_is_exact",
+        "test_repair_beam_weapon_check_target_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_check_target"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponCheckTargetProof"
+    },
+    "source_repair_beam_weapon_check_target_state_input.x": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_check_target_state",
+      "godot_symbol": "source_repair_beam_weapon_check_target_state_input.x",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.checkTarget(Unit,Teamc,float,float,float)",
+      "java_expr": "    protected boolean checkTarget(Unit unit, Teamc target, float x, float y, float range){",
+      "rule": "X argument, never read.",
+      "tests": [
+        "test_c08_repair_beam_weapon_check_target_registration",
+        "test_all_c08_repair_beam_weapon_check_target_input_evidence_is_exact",
+        "test_repair_beam_weapon_check_target_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_check_target"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponCheckTargetProof"
+    },
+    "source_repair_beam_weapon_check_target_state_input.y": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_check_target_state",
+      "godot_symbol": "source_repair_beam_weapon_check_target_state_input.y",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.checkTarget(Unit,Teamc,float,float,float)",
+      "java_expr": "    protected boolean checkTarget(Unit unit, Teamc target, float x, float y, float range){",
+      "rule": "Y argument, never read.",
+      "tests": [
+        "test_c08_repair_beam_weapon_check_target_registration",
+        "test_all_c08_repair_beam_weapon_check_target_input_evidence_is_exact",
+        "test_repair_beam_weapon_check_target_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_check_target"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponCheckTargetProof"
+    },
+    "source_repair_beam_weapon_check_target_state_input.target_range": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_check_target_state",
+      "godot_symbol": "source_repair_beam_weapon_check_target_state_input.target_range",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.checkTarget(Unit,Teamc,float,float,float)",
+      "java_expr": "        return !(target.within(unit, range + unit.hitSize/2f) && target.team() == unit.team && target instanceof Healthc u && u.damaged() && u.isValid());",
+      "rule": "Base range widened by half the unit hit size.",
+      "tests": [
+        "test_c08_repair_beam_weapon_check_target_registration",
+        "test_all_c08_repair_beam_weapon_check_target_input_evidence_is_exact",
+        "test_repair_beam_weapon_check_target_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_check_target"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponCheckTargetProof"
+    },
+    "source_repair_beam_weapon_check_target_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_check_target_state",
+      "godot_symbol": "source_repair_beam_weapon_check_target_state_result.ops",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.checkTarget(Unit,Teamc,float,float,float)",
+      "java_expr": "        return !(target.within(unit, range + unit.hitSize/2f) && target.team() == unit.team && target instanceof Healthc u && u.damaged() && u.isValid());",
+      "rule": "The within op with the widened range when reached.",
+      "tests": [
+        "test_c08_repair_beam_weapon_check_target_registration",
+        "test_all_c08_repair_beam_weapon_check_target_input_evidence_is_exact",
+        "test_repair_beam_weapon_check_target_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_check_target"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponCheckTargetProof"
+    },
+    "source_repair_beam_weapon_check_target_state_result.eff_range": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_check_target_state",
+      "godot_symbol": "source_repair_beam_weapon_check_target_state_result.eff_range",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.checkTarget(Unit,Teamc,float,float,float)",
+      "java_expr": "        return !(target.within(unit, range + unit.hitSize/2f) && target.team() == unit.team && target instanceof Healthc u && u.damaged() && u.isValid());",
+      "rule": "range + unit.hitSize/2f in float32, null when the unit is null.",
+      "tests": [
+        "test_c08_repair_beam_weapon_check_target_registration",
+        "test_all_c08_repair_beam_weapon_check_target_input_evidence_is_exact",
+        "test_repair_beam_weapon_check_target_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_check_target"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponCheckTargetProof"
+    },
+    "source_repair_beam_weapon_check_target_state_result.within_result": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_check_target_state",
+      "godot_symbol": "source_repair_beam_weapon_check_target_state_result.within_result",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.checkTarget(Unit,Teamc,float,float,float)",
+      "java_expr": "        return !(target.within(unit, range + unit.hitSize/2f) && target.team() == unit.team && target instanceof Healthc u && u.damaged() && u.isValid());",
+      "rule": "Within callee result, null when within never ran.",
+      "tests": [
+        "test_c08_repair_beam_weapon_check_target_registration",
+        "test_all_c08_repair_beam_weapon_check_target_input_evidence_is_exact",
+        "test_repair_beam_weapon_check_target_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_check_target"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponCheckTargetProof"
+    },
+    "source_repair_beam_weapon_check_target_state_result.team_read": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_check_target_state",
+      "godot_symbol": "source_repair_beam_weapon_check_target_state_result.team_read",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.checkTarget(Unit,Teamc,float,float,float)",
+      "java_expr": "        return !(target.within(unit, range + unit.hitSize/2f) && target.team() == unit.team && target instanceof Healthc u && u.damaged() && u.isValid());",
+      "rule": "True when the team leg was evaluated.",
+      "tests": [
+        "test_c08_repair_beam_weapon_check_target_registration",
+        "test_all_c08_repair_beam_weapon_check_target_input_evidence_is_exact",
+        "test_repair_beam_weapon_check_target_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_check_target"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponCheckTargetProof"
+    },
+    "source_repair_beam_weapon_check_target_state_result.healthc_read": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_check_target_state",
+      "godot_symbol": "source_repair_beam_weapon_check_target_state_result.healthc_read",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.checkTarget(Unit,Teamc,float,float,float)",
+      "java_expr": "        return !(target.within(unit, range + unit.hitSize/2f) && target.team() == unit.team && target instanceof Healthc u && u.damaged() && u.isValid());",
+      "rule": "True when the instanceof Healthc leg was evaluated.",
+      "tests": [
+        "test_c08_repair_beam_weapon_check_target_registration",
+        "test_all_c08_repair_beam_weapon_check_target_input_evidence_is_exact",
+        "test_repair_beam_weapon_check_target_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_check_target"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponCheckTargetProof"
+    },
+    "source_repair_beam_weapon_check_target_state_result.damaged_read": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_check_target_state",
+      "godot_symbol": "source_repair_beam_weapon_check_target_state_result.damaged_read",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.checkTarget(Unit,Teamc,float,float,float)",
+      "java_expr": "        return !(target.within(unit, range + unit.hitSize/2f) && target.team() == unit.team && target instanceof Healthc u && u.damaged() && u.isValid());",
+      "rule": "True when the damaged leg was evaluated.",
+      "tests": [
+        "test_c08_repair_beam_weapon_check_target_registration",
+        "test_all_c08_repair_beam_weapon_check_target_input_evidence_is_exact",
+        "test_repair_beam_weapon_check_target_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_check_target"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponCheckTargetProof"
+    },
+    "source_repair_beam_weapon_check_target_state_result.is_valid_read": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_check_target_state",
+      "godot_symbol": "source_repair_beam_weapon_check_target_state_result.is_valid_read",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.checkTarget(Unit,Teamc,float,float,float)",
+      "java_expr": "        return !(target.within(unit, range + unit.hitSize/2f) && target.team() == unit.team && target instanceof Healthc u && u.damaged() && u.isValid());",
+      "rule": "True when the isValid leg was evaluated.",
+      "tests": [
+        "test_c08_repair_beam_weapon_check_target_registration",
+        "test_all_c08_repair_beam_weapon_check_target_input_evidence_is_exact",
+        "test_repair_beam_weapon_check_target_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_check_target"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponCheckTargetProof"
+    },
+    "source_repair_beam_weapon_check_target_state_result.valid": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_check_target_state",
+      "godot_symbol": "source_repair_beam_weapon_check_target_state_result.valid",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.checkTarget(Unit,Teamc,float,float,float)",
+      "java_expr": "        return !(target.within(unit, range + unit.hitSize/2f) && target.team() == unit.team && target instanceof Healthc u && u.damaged() && u.isValid());",
+      "rule": "Inner validity before negation, null on a throw.",
+      "tests": [
+        "test_c08_repair_beam_weapon_check_target_registration",
+        "test_all_c08_repair_beam_weapon_check_target_input_evidence_is_exact",
+        "test_repair_beam_weapon_check_target_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_check_target"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponCheckTargetProof"
+    },
+    "source_repair_beam_weapon_check_target_state_result.result": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_check_target_state",
+      "godot_symbol": "source_repair_beam_weapon_check_target_state_result.result",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.checkTarget(Unit,Teamc,float,float,float)",
+      "java_expr": "        return !(target.within(unit, range + unit.hitSize/2f) && target.team() == unit.team && target instanceof Healthc u && u.damaged() && u.isValid());",
+      "rule": "Negated validity: true means the target is invalid.",
+      "tests": [
+        "test_c08_repair_beam_weapon_check_target_registration",
+        "test_all_c08_repair_beam_weapon_check_target_input_evidence_is_exact",
+        "test_repair_beam_weapon_check_target_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_check_target"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponCheckTargetProof"
+    },
+    "source_repair_beam_weapon_check_target_state_result.thrown_error": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_check_target_state",
+      "godot_symbol": "source_repair_beam_weapon_check_target_state_result.thrown_error",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.checkTarget(Unit,Teamc,float,float,float)",
+      "java_expr": "        return !(target.within(unit, range + unit.hitSize/2f) && target.team() == unit.team && target instanceof Healthc u && u.damaged() && u.isValid());",
+      "rule": "NullPointerException token or null.",
+      "tests": [
+        "test_c08_repair_beam_weapon_check_target_registration",
+        "test_all_c08_repair_beam_weapon_check_target_input_evidence_is_exact",
+        "test_repair_beam_weapon_check_target_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_check_target"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponCheckTargetProof"
+    },
+    "source_repair_beam_weapon_check_target_state_result.thrown_stage": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_check_target_state",
+      "godot_symbol": "source_repair_beam_weapon_check_target_state_result.thrown_stage",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.checkTarget(Unit,Teamc,float,float,float)",
+      "java_expr": "        return !(target.within(unit, range + unit.hitSize/2f) && target.team() == unit.team && target instanceof Healthc u && u.damaged() && u.isValid());",
+      "rule": "unit_hit_size or target_within, else null.",
+      "tests": [
+        "test_c08_repair_beam_weapon_check_target_registration",
+        "test_all_c08_repair_beam_weapon_check_target_input_evidence_is_exact",
+        "test_repair_beam_weapon_check_target_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_check_target"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponCheckTargetProof"
+    },
+    "source_repair_beam_weapon_shoot_state_input.unit": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_shoot_state",
+      "godot_symbol": "source_repair_beam_weapon_shoot_state_input.unit",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.shoot(Unit,WeaponMount,float,float,float)",
+      "java_expr": "    protected void shoot(Unit unit, WeaponMount mount, float shootX, float shootY, float rotation){",
+      "rule": "Unit argument, never read.",
+      "tests": [
+        "test_c08_repair_beam_weapon_shoot_registration",
+        "test_all_c08_repair_beam_weapon_shoot_input_evidence_is_exact",
+        "test_repair_beam_weapon_shoot_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_shoot"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponShootProof"
+    },
+    "source_repair_beam_weapon_shoot_state_input.mount": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_shoot_state",
+      "godot_symbol": "source_repair_beam_weapon_shoot_state_input.mount",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.shoot(Unit,WeaponMount,float,float,float)",
+      "java_expr": "    protected void shoot(Unit unit, WeaponMount mount, float shootX, float shootY, float rotation){",
+      "rule": "Mount argument, never read.",
+      "tests": [
+        "test_c08_repair_beam_weapon_shoot_registration",
+        "test_all_c08_repair_beam_weapon_shoot_input_evidence_is_exact",
+        "test_repair_beam_weapon_shoot_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_shoot"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponShootProof"
+    },
+    "source_repair_beam_weapon_shoot_state_input.shoot_x": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_shoot_state",
+      "godot_symbol": "source_repair_beam_weapon_shoot_state_input.shoot_x",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.shoot(Unit,WeaponMount,float,float,float)",
+      "java_expr": "    protected void shoot(Unit unit, WeaponMount mount, float shootX, float shootY, float rotation){",
+      "rule": "Shoot x, never read.",
+      "tests": [
+        "test_c08_repair_beam_weapon_shoot_registration",
+        "test_all_c08_repair_beam_weapon_shoot_input_evidence_is_exact",
+        "test_repair_beam_weapon_shoot_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_shoot"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponShootProof"
+    },
+    "source_repair_beam_weapon_shoot_state_input.shoot_y": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_shoot_state",
+      "godot_symbol": "source_repair_beam_weapon_shoot_state_input.shoot_y",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.shoot(Unit,WeaponMount,float,float,float)",
+      "java_expr": "    protected void shoot(Unit unit, WeaponMount mount, float shootX, float shootY, float rotation){",
+      "rule": "Shoot y, never read.",
+      "tests": [
+        "test_c08_repair_beam_weapon_shoot_registration",
+        "test_all_c08_repair_beam_weapon_shoot_input_evidence_is_exact",
+        "test_repair_beam_weapon_shoot_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_shoot"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponShootProof"
+    },
+    "source_repair_beam_weapon_shoot_state_input.rotation": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_shoot_state",
+      "godot_symbol": "source_repair_beam_weapon_shoot_state_input.rotation",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.shoot(Unit,WeaponMount,float,float,float)",
+      "java_expr": "    protected void shoot(Unit unit, WeaponMount mount, float shootX, float shootY, float rotation){",
+      "rule": "Rotation, never read.",
+      "tests": [
+        "test_c08_repair_beam_weapon_shoot_registration",
+        "test_all_c08_repair_beam_weapon_shoot_input_evidence_is_exact",
+        "test_repair_beam_weapon_shoot_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_shoot"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponShootProof"
+    },
+    "source_repair_beam_weapon_shoot_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_shoot_state",
+      "godot_symbol": "source_repair_beam_weapon_shoot_state_result.ops",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.shoot(Unit,WeaponMount,float,float,float)",
+      "java_expr": "        //does nothing, shooting is handled in update()",
+      "rule": "Always empty: the empty body performs no operation.",
+      "tests": [
+        "test_c08_repair_beam_weapon_shoot_registration",
+        "test_all_c08_repair_beam_weapon_shoot_input_evidence_is_exact",
+        "test_repair_beam_weapon_shoot_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_shoot"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponShootProof"
+    },
+    "source_repair_beam_weapon_shoot_state_result.result": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_shoot_state",
+      "godot_symbol": "source_repair_beam_weapon_shoot_state_result.result",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.shoot(Unit,WeaponMount,float,float,float)",
+      "java_expr": "        //does nothing, shooting is handled in update()",
+      "rule": "Always null for the void no-op.",
+      "tests": [
+        "test_c08_repair_beam_weapon_shoot_registration",
+        "test_all_c08_repair_beam_weapon_shoot_input_evidence_is_exact",
+        "test_repair_beam_weapon_shoot_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_shoot"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponShootProof"
+    },
+    "source_repair_beam_weapon_shoot_state_result.thrown_error": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_shoot_state",
+      "godot_symbol": "source_repair_beam_weapon_shoot_state_result.thrown_error",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.shoot(Unit,WeaponMount,float,float,float)",
+      "java_expr": "        //does nothing, shooting is handled in update()",
+      "rule": "Always null, even for null arguments.",
+      "tests": [
+        "test_c08_repair_beam_weapon_shoot_registration",
+        "test_all_c08_repair_beam_weapon_shoot_input_evidence_is_exact",
+        "test_repair_beam_weapon_shoot_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_shoot"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponShootProof"
+    },
+    "source_repair_beam_weapon_shoot_state_result.thrown_stage": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_shoot_state",
+      "godot_symbol": "source_repair_beam_weapon_shoot_state_result.thrown_stage",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.shoot(Unit,WeaponMount,float,float,float)",
+      "java_expr": "        //does nothing, shooting is handled in update()",
+      "rule": "Always null.",
+      "tests": [
+        "test_c08_repair_beam_weapon_shoot_registration",
+        "test_all_c08_repair_beam_weapon_shoot_input_evidence_is_exact",
+        "test_repair_beam_weapon_shoot_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_shoot"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponShootProof"
+    },
+    "source_repair_beam_weapon_init_state_input.always_continuous": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_init_state",
+      "godot_symbol": "source_repair_beam_weapon_init_state_input.always_continuous",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.init()",
+      "java_expr": "        super.init();",
+      "rule": "Always-continuous flag read by super.init.",
+      "tests": [
+        "test_c08_repair_beam_weapon_init_registration",
+        "test_all_c08_repair_beam_weapon_init_input_evidence_is_exact",
+        "test_repair_beam_weapon_init_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_init"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponInitProof"
+    },
+    "source_repair_beam_weapon_init_state_input.continuous": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_init_state",
+      "godot_symbol": "source_repair_beam_weapon_init_state_input.continuous",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.init()",
+      "java_expr": "        super.init();",
+      "rule": "Continuous flag before super.init.",
+      "tests": [
+        "test_c08_repair_beam_weapon_init_registration",
+        "test_all_c08_repair_beam_weapon_init_input_evidence_is_exact",
+        "test_repair_beam_weapon_init_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_init"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponInitProof"
+    },
+    "source_repair_beam_weapon_init_state_input.bullet_null": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_init_state",
+      "godot_symbol": "source_repair_beam_weapon_init_state_input.bullet_null",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.init()",
+      "java_expr": "        bullet.healPercent = fractionRepairSpeed;",
+      "rule": "True for a null bullet; the healPercent write throws after super.",
+      "tests": [
+        "test_c08_repair_beam_weapon_init_registration",
+        "test_all_c08_repair_beam_weapon_init_input_evidence_is_exact",
+        "test_repair_beam_weapon_init_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_init"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponInitProof"
+    },
+    "source_repair_beam_weapon_init_state_input.current_heal_percent": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_init_state",
+      "godot_symbol": "source_repair_beam_weapon_init_state_input.current_heal_percent",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.init()",
+      "java_expr": "        bullet.healPercent = fractionRepairSpeed;",
+      "rule": "Bullet heal percent before the call, kept when the bullet is null.",
+      "tests": [
+        "test_c08_repair_beam_weapon_init_registration",
+        "test_all_c08_repair_beam_weapon_init_input_evidence_is_exact",
+        "test_repair_beam_weapon_init_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_init"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponInitProof"
+    },
+    "source_repair_beam_weapon_init_state_input.fraction_repair_speed": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_init_state",
+      "godot_symbol": "source_repair_beam_weapon_init_state_input.fraction_repair_speed",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.init()",
+      "java_expr": "        bullet.healPercent = fractionRepairSpeed;",
+      "rule": "Fraction repair speed assigned verbatim over healPercent.",
+      "tests": [
+        "test_c08_repair_beam_weapon_init_registration",
+        "test_all_c08_repair_beam_weapon_init_input_evidence_is_exact",
+        "test_repair_beam_weapon_init_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_init"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponInitProof"
+    },
+    "source_repair_beam_weapon_init_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_init_state",
+      "godot_symbol": "source_repair_beam_weapon_init_state_result.ops",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.init()",
+      "java_expr": "        super.init();",
+      "rule": "The super_init op, always first.",
+      "tests": [
+        "test_c08_repair_beam_weapon_init_registration",
+        "test_all_c08_repair_beam_weapon_init_input_evidence_is_exact",
+        "test_repair_beam_weapon_init_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_init"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponInitProof"
+    },
+    "source_repair_beam_weapon_init_state_result.continuous": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_init_state",
+      "godot_symbol": "source_repair_beam_weapon_init_state_result.continuous",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.init()",
+      "java_expr": "        super.init();",
+      "rule": "Continuous flag after super.init.",
+      "tests": [
+        "test_c08_repair_beam_weapon_init_registration",
+        "test_all_c08_repair_beam_weapon_init_input_evidence_is_exact",
+        "test_repair_beam_weapon_init_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_init"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponInitProof"
+    },
+    "source_repair_beam_weapon_init_state_result.heal_percent": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_init_state",
+      "godot_symbol": "source_repair_beam_weapon_init_state_result.heal_percent",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.init()",
+      "java_expr": "        bullet.healPercent = fractionRepairSpeed;",
+      "rule": "Bullet heal percent after the call.",
+      "tests": [
+        "test_c08_repair_beam_weapon_init_registration",
+        "test_all_c08_repair_beam_weapon_init_input_evidence_is_exact",
+        "test_repair_beam_weapon_init_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_init"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponInitProof"
+    },
+    "source_repair_beam_weapon_init_state_result.thrown_error": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_init_state",
+      "godot_symbol": "source_repair_beam_weapon_init_state_result.thrown_error",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.init()",
+      "java_expr": "        bullet.healPercent = fractionRepairSpeed;",
+      "rule": "NullPointerException for a null bullet, else null.",
+      "tests": [
+        "test_c08_repair_beam_weapon_init_registration",
+        "test_all_c08_repair_beam_weapon_init_input_evidence_is_exact",
+        "test_repair_beam_weapon_init_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_init"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponInitProof"
+    },
+    "source_repair_beam_weapon_init_state_result.thrown_stage": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_init_state",
+      "godot_symbol": "source_repair_beam_weapon_init_state_result.thrown_stage",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.init()",
+      "java_expr": "        bullet.healPercent = fractionRepairSpeed;",
+      "rule": "bullet_heal_percent or null.",
+      "tests": [
+        "test_c08_repair_beam_weapon_init_registration",
+        "test_all_c08_repair_beam_weapon_init_input_evidence_is_exact",
+        "test_repair_beam_weapon_init_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_init"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponInitProof"
     }
   },
   "version": 1

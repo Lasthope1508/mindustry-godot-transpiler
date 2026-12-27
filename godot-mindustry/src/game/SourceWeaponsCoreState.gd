@@ -897,6 +897,104 @@ static func source_point_defense_weapon_check_target_state(unit_null: bool, unit
 	var valid: bool = target.get("hittable") == true
 	return {"ops": ops, "within_result": true, "team_read": true, "type_read": true, "hittable_read": true, "valid": valid, "result": not valid, "thrown_error": null, "thrown_stage": null}
 
+# RepairBeamWeapon.addStats (N2919,
+# RepairBeamWeapon.java:67-70): presentation
+# descriptor; one row plus the repair speed text,
+# super addStats is never called, the unit type
+# argument is never read.
+static func source_repair_beam_weapon_add_stats_state(unit_type: Variant, table_null: bool, mirror: bool, repair_speed: float, stat_repair_speed_localized: Variant, stat_per_second_localized: Variant, add_throws: bool) -> Dictionary:
+	if table_null:
+		return {"ops": [], "added_text": null, "repair_speed_int": null, "super_called": false, "thrown_error": "NullPointerException", "thrown_stage": "table_row"}
+	var repair_speed_int: int = _weapon_java_int_cast(PackedFloat32Array([repair_speed * 60.0])[0])
+	var text: String = "[lightgray]" + ("null" if stat_repair_speed_localized == null else str(stat_repair_speed_localized)) + ": " + ("2x " if mirror else "") + "[white]" + str(repair_speed_int) + " " + ("null" if stat_per_second_localized == null else str(stat_per_second_localized))
+	var ops: Array = [["row"], ["add", text]]
+	if add_throws:
+		return {"ops": ops, "added_text": text, "repair_speed_int": repair_speed_int, "super_called": false, "thrown_error": "AddThrow", "thrown_stage": "table_add"}
+	return {"ops": ops, "added_text": text, "repair_speed_int": repair_speed_int, "super_called": false, "thrown_error": null, "thrown_stage": null}
+
+# RepairBeamWeapon.load (N2919,
+# RepairBeamWeapon.java:78-85): descriptor; super
+# load first, then four fixed atlas names assigned
+# in order, never derived from the weapon name.
+static func source_repair_beam_weapon_load_state(super_throws: bool, atlas_find_results: Array, atlas_find_throw_index: int, current_laser: Variant, current_laser_end: Variant, current_laser_top: Variant, current_laser_top_end: Variant) -> Dictionary:
+	var regions: Array = [current_laser, current_laser_end, current_laser_top, current_laser_top_end]
+	var find_names: Array = ["laser-white", "laser-white-end", "laser-top", "laser-top-end"]
+	var ops: Array = [["super_load"]]
+	if super_throws:
+		return {"ops": ops, "laser": regions[0], "laser_end": regions[1], "laser_top": regions[2], "laser_top_end": regions[3], "thrown_error": "SuperThrow", "thrown_stage": "super_load", "thrown_index": null}
+	for i in 4:
+		ops.append(["atlas_find", find_names[i]])
+		if i == atlas_find_throw_index:
+			return {"ops": ops, "laser": regions[0], "laser_end": regions[1], "laser_top": regions[2], "laser_top_end": regions[3], "thrown_error": "RuntimeException", "thrown_stage": "atlas_find", "thrown_index": i}
+		regions[i] = atlas_find_results[i] if i < atlas_find_results.size() else null
+	return {"ops": ops, "laser": regions[0], "laser_end": regions[1], "laser_top": regions[2], "laser_top_end": regions[3], "thrown_error": null, "thrown_stage": null, "thrown_index": null}
+
+# RepairBeamWeapon.findTarget (N2919,
+# RepairBeamWeapon.java:88-92): descriptor;
+# closest damaged ally unit first when targetUnits,
+# ally tile only when out is null and
+# targetBuildings, air and ground ignored.
+static func source_repair_beam_weapon_find_target_state(unit_null: bool, unit_team: Variant, x: float, y: float, target_range: float, air: bool, ground: bool, target_units: bool, target_buildings: bool, closest_result: Variant, closest_throws: bool, find_ally_tile_result: Variant, find_ally_tile_throws: bool) -> Dictionary:
+	var ops: Array = []
+	var out: Variant = null
+	var closest_called := false
+	if target_units:
+		if unit_null:
+			return {"ops": ops, "out": null, "result": null, "closest_called": false, "find_ally_tile_called": false, "thrown_error": "NullPointerException", "thrown_stage": "unit_team"}
+		closest_called = true
+		ops.append(["closest", unit_team, x, y, target_range])
+		if closest_throws:
+			return {"ops": ops, "out": null, "result": null, "closest_called": true, "find_ally_tile_called": false, "thrown_error": "ClosestThrow", "thrown_stage": "closest"}
+		out = closest_result
+	if out != null or not target_buildings:
+		return {"ops": ops, "out": out, "result": out, "closest_called": closest_called, "find_ally_tile_called": false, "thrown_error": null, "thrown_stage": null}
+	if unit_null:
+		return {"ops": ops, "out": out, "result": null, "closest_called": closest_called, "find_ally_tile_called": false, "thrown_error": "NullPointerException", "thrown_stage": "unit_team"}
+	ops.append(["find_ally_tile", unit_team, x, y, target_range])
+	if find_ally_tile_throws:
+		return {"ops": ops, "out": out, "result": null, "closest_called": closest_called, "find_ally_tile_called": true, "thrown_error": "FindAllyTileThrow", "thrown_stage": "find_ally_tile"}
+	return {"ops": ops, "out": out, "result": find_ally_tile_result, "closest_called": closest_called, "find_ally_tile_called": true, "thrown_error": null, "thrown_stage": null}
+
+# RepairBeamWeapon.checkTarget (N2919,
+# RepairBeamWeapon.java:95-97): descriptor;
+# negated validity, same team, range widened by
+# half the unit hit size, x and y unused.
+static func source_repair_beam_weapon_check_target_state(unit_null: bool, unit_team: Variant, unit_hit_size: float, target: Variant, x: float, y: float, target_range: float) -> Dictionary:
+	if unit_null:
+		return {"ops": [], "eff_range": null, "within_result": null, "team_read": false, "healthc_read": false, "damaged_read": false, "is_valid_read": false, "valid": null, "result": null, "thrown_error": "NullPointerException", "thrown_stage": "unit_hit_size"}
+	var eff_range: float = PackedFloat32Array([target_range + PackedFloat32Array([unit_hit_size / 2.0])[0]])[0]
+	if target == null:
+		return {"ops": [], "eff_range": eff_range, "within_result": null, "team_read": false, "healthc_read": false, "damaged_read": false, "is_valid_read": false, "valid": null, "result": null, "thrown_error": "NullPointerException", "thrown_stage": "target_within"}
+	var ops: Array = [["within", target.get("token"), eff_range]]
+	var within: bool = target.get("within") == true
+	if not within:
+		return {"ops": ops, "eff_range": eff_range, "within_result": false, "team_read": false, "healthc_read": false, "damaged_read": false, "is_valid_read": false, "valid": false, "result": true, "thrown_error": null, "thrown_stage": null}
+	if target.get("team") != unit_team:
+		return {"ops": ops, "eff_range": eff_range, "within_result": true, "team_read": true, "healthc_read": false, "damaged_read": false, "is_valid_read": false, "valid": false, "result": true, "thrown_error": null, "thrown_stage": null}
+	if target.get("is_healthc") != true:
+		return {"ops": ops, "eff_range": eff_range, "within_result": true, "team_read": true, "healthc_read": true, "damaged_read": false, "is_valid_read": false, "valid": false, "result": true, "thrown_error": null, "thrown_stage": null}
+	if target.get("damaged") != true:
+		return {"ops": ops, "eff_range": eff_range, "within_result": true, "team_read": true, "healthc_read": true, "damaged_read": true, "is_valid_read": false, "valid": false, "result": true, "thrown_error": null, "thrown_stage": null}
+	var valid: bool = target.get("is_valid") == true
+	return {"ops": ops, "eff_range": eff_range, "within_result": true, "team_read": true, "healthc_read": true, "damaged_read": true, "is_valid_read": true, "valid": valid, "result": not valid, "thrown_error": null, "thrown_stage": null}
+
+# RepairBeamWeapon.shoot (N2919,
+# RepairBeamWeapon.java:100-102): descriptor;
+# empty body, shooting is handled in update, every
+# argument is ignored.
+static func source_repair_beam_weapon_shoot_state(unit: Variant, mount: Variant, shoot_x: float, shoot_y: float, rotation: float) -> Dictionary:
+	return {"ops": [], "result": null, "thrown_error": null, "thrown_stage": null}
+
+# RepairBeamWeapon.init (N2919,
+# RepairBeamWeapon.java:180-183): descriptor;
+# super init first, then the bullet heal percent
+# is overwritten unconditionally.
+static func source_repair_beam_weapon_init_state(always_continuous: bool, continuous: bool, bullet_null: bool, current_heal_percent: float, fraction_repair_speed: float) -> Dictionary:
+	var out_continuous: bool = true if always_continuous else continuous
+	if bullet_null:
+		return {"ops": [["super_init"]], "continuous": out_continuous, "heal_percent": current_heal_percent, "thrown_error": "NullPointerException", "thrown_stage": "bullet_heal_percent"}
+	return {"ops": [["super_init"]], "continuous": out_continuous, "heal_percent": fraction_repair_speed, "thrown_error": null, "thrown_stage": null}
+
 static func set_rotation_state(mount_states: Array, source_rotation: float) -> Dictionary:
 	var mounts: Array = []
 	for index in mount_states.size():
