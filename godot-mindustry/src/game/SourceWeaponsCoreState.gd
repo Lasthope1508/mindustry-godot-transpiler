@@ -743,6 +743,160 @@ static func source_weapon_to_string_state(name: Variant) -> Dictionary:
 	var name_empty: bool = not name_null and str(name).is_empty()
 	return {"result": "Weapon" if name_null or name_empty else "Weapon: " + str(name), "name_null": name_null, "name_empty": name_empty}
 
+# PointDefenseBulletWeapon.findTarget (N2918,
+# PointDefenseBulletWeapon.java:27-29): descriptor;
+# intersect callee-result list, arc Seq.min filter
+# and score evaluated here, later bullet wins ties,
+# air/ground ignored, range verbatim, unit team
+# read inside the filter.
+static func source_point_defense_bullet_weapon_find_target_state(unit_null: bool, unit_team: Variant, x: float, y: float, target_range: float, air: bool, ground: bool, damage_target_weight: float, bullets: Array) -> Dictionary:
+	var box: Array = [PackedFloat32Array([x - target_range])[0], PackedFloat32Array([y - target_range])[0], PackedFloat32Array([target_range * 2.0])[0], PackedFloat32Array([target_range * 2.0])[0]]
+	var ops: Array = [["intersect", box[0], box[1], box[2], box[3]]]
+	var passed: Array = []
+	var scores: Array = []
+	var result: Variant = null
+	var result_score: Variant = null
+	var min_score: float = PackedFloat32Array([3.4028234663852886e38])[0]
+	var evaluated := 0
+	for i in bullets.size():
+		var b: Variant = bullets[i]
+		evaluated += 1
+		if b == null:
+			return {"ops": ops, "intersect_box": box, "evaluated": evaluated, "passed_tokens": passed, "scores": scores, "result": null, "result_score": null, "thrown_error": "NullPointerException", "thrown_stage": "filter_bullet_team", "thrown_index": i}
+		if unit_null:
+			return {"ops": ops, "intersect_box": box, "evaluated": evaluated, "passed_tokens": passed, "scores": scores, "result": null, "result_score": null, "thrown_error": "NullPointerException", "thrown_stage": "filter_unit_team", "thrown_index": i}
+		if b.get("team") == unit_team:
+			continue
+		if b.get("hittable") == null:
+			return {"ops": ops, "intersect_box": box, "evaluated": evaluated, "passed_tokens": passed, "scores": scores, "result": null, "result_score": null, "thrown_error": "NullPointerException", "thrown_stage": "filter_hittable", "thrown_index": i}
+		if b.get("hittable") != true:
+			continue
+		if b.get("collides_air") == true and b.get("collides_tiles") != true:
+			continue
+		var dx: float = PackedFloat32Array([float(b.get("x")) - x])[0]
+		var dy: float = PackedFloat32Array([float(b.get("y")) - y])[0]
+		var dst2: float = PackedFloat32Array([PackedFloat32Array([dx * dx])[0] + PackedFloat32Array([dy * dy])[0]])[0]
+		var score: float = PackedFloat32Array([dst2 - PackedFloat32Array([float(b.get("damage")) * damage_target_weight])[0]])[0]
+		passed.append(b.get("token"))
+		scores.append(score)
+		if score <= min_score:
+			min_score = score
+			result = b.get("token")
+			result_score = score
+	return {"ops": ops, "intersect_box": box, "evaluated": evaluated, "passed_tokens": passed, "scores": scores, "result": result, "result_score": result_score, "thrown_error": null, "thrown_stage": null, "thrown_index": null}
+
+# PointDefenseBulletWeapon.checkTarget (N2918,
+# PointDefenseBulletWeapon.java:32-34): descriptor;
+# negated validity, true means invalid, within read
+# first, x/y unused, range verbatim.
+static func source_point_defense_bullet_weapon_check_target_state(unit_null: bool, unit_team: Variant, target: Variant, x: float, y: float, target_range: float) -> Dictionary:
+	if target == null:
+		return {"ops": [], "within_result": null, "team_read": false, "type_read": false, "hittable_read": false, "valid": null, "result": null, "thrown_error": "NullPointerException", "thrown_stage": "target_within"}
+	var ops: Array = [["within", target.get("token"), target_range]]
+	if unit_null:
+		return {"ops": ops, "within_result": null, "team_read": false, "type_read": false, "hittable_read": false, "valid": null, "result": null, "thrown_error": "NullPointerException", "thrown_stage": "within_unit"}
+	var within: bool = target.get("within") == true
+	if not within:
+		return {"ops": ops, "within_result": false, "team_read": false, "type_read": false, "hittable_read": false, "valid": false, "result": true, "thrown_error": null, "thrown_stage": null}
+	if target.get("team") == unit_team:
+		return {"ops": ops, "within_result": true, "team_read": true, "type_read": false, "hittable_read": false, "valid": false, "result": true, "thrown_error": null, "thrown_stage": null}
+	if target.get("is_bullet") != true:
+		return {"ops": ops, "within_result": true, "team_read": true, "type_read": false, "hittable_read": false, "valid": false, "result": true, "thrown_error": null, "thrown_stage": null}
+	if target.get("type_null") == true:
+		return {"ops": ops, "within_result": true, "team_read": true, "type_read": true, "hittable_read": false, "valid": false, "result": true, "thrown_error": null, "thrown_stage": null}
+	var valid: bool = target.get("hittable") == true
+	return {"ops": ops, "within_result": true, "team_read": true, "type_read": true, "hittable_read": true, "valid": valid, "result": not valid, "thrown_error": null, "thrown_stage": null}
+
+# PointDefenseBulletWeapon.handleBullet (N2918,
+# PointDefenseBulletWeapon.java:37-43): descriptor;
+# super first, data assigned only for a bullet
+# target, old data kept otherwise.
+static func source_point_defense_bullet_weapon_handle_bullet_state(unit: Variant, mount: Variant, mount_null: bool, mount_target: Variant, bullet: Variant, bullet_null: bool, bullet_data: Variant, super_throws: bool) -> Dictionary:
+	var ops: Array = [["super_handle_bullet", unit, mount, bullet]]
+	if super_throws:
+		return {"ops": ops, "assigned": false, "data_result": bullet_data, "thrown_error": "SuperThrow", "thrown_stage": "super_handle_bullet"}
+	if mount_null:
+		return {"ops": ops, "assigned": false, "data_result": bullet_data, "thrown_error": "NullPointerException", "thrown_stage": "mount_target"}
+	if mount_target != null and mount_target.get("is_bullet") == true:
+		if bullet_null:
+			return {"ops": ops, "assigned": false, "data_result": bullet_data, "thrown_error": "NullPointerException", "thrown_stage": "bullet_data"}
+		return {"ops": ops, "assigned": true, "data_result": mount_target.get("token"), "thrown_error": null, "thrown_stage": null}
+	return {"ops": ops, "assigned": false, "data_result": bullet_data, "thrown_error": null, "thrown_stage": null}
+
+# PointDefenseWeapon.addStats (N2918,
+# PointDefenseWeapon.java:43-46): presentation
+# descriptor; bundle text added with no row before
+# it, then super addStats.
+static func source_point_defense_weapon_add_stats_state(unit_type: Variant, table_null: bool, bundle_format_result: Variant, add_throws: bool, super_throws: bool) -> Dictionary:
+	if table_null:
+		return {"ops": [], "added_text": null, "super_called": false, "thrown_error": "NullPointerException", "thrown_stage": "table_add"}
+	var ops: Array = [["add", bundle_format_result]]
+	if add_throws:
+		return {"ops": ops, "added_text": bundle_format_result, "super_called": false, "thrown_error": "AddThrow", "thrown_stage": "table_add"}
+	ops.append(["super_add_stats", unit_type])
+	if super_throws:
+		return {"ops": ops, "added_text": bundle_format_result, "super_called": true, "thrown_error": "SuperThrow", "thrown_stage": "super_add_stats"}
+	return {"ops": ops, "added_text": bundle_format_result, "super_called": true, "thrown_error": null, "thrown_stage": null}
+
+# PointDefenseWeapon.findTarget (N2918,
+# PointDefenseWeapon.java:49-51): descriptor;
+# filter is enemy team and hittable only, score is
+# pure dst2, later bullet wins ties.
+static func source_point_defense_weapon_find_target_state(unit_null: bool, unit_team: Variant, x: float, y: float, target_range: float, air: bool, ground: bool, bullets: Array) -> Dictionary:
+	var box: Array = [PackedFloat32Array([x - target_range])[0], PackedFloat32Array([y - target_range])[0], PackedFloat32Array([target_range * 2.0])[0], PackedFloat32Array([target_range * 2.0])[0]]
+	var ops: Array = [["intersect", box[0], box[1], box[2], box[3]]]
+	var passed: Array = []
+	var scores: Array = []
+	var result: Variant = null
+	var result_score: Variant = null
+	var min_score: float = PackedFloat32Array([3.4028234663852886e38])[0]
+	var evaluated := 0
+	for i in bullets.size():
+		var b: Variant = bullets[i]
+		evaluated += 1
+		if b == null:
+			return {"ops": ops, "intersect_box": box, "evaluated": evaluated, "passed_tokens": passed, "scores": scores, "result": null, "result_score": null, "thrown_error": "NullPointerException", "thrown_stage": "filter_bullet_team", "thrown_index": i}
+		if unit_null:
+			return {"ops": ops, "intersect_box": box, "evaluated": evaluated, "passed_tokens": passed, "scores": scores, "result": null, "result_score": null, "thrown_error": "NullPointerException", "thrown_stage": "filter_unit_team", "thrown_index": i}
+		if b.get("team") == unit_team:
+			continue
+		if b.get("hittable") == null:
+			return {"ops": ops, "intersect_box": box, "evaluated": evaluated, "passed_tokens": passed, "scores": scores, "result": null, "result_score": null, "thrown_error": "NullPointerException", "thrown_stage": "filter_hittable", "thrown_index": i}
+		if b.get("hittable") != true:
+			continue
+		var dx: float = PackedFloat32Array([float(b.get("x")) - x])[0]
+		var dy: float = PackedFloat32Array([float(b.get("y")) - y])[0]
+		var score: float = PackedFloat32Array([PackedFloat32Array([dx * dx])[0] + PackedFloat32Array([dy * dy])[0]])[0]
+		passed.append(b.get("token"))
+		scores.append(score)
+		if score <= min_score:
+			min_score = score
+			result = b.get("token")
+			result_score = score
+	return {"ops": ops, "intersect_box": box, "evaluated": evaluated, "passed_tokens": passed, "scores": scores, "result": result, "result_score": result_score, "thrown_error": null, "thrown_stage": null, "thrown_index": null}
+
+# PointDefenseWeapon.checkTarget (N2918,
+# PointDefenseWeapon.java:54-56): descriptor;
+# negated validity, true means invalid, within read
+# first, x/y unused, range verbatim.
+static func source_point_defense_weapon_check_target_state(unit_null: bool, unit_team: Variant, target: Variant, x: float, y: float, target_range: float) -> Dictionary:
+	if target == null:
+		return {"ops": [], "within_result": null, "team_read": false, "type_read": false, "hittable_read": false, "valid": null, "result": null, "thrown_error": "NullPointerException", "thrown_stage": "target_within"}
+	var ops: Array = [["within", target.get("token"), target_range]]
+	if unit_null:
+		return {"ops": ops, "within_result": null, "team_read": false, "type_read": false, "hittable_read": false, "valid": null, "result": null, "thrown_error": "NullPointerException", "thrown_stage": "within_unit"}
+	var within: bool = target.get("within") == true
+	if not within:
+		return {"ops": ops, "within_result": false, "team_read": false, "type_read": false, "hittable_read": false, "valid": false, "result": true, "thrown_error": null, "thrown_stage": null}
+	if target.get("team") == unit_team:
+		return {"ops": ops, "within_result": true, "team_read": true, "type_read": false, "hittable_read": false, "valid": false, "result": true, "thrown_error": null, "thrown_stage": null}
+	if target.get("is_bullet") != true:
+		return {"ops": ops, "within_result": true, "team_read": true, "type_read": false, "hittable_read": false, "valid": false, "result": true, "thrown_error": null, "thrown_stage": null}
+	if target.get("type_null") == true:
+		return {"ops": ops, "within_result": true, "team_read": true, "type_read": true, "hittable_read": false, "valid": false, "result": true, "thrown_error": null, "thrown_stage": null}
+	var valid: bool = target.get("hittable") == true
+	return {"ops": ops, "within_result": true, "team_read": true, "type_read": true, "hittable_read": true, "valid": valid, "result": not valid, "thrown_error": null, "thrown_stage": null}
+
 static func set_rotation_state(mount_states: Array, source_rotation: float) -> Dictionary:
 	var mounts: Array = []
 	for index in mount_states.size():

@@ -419133,6 +419133,1014 @@
       },
       "runtime_proof": "/root/C08WeaponToStringProof",
       "rule": "Source-backed Weapon.toString() state."
+    },
+    "source_point_defense_bullet_weapon_find_target_state_input": {
+      "status": "active",
+      "owner": "SourceWeaponsCoreState.source_point_defense_bullet_weapon_find_target_state",
+      "source_slice": "N2918",
+      "keys": {
+        "unit_null": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/PointDefenseBulletWeapon.java",
+          "java_expr": "        return Groups.bullet.intersect(x - range, y - range, range*2, range*2).min(b -> b.team != unit.team && b.type().hittable && !(b.type.collidesAir && !b.type.collidesTiles), b -> b.dst2(x, y) - b.damage * damageTargetWeight);",
+          "rule": "True for a null unit; unit.team is read inside the filter, so an empty intersect list never throws.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_point_defense_bullet_weapon_find_target_state"
+          ]
+        },
+        "unit_team": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/PointDefenseBulletWeapon.java",
+          "java_expr": "        return Groups.bullet.intersect(x - range, y - range, range*2, range*2).min(b -> b.team != unit.team && b.type().hittable && !(b.type.collidesAir && !b.type.collidesTiles), b -> b.dst2(x, y) - b.damage * damageTargetWeight);",
+          "rule": "Unit team token compared against each bullet team.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_point_defense_bullet_weapon_find_target_state"
+          ]
+        },
+        "x": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/PointDefenseBulletWeapon.java",
+          "java_expr": "    protected Teamc findTarget(Unit unit, float x, float y, float range, boolean air, boolean ground){",
+          "rule": "Search center x; the intersect box starts at x - range.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_point_defense_bullet_weapon_find_target_state"
+          ]
+        },
+        "y": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/PointDefenseBulletWeapon.java",
+          "java_expr": "    protected Teamc findTarget(Unit unit, float x, float y, float range, boolean air, boolean ground){",
+          "rule": "Search center y; the intersect box starts at y - range.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_point_defense_bullet_weapon_find_target_state"
+          ]
+        },
+        "target_range": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/PointDefenseBulletWeapon.java",
+          "java_expr": "    protected Teamc findTarget(Unit unit, float x, float y, float range, boolean air, boolean ground){",
+          "rule": "Range used verbatim, no shootY widening; box size is range*2.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_point_defense_bullet_weapon_find_target_state"
+          ]
+        },
+        "air": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/PointDefenseBulletWeapon.java",
+          "java_expr": "    protected Teamc findTarget(Unit unit, float x, float y, float range, boolean air, boolean ground){",
+          "rule": "Air flag, ignored by this override.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_point_defense_bullet_weapon_find_target_state"
+          ]
+        },
+        "ground": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/PointDefenseBulletWeapon.java",
+          "java_expr": "    protected Teamc findTarget(Unit unit, float x, float y, float range, boolean air, boolean ground){",
+          "rule": "Ground flag, ignored by this override.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_point_defense_bullet_weapon_find_target_state"
+          ]
+        },
+        "damage_target_weight": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/PointDefenseBulletWeapon.java",
+          "java_expr": "        return Groups.bullet.intersect(x - range, y - range, range*2, range*2).min(b -> b.team != unit.team && b.type().hittable && !(b.type.collidesAir && !b.type.collidesTiles), b -> b.dst2(x, y) - b.damage * damageTargetWeight);",
+          "rule": "damageTargetWeight field subtracted as damage * weight from dst2.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_point_defense_bullet_weapon_find_target_state"
+          ]
+        },
+        "bullets": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/PointDefenseBulletWeapon.java",
+          "java_expr": "        return Groups.bullet.intersect(x - range, y - range, range*2, range*2).min(b -> b.team != unit.team && b.type().hittable && !(b.type.collidesAir && !b.type.collidesTiles), b -> b.dst2(x, y) - b.damage * damageTargetWeight);",
+          "rule": "Groups.bullet.intersect callee-result bullet descriptors in Seq order.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_point_defense_bullet_weapon_find_target_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PointDefenseBulletWeaponFindTargetProof",
+      "rule": "Source-backed PointDefenseBulletWeapon.findTarget(Unit,float,float,float,boolean,boolean) state."
+    },
+    "source_point_defense_bullet_weapon_find_target_state_result": {
+      "status": "active",
+      "owner": "SourceWeaponsCoreState.source_point_defense_bullet_weapon_find_target_state",
+      "source_slice": "N2918",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/PointDefenseBulletWeapon.java",
+          "java_expr": "        return Groups.bullet.intersect(x - range, y - range, range*2, range*2).min(b -> b.team != unit.team && b.type().hittable && !(b.type.collidesAir && !b.type.collidesTiles), b -> b.dst2(x, y) - b.damage * damageTargetWeight);",
+          "rule": "Ordered descriptor ops: the intersect call with the float32 box.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_point_defense_bullet_weapon_find_target_state"
+          ]
+        },
+        "intersect_box": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/PointDefenseBulletWeapon.java",
+          "java_expr": "        return Groups.bullet.intersect(x - range, y - range, range*2, range*2).min(b -> b.team != unit.team && b.type().hittable && !(b.type.collidesAir && !b.type.collidesTiles), b -> b.dst2(x, y) - b.damage * damageTargetWeight);",
+          "rule": "Intersect box [x-range, y-range, range*2, range*2] in float32.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_point_defense_bullet_weapon_find_target_state"
+          ]
+        },
+        "evaluated": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/PointDefenseBulletWeapon.java",
+          "java_expr": "        return Groups.bullet.intersect(x - range, y - range, range*2, range*2).min(b -> b.team != unit.team && b.type().hittable && !(b.type.collidesAir && !b.type.collidesTiles), b -> b.dst2(x, y) - b.damage * damageTargetWeight);",
+          "rule": "How many bullets the Seq.min filter evaluated before finishing or throwing.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_point_defense_bullet_weapon_find_target_state"
+          ]
+        },
+        "passed_tokens": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/PointDefenseBulletWeapon.java",
+          "java_expr": "        return Groups.bullet.intersect(x - range, y - range, range*2, range*2).min(b -> b.team != unit.team && b.type().hittable && !(b.type.collidesAir && !b.type.collidesTiles), b -> b.dst2(x, y) - b.damage * damageTargetWeight);",
+          "rule": "Tokens of bullets passing the filter, in Seq order.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_point_defense_bullet_weapon_find_target_state"
+          ]
+        },
+        "scores": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/PointDefenseBulletWeapon.java",
+          "java_expr": "        return Groups.bullet.intersect(x - range, y - range, range*2, range*2).min(b -> b.team != unit.team && b.type().hittable && !(b.type.collidesAir && !b.type.collidesTiles), b -> b.dst2(x, y) - b.damage * damageTargetWeight);",
+          "rule": "Scores of passing bullets: dst2(x, y) - damage * damageTargetWeight in float32.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_point_defense_bullet_weapon_find_target_state"
+          ]
+        },
+        "result": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/PointDefenseBulletWeapon.java",
+          "java_expr": "        return Groups.bullet.intersect(x - range, y - range, range*2, range*2).min(b -> b.team != unit.team && b.type().hittable && !(b.type.collidesAir && !b.type.collidesTiles), b -> b.dst2(x, y) - b.damage * damageTargetWeight);",
+          "rule": "Winning bullet token or null when no candidate passes.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_point_defense_bullet_weapon_find_target_state"
+          ]
+        },
+        "result_score": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/PointDefenseBulletWeapon.java",
+          "java_expr": "        return Groups.bullet.intersect(x - range, y - range, range*2, range*2).min(b -> b.team != unit.team && b.type().hittable && !(b.type.collidesAir && !b.type.collidesTiles), b -> b.dst2(x, y) - b.damage * damageTargetWeight);",
+          "rule": "Winning score, null when there is no winner or on throw.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_point_defense_bullet_weapon_find_target_state"
+          ]
+        },
+        "thrown_error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/PointDefenseBulletWeapon.java",
+          "java_expr": "        return Groups.bullet.intersect(x - range, y - range, range*2, range*2).min(b -> b.team != unit.team && b.type().hittable && !(b.type.collidesAir && !b.type.collidesTiles), b -> b.dst2(x, y) - b.damage * damageTargetWeight);",
+          "rule": "NullPointerException for a null bullet, null unit read in the filter or null bullet type, else null.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_point_defense_bullet_weapon_find_target_state"
+          ]
+        },
+        "thrown_stage": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/PointDefenseBulletWeapon.java",
+          "java_expr": "        return Groups.bullet.intersect(x - range, y - range, range*2, range*2).min(b -> b.team != unit.team && b.type().hittable && !(b.type.collidesAir && !b.type.collidesTiles), b -> b.dst2(x, y) - b.damage * damageTargetWeight);",
+          "rule": "filter_bullet_team, filter_unit_team or filter_hittable, else null.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_point_defense_bullet_weapon_find_target_state"
+          ]
+        },
+        "thrown_index": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/PointDefenseBulletWeapon.java",
+          "java_expr": "        return Groups.bullet.intersect(x - range, y - range, range*2, range*2).min(b -> b.team != unit.team && b.type().hittable && !(b.type.collidesAir && !b.type.collidesTiles), b -> b.dst2(x, y) - b.damage * damageTargetWeight);",
+          "rule": "Index of the bullet whose filter evaluation threw, else null.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_point_defense_bullet_weapon_find_target_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PointDefenseBulletWeaponFindTargetProof",
+      "rule": "Source-backed PointDefenseBulletWeapon.findTarget(Unit,float,float,float,boolean,boolean) state."
+    },
+    "source_point_defense_bullet_weapon_check_target_state_input": {
+      "status": "active",
+      "owner": "SourceWeaponsCoreState.source_point_defense_bullet_weapon_check_target_state",
+      "source_slice": "N2918",
+      "keys": {
+        "unit_null": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/PointDefenseBulletWeapon.java",
+          "java_expr": "        return !(target.within(unit, range) && target.team() != unit.team && target instanceof Bullet b && b.type != null && b.type.hittable);",
+          "rule": "True for a null unit; within reads the unit position and throws.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_point_defense_bullet_weapon_check_target_state"
+          ]
+        },
+        "unit_team": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/PointDefenseBulletWeapon.java",
+          "java_expr": "        return !(target.within(unit, range) && target.team() != unit.team && target instanceof Bullet b && b.type != null && b.type.hittable);",
+          "rule": "Unit team token compared against target.team().",
+          "used_by": [
+            "SourceWeaponsCoreState.source_point_defense_bullet_weapon_check_target_state"
+          ]
+        },
+        "target": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/PointDefenseBulletWeapon.java",
+          "java_expr": "        return !(target.within(unit, range) && target.team() != unit.team && target instanceof Bullet b && b.type != null && b.type.hittable);",
+          "rule": "Target descriptor or null; null throws at target.within before anything else.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_point_defense_bullet_weapon_check_target_state"
+          ]
+        },
+        "x": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/PointDefenseBulletWeapon.java",
+          "java_expr": "    protected boolean checkTarget(Unit unit, Teamc target, float x, float y, float range){",
+          "rule": "X parameter, unused by this override.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_point_defense_bullet_weapon_check_target_state"
+          ]
+        },
+        "y": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/PointDefenseBulletWeapon.java",
+          "java_expr": "    protected boolean checkTarget(Unit unit, Teamc target, float x, float y, float range){",
+          "rule": "Y parameter, unused by this override.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_point_defense_bullet_weapon_check_target_state"
+          ]
+        },
+        "target_range": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/PointDefenseBulletWeapon.java",
+          "java_expr": "    protected boolean checkTarget(Unit unit, Teamc target, float x, float y, float range){",
+          "rule": "Range used verbatim in within, no shootY widening.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_point_defense_bullet_weapon_check_target_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PointDefenseBulletWeaponCheckTargetProof",
+      "rule": "Source-backed PointDefenseBulletWeapon.checkTarget(Unit,Teamc,float,float,float) state."
+    },
+    "source_point_defense_bullet_weapon_check_target_state_result": {
+      "status": "active",
+      "owner": "SourceWeaponsCoreState.source_point_defense_bullet_weapon_check_target_state",
+      "source_slice": "N2918",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/PointDefenseBulletWeapon.java",
+          "java_expr": "        return !(target.within(unit, range) && target.team() != unit.team && target instanceof Bullet b && b.type != null && b.type.hittable);",
+          "rule": "Ordered descriptor ops: the within call when the target is non-null.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_point_defense_bullet_weapon_check_target_state"
+          ]
+        },
+        "within_result": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/PointDefenseBulletWeapon.java",
+          "java_expr": "        return !(target.within(unit, range) && target.team() != unit.team && target instanceof Bullet b && b.type != null && b.type.hittable);",
+          "rule": "target.within(unit, range) callee result, null on throw.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_point_defense_bullet_weapon_check_target_state"
+          ]
+        },
+        "team_read": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/PointDefenseBulletWeapon.java",
+          "java_expr": "        return !(target.within(unit, range) && target.team() != unit.team && target instanceof Bullet b && b.type != null && b.type.hittable);",
+          "rule": "True when target.team() was read; false when within already failed.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_point_defense_bullet_weapon_check_target_state"
+          ]
+        },
+        "type_read": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/PointDefenseBulletWeapon.java",
+          "java_expr": "        return !(target.within(unit, range) && target.team() != unit.team && target instanceof Bullet b && b.type != null && b.type.hittable);",
+          "rule": "True when the bullet type was read; false for non-bullet targets.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_point_defense_bullet_weapon_check_target_state"
+          ]
+        },
+        "hittable_read": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/PointDefenseBulletWeapon.java",
+          "java_expr": "        return !(target.within(unit, range) && target.team() != unit.team && target instanceof Bullet b && b.type != null && b.type.hittable);",
+          "rule": "True when type.hittable was read; false when type is null.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_point_defense_bullet_weapon_check_target_state"
+          ]
+        },
+        "valid": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/PointDefenseBulletWeapon.java",
+          "java_expr": "        return !(target.within(unit, range) && target.team() != unit.team && target instanceof Bullet b && b.type != null && b.type.hittable);",
+          "rule": "The un-negated validity conjunction, null on throw.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_point_defense_bullet_weapon_check_target_state"
+          ]
+        },
+        "result": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/PointDefenseBulletWeapon.java",
+          "java_expr": "        return !(target.within(unit, range) && target.team() != unit.team && target instanceof Bullet b && b.type != null && b.type.hittable);",
+          "rule": "Negated validity: true means the target is invalid.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_point_defense_bullet_weapon_check_target_state"
+          ]
+        },
+        "thrown_error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/PointDefenseBulletWeapon.java",
+          "java_expr": "        return !(target.within(unit, range) && target.team() != unit.team && target instanceof Bullet b && b.type != null && b.type.hittable);",
+          "rule": "NullPointerException for a null target or null unit, else null.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_point_defense_bullet_weapon_check_target_state"
+          ]
+        },
+        "thrown_stage": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/PointDefenseBulletWeapon.java",
+          "java_expr": "        return !(target.within(unit, range) && target.team() != unit.team && target instanceof Bullet b && b.type != null && b.type.hittable);",
+          "rule": "target_within or within_unit, else null.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_point_defense_bullet_weapon_check_target_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PointDefenseBulletWeaponCheckTargetProof",
+      "rule": "Source-backed PointDefenseBulletWeapon.checkTarget(Unit,Teamc,float,float,float) state."
+    },
+    "source_point_defense_bullet_weapon_handle_bullet_state_input": {
+      "status": "active",
+      "owner": "SourceWeaponsCoreState.source_point_defense_bullet_weapon_handle_bullet_state",
+      "source_slice": "N2918",
+      "keys": {
+        "unit": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/PointDefenseBulletWeapon.java",
+          "java_expr": "    protected void handleBullet(Unit unit, WeaponMount mount, Bullet bullet){",
+          "rule": "Unit token forwarded to super.handleBullet.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_point_defense_bullet_weapon_handle_bullet_state"
+          ]
+        },
+        "mount": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/PointDefenseBulletWeapon.java",
+          "java_expr": "    protected void handleBullet(Unit unit, WeaponMount mount, Bullet bullet){",
+          "rule": "Mount token forwarded to super.handleBullet.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_point_defense_bullet_weapon_handle_bullet_state"
+          ]
+        },
+        "mount_null": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/PointDefenseBulletWeapon.java",
+          "java_expr": "        if(mount.target instanceof Bullet b){",
+          "rule": "True for a null mount; mount.target throws after super ran.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_point_defense_bullet_weapon_handle_bullet_state"
+          ]
+        },
+        "mount_target": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/PointDefenseBulletWeapon.java",
+          "java_expr": "        if(mount.target instanceof Bullet b){",
+          "rule": "Mount target descriptor or null.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_point_defense_bullet_weapon_handle_bullet_state"
+          ]
+        },
+        "bullet": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/PointDefenseBulletWeapon.java",
+          "java_expr": "    protected void handleBullet(Unit unit, WeaponMount mount, Bullet bullet){",
+          "rule": "Fired bullet token forwarded to super.handleBullet.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_point_defense_bullet_weapon_handle_bullet_state"
+          ]
+        },
+        "bullet_null": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/PointDefenseBulletWeapon.java",
+          "java_expr": "            bullet.data = b;",
+          "rule": "True for a null fired bullet; only throws on the assignment leg.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_point_defense_bullet_weapon_handle_bullet_state"
+          ]
+        },
+        "bullet_data": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/PointDefenseBulletWeapon.java",
+          "java_expr": "            bullet.data = b;",
+          "rule": "Previous bullet.data value, kept when the target is not a bullet.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_point_defense_bullet_weapon_handle_bullet_state"
+          ]
+        },
+        "super_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/PointDefenseBulletWeapon.java",
+          "java_expr": "        super.handleBullet(unit, mount, bullet);",
+          "rule": "True when super.handleBullet throws before the data assignment.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_point_defense_bullet_weapon_handle_bullet_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PointDefenseBulletWeaponHandleBulletProof",
+      "rule": "Source-backed PointDefenseBulletWeapon.handleBullet(Unit,WeaponMount,Bullet) state."
+    },
+    "source_point_defense_bullet_weapon_handle_bullet_state_result": {
+      "status": "active",
+      "owner": "SourceWeaponsCoreState.source_point_defense_bullet_weapon_handle_bullet_state",
+      "source_slice": "N2918",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/PointDefenseBulletWeapon.java",
+          "java_expr": "        super.handleBullet(unit, mount, bullet);",
+          "rule": "Ordered descriptor ops: the super.handleBullet call.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_point_defense_bullet_weapon_handle_bullet_state"
+          ]
+        },
+        "assigned": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/PointDefenseBulletWeapon.java",
+          "java_expr": "            bullet.data = b;",
+          "rule": "True when bullet.data was assigned the mount target bullet.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_point_defense_bullet_weapon_handle_bullet_state"
+          ]
+        },
+        "data_result": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/PointDefenseBulletWeapon.java",
+          "java_expr": "            bullet.data = b;",
+          "rule": "bullet.data after the call: target token when assigned, previous value otherwise.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_point_defense_bullet_weapon_handle_bullet_state"
+          ]
+        },
+        "thrown_error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/PointDefenseBulletWeapon.java",
+          "java_expr": "        super.handleBullet(unit, mount, bullet);",
+          "rule": "Super throw token or NullPointerException, else null.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_point_defense_bullet_weapon_handle_bullet_state"
+          ]
+        },
+        "thrown_stage": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/PointDefenseBulletWeapon.java",
+          "java_expr": "        super.handleBullet(unit, mount, bullet);",
+          "rule": "super_handle_bullet, mount_target or bullet_data, else null.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_point_defense_bullet_weapon_handle_bullet_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PointDefenseBulletWeaponHandleBulletProof",
+      "rule": "Source-backed PointDefenseBulletWeapon.handleBullet(Unit,WeaponMount,Bullet) state."
+    },
+    "source_point_defense_weapon_add_stats_state_input": {
+      "status": "active",
+      "owner": "SourceWeaponsCoreState.source_point_defense_weapon_add_stats_state",
+      "source_slice": "N2918",
+      "keys": {
+        "unit_type": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/PointDefenseWeapon.java",
+          "java_expr": "    public void addStats(UnitType u, Table t){",
+          "rule": "Unit type token forwarded to super.addStats.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_point_defense_weapon_add_stats_state"
+          ]
+        },
+        "table_null": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/PointDefenseWeapon.java",
+          "java_expr": "        t.add(Core.bundle.format(\"weapon.pointdefense\"));",
+          "rule": "True for a null table; the add call throws before super.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_point_defense_weapon_add_stats_state"
+          ]
+        },
+        "bundle_format_result": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/PointDefenseWeapon.java",
+          "java_expr": "        t.add(Core.bundle.format(\"weapon.pointdefense\"));",
+          "rule": "Core.bundle.format(\"weapon.pointdefense\") callee result, added verbatim.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_point_defense_weapon_add_stats_state"
+          ]
+        },
+        "add_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/PointDefenseWeapon.java",
+          "java_expr": "        t.add(Core.bundle.format(\"weapon.pointdefense\"));",
+          "rule": "True when t.add throws; super.addStats never runs.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_point_defense_weapon_add_stats_state"
+          ]
+        },
+        "super_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/PointDefenseWeapon.java",
+          "java_expr": "        super.addStats(u, t);",
+          "rule": "True when super.addStats throws after the add.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_point_defense_weapon_add_stats_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PointDefenseWeaponAddStatsProof",
+      "rule": "Source-backed PointDefenseWeapon.addStats(UnitType,Table) state."
+    },
+    "source_point_defense_weapon_add_stats_state_result": {
+      "status": "active",
+      "owner": "SourceWeaponsCoreState.source_point_defense_weapon_add_stats_state",
+      "source_slice": "N2918",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/PointDefenseWeapon.java",
+          "java_expr": "        t.add(Core.bundle.format(\"weapon.pointdefense\"));",
+          "rule": "Ordered descriptor ops: add of the bundle text, then super_add_stats.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_point_defense_weapon_add_stats_state"
+          ]
+        },
+        "added_text": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/PointDefenseWeapon.java",
+          "java_expr": "        t.add(Core.bundle.format(\"weapon.pointdefense\"));",
+          "rule": "Text passed to t.add, null when the table is null.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_point_defense_weapon_add_stats_state"
+          ]
+        },
+        "super_called": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/PointDefenseWeapon.java",
+          "java_expr": "        super.addStats(u, t);",
+          "rule": "True when super.addStats was reached.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_point_defense_weapon_add_stats_state"
+          ]
+        },
+        "thrown_error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/PointDefenseWeapon.java",
+          "java_expr": "        t.add(Core.bundle.format(\"weapon.pointdefense\"));",
+          "rule": "NullPointerException for a null table or a callee throw token, else null.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_point_defense_weapon_add_stats_state"
+          ]
+        },
+        "thrown_stage": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/PointDefenseWeapon.java",
+          "java_expr": "        t.add(Core.bundle.format(\"weapon.pointdefense\"));",
+          "rule": "table_add or super_add_stats, else null.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_point_defense_weapon_add_stats_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PointDefenseWeaponAddStatsProof",
+      "rule": "Source-backed PointDefenseWeapon.addStats(UnitType,Table) state."
+    },
+    "source_point_defense_weapon_find_target_state_input": {
+      "status": "active",
+      "owner": "SourceWeaponsCoreState.source_point_defense_weapon_find_target_state",
+      "source_slice": "N2918",
+      "keys": {
+        "unit_null": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/PointDefenseWeapon.java",
+          "java_expr": "        return Groups.bullet.intersect(x - range, y - range, range*2, range*2).min(b -> b.team != unit.team && b.type().hittable, b -> b.dst2(x, y));",
+          "rule": "True for a null unit; unit.team is read inside the filter, so an empty intersect list never throws.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_point_defense_weapon_find_target_state"
+          ]
+        },
+        "unit_team": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/PointDefenseWeapon.java",
+          "java_expr": "        return Groups.bullet.intersect(x - range, y - range, range*2, range*2).min(b -> b.team != unit.team && b.type().hittable, b -> b.dst2(x, y));",
+          "rule": "Unit team token compared against each bullet team.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_point_defense_weapon_find_target_state"
+          ]
+        },
+        "x": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/PointDefenseWeapon.java",
+          "java_expr": "    protected Teamc findTarget(Unit unit, float x, float y, float range, boolean air, boolean ground){",
+          "rule": "Search center x; the intersect box starts at x - range.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_point_defense_weapon_find_target_state"
+          ]
+        },
+        "y": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/PointDefenseWeapon.java",
+          "java_expr": "    protected Teamc findTarget(Unit unit, float x, float y, float range, boolean air, boolean ground){",
+          "rule": "Search center y; the intersect box starts at y - range.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_point_defense_weapon_find_target_state"
+          ]
+        },
+        "target_range": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/PointDefenseWeapon.java",
+          "java_expr": "    protected Teamc findTarget(Unit unit, float x, float y, float range, boolean air, boolean ground){",
+          "rule": "Range used verbatim, no shootY widening; box size is range*2.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_point_defense_weapon_find_target_state"
+          ]
+        },
+        "air": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/PointDefenseWeapon.java",
+          "java_expr": "    protected Teamc findTarget(Unit unit, float x, float y, float range, boolean air, boolean ground){",
+          "rule": "Air flag, ignored by this override.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_point_defense_weapon_find_target_state"
+          ]
+        },
+        "ground": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/PointDefenseWeapon.java",
+          "java_expr": "    protected Teamc findTarget(Unit unit, float x, float y, float range, boolean air, boolean ground){",
+          "rule": "Ground flag, ignored by this override.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_point_defense_weapon_find_target_state"
+          ]
+        },
+        "bullets": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/PointDefenseWeapon.java",
+          "java_expr": "        return Groups.bullet.intersect(x - range, y - range, range*2, range*2).min(b -> b.team != unit.team && b.type().hittable, b -> b.dst2(x, y));",
+          "rule": "Groups.bullet.intersect callee-result bullet descriptors in Seq order.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_point_defense_weapon_find_target_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PointDefenseWeaponFindTargetProof",
+      "rule": "Source-backed PointDefenseWeapon.findTarget(Unit,float,float,float,boolean,boolean) state."
+    },
+    "source_point_defense_weapon_find_target_state_result": {
+      "status": "active",
+      "owner": "SourceWeaponsCoreState.source_point_defense_weapon_find_target_state",
+      "source_slice": "N2918",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/PointDefenseWeapon.java",
+          "java_expr": "        return Groups.bullet.intersect(x - range, y - range, range*2, range*2).min(b -> b.team != unit.team && b.type().hittable, b -> b.dst2(x, y));",
+          "rule": "Ordered descriptor ops: the intersect call with the float32 box.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_point_defense_weapon_find_target_state"
+          ]
+        },
+        "intersect_box": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/PointDefenseWeapon.java",
+          "java_expr": "        return Groups.bullet.intersect(x - range, y - range, range*2, range*2).min(b -> b.team != unit.team && b.type().hittable, b -> b.dst2(x, y));",
+          "rule": "Intersect box [x-range, y-range, range*2, range*2] in float32.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_point_defense_weapon_find_target_state"
+          ]
+        },
+        "evaluated": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/PointDefenseWeapon.java",
+          "java_expr": "        return Groups.bullet.intersect(x - range, y - range, range*2, range*2).min(b -> b.team != unit.team && b.type().hittable, b -> b.dst2(x, y));",
+          "rule": "How many bullets the Seq.min filter evaluated before finishing or throwing.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_point_defense_weapon_find_target_state"
+          ]
+        },
+        "passed_tokens": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/PointDefenseWeapon.java",
+          "java_expr": "        return Groups.bullet.intersect(x - range, y - range, range*2, range*2).min(b -> b.team != unit.team && b.type().hittable, b -> b.dst2(x, y));",
+          "rule": "Tokens of bullets passing the filter, in Seq order.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_point_defense_weapon_find_target_state"
+          ]
+        },
+        "scores": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/PointDefenseWeapon.java",
+          "java_expr": "        return Groups.bullet.intersect(x - range, y - range, range*2, range*2).min(b -> b.team != unit.team && b.type().hittable, b -> b.dst2(x, y));",
+          "rule": "Scores of passing bullets: pure dst2(x, y) in float32.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_point_defense_weapon_find_target_state"
+          ]
+        },
+        "result": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/PointDefenseWeapon.java",
+          "java_expr": "        return Groups.bullet.intersect(x - range, y - range, range*2, range*2).min(b -> b.team != unit.team && b.type().hittable, b -> b.dst2(x, y));",
+          "rule": "Winning bullet token or null when no candidate passes.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_point_defense_weapon_find_target_state"
+          ]
+        },
+        "result_score": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/PointDefenseWeapon.java",
+          "java_expr": "        return Groups.bullet.intersect(x - range, y - range, range*2, range*2).min(b -> b.team != unit.team && b.type().hittable, b -> b.dst2(x, y));",
+          "rule": "Winning score, null when there is no winner or on throw.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_point_defense_weapon_find_target_state"
+          ]
+        },
+        "thrown_error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/PointDefenseWeapon.java",
+          "java_expr": "        return Groups.bullet.intersect(x - range, y - range, range*2, range*2).min(b -> b.team != unit.team && b.type().hittable, b -> b.dst2(x, y));",
+          "rule": "NullPointerException for a null bullet, null unit read in the filter or null bullet type, else null.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_point_defense_weapon_find_target_state"
+          ]
+        },
+        "thrown_stage": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/PointDefenseWeapon.java",
+          "java_expr": "        return Groups.bullet.intersect(x - range, y - range, range*2, range*2).min(b -> b.team != unit.team && b.type().hittable, b -> b.dst2(x, y));",
+          "rule": "filter_bullet_team, filter_unit_team or filter_hittable, else null.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_point_defense_weapon_find_target_state"
+          ]
+        },
+        "thrown_index": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/PointDefenseWeapon.java",
+          "java_expr": "        return Groups.bullet.intersect(x - range, y - range, range*2, range*2).min(b -> b.team != unit.team && b.type().hittable, b -> b.dst2(x, y));",
+          "rule": "Index of the bullet whose filter evaluation threw, else null.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_point_defense_weapon_find_target_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PointDefenseWeaponFindTargetProof",
+      "rule": "Source-backed PointDefenseWeapon.findTarget(Unit,float,float,float,boolean,boolean) state."
+    },
+    "source_point_defense_weapon_check_target_state_input": {
+      "status": "active",
+      "owner": "SourceWeaponsCoreState.source_point_defense_weapon_check_target_state",
+      "source_slice": "N2918",
+      "keys": {
+        "unit_null": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/PointDefenseWeapon.java",
+          "java_expr": "        return !(target.within(unit, range) && target.team() != unit.team && target instanceof Bullet bullet && bullet.type != null && bullet.type.hittable);",
+          "rule": "True for a null unit; within reads the unit position and throws.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_point_defense_weapon_check_target_state"
+          ]
+        },
+        "unit_team": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/PointDefenseWeapon.java",
+          "java_expr": "        return !(target.within(unit, range) && target.team() != unit.team && target instanceof Bullet bullet && bullet.type != null && bullet.type.hittable);",
+          "rule": "Unit team token compared against target.team().",
+          "used_by": [
+            "SourceWeaponsCoreState.source_point_defense_weapon_check_target_state"
+          ]
+        },
+        "target": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/PointDefenseWeapon.java",
+          "java_expr": "        return !(target.within(unit, range) && target.team() != unit.team && target instanceof Bullet bullet && bullet.type != null && bullet.type.hittable);",
+          "rule": "Target descriptor or null; null throws at target.within before anything else.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_point_defense_weapon_check_target_state"
+          ]
+        },
+        "x": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/PointDefenseWeapon.java",
+          "java_expr": "    protected boolean checkTarget(Unit unit, Teamc target, float x, float y, float range){",
+          "rule": "X parameter, unused by this override.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_point_defense_weapon_check_target_state"
+          ]
+        },
+        "y": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/PointDefenseWeapon.java",
+          "java_expr": "    protected boolean checkTarget(Unit unit, Teamc target, float x, float y, float range){",
+          "rule": "Y parameter, unused by this override.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_point_defense_weapon_check_target_state"
+          ]
+        },
+        "target_range": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/PointDefenseWeapon.java",
+          "java_expr": "    protected boolean checkTarget(Unit unit, Teamc target, float x, float y, float range){",
+          "rule": "Range used verbatim in within, no shootY widening.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_point_defense_weapon_check_target_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PointDefenseWeaponCheckTargetProof",
+      "rule": "Source-backed PointDefenseWeapon.checkTarget(Unit,Teamc,float,float,float) state."
+    },
+    "source_point_defense_weapon_check_target_state_result": {
+      "status": "active",
+      "owner": "SourceWeaponsCoreState.source_point_defense_weapon_check_target_state",
+      "source_slice": "N2918",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/PointDefenseWeapon.java",
+          "java_expr": "        return !(target.within(unit, range) && target.team() != unit.team && target instanceof Bullet bullet && bullet.type != null && bullet.type.hittable);",
+          "rule": "Ordered descriptor ops: the within call when the target is non-null.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_point_defense_weapon_check_target_state"
+          ]
+        },
+        "within_result": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/PointDefenseWeapon.java",
+          "java_expr": "        return !(target.within(unit, range) && target.team() != unit.team && target instanceof Bullet bullet && bullet.type != null && bullet.type.hittable);",
+          "rule": "target.within(unit, range) callee result, null on throw.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_point_defense_weapon_check_target_state"
+          ]
+        },
+        "team_read": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/PointDefenseWeapon.java",
+          "java_expr": "        return !(target.within(unit, range) && target.team() != unit.team && target instanceof Bullet bullet && bullet.type != null && bullet.type.hittable);",
+          "rule": "True when target.team() was read; false when within already failed.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_point_defense_weapon_check_target_state"
+          ]
+        },
+        "type_read": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/PointDefenseWeapon.java",
+          "java_expr": "        return !(target.within(unit, range) && target.team() != unit.team && target instanceof Bullet bullet && bullet.type != null && bullet.type.hittable);",
+          "rule": "True when the bullet type was read; false for non-bullet targets.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_point_defense_weapon_check_target_state"
+          ]
+        },
+        "hittable_read": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/PointDefenseWeapon.java",
+          "java_expr": "        return !(target.within(unit, range) && target.team() != unit.team && target instanceof Bullet bullet && bullet.type != null && bullet.type.hittable);",
+          "rule": "True when type.hittable was read; false when type is null.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_point_defense_weapon_check_target_state"
+          ]
+        },
+        "valid": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/PointDefenseWeapon.java",
+          "java_expr": "        return !(target.within(unit, range) && target.team() != unit.team && target instanceof Bullet bullet && bullet.type != null && bullet.type.hittable);",
+          "rule": "The un-negated validity conjunction, null on throw.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_point_defense_weapon_check_target_state"
+          ]
+        },
+        "result": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/PointDefenseWeapon.java",
+          "java_expr": "        return !(target.within(unit, range) && target.team() != unit.team && target instanceof Bullet bullet && bullet.type != null && bullet.type.hittable);",
+          "rule": "Negated validity: true means the target is invalid.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_point_defense_weapon_check_target_state"
+          ]
+        },
+        "thrown_error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/PointDefenseWeapon.java",
+          "java_expr": "        return !(target.within(unit, range) && target.team() != unit.team && target instanceof Bullet bullet && bullet.type != null && bullet.type.hittable);",
+          "rule": "NullPointerException for a null target or null unit, else null.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_point_defense_weapon_check_target_state"
+          ]
+        },
+        "thrown_stage": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/PointDefenseWeapon.java",
+          "java_expr": "        return !(target.within(unit, range) && target.team() != unit.team && target instanceof Bullet bullet && bullet.type != null && bullet.type.hittable);",
+          "rule": "target_within or within_unit, else null.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_point_defense_weapon_check_target_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PointDefenseWeaponCheckTargetProof",
+      "rule": "Source-backed PointDefenseWeapon.checkTarget(Unit,Teamc,float,float,float) state."
     }
   },
   "version": 1

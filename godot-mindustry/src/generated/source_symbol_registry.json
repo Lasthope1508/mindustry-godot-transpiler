@@ -385897,6 +385897,1446 @@
         "test_reference_graph_and_actual_c08_weapon_to_string"
       ],
       "runtime_proof": "/root/C08WeaponToStringProof"
+    },
+    "source_point_defense_bullet_weapon_find_target_state_input.unit_null": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_point_defense_bullet_weapon_find_target_state",
+      "godot_symbol": "source_point_defense_bullet_weapon_find_target_state_input.unit_null",
+      "java_source": "core/src/mindustry/type/weapons/PointDefenseBulletWeapon.java",
+      "java_method": "PointDefenseBulletWeapon.findTarget(Unit,float,float,float,boolean,boolean)",
+      "java_expr": "        return Groups.bullet.intersect(x - range, y - range, range*2, range*2).min(b -> b.team != unit.team && b.type().hittable && !(b.type.collidesAir && !b.type.collidesTiles), b -> b.dst2(x, y) - b.damage * damageTargetWeight);",
+      "rule": "True for a null unit; unit.team is read inside the filter, so an empty intersect list never throws.",
+      "tests": [
+        "test_c08_point_defense_bullet_weapon_find_target_registration",
+        "test_all_c08_point_defense_bullet_weapon_find_target_input_evidence_is_exact",
+        "test_point_defense_bullet_weapon_find_target_state",
+        "test_reference_graph_and_actual_c08_point_defense_bullet_weapon_find_target"
+      ],
+      "runtime_proof": "/root/C08PointDefenseBulletWeaponFindTargetProof"
+    },
+    "source_point_defense_bullet_weapon_find_target_state_input.unit_team": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_point_defense_bullet_weapon_find_target_state",
+      "godot_symbol": "source_point_defense_bullet_weapon_find_target_state_input.unit_team",
+      "java_source": "core/src/mindustry/type/weapons/PointDefenseBulletWeapon.java",
+      "java_method": "PointDefenseBulletWeapon.findTarget(Unit,float,float,float,boolean,boolean)",
+      "java_expr": "        return Groups.bullet.intersect(x - range, y - range, range*2, range*2).min(b -> b.team != unit.team && b.type().hittable && !(b.type.collidesAir && !b.type.collidesTiles), b -> b.dst2(x, y) - b.damage * damageTargetWeight);",
+      "rule": "Unit team token compared against each bullet team.",
+      "tests": [
+        "test_c08_point_defense_bullet_weapon_find_target_registration",
+        "test_all_c08_point_defense_bullet_weapon_find_target_input_evidence_is_exact",
+        "test_point_defense_bullet_weapon_find_target_state",
+        "test_reference_graph_and_actual_c08_point_defense_bullet_weapon_find_target"
+      ],
+      "runtime_proof": "/root/C08PointDefenseBulletWeaponFindTargetProof"
+    },
+    "source_point_defense_bullet_weapon_find_target_state_input.x": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_point_defense_bullet_weapon_find_target_state",
+      "godot_symbol": "source_point_defense_bullet_weapon_find_target_state_input.x",
+      "java_source": "core/src/mindustry/type/weapons/PointDefenseBulletWeapon.java",
+      "java_method": "PointDefenseBulletWeapon.findTarget(Unit,float,float,float,boolean,boolean)",
+      "java_expr": "    protected Teamc findTarget(Unit unit, float x, float y, float range, boolean air, boolean ground){",
+      "rule": "Search center x; the intersect box starts at x - range.",
+      "tests": [
+        "test_c08_point_defense_bullet_weapon_find_target_registration",
+        "test_all_c08_point_defense_bullet_weapon_find_target_input_evidence_is_exact",
+        "test_point_defense_bullet_weapon_find_target_state",
+        "test_reference_graph_and_actual_c08_point_defense_bullet_weapon_find_target"
+      ],
+      "runtime_proof": "/root/C08PointDefenseBulletWeaponFindTargetProof"
+    },
+    "source_point_defense_bullet_weapon_find_target_state_input.y": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_point_defense_bullet_weapon_find_target_state",
+      "godot_symbol": "source_point_defense_bullet_weapon_find_target_state_input.y",
+      "java_source": "core/src/mindustry/type/weapons/PointDefenseBulletWeapon.java",
+      "java_method": "PointDefenseBulletWeapon.findTarget(Unit,float,float,float,boolean,boolean)",
+      "java_expr": "    protected Teamc findTarget(Unit unit, float x, float y, float range, boolean air, boolean ground){",
+      "rule": "Search center y; the intersect box starts at y - range.",
+      "tests": [
+        "test_c08_point_defense_bullet_weapon_find_target_registration",
+        "test_all_c08_point_defense_bullet_weapon_find_target_input_evidence_is_exact",
+        "test_point_defense_bullet_weapon_find_target_state",
+        "test_reference_graph_and_actual_c08_point_defense_bullet_weapon_find_target"
+      ],
+      "runtime_proof": "/root/C08PointDefenseBulletWeaponFindTargetProof"
+    },
+    "source_point_defense_bullet_weapon_find_target_state_input.target_range": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_point_defense_bullet_weapon_find_target_state",
+      "godot_symbol": "source_point_defense_bullet_weapon_find_target_state_input.target_range",
+      "java_source": "core/src/mindustry/type/weapons/PointDefenseBulletWeapon.java",
+      "java_method": "PointDefenseBulletWeapon.findTarget(Unit,float,float,float,boolean,boolean)",
+      "java_expr": "    protected Teamc findTarget(Unit unit, float x, float y, float range, boolean air, boolean ground){",
+      "rule": "Range used verbatim, no shootY widening; box size is range*2.",
+      "tests": [
+        "test_c08_point_defense_bullet_weapon_find_target_registration",
+        "test_all_c08_point_defense_bullet_weapon_find_target_input_evidence_is_exact",
+        "test_point_defense_bullet_weapon_find_target_state",
+        "test_reference_graph_and_actual_c08_point_defense_bullet_weapon_find_target"
+      ],
+      "runtime_proof": "/root/C08PointDefenseBulletWeaponFindTargetProof"
+    },
+    "source_point_defense_bullet_weapon_find_target_state_input.air": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_point_defense_bullet_weapon_find_target_state",
+      "godot_symbol": "source_point_defense_bullet_weapon_find_target_state_input.air",
+      "java_source": "core/src/mindustry/type/weapons/PointDefenseBulletWeapon.java",
+      "java_method": "PointDefenseBulletWeapon.findTarget(Unit,float,float,float,boolean,boolean)",
+      "java_expr": "    protected Teamc findTarget(Unit unit, float x, float y, float range, boolean air, boolean ground){",
+      "rule": "Air flag, ignored by this override.",
+      "tests": [
+        "test_c08_point_defense_bullet_weapon_find_target_registration",
+        "test_all_c08_point_defense_bullet_weapon_find_target_input_evidence_is_exact",
+        "test_point_defense_bullet_weapon_find_target_state",
+        "test_reference_graph_and_actual_c08_point_defense_bullet_weapon_find_target"
+      ],
+      "runtime_proof": "/root/C08PointDefenseBulletWeaponFindTargetProof"
+    },
+    "source_point_defense_bullet_weapon_find_target_state_input.ground": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_point_defense_bullet_weapon_find_target_state",
+      "godot_symbol": "source_point_defense_bullet_weapon_find_target_state_input.ground",
+      "java_source": "core/src/mindustry/type/weapons/PointDefenseBulletWeapon.java",
+      "java_method": "PointDefenseBulletWeapon.findTarget(Unit,float,float,float,boolean,boolean)",
+      "java_expr": "    protected Teamc findTarget(Unit unit, float x, float y, float range, boolean air, boolean ground){",
+      "rule": "Ground flag, ignored by this override.",
+      "tests": [
+        "test_c08_point_defense_bullet_weapon_find_target_registration",
+        "test_all_c08_point_defense_bullet_weapon_find_target_input_evidence_is_exact",
+        "test_point_defense_bullet_weapon_find_target_state",
+        "test_reference_graph_and_actual_c08_point_defense_bullet_weapon_find_target"
+      ],
+      "runtime_proof": "/root/C08PointDefenseBulletWeaponFindTargetProof"
+    },
+    "source_point_defense_bullet_weapon_find_target_state_input.damage_target_weight": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_point_defense_bullet_weapon_find_target_state",
+      "godot_symbol": "source_point_defense_bullet_weapon_find_target_state_input.damage_target_weight",
+      "java_source": "core/src/mindustry/type/weapons/PointDefenseBulletWeapon.java",
+      "java_method": "PointDefenseBulletWeapon.findTarget(Unit,float,float,float,boolean,boolean)",
+      "java_expr": "        return Groups.bullet.intersect(x - range, y - range, range*2, range*2).min(b -> b.team != unit.team && b.type().hittable && !(b.type.collidesAir && !b.type.collidesTiles), b -> b.dst2(x, y) - b.damage * damageTargetWeight);",
+      "rule": "damageTargetWeight field subtracted as damage * weight from dst2.",
+      "tests": [
+        "test_c08_point_defense_bullet_weapon_find_target_registration",
+        "test_all_c08_point_defense_bullet_weapon_find_target_input_evidence_is_exact",
+        "test_point_defense_bullet_weapon_find_target_state",
+        "test_reference_graph_and_actual_c08_point_defense_bullet_weapon_find_target"
+      ],
+      "runtime_proof": "/root/C08PointDefenseBulletWeaponFindTargetProof"
+    },
+    "source_point_defense_bullet_weapon_find_target_state_input.bullets": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_point_defense_bullet_weapon_find_target_state",
+      "godot_symbol": "source_point_defense_bullet_weapon_find_target_state_input.bullets",
+      "java_source": "core/src/mindustry/type/weapons/PointDefenseBulletWeapon.java",
+      "java_method": "PointDefenseBulletWeapon.findTarget(Unit,float,float,float,boolean,boolean)",
+      "java_expr": "        return Groups.bullet.intersect(x - range, y - range, range*2, range*2).min(b -> b.team != unit.team && b.type().hittable && !(b.type.collidesAir && !b.type.collidesTiles), b -> b.dst2(x, y) - b.damage * damageTargetWeight);",
+      "rule": "Groups.bullet.intersect callee-result bullet descriptors in Seq order.",
+      "tests": [
+        "test_c08_point_defense_bullet_weapon_find_target_registration",
+        "test_all_c08_point_defense_bullet_weapon_find_target_input_evidence_is_exact",
+        "test_point_defense_bullet_weapon_find_target_state",
+        "test_reference_graph_and_actual_c08_point_defense_bullet_weapon_find_target"
+      ],
+      "runtime_proof": "/root/C08PointDefenseBulletWeaponFindTargetProof"
+    },
+    "source_point_defense_bullet_weapon_find_target_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_point_defense_bullet_weapon_find_target_state",
+      "godot_symbol": "source_point_defense_bullet_weapon_find_target_state_result.ops",
+      "java_source": "core/src/mindustry/type/weapons/PointDefenseBulletWeapon.java",
+      "java_method": "PointDefenseBulletWeapon.findTarget(Unit,float,float,float,boolean,boolean)",
+      "java_expr": "        return Groups.bullet.intersect(x - range, y - range, range*2, range*2).min(b -> b.team != unit.team && b.type().hittable && !(b.type.collidesAir && !b.type.collidesTiles), b -> b.dst2(x, y) - b.damage * damageTargetWeight);",
+      "rule": "Ordered descriptor ops: the intersect call with the float32 box.",
+      "tests": [
+        "test_c08_point_defense_bullet_weapon_find_target_registration",
+        "test_all_c08_point_defense_bullet_weapon_find_target_input_evidence_is_exact",
+        "test_point_defense_bullet_weapon_find_target_state",
+        "test_reference_graph_and_actual_c08_point_defense_bullet_weapon_find_target"
+      ],
+      "runtime_proof": "/root/C08PointDefenseBulletWeaponFindTargetProof"
+    },
+    "source_point_defense_bullet_weapon_find_target_state_result.intersect_box": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_point_defense_bullet_weapon_find_target_state",
+      "godot_symbol": "source_point_defense_bullet_weapon_find_target_state_result.intersect_box",
+      "java_source": "core/src/mindustry/type/weapons/PointDefenseBulletWeapon.java",
+      "java_method": "PointDefenseBulletWeapon.findTarget(Unit,float,float,float,boolean,boolean)",
+      "java_expr": "        return Groups.bullet.intersect(x - range, y - range, range*2, range*2).min(b -> b.team != unit.team && b.type().hittable && !(b.type.collidesAir && !b.type.collidesTiles), b -> b.dst2(x, y) - b.damage * damageTargetWeight);",
+      "rule": "Intersect box [x-range, y-range, range*2, range*2] in float32.",
+      "tests": [
+        "test_c08_point_defense_bullet_weapon_find_target_registration",
+        "test_all_c08_point_defense_bullet_weapon_find_target_input_evidence_is_exact",
+        "test_point_defense_bullet_weapon_find_target_state",
+        "test_reference_graph_and_actual_c08_point_defense_bullet_weapon_find_target"
+      ],
+      "runtime_proof": "/root/C08PointDefenseBulletWeaponFindTargetProof"
+    },
+    "source_point_defense_bullet_weapon_find_target_state_result.evaluated": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_point_defense_bullet_weapon_find_target_state",
+      "godot_symbol": "source_point_defense_bullet_weapon_find_target_state_result.evaluated",
+      "java_source": "core/src/mindustry/type/weapons/PointDefenseBulletWeapon.java",
+      "java_method": "PointDefenseBulletWeapon.findTarget(Unit,float,float,float,boolean,boolean)",
+      "java_expr": "        return Groups.bullet.intersect(x - range, y - range, range*2, range*2).min(b -> b.team != unit.team && b.type().hittable && !(b.type.collidesAir && !b.type.collidesTiles), b -> b.dst2(x, y) - b.damage * damageTargetWeight);",
+      "rule": "How many bullets the Seq.min filter evaluated before finishing or throwing.",
+      "tests": [
+        "test_c08_point_defense_bullet_weapon_find_target_registration",
+        "test_all_c08_point_defense_bullet_weapon_find_target_input_evidence_is_exact",
+        "test_point_defense_bullet_weapon_find_target_state",
+        "test_reference_graph_and_actual_c08_point_defense_bullet_weapon_find_target"
+      ],
+      "runtime_proof": "/root/C08PointDefenseBulletWeaponFindTargetProof"
+    },
+    "source_point_defense_bullet_weapon_find_target_state_result.passed_tokens": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_point_defense_bullet_weapon_find_target_state",
+      "godot_symbol": "source_point_defense_bullet_weapon_find_target_state_result.passed_tokens",
+      "java_source": "core/src/mindustry/type/weapons/PointDefenseBulletWeapon.java",
+      "java_method": "PointDefenseBulletWeapon.findTarget(Unit,float,float,float,boolean,boolean)",
+      "java_expr": "        return Groups.bullet.intersect(x - range, y - range, range*2, range*2).min(b -> b.team != unit.team && b.type().hittable && !(b.type.collidesAir && !b.type.collidesTiles), b -> b.dst2(x, y) - b.damage * damageTargetWeight);",
+      "rule": "Tokens of bullets passing the filter, in Seq order.",
+      "tests": [
+        "test_c08_point_defense_bullet_weapon_find_target_registration",
+        "test_all_c08_point_defense_bullet_weapon_find_target_input_evidence_is_exact",
+        "test_point_defense_bullet_weapon_find_target_state",
+        "test_reference_graph_and_actual_c08_point_defense_bullet_weapon_find_target"
+      ],
+      "runtime_proof": "/root/C08PointDefenseBulletWeaponFindTargetProof"
+    },
+    "source_point_defense_bullet_weapon_find_target_state_result.scores": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_point_defense_bullet_weapon_find_target_state",
+      "godot_symbol": "source_point_defense_bullet_weapon_find_target_state_result.scores",
+      "java_source": "core/src/mindustry/type/weapons/PointDefenseBulletWeapon.java",
+      "java_method": "PointDefenseBulletWeapon.findTarget(Unit,float,float,float,boolean,boolean)",
+      "java_expr": "        return Groups.bullet.intersect(x - range, y - range, range*2, range*2).min(b -> b.team != unit.team && b.type().hittable && !(b.type.collidesAir && !b.type.collidesTiles), b -> b.dst2(x, y) - b.damage * damageTargetWeight);",
+      "rule": "Scores of passing bullets: dst2(x, y) - damage * damageTargetWeight in float32.",
+      "tests": [
+        "test_c08_point_defense_bullet_weapon_find_target_registration",
+        "test_all_c08_point_defense_bullet_weapon_find_target_input_evidence_is_exact",
+        "test_point_defense_bullet_weapon_find_target_state",
+        "test_reference_graph_and_actual_c08_point_defense_bullet_weapon_find_target"
+      ],
+      "runtime_proof": "/root/C08PointDefenseBulletWeaponFindTargetProof"
+    },
+    "source_point_defense_bullet_weapon_find_target_state_result.result": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_point_defense_bullet_weapon_find_target_state",
+      "godot_symbol": "source_point_defense_bullet_weapon_find_target_state_result.result",
+      "java_source": "core/src/mindustry/type/weapons/PointDefenseBulletWeapon.java",
+      "java_method": "PointDefenseBulletWeapon.findTarget(Unit,float,float,float,boolean,boolean)",
+      "java_expr": "        return Groups.bullet.intersect(x - range, y - range, range*2, range*2).min(b -> b.team != unit.team && b.type().hittable && !(b.type.collidesAir && !b.type.collidesTiles), b -> b.dst2(x, y) - b.damage * damageTargetWeight);",
+      "rule": "Winning bullet token or null when no candidate passes.",
+      "tests": [
+        "test_c08_point_defense_bullet_weapon_find_target_registration",
+        "test_all_c08_point_defense_bullet_weapon_find_target_input_evidence_is_exact",
+        "test_point_defense_bullet_weapon_find_target_state",
+        "test_reference_graph_and_actual_c08_point_defense_bullet_weapon_find_target"
+      ],
+      "runtime_proof": "/root/C08PointDefenseBulletWeaponFindTargetProof"
+    },
+    "source_point_defense_bullet_weapon_find_target_state_result.result_score": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_point_defense_bullet_weapon_find_target_state",
+      "godot_symbol": "source_point_defense_bullet_weapon_find_target_state_result.result_score",
+      "java_source": "core/src/mindustry/type/weapons/PointDefenseBulletWeapon.java",
+      "java_method": "PointDefenseBulletWeapon.findTarget(Unit,float,float,float,boolean,boolean)",
+      "java_expr": "        return Groups.bullet.intersect(x - range, y - range, range*2, range*2).min(b -> b.team != unit.team && b.type().hittable && !(b.type.collidesAir && !b.type.collidesTiles), b -> b.dst2(x, y) - b.damage * damageTargetWeight);",
+      "rule": "Winning score, null when there is no winner or on throw.",
+      "tests": [
+        "test_c08_point_defense_bullet_weapon_find_target_registration",
+        "test_all_c08_point_defense_bullet_weapon_find_target_input_evidence_is_exact",
+        "test_point_defense_bullet_weapon_find_target_state",
+        "test_reference_graph_and_actual_c08_point_defense_bullet_weapon_find_target"
+      ],
+      "runtime_proof": "/root/C08PointDefenseBulletWeaponFindTargetProof"
+    },
+    "source_point_defense_bullet_weapon_find_target_state_result.thrown_error": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_point_defense_bullet_weapon_find_target_state",
+      "godot_symbol": "source_point_defense_bullet_weapon_find_target_state_result.thrown_error",
+      "java_source": "core/src/mindustry/type/weapons/PointDefenseBulletWeapon.java",
+      "java_method": "PointDefenseBulletWeapon.findTarget(Unit,float,float,float,boolean,boolean)",
+      "java_expr": "        return Groups.bullet.intersect(x - range, y - range, range*2, range*2).min(b -> b.team != unit.team && b.type().hittable && !(b.type.collidesAir && !b.type.collidesTiles), b -> b.dst2(x, y) - b.damage * damageTargetWeight);",
+      "rule": "NullPointerException for a null bullet, null unit read in the filter or null bullet type, else null.",
+      "tests": [
+        "test_c08_point_defense_bullet_weapon_find_target_registration",
+        "test_all_c08_point_defense_bullet_weapon_find_target_input_evidence_is_exact",
+        "test_point_defense_bullet_weapon_find_target_state",
+        "test_reference_graph_and_actual_c08_point_defense_bullet_weapon_find_target"
+      ],
+      "runtime_proof": "/root/C08PointDefenseBulletWeaponFindTargetProof"
+    },
+    "source_point_defense_bullet_weapon_find_target_state_result.thrown_stage": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_point_defense_bullet_weapon_find_target_state",
+      "godot_symbol": "source_point_defense_bullet_weapon_find_target_state_result.thrown_stage",
+      "java_source": "core/src/mindustry/type/weapons/PointDefenseBulletWeapon.java",
+      "java_method": "PointDefenseBulletWeapon.findTarget(Unit,float,float,float,boolean,boolean)",
+      "java_expr": "        return Groups.bullet.intersect(x - range, y - range, range*2, range*2).min(b -> b.team != unit.team && b.type().hittable && !(b.type.collidesAir && !b.type.collidesTiles), b -> b.dst2(x, y) - b.damage * damageTargetWeight);",
+      "rule": "filter_bullet_team, filter_unit_team or filter_hittable, else null.",
+      "tests": [
+        "test_c08_point_defense_bullet_weapon_find_target_registration",
+        "test_all_c08_point_defense_bullet_weapon_find_target_input_evidence_is_exact",
+        "test_point_defense_bullet_weapon_find_target_state",
+        "test_reference_graph_and_actual_c08_point_defense_bullet_weapon_find_target"
+      ],
+      "runtime_proof": "/root/C08PointDefenseBulletWeaponFindTargetProof"
+    },
+    "source_point_defense_bullet_weapon_find_target_state_result.thrown_index": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_point_defense_bullet_weapon_find_target_state",
+      "godot_symbol": "source_point_defense_bullet_weapon_find_target_state_result.thrown_index",
+      "java_source": "core/src/mindustry/type/weapons/PointDefenseBulletWeapon.java",
+      "java_method": "PointDefenseBulletWeapon.findTarget(Unit,float,float,float,boolean,boolean)",
+      "java_expr": "        return Groups.bullet.intersect(x - range, y - range, range*2, range*2).min(b -> b.team != unit.team && b.type().hittable && !(b.type.collidesAir && !b.type.collidesTiles), b -> b.dst2(x, y) - b.damage * damageTargetWeight);",
+      "rule": "Index of the bullet whose filter evaluation threw, else null.",
+      "tests": [
+        "test_c08_point_defense_bullet_weapon_find_target_registration",
+        "test_all_c08_point_defense_bullet_weapon_find_target_input_evidence_is_exact",
+        "test_point_defense_bullet_weapon_find_target_state",
+        "test_reference_graph_and_actual_c08_point_defense_bullet_weapon_find_target"
+      ],
+      "runtime_proof": "/root/C08PointDefenseBulletWeaponFindTargetProof"
+    },
+    "source_point_defense_bullet_weapon_check_target_state_input.unit_null": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_point_defense_bullet_weapon_check_target_state",
+      "godot_symbol": "source_point_defense_bullet_weapon_check_target_state_input.unit_null",
+      "java_source": "core/src/mindustry/type/weapons/PointDefenseBulletWeapon.java",
+      "java_method": "PointDefenseBulletWeapon.checkTarget(Unit,Teamc,float,float,float)",
+      "java_expr": "        return !(target.within(unit, range) && target.team() != unit.team && target instanceof Bullet b && b.type != null && b.type.hittable);",
+      "rule": "True for a null unit; within reads the unit position and throws.",
+      "tests": [
+        "test_c08_point_defense_bullet_weapon_check_target_registration",
+        "test_all_c08_point_defense_bullet_weapon_check_target_input_evidence_is_exact",
+        "test_point_defense_bullet_weapon_check_target_state",
+        "test_reference_graph_and_actual_c08_point_defense_bullet_weapon_check_target"
+      ],
+      "runtime_proof": "/root/C08PointDefenseBulletWeaponCheckTargetProof"
+    },
+    "source_point_defense_bullet_weapon_check_target_state_input.unit_team": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_point_defense_bullet_weapon_check_target_state",
+      "godot_symbol": "source_point_defense_bullet_weapon_check_target_state_input.unit_team",
+      "java_source": "core/src/mindustry/type/weapons/PointDefenseBulletWeapon.java",
+      "java_method": "PointDefenseBulletWeapon.checkTarget(Unit,Teamc,float,float,float)",
+      "java_expr": "        return !(target.within(unit, range) && target.team() != unit.team && target instanceof Bullet b && b.type != null && b.type.hittable);",
+      "rule": "Unit team token compared against target.team().",
+      "tests": [
+        "test_c08_point_defense_bullet_weapon_check_target_registration",
+        "test_all_c08_point_defense_bullet_weapon_check_target_input_evidence_is_exact",
+        "test_point_defense_bullet_weapon_check_target_state",
+        "test_reference_graph_and_actual_c08_point_defense_bullet_weapon_check_target"
+      ],
+      "runtime_proof": "/root/C08PointDefenseBulletWeaponCheckTargetProof"
+    },
+    "source_point_defense_bullet_weapon_check_target_state_input.target": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_point_defense_bullet_weapon_check_target_state",
+      "godot_symbol": "source_point_defense_bullet_weapon_check_target_state_input.target",
+      "java_source": "core/src/mindustry/type/weapons/PointDefenseBulletWeapon.java",
+      "java_method": "PointDefenseBulletWeapon.checkTarget(Unit,Teamc,float,float,float)",
+      "java_expr": "        return !(target.within(unit, range) && target.team() != unit.team && target instanceof Bullet b && b.type != null && b.type.hittable);",
+      "rule": "Target descriptor or null; null throws at target.within before anything else.",
+      "tests": [
+        "test_c08_point_defense_bullet_weapon_check_target_registration",
+        "test_all_c08_point_defense_bullet_weapon_check_target_input_evidence_is_exact",
+        "test_point_defense_bullet_weapon_check_target_state",
+        "test_reference_graph_and_actual_c08_point_defense_bullet_weapon_check_target"
+      ],
+      "runtime_proof": "/root/C08PointDefenseBulletWeaponCheckTargetProof"
+    },
+    "source_point_defense_bullet_weapon_check_target_state_input.x": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_point_defense_bullet_weapon_check_target_state",
+      "godot_symbol": "source_point_defense_bullet_weapon_check_target_state_input.x",
+      "java_source": "core/src/mindustry/type/weapons/PointDefenseBulletWeapon.java",
+      "java_method": "PointDefenseBulletWeapon.checkTarget(Unit,Teamc,float,float,float)",
+      "java_expr": "    protected boolean checkTarget(Unit unit, Teamc target, float x, float y, float range){",
+      "rule": "X parameter, unused by this override.",
+      "tests": [
+        "test_c08_point_defense_bullet_weapon_check_target_registration",
+        "test_all_c08_point_defense_bullet_weapon_check_target_input_evidence_is_exact",
+        "test_point_defense_bullet_weapon_check_target_state",
+        "test_reference_graph_and_actual_c08_point_defense_bullet_weapon_check_target"
+      ],
+      "runtime_proof": "/root/C08PointDefenseBulletWeaponCheckTargetProof"
+    },
+    "source_point_defense_bullet_weapon_check_target_state_input.y": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_point_defense_bullet_weapon_check_target_state",
+      "godot_symbol": "source_point_defense_bullet_weapon_check_target_state_input.y",
+      "java_source": "core/src/mindustry/type/weapons/PointDefenseBulletWeapon.java",
+      "java_method": "PointDefenseBulletWeapon.checkTarget(Unit,Teamc,float,float,float)",
+      "java_expr": "    protected boolean checkTarget(Unit unit, Teamc target, float x, float y, float range){",
+      "rule": "Y parameter, unused by this override.",
+      "tests": [
+        "test_c08_point_defense_bullet_weapon_check_target_registration",
+        "test_all_c08_point_defense_bullet_weapon_check_target_input_evidence_is_exact",
+        "test_point_defense_bullet_weapon_check_target_state",
+        "test_reference_graph_and_actual_c08_point_defense_bullet_weapon_check_target"
+      ],
+      "runtime_proof": "/root/C08PointDefenseBulletWeaponCheckTargetProof"
+    },
+    "source_point_defense_bullet_weapon_check_target_state_input.target_range": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_point_defense_bullet_weapon_check_target_state",
+      "godot_symbol": "source_point_defense_bullet_weapon_check_target_state_input.target_range",
+      "java_source": "core/src/mindustry/type/weapons/PointDefenseBulletWeapon.java",
+      "java_method": "PointDefenseBulletWeapon.checkTarget(Unit,Teamc,float,float,float)",
+      "java_expr": "    protected boolean checkTarget(Unit unit, Teamc target, float x, float y, float range){",
+      "rule": "Range used verbatim in within, no shootY widening.",
+      "tests": [
+        "test_c08_point_defense_bullet_weapon_check_target_registration",
+        "test_all_c08_point_defense_bullet_weapon_check_target_input_evidence_is_exact",
+        "test_point_defense_bullet_weapon_check_target_state",
+        "test_reference_graph_and_actual_c08_point_defense_bullet_weapon_check_target"
+      ],
+      "runtime_proof": "/root/C08PointDefenseBulletWeaponCheckTargetProof"
+    },
+    "source_point_defense_bullet_weapon_check_target_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_point_defense_bullet_weapon_check_target_state",
+      "godot_symbol": "source_point_defense_bullet_weapon_check_target_state_result.ops",
+      "java_source": "core/src/mindustry/type/weapons/PointDefenseBulletWeapon.java",
+      "java_method": "PointDefenseBulletWeapon.checkTarget(Unit,Teamc,float,float,float)",
+      "java_expr": "        return !(target.within(unit, range) && target.team() != unit.team && target instanceof Bullet b && b.type != null && b.type.hittable);",
+      "rule": "Ordered descriptor ops: the within call when the target is non-null.",
+      "tests": [
+        "test_c08_point_defense_bullet_weapon_check_target_registration",
+        "test_all_c08_point_defense_bullet_weapon_check_target_input_evidence_is_exact",
+        "test_point_defense_bullet_weapon_check_target_state",
+        "test_reference_graph_and_actual_c08_point_defense_bullet_weapon_check_target"
+      ],
+      "runtime_proof": "/root/C08PointDefenseBulletWeaponCheckTargetProof"
+    },
+    "source_point_defense_bullet_weapon_check_target_state_result.within_result": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_point_defense_bullet_weapon_check_target_state",
+      "godot_symbol": "source_point_defense_bullet_weapon_check_target_state_result.within_result",
+      "java_source": "core/src/mindustry/type/weapons/PointDefenseBulletWeapon.java",
+      "java_method": "PointDefenseBulletWeapon.checkTarget(Unit,Teamc,float,float,float)",
+      "java_expr": "        return !(target.within(unit, range) && target.team() != unit.team && target instanceof Bullet b && b.type != null && b.type.hittable);",
+      "rule": "target.within(unit, range) callee result, null on throw.",
+      "tests": [
+        "test_c08_point_defense_bullet_weapon_check_target_registration",
+        "test_all_c08_point_defense_bullet_weapon_check_target_input_evidence_is_exact",
+        "test_point_defense_bullet_weapon_check_target_state",
+        "test_reference_graph_and_actual_c08_point_defense_bullet_weapon_check_target"
+      ],
+      "runtime_proof": "/root/C08PointDefenseBulletWeaponCheckTargetProof"
+    },
+    "source_point_defense_bullet_weapon_check_target_state_result.team_read": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_point_defense_bullet_weapon_check_target_state",
+      "godot_symbol": "source_point_defense_bullet_weapon_check_target_state_result.team_read",
+      "java_source": "core/src/mindustry/type/weapons/PointDefenseBulletWeapon.java",
+      "java_method": "PointDefenseBulletWeapon.checkTarget(Unit,Teamc,float,float,float)",
+      "java_expr": "        return !(target.within(unit, range) && target.team() != unit.team && target instanceof Bullet b && b.type != null && b.type.hittable);",
+      "rule": "True when target.team() was read; false when within already failed.",
+      "tests": [
+        "test_c08_point_defense_bullet_weapon_check_target_registration",
+        "test_all_c08_point_defense_bullet_weapon_check_target_input_evidence_is_exact",
+        "test_point_defense_bullet_weapon_check_target_state",
+        "test_reference_graph_and_actual_c08_point_defense_bullet_weapon_check_target"
+      ],
+      "runtime_proof": "/root/C08PointDefenseBulletWeaponCheckTargetProof"
+    },
+    "source_point_defense_bullet_weapon_check_target_state_result.type_read": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_point_defense_bullet_weapon_check_target_state",
+      "godot_symbol": "source_point_defense_bullet_weapon_check_target_state_result.type_read",
+      "java_source": "core/src/mindustry/type/weapons/PointDefenseBulletWeapon.java",
+      "java_method": "PointDefenseBulletWeapon.checkTarget(Unit,Teamc,float,float,float)",
+      "java_expr": "        return !(target.within(unit, range) && target.team() != unit.team && target instanceof Bullet b && b.type != null && b.type.hittable);",
+      "rule": "True when the bullet type was read; false for non-bullet targets.",
+      "tests": [
+        "test_c08_point_defense_bullet_weapon_check_target_registration",
+        "test_all_c08_point_defense_bullet_weapon_check_target_input_evidence_is_exact",
+        "test_point_defense_bullet_weapon_check_target_state",
+        "test_reference_graph_and_actual_c08_point_defense_bullet_weapon_check_target"
+      ],
+      "runtime_proof": "/root/C08PointDefenseBulletWeaponCheckTargetProof"
+    },
+    "source_point_defense_bullet_weapon_check_target_state_result.hittable_read": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_point_defense_bullet_weapon_check_target_state",
+      "godot_symbol": "source_point_defense_bullet_weapon_check_target_state_result.hittable_read",
+      "java_source": "core/src/mindustry/type/weapons/PointDefenseBulletWeapon.java",
+      "java_method": "PointDefenseBulletWeapon.checkTarget(Unit,Teamc,float,float,float)",
+      "java_expr": "        return !(target.within(unit, range) && target.team() != unit.team && target instanceof Bullet b && b.type != null && b.type.hittable);",
+      "rule": "True when type.hittable was read; false when type is null.",
+      "tests": [
+        "test_c08_point_defense_bullet_weapon_check_target_registration",
+        "test_all_c08_point_defense_bullet_weapon_check_target_input_evidence_is_exact",
+        "test_point_defense_bullet_weapon_check_target_state",
+        "test_reference_graph_and_actual_c08_point_defense_bullet_weapon_check_target"
+      ],
+      "runtime_proof": "/root/C08PointDefenseBulletWeaponCheckTargetProof"
+    },
+    "source_point_defense_bullet_weapon_check_target_state_result.valid": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_point_defense_bullet_weapon_check_target_state",
+      "godot_symbol": "source_point_defense_bullet_weapon_check_target_state_result.valid",
+      "java_source": "core/src/mindustry/type/weapons/PointDefenseBulletWeapon.java",
+      "java_method": "PointDefenseBulletWeapon.checkTarget(Unit,Teamc,float,float,float)",
+      "java_expr": "        return !(target.within(unit, range) && target.team() != unit.team && target instanceof Bullet b && b.type != null && b.type.hittable);",
+      "rule": "The un-negated validity conjunction, null on throw.",
+      "tests": [
+        "test_c08_point_defense_bullet_weapon_check_target_registration",
+        "test_all_c08_point_defense_bullet_weapon_check_target_input_evidence_is_exact",
+        "test_point_defense_bullet_weapon_check_target_state",
+        "test_reference_graph_and_actual_c08_point_defense_bullet_weapon_check_target"
+      ],
+      "runtime_proof": "/root/C08PointDefenseBulletWeaponCheckTargetProof"
+    },
+    "source_point_defense_bullet_weapon_check_target_state_result.result": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_point_defense_bullet_weapon_check_target_state",
+      "godot_symbol": "source_point_defense_bullet_weapon_check_target_state_result.result",
+      "java_source": "core/src/mindustry/type/weapons/PointDefenseBulletWeapon.java",
+      "java_method": "PointDefenseBulletWeapon.checkTarget(Unit,Teamc,float,float,float)",
+      "java_expr": "        return !(target.within(unit, range) && target.team() != unit.team && target instanceof Bullet b && b.type != null && b.type.hittable);",
+      "rule": "Negated validity: true means the target is invalid.",
+      "tests": [
+        "test_c08_point_defense_bullet_weapon_check_target_registration",
+        "test_all_c08_point_defense_bullet_weapon_check_target_input_evidence_is_exact",
+        "test_point_defense_bullet_weapon_check_target_state",
+        "test_reference_graph_and_actual_c08_point_defense_bullet_weapon_check_target"
+      ],
+      "runtime_proof": "/root/C08PointDefenseBulletWeaponCheckTargetProof"
+    },
+    "source_point_defense_bullet_weapon_check_target_state_result.thrown_error": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_point_defense_bullet_weapon_check_target_state",
+      "godot_symbol": "source_point_defense_bullet_weapon_check_target_state_result.thrown_error",
+      "java_source": "core/src/mindustry/type/weapons/PointDefenseBulletWeapon.java",
+      "java_method": "PointDefenseBulletWeapon.checkTarget(Unit,Teamc,float,float,float)",
+      "java_expr": "        return !(target.within(unit, range) && target.team() != unit.team && target instanceof Bullet b && b.type != null && b.type.hittable);",
+      "rule": "NullPointerException for a null target or null unit, else null.",
+      "tests": [
+        "test_c08_point_defense_bullet_weapon_check_target_registration",
+        "test_all_c08_point_defense_bullet_weapon_check_target_input_evidence_is_exact",
+        "test_point_defense_bullet_weapon_check_target_state",
+        "test_reference_graph_and_actual_c08_point_defense_bullet_weapon_check_target"
+      ],
+      "runtime_proof": "/root/C08PointDefenseBulletWeaponCheckTargetProof"
+    },
+    "source_point_defense_bullet_weapon_check_target_state_result.thrown_stage": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_point_defense_bullet_weapon_check_target_state",
+      "godot_symbol": "source_point_defense_bullet_weapon_check_target_state_result.thrown_stage",
+      "java_source": "core/src/mindustry/type/weapons/PointDefenseBulletWeapon.java",
+      "java_method": "PointDefenseBulletWeapon.checkTarget(Unit,Teamc,float,float,float)",
+      "java_expr": "        return !(target.within(unit, range) && target.team() != unit.team && target instanceof Bullet b && b.type != null && b.type.hittable);",
+      "rule": "target_within or within_unit, else null.",
+      "tests": [
+        "test_c08_point_defense_bullet_weapon_check_target_registration",
+        "test_all_c08_point_defense_bullet_weapon_check_target_input_evidence_is_exact",
+        "test_point_defense_bullet_weapon_check_target_state",
+        "test_reference_graph_and_actual_c08_point_defense_bullet_weapon_check_target"
+      ],
+      "runtime_proof": "/root/C08PointDefenseBulletWeaponCheckTargetProof"
+    },
+    "source_point_defense_bullet_weapon_handle_bullet_state_input.unit": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_point_defense_bullet_weapon_handle_bullet_state",
+      "godot_symbol": "source_point_defense_bullet_weapon_handle_bullet_state_input.unit",
+      "java_source": "core/src/mindustry/type/weapons/PointDefenseBulletWeapon.java",
+      "java_method": "PointDefenseBulletWeapon.handleBullet(Unit,WeaponMount,Bullet)",
+      "java_expr": "    protected void handleBullet(Unit unit, WeaponMount mount, Bullet bullet){",
+      "rule": "Unit token forwarded to super.handleBullet.",
+      "tests": [
+        "test_c08_point_defense_bullet_weapon_handle_bullet_registration",
+        "test_all_c08_point_defense_bullet_weapon_handle_bullet_input_evidence_is_exact",
+        "test_point_defense_bullet_weapon_handle_bullet_state",
+        "test_reference_graph_and_actual_c08_point_defense_bullet_weapon_handle_bullet"
+      ],
+      "runtime_proof": "/root/C08PointDefenseBulletWeaponHandleBulletProof"
+    },
+    "source_point_defense_bullet_weapon_handle_bullet_state_input.mount": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_point_defense_bullet_weapon_handle_bullet_state",
+      "godot_symbol": "source_point_defense_bullet_weapon_handle_bullet_state_input.mount",
+      "java_source": "core/src/mindustry/type/weapons/PointDefenseBulletWeapon.java",
+      "java_method": "PointDefenseBulletWeapon.handleBullet(Unit,WeaponMount,Bullet)",
+      "java_expr": "    protected void handleBullet(Unit unit, WeaponMount mount, Bullet bullet){",
+      "rule": "Mount token forwarded to super.handleBullet.",
+      "tests": [
+        "test_c08_point_defense_bullet_weapon_handle_bullet_registration",
+        "test_all_c08_point_defense_bullet_weapon_handle_bullet_input_evidence_is_exact",
+        "test_point_defense_bullet_weapon_handle_bullet_state",
+        "test_reference_graph_and_actual_c08_point_defense_bullet_weapon_handle_bullet"
+      ],
+      "runtime_proof": "/root/C08PointDefenseBulletWeaponHandleBulletProof"
+    },
+    "source_point_defense_bullet_weapon_handle_bullet_state_input.mount_null": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_point_defense_bullet_weapon_handle_bullet_state",
+      "godot_symbol": "source_point_defense_bullet_weapon_handle_bullet_state_input.mount_null",
+      "java_source": "core/src/mindustry/type/weapons/PointDefenseBulletWeapon.java",
+      "java_method": "PointDefenseBulletWeapon.handleBullet(Unit,WeaponMount,Bullet)",
+      "java_expr": "        if(mount.target instanceof Bullet b){",
+      "rule": "True for a null mount; mount.target throws after super ran.",
+      "tests": [
+        "test_c08_point_defense_bullet_weapon_handle_bullet_registration",
+        "test_all_c08_point_defense_bullet_weapon_handle_bullet_input_evidence_is_exact",
+        "test_point_defense_bullet_weapon_handle_bullet_state",
+        "test_reference_graph_and_actual_c08_point_defense_bullet_weapon_handle_bullet"
+      ],
+      "runtime_proof": "/root/C08PointDefenseBulletWeaponHandleBulletProof"
+    },
+    "source_point_defense_bullet_weapon_handle_bullet_state_input.mount_target": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_point_defense_bullet_weapon_handle_bullet_state",
+      "godot_symbol": "source_point_defense_bullet_weapon_handle_bullet_state_input.mount_target",
+      "java_source": "core/src/mindustry/type/weapons/PointDefenseBulletWeapon.java",
+      "java_method": "PointDefenseBulletWeapon.handleBullet(Unit,WeaponMount,Bullet)",
+      "java_expr": "        if(mount.target instanceof Bullet b){",
+      "rule": "Mount target descriptor or null.",
+      "tests": [
+        "test_c08_point_defense_bullet_weapon_handle_bullet_registration",
+        "test_all_c08_point_defense_bullet_weapon_handle_bullet_input_evidence_is_exact",
+        "test_point_defense_bullet_weapon_handle_bullet_state",
+        "test_reference_graph_and_actual_c08_point_defense_bullet_weapon_handle_bullet"
+      ],
+      "runtime_proof": "/root/C08PointDefenseBulletWeaponHandleBulletProof"
+    },
+    "source_point_defense_bullet_weapon_handle_bullet_state_input.bullet": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_point_defense_bullet_weapon_handle_bullet_state",
+      "godot_symbol": "source_point_defense_bullet_weapon_handle_bullet_state_input.bullet",
+      "java_source": "core/src/mindustry/type/weapons/PointDefenseBulletWeapon.java",
+      "java_method": "PointDefenseBulletWeapon.handleBullet(Unit,WeaponMount,Bullet)",
+      "java_expr": "    protected void handleBullet(Unit unit, WeaponMount mount, Bullet bullet){",
+      "rule": "Fired bullet token forwarded to super.handleBullet.",
+      "tests": [
+        "test_c08_point_defense_bullet_weapon_handle_bullet_registration",
+        "test_all_c08_point_defense_bullet_weapon_handle_bullet_input_evidence_is_exact",
+        "test_point_defense_bullet_weapon_handle_bullet_state",
+        "test_reference_graph_and_actual_c08_point_defense_bullet_weapon_handle_bullet"
+      ],
+      "runtime_proof": "/root/C08PointDefenseBulletWeaponHandleBulletProof"
+    },
+    "source_point_defense_bullet_weapon_handle_bullet_state_input.bullet_null": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_point_defense_bullet_weapon_handle_bullet_state",
+      "godot_symbol": "source_point_defense_bullet_weapon_handle_bullet_state_input.bullet_null",
+      "java_source": "core/src/mindustry/type/weapons/PointDefenseBulletWeapon.java",
+      "java_method": "PointDefenseBulletWeapon.handleBullet(Unit,WeaponMount,Bullet)",
+      "java_expr": "            bullet.data = b;",
+      "rule": "True for a null fired bullet; only throws on the assignment leg.",
+      "tests": [
+        "test_c08_point_defense_bullet_weapon_handle_bullet_registration",
+        "test_all_c08_point_defense_bullet_weapon_handle_bullet_input_evidence_is_exact",
+        "test_point_defense_bullet_weapon_handle_bullet_state",
+        "test_reference_graph_and_actual_c08_point_defense_bullet_weapon_handle_bullet"
+      ],
+      "runtime_proof": "/root/C08PointDefenseBulletWeaponHandleBulletProof"
+    },
+    "source_point_defense_bullet_weapon_handle_bullet_state_input.bullet_data": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_point_defense_bullet_weapon_handle_bullet_state",
+      "godot_symbol": "source_point_defense_bullet_weapon_handle_bullet_state_input.bullet_data",
+      "java_source": "core/src/mindustry/type/weapons/PointDefenseBulletWeapon.java",
+      "java_method": "PointDefenseBulletWeapon.handleBullet(Unit,WeaponMount,Bullet)",
+      "java_expr": "            bullet.data = b;",
+      "rule": "Previous bullet.data value, kept when the target is not a bullet.",
+      "tests": [
+        "test_c08_point_defense_bullet_weapon_handle_bullet_registration",
+        "test_all_c08_point_defense_bullet_weapon_handle_bullet_input_evidence_is_exact",
+        "test_point_defense_bullet_weapon_handle_bullet_state",
+        "test_reference_graph_and_actual_c08_point_defense_bullet_weapon_handle_bullet"
+      ],
+      "runtime_proof": "/root/C08PointDefenseBulletWeaponHandleBulletProof"
+    },
+    "source_point_defense_bullet_weapon_handle_bullet_state_input.super_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_point_defense_bullet_weapon_handle_bullet_state",
+      "godot_symbol": "source_point_defense_bullet_weapon_handle_bullet_state_input.super_throws",
+      "java_source": "core/src/mindustry/type/weapons/PointDefenseBulletWeapon.java",
+      "java_method": "PointDefenseBulletWeapon.handleBullet(Unit,WeaponMount,Bullet)",
+      "java_expr": "        super.handleBullet(unit, mount, bullet);",
+      "rule": "True when super.handleBullet throws before the data assignment.",
+      "tests": [
+        "test_c08_point_defense_bullet_weapon_handle_bullet_registration",
+        "test_all_c08_point_defense_bullet_weapon_handle_bullet_input_evidence_is_exact",
+        "test_point_defense_bullet_weapon_handle_bullet_state",
+        "test_reference_graph_and_actual_c08_point_defense_bullet_weapon_handle_bullet"
+      ],
+      "runtime_proof": "/root/C08PointDefenseBulletWeaponHandleBulletProof"
+    },
+    "source_point_defense_bullet_weapon_handle_bullet_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_point_defense_bullet_weapon_handle_bullet_state",
+      "godot_symbol": "source_point_defense_bullet_weapon_handle_bullet_state_result.ops",
+      "java_source": "core/src/mindustry/type/weapons/PointDefenseBulletWeapon.java",
+      "java_method": "PointDefenseBulletWeapon.handleBullet(Unit,WeaponMount,Bullet)",
+      "java_expr": "        super.handleBullet(unit, mount, bullet);",
+      "rule": "Ordered descriptor ops: the super.handleBullet call.",
+      "tests": [
+        "test_c08_point_defense_bullet_weapon_handle_bullet_registration",
+        "test_all_c08_point_defense_bullet_weapon_handle_bullet_input_evidence_is_exact",
+        "test_point_defense_bullet_weapon_handle_bullet_state",
+        "test_reference_graph_and_actual_c08_point_defense_bullet_weapon_handle_bullet"
+      ],
+      "runtime_proof": "/root/C08PointDefenseBulletWeaponHandleBulletProof"
+    },
+    "source_point_defense_bullet_weapon_handle_bullet_state_result.assigned": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_point_defense_bullet_weapon_handle_bullet_state",
+      "godot_symbol": "source_point_defense_bullet_weapon_handle_bullet_state_result.assigned",
+      "java_source": "core/src/mindustry/type/weapons/PointDefenseBulletWeapon.java",
+      "java_method": "PointDefenseBulletWeapon.handleBullet(Unit,WeaponMount,Bullet)",
+      "java_expr": "            bullet.data = b;",
+      "rule": "True when bullet.data was assigned the mount target bullet.",
+      "tests": [
+        "test_c08_point_defense_bullet_weapon_handle_bullet_registration",
+        "test_all_c08_point_defense_bullet_weapon_handle_bullet_input_evidence_is_exact",
+        "test_point_defense_bullet_weapon_handle_bullet_state",
+        "test_reference_graph_and_actual_c08_point_defense_bullet_weapon_handle_bullet"
+      ],
+      "runtime_proof": "/root/C08PointDefenseBulletWeaponHandleBulletProof"
+    },
+    "source_point_defense_bullet_weapon_handle_bullet_state_result.data_result": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_point_defense_bullet_weapon_handle_bullet_state",
+      "godot_symbol": "source_point_defense_bullet_weapon_handle_bullet_state_result.data_result",
+      "java_source": "core/src/mindustry/type/weapons/PointDefenseBulletWeapon.java",
+      "java_method": "PointDefenseBulletWeapon.handleBullet(Unit,WeaponMount,Bullet)",
+      "java_expr": "            bullet.data = b;",
+      "rule": "bullet.data after the call: target token when assigned, previous value otherwise.",
+      "tests": [
+        "test_c08_point_defense_bullet_weapon_handle_bullet_registration",
+        "test_all_c08_point_defense_bullet_weapon_handle_bullet_input_evidence_is_exact",
+        "test_point_defense_bullet_weapon_handle_bullet_state",
+        "test_reference_graph_and_actual_c08_point_defense_bullet_weapon_handle_bullet"
+      ],
+      "runtime_proof": "/root/C08PointDefenseBulletWeaponHandleBulletProof"
+    },
+    "source_point_defense_bullet_weapon_handle_bullet_state_result.thrown_error": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_point_defense_bullet_weapon_handle_bullet_state",
+      "godot_symbol": "source_point_defense_bullet_weapon_handle_bullet_state_result.thrown_error",
+      "java_source": "core/src/mindustry/type/weapons/PointDefenseBulletWeapon.java",
+      "java_method": "PointDefenseBulletWeapon.handleBullet(Unit,WeaponMount,Bullet)",
+      "java_expr": "        super.handleBullet(unit, mount, bullet);",
+      "rule": "Super throw token or NullPointerException, else null.",
+      "tests": [
+        "test_c08_point_defense_bullet_weapon_handle_bullet_registration",
+        "test_all_c08_point_defense_bullet_weapon_handle_bullet_input_evidence_is_exact",
+        "test_point_defense_bullet_weapon_handle_bullet_state",
+        "test_reference_graph_and_actual_c08_point_defense_bullet_weapon_handle_bullet"
+      ],
+      "runtime_proof": "/root/C08PointDefenseBulletWeaponHandleBulletProof"
+    },
+    "source_point_defense_bullet_weapon_handle_bullet_state_result.thrown_stage": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_point_defense_bullet_weapon_handle_bullet_state",
+      "godot_symbol": "source_point_defense_bullet_weapon_handle_bullet_state_result.thrown_stage",
+      "java_source": "core/src/mindustry/type/weapons/PointDefenseBulletWeapon.java",
+      "java_method": "PointDefenseBulletWeapon.handleBullet(Unit,WeaponMount,Bullet)",
+      "java_expr": "        super.handleBullet(unit, mount, bullet);",
+      "rule": "super_handle_bullet, mount_target or bullet_data, else null.",
+      "tests": [
+        "test_c08_point_defense_bullet_weapon_handle_bullet_registration",
+        "test_all_c08_point_defense_bullet_weapon_handle_bullet_input_evidence_is_exact",
+        "test_point_defense_bullet_weapon_handle_bullet_state",
+        "test_reference_graph_and_actual_c08_point_defense_bullet_weapon_handle_bullet"
+      ],
+      "runtime_proof": "/root/C08PointDefenseBulletWeaponHandleBulletProof"
+    },
+    "source_point_defense_weapon_add_stats_state_input.unit_type": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_point_defense_weapon_add_stats_state",
+      "godot_symbol": "source_point_defense_weapon_add_stats_state_input.unit_type",
+      "java_source": "core/src/mindustry/type/weapons/PointDefenseWeapon.java",
+      "java_method": "PointDefenseWeapon.addStats(UnitType,Table)",
+      "java_expr": "    public void addStats(UnitType u, Table t){",
+      "rule": "Unit type token forwarded to super.addStats.",
+      "tests": [
+        "test_c08_point_defense_weapon_add_stats_registration",
+        "test_all_c08_point_defense_weapon_add_stats_input_evidence_is_exact",
+        "test_point_defense_weapon_add_stats_state",
+        "test_reference_graph_and_actual_c08_point_defense_weapon_add_stats"
+      ],
+      "runtime_proof": "/root/C08PointDefenseWeaponAddStatsProof"
+    },
+    "source_point_defense_weapon_add_stats_state_input.table_null": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_point_defense_weapon_add_stats_state",
+      "godot_symbol": "source_point_defense_weapon_add_stats_state_input.table_null",
+      "java_source": "core/src/mindustry/type/weapons/PointDefenseWeapon.java",
+      "java_method": "PointDefenseWeapon.addStats(UnitType,Table)",
+      "java_expr": "        t.add(Core.bundle.format(\"weapon.pointdefense\"));",
+      "rule": "True for a null table; the add call throws before super.",
+      "tests": [
+        "test_c08_point_defense_weapon_add_stats_registration",
+        "test_all_c08_point_defense_weapon_add_stats_input_evidence_is_exact",
+        "test_point_defense_weapon_add_stats_state",
+        "test_reference_graph_and_actual_c08_point_defense_weapon_add_stats"
+      ],
+      "runtime_proof": "/root/C08PointDefenseWeaponAddStatsProof"
+    },
+    "source_point_defense_weapon_add_stats_state_input.bundle_format_result": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_point_defense_weapon_add_stats_state",
+      "godot_symbol": "source_point_defense_weapon_add_stats_state_input.bundle_format_result",
+      "java_source": "core/src/mindustry/type/weapons/PointDefenseWeapon.java",
+      "java_method": "PointDefenseWeapon.addStats(UnitType,Table)",
+      "java_expr": "        t.add(Core.bundle.format(\"weapon.pointdefense\"));",
+      "rule": "Core.bundle.format(\"weapon.pointdefense\") callee result, added verbatim.",
+      "tests": [
+        "test_c08_point_defense_weapon_add_stats_registration",
+        "test_all_c08_point_defense_weapon_add_stats_input_evidence_is_exact",
+        "test_point_defense_weapon_add_stats_state",
+        "test_reference_graph_and_actual_c08_point_defense_weapon_add_stats"
+      ],
+      "runtime_proof": "/root/C08PointDefenseWeaponAddStatsProof"
+    },
+    "source_point_defense_weapon_add_stats_state_input.add_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_point_defense_weapon_add_stats_state",
+      "godot_symbol": "source_point_defense_weapon_add_stats_state_input.add_throws",
+      "java_source": "core/src/mindustry/type/weapons/PointDefenseWeapon.java",
+      "java_method": "PointDefenseWeapon.addStats(UnitType,Table)",
+      "java_expr": "        t.add(Core.bundle.format(\"weapon.pointdefense\"));",
+      "rule": "True when t.add throws; super.addStats never runs.",
+      "tests": [
+        "test_c08_point_defense_weapon_add_stats_registration",
+        "test_all_c08_point_defense_weapon_add_stats_input_evidence_is_exact",
+        "test_point_defense_weapon_add_stats_state",
+        "test_reference_graph_and_actual_c08_point_defense_weapon_add_stats"
+      ],
+      "runtime_proof": "/root/C08PointDefenseWeaponAddStatsProof"
+    },
+    "source_point_defense_weapon_add_stats_state_input.super_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_point_defense_weapon_add_stats_state",
+      "godot_symbol": "source_point_defense_weapon_add_stats_state_input.super_throws",
+      "java_source": "core/src/mindustry/type/weapons/PointDefenseWeapon.java",
+      "java_method": "PointDefenseWeapon.addStats(UnitType,Table)",
+      "java_expr": "        super.addStats(u, t);",
+      "rule": "True when super.addStats throws after the add.",
+      "tests": [
+        "test_c08_point_defense_weapon_add_stats_registration",
+        "test_all_c08_point_defense_weapon_add_stats_input_evidence_is_exact",
+        "test_point_defense_weapon_add_stats_state",
+        "test_reference_graph_and_actual_c08_point_defense_weapon_add_stats"
+      ],
+      "runtime_proof": "/root/C08PointDefenseWeaponAddStatsProof"
+    },
+    "source_point_defense_weapon_add_stats_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_point_defense_weapon_add_stats_state",
+      "godot_symbol": "source_point_defense_weapon_add_stats_state_result.ops",
+      "java_source": "core/src/mindustry/type/weapons/PointDefenseWeapon.java",
+      "java_method": "PointDefenseWeapon.addStats(UnitType,Table)",
+      "java_expr": "        t.add(Core.bundle.format(\"weapon.pointdefense\"));",
+      "rule": "Ordered descriptor ops: add of the bundle text, then super_add_stats.",
+      "tests": [
+        "test_c08_point_defense_weapon_add_stats_registration",
+        "test_all_c08_point_defense_weapon_add_stats_input_evidence_is_exact",
+        "test_point_defense_weapon_add_stats_state",
+        "test_reference_graph_and_actual_c08_point_defense_weapon_add_stats"
+      ],
+      "runtime_proof": "/root/C08PointDefenseWeaponAddStatsProof"
+    },
+    "source_point_defense_weapon_add_stats_state_result.added_text": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_point_defense_weapon_add_stats_state",
+      "godot_symbol": "source_point_defense_weapon_add_stats_state_result.added_text",
+      "java_source": "core/src/mindustry/type/weapons/PointDefenseWeapon.java",
+      "java_method": "PointDefenseWeapon.addStats(UnitType,Table)",
+      "java_expr": "        t.add(Core.bundle.format(\"weapon.pointdefense\"));",
+      "rule": "Text passed to t.add, null when the table is null.",
+      "tests": [
+        "test_c08_point_defense_weapon_add_stats_registration",
+        "test_all_c08_point_defense_weapon_add_stats_input_evidence_is_exact",
+        "test_point_defense_weapon_add_stats_state",
+        "test_reference_graph_and_actual_c08_point_defense_weapon_add_stats"
+      ],
+      "runtime_proof": "/root/C08PointDefenseWeaponAddStatsProof"
+    },
+    "source_point_defense_weapon_add_stats_state_result.super_called": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_point_defense_weapon_add_stats_state",
+      "godot_symbol": "source_point_defense_weapon_add_stats_state_result.super_called",
+      "java_source": "core/src/mindustry/type/weapons/PointDefenseWeapon.java",
+      "java_method": "PointDefenseWeapon.addStats(UnitType,Table)",
+      "java_expr": "        super.addStats(u, t);",
+      "rule": "True when super.addStats was reached.",
+      "tests": [
+        "test_c08_point_defense_weapon_add_stats_registration",
+        "test_all_c08_point_defense_weapon_add_stats_input_evidence_is_exact",
+        "test_point_defense_weapon_add_stats_state",
+        "test_reference_graph_and_actual_c08_point_defense_weapon_add_stats"
+      ],
+      "runtime_proof": "/root/C08PointDefenseWeaponAddStatsProof"
+    },
+    "source_point_defense_weapon_add_stats_state_result.thrown_error": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_point_defense_weapon_add_stats_state",
+      "godot_symbol": "source_point_defense_weapon_add_stats_state_result.thrown_error",
+      "java_source": "core/src/mindustry/type/weapons/PointDefenseWeapon.java",
+      "java_method": "PointDefenseWeapon.addStats(UnitType,Table)",
+      "java_expr": "        t.add(Core.bundle.format(\"weapon.pointdefense\"));",
+      "rule": "NullPointerException for a null table or a callee throw token, else null.",
+      "tests": [
+        "test_c08_point_defense_weapon_add_stats_registration",
+        "test_all_c08_point_defense_weapon_add_stats_input_evidence_is_exact",
+        "test_point_defense_weapon_add_stats_state",
+        "test_reference_graph_and_actual_c08_point_defense_weapon_add_stats"
+      ],
+      "runtime_proof": "/root/C08PointDefenseWeaponAddStatsProof"
+    },
+    "source_point_defense_weapon_add_stats_state_result.thrown_stage": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_point_defense_weapon_add_stats_state",
+      "godot_symbol": "source_point_defense_weapon_add_stats_state_result.thrown_stage",
+      "java_source": "core/src/mindustry/type/weapons/PointDefenseWeapon.java",
+      "java_method": "PointDefenseWeapon.addStats(UnitType,Table)",
+      "java_expr": "        t.add(Core.bundle.format(\"weapon.pointdefense\"));",
+      "rule": "table_add or super_add_stats, else null.",
+      "tests": [
+        "test_c08_point_defense_weapon_add_stats_registration",
+        "test_all_c08_point_defense_weapon_add_stats_input_evidence_is_exact",
+        "test_point_defense_weapon_add_stats_state",
+        "test_reference_graph_and_actual_c08_point_defense_weapon_add_stats"
+      ],
+      "runtime_proof": "/root/C08PointDefenseWeaponAddStatsProof"
+    },
+    "source_point_defense_weapon_find_target_state_input.unit_null": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_point_defense_weapon_find_target_state",
+      "godot_symbol": "source_point_defense_weapon_find_target_state_input.unit_null",
+      "java_source": "core/src/mindustry/type/weapons/PointDefenseWeapon.java",
+      "java_method": "PointDefenseWeapon.findTarget(Unit,float,float,float,boolean,boolean)",
+      "java_expr": "        return Groups.bullet.intersect(x - range, y - range, range*2, range*2).min(b -> b.team != unit.team && b.type().hittable, b -> b.dst2(x, y));",
+      "rule": "True for a null unit; unit.team is read inside the filter, so an empty intersect list never throws.",
+      "tests": [
+        "test_c08_point_defense_weapon_find_target_registration",
+        "test_all_c08_point_defense_weapon_find_target_input_evidence_is_exact",
+        "test_point_defense_weapon_find_target_state",
+        "test_reference_graph_and_actual_c08_point_defense_weapon_find_target"
+      ],
+      "runtime_proof": "/root/C08PointDefenseWeaponFindTargetProof"
+    },
+    "source_point_defense_weapon_find_target_state_input.unit_team": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_point_defense_weapon_find_target_state",
+      "godot_symbol": "source_point_defense_weapon_find_target_state_input.unit_team",
+      "java_source": "core/src/mindustry/type/weapons/PointDefenseWeapon.java",
+      "java_method": "PointDefenseWeapon.findTarget(Unit,float,float,float,boolean,boolean)",
+      "java_expr": "        return Groups.bullet.intersect(x - range, y - range, range*2, range*2).min(b -> b.team != unit.team && b.type().hittable, b -> b.dst2(x, y));",
+      "rule": "Unit team token compared against each bullet team.",
+      "tests": [
+        "test_c08_point_defense_weapon_find_target_registration",
+        "test_all_c08_point_defense_weapon_find_target_input_evidence_is_exact",
+        "test_point_defense_weapon_find_target_state",
+        "test_reference_graph_and_actual_c08_point_defense_weapon_find_target"
+      ],
+      "runtime_proof": "/root/C08PointDefenseWeaponFindTargetProof"
+    },
+    "source_point_defense_weapon_find_target_state_input.x": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_point_defense_weapon_find_target_state",
+      "godot_symbol": "source_point_defense_weapon_find_target_state_input.x",
+      "java_source": "core/src/mindustry/type/weapons/PointDefenseWeapon.java",
+      "java_method": "PointDefenseWeapon.findTarget(Unit,float,float,float,boolean,boolean)",
+      "java_expr": "    protected Teamc findTarget(Unit unit, float x, float y, float range, boolean air, boolean ground){",
+      "rule": "Search center x; the intersect box starts at x - range.",
+      "tests": [
+        "test_c08_point_defense_weapon_find_target_registration",
+        "test_all_c08_point_defense_weapon_find_target_input_evidence_is_exact",
+        "test_point_defense_weapon_find_target_state",
+        "test_reference_graph_and_actual_c08_point_defense_weapon_find_target"
+      ],
+      "runtime_proof": "/root/C08PointDefenseWeaponFindTargetProof"
+    },
+    "source_point_defense_weapon_find_target_state_input.y": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_point_defense_weapon_find_target_state",
+      "godot_symbol": "source_point_defense_weapon_find_target_state_input.y",
+      "java_source": "core/src/mindustry/type/weapons/PointDefenseWeapon.java",
+      "java_method": "PointDefenseWeapon.findTarget(Unit,float,float,float,boolean,boolean)",
+      "java_expr": "    protected Teamc findTarget(Unit unit, float x, float y, float range, boolean air, boolean ground){",
+      "rule": "Search center y; the intersect box starts at y - range.",
+      "tests": [
+        "test_c08_point_defense_weapon_find_target_registration",
+        "test_all_c08_point_defense_weapon_find_target_input_evidence_is_exact",
+        "test_point_defense_weapon_find_target_state",
+        "test_reference_graph_and_actual_c08_point_defense_weapon_find_target"
+      ],
+      "runtime_proof": "/root/C08PointDefenseWeaponFindTargetProof"
+    },
+    "source_point_defense_weapon_find_target_state_input.target_range": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_point_defense_weapon_find_target_state",
+      "godot_symbol": "source_point_defense_weapon_find_target_state_input.target_range",
+      "java_source": "core/src/mindustry/type/weapons/PointDefenseWeapon.java",
+      "java_method": "PointDefenseWeapon.findTarget(Unit,float,float,float,boolean,boolean)",
+      "java_expr": "    protected Teamc findTarget(Unit unit, float x, float y, float range, boolean air, boolean ground){",
+      "rule": "Range used verbatim, no shootY widening; box size is range*2.",
+      "tests": [
+        "test_c08_point_defense_weapon_find_target_registration",
+        "test_all_c08_point_defense_weapon_find_target_input_evidence_is_exact",
+        "test_point_defense_weapon_find_target_state",
+        "test_reference_graph_and_actual_c08_point_defense_weapon_find_target"
+      ],
+      "runtime_proof": "/root/C08PointDefenseWeaponFindTargetProof"
+    },
+    "source_point_defense_weapon_find_target_state_input.air": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_point_defense_weapon_find_target_state",
+      "godot_symbol": "source_point_defense_weapon_find_target_state_input.air",
+      "java_source": "core/src/mindustry/type/weapons/PointDefenseWeapon.java",
+      "java_method": "PointDefenseWeapon.findTarget(Unit,float,float,float,boolean,boolean)",
+      "java_expr": "    protected Teamc findTarget(Unit unit, float x, float y, float range, boolean air, boolean ground){",
+      "rule": "Air flag, ignored by this override.",
+      "tests": [
+        "test_c08_point_defense_weapon_find_target_registration",
+        "test_all_c08_point_defense_weapon_find_target_input_evidence_is_exact",
+        "test_point_defense_weapon_find_target_state",
+        "test_reference_graph_and_actual_c08_point_defense_weapon_find_target"
+      ],
+      "runtime_proof": "/root/C08PointDefenseWeaponFindTargetProof"
+    },
+    "source_point_defense_weapon_find_target_state_input.ground": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_point_defense_weapon_find_target_state",
+      "godot_symbol": "source_point_defense_weapon_find_target_state_input.ground",
+      "java_source": "core/src/mindustry/type/weapons/PointDefenseWeapon.java",
+      "java_method": "PointDefenseWeapon.findTarget(Unit,float,float,float,boolean,boolean)",
+      "java_expr": "    protected Teamc findTarget(Unit unit, float x, float y, float range, boolean air, boolean ground){",
+      "rule": "Ground flag, ignored by this override.",
+      "tests": [
+        "test_c08_point_defense_weapon_find_target_registration",
+        "test_all_c08_point_defense_weapon_find_target_input_evidence_is_exact",
+        "test_point_defense_weapon_find_target_state",
+        "test_reference_graph_and_actual_c08_point_defense_weapon_find_target"
+      ],
+      "runtime_proof": "/root/C08PointDefenseWeaponFindTargetProof"
+    },
+    "source_point_defense_weapon_find_target_state_input.bullets": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_point_defense_weapon_find_target_state",
+      "godot_symbol": "source_point_defense_weapon_find_target_state_input.bullets",
+      "java_source": "core/src/mindustry/type/weapons/PointDefenseWeapon.java",
+      "java_method": "PointDefenseWeapon.findTarget(Unit,float,float,float,boolean,boolean)",
+      "java_expr": "        return Groups.bullet.intersect(x - range, y - range, range*2, range*2).min(b -> b.team != unit.team && b.type().hittable, b -> b.dst2(x, y));",
+      "rule": "Groups.bullet.intersect callee-result bullet descriptors in Seq order.",
+      "tests": [
+        "test_c08_point_defense_weapon_find_target_registration",
+        "test_all_c08_point_defense_weapon_find_target_input_evidence_is_exact",
+        "test_point_defense_weapon_find_target_state",
+        "test_reference_graph_and_actual_c08_point_defense_weapon_find_target"
+      ],
+      "runtime_proof": "/root/C08PointDefenseWeaponFindTargetProof"
+    },
+    "source_point_defense_weapon_find_target_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_point_defense_weapon_find_target_state",
+      "godot_symbol": "source_point_defense_weapon_find_target_state_result.ops",
+      "java_source": "core/src/mindustry/type/weapons/PointDefenseWeapon.java",
+      "java_method": "PointDefenseWeapon.findTarget(Unit,float,float,float,boolean,boolean)",
+      "java_expr": "        return Groups.bullet.intersect(x - range, y - range, range*2, range*2).min(b -> b.team != unit.team && b.type().hittable, b -> b.dst2(x, y));",
+      "rule": "Ordered descriptor ops: the intersect call with the float32 box.",
+      "tests": [
+        "test_c08_point_defense_weapon_find_target_registration",
+        "test_all_c08_point_defense_weapon_find_target_input_evidence_is_exact",
+        "test_point_defense_weapon_find_target_state",
+        "test_reference_graph_and_actual_c08_point_defense_weapon_find_target"
+      ],
+      "runtime_proof": "/root/C08PointDefenseWeaponFindTargetProof"
+    },
+    "source_point_defense_weapon_find_target_state_result.intersect_box": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_point_defense_weapon_find_target_state",
+      "godot_symbol": "source_point_defense_weapon_find_target_state_result.intersect_box",
+      "java_source": "core/src/mindustry/type/weapons/PointDefenseWeapon.java",
+      "java_method": "PointDefenseWeapon.findTarget(Unit,float,float,float,boolean,boolean)",
+      "java_expr": "        return Groups.bullet.intersect(x - range, y - range, range*2, range*2).min(b -> b.team != unit.team && b.type().hittable, b -> b.dst2(x, y));",
+      "rule": "Intersect box [x-range, y-range, range*2, range*2] in float32.",
+      "tests": [
+        "test_c08_point_defense_weapon_find_target_registration",
+        "test_all_c08_point_defense_weapon_find_target_input_evidence_is_exact",
+        "test_point_defense_weapon_find_target_state",
+        "test_reference_graph_and_actual_c08_point_defense_weapon_find_target"
+      ],
+      "runtime_proof": "/root/C08PointDefenseWeaponFindTargetProof"
+    },
+    "source_point_defense_weapon_find_target_state_result.evaluated": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_point_defense_weapon_find_target_state",
+      "godot_symbol": "source_point_defense_weapon_find_target_state_result.evaluated",
+      "java_source": "core/src/mindustry/type/weapons/PointDefenseWeapon.java",
+      "java_method": "PointDefenseWeapon.findTarget(Unit,float,float,float,boolean,boolean)",
+      "java_expr": "        return Groups.bullet.intersect(x - range, y - range, range*2, range*2).min(b -> b.team != unit.team && b.type().hittable, b -> b.dst2(x, y));",
+      "rule": "How many bullets the Seq.min filter evaluated before finishing or throwing.",
+      "tests": [
+        "test_c08_point_defense_weapon_find_target_registration",
+        "test_all_c08_point_defense_weapon_find_target_input_evidence_is_exact",
+        "test_point_defense_weapon_find_target_state",
+        "test_reference_graph_and_actual_c08_point_defense_weapon_find_target"
+      ],
+      "runtime_proof": "/root/C08PointDefenseWeaponFindTargetProof"
+    },
+    "source_point_defense_weapon_find_target_state_result.passed_tokens": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_point_defense_weapon_find_target_state",
+      "godot_symbol": "source_point_defense_weapon_find_target_state_result.passed_tokens",
+      "java_source": "core/src/mindustry/type/weapons/PointDefenseWeapon.java",
+      "java_method": "PointDefenseWeapon.findTarget(Unit,float,float,float,boolean,boolean)",
+      "java_expr": "        return Groups.bullet.intersect(x - range, y - range, range*2, range*2).min(b -> b.team != unit.team && b.type().hittable, b -> b.dst2(x, y));",
+      "rule": "Tokens of bullets passing the filter, in Seq order.",
+      "tests": [
+        "test_c08_point_defense_weapon_find_target_registration",
+        "test_all_c08_point_defense_weapon_find_target_input_evidence_is_exact",
+        "test_point_defense_weapon_find_target_state",
+        "test_reference_graph_and_actual_c08_point_defense_weapon_find_target"
+      ],
+      "runtime_proof": "/root/C08PointDefenseWeaponFindTargetProof"
+    },
+    "source_point_defense_weapon_find_target_state_result.scores": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_point_defense_weapon_find_target_state",
+      "godot_symbol": "source_point_defense_weapon_find_target_state_result.scores",
+      "java_source": "core/src/mindustry/type/weapons/PointDefenseWeapon.java",
+      "java_method": "PointDefenseWeapon.findTarget(Unit,float,float,float,boolean,boolean)",
+      "java_expr": "        return Groups.bullet.intersect(x - range, y - range, range*2, range*2).min(b -> b.team != unit.team && b.type().hittable, b -> b.dst2(x, y));",
+      "rule": "Scores of passing bullets: pure dst2(x, y) in float32.",
+      "tests": [
+        "test_c08_point_defense_weapon_find_target_registration",
+        "test_all_c08_point_defense_weapon_find_target_input_evidence_is_exact",
+        "test_point_defense_weapon_find_target_state",
+        "test_reference_graph_and_actual_c08_point_defense_weapon_find_target"
+      ],
+      "runtime_proof": "/root/C08PointDefenseWeaponFindTargetProof"
+    },
+    "source_point_defense_weapon_find_target_state_result.result": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_point_defense_weapon_find_target_state",
+      "godot_symbol": "source_point_defense_weapon_find_target_state_result.result",
+      "java_source": "core/src/mindustry/type/weapons/PointDefenseWeapon.java",
+      "java_method": "PointDefenseWeapon.findTarget(Unit,float,float,float,boolean,boolean)",
+      "java_expr": "        return Groups.bullet.intersect(x - range, y - range, range*2, range*2).min(b -> b.team != unit.team && b.type().hittable, b -> b.dst2(x, y));",
+      "rule": "Winning bullet token or null when no candidate passes.",
+      "tests": [
+        "test_c08_point_defense_weapon_find_target_registration",
+        "test_all_c08_point_defense_weapon_find_target_input_evidence_is_exact",
+        "test_point_defense_weapon_find_target_state",
+        "test_reference_graph_and_actual_c08_point_defense_weapon_find_target"
+      ],
+      "runtime_proof": "/root/C08PointDefenseWeaponFindTargetProof"
+    },
+    "source_point_defense_weapon_find_target_state_result.result_score": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_point_defense_weapon_find_target_state",
+      "godot_symbol": "source_point_defense_weapon_find_target_state_result.result_score",
+      "java_source": "core/src/mindustry/type/weapons/PointDefenseWeapon.java",
+      "java_method": "PointDefenseWeapon.findTarget(Unit,float,float,float,boolean,boolean)",
+      "java_expr": "        return Groups.bullet.intersect(x - range, y - range, range*2, range*2).min(b -> b.team != unit.team && b.type().hittable, b -> b.dst2(x, y));",
+      "rule": "Winning score, null when there is no winner or on throw.",
+      "tests": [
+        "test_c08_point_defense_weapon_find_target_registration",
+        "test_all_c08_point_defense_weapon_find_target_input_evidence_is_exact",
+        "test_point_defense_weapon_find_target_state",
+        "test_reference_graph_and_actual_c08_point_defense_weapon_find_target"
+      ],
+      "runtime_proof": "/root/C08PointDefenseWeaponFindTargetProof"
+    },
+    "source_point_defense_weapon_find_target_state_result.thrown_error": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_point_defense_weapon_find_target_state",
+      "godot_symbol": "source_point_defense_weapon_find_target_state_result.thrown_error",
+      "java_source": "core/src/mindustry/type/weapons/PointDefenseWeapon.java",
+      "java_method": "PointDefenseWeapon.findTarget(Unit,float,float,float,boolean,boolean)",
+      "java_expr": "        return Groups.bullet.intersect(x - range, y - range, range*2, range*2).min(b -> b.team != unit.team && b.type().hittable, b -> b.dst2(x, y));",
+      "rule": "NullPointerException for a null bullet, null unit read in the filter or null bullet type, else null.",
+      "tests": [
+        "test_c08_point_defense_weapon_find_target_registration",
+        "test_all_c08_point_defense_weapon_find_target_input_evidence_is_exact",
+        "test_point_defense_weapon_find_target_state",
+        "test_reference_graph_and_actual_c08_point_defense_weapon_find_target"
+      ],
+      "runtime_proof": "/root/C08PointDefenseWeaponFindTargetProof"
+    },
+    "source_point_defense_weapon_find_target_state_result.thrown_stage": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_point_defense_weapon_find_target_state",
+      "godot_symbol": "source_point_defense_weapon_find_target_state_result.thrown_stage",
+      "java_source": "core/src/mindustry/type/weapons/PointDefenseWeapon.java",
+      "java_method": "PointDefenseWeapon.findTarget(Unit,float,float,float,boolean,boolean)",
+      "java_expr": "        return Groups.bullet.intersect(x - range, y - range, range*2, range*2).min(b -> b.team != unit.team && b.type().hittable, b -> b.dst2(x, y));",
+      "rule": "filter_bullet_team, filter_unit_team or filter_hittable, else null.",
+      "tests": [
+        "test_c08_point_defense_weapon_find_target_registration",
+        "test_all_c08_point_defense_weapon_find_target_input_evidence_is_exact",
+        "test_point_defense_weapon_find_target_state",
+        "test_reference_graph_and_actual_c08_point_defense_weapon_find_target"
+      ],
+      "runtime_proof": "/root/C08PointDefenseWeaponFindTargetProof"
+    },
+    "source_point_defense_weapon_find_target_state_result.thrown_index": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_point_defense_weapon_find_target_state",
+      "godot_symbol": "source_point_defense_weapon_find_target_state_result.thrown_index",
+      "java_source": "core/src/mindustry/type/weapons/PointDefenseWeapon.java",
+      "java_method": "PointDefenseWeapon.findTarget(Unit,float,float,float,boolean,boolean)",
+      "java_expr": "        return Groups.bullet.intersect(x - range, y - range, range*2, range*2).min(b -> b.team != unit.team && b.type().hittable, b -> b.dst2(x, y));",
+      "rule": "Index of the bullet whose filter evaluation threw, else null.",
+      "tests": [
+        "test_c08_point_defense_weapon_find_target_registration",
+        "test_all_c08_point_defense_weapon_find_target_input_evidence_is_exact",
+        "test_point_defense_weapon_find_target_state",
+        "test_reference_graph_and_actual_c08_point_defense_weapon_find_target"
+      ],
+      "runtime_proof": "/root/C08PointDefenseWeaponFindTargetProof"
+    },
+    "source_point_defense_weapon_check_target_state_input.unit_null": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_point_defense_weapon_check_target_state",
+      "godot_symbol": "source_point_defense_weapon_check_target_state_input.unit_null",
+      "java_source": "core/src/mindustry/type/weapons/PointDefenseWeapon.java",
+      "java_method": "PointDefenseWeapon.checkTarget(Unit,Teamc,float,float,float)",
+      "java_expr": "        return !(target.within(unit, range) && target.team() != unit.team && target instanceof Bullet bullet && bullet.type != null && bullet.type.hittable);",
+      "rule": "True for a null unit; within reads the unit position and throws.",
+      "tests": [
+        "test_c08_point_defense_weapon_check_target_registration",
+        "test_all_c08_point_defense_weapon_check_target_input_evidence_is_exact",
+        "test_point_defense_weapon_check_target_state",
+        "test_reference_graph_and_actual_c08_point_defense_weapon_check_target"
+      ],
+      "runtime_proof": "/root/C08PointDefenseWeaponCheckTargetProof"
+    },
+    "source_point_defense_weapon_check_target_state_input.unit_team": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_point_defense_weapon_check_target_state",
+      "godot_symbol": "source_point_defense_weapon_check_target_state_input.unit_team",
+      "java_source": "core/src/mindustry/type/weapons/PointDefenseWeapon.java",
+      "java_method": "PointDefenseWeapon.checkTarget(Unit,Teamc,float,float,float)",
+      "java_expr": "        return !(target.within(unit, range) && target.team() != unit.team && target instanceof Bullet bullet && bullet.type != null && bullet.type.hittable);",
+      "rule": "Unit team token compared against target.team().",
+      "tests": [
+        "test_c08_point_defense_weapon_check_target_registration",
+        "test_all_c08_point_defense_weapon_check_target_input_evidence_is_exact",
+        "test_point_defense_weapon_check_target_state",
+        "test_reference_graph_and_actual_c08_point_defense_weapon_check_target"
+      ],
+      "runtime_proof": "/root/C08PointDefenseWeaponCheckTargetProof"
+    },
+    "source_point_defense_weapon_check_target_state_input.target": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_point_defense_weapon_check_target_state",
+      "godot_symbol": "source_point_defense_weapon_check_target_state_input.target",
+      "java_source": "core/src/mindustry/type/weapons/PointDefenseWeapon.java",
+      "java_method": "PointDefenseWeapon.checkTarget(Unit,Teamc,float,float,float)",
+      "java_expr": "        return !(target.within(unit, range) && target.team() != unit.team && target instanceof Bullet bullet && bullet.type != null && bullet.type.hittable);",
+      "rule": "Target descriptor or null; null throws at target.within before anything else.",
+      "tests": [
+        "test_c08_point_defense_weapon_check_target_registration",
+        "test_all_c08_point_defense_weapon_check_target_input_evidence_is_exact",
+        "test_point_defense_weapon_check_target_state",
+        "test_reference_graph_and_actual_c08_point_defense_weapon_check_target"
+      ],
+      "runtime_proof": "/root/C08PointDefenseWeaponCheckTargetProof"
+    },
+    "source_point_defense_weapon_check_target_state_input.x": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_point_defense_weapon_check_target_state",
+      "godot_symbol": "source_point_defense_weapon_check_target_state_input.x",
+      "java_source": "core/src/mindustry/type/weapons/PointDefenseWeapon.java",
+      "java_method": "PointDefenseWeapon.checkTarget(Unit,Teamc,float,float,float)",
+      "java_expr": "    protected boolean checkTarget(Unit unit, Teamc target, float x, float y, float range){",
+      "rule": "X parameter, unused by this override.",
+      "tests": [
+        "test_c08_point_defense_weapon_check_target_registration",
+        "test_all_c08_point_defense_weapon_check_target_input_evidence_is_exact",
+        "test_point_defense_weapon_check_target_state",
+        "test_reference_graph_and_actual_c08_point_defense_weapon_check_target"
+      ],
+      "runtime_proof": "/root/C08PointDefenseWeaponCheckTargetProof"
+    },
+    "source_point_defense_weapon_check_target_state_input.y": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_point_defense_weapon_check_target_state",
+      "godot_symbol": "source_point_defense_weapon_check_target_state_input.y",
+      "java_source": "core/src/mindustry/type/weapons/PointDefenseWeapon.java",
+      "java_method": "PointDefenseWeapon.checkTarget(Unit,Teamc,float,float,float)",
+      "java_expr": "    protected boolean checkTarget(Unit unit, Teamc target, float x, float y, float range){",
+      "rule": "Y parameter, unused by this override.",
+      "tests": [
+        "test_c08_point_defense_weapon_check_target_registration",
+        "test_all_c08_point_defense_weapon_check_target_input_evidence_is_exact",
+        "test_point_defense_weapon_check_target_state",
+        "test_reference_graph_and_actual_c08_point_defense_weapon_check_target"
+      ],
+      "runtime_proof": "/root/C08PointDefenseWeaponCheckTargetProof"
+    },
+    "source_point_defense_weapon_check_target_state_input.target_range": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_point_defense_weapon_check_target_state",
+      "godot_symbol": "source_point_defense_weapon_check_target_state_input.target_range",
+      "java_source": "core/src/mindustry/type/weapons/PointDefenseWeapon.java",
+      "java_method": "PointDefenseWeapon.checkTarget(Unit,Teamc,float,float,float)",
+      "java_expr": "    protected boolean checkTarget(Unit unit, Teamc target, float x, float y, float range){",
+      "rule": "Range used verbatim in within, no shootY widening.",
+      "tests": [
+        "test_c08_point_defense_weapon_check_target_registration",
+        "test_all_c08_point_defense_weapon_check_target_input_evidence_is_exact",
+        "test_point_defense_weapon_check_target_state",
+        "test_reference_graph_and_actual_c08_point_defense_weapon_check_target"
+      ],
+      "runtime_proof": "/root/C08PointDefenseWeaponCheckTargetProof"
+    },
+    "source_point_defense_weapon_check_target_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_point_defense_weapon_check_target_state",
+      "godot_symbol": "source_point_defense_weapon_check_target_state_result.ops",
+      "java_source": "core/src/mindustry/type/weapons/PointDefenseWeapon.java",
+      "java_method": "PointDefenseWeapon.checkTarget(Unit,Teamc,float,float,float)",
+      "java_expr": "        return !(target.within(unit, range) && target.team() != unit.team && target instanceof Bullet bullet && bullet.type != null && bullet.type.hittable);",
+      "rule": "Ordered descriptor ops: the within call when the target is non-null.",
+      "tests": [
+        "test_c08_point_defense_weapon_check_target_registration",
+        "test_all_c08_point_defense_weapon_check_target_input_evidence_is_exact",
+        "test_point_defense_weapon_check_target_state",
+        "test_reference_graph_and_actual_c08_point_defense_weapon_check_target"
+      ],
+      "runtime_proof": "/root/C08PointDefenseWeaponCheckTargetProof"
+    },
+    "source_point_defense_weapon_check_target_state_result.within_result": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_point_defense_weapon_check_target_state",
+      "godot_symbol": "source_point_defense_weapon_check_target_state_result.within_result",
+      "java_source": "core/src/mindustry/type/weapons/PointDefenseWeapon.java",
+      "java_method": "PointDefenseWeapon.checkTarget(Unit,Teamc,float,float,float)",
+      "java_expr": "        return !(target.within(unit, range) && target.team() != unit.team && target instanceof Bullet bullet && bullet.type != null && bullet.type.hittable);",
+      "rule": "target.within(unit, range) callee result, null on throw.",
+      "tests": [
+        "test_c08_point_defense_weapon_check_target_registration",
+        "test_all_c08_point_defense_weapon_check_target_input_evidence_is_exact",
+        "test_point_defense_weapon_check_target_state",
+        "test_reference_graph_and_actual_c08_point_defense_weapon_check_target"
+      ],
+      "runtime_proof": "/root/C08PointDefenseWeaponCheckTargetProof"
+    },
+    "source_point_defense_weapon_check_target_state_result.team_read": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_point_defense_weapon_check_target_state",
+      "godot_symbol": "source_point_defense_weapon_check_target_state_result.team_read",
+      "java_source": "core/src/mindustry/type/weapons/PointDefenseWeapon.java",
+      "java_method": "PointDefenseWeapon.checkTarget(Unit,Teamc,float,float,float)",
+      "java_expr": "        return !(target.within(unit, range) && target.team() != unit.team && target instanceof Bullet bullet && bullet.type != null && bullet.type.hittable);",
+      "rule": "True when target.team() was read; false when within already failed.",
+      "tests": [
+        "test_c08_point_defense_weapon_check_target_registration",
+        "test_all_c08_point_defense_weapon_check_target_input_evidence_is_exact",
+        "test_point_defense_weapon_check_target_state",
+        "test_reference_graph_and_actual_c08_point_defense_weapon_check_target"
+      ],
+      "runtime_proof": "/root/C08PointDefenseWeaponCheckTargetProof"
+    },
+    "source_point_defense_weapon_check_target_state_result.type_read": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_point_defense_weapon_check_target_state",
+      "godot_symbol": "source_point_defense_weapon_check_target_state_result.type_read",
+      "java_source": "core/src/mindustry/type/weapons/PointDefenseWeapon.java",
+      "java_method": "PointDefenseWeapon.checkTarget(Unit,Teamc,float,float,float)",
+      "java_expr": "        return !(target.within(unit, range) && target.team() != unit.team && target instanceof Bullet bullet && bullet.type != null && bullet.type.hittable);",
+      "rule": "True when the bullet type was read; false for non-bullet targets.",
+      "tests": [
+        "test_c08_point_defense_weapon_check_target_registration",
+        "test_all_c08_point_defense_weapon_check_target_input_evidence_is_exact",
+        "test_point_defense_weapon_check_target_state",
+        "test_reference_graph_and_actual_c08_point_defense_weapon_check_target"
+      ],
+      "runtime_proof": "/root/C08PointDefenseWeaponCheckTargetProof"
+    },
+    "source_point_defense_weapon_check_target_state_result.hittable_read": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_point_defense_weapon_check_target_state",
+      "godot_symbol": "source_point_defense_weapon_check_target_state_result.hittable_read",
+      "java_source": "core/src/mindustry/type/weapons/PointDefenseWeapon.java",
+      "java_method": "PointDefenseWeapon.checkTarget(Unit,Teamc,float,float,float)",
+      "java_expr": "        return !(target.within(unit, range) && target.team() != unit.team && target instanceof Bullet bullet && bullet.type != null && bullet.type.hittable);",
+      "rule": "True when type.hittable was read; false when type is null.",
+      "tests": [
+        "test_c08_point_defense_weapon_check_target_registration",
+        "test_all_c08_point_defense_weapon_check_target_input_evidence_is_exact",
+        "test_point_defense_weapon_check_target_state",
+        "test_reference_graph_and_actual_c08_point_defense_weapon_check_target"
+      ],
+      "runtime_proof": "/root/C08PointDefenseWeaponCheckTargetProof"
+    },
+    "source_point_defense_weapon_check_target_state_result.valid": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_point_defense_weapon_check_target_state",
+      "godot_symbol": "source_point_defense_weapon_check_target_state_result.valid",
+      "java_source": "core/src/mindustry/type/weapons/PointDefenseWeapon.java",
+      "java_method": "PointDefenseWeapon.checkTarget(Unit,Teamc,float,float,float)",
+      "java_expr": "        return !(target.within(unit, range) && target.team() != unit.team && target instanceof Bullet bullet && bullet.type != null && bullet.type.hittable);",
+      "rule": "The un-negated validity conjunction, null on throw.",
+      "tests": [
+        "test_c08_point_defense_weapon_check_target_registration",
+        "test_all_c08_point_defense_weapon_check_target_input_evidence_is_exact",
+        "test_point_defense_weapon_check_target_state",
+        "test_reference_graph_and_actual_c08_point_defense_weapon_check_target"
+      ],
+      "runtime_proof": "/root/C08PointDefenseWeaponCheckTargetProof"
+    },
+    "source_point_defense_weapon_check_target_state_result.result": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_point_defense_weapon_check_target_state",
+      "godot_symbol": "source_point_defense_weapon_check_target_state_result.result",
+      "java_source": "core/src/mindustry/type/weapons/PointDefenseWeapon.java",
+      "java_method": "PointDefenseWeapon.checkTarget(Unit,Teamc,float,float,float)",
+      "java_expr": "        return !(target.within(unit, range) && target.team() != unit.team && target instanceof Bullet bullet && bullet.type != null && bullet.type.hittable);",
+      "rule": "Negated validity: true means the target is invalid.",
+      "tests": [
+        "test_c08_point_defense_weapon_check_target_registration",
+        "test_all_c08_point_defense_weapon_check_target_input_evidence_is_exact",
+        "test_point_defense_weapon_check_target_state",
+        "test_reference_graph_and_actual_c08_point_defense_weapon_check_target"
+      ],
+      "runtime_proof": "/root/C08PointDefenseWeaponCheckTargetProof"
+    },
+    "source_point_defense_weapon_check_target_state_result.thrown_error": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_point_defense_weapon_check_target_state",
+      "godot_symbol": "source_point_defense_weapon_check_target_state_result.thrown_error",
+      "java_source": "core/src/mindustry/type/weapons/PointDefenseWeapon.java",
+      "java_method": "PointDefenseWeapon.checkTarget(Unit,Teamc,float,float,float)",
+      "java_expr": "        return !(target.within(unit, range) && target.team() != unit.team && target instanceof Bullet bullet && bullet.type != null && bullet.type.hittable);",
+      "rule": "NullPointerException for a null target or null unit, else null.",
+      "tests": [
+        "test_c08_point_defense_weapon_check_target_registration",
+        "test_all_c08_point_defense_weapon_check_target_input_evidence_is_exact",
+        "test_point_defense_weapon_check_target_state",
+        "test_reference_graph_and_actual_c08_point_defense_weapon_check_target"
+      ],
+      "runtime_proof": "/root/C08PointDefenseWeaponCheckTargetProof"
+    },
+    "source_point_defense_weapon_check_target_state_result.thrown_stage": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_point_defense_weapon_check_target_state",
+      "godot_symbol": "source_point_defense_weapon_check_target_state_result.thrown_stage",
+      "java_source": "core/src/mindustry/type/weapons/PointDefenseWeapon.java",
+      "java_method": "PointDefenseWeapon.checkTarget(Unit,Teamc,float,float,float)",
+      "java_expr": "        return !(target.within(unit, range) && target.team() != unit.team && target instanceof Bullet bullet && bullet.type != null && bullet.type.hittable);",
+      "rule": "target_within or within_unit, else null.",
+      "tests": [
+        "test_c08_point_defense_weapon_check_target_registration",
+        "test_all_c08_point_defense_weapon_check_target_input_evidence_is_exact",
+        "test_point_defense_weapon_check_target_state",
+        "test_reference_graph_and_actual_c08_point_defense_weapon_check_target"
+      ],
+      "runtime_proof": "/root/C08PointDefenseWeaponCheckTargetProof"
     }
   },
   "version": 1

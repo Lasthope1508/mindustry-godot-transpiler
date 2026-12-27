@@ -11702,6 +11702,304 @@
       "rule": "Source-backed UnitType weapons.sumf(Weapon::dps) read from UnitType.java:1136.",
       "return_type": "Dictionary"
     },
+    "SourceWeaponsCoreState.source_point_defense_bullet_weapon_find_target_state; SourceWeaponsCoreState.source_point_defense_bullet_weapon_check_target_state; SourceWeaponsCoreState.source_point_defense_bullet_weapon_handle_bullet_state; SourceWeaponsCoreState.source_point_defense_weapon_add_stats_state; SourceWeaponsCoreState.source_point_defense_weapon_find_target_state; SourceWeaponsCoreState.source_point_defense_weapon_check_target_state": {
+      "canonical_contract": "source_api_contracts.SourceWeaponsCoreState.source_point_defense_bullet_weapon_find_target_state; SourceWeaponsCoreState.source_point_defense_bullet_weapon_check_target_state; SourceWeaponsCoreState.source_point_defense_bullet_weapon_handle_bullet_state; SourceWeaponsCoreState.source_point_defense_weapon_add_stats_state; SourceWeaponsCoreState.source_point_defense_weapon_find_target_state; SourceWeaponsCoreState.source_point_defense_weapon_check_target_state",
+      "status": "active",
+      "source_slice": "N2918",
+      "java_source": "core/src/mindustry/type/weapons/PointDefenseBulletWeapon.java; core/src/mindustry/type/weapons/PointDefenseWeapon.java",
+      "source_method": "PointDefenseBulletWeapon.findTarget(Unit,float,float,float,boolean,boolean); PointDefenseBulletWeapon.checkTarget(Unit,Teamc,float,float,float); PointDefenseBulletWeapon.handleBullet(Unit,WeaponMount,Bullet); PointDefenseWeapon.addStats(UnitType,Table); PointDefenseWeapon.findTarget(Unit,float,float,float,boolean,boolean); PointDefenseWeapon.checkTarget(Unit,Teamc,float,float,float)",
+      "params": [
+        {
+          "name": "unit_null",
+          "type": "bool",
+          "schema": "source_point_defense_bullet_weapon_find_target_state_input.unit_null"
+        },
+        {
+          "name": "unit_team",
+          "type": "Variant",
+          "schema": "source_point_defense_bullet_weapon_find_target_state_input.unit_team"
+        },
+        {
+          "name": "x",
+          "type": "float",
+          "schema": "source_point_defense_bullet_weapon_find_target_state_input.x"
+        },
+        {
+          "name": "y",
+          "type": "float",
+          "schema": "source_point_defense_bullet_weapon_find_target_state_input.y"
+        },
+        {
+          "name": "target_range",
+          "type": "float",
+          "schema": "source_point_defense_bullet_weapon_find_target_state_input.target_range"
+        },
+        {
+          "name": "air",
+          "type": "bool",
+          "schema": "source_point_defense_bullet_weapon_find_target_state_input.air"
+        },
+        {
+          "name": "ground",
+          "type": "bool",
+          "schema": "source_point_defense_bullet_weapon_find_target_state_input.ground"
+        },
+        {
+          "name": "damage_target_weight",
+          "type": "float",
+          "schema": "source_point_defense_bullet_weapon_find_target_state_input.damage_target_weight"
+        },
+        {
+          "name": "bullets",
+          "type": "Array",
+          "schema": "source_point_defense_bullet_weapon_find_target_state_input.bullets"
+        },
+        {
+          "name": "unit_null",
+          "type": "bool",
+          "schema": "source_point_defense_bullet_weapon_check_target_state_input.unit_null"
+        },
+        {
+          "name": "unit_team",
+          "type": "Variant",
+          "schema": "source_point_defense_bullet_weapon_check_target_state_input.unit_team"
+        },
+        {
+          "name": "target",
+          "type": "Variant",
+          "schema": "source_point_defense_bullet_weapon_check_target_state_input.target"
+        },
+        {
+          "name": "x",
+          "type": "float",
+          "schema": "source_point_defense_bullet_weapon_check_target_state_input.x"
+        },
+        {
+          "name": "y",
+          "type": "float",
+          "schema": "source_point_defense_bullet_weapon_check_target_state_input.y"
+        },
+        {
+          "name": "target_range",
+          "type": "float",
+          "schema": "source_point_defense_bullet_weapon_check_target_state_input.target_range"
+        },
+        {
+          "name": "unit",
+          "type": "Variant",
+          "schema": "source_point_defense_bullet_weapon_handle_bullet_state_input.unit"
+        },
+        {
+          "name": "mount",
+          "type": "Variant",
+          "schema": "source_point_defense_bullet_weapon_handle_bullet_state_input.mount"
+        },
+        {
+          "name": "mount_null",
+          "type": "bool",
+          "schema": "source_point_defense_bullet_weapon_handle_bullet_state_input.mount_null"
+        },
+        {
+          "name": "mount_target",
+          "type": "Variant",
+          "schema": "source_point_defense_bullet_weapon_handle_bullet_state_input.mount_target"
+        },
+        {
+          "name": "bullet",
+          "type": "Variant",
+          "schema": "source_point_defense_bullet_weapon_handle_bullet_state_input.bullet"
+        },
+        {
+          "name": "bullet_null",
+          "type": "bool",
+          "schema": "source_point_defense_bullet_weapon_handle_bullet_state_input.bullet_null"
+        },
+        {
+          "name": "bullet_data",
+          "type": "Variant",
+          "schema": "source_point_defense_bullet_weapon_handle_bullet_state_input.bullet_data"
+        },
+        {
+          "name": "super_throws",
+          "type": "bool",
+          "schema": "source_point_defense_bullet_weapon_handle_bullet_state_input.super_throws"
+        },
+        {
+          "name": "unit_type",
+          "type": "Variant",
+          "schema": "source_point_defense_weapon_add_stats_state_input.unit_type"
+        },
+        {
+          "name": "table_null",
+          "type": "bool",
+          "schema": "source_point_defense_weapon_add_stats_state_input.table_null"
+        },
+        {
+          "name": "bundle_format_result",
+          "type": "Variant",
+          "schema": "source_point_defense_weapon_add_stats_state_input.bundle_format_result"
+        },
+        {
+          "name": "add_throws",
+          "type": "bool",
+          "schema": "source_point_defense_weapon_add_stats_state_input.add_throws"
+        },
+        {
+          "name": "super_throws",
+          "type": "bool",
+          "schema": "source_point_defense_weapon_add_stats_state_input.super_throws"
+        },
+        {
+          "name": "unit_null",
+          "type": "bool",
+          "schema": "source_point_defense_weapon_find_target_state_input.unit_null"
+        },
+        {
+          "name": "unit_team",
+          "type": "Variant",
+          "schema": "source_point_defense_weapon_find_target_state_input.unit_team"
+        },
+        {
+          "name": "x",
+          "type": "float",
+          "schema": "source_point_defense_weapon_find_target_state_input.x"
+        },
+        {
+          "name": "y",
+          "type": "float",
+          "schema": "source_point_defense_weapon_find_target_state_input.y"
+        },
+        {
+          "name": "target_range",
+          "type": "float",
+          "schema": "source_point_defense_weapon_find_target_state_input.target_range"
+        },
+        {
+          "name": "air",
+          "type": "bool",
+          "schema": "source_point_defense_weapon_find_target_state_input.air"
+        },
+        {
+          "name": "ground",
+          "type": "bool",
+          "schema": "source_point_defense_weapon_find_target_state_input.ground"
+        },
+        {
+          "name": "bullets",
+          "type": "Array",
+          "schema": "source_point_defense_weapon_find_target_state_input.bullets"
+        },
+        {
+          "name": "unit_null",
+          "type": "bool",
+          "schema": "source_point_defense_weapon_check_target_state_input.unit_null"
+        },
+        {
+          "name": "unit_team",
+          "type": "Variant",
+          "schema": "source_point_defense_weapon_check_target_state_input.unit_team"
+        },
+        {
+          "name": "target",
+          "type": "Variant",
+          "schema": "source_point_defense_weapon_check_target_state_input.target"
+        },
+        {
+          "name": "x",
+          "type": "float",
+          "schema": "source_point_defense_weapon_check_target_state_input.x"
+        },
+        {
+          "name": "y",
+          "type": "float",
+          "schema": "source_point_defense_weapon_check_target_state_input.y"
+        },
+        {
+          "name": "target_range",
+          "type": "float",
+          "schema": "source_point_defense_weapon_check_target_state_input.target_range"
+        }
+      ],
+      "return_keys": [
+        "ops",
+        "intersect_box",
+        "evaluated",
+        "passed_tokens",
+        "scores",
+        "result",
+        "result_score",
+        "thrown_error",
+        "thrown_stage",
+        "thrown_index",
+        "ops",
+        "within_result",
+        "team_read",
+        "type_read",
+        "hittable_read",
+        "valid",
+        "result",
+        "thrown_error",
+        "thrown_stage",
+        "ops",
+        "assigned",
+        "data_result",
+        "thrown_error",
+        "thrown_stage",
+        "ops",
+        "added_text",
+        "super_called",
+        "thrown_error",
+        "thrown_stage",
+        "ops",
+        "intersect_box",
+        "evaluated",
+        "passed_tokens",
+        "scores",
+        "result",
+        "result_score",
+        "thrown_error",
+        "thrown_stage",
+        "thrown_index",
+        "ops",
+        "within_result",
+        "team_read",
+        "type_read",
+        "hittable_read",
+        "valid",
+        "result",
+        "thrown_error",
+        "thrown_stage"
+      ],
+      "tests": [
+        "test_c08_point_defense_bullet_weapon_find_target_registration",
+        "test_all_c08_point_defense_bullet_weapon_find_target_input_evidence_is_exact",
+        "test_point_defense_bullet_weapon_find_target_state",
+        "test_reference_graph_and_actual_c08_point_defense_bullet_weapon_find_target",
+        "test_c08_point_defense_bullet_weapon_check_target_registration",
+        "test_all_c08_point_defense_bullet_weapon_check_target_input_evidence_is_exact",
+        "test_point_defense_bullet_weapon_check_target_state",
+        "test_reference_graph_and_actual_c08_point_defense_bullet_weapon_check_target",
+        "test_c08_point_defense_bullet_weapon_handle_bullet_registration",
+        "test_all_c08_point_defense_bullet_weapon_handle_bullet_input_evidence_is_exact",
+        "test_point_defense_bullet_weapon_handle_bullet_state",
+        "test_reference_graph_and_actual_c08_point_defense_bullet_weapon_handle_bullet",
+        "test_c08_point_defense_weapon_add_stats_registration",
+        "test_all_c08_point_defense_weapon_add_stats_input_evidence_is_exact",
+        "test_point_defense_weapon_add_stats_state",
+        "test_reference_graph_and_actual_c08_point_defense_weapon_add_stats",
+        "test_c08_point_defense_weapon_find_target_registration",
+        "test_all_c08_point_defense_weapon_find_target_input_evidence_is_exact",
+        "test_point_defense_weapon_find_target_state",
+        "test_reference_graph_and_actual_c08_point_defense_weapon_find_target",
+        "test_c08_point_defense_weapon_check_target_registration",
+        "test_all_c08_point_defense_weapon_check_target_input_evidence_is_exact",
+        "test_point_defense_weapon_check_target_state",
+        "test_reference_graph_and_actual_c08_point_defense_weapon_check_target"
+      ],
+      "runtime_proof": "/root/C08PointDefenseBulletWeaponFindTargetProof; /root/C08PointDefenseBulletWeaponCheckTargetProof; /root/C08PointDefenseBulletWeaponHandleBulletProof; /root/C08PointDefenseWeaponAddStatsProof; /root/C08PointDefenseWeaponFindTargetProof; /root/C08PointDefenseWeaponCheckTargetProof",
+      "rule": "Source-backed N2918 merged bundle contract.",
+      "return_type": "Dictionary"
+    },
     "SourceWeaponsCoreState.source_weapon_add_stats_state; SourceWeaponsCoreState.source_weapon_flip_state; SourceWeaponsCoreState.source_weapon_copy_state; SourceWeaponsCoreState.source_weapon_load_state; SourceWeaponsCoreState.source_weapon_to_string_state": {
       "canonical_contract": "source_api_contracts.SourceWeaponsCoreState.source_weapon_add_stats_state; SourceWeaponsCoreState.source_weapon_flip_state; SourceWeaponsCoreState.source_weapon_copy_state; SourceWeaponsCoreState.source_weapon_load_state; SourceWeaponsCoreState.source_weapon_to_string_state",
       "status": "active",
