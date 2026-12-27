@@ -395497,6 +395497,678 @@
         "test_reference_graph_and_actual_c08_ui_show_startup_info"
       ],
       "runtime_proof": "/root/C08UIShowStartupInfoProof"
+    },
+    "source_ui_show_exception_text_state_input.loadfrag_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_exception_text_state",
+      "godot_symbol": "source_ui_show_exception_text_state_input.loadfrag_present",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showException(String, Throwable)",
+      "java_expr": "        if(loadfrag == null) return;",
+      "rule": "Whether the loading fragment exists; null is an absolute no-op before text or the throwable are read.",
+      "tests": [
+        "test_c08_ui_show_exception_text_registration",
+        "test_all_c08_ui_show_exception_text_input_evidence_is_exact",
+        "test_ui_show_exception_text_state",
+        "test_reference_graph_and_actual_c08_ui_show_exception_text"
+      ],
+      "runtime_proof": "/root/C08UIShowExceptionTextProof"
+    },
+    "source_ui_show_exception_text_state_input.loadfrag_hide_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_exception_text_state",
+      "godot_symbol": "source_ui_show_exception_text_state_input.loadfrag_hide_throws",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showException(String, Throwable)",
+      "java_expr": "        loadfrag.hide();",
+      "rule": "Whether hiding the loading fragment throws before the dialog is created.",
+      "tests": [
+        "test_c08_ui_show_exception_text_registration",
+        "test_all_c08_ui_show_exception_text_input_evidence_is_exact",
+        "test_ui_show_exception_text_state",
+        "test_reference_graph_and_actual_c08_ui_show_exception_text"
+      ],
+      "runtime_proof": "/root/C08UIShowExceptionTextProof"
+    },
+    "source_ui_show_exception_text_state_input.text": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_exception_text_state",
+      "godot_symbol": "source_ui_show_exception_text_state_input.text",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showException(String, Throwable)",
+      "java_expr": "            cont.add((text.startsWith(\"@\") ? Core.bundle.get(text.substring(1)) : text) + (message == null ? \"\" : \"\\n[lightgray](\" + message + \")\")).colspan(2).wrap().growX().center().get().setAlignment(Align.center);",
+      "rule": "Text String or null; null throws at startsWith mid-initializer, an at-sign prefix resolves through bundle get with the marked missing-key form.",
+      "tests": [
+        "test_c08_ui_show_exception_text_registration",
+        "test_all_c08_ui_show_exception_text_input_evidence_is_exact",
+        "test_ui_show_exception_text_state",
+        "test_reference_graph_and_actual_c08_ui_show_exception_text"
+      ],
+      "runtime_proof": "/root/C08UIShowExceptionTextProof"
+    },
+    "source_ui_show_exception_text_state_input.exc_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_exception_text_state",
+      "godot_symbol": "source_ui_show_exception_text_state_input.exc_present",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showException(String, Throwable)",
+      "java_expr": "            String message = Strings.getFinalMessage(exc);",
+      "rule": "Whether the throwable exists; null throws in getFinalMessage after the fragment hid and the dialog was created.",
+      "tests": [
+        "test_c08_ui_show_exception_text_registration",
+        "test_all_c08_ui_show_exception_text_input_evidence_is_exact",
+        "test_ui_show_exception_text_state",
+        "test_reference_graph_and_actual_c08_ui_show_exception_text"
+      ],
+      "runtime_proof": "/root/C08UIShowExceptionTextProof"
+    },
+    "source_ui_show_exception_text_state_input.exc_messages": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_exception_text_state",
+      "godot_symbol": "source_ui_show_exception_text_state_input.exc_messages",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showException(String, Throwable)",
+      "java_expr": "            String message = Strings.getFinalMessage(exc);",
+      "rule": "Cause-chain messages in order, nulls allowed; the final message is the last non-null entry.",
+      "tests": [
+        "test_c08_ui_show_exception_text_registration",
+        "test_all_c08_ui_show_exception_text_input_evidence_is_exact",
+        "test_ui_show_exception_text_state",
+        "test_reference_graph_and_actual_c08_ui_show_exception_text"
+      ],
+      "runtime_proof": "/root/C08UIShowExceptionTextProof"
+    },
+    "source_ui_show_exception_text_state_input.neat_error": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_exception_text_state",
+      "godot_symbol": "source_ui_show_exception_text_state_input.neat_error",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showException(String, Throwable)",
+      "java_expr": "            Collapser col = new Collapser(base -> base.pane(t -> t.margin(14f).add(Strings.neatError(exc)).color(Color.lightGray).left()), true);",
+      "rule": "Neat error callee result computed when the collapser pane is built in the constructor.",
+      "tests": [
+        "test_c08_ui_show_exception_text_registration",
+        "test_all_c08_ui_show_exception_text_input_evidence_is_exact",
+        "test_ui_show_exception_text_state",
+        "test_reference_graph_and_actual_c08_ui_show_exception_text"
+      ],
+      "runtime_proof": "/root/C08UIShowExceptionTextProof"
+    },
+    "source_ui_show_exception_text_state_input.bundle_texts": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_exception_text_state",
+      "godot_symbol": "source_ui_show_exception_text_state_input.bundle_texts",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showException(String, Throwable)",
+      "java_expr": "            cont.add((text.startsWith(\"@\") ? Core.bundle.get(text.substring(1)) : text) + (message == null ? \"\" : \"\\n[lightgray](\" + message + \")\")).colspan(2).wrap().growX().center().get().setAlignment(Align.center);",
+      "rule": "Bundle texts by key for the error title, explicit text lookup and button labels.",
+      "tests": [
+        "test_c08_ui_show_exception_text_registration",
+        "test_all_c08_ui_show_exception_text_input_evidence_is_exact",
+        "test_ui_show_exception_text_state",
+        "test_reference_graph_and_actual_c08_ui_show_exception_text"
+      ],
+      "runtime_proof": "/root/C08UIShowExceptionTextProof"
+    },
+    "source_ui_show_exception_text_state_input.event": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_exception_text_state",
+      "godot_symbol": "source_ui_show_exception_text_state_input.event",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showException(String, Throwable)",
+      "java_expr": "            cont.button(\"@ok\", this::hide).size(110, 50).fillX().left();",
+      "rule": "Descriptor event after show: none, ok hides synchronously, back posts the hide, details toggles the collapser, enter does nothing.",
+      "tests": [
+        "test_c08_ui_show_exception_text_registration",
+        "test_all_c08_ui_show_exception_text_input_evidence_is_exact",
+        "test_ui_show_exception_text_state",
+        "test_reference_graph_and_actual_c08_ui_show_exception_text"
+      ],
+      "runtime_proof": "/root/C08UIShowExceptionTextProof"
+    },
+    "source_ui_show_exception_text_state_input.show_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_exception_text_state",
+      "godot_symbol": "source_ui_show_exception_text_state_input.show_throws",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showException(String, Throwable)",
+      "java_expr": "    public void showException(String text, Throwable exc){",
+      "rule": "Whether the final show callee throws after the whole initializer ran; the dialog stays unshown.",
+      "tests": [
+        "test_c08_ui_show_exception_text_registration",
+        "test_all_c08_ui_show_exception_text_input_evidence_is_exact",
+        "test_ui_show_exception_text_state",
+        "test_reference_graph_and_actual_c08_ui_show_exception_text"
+      ],
+      "runtime_proof": "/root/C08UIShowExceptionTextProof"
+    },
+    "source_ui_show_exception_text_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_exception_text_state",
+      "godot_symbol": "source_ui_show_exception_text_state_result.ops",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showException(String, Throwable)",
+      "java_expr": "        if(loadfrag == null) return;",
+      "rule": "Ordered descriptor ops from fragment hide through dialog build and show, then the event leg.",
+      "tests": [
+        "test_c08_ui_show_exception_text_registration",
+        "test_all_c08_ui_show_exception_text_input_evidence_is_exact",
+        "test_ui_show_exception_text_state",
+        "test_reference_graph_and_actual_c08_ui_show_exception_text"
+      ],
+      "runtime_proof": "/root/C08UIShowExceptionTextProof"
+    },
+    "source_ui_show_exception_text_state_result.dialog": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_exception_text_state",
+      "godot_symbol": "source_ui_show_exception_text_state_result.dialog",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showException(String, Throwable)",
+      "java_expr": "    public void showException(String text, Throwable exc){",
+      "rule": "Dialog descriptor, empty when the guard returns or construction stops early.",
+      "tests": [
+        "test_c08_ui_show_exception_text_registration",
+        "test_all_c08_ui_show_exception_text_input_evidence_is_exact",
+        "test_ui_show_exception_text_state",
+        "test_reference_graph_and_actual_c08_ui_show_exception_text"
+      ],
+      "runtime_proof": "/root/C08UIShowExceptionTextProof"
+    },
+    "source_ui_show_exception_text_state_result.message": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_exception_text_state",
+      "godot_symbol": "source_ui_show_exception_text_state_result.message",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showException(String, Throwable)",
+      "java_expr": "            String message = Strings.getFinalMessage(exc);",
+      "rule": "Final cause message, the last non-null chain entry, or null.",
+      "tests": [
+        "test_c08_ui_show_exception_text_registration",
+        "test_all_c08_ui_show_exception_text_input_evidence_is_exact",
+        "test_ui_show_exception_text_state",
+        "test_reference_graph_and_actual_c08_ui_show_exception_text"
+      ],
+      "runtime_proof": "/root/C08UIShowExceptionTextProof"
+    },
+    "source_ui_show_exception_text_state_result.composed_text": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_exception_text_state",
+      "godot_symbol": "source_ui_show_exception_text_state_result.composed_text",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showException(String, Throwable)",
+      "java_expr": "            cont.add((text.startsWith(\"@\") ? Core.bundle.get(text.substring(1)) : text) + (message == null ? \"\" : \"\\n[lightgray](\" + message + \")\")).colspan(2).wrap().growX().center().get().setAlignment(Align.center);",
+      "rule": "Composed text after explicit bundle resolution and the lightgray message suffix.",
+      "tests": [
+        "test_c08_ui_show_exception_text_registration",
+        "test_all_c08_ui_show_exception_text_input_evidence_is_exact",
+        "test_ui_show_exception_text_state",
+        "test_reference_graph_and_actual_c08_ui_show_exception_text"
+      ],
+      "runtime_proof": "/root/C08UIShowExceptionTextProof"
+    },
+    "source_ui_show_exception_text_state_result.text_display": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_exception_text_state",
+      "godot_symbol": "source_ui_show_exception_text_state_result.text_display",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showException(String, Throwable)",
+      "java_expr": "            cont.add((text.startsWith(\"@\") ? Core.bundle.get(text.substring(1)) : text) + (message == null ? \"\" : \"\\n[lightgray](\" + message + \")\")).colspan(2).wrap().growX().center().get().setAlignment(Align.center);",
+      "rule": "Label display of the composed text, resolving a leading at-sign or dollar with raw fallback.",
+      "tests": [
+        "test_c08_ui_show_exception_text_registration",
+        "test_all_c08_ui_show_exception_text_input_evidence_is_exact",
+        "test_ui_show_exception_text_state",
+        "test_reference_graph_and_actual_c08_ui_show_exception_text"
+      ],
+      "runtime_proof": "/root/C08UIShowExceptionTextProof"
+    },
+    "source_ui_show_exception_text_state_result.error_title_display": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_exception_text_state",
+      "godot_symbol": "source_ui_show_exception_text_state_result.error_title_display",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showException(String, Throwable)",
+      "java_expr": "            cont.add(\"@error.title\").colspan(2);",
+      "rule": "Error title label display resolved from the bundle with raw fallback.",
+      "tests": [
+        "test_c08_ui_show_exception_text_registration",
+        "test_all_c08_ui_show_exception_text_input_evidence_is_exact",
+        "test_ui_show_exception_text_state",
+        "test_reference_graph_and_actual_c08_ui_show_exception_text"
+      ],
+      "runtime_proof": "/root/C08UIShowExceptionTextProof"
+    },
+    "source_ui_show_exception_text_state_result.details_display": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_exception_text_state",
+      "godot_symbol": "source_ui_show_exception_text_state_result.details_display",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showException(String, Throwable)",
+      "java_expr": "            cont.button(\"@details\", Styles.togglet, col::toggle).size(180f, 50f).checked(b -> !col.isCollapsed()).fillX().right();",
+      "rule": "Details button label display resolved from the bundle with raw fallback.",
+      "tests": [
+        "test_c08_ui_show_exception_text_registration",
+        "test_all_c08_ui_show_exception_text_input_evidence_is_exact",
+        "test_ui_show_exception_text_state",
+        "test_reference_graph_and_actual_c08_ui_show_exception_text"
+      ],
+      "runtime_proof": "/root/C08UIShowExceptionTextProof"
+    },
+    "source_ui_show_exception_text_state_result.ok_display": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_exception_text_state",
+      "godot_symbol": "source_ui_show_exception_text_state_result.ok_display",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showException(String, Throwable)",
+      "java_expr": "            cont.button(\"@ok\", this::hide).size(110, 50).fillX().left();",
+      "rule": "Ok button label display resolved from the bundle with raw fallback.",
+      "tests": [
+        "test_c08_ui_show_exception_text_registration",
+        "test_all_c08_ui_show_exception_text_input_evidence_is_exact",
+        "test_ui_show_exception_text_state",
+        "test_reference_graph_and_actual_c08_ui_show_exception_text"
+      ],
+      "runtime_proof": "/root/C08UIShowExceptionTextProof"
+    },
+    "source_ui_show_exception_text_state_result.fill_parent": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_exception_text_state",
+      "godot_symbol": "source_ui_show_exception_text_state_result.fill_parent",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showException(String, Throwable)",
+      "java_expr": "    public void showException(String text, Throwable exc){",
+      "rule": "True once the initializer sets fill-parent.",
+      "tests": [
+        "test_c08_ui_show_exception_text_registration",
+        "test_all_c08_ui_show_exception_text_input_evidence_is_exact",
+        "test_ui_show_exception_text_state",
+        "test_reference_graph_and_actual_c08_ui_show_exception_text"
+      ],
+      "runtime_proof": "/root/C08UIShowExceptionTextProof"
+    },
+    "source_ui_show_exception_text_state_result.cont_margin": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_exception_text_state",
+      "godot_symbol": "source_ui_show_exception_text_state_result.cont_margin",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showException(String, Throwable)",
+      "java_expr": "    public void showException(String text, Throwable exc){",
+      "rule": "Content margin, 15 once built.",
+      "tests": [
+        "test_c08_ui_show_exception_text_registration",
+        "test_all_c08_ui_show_exception_text_input_evidence_is_exact",
+        "test_ui_show_exception_text_state",
+        "test_reference_graph_and_actual_c08_ui_show_exception_text"
+      ],
+      "runtime_proof": "/root/C08UIShowExceptionTextProof"
+    },
+    "source_ui_show_exception_text_state_result.image_width": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_exception_text_state",
+      "godot_symbol": "source_ui_show_exception_text_state_result.image_width",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showException(String, Throwable)",
+      "java_expr": "    public void showException(String text, Throwable exc){",
+      "rule": "Scarlet image width, 300.",
+      "tests": [
+        "test_c08_ui_show_exception_text_registration",
+        "test_all_c08_ui_show_exception_text_input_evidence_is_exact",
+        "test_ui_show_exception_text_state",
+        "test_reference_graph_and_actual_c08_ui_show_exception_text"
+      ],
+      "runtime_proof": "/root/C08UIShowExceptionTextProof"
+    },
+    "source_ui_show_exception_text_state_result.image_pad": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_exception_text_state",
+      "godot_symbol": "source_ui_show_exception_text_state_result.image_pad",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showException(String, Throwable)",
+      "java_expr": "    public void showException(String text, Throwable exc){",
+      "rule": "Scarlet image pad, 2.",
+      "tests": [
+        "test_c08_ui_show_exception_text_registration",
+        "test_all_c08_ui_show_exception_text_input_evidence_is_exact",
+        "test_ui_show_exception_text_state",
+        "test_reference_graph_and_actual_c08_ui_show_exception_text"
+      ],
+      "runtime_proof": "/root/C08UIShowExceptionTextProof"
+    },
+    "source_ui_show_exception_text_state_result.image_colspan": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_exception_text_state",
+      "godot_symbol": "source_ui_show_exception_text_state_result.image_colspan",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showException(String, Throwable)",
+      "java_expr": "    public void showException(String text, Throwable exc){",
+      "rule": "Scarlet image colspan, 2.",
+      "tests": [
+        "test_c08_ui_show_exception_text_registration",
+        "test_all_c08_ui_show_exception_text_input_evidence_is_exact",
+        "test_ui_show_exception_text_state",
+        "test_reference_graph_and_actual_c08_ui_show_exception_text"
+      ],
+      "runtime_proof": "/root/C08UIShowExceptionTextProof"
+    },
+    "source_ui_show_exception_text_state_result.image_height": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_exception_text_state",
+      "godot_symbol": "source_ui_show_exception_text_state_result.image_height",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showException(String, Throwable)",
+      "java_expr": "    public void showException(String text, Throwable exc){",
+      "rule": "Scarlet image height, 4.",
+      "tests": [
+        "test_c08_ui_show_exception_text_registration",
+        "test_all_c08_ui_show_exception_text_input_evidence_is_exact",
+        "test_ui_show_exception_text_state",
+        "test_reference_graph_and_actual_c08_ui_show_exception_text"
+      ],
+      "runtime_proof": "/root/C08UIShowExceptionTextProof"
+    },
+    "source_ui_show_exception_text_state_result.image_color": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_exception_text_state",
+      "godot_symbol": "source_ui_show_exception_text_state_result.image_color",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showException(String, Throwable)",
+      "java_expr": "    public void showException(String text, Throwable exc){",
+      "rule": "Scarlet image color name.",
+      "tests": [
+        "test_c08_ui_show_exception_text_registration",
+        "test_all_c08_ui_show_exception_text_input_evidence_is_exact",
+        "test_ui_show_exception_text_state",
+        "test_reference_graph_and_actual_c08_ui_show_exception_text"
+      ],
+      "runtime_proof": "/root/C08UIShowExceptionTextProof"
+    },
+    "source_ui_show_exception_text_state_result.text_colspan": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_exception_text_state",
+      "godot_symbol": "source_ui_show_exception_text_state_result.text_colspan",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showException(String, Throwable)",
+      "java_expr": "            cont.add((text.startsWith(\"@\") ? Core.bundle.get(text.substring(1)) : text) + (message == null ? \"\" : \"\\n[lightgray](\" + message + \")\")).colspan(2).wrap().growX().center().get().setAlignment(Align.center);",
+      "rule": "Composed text colspan, 2.",
+      "tests": [
+        "test_c08_ui_show_exception_text_registration",
+        "test_all_c08_ui_show_exception_text_input_evidence_is_exact",
+        "test_ui_show_exception_text_state",
+        "test_reference_graph_and_actual_c08_ui_show_exception_text"
+      ],
+      "runtime_proof": "/root/C08UIShowExceptionTextProof"
+    },
+    "source_ui_show_exception_text_state_result.wrap": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_exception_text_state",
+      "godot_symbol": "source_ui_show_exception_text_state_result.wrap",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showException(String, Throwable)",
+      "java_expr": "            cont.add((text.startsWith(\"@\") ? Core.bundle.get(text.substring(1)) : text) + (message == null ? \"\" : \"\\n[lightgray](\" + message + \")\")).colspan(2).wrap().growX().center().get().setAlignment(Align.center);",
+      "rule": "Composed text wraps, true.",
+      "tests": [
+        "test_c08_ui_show_exception_text_registration",
+        "test_all_c08_ui_show_exception_text_input_evidence_is_exact",
+        "test_ui_show_exception_text_state",
+        "test_reference_graph_and_actual_c08_ui_show_exception_text"
+      ],
+      "runtime_proof": "/root/C08UIShowExceptionTextProof"
+    },
+    "source_ui_show_exception_text_state_result.grow_x": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_exception_text_state",
+      "godot_symbol": "source_ui_show_exception_text_state_result.grow_x",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showException(String, Throwable)",
+      "java_expr": "            cont.add((text.startsWith(\"@\") ? Core.bundle.get(text.substring(1)) : text) + (message == null ? \"\" : \"\\n[lightgray](\" + message + \")\")).colspan(2).wrap().growX().center().get().setAlignment(Align.center);",
+      "rule": "Composed text grows horizontally, true.",
+      "tests": [
+        "test_c08_ui_show_exception_text_registration",
+        "test_all_c08_ui_show_exception_text_input_evidence_is_exact",
+        "test_ui_show_exception_text_state",
+        "test_reference_graph_and_actual_c08_ui_show_exception_text"
+      ],
+      "runtime_proof": "/root/C08UIShowExceptionTextProof"
+    },
+    "source_ui_show_exception_text_state_result.label_align": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_exception_text_state",
+      "godot_symbol": "source_ui_show_exception_text_state_result.label_align",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showException(String, Throwable)",
+      "java_expr": "            cont.add((text.startsWith(\"@\") ? Core.bundle.get(text.substring(1)) : text) + (message == null ? \"\" : \"\\n[lightgray](\" + message + \")\")).colspan(2).wrap().growX().center().get().setAlignment(Align.center);",
+      "rule": "Composed text alignment, Align.center = 1.",
+      "tests": [
+        "test_c08_ui_show_exception_text_registration",
+        "test_all_c08_ui_show_exception_text_input_evidence_is_exact",
+        "test_ui_show_exception_text_state",
+        "test_reference_graph_and_actual_c08_ui_show_exception_text"
+      ],
+      "runtime_proof": "/root/C08UIShowExceptionTextProof"
+    },
+    "source_ui_show_exception_text_state_result.collapser_collapsed": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_exception_text_state",
+      "godot_symbol": "source_ui_show_exception_text_state_result.collapser_collapsed",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showException(String, Throwable)",
+      "java_expr": "            Collapser col = new Collapser(base -> base.pane(t -> t.margin(14f).add(Strings.neatError(exc)).color(Color.lightGray).left()), true);",
+      "rule": "Collapser collapsed state, true at build, false after a details toggle.",
+      "tests": [
+        "test_c08_ui_show_exception_text_registration",
+        "test_all_c08_ui_show_exception_text_input_evidence_is_exact",
+        "test_ui_show_exception_text_state",
+        "test_reference_graph_and_actual_c08_ui_show_exception_text"
+      ],
+      "runtime_proof": "/root/C08UIShowExceptionTextProof"
+    },
+    "source_ui_show_exception_text_state_result.collapser_margin": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_exception_text_state",
+      "godot_symbol": "source_ui_show_exception_text_state_result.collapser_margin",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showException(String, Throwable)",
+      "java_expr": "            Collapser col = new Collapser(base -> base.pane(t -> t.margin(14f).add(Strings.neatError(exc)).color(Color.lightGray).left()), true);",
+      "rule": "Collapser pane margin, 14.",
+      "tests": [
+        "test_c08_ui_show_exception_text_registration",
+        "test_all_c08_ui_show_exception_text_input_evidence_is_exact",
+        "test_ui_show_exception_text_state",
+        "test_reference_graph_and_actual_c08_ui_show_exception_text"
+      ],
+      "runtime_proof": "/root/C08UIShowExceptionTextProof"
+    },
+    "source_ui_show_exception_text_state_result.collapser_text": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_exception_text_state",
+      "godot_symbol": "source_ui_show_exception_text_state_result.collapser_text",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showException(String, Throwable)",
+      "java_expr": "            Collapser col = new Collapser(base -> base.pane(t -> t.margin(14f).add(Strings.neatError(exc)).color(Color.lightGray).left()), true);",
+      "rule": "Neat error text placed in the collapser pane at construction.",
+      "tests": [
+        "test_c08_ui_show_exception_text_registration",
+        "test_all_c08_ui_show_exception_text_input_evidence_is_exact",
+        "test_ui_show_exception_text_state",
+        "test_reference_graph_and_actual_c08_ui_show_exception_text"
+      ],
+      "runtime_proof": "/root/C08UIShowExceptionTextProof"
+    },
+    "source_ui_show_exception_text_state_result.collapser_color": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_exception_text_state",
+      "godot_symbol": "source_ui_show_exception_text_state_result.collapser_color",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showException(String, Throwable)",
+      "java_expr": "            Collapser col = new Collapser(base -> base.pane(t -> t.margin(14f).add(Strings.neatError(exc)).color(Color.lightGray).left()), true);",
+      "rule": "Collapser text color name, lightGray.",
+      "tests": [
+        "test_c08_ui_show_exception_text_registration",
+        "test_all_c08_ui_show_exception_text_input_evidence_is_exact",
+        "test_ui_show_exception_text_state",
+        "test_reference_graph_and_actual_c08_ui_show_exception_text"
+      ],
+      "runtime_proof": "/root/C08UIShowExceptionTextProof"
+    },
+    "source_ui_show_exception_text_state_result.details_size": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_exception_text_state",
+      "godot_symbol": "source_ui_show_exception_text_state_result.details_size",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showException(String, Throwable)",
+      "java_expr": "            cont.button(\"@details\", Styles.togglet, col::toggle).size(180f, 50f).checked(b -> !col.isCollapsed()).fillX().right();",
+      "rule": "Details button size, 180 by 50 as floats.",
+      "tests": [
+        "test_c08_ui_show_exception_text_registration",
+        "test_all_c08_ui_show_exception_text_input_evidence_is_exact",
+        "test_ui_show_exception_text_state",
+        "test_reference_graph_and_actual_c08_ui_show_exception_text"
+      ],
+      "runtime_proof": "/root/C08UIShowExceptionTextProof"
+    },
+    "source_ui_show_exception_text_state_result.details_checked": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_exception_text_state",
+      "godot_symbol": "source_ui_show_exception_text_state_result.details_checked",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showException(String, Throwable)",
+      "java_expr": "            cont.button(\"@details\", Styles.togglet, col::toggle).size(180f, 50f).checked(b -> !col.isCollapsed()).fillX().right();",
+      "rule": "Details toggle checked state, the negation of collapsed.",
+      "tests": [
+        "test_c08_ui_show_exception_text_registration",
+        "test_all_c08_ui_show_exception_text_input_evidence_is_exact",
+        "test_ui_show_exception_text_state",
+        "test_reference_graph_and_actual_c08_ui_show_exception_text"
+      ],
+      "runtime_proof": "/root/C08UIShowExceptionTextProof"
+    },
+    "source_ui_show_exception_text_state_result.ok_size": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_exception_text_state",
+      "godot_symbol": "source_ui_show_exception_text_state_result.ok_size",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showException(String, Throwable)",
+      "java_expr": "            cont.button(\"@ok\", this::hide).size(110, 50).fillX().left();",
+      "rule": "Ok button size, 110 by 50.",
+      "tests": [
+        "test_c08_ui_show_exception_text_registration",
+        "test_all_c08_ui_show_exception_text_input_evidence_is_exact",
+        "test_ui_show_exception_text_state",
+        "test_reference_graph_and_actual_c08_ui_show_exception_text"
+      ],
+      "runtime_proof": "/root/C08UIShowExceptionTextProof"
+    },
+    "source_ui_show_exception_text_state_result.ok_has_pad": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_exception_text_state",
+      "godot_symbol": "source_ui_show_exception_text_state_result.ok_has_pad",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showException(String, Throwable)",
+      "java_expr": "            cont.button(\"@ok\", this::hide).size(110, 50).fillX().left();",
+      "rule": "Always false: this ok button has no pad call.",
+      "tests": [
+        "test_c08_ui_show_exception_text_registration",
+        "test_all_c08_ui_show_exception_text_input_evidence_is_exact",
+        "test_ui_show_exception_text_state",
+        "test_reference_graph_and_actual_c08_ui_show_exception_text"
+      ],
+      "runtime_proof": "/root/C08UIShowExceptionTextProof"
+    },
+    "source_ui_show_exception_text_state_result.shown": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_exception_text_state",
+      "godot_symbol": "source_ui_show_exception_text_state_result.shown",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showException(String, Throwable)",
+      "java_expr": "    public void showException(String text, Throwable exc){",
+      "rule": "True once show completes.",
+      "tests": [
+        "test_c08_ui_show_exception_text_registration",
+        "test_all_c08_ui_show_exception_text_input_evidence_is_exact",
+        "test_ui_show_exception_text_state",
+        "test_reference_graph_and_actual_c08_ui_show_exception_text"
+      ],
+      "runtime_proof": "/root/C08UIShowExceptionTextProof"
+    },
+    "source_ui_show_exception_text_state_result.hidden": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_exception_text_state",
+      "godot_symbol": "source_ui_show_exception_text_state_result.hidden",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showException(String, Throwable)",
+      "java_expr": "            cont.button(\"@ok\", this::hide).size(110, 50).fillX().left();",
+      "rule": "True only when the ok event hides synchronously.",
+      "tests": [
+        "test_c08_ui_show_exception_text_registration",
+        "test_all_c08_ui_show_exception_text_input_evidence_is_exact",
+        "test_ui_show_exception_text_state",
+        "test_reference_graph_and_actual_c08_ui_show_exception_text"
+      ],
+      "runtime_proof": "/root/C08UIShowExceptionTextProof"
+    },
+    "source_ui_show_exception_text_state_result.hide_posted": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_exception_text_state",
+      "godot_symbol": "source_ui_show_exception_text_state_result.hide_posted",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showException(String, Throwable)",
+      "java_expr": "            cont.button(\"@ok\", this::hide).size(110, 50).fillX().left();",
+      "rule": "True only when the back event posts the hide before the empty callback.",
+      "tests": [
+        "test_c08_ui_show_exception_text_registration",
+        "test_all_c08_ui_show_exception_text_input_evidence_is_exact",
+        "test_ui_show_exception_text_state",
+        "test_reference_graph_and_actual_c08_ui_show_exception_text"
+      ],
+      "runtime_proof": "/root/C08UIShowExceptionTextProof"
+    },
+    "source_ui_show_exception_text_state_result.bundle_lookups": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_exception_text_state",
+      "godot_symbol": "source_ui_show_exception_text_state_result.bundle_lookups",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showException(String, Throwable)",
+      "java_expr": "            cont.add((text.startsWith(\"@\") ? Core.bundle.get(text.substring(1)) : text) + (message == null ? \"\" : \"\\n[lightgray](\" + message + \")\")).colspan(2).wrap().growX().center().get().setAlignment(Align.center);",
+      "rule": "Bundle keys looked up in construction order.",
+      "tests": [
+        "test_c08_ui_show_exception_text_registration",
+        "test_all_c08_ui_show_exception_text_input_evidence_is_exact",
+        "test_ui_show_exception_text_state",
+        "test_reference_graph_and_actual_c08_ui_show_exception_text"
+      ],
+      "runtime_proof": "/root/C08UIShowExceptionTextProof"
+    },
+    "source_ui_show_exception_text_state_result.thrown_error": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_exception_text_state",
+      "godot_symbol": "source_ui_show_exception_text_state_result.thrown_error",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showException(String, Throwable)",
+      "java_expr": "    public void showException(String text, Throwable exc){",
+      "rule": "callee_throw or NullPointerException for the throwing leg, else null.",
+      "tests": [
+        "test_c08_ui_show_exception_text_registration",
+        "test_all_c08_ui_show_exception_text_input_evidence_is_exact",
+        "test_ui_show_exception_text_state",
+        "test_reference_graph_and_actual_c08_ui_show_exception_text"
+      ],
+      "runtime_proof": "/root/C08UIShowExceptionTextProof"
+    },
+    "source_ui_show_exception_text_state_result.thrown_stage": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_exception_text_state",
+      "godot_symbol": "source_ui_show_exception_text_state_result.thrown_stage",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showException(String, Throwable)",
+      "java_expr": "    public void showException(String text, Throwable exc){",
+      "rule": "Throwing stage name, else null.",
+      "tests": [
+        "test_c08_ui_show_exception_text_registration",
+        "test_all_c08_ui_show_exception_text_input_evidence_is_exact",
+        "test_ui_show_exception_text_state",
+        "test_reference_graph_and_actual_c08_ui_show_exception_text"
+      ],
+      "runtime_proof": "/root/C08UIShowExceptionTextProof"
     }
   },
   "version": 1

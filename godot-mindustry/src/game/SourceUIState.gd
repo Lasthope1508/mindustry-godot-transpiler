@@ -746,6 +746,132 @@ static func source_ui_show_startup_info_state(info: Variant, bundle_texts: Dicti
 	return result
 
 
+# UI.showException(String, Throwable)
+# (N2931, UI.java:504-528): presentation
+# descriptor. A null loading fragment is an
+# absolute no-op before text or the throwable
+# are read; otherwise it hides before the
+# dialog is created. The final cause message
+# is read first in the initializer, then the
+# fill-parent dialog builds the error title,
+# scarlet image and composed text rows. An
+# at-sign text resolves through bundle get
+# with the marked missing-key form and no raw
+# fallback, and a non-null message appends the
+# lightgray suffix. The collapser starts
+# collapsed with its pane built in the
+# constructor; details toggles it, ok hides
+# synchronously, back posts the hide, and
+# there is no enter handler. Between
+# showStartupInfo (476) and hasAnnouncement
+# (616) in Java order.
+static func source_ui_show_exception_text_state(loadfrag_present: bool, loadfrag_hide_throws: bool, text: Variant, exc_present: bool, exc_messages: Array, neat_error: String, bundle_texts: Dictionary, event: String, show_throws: bool) -> Dictionary:
+	var ops: Array = []
+	var bundle_lookups: Array = []
+	var dialog: Dictionary = {}
+	var result := {"ops": ops, "dialog": dialog, "message": null, "composed_text": null, "text_display": null, "error_title_display": null, "details_display": null, "ok_display": null, "fill_parent": false, "cont_margin": 0, "image_width": 0.0, "image_pad": 0, "image_colspan": 0, "image_height": 0.0, "image_color": null, "text_colspan": 0, "wrap": false, "grow_x": false, "label_align": 0, "collapser_collapsed": false, "collapser_margin": 0.0, "collapser_text": null, "collapser_color": null, "details_size": [], "details_checked": false, "ok_size": [], "ok_has_pad": false, "shown": false, "hidden": false, "hide_posted": false, "bundle_lookups": bundle_lookups, "thrown_error": null, "thrown_stage": null}
+	if not loadfrag_present:
+		return result
+	ops.append(["loadfrag_hide"])
+	if loadfrag_hide_throws:
+		result["thrown_error"] = "callee_throw"
+		result["thrown_stage"] = "loadfrag_hide"
+		return result
+	ops.append(["dialog_create", ""])
+	ops.append(["get_final_message"])
+	if not exc_present:
+		result["thrown_error"] = "NullPointerException"
+		result["thrown_stage"] = "get_final_message"
+		return result
+	var message: Variant = null
+	for entry in exc_messages:
+		if entry != null:
+			message = entry
+	result["message"] = message
+	ops.append(["set_fill_parent", true])
+	result["fill_parent"] = true
+	ops.append(["cont_margin", 15])
+	result["cont_margin"] = 15
+	bundle_lookups.append("error.title")
+	var error_title_display: String = bundle_texts.get("error.title", "@error.title")
+	result["error_title_display"] = error_title_display
+	ops.append(["cont_add_error_title", "@error.title", error_title_display, 2])
+	ops.append(["cont_row"])
+	result["image_width"] = 300.0
+	result["image_pad"] = 2
+	result["image_colspan"] = 2
+	result["image_height"] = 4.0
+	result["image_color"] = "scarlet"
+	ops.append(["cont_image", 300.0, 2, 2, 4.0, "scarlet"])
+	ops.append(["cont_row"])
+	if text == null:
+		result["thrown_error"] = "NullPointerException"
+		result["thrown_stage"] = "text_starts_with"
+		return result
+	var composed: String = text
+	if composed.begins_with("@"):
+		var key: String = composed.substr(1)
+		bundle_lookups.append(key)
+		composed = bundle_texts.get(key, "???" + key + "???")
+	if message != null:
+		composed += "\n[lightgray](" + message + ")"
+	result["composed_text"] = composed
+	var text_display: String = composed
+	if text_display.length() > 0 and (text_display.begins_with("@") or text_display.begins_with("$")):
+		var label_key: String = text_display.substr(1)
+		bundle_lookups.append(label_key)
+		text_display = bundle_texts.get(label_key, composed)
+	result["text_display"] = text_display
+	result["text_colspan"] = 2
+	result["wrap"] = true
+	result["grow_x"] = true
+	result["label_align"] = 1
+	ops.append(["cont_add_text", composed, text_display, 2, true, true, 1])
+	ops.append(["cont_row"])
+	result["collapser_collapsed"] = true
+	result["collapser_margin"] = 14.0
+	result["collapser_text"] = neat_error
+	result["collapser_color"] = "lightGray"
+	ops.append(["collapser_create", true])
+	ops.append(["collapser_pane", 14.0, neat_error, "lightGray", 8])
+	bundle_lookups.append("details")
+	var details_display: String = bundle_texts.get("details", "@details")
+	result["details_display"] = details_display
+	result["details_size"] = [180.0, 50.0]
+	result["details_checked"] = false
+	ops.append(["cont_button_details", "@details", details_display, "togglet", 180.0, 50.0, false, true, 16])
+	bundle_lookups.append("ok")
+	var ok_display: String = bundle_texts.get("ok", "@ok")
+	result["ok_display"] = ok_display
+	result["ok_size"] = [110, 50]
+	result["ok_has_pad"] = false
+	ops.append(["cont_button_ok", "@ok", ok_display, "hide", 110, 50, true, 8])
+	ops.append(["cont_row"])
+	ops.append(["cont_add_collapser", 2, 2])
+	ops.append(["close_on_back"])
+	dialog.merge({"title": "", "fill_parent": true, "cont_margin": 15, "error_title_display": error_title_display, "composed_text": composed, "text_display": text_display, "collapser_collapsed": true, "details_display": details_display, "ok_display": ok_display, "shown": false}, true)
+	ops.append(["show"])
+	if show_throws:
+		result["thrown_error"] = "callee_throw"
+		result["thrown_stage"] = "show"
+		return result
+	result["shown"] = true
+	dialog["shown"] = true
+	if event == "ok":
+		ops.append(["hide"])
+		result["hidden"] = true
+	elif event == "back":
+		ops.append(["post_hide"])
+		result["hide_posted"] = true
+		ops.append(["close_callback_empty"])
+	elif event == "details":
+		ops.append(["collapser_toggle"])
+		result["collapser_collapsed"] = false
+		result["details_checked"] = true
+		dialog["collapser_collapsed"] = false
+	return result
+
+
 # UI.hasAnnouncement() (N2628, UI.java:616-617):
 #     public boolean hasAnnouncement(){
 #         return lastAnnouncement != null && lastAnnouncement.parent != null;

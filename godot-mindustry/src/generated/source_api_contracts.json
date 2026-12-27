@@ -171964,6 +171964,103 @@
       ],
       "runtime_proof": "/root/C08UIShowStartupInfoProof",
       "rule": "Source-backed UI.showStartupInfo(String) state."
+    },
+    "SourceUIState.source_ui_show_exception_text_state": {
+      "status": "active",
+      "source_slice": "N2931",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "source_method": "UI.showException(String, Throwable)",
+      "params": [
+        {
+          "name": "loadfrag_present",
+          "type": "bool",
+          "schema": "source_ui_show_exception_text_state_input.loadfrag_present"
+        },
+        {
+          "name": "loadfrag_hide_throws",
+          "type": "bool",
+          "schema": "source_ui_show_exception_text_state_input.loadfrag_hide_throws"
+        },
+        {
+          "name": "text",
+          "type": "Variant",
+          "schema": "source_ui_show_exception_text_state_input.text"
+        },
+        {
+          "name": "exc_present",
+          "type": "bool",
+          "schema": "source_ui_show_exception_text_state_input.exc_present"
+        },
+        {
+          "name": "exc_messages",
+          "type": "Array",
+          "schema": "source_ui_show_exception_text_state_input.exc_messages"
+        },
+        {
+          "name": "neat_error",
+          "type": "String",
+          "schema": "source_ui_show_exception_text_state_input.neat_error"
+        },
+        {
+          "name": "bundle_texts",
+          "type": "Dictionary",
+          "schema": "source_ui_show_exception_text_state_input.bundle_texts"
+        },
+        {
+          "name": "event",
+          "type": "String",
+          "schema": "source_ui_show_exception_text_state_input.event"
+        },
+        {
+          "name": "show_throws",
+          "type": "bool",
+          "schema": "source_ui_show_exception_text_state_input.show_throws"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "dialog",
+        "message",
+        "composed_text",
+        "text_display",
+        "error_title_display",
+        "details_display",
+        "ok_display",
+        "fill_parent",
+        "cont_margin",
+        "image_width",
+        "image_pad",
+        "image_colspan",
+        "image_height",
+        "image_color",
+        "text_colspan",
+        "wrap",
+        "grow_x",
+        "label_align",
+        "collapser_collapsed",
+        "collapser_margin",
+        "collapser_text",
+        "collapser_color",
+        "details_size",
+        "details_checked",
+        "ok_size",
+        "ok_has_pad",
+        "shown",
+        "hidden",
+        "hide_posted",
+        "bundle_lookups",
+        "thrown_error",
+        "thrown_stage"
+      ],
+      "tests": [
+        "test_c08_ui_show_exception_text_registration",
+        "test_all_c08_ui_show_exception_text_input_evidence_is_exact",
+        "test_ui_show_exception_text_state",
+        "test_reference_graph_and_actual_c08_ui_show_exception_text"
+      ],
+      "runtime_proof": "/root/C08UIShowExceptionTextProof",
+      "rule": "Source-backed UI.showException(String, Throwable) state."
     }
   },
   "policy": {

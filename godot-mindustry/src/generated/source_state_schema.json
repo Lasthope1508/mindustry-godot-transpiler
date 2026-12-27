@@ -425709,6 +425709,444 @@
       },
       "runtime_proof": "/root/C08UIShowStartupInfoProof",
       "rule": "Source-backed UI.showStartupInfo(String) state."
+    },
+    "source_ui_show_exception_text_state_input": {
+      "status": "active",
+      "owner": "SourceUIState.source_ui_show_exception_text_state",
+      "source_slice": "N2931",
+      "keys": {
+        "loadfrag_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        if(loadfrag == null) return;",
+          "rule": "Whether the loading fragment exists; null is an absolute no-op before text or the throwable are read.",
+          "used_by": [
+            "SourceUIState.source_ui_show_exception_text_state"
+          ]
+        },
+        "loadfrag_hide_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        loadfrag.hide();",
+          "rule": "Whether hiding the loading fragment throws before the dialog is created.",
+          "used_by": [
+            "SourceUIState.source_ui_show_exception_text_state"
+          ]
+        },
+        "text": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "            cont.add((text.startsWith(\"@\") ? Core.bundle.get(text.substring(1)) : text) + (message == null ? \"\" : \"\\n[lightgray](\" + message + \")\")).colspan(2).wrap().growX().center().get().setAlignment(Align.center);",
+          "rule": "Text String or null; null throws at startsWith mid-initializer, an at-sign prefix resolves through bundle get with the marked missing-key form.",
+          "used_by": [
+            "SourceUIState.source_ui_show_exception_text_state"
+          ]
+        },
+        "exc_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "            String message = Strings.getFinalMessage(exc);",
+          "rule": "Whether the throwable exists; null throws in getFinalMessage after the fragment hid and the dialog was created.",
+          "used_by": [
+            "SourceUIState.source_ui_show_exception_text_state"
+          ]
+        },
+        "exc_messages": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "            String message = Strings.getFinalMessage(exc);",
+          "rule": "Cause-chain messages in order, nulls allowed; the final message is the last non-null entry.",
+          "used_by": [
+            "SourceUIState.source_ui_show_exception_text_state"
+          ]
+        },
+        "neat_error": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "            Collapser col = new Collapser(base -> base.pane(t -> t.margin(14f).add(Strings.neatError(exc)).color(Color.lightGray).left()), true);",
+          "rule": "Neat error callee result computed when the collapser pane is built in the constructor.",
+          "used_by": [
+            "SourceUIState.source_ui_show_exception_text_state"
+          ]
+        },
+        "bundle_texts": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "            cont.add((text.startsWith(\"@\") ? Core.bundle.get(text.substring(1)) : text) + (message == null ? \"\" : \"\\n[lightgray](\" + message + \")\")).colspan(2).wrap().growX().center().get().setAlignment(Align.center);",
+          "rule": "Bundle texts by key for the error title, explicit text lookup and button labels.",
+          "used_by": [
+            "SourceUIState.source_ui_show_exception_text_state"
+          ]
+        },
+        "event": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "            cont.button(\"@ok\", this::hide).size(110, 50).fillX().left();",
+          "rule": "Descriptor event after show: none, ok hides synchronously, back posts the hide, details toggles the collapser, enter does nothing.",
+          "used_by": [
+            "SourceUIState.source_ui_show_exception_text_state"
+          ]
+        },
+        "show_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "    public void showException(String text, Throwable exc){",
+          "rule": "Whether the final show callee throws after the whole initializer ran; the dialog stays unshown.",
+          "used_by": [
+            "SourceUIState.source_ui_show_exception_text_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UIShowExceptionTextProof",
+      "rule": "Source-backed UI.showException(String, Throwable) state."
+    },
+    "source_ui_show_exception_text_state_result": {
+      "status": "active",
+      "owner": "SourceUIState.source_ui_show_exception_text_state",
+      "source_slice": "N2931",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        if(loadfrag == null) return;",
+          "rule": "Ordered descriptor ops from fragment hide through dialog build and show, then the event leg.",
+          "used_by": [
+            "SourceUIState.source_ui_show_exception_text_state"
+          ]
+        },
+        "dialog": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "    public void showException(String text, Throwable exc){",
+          "rule": "Dialog descriptor, empty when the guard returns or construction stops early.",
+          "used_by": [
+            "SourceUIState.source_ui_show_exception_text_state"
+          ]
+        },
+        "message": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "            String message = Strings.getFinalMessage(exc);",
+          "rule": "Final cause message, the last non-null chain entry, or null.",
+          "used_by": [
+            "SourceUIState.source_ui_show_exception_text_state"
+          ]
+        },
+        "composed_text": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "            cont.add((text.startsWith(\"@\") ? Core.bundle.get(text.substring(1)) : text) + (message == null ? \"\" : \"\\n[lightgray](\" + message + \")\")).colspan(2).wrap().growX().center().get().setAlignment(Align.center);",
+          "rule": "Composed text after explicit bundle resolution and the lightgray message suffix.",
+          "used_by": [
+            "SourceUIState.source_ui_show_exception_text_state"
+          ]
+        },
+        "text_display": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "            cont.add((text.startsWith(\"@\") ? Core.bundle.get(text.substring(1)) : text) + (message == null ? \"\" : \"\\n[lightgray](\" + message + \")\")).colspan(2).wrap().growX().center().get().setAlignment(Align.center);",
+          "rule": "Label display of the composed text, resolving a leading at-sign or dollar with raw fallback.",
+          "used_by": [
+            "SourceUIState.source_ui_show_exception_text_state"
+          ]
+        },
+        "error_title_display": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "            cont.add(\"@error.title\").colspan(2);",
+          "rule": "Error title label display resolved from the bundle with raw fallback.",
+          "used_by": [
+            "SourceUIState.source_ui_show_exception_text_state"
+          ]
+        },
+        "details_display": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "            cont.button(\"@details\", Styles.togglet, col::toggle).size(180f, 50f).checked(b -> !col.isCollapsed()).fillX().right();",
+          "rule": "Details button label display resolved from the bundle with raw fallback.",
+          "used_by": [
+            "SourceUIState.source_ui_show_exception_text_state"
+          ]
+        },
+        "ok_display": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "            cont.button(\"@ok\", this::hide).size(110, 50).fillX().left();",
+          "rule": "Ok button label display resolved from the bundle with raw fallback.",
+          "used_by": [
+            "SourceUIState.source_ui_show_exception_text_state"
+          ]
+        },
+        "fill_parent": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "    public void showException(String text, Throwable exc){",
+          "rule": "True once the initializer sets fill-parent.",
+          "used_by": [
+            "SourceUIState.source_ui_show_exception_text_state"
+          ]
+        },
+        "cont_margin": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "    public void showException(String text, Throwable exc){",
+          "rule": "Content margin, 15 once built.",
+          "used_by": [
+            "SourceUIState.source_ui_show_exception_text_state"
+          ]
+        },
+        "image_width": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "    public void showException(String text, Throwable exc){",
+          "rule": "Scarlet image width, 300.",
+          "used_by": [
+            "SourceUIState.source_ui_show_exception_text_state"
+          ]
+        },
+        "image_pad": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "    public void showException(String text, Throwable exc){",
+          "rule": "Scarlet image pad, 2.",
+          "used_by": [
+            "SourceUIState.source_ui_show_exception_text_state"
+          ]
+        },
+        "image_colspan": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "    public void showException(String text, Throwable exc){",
+          "rule": "Scarlet image colspan, 2.",
+          "used_by": [
+            "SourceUIState.source_ui_show_exception_text_state"
+          ]
+        },
+        "image_height": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "    public void showException(String text, Throwable exc){",
+          "rule": "Scarlet image height, 4.",
+          "used_by": [
+            "SourceUIState.source_ui_show_exception_text_state"
+          ]
+        },
+        "image_color": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "    public void showException(String text, Throwable exc){",
+          "rule": "Scarlet image color name.",
+          "used_by": [
+            "SourceUIState.source_ui_show_exception_text_state"
+          ]
+        },
+        "text_colspan": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "            cont.add((text.startsWith(\"@\") ? Core.bundle.get(text.substring(1)) : text) + (message == null ? \"\" : \"\\n[lightgray](\" + message + \")\")).colspan(2).wrap().growX().center().get().setAlignment(Align.center);",
+          "rule": "Composed text colspan, 2.",
+          "used_by": [
+            "SourceUIState.source_ui_show_exception_text_state"
+          ]
+        },
+        "wrap": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "            cont.add((text.startsWith(\"@\") ? Core.bundle.get(text.substring(1)) : text) + (message == null ? \"\" : \"\\n[lightgray](\" + message + \")\")).colspan(2).wrap().growX().center().get().setAlignment(Align.center);",
+          "rule": "Composed text wraps, true.",
+          "used_by": [
+            "SourceUIState.source_ui_show_exception_text_state"
+          ]
+        },
+        "grow_x": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "            cont.add((text.startsWith(\"@\") ? Core.bundle.get(text.substring(1)) : text) + (message == null ? \"\" : \"\\n[lightgray](\" + message + \")\")).colspan(2).wrap().growX().center().get().setAlignment(Align.center);",
+          "rule": "Composed text grows horizontally, true.",
+          "used_by": [
+            "SourceUIState.source_ui_show_exception_text_state"
+          ]
+        },
+        "label_align": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "            cont.add((text.startsWith(\"@\") ? Core.bundle.get(text.substring(1)) : text) + (message == null ? \"\" : \"\\n[lightgray](\" + message + \")\")).colspan(2).wrap().growX().center().get().setAlignment(Align.center);",
+          "rule": "Composed text alignment, Align.center = 1.",
+          "used_by": [
+            "SourceUIState.source_ui_show_exception_text_state"
+          ]
+        },
+        "collapser_collapsed": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "            Collapser col = new Collapser(base -> base.pane(t -> t.margin(14f).add(Strings.neatError(exc)).color(Color.lightGray).left()), true);",
+          "rule": "Collapser collapsed state, true at build, false after a details toggle.",
+          "used_by": [
+            "SourceUIState.source_ui_show_exception_text_state"
+          ]
+        },
+        "collapser_margin": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "            Collapser col = new Collapser(base -> base.pane(t -> t.margin(14f).add(Strings.neatError(exc)).color(Color.lightGray).left()), true);",
+          "rule": "Collapser pane margin, 14.",
+          "used_by": [
+            "SourceUIState.source_ui_show_exception_text_state"
+          ]
+        },
+        "collapser_text": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "            Collapser col = new Collapser(base -> base.pane(t -> t.margin(14f).add(Strings.neatError(exc)).color(Color.lightGray).left()), true);",
+          "rule": "Neat error text placed in the collapser pane at construction.",
+          "used_by": [
+            "SourceUIState.source_ui_show_exception_text_state"
+          ]
+        },
+        "collapser_color": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "            Collapser col = new Collapser(base -> base.pane(t -> t.margin(14f).add(Strings.neatError(exc)).color(Color.lightGray).left()), true);",
+          "rule": "Collapser text color name, lightGray.",
+          "used_by": [
+            "SourceUIState.source_ui_show_exception_text_state"
+          ]
+        },
+        "details_size": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "            cont.button(\"@details\", Styles.togglet, col::toggle).size(180f, 50f).checked(b -> !col.isCollapsed()).fillX().right();",
+          "rule": "Details button size, 180 by 50 as floats.",
+          "used_by": [
+            "SourceUIState.source_ui_show_exception_text_state"
+          ]
+        },
+        "details_checked": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "            cont.button(\"@details\", Styles.togglet, col::toggle).size(180f, 50f).checked(b -> !col.isCollapsed()).fillX().right();",
+          "rule": "Details toggle checked state, the negation of collapsed.",
+          "used_by": [
+            "SourceUIState.source_ui_show_exception_text_state"
+          ]
+        },
+        "ok_size": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "            cont.button(\"@ok\", this::hide).size(110, 50).fillX().left();",
+          "rule": "Ok button size, 110 by 50.",
+          "used_by": [
+            "SourceUIState.source_ui_show_exception_text_state"
+          ]
+        },
+        "ok_has_pad": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "            cont.button(\"@ok\", this::hide).size(110, 50).fillX().left();",
+          "rule": "Always false: this ok button has no pad call.",
+          "used_by": [
+            "SourceUIState.source_ui_show_exception_text_state"
+          ]
+        },
+        "shown": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "    public void showException(String text, Throwable exc){",
+          "rule": "True once show completes.",
+          "used_by": [
+            "SourceUIState.source_ui_show_exception_text_state"
+          ]
+        },
+        "hidden": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "            cont.button(\"@ok\", this::hide).size(110, 50).fillX().left();",
+          "rule": "True only when the ok event hides synchronously.",
+          "used_by": [
+            "SourceUIState.source_ui_show_exception_text_state"
+          ]
+        },
+        "hide_posted": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "            cont.button(\"@ok\", this::hide).size(110, 50).fillX().left();",
+          "rule": "True only when the back event posts the hide before the empty callback.",
+          "used_by": [
+            "SourceUIState.source_ui_show_exception_text_state"
+          ]
+        },
+        "bundle_lookups": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "            cont.add((text.startsWith(\"@\") ? Core.bundle.get(text.substring(1)) : text) + (message == null ? \"\" : \"\\n[lightgray](\" + message + \")\")).colspan(2).wrap().growX().center().get().setAlignment(Align.center);",
+          "rule": "Bundle keys looked up in construction order.",
+          "used_by": [
+            "SourceUIState.source_ui_show_exception_text_state"
+          ]
+        },
+        "thrown_error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "    public void showException(String text, Throwable exc){",
+          "rule": "callee_throw or NullPointerException for the throwing leg, else null.",
+          "used_by": [
+            "SourceUIState.source_ui_show_exception_text_state"
+          ]
+        },
+        "thrown_stage": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "    public void showException(String text, Throwable exc){",
+          "rule": "Throwing stage name, else null.",
+          "used_by": [
+            "SourceUIState.source_ui_show_exception_text_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UIShowExceptionTextProof",
+      "rule": "Source-backed UI.showException(String, Throwable) state."
     }
   },
   "version": 1
