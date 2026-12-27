@@ -391385,6 +391385,422 @@
         "test_reference_graph_and_actual_c08_planet_generator_generate_tiles"
       ],
       "runtime_proof": "/root/C08PlanetGeneratorGenerateTilesProof"
+    },
+    "source_mirror_filter_draw_state_input.image_null": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_mirror_filter_draw_state",
+      "godot_symbol": "source_mirror_filter_draw_state_input.image_null",
+      "java_source": "core/src/mindustry/maps/filters/MirrorFilter.java",
+      "java_method": "MirrorFilter.draw(Image)",
+      "java_expr": "        float imageGetWidth = image.getWidth()/2f;",
+      "rule": "True for a null image; the empty super draw passes and getWidth throws.",
+      "tests": [
+        "test_c08_mirror_filter_draw_registration",
+        "test_all_c08_mirror_filter_draw_input_evidence_is_exact",
+        "test_mirror_filter_draw_state",
+        "test_reference_graph_and_actual_c08_mirror_filter_draw"
+      ],
+      "runtime_proof": "/root/C08MirrorFilterDrawProof"
+    },
+    "source_mirror_filter_draw_state_input.image_width": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_mirror_filter_draw_state",
+      "godot_symbol": "source_mirror_filter_draw_state_input.image_width",
+      "java_source": "core/src/mindustry/maps/filters/MirrorFilter.java",
+      "java_method": "MirrorFilter.draw(Image)",
+      "java_expr": "        float imageGetWidth = image.getWidth()/2f;",
+      "rule": "Image width halved into imageGetWidth.",
+      "tests": [
+        "test_c08_mirror_filter_draw_registration",
+        "test_all_c08_mirror_filter_draw_input_evidence_is_exact",
+        "test_mirror_filter_draw_state",
+        "test_reference_graph_and_actual_c08_mirror_filter_draw"
+      ],
+      "runtime_proof": "/root/C08MirrorFilterDrawProof"
+    },
+    "source_mirror_filter_draw_state_input.image_height": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_mirror_filter_draw_state",
+      "godot_symbol": "source_mirror_filter_draw_state_input.image_height",
+      "java_source": "core/src/mindustry/maps/filters/MirrorFilter.java",
+      "java_method": "MirrorFilter.draw(Image)",
+      "java_expr": "        float imageGetHeight = image.getHeight()/2f;",
+      "rule": "Image height halved into imageGetHeight.",
+      "tests": [
+        "test_c08_mirror_filter_draw_registration",
+        "test_all_c08_mirror_filter_draw_input_evidence_is_exact",
+        "test_mirror_filter_draw_state",
+        "test_reference_graph_and_actual_c08_mirror_filter_draw"
+      ],
+      "runtime_proof": "/root/C08MirrorFilterDrawProof"
+    },
+    "source_mirror_filter_draw_state_input.drawable_null": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_mirror_filter_draw_state",
+      "godot_symbol": "source_mirror_filter_draw_state_input.drawable_null",
+      "java_source": "core/src/mindustry/maps/filters/MirrorFilter.java",
+      "java_method": "MirrorFilter.draw(Image)",
+      "java_expr": "        Vec2 vsize = Scaling.fit.apply(image.getDrawable().getMinWidth(), image.getDrawable().getMinHeight(), imageGetWidth, imageGetHeight);",
+      "rule": "True for a null drawable; getMinWidth throws after size is computed.",
+      "tests": [
+        "test_c08_mirror_filter_draw_registration",
+        "test_all_c08_mirror_filter_draw_input_evidence_is_exact",
+        "test_mirror_filter_draw_state",
+        "test_reference_graph_and_actual_c08_mirror_filter_draw"
+      ],
+      "runtime_proof": "/root/C08MirrorFilterDrawProof"
+    },
+    "source_mirror_filter_draw_state_input.drawable_min_width": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_mirror_filter_draw_state",
+      "godot_symbol": "source_mirror_filter_draw_state_input.drawable_min_width",
+      "java_source": "core/src/mindustry/maps/filters/MirrorFilter.java",
+      "java_method": "MirrorFilter.draw(Image)",
+      "java_expr": "        Vec2 vsize = Scaling.fit.apply(image.getDrawable().getMinWidth(), image.getDrawable().getMinHeight(), imageGetWidth, imageGetHeight);",
+      "rule": "Drawable min width, Scaling.fit source width.",
+      "tests": [
+        "test_c08_mirror_filter_draw_registration",
+        "test_all_c08_mirror_filter_draw_input_evidence_is_exact",
+        "test_mirror_filter_draw_state",
+        "test_reference_graph_and_actual_c08_mirror_filter_draw"
+      ],
+      "runtime_proof": "/root/C08MirrorFilterDrawProof"
+    },
+    "source_mirror_filter_draw_state_input.drawable_min_height": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_mirror_filter_draw_state",
+      "godot_symbol": "source_mirror_filter_draw_state_input.drawable_min_height",
+      "java_source": "core/src/mindustry/maps/filters/MirrorFilter.java",
+      "java_method": "MirrorFilter.draw(Image)",
+      "java_expr": "        Vec2 vsize = Scaling.fit.apply(image.getDrawable().getMinWidth(), image.getDrawable().getMinHeight(), imageGetWidth, imageGetHeight);",
+      "rule": "Drawable min height, Scaling.fit source height.",
+      "tests": [
+        "test_c08_mirror_filter_draw_registration",
+        "test_all_c08_mirror_filter_draw_input_evidence_is_exact",
+        "test_mirror_filter_draw_state",
+        "test_reference_graph_and_actual_c08_mirror_filter_draw"
+      ],
+      "runtime_proof": "/root/C08MirrorFilterDrawProof"
+    },
+    "source_mirror_filter_draw_state_input.angle": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_mirror_filter_draw_state",
+      "godot_symbol": "source_mirror_filter_draw_state_input.angle",
+      "java_source": "core/src/mindustry/maps/filters/MirrorFilter.java",
+      "java_method": "MirrorFilter.draw(Image)",
+      "java_expr": "        Tmp.v1.trns(angle - 90, size);",
+      "rule": "Mirror angle field; trns uses angle - 90 degrees.",
+      "tests": [
+        "test_c08_mirror_filter_draw_registration",
+        "test_all_c08_mirror_filter_draw_input_evidence_is_exact",
+        "test_mirror_filter_draw_state",
+        "test_reference_graph_and_actual_c08_mirror_filter_draw"
+      ],
+      "runtime_proof": "/root/C08MirrorFilterDrawProof"
+    },
+    "source_mirror_filter_draw_state_input.image_x": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_mirror_filter_draw_state",
+      "godot_symbol": "source_mirror_filter_draw_state_input.image_x",
+      "java_source": "core/src/mindustry/maps/filters/MirrorFilter.java",
+      "java_method": "MirrorFilter.draw(Image)",
+      "java_expr": "        Tmp.v1.add(imageGetWidth + image.x, imageGetHeight + image.y);",
+      "rule": "Image x read after the clip for the center offset.",
+      "tests": [
+        "test_c08_mirror_filter_draw_registration",
+        "test_all_c08_mirror_filter_draw_input_evidence_is_exact",
+        "test_mirror_filter_draw_state",
+        "test_reference_graph_and_actual_c08_mirror_filter_draw"
+      ],
+      "runtime_proof": "/root/C08MirrorFilterDrawProof"
+    },
+    "source_mirror_filter_draw_state_input.image_y": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_mirror_filter_draw_state",
+      "godot_symbol": "source_mirror_filter_draw_state_input.image_y",
+      "java_source": "core/src/mindustry/maps/filters/MirrorFilter.java",
+      "java_method": "MirrorFilter.draw(Image)",
+      "java_expr": "        Tmp.v1.add(imageGetWidth + image.x, imageGetHeight + image.y);",
+      "rule": "Image y read after the clip for the center offset.",
+      "tests": [
+        "test_c08_mirror_filter_draw_registration",
+        "test_all_c08_mirror_filter_draw_input_evidence_is_exact",
+        "test_mirror_filter_draw_state",
+        "test_reference_graph_and_actual_c08_mirror_filter_draw"
+      ],
+      "runtime_proof": "/root/C08MirrorFilterDrawProof"
+    },
+    "source_mirror_filter_draw_state_input.scl_thickness": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_mirror_filter_draw_state",
+      "godot_symbol": "source_mirror_filter_draw_state_input.scl_thickness",
+      "java_source": "core/src/mindustry/maps/filters/MirrorFilter.java",
+      "java_method": "MirrorFilter.draw(Image)",
+      "java_expr": "        Lines.stroke(Scl.scl(3f), Pal.accent);",
+      "rule": "Scl.scl(3f) callee result passed as stroke thickness with Pal.accent.",
+      "tests": [
+        "test_c08_mirror_filter_draw_registration",
+        "test_all_c08_mirror_filter_draw_input_evidence_is_exact",
+        "test_mirror_filter_draw_state",
+        "test_reference_graph_and_actual_c08_mirror_filter_draw"
+      ],
+      "runtime_proof": "/root/C08MirrorFilterDrawProof"
+    },
+    "source_mirror_filter_draw_state_input.tmp_v1_before_x": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_mirror_filter_draw_state",
+      "godot_symbol": "source_mirror_filter_draw_state_input.tmp_v1_before_x",
+      "java_source": "core/src/mindustry/maps/filters/MirrorFilter.java",
+      "java_method": "MirrorFilter.draw(Image)",
+      "java_expr": "        Tmp.v1.trns(angle - 90, size);",
+      "rule": "Shared Tmp.v1 x before the call, kept on early throws.",
+      "tests": [
+        "test_c08_mirror_filter_draw_registration",
+        "test_all_c08_mirror_filter_draw_input_evidence_is_exact",
+        "test_mirror_filter_draw_state",
+        "test_reference_graph_and_actual_c08_mirror_filter_draw"
+      ],
+      "runtime_proof": "/root/C08MirrorFilterDrawProof"
+    },
+    "source_mirror_filter_draw_state_input.tmp_v1_before_y": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_mirror_filter_draw_state",
+      "godot_symbol": "source_mirror_filter_draw_state_input.tmp_v1_before_y",
+      "java_source": "core/src/mindustry/maps/filters/MirrorFilter.java",
+      "java_method": "MirrorFilter.draw(Image)",
+      "java_expr": "        Tmp.v1.trns(angle - 90, size);",
+      "rule": "Shared Tmp.v1 y before the call, kept on early throws.",
+      "tests": [
+        "test_c08_mirror_filter_draw_registration",
+        "test_all_c08_mirror_filter_draw_input_evidence_is_exact",
+        "test_mirror_filter_draw_state",
+        "test_reference_graph_and_actual_c08_mirror_filter_draw"
+      ],
+      "runtime_proof": "/root/C08MirrorFilterDrawProof"
+    },
+    "source_mirror_filter_draw_state_input.tmp_v2_before_x": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_mirror_filter_draw_state",
+      "godot_symbol": "source_mirror_filter_draw_state_input.tmp_v2_before_x",
+      "java_source": "core/src/mindustry/maps/filters/MirrorFilter.java",
+      "java_method": "MirrorFilter.draw(Image)",
+      "java_expr": "        Tmp.v2.set(Tmp.v1).scl(-1f); //opposite of v1",
+      "rule": "Shared Tmp.v2 x before the call, kept on early throws.",
+      "tests": [
+        "test_c08_mirror_filter_draw_registration",
+        "test_all_c08_mirror_filter_draw_input_evidence_is_exact",
+        "test_mirror_filter_draw_state",
+        "test_reference_graph_and_actual_c08_mirror_filter_draw"
+      ],
+      "runtime_proof": "/root/C08MirrorFilterDrawProof"
+    },
+    "source_mirror_filter_draw_state_input.tmp_v2_before_y": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_mirror_filter_draw_state",
+      "godot_symbol": "source_mirror_filter_draw_state_input.tmp_v2_before_y",
+      "java_source": "core/src/mindustry/maps/filters/MirrorFilter.java",
+      "java_method": "MirrorFilter.draw(Image)",
+      "java_expr": "        Tmp.v2.set(Tmp.v1).scl(-1f); //opposite of v1",
+      "rule": "Shared Tmp.v2 y before the call, kept on early throws.",
+      "tests": [
+        "test_c08_mirror_filter_draw_registration",
+        "test_all_c08_mirror_filter_draw_input_evidence_is_exact",
+        "test_mirror_filter_draw_state",
+        "test_reference_graph_and_actual_c08_mirror_filter_draw"
+      ],
+      "runtime_proof": "/root/C08MirrorFilterDrawProof"
+    },
+    "source_mirror_filter_draw_state_input.stroke_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_mirror_filter_draw_state",
+      "godot_symbol": "source_mirror_filter_draw_state_input.stroke_throws",
+      "java_source": "core/src/mindustry/maps/filters/MirrorFilter.java",
+      "java_method": "MirrorFilter.draw(Image)",
+      "java_expr": "        Lines.stroke(Scl.scl(3f), Pal.accent);",
+      "rule": "True when Lines.stroke throws; line and reset are skipped.",
+      "tests": [
+        "test_c08_mirror_filter_draw_registration",
+        "test_all_c08_mirror_filter_draw_input_evidence_is_exact",
+        "test_mirror_filter_draw_state",
+        "test_reference_graph_and_actual_c08_mirror_filter_draw"
+      ],
+      "runtime_proof": "/root/C08MirrorFilterDrawProof"
+    },
+    "source_mirror_filter_draw_state_input.line_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_mirror_filter_draw_state",
+      "godot_symbol": "source_mirror_filter_draw_state_input.line_throws",
+      "java_source": "core/src/mindustry/maps/filters/MirrorFilter.java",
+      "java_method": "MirrorFilter.draw(Image)",
+      "java_expr": "        Lines.line(Tmp.v1.x, Tmp.v1.y, Tmp.v2.x, Tmp.v2.y);",
+      "rule": "True when Lines.line throws; the reset is skipped.",
+      "tests": [
+        "test_c08_mirror_filter_draw_registration",
+        "test_all_c08_mirror_filter_draw_input_evidence_is_exact",
+        "test_mirror_filter_draw_state",
+        "test_reference_graph_and_actual_c08_mirror_filter_draw"
+      ],
+      "runtime_proof": "/root/C08MirrorFilterDrawProof"
+    },
+    "source_mirror_filter_draw_state_result.image_get_width": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_mirror_filter_draw_state",
+      "godot_symbol": "source_mirror_filter_draw_state_result.image_get_width",
+      "java_source": "core/src/mindustry/maps/filters/MirrorFilter.java",
+      "java_method": "MirrorFilter.draw(Image)",
+      "java_expr": "        float imageGetWidth = image.getWidth()/2f;",
+      "rule": "Half image width float32, null when image is null.",
+      "tests": [
+        "test_c08_mirror_filter_draw_registration",
+        "test_all_c08_mirror_filter_draw_input_evidence_is_exact",
+        "test_mirror_filter_draw_state",
+        "test_reference_graph_and_actual_c08_mirror_filter_draw"
+      ],
+      "runtime_proof": "/root/C08MirrorFilterDrawProof"
+    },
+    "source_mirror_filter_draw_state_result.image_get_height": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_mirror_filter_draw_state",
+      "godot_symbol": "source_mirror_filter_draw_state_result.image_get_height",
+      "java_source": "core/src/mindustry/maps/filters/MirrorFilter.java",
+      "java_method": "MirrorFilter.draw(Image)",
+      "java_expr": "        float imageGetHeight = image.getHeight()/2f;",
+      "rule": "Half image height float32, null when image is null.",
+      "tests": [
+        "test_c08_mirror_filter_draw_registration",
+        "test_all_c08_mirror_filter_draw_input_evidence_is_exact",
+        "test_mirror_filter_draw_state",
+        "test_reference_graph_and_actual_c08_mirror_filter_draw"
+      ],
+      "runtime_proof": "/root/C08MirrorFilterDrawProof"
+    },
+    "source_mirror_filter_draw_state_result.size": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_mirror_filter_draw_state",
+      "godot_symbol": "source_mirror_filter_draw_state_result.size",
+      "java_source": "core/src/mindustry/maps/filters/MirrorFilter.java",
+      "java_method": "MirrorFilter.draw(Image)",
+      "java_expr": "        float size = Math.max(imageGetWidth, imageGetHeight);",
+      "rule": "Math.max of the half sizes, NaN propagating, null when image is null.",
+      "tests": [
+        "test_c08_mirror_filter_draw_registration",
+        "test_all_c08_mirror_filter_draw_input_evidence_is_exact",
+        "test_mirror_filter_draw_state",
+        "test_reference_graph_and_actual_c08_mirror_filter_draw"
+      ],
+      "runtime_proof": "/root/C08MirrorFilterDrawProof"
+    },
+    "source_mirror_filter_draw_state_result.vsize": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_mirror_filter_draw_state",
+      "godot_symbol": "source_mirror_filter_draw_state_result.vsize",
+      "java_source": "core/src/mindustry/maps/filters/MirrorFilter.java",
+      "java_method": "MirrorFilter.draw(Image)",
+      "java_expr": "        Vec2 vsize = Scaling.fit.apply(image.getDrawable().getMinWidth(), image.getDrawable().getMinHeight(), imageGetWidth, imageGetHeight);",
+      "rule": "Scaling.fit shared-temp result snapshot, null before the apply.",
+      "tests": [
+        "test_c08_mirror_filter_draw_registration",
+        "test_all_c08_mirror_filter_draw_input_evidence_is_exact",
+        "test_mirror_filter_draw_state",
+        "test_reference_graph_and_actual_c08_mirror_filter_draw"
+      ],
+      "runtime_proof": "/root/C08MirrorFilterDrawProof"
+    },
+    "source_mirror_filter_draw_state_result.tmp_v1": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_mirror_filter_draw_state",
+      "godot_symbol": "source_mirror_filter_draw_state_result.tmp_v1",
+      "java_source": "core/src/mindustry/maps/filters/MirrorFilter.java",
+      "java_method": "MirrorFilter.draw(Image)",
+      "java_expr": "        Tmp.v1.add(imageGetWidth + image.x, imageGetHeight + image.y);",
+      "rule": "Final shared Tmp.v1 after trns, clip and center add, or the before value.",
+      "tests": [
+        "test_c08_mirror_filter_draw_registration",
+        "test_all_c08_mirror_filter_draw_input_evidence_is_exact",
+        "test_mirror_filter_draw_state",
+        "test_reference_graph_and_actual_c08_mirror_filter_draw"
+      ],
+      "runtime_proof": "/root/C08MirrorFilterDrawProof"
+    },
+    "source_mirror_filter_draw_state_result.tmp_v2": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_mirror_filter_draw_state",
+      "godot_symbol": "source_mirror_filter_draw_state_result.tmp_v2",
+      "java_source": "core/src/mindustry/maps/filters/MirrorFilter.java",
+      "java_method": "MirrorFilter.draw(Image)",
+      "java_expr": "        Tmp.v2.add(imageGetWidth + image.x, imageGetHeight + image.y);",
+      "rule": "Final shared Tmp.v2, negation of clipped v1 plus center, or the before value.",
+      "tests": [
+        "test_c08_mirror_filter_draw_registration",
+        "test_all_c08_mirror_filter_draw_input_evidence_is_exact",
+        "test_mirror_filter_draw_state",
+        "test_reference_graph_and_actual_c08_mirror_filter_draw"
+      ],
+      "runtime_proof": "/root/C08MirrorFilterDrawProof"
+    },
+    "source_mirror_filter_draw_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_mirror_filter_draw_state",
+      "godot_symbol": "source_mirror_filter_draw_state_result.ops",
+      "java_source": "core/src/mindustry/maps/filters/MirrorFilter.java",
+      "java_method": "MirrorFilter.draw(Image)",
+      "java_expr": "        Lines.line(Tmp.v1.x, Tmp.v1.y, Tmp.v2.x, Tmp.v2.y);",
+      "rule": "Ordered super draw, scaling fit, trns, clip, stroke, line and reset ops.",
+      "tests": [
+        "test_c08_mirror_filter_draw_registration",
+        "test_all_c08_mirror_filter_draw_input_evidence_is_exact",
+        "test_mirror_filter_draw_state",
+        "test_reference_graph_and_actual_c08_mirror_filter_draw"
+      ],
+      "runtime_proof": "/root/C08MirrorFilterDrawProof"
+    },
+    "source_mirror_filter_draw_state_result.reset_called": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_mirror_filter_draw_state",
+      "godot_symbol": "source_mirror_filter_draw_state_result.reset_called",
+      "java_source": "core/src/mindustry/maps/filters/MirrorFilter.java",
+      "java_method": "MirrorFilter.draw(Image)",
+      "java_expr": "        Draw.reset();",
+      "rule": "True only when Draw.reset was reached.",
+      "tests": [
+        "test_c08_mirror_filter_draw_registration",
+        "test_all_c08_mirror_filter_draw_input_evidence_is_exact",
+        "test_mirror_filter_draw_state",
+        "test_reference_graph_and_actual_c08_mirror_filter_draw"
+      ],
+      "runtime_proof": "/root/C08MirrorFilterDrawProof"
+    },
+    "source_mirror_filter_draw_state_result.thrown_error": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_mirror_filter_draw_state",
+      "godot_symbol": "source_mirror_filter_draw_state_result.thrown_error",
+      "java_source": "core/src/mindustry/maps/filters/MirrorFilter.java",
+      "java_method": "MirrorFilter.draw(Image)",
+      "java_expr": "        Lines.line(Tmp.v1.x, Tmp.v1.y, Tmp.v2.x, Tmp.v2.y);",
+      "rule": "NullPointerException, StrokeThrow or LineThrow token, else null.",
+      "tests": [
+        "test_c08_mirror_filter_draw_registration",
+        "test_all_c08_mirror_filter_draw_input_evidence_is_exact",
+        "test_mirror_filter_draw_state",
+        "test_reference_graph_and_actual_c08_mirror_filter_draw"
+      ],
+      "runtime_proof": "/root/C08MirrorFilterDrawProof"
+    },
+    "source_mirror_filter_draw_state_result.thrown_stage": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_mirror_filter_draw_state",
+      "godot_symbol": "source_mirror_filter_draw_state_result.thrown_stage",
+      "java_source": "core/src/mindustry/maps/filters/MirrorFilter.java",
+      "java_method": "MirrorFilter.draw(Image)",
+      "java_expr": "        Lines.line(Tmp.v1.x, Tmp.v1.y, Tmp.v2.x, Tmp.v2.y);",
+      "rule": "image_get_width, drawable_get_min_width, lines_stroke or lines_line.",
+      "tests": [
+        "test_c08_mirror_filter_draw_registration",
+        "test_all_c08_mirror_filter_draw_input_evidence_is_exact",
+        "test_mirror_filter_draw_state",
+        "test_reference_graph_and_actual_c08_mirror_filter_draw"
+      ],
+      "runtime_proof": "/root/C08MirrorFilterDrawProof"
     }
   },
   "version": 1

@@ -170803,6 +170803,115 @@
       ],
       "runtime_proof": "/root/C08PlanetGeneratorGenerateTilesProof",
       "rule": "Source-backed PlanetGenerator.generate(Tiles,Sector,WorldParams) state."
+    },
+    "SourceGenerateFilterState.source_mirror_filter_draw_state": {
+      "status": "active",
+      "source_slice": "N2923",
+      "java_source": "core/src/mindustry/maps/filters/MirrorFilter.java",
+      "source_method": "MirrorFilter.draw(Image)",
+      "params": [
+        {
+          "name": "image_null",
+          "type": "bool",
+          "schema": "source_mirror_filter_draw_state_input.image_null"
+        },
+        {
+          "name": "image_width",
+          "type": "float",
+          "schema": "source_mirror_filter_draw_state_input.image_width"
+        },
+        {
+          "name": "image_height",
+          "type": "float",
+          "schema": "source_mirror_filter_draw_state_input.image_height"
+        },
+        {
+          "name": "drawable_null",
+          "type": "bool",
+          "schema": "source_mirror_filter_draw_state_input.drawable_null"
+        },
+        {
+          "name": "drawable_min_width",
+          "type": "float",
+          "schema": "source_mirror_filter_draw_state_input.drawable_min_width"
+        },
+        {
+          "name": "drawable_min_height",
+          "type": "float",
+          "schema": "source_mirror_filter_draw_state_input.drawable_min_height"
+        },
+        {
+          "name": "angle",
+          "type": "int",
+          "schema": "source_mirror_filter_draw_state_input.angle"
+        },
+        {
+          "name": "image_x",
+          "type": "float",
+          "schema": "source_mirror_filter_draw_state_input.image_x"
+        },
+        {
+          "name": "image_y",
+          "type": "float",
+          "schema": "source_mirror_filter_draw_state_input.image_y"
+        },
+        {
+          "name": "scl_thickness",
+          "type": "float",
+          "schema": "source_mirror_filter_draw_state_input.scl_thickness"
+        },
+        {
+          "name": "tmp_v1_before_x",
+          "type": "float",
+          "schema": "source_mirror_filter_draw_state_input.tmp_v1_before_x"
+        },
+        {
+          "name": "tmp_v1_before_y",
+          "type": "float",
+          "schema": "source_mirror_filter_draw_state_input.tmp_v1_before_y"
+        },
+        {
+          "name": "tmp_v2_before_x",
+          "type": "float",
+          "schema": "source_mirror_filter_draw_state_input.tmp_v2_before_x"
+        },
+        {
+          "name": "tmp_v2_before_y",
+          "type": "float",
+          "schema": "source_mirror_filter_draw_state_input.tmp_v2_before_y"
+        },
+        {
+          "name": "stroke_throws",
+          "type": "bool",
+          "schema": "source_mirror_filter_draw_state_input.stroke_throws"
+        },
+        {
+          "name": "line_throws",
+          "type": "bool",
+          "schema": "source_mirror_filter_draw_state_input.line_throws"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "image_get_width",
+        "image_get_height",
+        "size",
+        "vsize",
+        "tmp_v1",
+        "tmp_v2",
+        "ops",
+        "reset_called",
+        "thrown_error",
+        "thrown_stage"
+      ],
+      "tests": [
+        "test_c08_mirror_filter_draw_registration",
+        "test_all_c08_mirror_filter_draw_input_evidence_is_exact",
+        "test_mirror_filter_draw_state",
+        "test_reference_graph_and_actual_c08_mirror_filter_draw"
+      ],
+      "runtime_proof": "/root/C08MirrorFilterDrawProof",
+      "rule": "Source-backed MirrorFilter.draw(Image) state."
     }
   },
   "policy": {

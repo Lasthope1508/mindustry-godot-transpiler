@@ -170122,6 +170122,71 @@
         "Canonical-only: maps/generators has no /type/ segment, no mirror contract hand-added for this slice; batch mirror comes from other C8-51 slots and runs at batch end by the main thread.",
         "FREE-check at HEAD 7c1bb225: java_method exact/prefix-anchored/shorthand 0-hit (substring hit only N2785), characteristic body literals 0-hit in exact_exprs except owned lines deferred above, registry stem and GD symbol 0-hit, planned files absent, N2922 free in ledger/GOAL/registry/git log, ledger 2385 / registry 24890 before slice."
       ]
+    },
+    "N2923": {
+      "status": "done",
+      "java_source": "core/src/mindustry/maps/filters/MirrorFilter.java",
+      "java_class": "mindustry.maps.filters.MirrorFilter",
+      "java_method": "MirrorFilter.draw(Image)",
+      "godot_owner": "SourceGenerateFilterState.source_mirror_filter_draw_state",
+      "exact_exprs": [
+        "    public void draw(Image image){",
+        "        super.draw(image);",
+        "        float imageGetWidth = image.getWidth()/2f;",
+        "        float imageGetHeight = image.getHeight()/2f;",
+        "        float size = Math.max(imageGetWidth, imageGetHeight);",
+        "        Vec2 vsize = Scaling.fit.apply(image.getDrawable().getMinWidth(), image.getDrawable().getMinHeight(), imageGetWidth, imageGetHeight);",
+        "        Tmp.v1.trns(angle - 90, size);",
+        "        clipHalfLine(Tmp.v1, -vsize.x, -vsize.y, vsize.x, vsize.y);",
+        "        Tmp.v2.set(Tmp.v1).scl(-1f); //opposite of v1",
+        "        Tmp.v1.add(imageGetWidth + image.x, imageGetHeight + image.y);",
+        "        Tmp.v2.add(imageGetWidth + image.x, imageGetHeight + image.y);",
+        "        Lines.stroke(Scl.scl(3f), Pal.accent);",
+        "        Lines.line(Tmp.v1.x, Tmp.v1.y, Tmp.v2.x, Tmp.v2.y);",
+        "        Draw.reset();"
+      ],
+      "source_symbols": [
+        "source_mirror_filter_draw_state_input.image_null",
+        "source_mirror_filter_draw_state_input.image_width",
+        "source_mirror_filter_draw_state_input.image_height",
+        "source_mirror_filter_draw_state_input.drawable_null",
+        "source_mirror_filter_draw_state_input.drawable_min_width",
+        "source_mirror_filter_draw_state_input.drawable_min_height",
+        "source_mirror_filter_draw_state_input.angle",
+        "source_mirror_filter_draw_state_input.image_x",
+        "source_mirror_filter_draw_state_input.image_y",
+        "source_mirror_filter_draw_state_input.scl_thickness",
+        "source_mirror_filter_draw_state_input.tmp_v1_before_x",
+        "source_mirror_filter_draw_state_input.tmp_v1_before_y",
+        "source_mirror_filter_draw_state_input.tmp_v2_before_x",
+        "source_mirror_filter_draw_state_input.tmp_v2_before_y",
+        "source_mirror_filter_draw_state_input.stroke_throws",
+        "source_mirror_filter_draw_state_input.line_throws",
+        "source_mirror_filter_draw_state_result.image_get_width",
+        "source_mirror_filter_draw_state_result.image_get_height",
+        "source_mirror_filter_draw_state_result.size",
+        "source_mirror_filter_draw_state_result.vsize",
+        "source_mirror_filter_draw_state_result.tmp_v1",
+        "source_mirror_filter_draw_state_result.tmp_v2",
+        "source_mirror_filter_draw_state_result.ops",
+        "source_mirror_filter_draw_state_result.reset_called",
+        "source_mirror_filter_draw_state_result.thrown_error",
+        "source_mirror_filter_draw_state_result.thrown_stage"
+      ],
+      "tests": [
+        "test_c08_mirror_filter_draw_registration",
+        "test_all_c08_mirror_filter_draw_input_evidence_is_exact",
+        "test_mirror_filter_draw_state",
+        "test_reference_graph_and_actual_c08_mirror_filter_draw"
+      ],
+      "runtime_proof": "/root/C08MirrorFilterDrawProof",
+      "deferred_exprs": [
+        "MirrorFilter.draw(Image) Windows Godot proof -- debt in GOAL.md section 5: the N2923 proof runs headless on Linux here and waits for a Windows Godot run.",
+        "Presentation-descriptor frame (main-thread confirmed precedent): super.draw empty body, Scaling.fit computed for real per arc, clipHalfLine callee N2872, Lines/Draw ops descriptor; Scl.scl(3f) result and Pal.accent carried as descriptor values.",
+        "Semantics: null image passes the empty super draw and explodes at getWidth with Tmp.v1/v2 untouched; null drawable explodes at getMinWidth after size; zero drawable min size yields NaN vsize and NaN endpoints yet stroke/line/reset still run; stroke or line throw skips Draw.reset.",
+        "Canonical-only: maps/filters has no /type/ segment, no mirror contract hand-added for this slice; batch mirror comes from other C8-51 slots and runs at batch end by the main thread.",
+        "FREE-check at HEAD 77a58cb8: java_method exact/prefix/shorthand 0-hit, declaration and body literals 0-hit in exact_exprs, registry stem and GD symbol 0-hit, planned files absent, N2923 free in ledger/GOAL/registry/git log, ledger 2386 / registry 24921 before slice."
+      ]
     }
   },
   "version": 1

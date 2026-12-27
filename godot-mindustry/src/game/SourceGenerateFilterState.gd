@@ -1149,6 +1149,51 @@ static func source_mirror_filter_apply_state(in_block: String, in_floor: String,
 		out_packed_data = int(tile.get("packed_data", in_packed_data))
 	return {"block": out_block, "floor": out_floor, "overlay": out_overlay, "packed_data": out_packed_data}
 
+# MirrorFilter.draw(Image) (N2923,
+# MirrorFilter.java:54-74): presentation
+# descriptor. The empty super draw runs
+# first, so a null image only explodes at
+# the width read; half sizes and the max
+# are float32, Scaling.fit computes for
+# real into its shared temp (zero min size
+# yields NaN), the half line is clipped
+# by the plain helper below, mirrored,
+# recentered on the image, then stroke,
+# line and reset ops run in order -- a
+# throw before the reset skips it.
+static func source_mirror_filter_draw_state(image_null: bool, image_width: float, image_height: float, drawable_null: bool, drawable_min_width: float, drawable_min_height: float, angle: int, image_x: float, image_y: float, scl_thickness: float, tmp_v1_before_x: float, tmp_v1_before_y: float, tmp_v2_before_x: float, tmp_v2_before_y: float, stroke_throws: bool, line_throws: bool) -> Dictionary:
+	var ops: Array = [["super_draw"]]
+	var v1 := Vector2(tmp_v1_before_x, tmp_v1_before_y)
+	var v2 := Vector2(tmp_v2_before_x, tmp_v2_before_y)
+	if image_null:
+		return {"image_get_width": null, "image_get_height": null, "size": null, "vsize": null, "tmp_v1": v1, "tmp_v2": v2, "ops": ops, "reset_called": false, "thrown_error": "NullPointerException", "thrown_stage": "image_get_width"}
+	var image_get_width: float = _generate_filter_f32(image_width / 2.0)
+	var image_get_height: float = _generate_filter_f32(image_height / 2.0)
+	var size: float = NAN if is_nan(image_get_width) or is_nan(image_get_height) else _generate_filter_f32(maxf(image_get_width, image_get_height))
+	if drawable_null:
+		return {"image_get_width": image_get_width, "image_get_height": image_get_height, "size": size, "vsize": null, "tmp_v1": v1, "tmp_v2": v2, "ops": ops, "reset_called": false, "thrown_error": "NullPointerException", "thrown_stage": "drawable_get_min_width"}
+	ops.append(["scaling_fit", drawable_min_width, drawable_min_height, image_get_width, image_get_height])
+	var target_ratio: float = _generate_filter_f32(image_get_height / image_get_width)
+	var source_ratio: float = _generate_filter_f32(drawable_min_height / drawable_min_width)
+	var scale: float = _generate_filter_f32(image_get_width / drawable_min_width) if target_ratio > source_ratio else _generate_filter_f32(image_get_height / drawable_min_height)
+	var vsize := Vector2(_generate_filter_f32(drawable_min_width * scale), _generate_filter_f32(drawable_min_height * scale))
+	ops.append(["trns", angle - 90, size])
+	var theta: float = _generate_filter_f32(float(angle - 90) * 0.017453292)
+	v1 = Vector2(_generate_filter_f32(size * cos(theta)), _generate_filter_f32(size * sin(theta)))
+	ops.append(["clip_half_line", -vsize.x, -vsize.y, vsize.x, vsize.y])
+	v1 = _mirror_filter_clip_half_line(v1.x, v1.y, -vsize.x, -vsize.y, vsize.x, vsize.y)
+	v2 = Vector2(-v1.x, -v1.y)
+	v1 = Vector2(_generate_filter_f32(v1.x + _generate_filter_f32(image_get_width + image_x)), _generate_filter_f32(v1.y + _generate_filter_f32(image_get_height + image_y)))
+	v2 = Vector2(_generate_filter_f32(v2.x + _generate_filter_f32(image_get_width + image_x)), _generate_filter_f32(v2.y + _generate_filter_f32(image_get_height + image_y)))
+	ops.append(["stroke", scl_thickness, "accent"])
+	if stroke_throws:
+		return {"image_get_width": image_get_width, "image_get_height": image_get_height, "size": size, "vsize": vsize, "tmp_v1": v1, "tmp_v2": v2, "ops": ops, "reset_called": false, "thrown_error": "StrokeThrow", "thrown_stage": "lines_stroke"}
+	ops.append(["line", v1.x, v1.y, v2.x, v2.y])
+	if line_throws:
+		return {"image_get_width": image_get_width, "image_get_height": image_get_height, "size": size, "vsize": vsize, "tmp_v1": v1, "tmp_v2": v2, "ops": ops, "reset_called": false, "thrown_error": "LineThrow", "thrown_stage": "lines_line"}
+	ops.append(["draw_reset"])
+	return {"image_get_width": image_get_width, "image_get_height": image_get_height, "size": size, "vsize": vsize, "tmp_v1": v1, "tmp_v2": v2, "ops": ops, "reset_called": true, "thrown_error": null, "thrown_stage": null}
+
 # MirrorFilter.clipHalfLine(Vec2, float, float, float, float) (MirrorFilter.java:96-99):
 #     void clipHalfLine(Vec2 v, float xmin, float ymin, float xmax, float ymax){
 #         //finds the coordinates of the intersection of the half line created by the vector at (0,0) with the clipping rectangle
