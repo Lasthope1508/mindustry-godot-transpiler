@@ -422613,6 +422613,334 @@
       },
       "runtime_proof": "/root/C08UnitTypeDrawSoftShadowAlphaProof",
       "rule": "Source-backed UnitType.drawSoftShadow(Unit,float) state."
+    },
+    "source_planet_generator_generate_tiles_state_input": {
+      "status": "active",
+      "owner": "SourcePlanetGeneratorState.source_planet_generator_generate_tiles_state",
+      "source_slice": "N2922",
+      "keys": {
+        "tiles_null": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/PlanetGenerator.java",
+          "java_expr": "        this.width = tiles.width;",
+          "rule": "True for a null tiles; reading tiles.width throws after tiles/seed/sector assigned.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_planet_generator_generate_tiles_state"
+          ]
+        },
+        "tiles_token": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/PlanetGenerator.java",
+          "java_expr": "        this.tiles = tiles;",
+          "rule": "Tiles identity token assigned to the tiles field first.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_planet_generator_generate_tiles_state"
+          ]
+        },
+        "tiles_width": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/PlanetGenerator.java",
+          "java_expr": "        this.width = tiles.width;",
+          "rule": "Tiles width assigned to the width field and used as the project divisor.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_planet_generator_generate_tiles_state"
+          ]
+        },
+        "tiles_height": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/PlanetGenerator.java",
+          "java_expr": "        this.height = tiles.height;",
+          "rule": "Tiles height assigned to the height field and used as the project divisor.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_planet_generator_generate_tiles_state"
+          ]
+        },
+        "sec_null": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/PlanetGenerator.java",
+          "java_expr": "        this.rand.setSeed(sec.id + params.seedOffset + baseSeed);",
+          "rule": "True for a null sec; reading sec.id throws after width/height assigned.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_planet_generator_generate_tiles_state"
+          ]
+        },
+        "sec_token": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/PlanetGenerator.java",
+          "java_expr": "        this.sector = sec;",
+          "rule": "Sector identity token assigned to the sector field.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_planet_generator_generate_tiles_state"
+          ]
+        },
+        "sec_id": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/PlanetGenerator.java",
+          "java_expr": "        this.rand.setSeed(sec.id + params.seedOffset + baseSeed);",
+          "rule": "Sector id in the recomputed rand seed sum.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_planet_generator_generate_tiles_state"
+          ]
+        },
+        "rect_null": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/PlanetGenerator.java",
+          "java_expr": "                Vec3 position = sector.rect.project(x / (float)tiles.width, y / (float)tiles.height);",
+          "rule": "True for a null sector.rect; project throws at the first cell after gen reset.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_planet_generator_generate_tiles_state"
+          ]
+        },
+        "params_null": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/PlanetGenerator.java",
+          "java_expr": "        this.seed = params.seedOffset + baseSeed;",
+          "rule": "True for null params; reading seedOffset throws after tiles assigned.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_planet_generator_generate_tiles_state"
+          ]
+        },
+        "params_seed_offset": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/PlanetGenerator.java",
+          "java_expr": "        this.seed = params.seedOffset + baseSeed;",
+          "rule": "WorldParams seedOffset in both seed sums, int wrap.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_planet_generator_generate_tiles_state"
+          ]
+        },
+        "base_seed": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/PlanetGenerator.java",
+          "java_expr": "        this.seed = params.seedOffset + baseSeed;",
+          "rule": "PlanetGenerator baseSeed field in both seed sums, int wrap.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_planet_generator_generate_tiles_state"
+          ]
+        },
+        "tiles_before": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/PlanetGenerator.java",
+          "java_expr": "        this.tiles = tiles;",
+          "rule": "Tiles field value before the call, kept only before the first assignment.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_planet_generator_generate_tiles_state"
+          ]
+        },
+        "seed_before": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/PlanetGenerator.java",
+          "java_expr": "        this.seed = params.seedOffset + baseSeed;",
+          "rule": "Seed field value before the call, kept when params is null.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_planet_generator_generate_tiles_state"
+          ]
+        },
+        "sector_before": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/PlanetGenerator.java",
+          "java_expr": "        this.sector = sec;",
+          "rule": "Sector field value before the call, kept when params is null.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_planet_generator_generate_tiles_state"
+          ]
+        },
+        "width_before": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/PlanetGenerator.java",
+          "java_expr": "        this.width = tiles.width;",
+          "rule": "Width field value before the call, kept on early throws.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_planet_generator_generate_tiles_state"
+          ]
+        },
+        "height_before": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/PlanetGenerator.java",
+          "java_expr": "        this.height = tiles.height;",
+          "rule": "Height field value before the call, kept on early throws.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_planet_generator_generate_tiles_state"
+          ]
+        },
+        "rect_project_results": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/PlanetGenerator.java",
+          "java_expr": "                Vec3 position = sector.rect.project(x / (float)tiles.width, y / (float)tiles.height);",
+          "rule": "Per-cell sector.rect.project callee results in row order; the Java result vector is shared and overwritten each cell.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_planet_generator_generate_tiles_state"
+          ]
+        },
+        "gen_tile_results": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/PlanetGenerator.java",
+          "java_expr": "                genTile(position, gen);",
+          "rule": "Per-cell virtual genTile callee results in row order: floor/overlay/block after the hook, or a throws flag; missing entries are the empty base hook leaving stone/air/air.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_planet_generator_generate_tiles_state"
+          ]
+        },
+        "final_generate_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/PlanetGenerator.java",
+          "java_expr": "        generate(tiles, params);",
+          "rule": "True when the unconditional final two-arg generate callee throws.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_planet_generator_generate_tiles_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PlanetGeneratorGenerateTilesProof",
+      "rule": "Source-backed PlanetGenerator.generate(Tiles,Sector,WorldParams) state."
+    },
+    "source_planet_generator_generate_tiles_state_result": {
+      "status": "active",
+      "owner": "SourcePlanetGeneratorState.source_planet_generator_generate_tiles_state",
+      "source_slice": "N2922",
+      "keys": {
+        "tiles_after": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/PlanetGenerator.java",
+          "java_expr": "        this.tiles = tiles;",
+          "rule": "Tiles field after the call or partial assignment.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_planet_generator_generate_tiles_state"
+          ]
+        },
+        "seed_after": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/PlanetGenerator.java",
+          "java_expr": "        this.seed = params.seedOffset + baseSeed;",
+          "rule": "Seed field after the call, int wrapped, or the before value on params null.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_planet_generator_generate_tiles_state"
+          ]
+        },
+        "sector_after": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/PlanetGenerator.java",
+          "java_expr": "        this.sector = sec;",
+          "rule": "Sector field after the call or partial assignment.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_planet_generator_generate_tiles_state"
+          ]
+        },
+        "width_after": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/PlanetGenerator.java",
+          "java_expr": "        this.width = tiles.width;",
+          "rule": "Width field after the call or partial assignment.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_planet_generator_generate_tiles_state"
+          ]
+        },
+        "height_after": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/PlanetGenerator.java",
+          "java_expr": "        this.height = tiles.height;",
+          "rule": "Height field after the call or partial assignment.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_planet_generator_generate_tiles_state"
+          ]
+        },
+        "rand_seed": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/PlanetGenerator.java",
+          "java_expr": "        this.rand.setSeed(sec.id + params.seedOffset + baseSeed);",
+          "rule": "Recomputed rand seed int wrapped, null when setSeed was not reached.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_planet_generator_generate_tiles_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/PlanetGenerator.java",
+          "java_expr": "                genTile(position, gen);",
+          "rule": "Ordered assignment, reset, project, genTile, tiles.set and final generate ops.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_planet_generator_generate_tiles_state"
+          ]
+        },
+        "cells": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/PlanetGenerator.java",
+          "java_expr": "                tiles.set(x, y, new Tile(x, y, gen.floor, gen.overlay, gen.block));",
+          "rule": "Tiles actually set in row order with floor, overlay, block in that order.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_planet_generator_generate_tiles_state"
+          ]
+        },
+        "final_shared_position": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/PlanetGenerator.java",
+          "java_expr": "                Vec3 position = sector.rect.project(x / (float)tiles.width, y / (float)tiles.height);",
+          "rule": "Last shared rect result position snapshot, null when no cell projected.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_planet_generator_generate_tiles_state"
+          ]
+        },
+        "final_generate_called": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/PlanetGenerator.java",
+          "java_expr": "        generate(tiles, params);",
+          "rule": "True when the unconditional final two-arg generate was reached.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_planet_generator_generate_tiles_state"
+          ]
+        },
+        "thrown_error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/PlanetGenerator.java",
+          "java_expr": "                genTile(position, gen);",
+          "rule": "NullPointerException, GenTileThrow or GenerateThrow token, else null.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_planet_generator_generate_tiles_state"
+          ]
+        },
+        "thrown_stage": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/PlanetGenerator.java",
+          "java_expr": "                genTile(position, gen);",
+          "rule": "params_seed_offset, tiles_width, sec_id, sector_rect_project, gen_tile or generate_tiles_params.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_planet_generator_generate_tiles_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PlanetGeneratorGenerateTilesProof",
+      "rule": "Source-backed PlanetGenerator.generate(Tiles,Sector,WorldParams) state."
     }
   },
   "version": 1

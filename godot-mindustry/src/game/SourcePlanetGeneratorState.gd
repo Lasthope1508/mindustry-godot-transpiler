@@ -329,6 +329,103 @@ static func source_planet_generator_get_sector_size_state(sector_rect_radius: fl
 	var res: int = int(sector_rect_radius * size_scl)
 	return {"sector_size": res if res % 2 == 0 else res + 1}
 
+# PlanetGenerator.generate(Tiles, Sector,
+# WorldParams) (N2922, PlanetGenerator.java:
+# 182-202): descriptor frame. Assignment order
+# is semantics: tiles, seed (params offset plus
+# base, int wrap), sector, width, height, then
+# rand reseeded from sector id plus offset plus
+# base recomputed (not the seed field). Null
+# params explodes reading the offset after tiles
+# was assigned; null tiles explodes reading its
+# width after tiles/seed/sector assigned; null
+# sector explodes reading its id after width and
+# height assigned. The row loop reuses one gen
+# reset to stone/air/air per cell, projects the
+# normalized float coordinates through the
+# sector rect shared result, dispatches the
+# virtual per-cell hook as a callee result, then
+# sets the tile with floor, overlay, block in
+# that order. A hook throw keeps earlier cells
+# and skips the unconditional final two-arg
+# generate call; zero or negative dims run no
+# cells but still call it. Last PlanetGenerator
+# function in Java order, before Asteroid.
+static func source_planet_generator_generate_tiles_state(tiles_null: bool, tiles_token: Variant, tiles_width: int, tiles_height: int, sec_null: bool, sec_token: Variant, sec_id: int, rect_null: bool, params_null: bool, params_seed_offset: int, base_seed: int, tiles_before: Variant, seed_before: int, sector_before: Variant, width_before: int, height_before: int, rect_project_results: Array, gen_tile_results: Array, final_generate_throws: bool) -> Dictionary:
+	var tiles_after: Variant = tiles_before
+	var seed_after: int = seed_before
+	var sector_after: Variant = sector_before
+	var width_after: int = width_before
+	var height_after: int = height_before
+	var rand_seed: Variant = null
+	var ops: Array = []
+	var cells: Array = []
+	var final_shared_position: Variant = null
+	var final_generate_called: bool = false
+	var thrown_error: Variant = null
+	var thrown_stage: Variant = null
+	tiles_after = null if tiles_null else tiles_token
+	ops.append(["assign_tiles", tiles_after])
+	if params_null:
+		thrown_error = "NullPointerException"
+		thrown_stage = "params_seed_offset"
+	else:
+		seed_after = wrapi(params_seed_offset + base_seed, -2147483648, 2147483648)
+		ops.append(["assign_seed", seed_after])
+		sector_after = null if sec_null else sec_token
+		ops.append(["assign_sector", sector_after])
+		if tiles_null:
+			thrown_error = "NullPointerException"
+			thrown_stage = "tiles_width"
+		else:
+			width_after = tiles_width
+			ops.append(["assign_width", width_after])
+			height_after = tiles_height
+			ops.append(["assign_height", height_after])
+			if sec_null:
+				thrown_error = "NullPointerException"
+				thrown_stage = "sec_id"
+			else:
+				rand_seed = wrapi(sec_id + params_seed_offset + base_seed, -2147483648, 2147483648)
+				ops.append(["rand_set_seed", rand_seed])
+				var cell_index: int = 0
+				var stopped: bool = false
+				for y in range(maxi(height_after, 0)):
+					if stopped:
+						break
+					for x in range(maxi(width_after, 0)):
+						ops.append(["gen_reset", x, y])
+						if rect_null:
+							thrown_error = "NullPointerException"
+							thrown_stage = "sector_rect_project"
+							stopped = true
+							break
+						var nx: float = PackedFloat32Array([float(x) / float(tiles_width)])[0]
+						var ny: float = PackedFloat32Array([float(y) / float(tiles_height)])[0]
+						ops.append(["rect_project", nx, ny])
+						var position: Variant = rect_project_results[cell_index] if cell_index < rect_project_results.size() else Vector3.ZERO
+						final_shared_position = position
+						ops.append(["gen_tile", x, y, position])
+						var gen_result: Dictionary = gen_tile_results[cell_index] if cell_index < gen_tile_results.size() else {}
+						cell_index += 1
+						if gen_result.get("throws", false) == true:
+							thrown_error = "GenTileThrow"
+							thrown_stage = "gen_tile"
+							stopped = true
+							break
+						var floor_name: Variant = gen_result.get("floor", "stone")
+						var overlay_name: Variant = gen_result.get("overlay", "air")
+						var block_name: Variant = gen_result.get("block", "air")
+						ops.append(["tiles_set", x, y, floor_name, overlay_name, block_name])
+						cells.append({"x": x, "y": y, "position": position, "floor": floor_name, "overlay": overlay_name, "block": block_name})
+				if not stopped:
+					final_generate_called = true
+					ops.append(["generate_tiles_params", tiles_after])
+					if final_generate_throws:
+						thrown_error = "GenerateThrow"
+						thrown_stage = "generate_tiles_params"
+	return {"tiles_after": tiles_after, "seed_after": seed_after, "sector_after": sector_after, "width_after": width_after, "height_after": height_after, "rand_seed": rand_seed, "ops": ops, "cells": cells, "final_shared_position": final_shared_position, "final_generate_called": final_generate_called, "thrown_error": thrown_error, "thrown_stage": thrown_stage}
+
 # AsteroidGenerator.asteroid(int, int, int) (N2831,
 # AsteroidGenerator.java:31-47): floor chance chain
 # short-circuits in Java order; cell noise values

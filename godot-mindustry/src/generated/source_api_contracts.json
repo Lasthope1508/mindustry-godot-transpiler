@@ -170677,6 +170677,132 @@
       "runtime_proof": "/root/C08PlanetDrawProof; /root/C08PlanetProjectProof; /root/C08StatusEffectDrawTimedProof; /root/C08UnitTypeDrawSoftShadowProof; /root/C08UnitTypeDrawSoftShadowAlphaProof",
       "rule": "Source-backed N2921 merged bundle contract.",
       "return_type": "Dictionary"
+    },
+    "SourcePlanetGeneratorState.source_planet_generator_generate_tiles_state": {
+      "status": "active",
+      "source_slice": "N2922",
+      "java_source": "core/src/mindustry/maps/generators/PlanetGenerator.java",
+      "source_method": "PlanetGenerator.generate(Tiles,Sector,WorldParams)",
+      "params": [
+        {
+          "name": "tiles_null",
+          "type": "bool",
+          "schema": "source_planet_generator_generate_tiles_state_input.tiles_null"
+        },
+        {
+          "name": "tiles_token",
+          "type": "Variant",
+          "schema": "source_planet_generator_generate_tiles_state_input.tiles_token"
+        },
+        {
+          "name": "tiles_width",
+          "type": "int",
+          "schema": "source_planet_generator_generate_tiles_state_input.tiles_width"
+        },
+        {
+          "name": "tiles_height",
+          "type": "int",
+          "schema": "source_planet_generator_generate_tiles_state_input.tiles_height"
+        },
+        {
+          "name": "sec_null",
+          "type": "bool",
+          "schema": "source_planet_generator_generate_tiles_state_input.sec_null"
+        },
+        {
+          "name": "sec_token",
+          "type": "Variant",
+          "schema": "source_planet_generator_generate_tiles_state_input.sec_token"
+        },
+        {
+          "name": "sec_id",
+          "type": "int",
+          "schema": "source_planet_generator_generate_tiles_state_input.sec_id"
+        },
+        {
+          "name": "rect_null",
+          "type": "bool",
+          "schema": "source_planet_generator_generate_tiles_state_input.rect_null"
+        },
+        {
+          "name": "params_null",
+          "type": "bool",
+          "schema": "source_planet_generator_generate_tiles_state_input.params_null"
+        },
+        {
+          "name": "params_seed_offset",
+          "type": "int",
+          "schema": "source_planet_generator_generate_tiles_state_input.params_seed_offset"
+        },
+        {
+          "name": "base_seed",
+          "type": "int",
+          "schema": "source_planet_generator_generate_tiles_state_input.base_seed"
+        },
+        {
+          "name": "tiles_before",
+          "type": "Variant",
+          "schema": "source_planet_generator_generate_tiles_state_input.tiles_before"
+        },
+        {
+          "name": "seed_before",
+          "type": "int",
+          "schema": "source_planet_generator_generate_tiles_state_input.seed_before"
+        },
+        {
+          "name": "sector_before",
+          "type": "Variant",
+          "schema": "source_planet_generator_generate_tiles_state_input.sector_before"
+        },
+        {
+          "name": "width_before",
+          "type": "int",
+          "schema": "source_planet_generator_generate_tiles_state_input.width_before"
+        },
+        {
+          "name": "height_before",
+          "type": "int",
+          "schema": "source_planet_generator_generate_tiles_state_input.height_before"
+        },
+        {
+          "name": "rect_project_results",
+          "type": "Array",
+          "schema": "source_planet_generator_generate_tiles_state_input.rect_project_results"
+        },
+        {
+          "name": "gen_tile_results",
+          "type": "Array",
+          "schema": "source_planet_generator_generate_tiles_state_input.gen_tile_results"
+        },
+        {
+          "name": "final_generate_throws",
+          "type": "bool",
+          "schema": "source_planet_generator_generate_tiles_state_input.final_generate_throws"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "tiles_after",
+        "seed_after",
+        "sector_after",
+        "width_after",
+        "height_after",
+        "rand_seed",
+        "ops",
+        "cells",
+        "final_shared_position",
+        "final_generate_called",
+        "thrown_error",
+        "thrown_stage"
+      ],
+      "tests": [
+        "test_c08_planet_generator_generate_tiles_registration",
+        "test_all_c08_planet_generator_generate_tiles_input_evidence_is_exact",
+        "test_planet_generator_generate_tiles_state",
+        "test_reference_graph_and_actual_c08_planet_generator_generate_tiles"
+      ],
+      "runtime_proof": "/root/C08PlanetGeneratorGenerateTilesProof",
+      "rule": "Source-backed PlanetGenerator.generate(Tiles,Sector,WorldParams) state."
     }
   },
   "policy": {

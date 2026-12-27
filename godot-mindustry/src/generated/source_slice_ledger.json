@@ -170057,6 +170057,71 @@
         "UnitType.drawSoftShadow(Unit,float) Windows Godot proof -- debt in GOAL.md section 5: the N2921 proof runs headless on Linux here and waits for a Windows Godot run.",
         "Semantics: Reads unit.x, unit.y, unit.rotation in argument order and forwards alpha verbatim to the four-arg callee: alpha is never clamped (negative and above-one pass through), rotation is NOT reduced by 90 and alpha is NOT scaled by 0.4 here (both happen in the unported four-arg body). A null unit throws at unit.x before alpha is read."
       ]
+    },
+    "N2922": {
+      "status": "done",
+      "java_source": "core/src/mindustry/maps/generators/PlanetGenerator.java",
+      "java_class": "mindustry.maps.generators.PlanetGenerator",
+      "java_method": "PlanetGenerator.generate(Tiles,Sector,WorldParams)",
+      "godot_owner": "SourcePlanetGeneratorState.source_planet_generator_generate_tiles_state",
+      "exact_exprs": [
+        "        this.seed = params.seedOffset + baseSeed;",
+        "        TileGen gen = new TileGen();",
+        "        for(int y = 0; y < height; y++){",
+        "                gen.reset();",
+        "                Vec3 position = sector.rect.project(x / (float)tiles.width, y / (float)tiles.height);",
+        "                genTile(position, gen);",
+        "                tiles.set(x, y, new Tile(x, y, gen.floor, gen.overlay, gen.block));"
+      ],
+      "source_symbols": [
+        "source_planet_generator_generate_tiles_state_input.tiles_null",
+        "source_planet_generator_generate_tiles_state_input.tiles_token",
+        "source_planet_generator_generate_tiles_state_input.tiles_width",
+        "source_planet_generator_generate_tiles_state_input.tiles_height",
+        "source_planet_generator_generate_tiles_state_input.sec_null",
+        "source_planet_generator_generate_tiles_state_input.sec_token",
+        "source_planet_generator_generate_tiles_state_input.sec_id",
+        "source_planet_generator_generate_tiles_state_input.rect_null",
+        "source_planet_generator_generate_tiles_state_input.params_null",
+        "source_planet_generator_generate_tiles_state_input.params_seed_offset",
+        "source_planet_generator_generate_tiles_state_input.base_seed",
+        "source_planet_generator_generate_tiles_state_input.tiles_before",
+        "source_planet_generator_generate_tiles_state_input.seed_before",
+        "source_planet_generator_generate_tiles_state_input.sector_before",
+        "source_planet_generator_generate_tiles_state_input.width_before",
+        "source_planet_generator_generate_tiles_state_input.height_before",
+        "source_planet_generator_generate_tiles_state_input.rect_project_results",
+        "source_planet_generator_generate_tiles_state_input.gen_tile_results",
+        "source_planet_generator_generate_tiles_state_input.final_generate_throws",
+        "source_planet_generator_generate_tiles_state_result.tiles_after",
+        "source_planet_generator_generate_tiles_state_result.seed_after",
+        "source_planet_generator_generate_tiles_state_result.sector_after",
+        "source_planet_generator_generate_tiles_state_result.width_after",
+        "source_planet_generator_generate_tiles_state_result.height_after",
+        "source_planet_generator_generate_tiles_state_result.rand_seed",
+        "source_planet_generator_generate_tiles_state_result.ops",
+        "source_planet_generator_generate_tiles_state_result.cells",
+        "source_planet_generator_generate_tiles_state_result.final_shared_position",
+        "source_planet_generator_generate_tiles_state_result.final_generate_called",
+        "source_planet_generator_generate_tiles_state_result.thrown_error",
+        "source_planet_generator_generate_tiles_state_result.thrown_stage"
+      ],
+      "tests": [
+        "test_c08_planet_generator_generate_tiles_registration",
+        "test_all_c08_planet_generator_generate_tiles_input_evidence_is_exact",
+        "test_planet_generator_generate_tiles_state",
+        "test_reference_graph_and_actual_c08_planet_generator_generate_tiles"
+      ],
+      "runtime_proof": "/root/C08PlanetGeneratorGenerateTilesProof",
+      "deferred_exprs": [
+        "PlanetGenerator.generate(Tiles,Sector,WorldParams) Windows Godot proof -- debt in GOAL.md section 5: the N2922 proof runs headless on Linux here and waits for a Windows Godot run.",
+        "Descriptor frame (main-thread confirmed precedent): genTile virtual and generate(Tiles, WorldParams) are callee-result ops per cell/call; TileGen.reset modeled floor stone/block air/overlay air; sector.rect.project callee-result with shared result vector overwritten each cell.",
+        "SUBSTRING TRAP: PlanetGenerator.generate(Tiles, Sector, WorldParams) is a substring of BlankPlanetGenerator.generate(Tiles, Sector, WorldParams) ported at N2785 (override, different body); anchored exact/prefix java_method 0-hit, not a twin, not shorthand-credit.",
+        "Owned literal lines deferred, not re-claimed: declaration line, this.tiles = tiles;, this.sector = sec;, this.rand.setSeed(sec.id + params.seedOffset + baseSeed); and generate(tiles, params); owner N2785; this.width = tiles.width; and this.height = tiles.height; owner N2804; inner for-x line owner N2725.",
+        "Semantics: assignment order tiles, seed (int wrap), sector, width, height, rand reseeded recomputed; params null explodes at seedOffset after tiles assigned, tiles null at tiles.width after tiles/seed/sector, sec null at sec.id after width/height; row loop reset/project/genTile/tiles.set floor-overlay-block; genTile throw keeps earlier cells and skips the unconditional final generate; zero/negative dims still call it.",
+        "Canonical-only: maps/generators has no /type/ segment, no mirror contract hand-added for this slice; batch mirror comes from other C8-51 slots and runs at batch end by the main thread.",
+        "FREE-check at HEAD 7c1bb225: java_method exact/prefix-anchored/shorthand 0-hit (substring hit only N2785), characteristic body literals 0-hit in exact_exprs except owned lines deferred above, registry stem and GD symbol 0-hit, planned files absent, N2922 free in ledger/GOAL/registry/git log, ledger 2385 / registry 24890 before slice."
+      ]
     }
   },
   "version": 1

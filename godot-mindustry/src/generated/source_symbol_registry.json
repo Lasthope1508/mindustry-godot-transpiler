@@ -390889,6 +390889,502 @@
         "test_reference_graph_and_actual_c08_unit_type_draw_soft_shadow_alpha"
       ],
       "runtime_proof": "/root/C08UnitTypeDrawSoftShadowAlphaProof"
+    },
+    "source_planet_generator_generate_tiles_state_input.tiles_null": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_planet_generator_generate_tiles_state",
+      "godot_symbol": "source_planet_generator_generate_tiles_state_input.tiles_null",
+      "java_source": "core/src/mindustry/maps/generators/PlanetGenerator.java",
+      "java_method": "PlanetGenerator.generate(Tiles,Sector,WorldParams)",
+      "java_expr": "        this.width = tiles.width;",
+      "rule": "True for a null tiles; reading tiles.width throws after tiles/seed/sector assigned.",
+      "tests": [
+        "test_c08_planet_generator_generate_tiles_registration",
+        "test_all_c08_planet_generator_generate_tiles_input_evidence_is_exact",
+        "test_planet_generator_generate_tiles_state",
+        "test_reference_graph_and_actual_c08_planet_generator_generate_tiles"
+      ],
+      "runtime_proof": "/root/C08PlanetGeneratorGenerateTilesProof"
+    },
+    "source_planet_generator_generate_tiles_state_input.tiles_token": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_planet_generator_generate_tiles_state",
+      "godot_symbol": "source_planet_generator_generate_tiles_state_input.tiles_token",
+      "java_source": "core/src/mindustry/maps/generators/PlanetGenerator.java",
+      "java_method": "PlanetGenerator.generate(Tiles,Sector,WorldParams)",
+      "java_expr": "        this.tiles = tiles;",
+      "rule": "Tiles identity token assigned to the tiles field first.",
+      "tests": [
+        "test_c08_planet_generator_generate_tiles_registration",
+        "test_all_c08_planet_generator_generate_tiles_input_evidence_is_exact",
+        "test_planet_generator_generate_tiles_state",
+        "test_reference_graph_and_actual_c08_planet_generator_generate_tiles"
+      ],
+      "runtime_proof": "/root/C08PlanetGeneratorGenerateTilesProof"
+    },
+    "source_planet_generator_generate_tiles_state_input.tiles_width": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_planet_generator_generate_tiles_state",
+      "godot_symbol": "source_planet_generator_generate_tiles_state_input.tiles_width",
+      "java_source": "core/src/mindustry/maps/generators/PlanetGenerator.java",
+      "java_method": "PlanetGenerator.generate(Tiles,Sector,WorldParams)",
+      "java_expr": "        this.width = tiles.width;",
+      "rule": "Tiles width assigned to the width field and used as the project divisor.",
+      "tests": [
+        "test_c08_planet_generator_generate_tiles_registration",
+        "test_all_c08_planet_generator_generate_tiles_input_evidence_is_exact",
+        "test_planet_generator_generate_tiles_state",
+        "test_reference_graph_and_actual_c08_planet_generator_generate_tiles"
+      ],
+      "runtime_proof": "/root/C08PlanetGeneratorGenerateTilesProof"
+    },
+    "source_planet_generator_generate_tiles_state_input.tiles_height": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_planet_generator_generate_tiles_state",
+      "godot_symbol": "source_planet_generator_generate_tiles_state_input.tiles_height",
+      "java_source": "core/src/mindustry/maps/generators/PlanetGenerator.java",
+      "java_method": "PlanetGenerator.generate(Tiles,Sector,WorldParams)",
+      "java_expr": "        this.height = tiles.height;",
+      "rule": "Tiles height assigned to the height field and used as the project divisor.",
+      "tests": [
+        "test_c08_planet_generator_generate_tiles_registration",
+        "test_all_c08_planet_generator_generate_tiles_input_evidence_is_exact",
+        "test_planet_generator_generate_tiles_state",
+        "test_reference_graph_and_actual_c08_planet_generator_generate_tiles"
+      ],
+      "runtime_proof": "/root/C08PlanetGeneratorGenerateTilesProof"
+    },
+    "source_planet_generator_generate_tiles_state_input.sec_null": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_planet_generator_generate_tiles_state",
+      "godot_symbol": "source_planet_generator_generate_tiles_state_input.sec_null",
+      "java_source": "core/src/mindustry/maps/generators/PlanetGenerator.java",
+      "java_method": "PlanetGenerator.generate(Tiles,Sector,WorldParams)",
+      "java_expr": "        this.rand.setSeed(sec.id + params.seedOffset + baseSeed);",
+      "rule": "True for a null sec; reading sec.id throws after width/height assigned.",
+      "tests": [
+        "test_c08_planet_generator_generate_tiles_registration",
+        "test_all_c08_planet_generator_generate_tiles_input_evidence_is_exact",
+        "test_planet_generator_generate_tiles_state",
+        "test_reference_graph_and_actual_c08_planet_generator_generate_tiles"
+      ],
+      "runtime_proof": "/root/C08PlanetGeneratorGenerateTilesProof"
+    },
+    "source_planet_generator_generate_tiles_state_input.sec_token": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_planet_generator_generate_tiles_state",
+      "godot_symbol": "source_planet_generator_generate_tiles_state_input.sec_token",
+      "java_source": "core/src/mindustry/maps/generators/PlanetGenerator.java",
+      "java_method": "PlanetGenerator.generate(Tiles,Sector,WorldParams)",
+      "java_expr": "        this.sector = sec;",
+      "rule": "Sector identity token assigned to the sector field.",
+      "tests": [
+        "test_c08_planet_generator_generate_tiles_registration",
+        "test_all_c08_planet_generator_generate_tiles_input_evidence_is_exact",
+        "test_planet_generator_generate_tiles_state",
+        "test_reference_graph_and_actual_c08_planet_generator_generate_tiles"
+      ],
+      "runtime_proof": "/root/C08PlanetGeneratorGenerateTilesProof"
+    },
+    "source_planet_generator_generate_tiles_state_input.sec_id": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_planet_generator_generate_tiles_state",
+      "godot_symbol": "source_planet_generator_generate_tiles_state_input.sec_id",
+      "java_source": "core/src/mindustry/maps/generators/PlanetGenerator.java",
+      "java_method": "PlanetGenerator.generate(Tiles,Sector,WorldParams)",
+      "java_expr": "        this.rand.setSeed(sec.id + params.seedOffset + baseSeed);",
+      "rule": "Sector id in the recomputed rand seed sum.",
+      "tests": [
+        "test_c08_planet_generator_generate_tiles_registration",
+        "test_all_c08_planet_generator_generate_tiles_input_evidence_is_exact",
+        "test_planet_generator_generate_tiles_state",
+        "test_reference_graph_and_actual_c08_planet_generator_generate_tiles"
+      ],
+      "runtime_proof": "/root/C08PlanetGeneratorGenerateTilesProof"
+    },
+    "source_planet_generator_generate_tiles_state_input.rect_null": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_planet_generator_generate_tiles_state",
+      "godot_symbol": "source_planet_generator_generate_tiles_state_input.rect_null",
+      "java_source": "core/src/mindustry/maps/generators/PlanetGenerator.java",
+      "java_method": "PlanetGenerator.generate(Tiles,Sector,WorldParams)",
+      "java_expr": "                Vec3 position = sector.rect.project(x / (float)tiles.width, y / (float)tiles.height);",
+      "rule": "True for a null sector.rect; project throws at the first cell after gen reset.",
+      "tests": [
+        "test_c08_planet_generator_generate_tiles_registration",
+        "test_all_c08_planet_generator_generate_tiles_input_evidence_is_exact",
+        "test_planet_generator_generate_tiles_state",
+        "test_reference_graph_and_actual_c08_planet_generator_generate_tiles"
+      ],
+      "runtime_proof": "/root/C08PlanetGeneratorGenerateTilesProof"
+    },
+    "source_planet_generator_generate_tiles_state_input.params_null": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_planet_generator_generate_tiles_state",
+      "godot_symbol": "source_planet_generator_generate_tiles_state_input.params_null",
+      "java_source": "core/src/mindustry/maps/generators/PlanetGenerator.java",
+      "java_method": "PlanetGenerator.generate(Tiles,Sector,WorldParams)",
+      "java_expr": "        this.seed = params.seedOffset + baseSeed;",
+      "rule": "True for null params; reading seedOffset throws after tiles assigned.",
+      "tests": [
+        "test_c08_planet_generator_generate_tiles_registration",
+        "test_all_c08_planet_generator_generate_tiles_input_evidence_is_exact",
+        "test_planet_generator_generate_tiles_state",
+        "test_reference_graph_and_actual_c08_planet_generator_generate_tiles"
+      ],
+      "runtime_proof": "/root/C08PlanetGeneratorGenerateTilesProof"
+    },
+    "source_planet_generator_generate_tiles_state_input.params_seed_offset": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_planet_generator_generate_tiles_state",
+      "godot_symbol": "source_planet_generator_generate_tiles_state_input.params_seed_offset",
+      "java_source": "core/src/mindustry/maps/generators/PlanetGenerator.java",
+      "java_method": "PlanetGenerator.generate(Tiles,Sector,WorldParams)",
+      "java_expr": "        this.seed = params.seedOffset + baseSeed;",
+      "rule": "WorldParams seedOffset in both seed sums, int wrap.",
+      "tests": [
+        "test_c08_planet_generator_generate_tiles_registration",
+        "test_all_c08_planet_generator_generate_tiles_input_evidence_is_exact",
+        "test_planet_generator_generate_tiles_state",
+        "test_reference_graph_and_actual_c08_planet_generator_generate_tiles"
+      ],
+      "runtime_proof": "/root/C08PlanetGeneratorGenerateTilesProof"
+    },
+    "source_planet_generator_generate_tiles_state_input.base_seed": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_planet_generator_generate_tiles_state",
+      "godot_symbol": "source_planet_generator_generate_tiles_state_input.base_seed",
+      "java_source": "core/src/mindustry/maps/generators/PlanetGenerator.java",
+      "java_method": "PlanetGenerator.generate(Tiles,Sector,WorldParams)",
+      "java_expr": "        this.seed = params.seedOffset + baseSeed;",
+      "rule": "PlanetGenerator baseSeed field in both seed sums, int wrap.",
+      "tests": [
+        "test_c08_planet_generator_generate_tiles_registration",
+        "test_all_c08_planet_generator_generate_tiles_input_evidence_is_exact",
+        "test_planet_generator_generate_tiles_state",
+        "test_reference_graph_and_actual_c08_planet_generator_generate_tiles"
+      ],
+      "runtime_proof": "/root/C08PlanetGeneratorGenerateTilesProof"
+    },
+    "source_planet_generator_generate_tiles_state_input.tiles_before": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_planet_generator_generate_tiles_state",
+      "godot_symbol": "source_planet_generator_generate_tiles_state_input.tiles_before",
+      "java_source": "core/src/mindustry/maps/generators/PlanetGenerator.java",
+      "java_method": "PlanetGenerator.generate(Tiles,Sector,WorldParams)",
+      "java_expr": "        this.tiles = tiles;",
+      "rule": "Tiles field value before the call, kept only before the first assignment.",
+      "tests": [
+        "test_c08_planet_generator_generate_tiles_registration",
+        "test_all_c08_planet_generator_generate_tiles_input_evidence_is_exact",
+        "test_planet_generator_generate_tiles_state",
+        "test_reference_graph_and_actual_c08_planet_generator_generate_tiles"
+      ],
+      "runtime_proof": "/root/C08PlanetGeneratorGenerateTilesProof"
+    },
+    "source_planet_generator_generate_tiles_state_input.seed_before": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_planet_generator_generate_tiles_state",
+      "godot_symbol": "source_planet_generator_generate_tiles_state_input.seed_before",
+      "java_source": "core/src/mindustry/maps/generators/PlanetGenerator.java",
+      "java_method": "PlanetGenerator.generate(Tiles,Sector,WorldParams)",
+      "java_expr": "        this.seed = params.seedOffset + baseSeed;",
+      "rule": "Seed field value before the call, kept when params is null.",
+      "tests": [
+        "test_c08_planet_generator_generate_tiles_registration",
+        "test_all_c08_planet_generator_generate_tiles_input_evidence_is_exact",
+        "test_planet_generator_generate_tiles_state",
+        "test_reference_graph_and_actual_c08_planet_generator_generate_tiles"
+      ],
+      "runtime_proof": "/root/C08PlanetGeneratorGenerateTilesProof"
+    },
+    "source_planet_generator_generate_tiles_state_input.sector_before": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_planet_generator_generate_tiles_state",
+      "godot_symbol": "source_planet_generator_generate_tiles_state_input.sector_before",
+      "java_source": "core/src/mindustry/maps/generators/PlanetGenerator.java",
+      "java_method": "PlanetGenerator.generate(Tiles,Sector,WorldParams)",
+      "java_expr": "        this.sector = sec;",
+      "rule": "Sector field value before the call, kept when params is null.",
+      "tests": [
+        "test_c08_planet_generator_generate_tiles_registration",
+        "test_all_c08_planet_generator_generate_tiles_input_evidence_is_exact",
+        "test_planet_generator_generate_tiles_state",
+        "test_reference_graph_and_actual_c08_planet_generator_generate_tiles"
+      ],
+      "runtime_proof": "/root/C08PlanetGeneratorGenerateTilesProof"
+    },
+    "source_planet_generator_generate_tiles_state_input.width_before": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_planet_generator_generate_tiles_state",
+      "godot_symbol": "source_planet_generator_generate_tiles_state_input.width_before",
+      "java_source": "core/src/mindustry/maps/generators/PlanetGenerator.java",
+      "java_method": "PlanetGenerator.generate(Tiles,Sector,WorldParams)",
+      "java_expr": "        this.width = tiles.width;",
+      "rule": "Width field value before the call, kept on early throws.",
+      "tests": [
+        "test_c08_planet_generator_generate_tiles_registration",
+        "test_all_c08_planet_generator_generate_tiles_input_evidence_is_exact",
+        "test_planet_generator_generate_tiles_state",
+        "test_reference_graph_and_actual_c08_planet_generator_generate_tiles"
+      ],
+      "runtime_proof": "/root/C08PlanetGeneratorGenerateTilesProof"
+    },
+    "source_planet_generator_generate_tiles_state_input.height_before": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_planet_generator_generate_tiles_state",
+      "godot_symbol": "source_planet_generator_generate_tiles_state_input.height_before",
+      "java_source": "core/src/mindustry/maps/generators/PlanetGenerator.java",
+      "java_method": "PlanetGenerator.generate(Tiles,Sector,WorldParams)",
+      "java_expr": "        this.height = tiles.height;",
+      "rule": "Height field value before the call, kept on early throws.",
+      "tests": [
+        "test_c08_planet_generator_generate_tiles_registration",
+        "test_all_c08_planet_generator_generate_tiles_input_evidence_is_exact",
+        "test_planet_generator_generate_tiles_state",
+        "test_reference_graph_and_actual_c08_planet_generator_generate_tiles"
+      ],
+      "runtime_proof": "/root/C08PlanetGeneratorGenerateTilesProof"
+    },
+    "source_planet_generator_generate_tiles_state_input.rect_project_results": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_planet_generator_generate_tiles_state",
+      "godot_symbol": "source_planet_generator_generate_tiles_state_input.rect_project_results",
+      "java_source": "core/src/mindustry/maps/generators/PlanetGenerator.java",
+      "java_method": "PlanetGenerator.generate(Tiles,Sector,WorldParams)",
+      "java_expr": "                Vec3 position = sector.rect.project(x / (float)tiles.width, y / (float)tiles.height);",
+      "rule": "Per-cell sector.rect.project callee results in row order; the Java result vector is shared and overwritten each cell.",
+      "tests": [
+        "test_c08_planet_generator_generate_tiles_registration",
+        "test_all_c08_planet_generator_generate_tiles_input_evidence_is_exact",
+        "test_planet_generator_generate_tiles_state",
+        "test_reference_graph_and_actual_c08_planet_generator_generate_tiles"
+      ],
+      "runtime_proof": "/root/C08PlanetGeneratorGenerateTilesProof"
+    },
+    "source_planet_generator_generate_tiles_state_input.gen_tile_results": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_planet_generator_generate_tiles_state",
+      "godot_symbol": "source_planet_generator_generate_tiles_state_input.gen_tile_results",
+      "java_source": "core/src/mindustry/maps/generators/PlanetGenerator.java",
+      "java_method": "PlanetGenerator.generate(Tiles,Sector,WorldParams)",
+      "java_expr": "                genTile(position, gen);",
+      "rule": "Per-cell virtual genTile callee results in row order: floor/overlay/block after the hook, or a throws flag; missing entries are the empty base hook leaving stone/air/air.",
+      "tests": [
+        "test_c08_planet_generator_generate_tiles_registration",
+        "test_all_c08_planet_generator_generate_tiles_input_evidence_is_exact",
+        "test_planet_generator_generate_tiles_state",
+        "test_reference_graph_and_actual_c08_planet_generator_generate_tiles"
+      ],
+      "runtime_proof": "/root/C08PlanetGeneratorGenerateTilesProof"
+    },
+    "source_planet_generator_generate_tiles_state_input.final_generate_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_planet_generator_generate_tiles_state",
+      "godot_symbol": "source_planet_generator_generate_tiles_state_input.final_generate_throws",
+      "java_source": "core/src/mindustry/maps/generators/PlanetGenerator.java",
+      "java_method": "PlanetGenerator.generate(Tiles,Sector,WorldParams)",
+      "java_expr": "        generate(tiles, params);",
+      "rule": "True when the unconditional final two-arg generate callee throws.",
+      "tests": [
+        "test_c08_planet_generator_generate_tiles_registration",
+        "test_all_c08_planet_generator_generate_tiles_input_evidence_is_exact",
+        "test_planet_generator_generate_tiles_state",
+        "test_reference_graph_and_actual_c08_planet_generator_generate_tiles"
+      ],
+      "runtime_proof": "/root/C08PlanetGeneratorGenerateTilesProof"
+    },
+    "source_planet_generator_generate_tiles_state_result.tiles_after": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_planet_generator_generate_tiles_state",
+      "godot_symbol": "source_planet_generator_generate_tiles_state_result.tiles_after",
+      "java_source": "core/src/mindustry/maps/generators/PlanetGenerator.java",
+      "java_method": "PlanetGenerator.generate(Tiles,Sector,WorldParams)",
+      "java_expr": "        this.tiles = tiles;",
+      "rule": "Tiles field after the call or partial assignment.",
+      "tests": [
+        "test_c08_planet_generator_generate_tiles_registration",
+        "test_all_c08_planet_generator_generate_tiles_input_evidence_is_exact",
+        "test_planet_generator_generate_tiles_state",
+        "test_reference_graph_and_actual_c08_planet_generator_generate_tiles"
+      ],
+      "runtime_proof": "/root/C08PlanetGeneratorGenerateTilesProof"
+    },
+    "source_planet_generator_generate_tiles_state_result.seed_after": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_planet_generator_generate_tiles_state",
+      "godot_symbol": "source_planet_generator_generate_tiles_state_result.seed_after",
+      "java_source": "core/src/mindustry/maps/generators/PlanetGenerator.java",
+      "java_method": "PlanetGenerator.generate(Tiles,Sector,WorldParams)",
+      "java_expr": "        this.seed = params.seedOffset + baseSeed;",
+      "rule": "Seed field after the call, int wrapped, or the before value on params null.",
+      "tests": [
+        "test_c08_planet_generator_generate_tiles_registration",
+        "test_all_c08_planet_generator_generate_tiles_input_evidence_is_exact",
+        "test_planet_generator_generate_tiles_state",
+        "test_reference_graph_and_actual_c08_planet_generator_generate_tiles"
+      ],
+      "runtime_proof": "/root/C08PlanetGeneratorGenerateTilesProof"
+    },
+    "source_planet_generator_generate_tiles_state_result.sector_after": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_planet_generator_generate_tiles_state",
+      "godot_symbol": "source_planet_generator_generate_tiles_state_result.sector_after",
+      "java_source": "core/src/mindustry/maps/generators/PlanetGenerator.java",
+      "java_method": "PlanetGenerator.generate(Tiles,Sector,WorldParams)",
+      "java_expr": "        this.sector = sec;",
+      "rule": "Sector field after the call or partial assignment.",
+      "tests": [
+        "test_c08_planet_generator_generate_tiles_registration",
+        "test_all_c08_planet_generator_generate_tiles_input_evidence_is_exact",
+        "test_planet_generator_generate_tiles_state",
+        "test_reference_graph_and_actual_c08_planet_generator_generate_tiles"
+      ],
+      "runtime_proof": "/root/C08PlanetGeneratorGenerateTilesProof"
+    },
+    "source_planet_generator_generate_tiles_state_result.width_after": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_planet_generator_generate_tiles_state",
+      "godot_symbol": "source_planet_generator_generate_tiles_state_result.width_after",
+      "java_source": "core/src/mindustry/maps/generators/PlanetGenerator.java",
+      "java_method": "PlanetGenerator.generate(Tiles,Sector,WorldParams)",
+      "java_expr": "        this.width = tiles.width;",
+      "rule": "Width field after the call or partial assignment.",
+      "tests": [
+        "test_c08_planet_generator_generate_tiles_registration",
+        "test_all_c08_planet_generator_generate_tiles_input_evidence_is_exact",
+        "test_planet_generator_generate_tiles_state",
+        "test_reference_graph_and_actual_c08_planet_generator_generate_tiles"
+      ],
+      "runtime_proof": "/root/C08PlanetGeneratorGenerateTilesProof"
+    },
+    "source_planet_generator_generate_tiles_state_result.height_after": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_planet_generator_generate_tiles_state",
+      "godot_symbol": "source_planet_generator_generate_tiles_state_result.height_after",
+      "java_source": "core/src/mindustry/maps/generators/PlanetGenerator.java",
+      "java_method": "PlanetGenerator.generate(Tiles,Sector,WorldParams)",
+      "java_expr": "        this.height = tiles.height;",
+      "rule": "Height field after the call or partial assignment.",
+      "tests": [
+        "test_c08_planet_generator_generate_tiles_registration",
+        "test_all_c08_planet_generator_generate_tiles_input_evidence_is_exact",
+        "test_planet_generator_generate_tiles_state",
+        "test_reference_graph_and_actual_c08_planet_generator_generate_tiles"
+      ],
+      "runtime_proof": "/root/C08PlanetGeneratorGenerateTilesProof"
+    },
+    "source_planet_generator_generate_tiles_state_result.rand_seed": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_planet_generator_generate_tiles_state",
+      "godot_symbol": "source_planet_generator_generate_tiles_state_result.rand_seed",
+      "java_source": "core/src/mindustry/maps/generators/PlanetGenerator.java",
+      "java_method": "PlanetGenerator.generate(Tiles,Sector,WorldParams)",
+      "java_expr": "        this.rand.setSeed(sec.id + params.seedOffset + baseSeed);",
+      "rule": "Recomputed rand seed int wrapped, null when setSeed was not reached.",
+      "tests": [
+        "test_c08_planet_generator_generate_tiles_registration",
+        "test_all_c08_planet_generator_generate_tiles_input_evidence_is_exact",
+        "test_planet_generator_generate_tiles_state",
+        "test_reference_graph_and_actual_c08_planet_generator_generate_tiles"
+      ],
+      "runtime_proof": "/root/C08PlanetGeneratorGenerateTilesProof"
+    },
+    "source_planet_generator_generate_tiles_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_planet_generator_generate_tiles_state",
+      "godot_symbol": "source_planet_generator_generate_tiles_state_result.ops",
+      "java_source": "core/src/mindustry/maps/generators/PlanetGenerator.java",
+      "java_method": "PlanetGenerator.generate(Tiles,Sector,WorldParams)",
+      "java_expr": "                genTile(position, gen);",
+      "rule": "Ordered assignment, reset, project, genTile, tiles.set and final generate ops.",
+      "tests": [
+        "test_c08_planet_generator_generate_tiles_registration",
+        "test_all_c08_planet_generator_generate_tiles_input_evidence_is_exact",
+        "test_planet_generator_generate_tiles_state",
+        "test_reference_graph_and_actual_c08_planet_generator_generate_tiles"
+      ],
+      "runtime_proof": "/root/C08PlanetGeneratorGenerateTilesProof"
+    },
+    "source_planet_generator_generate_tiles_state_result.cells": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_planet_generator_generate_tiles_state",
+      "godot_symbol": "source_planet_generator_generate_tiles_state_result.cells",
+      "java_source": "core/src/mindustry/maps/generators/PlanetGenerator.java",
+      "java_method": "PlanetGenerator.generate(Tiles,Sector,WorldParams)",
+      "java_expr": "                tiles.set(x, y, new Tile(x, y, gen.floor, gen.overlay, gen.block));",
+      "rule": "Tiles actually set in row order with floor, overlay, block in that order.",
+      "tests": [
+        "test_c08_planet_generator_generate_tiles_registration",
+        "test_all_c08_planet_generator_generate_tiles_input_evidence_is_exact",
+        "test_planet_generator_generate_tiles_state",
+        "test_reference_graph_and_actual_c08_planet_generator_generate_tiles"
+      ],
+      "runtime_proof": "/root/C08PlanetGeneratorGenerateTilesProof"
+    },
+    "source_planet_generator_generate_tiles_state_result.final_shared_position": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_planet_generator_generate_tiles_state",
+      "godot_symbol": "source_planet_generator_generate_tiles_state_result.final_shared_position",
+      "java_source": "core/src/mindustry/maps/generators/PlanetGenerator.java",
+      "java_method": "PlanetGenerator.generate(Tiles,Sector,WorldParams)",
+      "java_expr": "                Vec3 position = sector.rect.project(x / (float)tiles.width, y / (float)tiles.height);",
+      "rule": "Last shared rect result position snapshot, null when no cell projected.",
+      "tests": [
+        "test_c08_planet_generator_generate_tiles_registration",
+        "test_all_c08_planet_generator_generate_tiles_input_evidence_is_exact",
+        "test_planet_generator_generate_tiles_state",
+        "test_reference_graph_and_actual_c08_planet_generator_generate_tiles"
+      ],
+      "runtime_proof": "/root/C08PlanetGeneratorGenerateTilesProof"
+    },
+    "source_planet_generator_generate_tiles_state_result.final_generate_called": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_planet_generator_generate_tiles_state",
+      "godot_symbol": "source_planet_generator_generate_tiles_state_result.final_generate_called",
+      "java_source": "core/src/mindustry/maps/generators/PlanetGenerator.java",
+      "java_method": "PlanetGenerator.generate(Tiles,Sector,WorldParams)",
+      "java_expr": "        generate(tiles, params);",
+      "rule": "True when the unconditional final two-arg generate was reached.",
+      "tests": [
+        "test_c08_planet_generator_generate_tiles_registration",
+        "test_all_c08_planet_generator_generate_tiles_input_evidence_is_exact",
+        "test_planet_generator_generate_tiles_state",
+        "test_reference_graph_and_actual_c08_planet_generator_generate_tiles"
+      ],
+      "runtime_proof": "/root/C08PlanetGeneratorGenerateTilesProof"
+    },
+    "source_planet_generator_generate_tiles_state_result.thrown_error": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_planet_generator_generate_tiles_state",
+      "godot_symbol": "source_planet_generator_generate_tiles_state_result.thrown_error",
+      "java_source": "core/src/mindustry/maps/generators/PlanetGenerator.java",
+      "java_method": "PlanetGenerator.generate(Tiles,Sector,WorldParams)",
+      "java_expr": "                genTile(position, gen);",
+      "rule": "NullPointerException, GenTileThrow or GenerateThrow token, else null.",
+      "tests": [
+        "test_c08_planet_generator_generate_tiles_registration",
+        "test_all_c08_planet_generator_generate_tiles_input_evidence_is_exact",
+        "test_planet_generator_generate_tiles_state",
+        "test_reference_graph_and_actual_c08_planet_generator_generate_tiles"
+      ],
+      "runtime_proof": "/root/C08PlanetGeneratorGenerateTilesProof"
+    },
+    "source_planet_generator_generate_tiles_state_result.thrown_stage": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_planet_generator_generate_tiles_state",
+      "godot_symbol": "source_planet_generator_generate_tiles_state_result.thrown_stage",
+      "java_source": "core/src/mindustry/maps/generators/PlanetGenerator.java",
+      "java_method": "PlanetGenerator.generate(Tiles,Sector,WorldParams)",
+      "java_expr": "                genTile(position, gen);",
+      "rule": "params_seed_offset, tiles_width, sec_id, sector_rect_project, gen_tile or generate_tiles_params.",
+      "tests": [
+        "test_c08_planet_generator_generate_tiles_registration",
+        "test_all_c08_planet_generator_generate_tiles_input_evidence_is_exact",
+        "test_planet_generator_generate_tiles_state",
+        "test_reference_graph_and_actual_c08_planet_generator_generate_tiles"
+      ],
+      "runtime_proof": "/root/C08PlanetGeneratorGenerateTilesProof"
     }
   },
   "version": 1
