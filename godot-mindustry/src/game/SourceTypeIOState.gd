@@ -416,6 +416,27 @@ static func _type_io_read_object_full_cursor(cursor: Dictionary, stream: Diction
 		_:
 			return {"result": null, "throws": true, "error": "IllegalArgumentException: Unknown object type: " + str(tag)}
 
+# TypeIO.writePayload (N2916, TypeIO.java:271-273):
+# delegate descriptor; the callee argument order is
+# reversed against the wrapper signature, payload
+# first, and neither argument is validated, so null
+# tokens reach the callee unchanged.
+static func source_type_io_write_payload_state(writes: Variant, payload: Variant, payload_write_throws: bool) -> Dictionary:
+	var ops: Array = [["payload_write", payload, writes]]
+	if payload_write_throws:
+		return {"ops": ops, "forwarded_payload": payload, "forwarded_writes": writes, "arg_order": ["payload", "writes"], "thrown_error": "callee_throw", "thrown_stage": "payload_write"}
+	return {"ops": ops, "forwarded_payload": payload, "forwarded_writes": writes, "arg_order": ["payload", "writes"], "thrown_error": null, "thrown_stage": null}
+
+# TypeIO.readPayload (N2916, TypeIO.java:275-277):
+# delegate descriptor; the callee result returns
+# verbatim, null included, and the stream argument
+# is forwarded without validation.
+static func source_type_io_read_payload_state(read_stream: Variant, payload_read_result: Variant, payload_read_throws: bool) -> Dictionary:
+	var ops: Array = [["payload_read", read_stream]]
+	if payload_read_throws:
+		return {"ops": ops, "result": null, "thrown_error": "callee_throw", "thrown_stage": "payload_read"}
+	return {"ops": ops, "result": payload_read_result, "thrown_error": null, "thrown_stage": null}
+
 # TypeIO.writeMounts (N2731, TypeIO.java:279-287):
 # public static void writeMounts(Writes writes, WeaponMount[] mounts){
 # writes.b(mounts.length);

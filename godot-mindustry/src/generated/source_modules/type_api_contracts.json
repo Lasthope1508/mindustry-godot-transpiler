@@ -10896,6 +10896,270 @@
       "rule": "Source-backed PlanetGenerator.beforeSaveWrite(Sector); SerpuloPlanetGenerator.beforeSaveWrite(Sector); Schematic.createSteamFolder(String); Schematic.createSteamPreview(String); Map.createSteamFolder(String); Map.createSteamPreview(String); Map.prePublish(); LoadedMod.prePublish(); Sector.saveInfo(); Sector.loadInfo(); TantrosPlanetGenerator.addWeather(Sector, Rules) state.",
       "return_type": "Dictionary"
     },
+    "SourceTypeIOState.source_type_io_write_payload_state; SourceTypeIOState.source_type_io_read_payload_state; SourceWeaponsCoreState.source_weapon_has_stats_state; SourceWeaponsCoreState.source_weapon_find_target_state; SourceWeaponsCoreState.source_weapon_check_target_state; SourceWeaponsCoreState.source_weapon_bullet_rotation_state": {
+      "canonical_contract": "source_api_contracts.SourceTypeIOState.source_type_io_write_payload_state; SourceTypeIOState.source_type_io_read_payload_state; SourceWeaponsCoreState.source_weapon_has_stats_state; SourceWeaponsCoreState.source_weapon_find_target_state; SourceWeaponsCoreState.source_weapon_check_target_state; SourceWeaponsCoreState.source_weapon_bullet_rotation_state",
+      "status": "active",
+      "source_slice": "N2916",
+      "java_source": "core/src/mindustry/io/TypeIO.java; core/src/mindustry/type/Weapon.java",
+      "source_method": "TypeIO.writePayload(Writes,Payload); TypeIO.readPayload(Reads); Weapon.hasStats(UnitType); Weapon.findTarget(Unit,float,float,float,boolean,boolean); Weapon.checkTarget(Unit,Teamc,float,float,float); Weapon.bulletRotation(Unit,WeaponMount,float,float)",
+      "params": [
+        {
+          "name": "writes",
+          "type": "Variant",
+          "schema": "source_type_io_write_payload_state_input.writes"
+        },
+        {
+          "name": "payload",
+          "type": "Variant",
+          "schema": "source_type_io_write_payload_state_input.payload"
+        },
+        {
+          "name": "payload_write_throws",
+          "type": "bool",
+          "schema": "source_type_io_write_payload_state_input.payload_write_throws"
+        },
+        {
+          "name": "read_stream",
+          "type": "Variant",
+          "schema": "source_type_io_read_payload_state_input.read_stream"
+        },
+        {
+          "name": "payload_read_result",
+          "type": "Variant",
+          "schema": "source_type_io_read_payload_state_input.payload_read_result"
+        },
+        {
+          "name": "payload_read_throws",
+          "type": "bool",
+          "schema": "source_type_io_read_payload_state_input.payload_read_throws"
+        },
+        {
+          "name": "display",
+          "type": "bool",
+          "schema": "source_weapon_has_stats_state_input.display"
+        },
+        {
+          "name": "unit_type",
+          "type": "Variant",
+          "schema": "source_weapon_has_stats_state_input.unit_type"
+        },
+        {
+          "name": "unit_null",
+          "type": "bool",
+          "schema": "source_weapon_find_target_state_input.unit_null"
+        },
+        {
+          "name": "unit_team",
+          "type": "Variant",
+          "schema": "source_weapon_find_target_state_input.unit_team"
+        },
+        {
+          "name": "x",
+          "type": "float",
+          "schema": "source_weapon_find_target_state_input.x"
+        },
+        {
+          "name": "y",
+          "type": "float",
+          "schema": "source_weapon_find_target_state_input.y"
+        },
+        {
+          "name": "target_range",
+          "type": "float",
+          "schema": "source_weapon_find_target_state_input.target_range"
+        },
+        {
+          "name": "shoot_y",
+          "type": "float",
+          "schema": "source_weapon_find_target_state_input.shoot_y"
+        },
+        {
+          "name": "air",
+          "type": "bool",
+          "schema": "source_weapon_find_target_state_input.air"
+        },
+        {
+          "name": "ground",
+          "type": "bool",
+          "schema": "source_weapon_find_target_state_input.ground"
+        },
+        {
+          "name": "target_under_blocks",
+          "type": "Variant",
+          "schema": "source_weapon_find_target_state_input.target_under_blocks"
+        },
+        {
+          "name": "candidate_block_under_bullets",
+          "type": "Variant",
+          "schema": "source_weapon_find_target_state_input.candidate_block_under_bullets"
+        },
+        {
+          "name": "candidate_unit_check_target",
+          "type": "Variant",
+          "schema": "source_weapon_find_target_state_input.candidate_unit_check_target"
+        },
+        {
+          "name": "closest_target_result",
+          "type": "Variant",
+          "schema": "source_weapon_find_target_state_input.closest_target_result"
+        },
+        {
+          "name": "unit_null",
+          "type": "bool",
+          "schema": "source_weapon_check_target_state_input.unit_null"
+        },
+        {
+          "name": "unit_team",
+          "type": "Variant",
+          "schema": "source_weapon_check_target_state_input.unit_team"
+        },
+        {
+          "name": "target",
+          "type": "Variant",
+          "schema": "source_weapon_check_target_state_input.target"
+        },
+        {
+          "name": "x",
+          "type": "float",
+          "schema": "source_weapon_check_target_state_input.x"
+        },
+        {
+          "name": "y",
+          "type": "float",
+          "schema": "source_weapon_check_target_state_input.y"
+        },
+        {
+          "name": "target_range",
+          "type": "float",
+          "schema": "source_weapon_check_target_state_input.target_range"
+        },
+        {
+          "name": "shoot_y",
+          "type": "float",
+          "schema": "source_weapon_check_target_state_input.shoot_y"
+        },
+        {
+          "name": "invalidate_target_result",
+          "type": "Variant",
+          "schema": "source_weapon_check_target_state_input.invalidate_target_result"
+        },
+        {
+          "name": "rotate",
+          "type": "bool",
+          "schema": "source_weapon_bullet_rotation_state_input.rotate"
+        },
+        {
+          "name": "unit_null",
+          "type": "bool",
+          "schema": "source_weapon_bullet_rotation_state_input.unit_null"
+        },
+        {
+          "name": "unit_rotation",
+          "type": "float",
+          "schema": "source_weapon_bullet_rotation_state_input.unit_rotation"
+        },
+        {
+          "name": "unit_x",
+          "type": "float",
+          "schema": "source_weapon_bullet_rotation_state_input.unit_x"
+        },
+        {
+          "name": "unit_y",
+          "type": "float",
+          "schema": "source_weapon_bullet_rotation_state_input.unit_y"
+        },
+        {
+          "name": "mount_null",
+          "type": "bool",
+          "schema": "source_weapon_bullet_rotation_state_input.mount_null"
+        },
+        {
+          "name": "mount_rotation",
+          "type": "float",
+          "schema": "source_weapon_bullet_rotation_state_input.mount_rotation"
+        },
+        {
+          "name": "mount_aim_x",
+          "type": "float",
+          "schema": "source_weapon_bullet_rotation_state_input.mount_aim_x"
+        },
+        {
+          "name": "mount_aim_y",
+          "type": "float",
+          "schema": "source_weapon_bullet_rotation_state_input.mount_aim_y"
+        },
+        {
+          "name": "bullet_x",
+          "type": "float",
+          "schema": "source_weapon_bullet_rotation_state_input.bullet_x"
+        },
+        {
+          "name": "bullet_y",
+          "type": "float",
+          "schema": "source_weapon_bullet_rotation_state_input.bullet_y"
+        },
+        {
+          "name": "base_rotation",
+          "type": "float",
+          "schema": "source_weapon_bullet_rotation_state_input.base_rotation"
+        }
+      ],
+      "return_keys": [
+        "ops",
+        "forwarded_payload",
+        "forwarded_writes",
+        "arg_order",
+        "thrown_error",
+        "thrown_stage",
+        "result",
+        "has_stats",
+        "display",
+        "unit_type_ignored",
+        "effective_range",
+        "unit_predicate_air",
+        "unit_predicate_ground",
+        "candidate_unit_predicate_result",
+        "tile_predicate_result",
+        "tile_type_read",
+        "tile_block_read",
+        "target_forwarded",
+        "bullet_rotation",
+        "angle_bullet_to_aim",
+        "angle_unit_to_aim",
+        "base_rotation_added",
+        "bullet_position_read",
+        "aim_read"
+      ],
+      "tests": [
+        "test_c08_type_io_write_payload_registration",
+        "test_all_c08_type_io_write_payload_input_evidence_is_exact",
+        "test_type_io_write_payload_state",
+        "test_reference_graph_and_actual_c08_type_io_write_payload",
+        "test_c08_type_io_read_payload_registration",
+        "test_all_c08_type_io_read_payload_input_evidence_is_exact",
+        "test_type_io_read_payload_state",
+        "test_reference_graph_and_actual_c08_type_io_read_payload",
+        "test_c08_weapon_has_stats_registration",
+        "test_all_c08_weapon_has_stats_input_evidence_is_exact",
+        "test_weapon_has_stats_state",
+        "test_reference_graph_and_actual_c08_weapon_has_stats",
+        "test_c08_weapon_find_target_registration",
+        "test_all_c08_weapon_find_target_input_evidence_is_exact",
+        "test_weapon_find_target_state",
+        "test_reference_graph_and_actual_c08_weapon_find_target",
+        "test_c08_weapon_check_target_registration",
+        "test_all_c08_weapon_check_target_input_evidence_is_exact",
+        "test_weapon_check_target_state",
+        "test_reference_graph_and_actual_c08_weapon_check_target",
+        "test_c08_weapon_bullet_rotation_registration",
+        "test_all_c08_weapon_bullet_rotation_input_evidence_is_exact",
+        "test_weapon_bullet_rotation_state",
+        "test_reference_graph_and_actual_c08_weapon_bullet_rotation"
+      ],
+      "runtime_proof": "/root/C08TypeIoWritePayloadProof; /root/C08TypeIoReadPayloadProof; /root/C08WeaponHasStatsProof; /root/C08WeaponFindTargetProof; /root/C08WeaponCheckTargetProof; /root/C08WeaponBulletRotationProof",
+      "rule": "Source-backed TypeIO.writePayload(Writes,Payload); TypeIO.readPayload(Reads); Weapon.hasStats(UnitType); Weapon.findTarget(Unit,float,float,float,boolean,boolean); Weapon.checkTarget(Unit,Teamc,float,float,float); Weapon.bulletRotation(Unit,WeaponMount,float,float) state.",
+      "return_type": "Dictionary"
+    },
     "SourceUnitTypeState.source_unit_type_create_state; SourceUnitTypeState.source_unit_type_spawn_rotation_state; SourceUnitTypeState.source_unit_type_spawn_xy_state; SourceUnitTypeState.source_unit_type_spawn_xy_default_state; SourceUnitTypeState.source_unit_type_spawn_team_position_state; SourceUnitTypeState.source_unit_type_spawn_position_state": {
       "canonical_contract": "source_api_contracts.SourceUnitTypeState.source_unit_type_create_state; SourceUnitTypeState.source_unit_type_spawn_rotation_state; SourceUnitTypeState.source_unit_type_spawn_xy_state; SourceUnitTypeState.source_unit_type_spawn_xy_default_state; SourceUnitTypeState.source_unit_type_spawn_team_position_state; SourceUnitTypeState.source_unit_type_spawn_position_state",
       "status": "active",

@@ -383513,6 +383513,1254 @@
         "test_reference_graph_and_actual_c08_renderer_show_launch"
       ],
       "runtime_proof": "/root/C08RendererShowLaunchProof"
+    },
+    "source_type_io_write_payload_state_input.writes": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_write_payload_state",
+      "godot_symbol": "source_type_io_write_payload_state_input.writes",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.writePayload(Writes,Payload)",
+      "java_expr": "    public static void writePayload(Writes writes, Payload payload){",
+      "rule": "Writes stream token or null, forwarded as the SECOND callee argument with no validation.",
+      "tests": [
+        "test_c08_type_io_write_payload_registration",
+        "test_all_c08_type_io_write_payload_input_evidence_is_exact",
+        "test_type_io_write_payload_state",
+        "test_reference_graph_and_actual_c08_type_io_write_payload"
+      ],
+      "runtime_proof": "/root/C08TypeIoWritePayloadProof"
+    },
+    "source_type_io_write_payload_state_input.payload": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_write_payload_state",
+      "godot_symbol": "source_type_io_write_payload_state_input.payload",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.writePayload(Writes,Payload)",
+      "java_expr": "    public static void writePayload(Writes writes, Payload payload){",
+      "rule": "Payload token or null, forwarded as the FIRST callee argument with no validation.",
+      "tests": [
+        "test_c08_type_io_write_payload_registration",
+        "test_all_c08_type_io_write_payload_input_evidence_is_exact",
+        "test_type_io_write_payload_state",
+        "test_reference_graph_and_actual_c08_type_io_write_payload"
+      ],
+      "runtime_proof": "/root/C08TypeIoWritePayloadProof"
+    },
+    "source_type_io_write_payload_state_input.payload_write_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_write_payload_state",
+      "godot_symbol": "source_type_io_write_payload_state_input.payload_write_throws",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.writePayload(Writes,Payload)",
+      "java_expr": "        Payload.write(payload, writes);",
+      "rule": "True when the Payload.write callee throws; the throw propagates after the call.",
+      "tests": [
+        "test_c08_type_io_write_payload_registration",
+        "test_all_c08_type_io_write_payload_input_evidence_is_exact",
+        "test_type_io_write_payload_state",
+        "test_reference_graph_and_actual_c08_type_io_write_payload"
+      ],
+      "runtime_proof": "/root/C08TypeIoWritePayloadProof"
+    },
+    "source_type_io_write_payload_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_write_payload_state",
+      "godot_symbol": "source_type_io_write_payload_state_result.ops",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.writePayload(Writes,Payload)",
+      "java_expr": "        Payload.write(payload, writes);",
+      "rule": "Ordered descriptor ops: the single payload_write call with payload before writes.",
+      "tests": [
+        "test_c08_type_io_write_payload_registration",
+        "test_all_c08_type_io_write_payload_input_evidence_is_exact",
+        "test_type_io_write_payload_state",
+        "test_reference_graph_and_actual_c08_type_io_write_payload"
+      ],
+      "runtime_proof": "/root/C08TypeIoWritePayloadProof"
+    },
+    "source_type_io_write_payload_state_result.forwarded_payload": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_write_payload_state",
+      "godot_symbol": "source_type_io_write_payload_state_result.forwarded_payload",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.writePayload(Writes,Payload)",
+      "java_expr": "        Payload.write(payload, writes);",
+      "rule": "Payload token forwarded verbatim, null included.",
+      "tests": [
+        "test_c08_type_io_write_payload_registration",
+        "test_all_c08_type_io_write_payload_input_evidence_is_exact",
+        "test_type_io_write_payload_state",
+        "test_reference_graph_and_actual_c08_type_io_write_payload"
+      ],
+      "runtime_proof": "/root/C08TypeIoWritePayloadProof"
+    },
+    "source_type_io_write_payload_state_result.forwarded_writes": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_write_payload_state",
+      "godot_symbol": "source_type_io_write_payload_state_result.forwarded_writes",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.writePayload(Writes,Payload)",
+      "java_expr": "        Payload.write(payload, writes);",
+      "rule": "Writes token forwarded verbatim, null included.",
+      "tests": [
+        "test_c08_type_io_write_payload_registration",
+        "test_all_c08_type_io_write_payload_input_evidence_is_exact",
+        "test_type_io_write_payload_state",
+        "test_reference_graph_and_actual_c08_type_io_write_payload"
+      ],
+      "runtime_proof": "/root/C08TypeIoWritePayloadProof"
+    },
+    "source_type_io_write_payload_state_result.arg_order": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_write_payload_state",
+      "godot_symbol": "source_type_io_write_payload_state_result.arg_order",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.writePayload(Writes,Payload)",
+      "java_expr": "        Payload.write(payload, writes);",
+      "rule": "Callee argument order: payload first, writes second, reversed against the wrapper signature.",
+      "tests": [
+        "test_c08_type_io_write_payload_registration",
+        "test_all_c08_type_io_write_payload_input_evidence_is_exact",
+        "test_type_io_write_payload_state",
+        "test_reference_graph_and_actual_c08_type_io_write_payload"
+      ],
+      "runtime_proof": "/root/C08TypeIoWritePayloadProof"
+    },
+    "source_type_io_write_payload_state_result.thrown_error": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_write_payload_state",
+      "godot_symbol": "source_type_io_write_payload_state_result.thrown_error",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.writePayload(Writes,Payload)",
+      "java_expr": "        Payload.write(payload, writes);",
+      "rule": "callee_throw when Payload.write throws, else null.",
+      "tests": [
+        "test_c08_type_io_write_payload_registration",
+        "test_all_c08_type_io_write_payload_input_evidence_is_exact",
+        "test_type_io_write_payload_state",
+        "test_reference_graph_and_actual_c08_type_io_write_payload"
+      ],
+      "runtime_proof": "/root/C08TypeIoWritePayloadProof"
+    },
+    "source_type_io_write_payload_state_result.thrown_stage": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_write_payload_state",
+      "godot_symbol": "source_type_io_write_payload_state_result.thrown_stage",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.writePayload(Writes,Payload)",
+      "java_expr": "        Payload.write(payload, writes);",
+      "rule": "payload_write when the callee throws, else null.",
+      "tests": [
+        "test_c08_type_io_write_payload_registration",
+        "test_all_c08_type_io_write_payload_input_evidence_is_exact",
+        "test_type_io_write_payload_state",
+        "test_reference_graph_and_actual_c08_type_io_write_payload"
+      ],
+      "runtime_proof": "/root/C08TypeIoWritePayloadProof"
+    },
+    "source_type_io_read_payload_state_input.read_stream": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_payload_state",
+      "godot_symbol": "source_type_io_read_payload_state_input.read_stream",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readPayload(Reads)",
+      "java_expr": "    public static Payload readPayload(Reads read){",
+      "rule": "Reads stream token or null, forwarded to Payload.read with no validation.",
+      "tests": [
+        "test_c08_type_io_read_payload_registration",
+        "test_all_c08_type_io_read_payload_input_evidence_is_exact",
+        "test_type_io_read_payload_state",
+        "test_reference_graph_and_actual_c08_type_io_read_payload"
+      ],
+      "runtime_proof": "/root/C08TypeIoReadPayloadProof"
+    },
+    "source_type_io_read_payload_state_input.payload_read_result": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_payload_state",
+      "godot_symbol": "source_type_io_read_payload_state_input.payload_read_result",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readPayload(Reads)",
+      "java_expr": "        return Payload.read(read);",
+      "rule": "Payload.read callee result token or null, returned verbatim.",
+      "tests": [
+        "test_c08_type_io_read_payload_registration",
+        "test_all_c08_type_io_read_payload_input_evidence_is_exact",
+        "test_type_io_read_payload_state",
+        "test_reference_graph_and_actual_c08_type_io_read_payload"
+      ],
+      "runtime_proof": "/root/C08TypeIoReadPayloadProof"
+    },
+    "source_type_io_read_payload_state_input.payload_read_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_payload_state",
+      "godot_symbol": "source_type_io_read_payload_state_input.payload_read_throws",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readPayload(Reads)",
+      "java_expr": "        return Payload.read(read);",
+      "rule": "True when the Payload.read callee throws; the throw propagates and no result returns.",
+      "tests": [
+        "test_c08_type_io_read_payload_registration",
+        "test_all_c08_type_io_read_payload_input_evidence_is_exact",
+        "test_type_io_read_payload_state",
+        "test_reference_graph_and_actual_c08_type_io_read_payload"
+      ],
+      "runtime_proof": "/root/C08TypeIoReadPayloadProof"
+    },
+    "source_type_io_read_payload_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_payload_state",
+      "godot_symbol": "source_type_io_read_payload_state_result.ops",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readPayload(Reads)",
+      "java_expr": "        return Payload.read(read);",
+      "rule": "Ordered descriptor ops: the single payload_read call with the forwarded stream.",
+      "tests": [
+        "test_c08_type_io_read_payload_registration",
+        "test_all_c08_type_io_read_payload_input_evidence_is_exact",
+        "test_type_io_read_payload_state",
+        "test_reference_graph_and_actual_c08_type_io_read_payload"
+      ],
+      "runtime_proof": "/root/C08TypeIoReadPayloadProof"
+    },
+    "source_type_io_read_payload_state_result.result": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_payload_state",
+      "godot_symbol": "source_type_io_read_payload_state_result.result",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readPayload(Reads)",
+      "java_expr": "        return Payload.read(read);",
+      "rule": "Callee result returned verbatim, null included; null when the callee throws.",
+      "tests": [
+        "test_c08_type_io_read_payload_registration",
+        "test_all_c08_type_io_read_payload_input_evidence_is_exact",
+        "test_type_io_read_payload_state",
+        "test_reference_graph_and_actual_c08_type_io_read_payload"
+      ],
+      "runtime_proof": "/root/C08TypeIoReadPayloadProof"
+    },
+    "source_type_io_read_payload_state_result.thrown_error": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_payload_state",
+      "godot_symbol": "source_type_io_read_payload_state_result.thrown_error",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readPayload(Reads)",
+      "java_expr": "        return Payload.read(read);",
+      "rule": "callee_throw when Payload.read throws, else null.",
+      "tests": [
+        "test_c08_type_io_read_payload_registration",
+        "test_all_c08_type_io_read_payload_input_evidence_is_exact",
+        "test_type_io_read_payload_state",
+        "test_reference_graph_and_actual_c08_type_io_read_payload"
+      ],
+      "runtime_proof": "/root/C08TypeIoReadPayloadProof"
+    },
+    "source_type_io_read_payload_state_result.thrown_stage": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_payload_state",
+      "godot_symbol": "source_type_io_read_payload_state_result.thrown_stage",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readPayload(Reads)",
+      "java_expr": "        return Payload.read(read);",
+      "rule": "payload_read when the callee throws, else null.",
+      "tests": [
+        "test_c08_type_io_read_payload_registration",
+        "test_all_c08_type_io_read_payload_input_evidence_is_exact",
+        "test_type_io_read_payload_state",
+        "test_reference_graph_and_actual_c08_type_io_read_payload"
+      ],
+      "runtime_proof": "/root/C08TypeIoReadPayloadProof"
+    },
+    "source_weapon_has_stats_state_input.display": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_weapon_has_stats_state",
+      "godot_symbol": "source_weapon_has_stats_state_input.display",
+      "java_source": "core/src/mindustry/type/Weapon.java",
+      "java_method": "Weapon.hasStats(UnitType)",
+      "java_expr": "        return display;",
+      "rule": "Weapon display field, returned verbatim.",
+      "tests": [
+        "test_c08_weapon_has_stats_registration",
+        "test_all_c08_weapon_has_stats_input_evidence_is_exact",
+        "test_weapon_has_stats_state",
+        "test_reference_graph_and_actual_c08_weapon_has_stats"
+      ],
+      "runtime_proof": "/root/C08WeaponHasStatsProof"
+    },
+    "source_weapon_has_stats_state_input.unit_type": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_weapon_has_stats_state",
+      "godot_symbol": "source_weapon_has_stats_state_input.unit_type",
+      "java_source": "core/src/mindustry/type/Weapon.java",
+      "java_method": "Weapon.hasStats(UnitType)",
+      "java_expr": "    public boolean hasStats(UnitType u){",
+      "rule": "UnitType argument token or null; never read by the body.",
+      "tests": [
+        "test_c08_weapon_has_stats_registration",
+        "test_all_c08_weapon_has_stats_input_evidence_is_exact",
+        "test_weapon_has_stats_state",
+        "test_reference_graph_and_actual_c08_weapon_has_stats"
+      ],
+      "runtime_proof": "/root/C08WeaponHasStatsProof"
+    },
+    "source_weapon_has_stats_state_result.has_stats": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_weapon_has_stats_state",
+      "godot_symbol": "source_weapon_has_stats_state_result.has_stats",
+      "java_source": "core/src/mindustry/type/Weapon.java",
+      "java_method": "Weapon.hasStats(UnitType)",
+      "java_expr": "        return display;",
+      "rule": "The display field verbatim.",
+      "tests": [
+        "test_c08_weapon_has_stats_registration",
+        "test_all_c08_weapon_has_stats_input_evidence_is_exact",
+        "test_weapon_has_stats_state",
+        "test_reference_graph_and_actual_c08_weapon_has_stats"
+      ],
+      "runtime_proof": "/root/C08WeaponHasStatsProof"
+    },
+    "source_weapon_has_stats_state_result.display": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_weapon_has_stats_state",
+      "godot_symbol": "source_weapon_has_stats_state_result.display",
+      "java_source": "core/src/mindustry/type/Weapon.java",
+      "java_method": "Weapon.hasStats(UnitType)",
+      "java_expr": "        return display;",
+      "rule": "Display field echo.",
+      "tests": [
+        "test_c08_weapon_has_stats_registration",
+        "test_all_c08_weapon_has_stats_input_evidence_is_exact",
+        "test_weapon_has_stats_state",
+        "test_reference_graph_and_actual_c08_weapon_has_stats"
+      ],
+      "runtime_proof": "/root/C08WeaponHasStatsProof"
+    },
+    "source_weapon_has_stats_state_result.unit_type_ignored": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_weapon_has_stats_state",
+      "godot_symbol": "source_weapon_has_stats_state_result.unit_type_ignored",
+      "java_source": "core/src/mindustry/type/Weapon.java",
+      "java_method": "Weapon.hasStats(UnitType)",
+      "java_expr": "    public boolean hasStats(UnitType u){",
+      "rule": "Always true: the UnitType argument is not read, null included.",
+      "tests": [
+        "test_c08_weapon_has_stats_registration",
+        "test_all_c08_weapon_has_stats_input_evidence_is_exact",
+        "test_weapon_has_stats_state",
+        "test_reference_graph_and_actual_c08_weapon_has_stats"
+      ],
+      "runtime_proof": "/root/C08WeaponHasStatsProof"
+    },
+    "source_weapon_find_target_state_input.unit_null": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_weapon_find_target_state",
+      "godot_symbol": "source_weapon_find_target_state_input.unit_null",
+      "java_source": "core/src/mindustry/type/Weapon.java",
+      "java_method": "Weapon.findTarget(Unit,float,float,float,boolean,boolean)",
+      "java_expr": "        return Units.closestTarget(unit.team, x, y, range + Math.abs(shootY), u -> u.checkTarget(air, ground), t -> ground && (unit.type.targetUnderBlocks || !t.block.underBullets));",
+      "rule": "True for a null unit, which throws on unit.team before the callee.",
+      "tests": [
+        "test_c08_weapon_find_target_registration",
+        "test_all_c08_weapon_find_target_input_evidence_is_exact",
+        "test_weapon_find_target_state",
+        "test_reference_graph_and_actual_c08_weapon_find_target"
+      ],
+      "runtime_proof": "/root/C08WeaponFindTargetProof"
+    },
+    "source_weapon_find_target_state_input.unit_team": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_weapon_find_target_state",
+      "godot_symbol": "source_weapon_find_target_state_input.unit_team",
+      "java_source": "core/src/mindustry/type/Weapon.java",
+      "java_method": "Weapon.findTarget(Unit,float,float,float,boolean,boolean)",
+      "java_expr": "        return Units.closestTarget(unit.team, x, y, range + Math.abs(shootY), u -> u.checkTarget(air, ground), t -> ground && (unit.type.targetUnderBlocks || !t.block.underBullets));",
+      "rule": "Unit team token forwarded to closestTarget.",
+      "tests": [
+        "test_c08_weapon_find_target_registration",
+        "test_all_c08_weapon_find_target_input_evidence_is_exact",
+        "test_weapon_find_target_state",
+        "test_reference_graph_and_actual_c08_weapon_find_target"
+      ],
+      "runtime_proof": "/root/C08WeaponFindTargetProof"
+    },
+    "source_weapon_find_target_state_input.x": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_weapon_find_target_state",
+      "godot_symbol": "source_weapon_find_target_state_input.x",
+      "java_source": "core/src/mindustry/type/Weapon.java",
+      "java_method": "Weapon.findTarget(Unit,float,float,float,boolean,boolean)",
+      "java_expr": "    protected Teamc findTarget(Unit unit, float x, float y, float range, boolean air, boolean ground){",
+      "rule": "Search center x forwarded verbatim.",
+      "tests": [
+        "test_c08_weapon_find_target_registration",
+        "test_all_c08_weapon_find_target_input_evidence_is_exact",
+        "test_weapon_find_target_state",
+        "test_reference_graph_and_actual_c08_weapon_find_target"
+      ],
+      "runtime_proof": "/root/C08WeaponFindTargetProof"
+    },
+    "source_weapon_find_target_state_input.y": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_weapon_find_target_state",
+      "godot_symbol": "source_weapon_find_target_state_input.y",
+      "java_source": "core/src/mindustry/type/Weapon.java",
+      "java_method": "Weapon.findTarget(Unit,float,float,float,boolean,boolean)",
+      "java_expr": "    protected Teamc findTarget(Unit unit, float x, float y, float range, boolean air, boolean ground){",
+      "rule": "Search center y forwarded verbatim.",
+      "tests": [
+        "test_c08_weapon_find_target_registration",
+        "test_all_c08_weapon_find_target_input_evidence_is_exact",
+        "test_weapon_find_target_state",
+        "test_reference_graph_and_actual_c08_weapon_find_target"
+      ],
+      "runtime_proof": "/root/C08WeaponFindTargetProof"
+    },
+    "source_weapon_find_target_state_input.target_range": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_weapon_find_target_state",
+      "godot_symbol": "source_weapon_find_target_state_input.target_range",
+      "java_source": "core/src/mindustry/type/Weapon.java",
+      "java_method": "Weapon.findTarget(Unit,float,float,float,boolean,boolean)",
+      "java_expr": "    protected Teamc findTarget(Unit unit, float x, float y, float range, boolean air, boolean ground){",
+      "rule": "Base range; effective range adds abs(shootY).",
+      "tests": [
+        "test_c08_weapon_find_target_registration",
+        "test_all_c08_weapon_find_target_input_evidence_is_exact",
+        "test_weapon_find_target_state",
+        "test_reference_graph_and_actual_c08_weapon_find_target"
+      ],
+      "runtime_proof": "/root/C08WeaponFindTargetProof"
+    },
+    "source_weapon_find_target_state_input.shoot_y": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_weapon_find_target_state",
+      "godot_symbol": "source_weapon_find_target_state_input.shoot_y",
+      "java_source": "core/src/mindustry/type/Weapon.java",
+      "java_method": "Weapon.findTarget(Unit,float,float,float,boolean,boolean)",
+      "java_expr": "        return Units.closestTarget(unit.team, x, y, range + Math.abs(shootY), u -> u.checkTarget(air, ground), t -> ground && (unit.type.targetUnderBlocks || !t.block.underBullets));",
+      "rule": "Weapon shootY field; its absolute value widens the range, sign ignored.",
+      "tests": [
+        "test_c08_weapon_find_target_registration",
+        "test_all_c08_weapon_find_target_input_evidence_is_exact",
+        "test_weapon_find_target_state",
+        "test_reference_graph_and_actual_c08_weapon_find_target"
+      ],
+      "runtime_proof": "/root/C08WeaponFindTargetProof"
+    },
+    "source_weapon_find_target_state_input.air": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_weapon_find_target_state",
+      "godot_symbol": "source_weapon_find_target_state_input.air",
+      "java_source": "core/src/mindustry/type/Weapon.java",
+      "java_method": "Weapon.findTarget(Unit,float,float,float,boolean,boolean)",
+      "java_expr": "        return Units.closestTarget(unit.team, x, y, range + Math.abs(shootY), u -> u.checkTarget(air, ground), t -> ground && (unit.type.targetUnderBlocks || !t.block.underBullets));",
+      "rule": "Air flag forwarded to the unit predicate checkTarget.",
+      "tests": [
+        "test_c08_weapon_find_target_registration",
+        "test_all_c08_weapon_find_target_input_evidence_is_exact",
+        "test_weapon_find_target_state",
+        "test_reference_graph_and_actual_c08_weapon_find_target"
+      ],
+      "runtime_proof": "/root/C08WeaponFindTargetProof"
+    },
+    "source_weapon_find_target_state_input.ground": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_weapon_find_target_state",
+      "godot_symbol": "source_weapon_find_target_state_input.ground",
+      "java_source": "core/src/mindustry/type/Weapon.java",
+      "java_method": "Weapon.findTarget(Unit,float,float,float,boolean,boolean)",
+      "java_expr": "        return Units.closestTarget(unit.team, x, y, range + Math.abs(shootY), u -> u.checkTarget(air, ground), t -> ground && (unit.type.targetUnderBlocks || !t.block.underBullets));",
+      "rule": "Ground flag forwarded to the unit predicate and gating the tile predicate.",
+      "tests": [
+        "test_c08_weapon_find_target_registration",
+        "test_all_c08_weapon_find_target_input_evidence_is_exact",
+        "test_weapon_find_target_state",
+        "test_reference_graph_and_actual_c08_weapon_find_target"
+      ],
+      "runtime_proof": "/root/C08WeaponFindTargetProof"
+    },
+    "source_weapon_find_target_state_input.target_under_blocks": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_weapon_find_target_state",
+      "godot_symbol": "source_weapon_find_target_state_input.target_under_blocks",
+      "java_source": "core/src/mindustry/type/Weapon.java",
+      "java_method": "Weapon.findTarget(Unit,float,float,float,boolean,boolean)",
+      "java_expr": "        return Units.closestTarget(unit.team, x, y, range + Math.abs(shootY), u -> u.checkTarget(air, ground), t -> ground && (unit.type.targetUnderBlocks || !t.block.underBullets));",
+      "rule": "unit.type.targetUnderBlocks flag, or null for a missing type, which throws when the tile predicate reads it.",
+      "tests": [
+        "test_c08_weapon_find_target_registration",
+        "test_all_c08_weapon_find_target_input_evidence_is_exact",
+        "test_weapon_find_target_state",
+        "test_reference_graph_and_actual_c08_weapon_find_target"
+      ],
+      "runtime_proof": "/root/C08WeaponFindTargetProof"
+    },
+    "source_weapon_find_target_state_input.candidate_block_under_bullets": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_weapon_find_target_state",
+      "godot_symbol": "source_weapon_find_target_state_input.candidate_block_under_bullets",
+      "java_source": "core/src/mindustry/type/Weapon.java",
+      "java_method": "Weapon.findTarget(Unit,float,float,float,boolean,boolean)",
+      "java_expr": "        return Units.closestTarget(unit.team, x, y, range + Math.abs(shootY), u -> u.checkTarget(air, ground), t -> ground && (unit.type.targetUnderBlocks || !t.block.underBullets));",
+      "rule": "Candidate tile block underBullets flag, or null for a missing block, which throws when read.",
+      "tests": [
+        "test_c08_weapon_find_target_registration",
+        "test_all_c08_weapon_find_target_input_evidence_is_exact",
+        "test_weapon_find_target_state",
+        "test_reference_graph_and_actual_c08_weapon_find_target"
+      ],
+      "runtime_proof": "/root/C08WeaponFindTargetProof"
+    },
+    "source_weapon_find_target_state_input.candidate_unit_check_target": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_weapon_find_target_state",
+      "godot_symbol": "source_weapon_find_target_state_input.candidate_unit_check_target",
+      "java_source": "core/src/mindustry/type/Weapon.java",
+      "java_method": "Weapon.findTarget(Unit,float,float,float,boolean,boolean)",
+      "java_expr": "        return Units.closestTarget(unit.team, x, y, range + Math.abs(shootY), u -> u.checkTarget(air, ground), t -> ground && (unit.type.targetUnderBlocks || !t.block.underBullets));",
+      "rule": "Candidate unit checkTarget(air, ground) callee result.",
+      "tests": [
+        "test_c08_weapon_find_target_registration",
+        "test_all_c08_weapon_find_target_input_evidence_is_exact",
+        "test_weapon_find_target_state",
+        "test_reference_graph_and_actual_c08_weapon_find_target"
+      ],
+      "runtime_proof": "/root/C08WeaponFindTargetProof"
+    },
+    "source_weapon_find_target_state_input.closest_target_result": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_weapon_find_target_state",
+      "godot_symbol": "source_weapon_find_target_state_input.closest_target_result",
+      "java_source": "core/src/mindustry/type/Weapon.java",
+      "java_method": "Weapon.findTarget(Unit,float,float,float,boolean,boolean)",
+      "java_expr": "        return Units.closestTarget(unit.team, x, y, range + Math.abs(shootY), u -> u.checkTarget(air, ground), t -> ground && (unit.type.targetUnderBlocks || !t.block.underBullets));",
+      "rule": "Units.closestTarget callee result token or null, returned verbatim.",
+      "tests": [
+        "test_c08_weapon_find_target_registration",
+        "test_all_c08_weapon_find_target_input_evidence_is_exact",
+        "test_weapon_find_target_state",
+        "test_reference_graph_and_actual_c08_weapon_find_target"
+      ],
+      "runtime_proof": "/root/C08WeaponFindTargetProof"
+    },
+    "source_weapon_find_target_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_weapon_find_target_state",
+      "godot_symbol": "source_weapon_find_target_state_result.ops",
+      "java_source": "core/src/mindustry/type/Weapon.java",
+      "java_method": "Weapon.findTarget(Unit,float,float,float,boolean,boolean)",
+      "java_expr": "        return Units.closestTarget(unit.team, x, y, range + Math.abs(shootY), u -> u.checkTarget(air, ground), t -> ground && (unit.type.targetUnderBlocks || !t.block.underBullets));",
+      "rule": "Ordered descriptor ops: the closest_target call with team, x, y and effective range; empty when the unit is null.",
+      "tests": [
+        "test_c08_weapon_find_target_registration",
+        "test_all_c08_weapon_find_target_input_evidence_is_exact",
+        "test_weapon_find_target_state",
+        "test_reference_graph_and_actual_c08_weapon_find_target"
+      ],
+      "runtime_proof": "/root/C08WeaponFindTargetProof"
+    },
+    "source_weapon_find_target_state_result.effective_range": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_weapon_find_target_state",
+      "godot_symbol": "source_weapon_find_target_state_result.effective_range",
+      "java_source": "core/src/mindustry/type/Weapon.java",
+      "java_method": "Weapon.findTarget(Unit,float,float,float,boolean,boolean)",
+      "java_expr": "        return Units.closestTarget(unit.team, x, y, range + Math.abs(shootY), u -> u.checkTarget(air, ground), t -> ground && (unit.type.targetUnderBlocks || !t.block.underBullets));",
+      "rule": "range + abs(shootY) in float32.",
+      "tests": [
+        "test_c08_weapon_find_target_registration",
+        "test_all_c08_weapon_find_target_input_evidence_is_exact",
+        "test_weapon_find_target_state",
+        "test_reference_graph_and_actual_c08_weapon_find_target"
+      ],
+      "runtime_proof": "/root/C08WeaponFindTargetProof"
+    },
+    "source_weapon_find_target_state_result.unit_predicate_air": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_weapon_find_target_state",
+      "godot_symbol": "source_weapon_find_target_state_result.unit_predicate_air",
+      "java_source": "core/src/mindustry/type/Weapon.java",
+      "java_method": "Weapon.findTarget(Unit,float,float,float,boolean,boolean)",
+      "java_expr": "        return Units.closestTarget(unit.team, x, y, range + Math.abs(shootY), u -> u.checkTarget(air, ground), t -> ground && (unit.type.targetUnderBlocks || !t.block.underBullets));",
+      "rule": "Air flag forwarded to the unit predicate.",
+      "tests": [
+        "test_c08_weapon_find_target_registration",
+        "test_all_c08_weapon_find_target_input_evidence_is_exact",
+        "test_weapon_find_target_state",
+        "test_reference_graph_and_actual_c08_weapon_find_target"
+      ],
+      "runtime_proof": "/root/C08WeaponFindTargetProof"
+    },
+    "source_weapon_find_target_state_result.unit_predicate_ground": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_weapon_find_target_state",
+      "godot_symbol": "source_weapon_find_target_state_result.unit_predicate_ground",
+      "java_source": "core/src/mindustry/type/Weapon.java",
+      "java_method": "Weapon.findTarget(Unit,float,float,float,boolean,boolean)",
+      "java_expr": "        return Units.closestTarget(unit.team, x, y, range + Math.abs(shootY), u -> u.checkTarget(air, ground), t -> ground && (unit.type.targetUnderBlocks || !t.block.underBullets));",
+      "rule": "Ground flag forwarded to the unit predicate.",
+      "tests": [
+        "test_c08_weapon_find_target_registration",
+        "test_all_c08_weapon_find_target_input_evidence_is_exact",
+        "test_weapon_find_target_state",
+        "test_reference_graph_and_actual_c08_weapon_find_target"
+      ],
+      "runtime_proof": "/root/C08WeaponFindTargetProof"
+    },
+    "source_weapon_find_target_state_result.candidate_unit_predicate_result": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_weapon_find_target_state",
+      "godot_symbol": "source_weapon_find_target_state_result.candidate_unit_predicate_result",
+      "java_source": "core/src/mindustry/type/Weapon.java",
+      "java_method": "Weapon.findTarget(Unit,float,float,float,boolean,boolean)",
+      "java_expr": "        return Units.closestTarget(unit.team, x, y, range + Math.abs(shootY), u -> u.checkTarget(air, ground), t -> ground && (unit.type.targetUnderBlocks || !t.block.underBullets));",
+      "rule": "Candidate unit predicate result verbatim.",
+      "tests": [
+        "test_c08_weapon_find_target_registration",
+        "test_all_c08_weapon_find_target_input_evidence_is_exact",
+        "test_weapon_find_target_state",
+        "test_reference_graph_and_actual_c08_weapon_find_target"
+      ],
+      "runtime_proof": "/root/C08WeaponFindTargetProof"
+    },
+    "source_weapon_find_target_state_result.tile_predicate_result": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_weapon_find_target_state",
+      "godot_symbol": "source_weapon_find_target_state_result.tile_predicate_result",
+      "java_source": "core/src/mindustry/type/Weapon.java",
+      "java_method": "Weapon.findTarget(Unit,float,float,float,boolean,boolean)",
+      "java_expr": "        return Units.closestTarget(unit.team, x, y, range + Math.abs(shootY), u -> u.checkTarget(air, ground), t -> ground && (unit.type.targetUnderBlocks || !t.block.underBullets));",
+      "rule": "Tile predicate result on the candidate, null when it throws.",
+      "tests": [
+        "test_c08_weapon_find_target_registration",
+        "test_all_c08_weapon_find_target_input_evidence_is_exact",
+        "test_weapon_find_target_state",
+        "test_reference_graph_and_actual_c08_weapon_find_target"
+      ],
+      "runtime_proof": "/root/C08WeaponFindTargetProof"
+    },
+    "source_weapon_find_target_state_result.tile_type_read": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_weapon_find_target_state",
+      "godot_symbol": "source_weapon_find_target_state_result.tile_type_read",
+      "java_source": "core/src/mindustry/type/Weapon.java",
+      "java_method": "Weapon.findTarget(Unit,float,float,float,boolean,boolean)",
+      "java_expr": "        return Units.closestTarget(unit.team, x, y, range + Math.abs(shootY), u -> u.checkTarget(air, ground), t -> ground && (unit.type.targetUnderBlocks || !t.block.underBullets));",
+      "rule": "True when the tile predicate reads unit.type.targetUnderBlocks; false when ground short-circuits.",
+      "tests": [
+        "test_c08_weapon_find_target_registration",
+        "test_all_c08_weapon_find_target_input_evidence_is_exact",
+        "test_weapon_find_target_state",
+        "test_reference_graph_and_actual_c08_weapon_find_target"
+      ],
+      "runtime_proof": "/root/C08WeaponFindTargetProof"
+    },
+    "source_weapon_find_target_state_result.tile_block_read": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_weapon_find_target_state",
+      "godot_symbol": "source_weapon_find_target_state_result.tile_block_read",
+      "java_source": "core/src/mindustry/type/Weapon.java",
+      "java_method": "Weapon.findTarget(Unit,float,float,float,boolean,boolean)",
+      "java_expr": "        return Units.closestTarget(unit.team, x, y, range + Math.abs(shootY), u -> u.checkTarget(air, ground), t -> ground && (unit.type.targetUnderBlocks || !t.block.underBullets));",
+      "rule": "True when the tile predicate reads t.block.underBullets; false on either short-circuit.",
+      "tests": [
+        "test_c08_weapon_find_target_registration",
+        "test_all_c08_weapon_find_target_input_evidence_is_exact",
+        "test_weapon_find_target_state",
+        "test_reference_graph_and_actual_c08_weapon_find_target"
+      ],
+      "runtime_proof": "/root/C08WeaponFindTargetProof"
+    },
+    "source_weapon_find_target_state_result.result": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_weapon_find_target_state",
+      "godot_symbol": "source_weapon_find_target_state_result.result",
+      "java_source": "core/src/mindustry/type/Weapon.java",
+      "java_method": "Weapon.findTarget(Unit,float,float,float,boolean,boolean)",
+      "java_expr": "        return Units.closestTarget(unit.team, x, y, range + Math.abs(shootY), u -> u.checkTarget(air, ground), t -> ground && (unit.type.targetUnderBlocks || !t.block.underBullets));",
+      "rule": "Closest target callee result verbatim, null included and on throw.",
+      "tests": [
+        "test_c08_weapon_find_target_registration",
+        "test_all_c08_weapon_find_target_input_evidence_is_exact",
+        "test_weapon_find_target_state",
+        "test_reference_graph_and_actual_c08_weapon_find_target"
+      ],
+      "runtime_proof": "/root/C08WeaponFindTargetProof"
+    },
+    "source_weapon_find_target_state_result.thrown_error": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_weapon_find_target_state",
+      "godot_symbol": "source_weapon_find_target_state_result.thrown_error",
+      "java_source": "core/src/mindustry/type/Weapon.java",
+      "java_method": "Weapon.findTarget(Unit,float,float,float,boolean,boolean)",
+      "java_expr": "        return Units.closestTarget(unit.team, x, y, range + Math.abs(shootY), u -> u.checkTarget(air, ground), t -> ground && (unit.type.targetUnderBlocks || !t.block.underBullets));",
+      "rule": "NullPointerException for a null unit or a null flag read inside the tile predicate, else null.",
+      "tests": [
+        "test_c08_weapon_find_target_registration",
+        "test_all_c08_weapon_find_target_input_evidence_is_exact",
+        "test_weapon_find_target_state",
+        "test_reference_graph_and_actual_c08_weapon_find_target"
+      ],
+      "runtime_proof": "/root/C08WeaponFindTargetProof"
+    },
+    "source_weapon_find_target_state_result.thrown_stage": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_weapon_find_target_state",
+      "godot_symbol": "source_weapon_find_target_state_result.thrown_stage",
+      "java_source": "core/src/mindustry/type/Weapon.java",
+      "java_method": "Weapon.findTarget(Unit,float,float,float,boolean,boolean)",
+      "java_expr": "        return Units.closestTarget(unit.team, x, y, range + Math.abs(shootY), u -> u.checkTarget(air, ground), t -> ground && (unit.type.targetUnderBlocks || !t.block.underBullets));",
+      "rule": "unit_team, tile_predicate_target_under_blocks or tile_predicate_block, else null.",
+      "tests": [
+        "test_c08_weapon_find_target_registration",
+        "test_all_c08_weapon_find_target_input_evidence_is_exact",
+        "test_weapon_find_target_state",
+        "test_reference_graph_and_actual_c08_weapon_find_target"
+      ],
+      "runtime_proof": "/root/C08WeaponFindTargetProof"
+    },
+    "source_weapon_check_target_state_input.unit_null": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_weapon_check_target_state",
+      "godot_symbol": "source_weapon_check_target_state_input.unit_null",
+      "java_source": "core/src/mindustry/type/Weapon.java",
+      "java_method": "Weapon.checkTarget(Unit,Teamc,float,float,float)",
+      "java_expr": "        return Units.invalidateTarget(target, unit.team, x, y, range + Math.abs(shootY));",
+      "rule": "True for a null unit, which throws on unit.team before the callee.",
+      "tests": [
+        "test_c08_weapon_check_target_registration",
+        "test_all_c08_weapon_check_target_input_evidence_is_exact",
+        "test_weapon_check_target_state",
+        "test_reference_graph_and_actual_c08_weapon_check_target"
+      ],
+      "runtime_proof": "/root/C08WeaponCheckTargetProof"
+    },
+    "source_weapon_check_target_state_input.unit_team": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_weapon_check_target_state",
+      "godot_symbol": "source_weapon_check_target_state_input.unit_team",
+      "java_source": "core/src/mindustry/type/Weapon.java",
+      "java_method": "Weapon.checkTarget(Unit,Teamc,float,float,float)",
+      "java_expr": "        return Units.invalidateTarget(target, unit.team, x, y, range + Math.abs(shootY));",
+      "rule": "Unit team token forwarded to invalidateTarget.",
+      "tests": [
+        "test_c08_weapon_check_target_registration",
+        "test_all_c08_weapon_check_target_input_evidence_is_exact",
+        "test_weapon_check_target_state",
+        "test_reference_graph_and_actual_c08_weapon_check_target"
+      ],
+      "runtime_proof": "/root/C08WeaponCheckTargetProof"
+    },
+    "source_weapon_check_target_state_input.target": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_weapon_check_target_state",
+      "godot_symbol": "source_weapon_check_target_state_input.target",
+      "java_source": "core/src/mindustry/type/Weapon.java",
+      "java_method": "Weapon.checkTarget(Unit,Teamc,float,float,float)",
+      "java_expr": "    protected boolean checkTarget(Unit unit, Teamc target, float x, float y, float range){",
+      "rule": "Target token or null, forwarded with no guard for the callee to decide.",
+      "tests": [
+        "test_c08_weapon_check_target_registration",
+        "test_all_c08_weapon_check_target_input_evidence_is_exact",
+        "test_weapon_check_target_state",
+        "test_reference_graph_and_actual_c08_weapon_check_target"
+      ],
+      "runtime_proof": "/root/C08WeaponCheckTargetProof"
+    },
+    "source_weapon_check_target_state_input.x": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_weapon_check_target_state",
+      "godot_symbol": "source_weapon_check_target_state_input.x",
+      "java_source": "core/src/mindustry/type/Weapon.java",
+      "java_method": "Weapon.checkTarget(Unit,Teamc,float,float,float)",
+      "java_expr": "    protected boolean checkTarget(Unit unit, Teamc target, float x, float y, float range){",
+      "rule": "Check center x forwarded verbatim.",
+      "tests": [
+        "test_c08_weapon_check_target_registration",
+        "test_all_c08_weapon_check_target_input_evidence_is_exact",
+        "test_weapon_check_target_state",
+        "test_reference_graph_and_actual_c08_weapon_check_target"
+      ],
+      "runtime_proof": "/root/C08WeaponCheckTargetProof"
+    },
+    "source_weapon_check_target_state_input.y": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_weapon_check_target_state",
+      "godot_symbol": "source_weapon_check_target_state_input.y",
+      "java_source": "core/src/mindustry/type/Weapon.java",
+      "java_method": "Weapon.checkTarget(Unit,Teamc,float,float,float)",
+      "java_expr": "    protected boolean checkTarget(Unit unit, Teamc target, float x, float y, float range){",
+      "rule": "Check center y forwarded verbatim.",
+      "tests": [
+        "test_c08_weapon_check_target_registration",
+        "test_all_c08_weapon_check_target_input_evidence_is_exact",
+        "test_weapon_check_target_state",
+        "test_reference_graph_and_actual_c08_weapon_check_target"
+      ],
+      "runtime_proof": "/root/C08WeaponCheckTargetProof"
+    },
+    "source_weapon_check_target_state_input.target_range": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_weapon_check_target_state",
+      "godot_symbol": "source_weapon_check_target_state_input.target_range",
+      "java_source": "core/src/mindustry/type/Weapon.java",
+      "java_method": "Weapon.checkTarget(Unit,Teamc,float,float,float)",
+      "java_expr": "    protected boolean checkTarget(Unit unit, Teamc target, float x, float y, float range){",
+      "rule": "Base range; effective range adds abs(shootY).",
+      "tests": [
+        "test_c08_weapon_check_target_registration",
+        "test_all_c08_weapon_check_target_input_evidence_is_exact",
+        "test_weapon_check_target_state",
+        "test_reference_graph_and_actual_c08_weapon_check_target"
+      ],
+      "runtime_proof": "/root/C08WeaponCheckTargetProof"
+    },
+    "source_weapon_check_target_state_input.shoot_y": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_weapon_check_target_state",
+      "godot_symbol": "source_weapon_check_target_state_input.shoot_y",
+      "java_source": "core/src/mindustry/type/Weapon.java",
+      "java_method": "Weapon.checkTarget(Unit,Teamc,float,float,float)",
+      "java_expr": "        return Units.invalidateTarget(target, unit.team, x, y, range + Math.abs(shootY));",
+      "rule": "Weapon shootY field; its absolute value widens the range, sign ignored.",
+      "tests": [
+        "test_c08_weapon_check_target_registration",
+        "test_all_c08_weapon_check_target_input_evidence_is_exact",
+        "test_weapon_check_target_state",
+        "test_reference_graph_and_actual_c08_weapon_check_target"
+      ],
+      "runtime_proof": "/root/C08WeaponCheckTargetProof"
+    },
+    "source_weapon_check_target_state_input.invalidate_target_result": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_weapon_check_target_state",
+      "godot_symbol": "source_weapon_check_target_state_input.invalidate_target_result",
+      "java_source": "core/src/mindustry/type/Weapon.java",
+      "java_method": "Weapon.checkTarget(Unit,Teamc,float,float,float)",
+      "java_expr": "        return Units.invalidateTarget(target, unit.team, x, y, range + Math.abs(shootY));",
+      "rule": "Units.invalidateTarget callee verdict, true meaning the target is invalid.",
+      "tests": [
+        "test_c08_weapon_check_target_registration",
+        "test_all_c08_weapon_check_target_input_evidence_is_exact",
+        "test_weapon_check_target_state",
+        "test_reference_graph_and_actual_c08_weapon_check_target"
+      ],
+      "runtime_proof": "/root/C08WeaponCheckTargetProof"
+    },
+    "source_weapon_check_target_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_weapon_check_target_state",
+      "godot_symbol": "source_weapon_check_target_state_result.ops",
+      "java_source": "core/src/mindustry/type/Weapon.java",
+      "java_method": "Weapon.checkTarget(Unit,Teamc,float,float,float)",
+      "java_expr": "        return Units.invalidateTarget(target, unit.team, x, y, range + Math.abs(shootY));",
+      "rule": "Ordered descriptor ops: the invalidate_target call with target, team, x, y and effective range; empty when the unit is null.",
+      "tests": [
+        "test_c08_weapon_check_target_registration",
+        "test_all_c08_weapon_check_target_input_evidence_is_exact",
+        "test_weapon_check_target_state",
+        "test_reference_graph_and_actual_c08_weapon_check_target"
+      ],
+      "runtime_proof": "/root/C08WeaponCheckTargetProof"
+    },
+    "source_weapon_check_target_state_result.effective_range": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_weapon_check_target_state",
+      "godot_symbol": "source_weapon_check_target_state_result.effective_range",
+      "java_source": "core/src/mindustry/type/Weapon.java",
+      "java_method": "Weapon.checkTarget(Unit,Teamc,float,float,float)",
+      "java_expr": "        return Units.invalidateTarget(target, unit.team, x, y, range + Math.abs(shootY));",
+      "rule": "range + abs(shootY) in float32, same formula as findTarget.",
+      "tests": [
+        "test_c08_weapon_check_target_registration",
+        "test_all_c08_weapon_check_target_input_evidence_is_exact",
+        "test_weapon_check_target_state",
+        "test_reference_graph_and_actual_c08_weapon_check_target"
+      ],
+      "runtime_proof": "/root/C08WeaponCheckTargetProof"
+    },
+    "source_weapon_check_target_state_result.target_forwarded": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_weapon_check_target_state",
+      "godot_symbol": "source_weapon_check_target_state_result.target_forwarded",
+      "java_source": "core/src/mindustry/type/Weapon.java",
+      "java_method": "Weapon.checkTarget(Unit,Teamc,float,float,float)",
+      "java_expr": "        return Units.invalidateTarget(target, unit.team, x, y, range + Math.abs(shootY));",
+      "rule": "Target token forwarded verbatim, null included.",
+      "tests": [
+        "test_c08_weapon_check_target_registration",
+        "test_all_c08_weapon_check_target_input_evidence_is_exact",
+        "test_weapon_check_target_state",
+        "test_reference_graph_and_actual_c08_weapon_check_target"
+      ],
+      "runtime_proof": "/root/C08WeaponCheckTargetProof"
+    },
+    "source_weapon_check_target_state_result.result": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_weapon_check_target_state",
+      "godot_symbol": "source_weapon_check_target_state_result.result",
+      "java_source": "core/src/mindustry/type/Weapon.java",
+      "java_method": "Weapon.checkTarget(Unit,Teamc,float,float,float)",
+      "java_expr": "        return Units.invalidateTarget(target, unit.team, x, y, range + Math.abs(shootY));",
+      "rule": "Callee verdict verbatim, true meaning invalid; null on throw.",
+      "tests": [
+        "test_c08_weapon_check_target_registration",
+        "test_all_c08_weapon_check_target_input_evidence_is_exact",
+        "test_weapon_check_target_state",
+        "test_reference_graph_and_actual_c08_weapon_check_target"
+      ],
+      "runtime_proof": "/root/C08WeaponCheckTargetProof"
+    },
+    "source_weapon_check_target_state_result.thrown_error": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_weapon_check_target_state",
+      "godot_symbol": "source_weapon_check_target_state_result.thrown_error",
+      "java_source": "core/src/mindustry/type/Weapon.java",
+      "java_method": "Weapon.checkTarget(Unit,Teamc,float,float,float)",
+      "java_expr": "        return Units.invalidateTarget(target, unit.team, x, y, range + Math.abs(shootY));",
+      "rule": "NullPointerException for a null unit, else null.",
+      "tests": [
+        "test_c08_weapon_check_target_registration",
+        "test_all_c08_weapon_check_target_input_evidence_is_exact",
+        "test_weapon_check_target_state",
+        "test_reference_graph_and_actual_c08_weapon_check_target"
+      ],
+      "runtime_proof": "/root/C08WeaponCheckTargetProof"
+    },
+    "source_weapon_check_target_state_result.thrown_stage": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_weapon_check_target_state",
+      "godot_symbol": "source_weapon_check_target_state_result.thrown_stage",
+      "java_source": "core/src/mindustry/type/Weapon.java",
+      "java_method": "Weapon.checkTarget(Unit,Teamc,float,float,float)",
+      "java_expr": "        return Units.invalidateTarget(target, unit.team, x, y, range + Math.abs(shootY));",
+      "rule": "unit_team for a null unit, else null.",
+      "tests": [
+        "test_c08_weapon_check_target_registration",
+        "test_all_c08_weapon_check_target_input_evidence_is_exact",
+        "test_weapon_check_target_state",
+        "test_reference_graph_and_actual_c08_weapon_check_target"
+      ],
+      "runtime_proof": "/root/C08WeaponCheckTargetProof"
+    },
+    "source_weapon_bullet_rotation_state_input.rotate": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_weapon_bullet_rotation_state",
+      "godot_symbol": "source_weapon_bullet_rotation_state_input.rotate",
+      "java_source": "core/src/mindustry/type/Weapon.java",
+      "java_method": "Weapon.bulletRotation(Unit,WeaponMount,float,float)",
+      "java_expr": "    protected float bulletRotation(Unit unit, WeaponMount mount, float bulletX, float bulletY){",
+      "rule": "Weapon rotate field selecting the leg.",
+      "tests": [
+        "test_c08_weapon_bullet_rotation_registration",
+        "test_all_c08_weapon_bullet_rotation_input_evidence_is_exact",
+        "test_weapon_bullet_rotation_state",
+        "test_reference_graph_and_actual_c08_weapon_bullet_rotation"
+      ],
+      "runtime_proof": "/root/C08WeaponBulletRotationProof"
+    },
+    "source_weapon_bullet_rotation_state_input.unit_null": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_weapon_bullet_rotation_state",
+      "godot_symbol": "source_weapon_bullet_rotation_state_input.unit_null",
+      "java_source": "core/src/mindustry/type/Weapon.java",
+      "java_method": "Weapon.bulletRotation(Unit,WeaponMount,float,float)",
+      "java_expr": "    protected float bulletRotation(Unit unit, WeaponMount mount, float bulletX, float bulletY){",
+      "rule": "True for a null unit, throwing on unit.rotation at its evaluation point.",
+      "tests": [
+        "test_c08_weapon_bullet_rotation_registration",
+        "test_all_c08_weapon_bullet_rotation_input_evidence_is_exact",
+        "test_weapon_bullet_rotation_state",
+        "test_reference_graph_and_actual_c08_weapon_bullet_rotation"
+      ],
+      "runtime_proof": "/root/C08WeaponBulletRotationProof"
+    },
+    "source_weapon_bullet_rotation_state_input.unit_rotation": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_weapon_bullet_rotation_state",
+      "godot_symbol": "source_weapon_bullet_rotation_state_input.unit_rotation",
+      "java_source": "core/src/mindustry/type/Weapon.java",
+      "java_method": "Weapon.bulletRotation(Unit,WeaponMount,float,float)",
+      "java_expr": "    protected float bulletRotation(Unit unit, WeaponMount mount, float bulletX, float bulletY){",
+      "rule": "Unit rotation in degrees, never normalized.",
+      "tests": [
+        "test_c08_weapon_bullet_rotation_registration",
+        "test_all_c08_weapon_bullet_rotation_input_evidence_is_exact",
+        "test_weapon_bullet_rotation_state",
+        "test_reference_graph_and_actual_c08_weapon_bullet_rotation"
+      ],
+      "runtime_proof": "/root/C08WeaponBulletRotationProof"
+    },
+    "source_weapon_bullet_rotation_state_input.unit_x": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_weapon_bullet_rotation_state",
+      "godot_symbol": "source_weapon_bullet_rotation_state_input.unit_x",
+      "java_source": "core/src/mindustry/type/Weapon.java",
+      "java_method": "Weapon.bulletRotation(Unit,WeaponMount,float,float)",
+      "java_expr": "    protected float bulletRotation(Unit unit, WeaponMount mount, float bulletX, float bulletY){",
+      "rule": "Unit x for angleTo in the fixed leg.",
+      "tests": [
+        "test_c08_weapon_bullet_rotation_registration",
+        "test_all_c08_weapon_bullet_rotation_input_evidence_is_exact",
+        "test_weapon_bullet_rotation_state",
+        "test_reference_graph_and_actual_c08_weapon_bullet_rotation"
+      ],
+      "runtime_proof": "/root/C08WeaponBulletRotationProof"
+    },
+    "source_weapon_bullet_rotation_state_input.unit_y": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_weapon_bullet_rotation_state",
+      "godot_symbol": "source_weapon_bullet_rotation_state_input.unit_y",
+      "java_source": "core/src/mindustry/type/Weapon.java",
+      "java_method": "Weapon.bulletRotation(Unit,WeaponMount,float,float)",
+      "java_expr": "    protected float bulletRotation(Unit unit, WeaponMount mount, float bulletX, float bulletY){",
+      "rule": "Unit y for angleTo in the fixed leg.",
+      "tests": [
+        "test_c08_weapon_bullet_rotation_registration",
+        "test_all_c08_weapon_bullet_rotation_input_evidence_is_exact",
+        "test_weapon_bullet_rotation_state",
+        "test_reference_graph_and_actual_c08_weapon_bullet_rotation"
+      ],
+      "runtime_proof": "/root/C08WeaponBulletRotationProof"
+    },
+    "source_weapon_bullet_rotation_state_input.mount_null": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_weapon_bullet_rotation_state",
+      "godot_symbol": "source_weapon_bullet_rotation_state_input.mount_null",
+      "java_source": "core/src/mindustry/type/Weapon.java",
+      "java_method": "Weapon.bulletRotation(Unit,WeaponMount,float,float)",
+      "java_expr": "    protected float bulletRotation(Unit unit, WeaponMount mount, float bulletX, float bulletY){",
+      "rule": "True for a null mount, throwing on mount.rotation or mount.aimX by leg.",
+      "tests": [
+        "test_c08_weapon_bullet_rotation_registration",
+        "test_all_c08_weapon_bullet_rotation_input_evidence_is_exact",
+        "test_weapon_bullet_rotation_state",
+        "test_reference_graph_and_actual_c08_weapon_bullet_rotation"
+      ],
+      "runtime_proof": "/root/C08WeaponBulletRotationProof"
+    },
+    "source_weapon_bullet_rotation_state_input.mount_rotation": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_weapon_bullet_rotation_state",
+      "godot_symbol": "source_weapon_bullet_rotation_state_input.mount_rotation",
+      "java_source": "core/src/mindustry/type/Weapon.java",
+      "java_method": "Weapon.bulletRotation(Unit,WeaponMount,float,float)",
+      "java_expr": "    protected float bulletRotation(Unit unit, WeaponMount mount, float bulletX, float bulletY){",
+      "rule": "Mount rotation in degrees for the rotate leg.",
+      "tests": [
+        "test_c08_weapon_bullet_rotation_registration",
+        "test_all_c08_weapon_bullet_rotation_input_evidence_is_exact",
+        "test_weapon_bullet_rotation_state",
+        "test_reference_graph_and_actual_c08_weapon_bullet_rotation"
+      ],
+      "runtime_proof": "/root/C08WeaponBulletRotationProof"
+    },
+    "source_weapon_bullet_rotation_state_input.mount_aim_x": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_weapon_bullet_rotation_state",
+      "godot_symbol": "source_weapon_bullet_rotation_state_input.mount_aim_x",
+      "java_source": "core/src/mindustry/type/Weapon.java",
+      "java_method": "Weapon.bulletRotation(Unit,WeaponMount,float,float)",
+      "java_expr": "    protected float bulletRotation(Unit unit, WeaponMount mount, float bulletX, float bulletY){",
+      "rule": "Mount aim x for the fixed leg.",
+      "tests": [
+        "test_c08_weapon_bullet_rotation_registration",
+        "test_all_c08_weapon_bullet_rotation_input_evidence_is_exact",
+        "test_weapon_bullet_rotation_state",
+        "test_reference_graph_and_actual_c08_weapon_bullet_rotation"
+      ],
+      "runtime_proof": "/root/C08WeaponBulletRotationProof"
+    },
+    "source_weapon_bullet_rotation_state_input.mount_aim_y": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_weapon_bullet_rotation_state",
+      "godot_symbol": "source_weapon_bullet_rotation_state_input.mount_aim_y",
+      "java_source": "core/src/mindustry/type/Weapon.java",
+      "java_method": "Weapon.bulletRotation(Unit,WeaponMount,float,float)",
+      "java_expr": "    protected float bulletRotation(Unit unit, WeaponMount mount, float bulletX, float bulletY){",
+      "rule": "Mount aim y for the fixed leg.",
+      "tests": [
+        "test_c08_weapon_bullet_rotation_registration",
+        "test_all_c08_weapon_bullet_rotation_input_evidence_is_exact",
+        "test_weapon_bullet_rotation_state",
+        "test_reference_graph_and_actual_c08_weapon_bullet_rotation"
+      ],
+      "runtime_proof": "/root/C08WeaponBulletRotationProof"
+    },
+    "source_weapon_bullet_rotation_state_input.bullet_x": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_weapon_bullet_rotation_state",
+      "godot_symbol": "source_weapon_bullet_rotation_state_input.bullet_x",
+      "java_source": "core/src/mindustry/type/Weapon.java",
+      "java_method": "Weapon.bulletRotation(Unit,WeaponMount,float,float)",
+      "java_expr": "    protected float bulletRotation(Unit unit, WeaponMount mount, float bulletX, float bulletY){",
+      "rule": "Bullet spawn x for the fixed leg; unread in the rotate leg.",
+      "tests": [
+        "test_c08_weapon_bullet_rotation_registration",
+        "test_all_c08_weapon_bullet_rotation_input_evidence_is_exact",
+        "test_weapon_bullet_rotation_state",
+        "test_reference_graph_and_actual_c08_weapon_bullet_rotation"
+      ],
+      "runtime_proof": "/root/C08WeaponBulletRotationProof"
+    },
+    "source_weapon_bullet_rotation_state_input.bullet_y": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_weapon_bullet_rotation_state",
+      "godot_symbol": "source_weapon_bullet_rotation_state_input.bullet_y",
+      "java_source": "core/src/mindustry/type/Weapon.java",
+      "java_method": "Weapon.bulletRotation(Unit,WeaponMount,float,float)",
+      "java_expr": "    protected float bulletRotation(Unit unit, WeaponMount mount, float bulletX, float bulletY){",
+      "rule": "Bullet spawn y for the fixed leg; unread in the rotate leg.",
+      "tests": [
+        "test_c08_weapon_bullet_rotation_registration",
+        "test_all_c08_weapon_bullet_rotation_input_evidence_is_exact",
+        "test_weapon_bullet_rotation_state",
+        "test_reference_graph_and_actual_c08_weapon_bullet_rotation"
+      ],
+      "runtime_proof": "/root/C08WeaponBulletRotationProof"
+    },
+    "source_weapon_bullet_rotation_state_input.base_rotation": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_weapon_bullet_rotation_state",
+      "godot_symbol": "source_weapon_bullet_rotation_state_input.base_rotation",
+      "java_source": "core/src/mindustry/type/Weapon.java",
+      "java_method": "Weapon.bulletRotation(Unit,WeaponMount,float,float)",
+      "java_expr": "    protected float bulletRotation(Unit unit, WeaponMount mount, float bulletX, float bulletY){",
+      "rule": "Weapon baseRotation, added only in the fixed leg.",
+      "tests": [
+        "test_c08_weapon_bullet_rotation_registration",
+        "test_all_c08_weapon_bullet_rotation_input_evidence_is_exact",
+        "test_weapon_bullet_rotation_state",
+        "test_reference_graph_and_actual_c08_weapon_bullet_rotation"
+      ],
+      "runtime_proof": "/root/C08WeaponBulletRotationProof"
+    },
+    "source_weapon_bullet_rotation_state_result.bullet_rotation": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_weapon_bullet_rotation_state",
+      "godot_symbol": "source_weapon_bullet_rotation_state_result.bullet_rotation",
+      "java_source": "core/src/mindustry/type/Weapon.java",
+      "java_method": "Weapon.bulletRotation(Unit,WeaponMount,float,float)",
+      "java_expr": "    protected float bulletRotation(Unit unit, WeaponMount mount, float bulletX, float bulletY){",
+      "rule": "Computed rotation in float32 with no normalization; null on throw.",
+      "tests": [
+        "test_c08_weapon_bullet_rotation_registration",
+        "test_all_c08_weapon_bullet_rotation_input_evidence_is_exact",
+        "test_weapon_bullet_rotation_state",
+        "test_reference_graph_and_actual_c08_weapon_bullet_rotation"
+      ],
+      "runtime_proof": "/root/C08WeaponBulletRotationProof"
+    },
+    "source_weapon_bullet_rotation_state_result.angle_bullet_to_aim": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_weapon_bullet_rotation_state",
+      "godot_symbol": "source_weapon_bullet_rotation_state_result.angle_bullet_to_aim",
+      "java_source": "core/src/mindustry/type/Weapon.java",
+      "java_method": "Weapon.bulletRotation(Unit,WeaponMount,float,float)",
+      "java_expr": "    protected float bulletRotation(Unit unit, WeaponMount mount, float bulletX, float bulletY){",
+      "rule": "Angles.angle(bulletX, bulletY, aimX, aimY) in the fixed leg, else null.",
+      "tests": [
+        "test_c08_weapon_bullet_rotation_registration",
+        "test_all_c08_weapon_bullet_rotation_input_evidence_is_exact",
+        "test_weapon_bullet_rotation_state",
+        "test_reference_graph_and_actual_c08_weapon_bullet_rotation"
+      ],
+      "runtime_proof": "/root/C08WeaponBulletRotationProof"
+    },
+    "source_weapon_bullet_rotation_state_result.angle_unit_to_aim": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_weapon_bullet_rotation_state",
+      "godot_symbol": "source_weapon_bullet_rotation_state_result.angle_unit_to_aim",
+      "java_source": "core/src/mindustry/type/Weapon.java",
+      "java_method": "Weapon.bulletRotation(Unit,WeaponMount,float,float)",
+      "java_expr": "    protected float bulletRotation(Unit unit, WeaponMount mount, float bulletX, float bulletY){",
+      "rule": "unit.angleTo(aimX, aimY) in the fixed leg, else null.",
+      "tests": [
+        "test_c08_weapon_bullet_rotation_registration",
+        "test_all_c08_weapon_bullet_rotation_input_evidence_is_exact",
+        "test_weapon_bullet_rotation_state",
+        "test_reference_graph_and_actual_c08_weapon_bullet_rotation"
+      ],
+      "runtime_proof": "/root/C08WeaponBulletRotationProof"
+    },
+    "source_weapon_bullet_rotation_state_result.base_rotation_added": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_weapon_bullet_rotation_state",
+      "godot_symbol": "source_weapon_bullet_rotation_state_result.base_rotation_added",
+      "java_source": "core/src/mindustry/type/Weapon.java",
+      "java_method": "Weapon.bulletRotation(Unit,WeaponMount,float,float)",
+      "java_expr": "    protected float bulletRotation(Unit unit, WeaponMount mount, float bulletX, float bulletY){",
+      "rule": "True only in the fixed leg.",
+      "tests": [
+        "test_c08_weapon_bullet_rotation_registration",
+        "test_all_c08_weapon_bullet_rotation_input_evidence_is_exact",
+        "test_weapon_bullet_rotation_state",
+        "test_reference_graph_and_actual_c08_weapon_bullet_rotation"
+      ],
+      "runtime_proof": "/root/C08WeaponBulletRotationProof"
+    },
+    "source_weapon_bullet_rotation_state_result.bullet_position_read": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_weapon_bullet_rotation_state",
+      "godot_symbol": "source_weapon_bullet_rotation_state_result.bullet_position_read",
+      "java_source": "core/src/mindustry/type/Weapon.java",
+      "java_method": "Weapon.bulletRotation(Unit,WeaponMount,float,float)",
+      "java_expr": "    protected float bulletRotation(Unit unit, WeaponMount mount, float bulletX, float bulletY){",
+      "rule": "True only in the fixed leg; the rotate leg never reads bulletX/bulletY.",
+      "tests": [
+        "test_c08_weapon_bullet_rotation_registration",
+        "test_all_c08_weapon_bullet_rotation_input_evidence_is_exact",
+        "test_weapon_bullet_rotation_state",
+        "test_reference_graph_and_actual_c08_weapon_bullet_rotation"
+      ],
+      "runtime_proof": "/root/C08WeaponBulletRotationProof"
+    },
+    "source_weapon_bullet_rotation_state_result.aim_read": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_weapon_bullet_rotation_state",
+      "godot_symbol": "source_weapon_bullet_rotation_state_result.aim_read",
+      "java_source": "core/src/mindustry/type/Weapon.java",
+      "java_method": "Weapon.bulletRotation(Unit,WeaponMount,float,float)",
+      "java_expr": "    protected float bulletRotation(Unit unit, WeaponMount mount, float bulletX, float bulletY){",
+      "rule": "True only in the fixed leg; the rotate leg never reads the aim.",
+      "tests": [
+        "test_c08_weapon_bullet_rotation_registration",
+        "test_all_c08_weapon_bullet_rotation_input_evidence_is_exact",
+        "test_weapon_bullet_rotation_state",
+        "test_reference_graph_and_actual_c08_weapon_bullet_rotation"
+      ],
+      "runtime_proof": "/root/C08WeaponBulletRotationProof"
+    },
+    "source_weapon_bullet_rotation_state_result.thrown_error": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_weapon_bullet_rotation_state",
+      "godot_symbol": "source_weapon_bullet_rotation_state_result.thrown_error",
+      "java_source": "core/src/mindustry/type/Weapon.java",
+      "java_method": "Weapon.bulletRotation(Unit,WeaponMount,float,float)",
+      "java_expr": "    protected float bulletRotation(Unit unit, WeaponMount mount, float bulletX, float bulletY){",
+      "rule": "NullPointerException for a null unit or mount at its evaluation point, else null.",
+      "tests": [
+        "test_c08_weapon_bullet_rotation_registration",
+        "test_all_c08_weapon_bullet_rotation_input_evidence_is_exact",
+        "test_weapon_bullet_rotation_state",
+        "test_reference_graph_and_actual_c08_weapon_bullet_rotation"
+      ],
+      "runtime_proof": "/root/C08WeaponBulletRotationProof"
+    },
+    "source_weapon_bullet_rotation_state_result.thrown_stage": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_weapon_bullet_rotation_state",
+      "godot_symbol": "source_weapon_bullet_rotation_state_result.thrown_stage",
+      "java_source": "core/src/mindustry/type/Weapon.java",
+      "java_method": "Weapon.bulletRotation(Unit,WeaponMount,float,float)",
+      "java_expr": "    protected float bulletRotation(Unit unit, WeaponMount mount, float bulletX, float bulletY){",
+      "rule": "unit_rotation, mount_rotation or mount_aim_x by leg and evaluation order, else null.",
+      "tests": [
+        "test_c08_weapon_bullet_rotation_registration",
+        "test_all_c08_weapon_bullet_rotation_input_evidence_is_exact",
+        "test_weapon_bullet_rotation_state",
+        "test_reference_graph_and_actual_c08_weapon_bullet_rotation"
+      ],
+      "runtime_proof": "/root/C08WeaponBulletRotationProof"
     }
   },
   "version": 1

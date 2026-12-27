@@ -24,6 +24,12 @@ static func setup_mounts_state(weapon_states: Array) -> Dictionary:
 		"mounts": mounts,
 	}
 
+# Weapon.hasStats (N2916, Weapon.java:171-173):
+# accessor descriptor; the UnitType argument is
+# never read, null included, only display returns.
+static func source_weapon_has_stats_state(display: bool, unit_type: Variant) -> Dictionary:
+	return {"has_stats": display, "display": display, "unit_type_ignored": true}
+
 static func source_weapon_dps_state(bullet_estimate_dps: float, reload: float, shoot_shots: int) -> Dictionary:
 	# Weapon.dps() (Weapon.java:188-190,
 	# `public float dps(){` /
@@ -481,6 +487,68 @@ static func source_weapon_update_aim_state(unit_x: float, unit_y: float, unit_ro
 	var shoot_angle: float = (unit_rotation + out_rotation) if rotate else source_math_state.source_angles_angle(bullet_x, bullet_y, mount_aim_x, mount_aim_y) + (unit_rotation - source_math_state.source_angles_angle(unit_x, unit_y, mount_aim_x, mount_aim_y)) + base_rotation
 	var out_shoot: bool = true if always_shooting else mount_shoot
 	return {"mount_x": mount_x, "mount_y": mount_y, "mount_rotation": out_rotation, "mount_target_rotation": out_target_rotation, "weapon_rotation": weapon_rotation, "bullet_x": bullet_x, "bullet_y": bullet_y, "shoot_angle": shoot_angle, "mount_shoot": out_shoot}
+
+# Weapon.findTarget (N2916, Weapon.java:447-449):
+# delegate descriptor; effective range adds the
+# absolute shootY, the unit predicate forwards both
+# flags, and the tile predicate short-circuits on
+# ground and on targetUnderBlocks, pinned by the
+# read flags. A null unit throws on its team read
+# before the callee call is recorded.
+static func source_weapon_find_target_state(unit_null: bool, unit_team: Variant, x: float, y: float, target_range: float, shoot_y: float, air: bool, ground: bool, target_under_blocks: Variant, candidate_block_under_bullets: Variant, candidate_unit_check_target: Variant, closest_target_result: Variant) -> Dictionary:
+	var effective_range: float = PackedFloat32Array([target_range + abs(shoot_y)])[0]
+	if unit_null:
+		return {"ops": [], "effective_range": effective_range, "unit_predicate_air": air, "unit_predicate_ground": ground, "candidate_unit_predicate_result": candidate_unit_check_target, "tile_predicate_result": null, "tile_type_read": false, "tile_block_read": false, "result": null, "thrown_error": "NullPointerException", "thrown_stage": "unit_team"}
+	var ops: Array = [["closest_target", unit_team, x, y, effective_range]]
+	var tile_result: Variant = false
+	var type_read := false
+	var block_read := false
+	if ground:
+		type_read = true
+		if target_under_blocks == null:
+			return {"ops": ops, "effective_range": effective_range, "unit_predicate_air": air, "unit_predicate_ground": ground, "candidate_unit_predicate_result": candidate_unit_check_target, "tile_predicate_result": null, "tile_type_read": type_read, "tile_block_read": block_read, "result": null, "thrown_error": "NullPointerException", "thrown_stage": "tile_predicate_target_under_blocks"}
+		if target_under_blocks == true:
+			tile_result = true
+		else:
+			block_read = true
+			if candidate_block_under_bullets == null:
+				return {"ops": ops, "effective_range": effective_range, "unit_predicate_air": air, "unit_predicate_ground": ground, "candidate_unit_predicate_result": candidate_unit_check_target, "tile_predicate_result": null, "tile_type_read": type_read, "tile_block_read": block_read, "result": null, "thrown_error": "NullPointerException", "thrown_stage": "tile_predicate_block"}
+			tile_result = candidate_block_under_bullets != true
+	return {"ops": ops, "effective_range": effective_range, "unit_predicate_air": air, "unit_predicate_ground": ground, "candidate_unit_predicate_result": candidate_unit_check_target, "tile_predicate_result": tile_result, "tile_type_read": type_read, "tile_block_read": block_read, "result": closest_target_result, "thrown_error": null, "thrown_stage": null}
+
+# Weapon.checkTarget (N2916, Weapon.java:451-453):
+# delegate descriptor; true from the callee means
+# the target is invalid, the target forwards with
+# no guard, and the effective range matches the
+# findTarget formula.
+static func source_weapon_check_target_state(unit_null: bool, unit_team: Variant, target: Variant, x: float, y: float, target_range: float, shoot_y: float, invalidate_target_result: Variant) -> Dictionary:
+	var effective_range: float = PackedFloat32Array([target_range + abs(shoot_y)])[0]
+	if unit_null:
+		return {"ops": [], "effective_range": effective_range, "target_forwarded": target, "result": null, "thrown_error": "NullPointerException", "thrown_stage": "unit_team"}
+	return {"ops": [["invalidate_target", target, unit_team, x, y, effective_range]], "effective_range": effective_range, "target_forwarded": target, "result": invalidate_target_result, "thrown_error": null, "thrown_stage": null}
+
+# Weapon.bulletRotation (N2916 twin-register,
+# Weapon.java:455-457; declaration and body owned
+# by N838/N862, body also N2541): the rotate leg
+# adds unit and mount rotation only, the fixed leg
+# adds the bullet-to-aim angle, the unit rotation
+# offset from its aim angle, and baseRotation, with
+# no normalization and left-to-right null order.
+static func source_weapon_bullet_rotation_state(rotate: bool, unit_null: bool, unit_rotation: float, unit_x: float, unit_y: float, mount_null: bool, mount_rotation: float, mount_aim_x: float, mount_aim_y: float, bullet_x: float, bullet_y: float, base_rotation: float) -> Dictionary:
+	if rotate:
+		if unit_null:
+			return {"bullet_rotation": null, "angle_bullet_to_aim": null, "angle_unit_to_aim": null, "base_rotation_added": false, "bullet_position_read": false, "aim_read": false, "thrown_error": "NullPointerException", "thrown_stage": "unit_rotation"}
+		if mount_null:
+			return {"bullet_rotation": null, "angle_bullet_to_aim": null, "angle_unit_to_aim": null, "base_rotation_added": false, "bullet_position_read": false, "aim_read": false, "thrown_error": "NullPointerException", "thrown_stage": "mount_rotation"}
+		return {"bullet_rotation": PackedFloat32Array([unit_rotation + mount_rotation])[0], "angle_bullet_to_aim": null, "angle_unit_to_aim": null, "base_rotation_added": false, "bullet_position_read": false, "aim_read": false, "thrown_error": null, "thrown_stage": null}
+	if mount_null:
+		return {"bullet_rotation": null, "angle_bullet_to_aim": null, "angle_unit_to_aim": null, "base_rotation_added": true, "bullet_position_read": true, "aim_read": true, "thrown_error": "NullPointerException", "thrown_stage": "mount_aim_x"}
+	var angle_bullet: float = source_math_state.source_angles_angle(bullet_x, bullet_y, mount_aim_x, mount_aim_y)
+	if unit_null:
+		return {"bullet_rotation": null, "angle_bullet_to_aim": angle_bullet, "angle_unit_to_aim": null, "base_rotation_added": true, "bullet_position_read": true, "aim_read": true, "thrown_error": "NullPointerException", "thrown_stage": "unit_rotation"}
+	var angle_unit: float = source_math_state.source_angles_angle(unit_x, unit_y, mount_aim_x, mount_aim_y)
+	var rotation: float = PackedFloat32Array([angle_bullet + (unit_rotation - angle_unit) + base_rotation])[0]
+	return {"bullet_rotation": rotation, "angle_bullet_to_aim": angle_bullet, "angle_unit_to_aim": angle_unit, "base_rotation_added": true, "bullet_position_read": true, "aim_read": true, "thrown_error": null, "thrown_stage": null}
 
 # Weapon cooldownTime field default (Weapon.java:89, `public float cooldownTime = 20f;`):
 # field-decl-only slice (merge decision: remote N2542 trimmed to this one expr -- the

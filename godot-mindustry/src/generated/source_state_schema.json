@@ -417445,6 +417445,894 @@
       },
       "runtime_proof": "/root/C08RendererShowLaunchProof",
       "rule": "Source-backed Renderer.showLaunch(LaunchAnimator) state."
+    },
+    "source_type_io_write_payload_state_input": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_write_payload_state",
+      "source_slice": "N2916",
+      "keys": {
+        "writes": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "    public static void writePayload(Writes writes, Payload payload){",
+          "rule": "Writes stream token or null, forwarded as the SECOND callee argument with no validation.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_write_payload_state"
+          ]
+        },
+        "payload": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "    public static void writePayload(Writes writes, Payload payload){",
+          "rule": "Payload token or null, forwarded as the FIRST callee argument with no validation.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_write_payload_state"
+          ]
+        },
+        "payload_write_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        Payload.write(payload, writes);",
+          "rule": "True when the Payload.write callee throws; the throw propagates after the call.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_write_payload_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIoWritePayloadProof",
+      "rule": "Source-backed TypeIO.writePayload(Writes,Payload) state."
+    },
+    "source_type_io_write_payload_state_result": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_write_payload_state",
+      "source_slice": "N2916",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        Payload.write(payload, writes);",
+          "rule": "Ordered descriptor ops: the single payload_write call with payload before writes.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_write_payload_state"
+          ]
+        },
+        "forwarded_payload": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        Payload.write(payload, writes);",
+          "rule": "Payload token forwarded verbatim, null included.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_write_payload_state"
+          ]
+        },
+        "forwarded_writes": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        Payload.write(payload, writes);",
+          "rule": "Writes token forwarded verbatim, null included.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_write_payload_state"
+          ]
+        },
+        "arg_order": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        Payload.write(payload, writes);",
+          "rule": "Callee argument order: payload first, writes second, reversed against the wrapper signature.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_write_payload_state"
+          ]
+        },
+        "thrown_error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        Payload.write(payload, writes);",
+          "rule": "callee_throw when Payload.write throws, else null.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_write_payload_state"
+          ]
+        },
+        "thrown_stage": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        Payload.write(payload, writes);",
+          "rule": "payload_write when the callee throws, else null.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_write_payload_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIoWritePayloadProof",
+      "rule": "Source-backed TypeIO.writePayload(Writes,Payload) state."
+    },
+    "source_type_io_read_payload_state_input": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_read_payload_state",
+      "source_slice": "N2916",
+      "keys": {
+        "read_stream": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "    public static Payload readPayload(Reads read){",
+          "rule": "Reads stream token or null, forwarded to Payload.read with no validation.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_payload_state"
+          ]
+        },
+        "payload_read_result": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return Payload.read(read);",
+          "rule": "Payload.read callee result token or null, returned verbatim.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_payload_state"
+          ]
+        },
+        "payload_read_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return Payload.read(read);",
+          "rule": "True when the Payload.read callee throws; the throw propagates and no result returns.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_payload_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIoReadPayloadProof",
+      "rule": "Source-backed TypeIO.readPayload(Reads) state."
+    },
+    "source_type_io_read_payload_state_result": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_read_payload_state",
+      "source_slice": "N2916",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return Payload.read(read);",
+          "rule": "Ordered descriptor ops: the single payload_read call with the forwarded stream.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_payload_state"
+          ]
+        },
+        "result": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return Payload.read(read);",
+          "rule": "Callee result returned verbatim, null included; null when the callee throws.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_payload_state"
+          ]
+        },
+        "thrown_error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return Payload.read(read);",
+          "rule": "callee_throw when Payload.read throws, else null.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_payload_state"
+          ]
+        },
+        "thrown_stage": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return Payload.read(read);",
+          "rule": "payload_read when the callee throws, else null.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_payload_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIoReadPayloadProof",
+      "rule": "Source-backed TypeIO.readPayload(Reads) state."
+    },
+    "source_weapon_has_stats_state_input": {
+      "status": "active",
+      "owner": "SourceWeaponsCoreState.source_weapon_has_stats_state",
+      "source_slice": "N2916",
+      "keys": {
+        "display": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weapon.java",
+          "java_expr": "        return display;",
+          "rule": "Weapon display field, returned verbatim.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_weapon_has_stats_state"
+          ]
+        },
+        "unit_type": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weapon.java",
+          "java_expr": "    public boolean hasStats(UnitType u){",
+          "rule": "UnitType argument token or null; never read by the body.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_weapon_has_stats_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WeaponHasStatsProof",
+      "rule": "Source-backed Weapon.hasStats(UnitType) state."
+    },
+    "source_weapon_has_stats_state_result": {
+      "status": "active",
+      "owner": "SourceWeaponsCoreState.source_weapon_has_stats_state",
+      "source_slice": "N2916",
+      "keys": {
+        "has_stats": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weapon.java",
+          "java_expr": "        return display;",
+          "rule": "The display field verbatim.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_weapon_has_stats_state"
+          ]
+        },
+        "display": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weapon.java",
+          "java_expr": "        return display;",
+          "rule": "Display field echo.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_weapon_has_stats_state"
+          ]
+        },
+        "unit_type_ignored": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weapon.java",
+          "java_expr": "    public boolean hasStats(UnitType u){",
+          "rule": "Always true: the UnitType argument is not read, null included.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_weapon_has_stats_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WeaponHasStatsProof",
+      "rule": "Source-backed Weapon.hasStats(UnitType) state."
+    },
+    "source_weapon_find_target_state_input": {
+      "status": "active",
+      "owner": "SourceWeaponsCoreState.source_weapon_find_target_state",
+      "source_slice": "N2916",
+      "keys": {
+        "unit_null": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weapon.java",
+          "java_expr": "        return Units.closestTarget(unit.team, x, y, range + Math.abs(shootY), u -> u.checkTarget(air, ground), t -> ground && (unit.type.targetUnderBlocks || !t.block.underBullets));",
+          "rule": "True for a null unit, which throws on unit.team before the callee.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_weapon_find_target_state"
+          ]
+        },
+        "unit_team": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weapon.java",
+          "java_expr": "        return Units.closestTarget(unit.team, x, y, range + Math.abs(shootY), u -> u.checkTarget(air, ground), t -> ground && (unit.type.targetUnderBlocks || !t.block.underBullets));",
+          "rule": "Unit team token forwarded to closestTarget.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_weapon_find_target_state"
+          ]
+        },
+        "x": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weapon.java",
+          "java_expr": "    protected Teamc findTarget(Unit unit, float x, float y, float range, boolean air, boolean ground){",
+          "rule": "Search center x forwarded verbatim.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_weapon_find_target_state"
+          ]
+        },
+        "y": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weapon.java",
+          "java_expr": "    protected Teamc findTarget(Unit unit, float x, float y, float range, boolean air, boolean ground){",
+          "rule": "Search center y forwarded verbatim.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_weapon_find_target_state"
+          ]
+        },
+        "target_range": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weapon.java",
+          "java_expr": "    protected Teamc findTarget(Unit unit, float x, float y, float range, boolean air, boolean ground){",
+          "rule": "Base range; effective range adds abs(shootY).",
+          "used_by": [
+            "SourceWeaponsCoreState.source_weapon_find_target_state"
+          ]
+        },
+        "shoot_y": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weapon.java",
+          "java_expr": "        return Units.closestTarget(unit.team, x, y, range + Math.abs(shootY), u -> u.checkTarget(air, ground), t -> ground && (unit.type.targetUnderBlocks || !t.block.underBullets));",
+          "rule": "Weapon shootY field; its absolute value widens the range, sign ignored.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_weapon_find_target_state"
+          ]
+        },
+        "air": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weapon.java",
+          "java_expr": "        return Units.closestTarget(unit.team, x, y, range + Math.abs(shootY), u -> u.checkTarget(air, ground), t -> ground && (unit.type.targetUnderBlocks || !t.block.underBullets));",
+          "rule": "Air flag forwarded to the unit predicate checkTarget.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_weapon_find_target_state"
+          ]
+        },
+        "ground": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weapon.java",
+          "java_expr": "        return Units.closestTarget(unit.team, x, y, range + Math.abs(shootY), u -> u.checkTarget(air, ground), t -> ground && (unit.type.targetUnderBlocks || !t.block.underBullets));",
+          "rule": "Ground flag forwarded to the unit predicate and gating the tile predicate.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_weapon_find_target_state"
+          ]
+        },
+        "target_under_blocks": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weapon.java",
+          "java_expr": "        return Units.closestTarget(unit.team, x, y, range + Math.abs(shootY), u -> u.checkTarget(air, ground), t -> ground && (unit.type.targetUnderBlocks || !t.block.underBullets));",
+          "rule": "unit.type.targetUnderBlocks flag, or null for a missing type, which throws when the tile predicate reads it.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_weapon_find_target_state"
+          ]
+        },
+        "candidate_block_under_bullets": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weapon.java",
+          "java_expr": "        return Units.closestTarget(unit.team, x, y, range + Math.abs(shootY), u -> u.checkTarget(air, ground), t -> ground && (unit.type.targetUnderBlocks || !t.block.underBullets));",
+          "rule": "Candidate tile block underBullets flag, or null for a missing block, which throws when read.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_weapon_find_target_state"
+          ]
+        },
+        "candidate_unit_check_target": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weapon.java",
+          "java_expr": "        return Units.closestTarget(unit.team, x, y, range + Math.abs(shootY), u -> u.checkTarget(air, ground), t -> ground && (unit.type.targetUnderBlocks || !t.block.underBullets));",
+          "rule": "Candidate unit checkTarget(air, ground) callee result.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_weapon_find_target_state"
+          ]
+        },
+        "closest_target_result": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weapon.java",
+          "java_expr": "        return Units.closestTarget(unit.team, x, y, range + Math.abs(shootY), u -> u.checkTarget(air, ground), t -> ground && (unit.type.targetUnderBlocks || !t.block.underBullets));",
+          "rule": "Units.closestTarget callee result token or null, returned verbatim.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_weapon_find_target_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WeaponFindTargetProof",
+      "rule": "Source-backed Weapon.findTarget(Unit,float,float,float,boolean,boolean) state."
+    },
+    "source_weapon_find_target_state_result": {
+      "status": "active",
+      "owner": "SourceWeaponsCoreState.source_weapon_find_target_state",
+      "source_slice": "N2916",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weapon.java",
+          "java_expr": "        return Units.closestTarget(unit.team, x, y, range + Math.abs(shootY), u -> u.checkTarget(air, ground), t -> ground && (unit.type.targetUnderBlocks || !t.block.underBullets));",
+          "rule": "Ordered descriptor ops: the closest_target call with team, x, y and effective range; empty when the unit is null.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_weapon_find_target_state"
+          ]
+        },
+        "effective_range": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weapon.java",
+          "java_expr": "        return Units.closestTarget(unit.team, x, y, range + Math.abs(shootY), u -> u.checkTarget(air, ground), t -> ground && (unit.type.targetUnderBlocks || !t.block.underBullets));",
+          "rule": "range + abs(shootY) in float32.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_weapon_find_target_state"
+          ]
+        },
+        "unit_predicate_air": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weapon.java",
+          "java_expr": "        return Units.closestTarget(unit.team, x, y, range + Math.abs(shootY), u -> u.checkTarget(air, ground), t -> ground && (unit.type.targetUnderBlocks || !t.block.underBullets));",
+          "rule": "Air flag forwarded to the unit predicate.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_weapon_find_target_state"
+          ]
+        },
+        "unit_predicate_ground": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weapon.java",
+          "java_expr": "        return Units.closestTarget(unit.team, x, y, range + Math.abs(shootY), u -> u.checkTarget(air, ground), t -> ground && (unit.type.targetUnderBlocks || !t.block.underBullets));",
+          "rule": "Ground flag forwarded to the unit predicate.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_weapon_find_target_state"
+          ]
+        },
+        "candidate_unit_predicate_result": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weapon.java",
+          "java_expr": "        return Units.closestTarget(unit.team, x, y, range + Math.abs(shootY), u -> u.checkTarget(air, ground), t -> ground && (unit.type.targetUnderBlocks || !t.block.underBullets));",
+          "rule": "Candidate unit predicate result verbatim.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_weapon_find_target_state"
+          ]
+        },
+        "tile_predicate_result": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weapon.java",
+          "java_expr": "        return Units.closestTarget(unit.team, x, y, range + Math.abs(shootY), u -> u.checkTarget(air, ground), t -> ground && (unit.type.targetUnderBlocks || !t.block.underBullets));",
+          "rule": "Tile predicate result on the candidate, null when it throws.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_weapon_find_target_state"
+          ]
+        },
+        "tile_type_read": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weapon.java",
+          "java_expr": "        return Units.closestTarget(unit.team, x, y, range + Math.abs(shootY), u -> u.checkTarget(air, ground), t -> ground && (unit.type.targetUnderBlocks || !t.block.underBullets));",
+          "rule": "True when the tile predicate reads unit.type.targetUnderBlocks; false when ground short-circuits.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_weapon_find_target_state"
+          ]
+        },
+        "tile_block_read": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weapon.java",
+          "java_expr": "        return Units.closestTarget(unit.team, x, y, range + Math.abs(shootY), u -> u.checkTarget(air, ground), t -> ground && (unit.type.targetUnderBlocks || !t.block.underBullets));",
+          "rule": "True when the tile predicate reads t.block.underBullets; false on either short-circuit.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_weapon_find_target_state"
+          ]
+        },
+        "result": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weapon.java",
+          "java_expr": "        return Units.closestTarget(unit.team, x, y, range + Math.abs(shootY), u -> u.checkTarget(air, ground), t -> ground && (unit.type.targetUnderBlocks || !t.block.underBullets));",
+          "rule": "Closest target callee result verbatim, null included and on throw.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_weapon_find_target_state"
+          ]
+        },
+        "thrown_error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weapon.java",
+          "java_expr": "        return Units.closestTarget(unit.team, x, y, range + Math.abs(shootY), u -> u.checkTarget(air, ground), t -> ground && (unit.type.targetUnderBlocks || !t.block.underBullets));",
+          "rule": "NullPointerException for a null unit or a null flag read inside the tile predicate, else null.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_weapon_find_target_state"
+          ]
+        },
+        "thrown_stage": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weapon.java",
+          "java_expr": "        return Units.closestTarget(unit.team, x, y, range + Math.abs(shootY), u -> u.checkTarget(air, ground), t -> ground && (unit.type.targetUnderBlocks || !t.block.underBullets));",
+          "rule": "unit_team, tile_predicate_target_under_blocks or tile_predicate_block, else null.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_weapon_find_target_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WeaponFindTargetProof",
+      "rule": "Source-backed Weapon.findTarget(Unit,float,float,float,boolean,boolean) state."
+    },
+    "source_weapon_check_target_state_input": {
+      "status": "active",
+      "owner": "SourceWeaponsCoreState.source_weapon_check_target_state",
+      "source_slice": "N2916",
+      "keys": {
+        "unit_null": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weapon.java",
+          "java_expr": "        return Units.invalidateTarget(target, unit.team, x, y, range + Math.abs(shootY));",
+          "rule": "True for a null unit, which throws on unit.team before the callee.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_weapon_check_target_state"
+          ]
+        },
+        "unit_team": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weapon.java",
+          "java_expr": "        return Units.invalidateTarget(target, unit.team, x, y, range + Math.abs(shootY));",
+          "rule": "Unit team token forwarded to invalidateTarget.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_weapon_check_target_state"
+          ]
+        },
+        "target": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weapon.java",
+          "java_expr": "    protected boolean checkTarget(Unit unit, Teamc target, float x, float y, float range){",
+          "rule": "Target token or null, forwarded with no guard for the callee to decide.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_weapon_check_target_state"
+          ]
+        },
+        "x": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weapon.java",
+          "java_expr": "    protected boolean checkTarget(Unit unit, Teamc target, float x, float y, float range){",
+          "rule": "Check center x forwarded verbatim.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_weapon_check_target_state"
+          ]
+        },
+        "y": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weapon.java",
+          "java_expr": "    protected boolean checkTarget(Unit unit, Teamc target, float x, float y, float range){",
+          "rule": "Check center y forwarded verbatim.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_weapon_check_target_state"
+          ]
+        },
+        "target_range": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weapon.java",
+          "java_expr": "    protected boolean checkTarget(Unit unit, Teamc target, float x, float y, float range){",
+          "rule": "Base range; effective range adds abs(shootY).",
+          "used_by": [
+            "SourceWeaponsCoreState.source_weapon_check_target_state"
+          ]
+        },
+        "shoot_y": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weapon.java",
+          "java_expr": "        return Units.invalidateTarget(target, unit.team, x, y, range + Math.abs(shootY));",
+          "rule": "Weapon shootY field; its absolute value widens the range, sign ignored.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_weapon_check_target_state"
+          ]
+        },
+        "invalidate_target_result": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weapon.java",
+          "java_expr": "        return Units.invalidateTarget(target, unit.team, x, y, range + Math.abs(shootY));",
+          "rule": "Units.invalidateTarget callee verdict, true meaning the target is invalid.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_weapon_check_target_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WeaponCheckTargetProof",
+      "rule": "Source-backed Weapon.checkTarget(Unit,Teamc,float,float,float) state."
+    },
+    "source_weapon_check_target_state_result": {
+      "status": "active",
+      "owner": "SourceWeaponsCoreState.source_weapon_check_target_state",
+      "source_slice": "N2916",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weapon.java",
+          "java_expr": "        return Units.invalidateTarget(target, unit.team, x, y, range + Math.abs(shootY));",
+          "rule": "Ordered descriptor ops: the invalidate_target call with target, team, x, y and effective range; empty when the unit is null.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_weapon_check_target_state"
+          ]
+        },
+        "effective_range": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weapon.java",
+          "java_expr": "        return Units.invalidateTarget(target, unit.team, x, y, range + Math.abs(shootY));",
+          "rule": "range + abs(shootY) in float32, same formula as findTarget.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_weapon_check_target_state"
+          ]
+        },
+        "target_forwarded": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weapon.java",
+          "java_expr": "        return Units.invalidateTarget(target, unit.team, x, y, range + Math.abs(shootY));",
+          "rule": "Target token forwarded verbatim, null included.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_weapon_check_target_state"
+          ]
+        },
+        "result": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weapon.java",
+          "java_expr": "        return Units.invalidateTarget(target, unit.team, x, y, range + Math.abs(shootY));",
+          "rule": "Callee verdict verbatim, true meaning invalid; null on throw.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_weapon_check_target_state"
+          ]
+        },
+        "thrown_error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weapon.java",
+          "java_expr": "        return Units.invalidateTarget(target, unit.team, x, y, range + Math.abs(shootY));",
+          "rule": "NullPointerException for a null unit, else null.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_weapon_check_target_state"
+          ]
+        },
+        "thrown_stage": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weapon.java",
+          "java_expr": "        return Units.invalidateTarget(target, unit.team, x, y, range + Math.abs(shootY));",
+          "rule": "unit_team for a null unit, else null.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_weapon_check_target_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WeaponCheckTargetProof",
+      "rule": "Source-backed Weapon.checkTarget(Unit,Teamc,float,float,float) state."
+    },
+    "source_weapon_bullet_rotation_state_input": {
+      "status": "active",
+      "owner": "SourceWeaponsCoreState.source_weapon_bullet_rotation_state",
+      "source_slice": "N2916",
+      "keys": {
+        "rotate": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weapon.java",
+          "java_expr": "    protected float bulletRotation(Unit unit, WeaponMount mount, float bulletX, float bulletY){",
+          "rule": "Weapon rotate field selecting the leg.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_weapon_bullet_rotation_state"
+          ]
+        },
+        "unit_null": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weapon.java",
+          "java_expr": "    protected float bulletRotation(Unit unit, WeaponMount mount, float bulletX, float bulletY){",
+          "rule": "True for a null unit, throwing on unit.rotation at its evaluation point.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_weapon_bullet_rotation_state"
+          ]
+        },
+        "unit_rotation": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weapon.java",
+          "java_expr": "    protected float bulletRotation(Unit unit, WeaponMount mount, float bulletX, float bulletY){",
+          "rule": "Unit rotation in degrees, never normalized.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_weapon_bullet_rotation_state"
+          ]
+        },
+        "unit_x": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weapon.java",
+          "java_expr": "    protected float bulletRotation(Unit unit, WeaponMount mount, float bulletX, float bulletY){",
+          "rule": "Unit x for angleTo in the fixed leg.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_weapon_bullet_rotation_state"
+          ]
+        },
+        "unit_y": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weapon.java",
+          "java_expr": "    protected float bulletRotation(Unit unit, WeaponMount mount, float bulletX, float bulletY){",
+          "rule": "Unit y for angleTo in the fixed leg.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_weapon_bullet_rotation_state"
+          ]
+        },
+        "mount_null": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weapon.java",
+          "java_expr": "    protected float bulletRotation(Unit unit, WeaponMount mount, float bulletX, float bulletY){",
+          "rule": "True for a null mount, throwing on mount.rotation or mount.aimX by leg.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_weapon_bullet_rotation_state"
+          ]
+        },
+        "mount_rotation": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weapon.java",
+          "java_expr": "    protected float bulletRotation(Unit unit, WeaponMount mount, float bulletX, float bulletY){",
+          "rule": "Mount rotation in degrees for the rotate leg.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_weapon_bullet_rotation_state"
+          ]
+        },
+        "mount_aim_x": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weapon.java",
+          "java_expr": "    protected float bulletRotation(Unit unit, WeaponMount mount, float bulletX, float bulletY){",
+          "rule": "Mount aim x for the fixed leg.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_weapon_bullet_rotation_state"
+          ]
+        },
+        "mount_aim_y": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weapon.java",
+          "java_expr": "    protected float bulletRotation(Unit unit, WeaponMount mount, float bulletX, float bulletY){",
+          "rule": "Mount aim y for the fixed leg.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_weapon_bullet_rotation_state"
+          ]
+        },
+        "bullet_x": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weapon.java",
+          "java_expr": "    protected float bulletRotation(Unit unit, WeaponMount mount, float bulletX, float bulletY){",
+          "rule": "Bullet spawn x for the fixed leg; unread in the rotate leg.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_weapon_bullet_rotation_state"
+          ]
+        },
+        "bullet_y": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weapon.java",
+          "java_expr": "    protected float bulletRotation(Unit unit, WeaponMount mount, float bulletX, float bulletY){",
+          "rule": "Bullet spawn y for the fixed leg; unread in the rotate leg.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_weapon_bullet_rotation_state"
+          ]
+        },
+        "base_rotation": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weapon.java",
+          "java_expr": "    protected float bulletRotation(Unit unit, WeaponMount mount, float bulletX, float bulletY){",
+          "rule": "Weapon baseRotation, added only in the fixed leg.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_weapon_bullet_rotation_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WeaponBulletRotationProof",
+      "rule": "Source-backed Weapon.bulletRotation(Unit,WeaponMount,float,float) state."
+    },
+    "source_weapon_bullet_rotation_state_result": {
+      "status": "active",
+      "owner": "SourceWeaponsCoreState.source_weapon_bullet_rotation_state",
+      "source_slice": "N2916",
+      "keys": {
+        "bullet_rotation": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weapon.java",
+          "java_expr": "    protected float bulletRotation(Unit unit, WeaponMount mount, float bulletX, float bulletY){",
+          "rule": "Computed rotation in float32 with no normalization; null on throw.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_weapon_bullet_rotation_state"
+          ]
+        },
+        "angle_bullet_to_aim": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weapon.java",
+          "java_expr": "    protected float bulletRotation(Unit unit, WeaponMount mount, float bulletX, float bulletY){",
+          "rule": "Angles.angle(bulletX, bulletY, aimX, aimY) in the fixed leg, else null.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_weapon_bullet_rotation_state"
+          ]
+        },
+        "angle_unit_to_aim": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weapon.java",
+          "java_expr": "    protected float bulletRotation(Unit unit, WeaponMount mount, float bulletX, float bulletY){",
+          "rule": "unit.angleTo(aimX, aimY) in the fixed leg, else null.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_weapon_bullet_rotation_state"
+          ]
+        },
+        "base_rotation_added": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weapon.java",
+          "java_expr": "    protected float bulletRotation(Unit unit, WeaponMount mount, float bulletX, float bulletY){",
+          "rule": "True only in the fixed leg.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_weapon_bullet_rotation_state"
+          ]
+        },
+        "bullet_position_read": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weapon.java",
+          "java_expr": "    protected float bulletRotation(Unit unit, WeaponMount mount, float bulletX, float bulletY){",
+          "rule": "True only in the fixed leg; the rotate leg never reads bulletX/bulletY.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_weapon_bullet_rotation_state"
+          ]
+        },
+        "aim_read": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weapon.java",
+          "java_expr": "    protected float bulletRotation(Unit unit, WeaponMount mount, float bulletX, float bulletY){",
+          "rule": "True only in the fixed leg; the rotate leg never reads the aim.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_weapon_bullet_rotation_state"
+          ]
+        },
+        "thrown_error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weapon.java",
+          "java_expr": "    protected float bulletRotation(Unit unit, WeaponMount mount, float bulletX, float bulletY){",
+          "rule": "NullPointerException for a null unit or mount at its evaluation point, else null.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_weapon_bullet_rotation_state"
+          ]
+        },
+        "thrown_stage": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weapon.java",
+          "java_expr": "    protected float bulletRotation(Unit unit, WeaponMount mount, float bulletX, float bulletY){",
+          "rule": "unit_rotation, mount_rotation or mount_aim_x by leg and evaluation order, else null.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_weapon_bullet_rotation_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WeaponBulletRotationProof",
+      "rule": "Source-backed Weapon.bulletRotation(Unit,WeaponMount,float,float) state."
     }
   },
   "version": 1
