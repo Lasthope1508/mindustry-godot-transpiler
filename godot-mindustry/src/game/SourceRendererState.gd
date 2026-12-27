@@ -330,3 +330,48 @@ static func source_renderer_get_land_time_in_state(launch_animator_present: bool
 	if not launching:
 		fin = _renderer_f32(1.0 - fin)
 	return {"land_time_in": fin}
+
+# Renderer.showLanding(LaunchAnimator) (N2914,
+# Renderer.java:555-562): descriptor frame.
+# The animator is a token, its three calls are
+# ops with callee-result values and throw
+# flags. Assignment order is bug-faithful: the
+# animator field and launching=false land
+# first, so a null animator throws at the
+# duration read with both already overwritten
+# and landTime/camerascale keeping their old
+# values. beginLaunch(false) runs before the
+# camerascale read, so its throw keeps the old
+# camerascale while a zoom throw still has
+# beginLaunch already done. No input hides
+# here, unlike the launch leg after it, and
+# targetscale is never touched. After
+# getLandTimeIn (548) in Java order.
+static func source_renderer_show_landing_state(land_core: Variant, launch_duration: float, launch_duration_throws: bool, begin_launch_throws: bool, zoom_launch: float, zoom_launch_throws: bool, previous_launch_animator: Variant, previous_launching: bool, previous_land_time: float, previous_camerascale: float, previous_targetscale: float) -> Dictionary:
+	var ops: Array = []
+	var result := {"ops": ops, "launch_animator": land_core, "launching": false, "land_time": previous_land_time, "camerascale": previous_camerascale, "targetscale": previous_targetscale, "launch_duration_called": false, "begin_launch_called": false, "zoom_launch_called": false, "thrown_error": null, "thrown_stage": null}
+	result["launch_duration_called"] = true
+	ops.append(["launch_duration"])
+	if land_core == null:
+		result["thrown_error"] = "NullPointerException"
+		result["thrown_stage"] = "launch_duration"
+		return result
+	if launch_duration_throws:
+		result["thrown_error"] = "launch_duration_throw"
+		result["thrown_stage"] = "launch_duration"
+		return result
+	result["land_time"] = _renderer_f32(launch_duration)
+	result["begin_launch_called"] = true
+	ops.append(["begin_launch", false])
+	if begin_launch_throws:
+		result["thrown_error"] = "begin_launch_throw"
+		result["thrown_stage"] = "begin_launch"
+		return result
+	result["zoom_launch_called"] = true
+	ops.append(["zoom_launch"])
+	if zoom_launch_throws:
+		result["thrown_error"] = "zoom_launch_throw"
+		result["thrown_stage"] = "zoom_launch"
+		return result
+	result["camerascale"] = _renderer_f32(zoom_launch)
+	return result

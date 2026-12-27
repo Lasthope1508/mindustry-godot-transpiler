@@ -416939,6 +416939,244 @@
       },
       "runtime_proof": "/root/C08UIHideFollowUpMenuProof",
       "rule": "Source-backed UI.hideFollowUpMenu(int) state."
+    },
+    "source_renderer_show_landing_state_input": {
+      "status": "active",
+      "owner": "SourceRendererState.source_renderer_show_landing_state",
+      "source_slice": "N2914",
+      "keys": {
+        "land_core": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "    public void showLanding(LaunchAnimator landCore){",
+          "rule": "Animator token assigned to launchAnimator first; null throws at the duration read after the assignment.",
+          "used_by": [
+            "SourceRendererState.source_renderer_show_landing_state"
+          ]
+        },
+        "launch_duration": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        landTime = landCore.launchDuration();",
+          "rule": "landCore.launchDuration() callee result, read only for a non-null animator.",
+          "used_by": [
+            "SourceRendererState.source_renderer_show_landing_state"
+          ]
+        },
+        "launch_duration_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        landTime = landCore.launchDuration();",
+          "rule": "Whether launchDuration throws; the old landTime is kept.",
+          "used_by": [
+            "SourceRendererState.source_renderer_show_landing_state"
+          ]
+        },
+        "begin_launch_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        landCore.beginLaunch(false);",
+          "rule": "Whether beginLaunch(false) throws; the old camerascale is kept and zoomLaunch never runs.",
+          "used_by": [
+            "SourceRendererState.source_renderer_show_landing_state"
+          ]
+        },
+        "zoom_launch": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        camerascale = landCore.zoomLaunch();",
+          "rule": "landCore.zoomLaunch() callee result assigned to camerascale last.",
+          "used_by": [
+            "SourceRendererState.source_renderer_show_landing_state"
+          ]
+        },
+        "zoom_launch_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        camerascale = landCore.zoomLaunch();",
+          "rule": "Whether zoomLaunch throws after beginLaunch already ran; the old camerascale is kept.",
+          "used_by": [
+            "SourceRendererState.source_renderer_show_landing_state"
+          ]
+        },
+        "previous_launch_animator": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "    private @Nullable LaunchAnimator launchAnimator;",
+          "rule": "launchAnimator before the call, always overwritten, even by null.",
+          "used_by": [
+            "SourceRendererState.source_renderer_show_landing_state"
+          ]
+        },
+        "previous_launching": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "    private boolean launching;",
+          "rule": "launching before the call, always overwritten with false.",
+          "used_by": [
+            "SourceRendererState.source_renderer_show_landing_state"
+          ]
+        },
+        "previous_land_time": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "    landTime,",
+          "rule": "landTime before the call, kept when the duration read throws.",
+          "used_by": [
+            "SourceRendererState.source_renderer_show_landing_state"
+          ]
+        },
+        "previous_camerascale": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "    camerascale = targetscale,",
+          "rule": "camerascale before the call, kept until zoomLaunch returns.",
+          "used_by": [
+            "SourceRendererState.source_renderer_show_landing_state"
+          ]
+        },
+        "previous_targetscale": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "    targetscale = Scl.scl(4),",
+          "rule": "targetscale before the call, never touched by this leg.",
+          "used_by": [
+            "SourceRendererState.source_renderer_show_landing_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08RendererShowLandingProof",
+      "rule": "Source-backed Renderer.showLanding(LaunchAnimator) state."
+    },
+    "source_renderer_show_landing_state_result": {
+      "status": "active",
+      "owner": "SourceRendererState.source_renderer_show_landing_state",
+      "source_slice": "N2914",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        landCore.beginLaunch(false);",
+          "rule": "Ordered descriptor ops attempted: launch_duration, begin_launch with false, zoom_launch, stopping at the throwing stage; no hide ops on this leg.",
+          "used_by": [
+            "SourceRendererState.source_renderer_show_landing_state"
+          ]
+        },
+        "launch_animator": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        this.launchAnimator = landCore;",
+          "rule": "launchAnimator after the call, always the passed landCore, null included.",
+          "used_by": [
+            "SourceRendererState.source_renderer_show_landing_state"
+          ]
+        },
+        "launching": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        launching = false;",
+          "rule": "launching after the call, always false, even on the null throw.",
+          "used_by": [
+            "SourceRendererState.source_renderer_show_landing_state"
+          ]
+        },
+        "land_time": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        landTime = landCore.launchDuration();",
+          "rule": "landTime after the call: float32 duration on success, the old value when the duration read throws.",
+          "used_by": [
+            "SourceRendererState.source_renderer_show_landing_state"
+          ]
+        },
+        "camerascale": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        camerascale = landCore.zoomLaunch();",
+          "rule": "camerascale after the call: float32 zoom value on success, the old value on any earlier throw.",
+          "used_by": [
+            "SourceRendererState.source_renderer_show_landing_state"
+          ]
+        },
+        "targetscale": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "    targetscale = Scl.scl(4),",
+          "rule": "targetscale after the call, always unchanged.",
+          "used_by": [
+            "SourceRendererState.source_renderer_show_landing_state"
+          ]
+        },
+        "launch_duration_called": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        landTime = landCore.launchDuration();",
+          "rule": "True when the duration read is attempted, including the null throw.",
+          "used_by": [
+            "SourceRendererState.source_renderer_show_landing_state"
+          ]
+        },
+        "begin_launch_called": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        landCore.beginLaunch(false);",
+          "rule": "True when beginLaunch(false) is invoked, after landTime is assigned.",
+          "used_by": [
+            "SourceRendererState.source_renderer_show_landing_state"
+          ]
+        },
+        "zoom_launch_called": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        camerascale = landCore.zoomLaunch();",
+          "rule": "True when zoomLaunch is invoked, after beginLaunch returns.",
+          "used_by": [
+            "SourceRendererState.source_renderer_show_landing_state"
+          ]
+        },
+        "thrown_error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        landTime = landCore.launchDuration();",
+          "rule": "NullPointerException for a null landCore, the stage throw token otherwise, else null.",
+          "used_by": [
+            "SourceRendererState.source_renderer_show_landing_state"
+          ]
+        },
+        "thrown_stage": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        landTime = landCore.launchDuration();",
+          "rule": "launch_duration, begin_launch or zoom_launch when the throw happens, else null.",
+          "used_by": [
+            "SourceRendererState.source_renderer_show_landing_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08RendererShowLandingProof",
+      "rule": "Source-backed Renderer.showLanding(LaunchAnimator) state."
     }
   },
   "version": 1

@@ -169086,6 +169086,57 @@
         "UI.hideFollowUpMenu(int) Windows Godot proof -- debt in GOAL.md section 5: the N2913 proof runs headless on Linux here and waits for a Windows Godot run.",
         "Descriptor frame: followUpMenus is an IntMap descriptor input, dialogs are tokens, hide is an op descriptor with a throw flag. Owned generic lines not re-claimed: the closing brace line."
       ]
+    },
+    "N2914": {
+      "status": "done",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_class": "mindustry.core.Renderer",
+      "java_method": "Renderer.showLanding(LaunchAnimator)",
+      "godot_owner": "SourceRendererState.source_renderer_show_landing_state",
+      "exact_exprs": [
+        "    public void showLanding(LaunchAnimator landCore){",
+        "        this.launchAnimator = landCore;",
+        "        launching = false;",
+        "        landTime = landCore.launchDuration();",
+        "        landCore.beginLaunch(false);",
+        "        camerascale = landCore.zoomLaunch();"
+      ],
+      "source_symbols": [
+        "source_renderer_show_landing_state_input.land_core",
+        "source_renderer_show_landing_state_input.launch_duration",
+        "source_renderer_show_landing_state_input.launch_duration_throws",
+        "source_renderer_show_landing_state_input.begin_launch_throws",
+        "source_renderer_show_landing_state_input.zoom_launch",
+        "source_renderer_show_landing_state_input.zoom_launch_throws",
+        "source_renderer_show_landing_state_input.previous_launch_animator",
+        "source_renderer_show_landing_state_input.previous_launching",
+        "source_renderer_show_landing_state_input.previous_land_time",
+        "source_renderer_show_landing_state_input.previous_camerascale",
+        "source_renderer_show_landing_state_input.previous_targetscale",
+        "source_renderer_show_landing_state_result.ops",
+        "source_renderer_show_landing_state_result.launch_animator",
+        "source_renderer_show_landing_state_result.launching",
+        "source_renderer_show_landing_state_result.land_time",
+        "source_renderer_show_landing_state_result.camerascale",
+        "source_renderer_show_landing_state_result.targetscale",
+        "source_renderer_show_landing_state_result.launch_duration_called",
+        "source_renderer_show_landing_state_result.begin_launch_called",
+        "source_renderer_show_landing_state_result.zoom_launch_called",
+        "source_renderer_show_landing_state_result.thrown_error",
+        "source_renderer_show_landing_state_result.thrown_stage"
+      ],
+      "tests": [
+        "test_c08_renderer_show_landing_registration",
+        "test_all_c08_renderer_show_landing_input_evidence_is_exact",
+        "test_renderer_show_landing_state",
+        "test_reference_graph_and_actual_c08_renderer_show_landing"
+      ],
+      "runtime_proof": "/root/C08RendererShowLandingProof",
+      "deferred_exprs": [
+        "Renderer.showLanding(LaunchAnimator) Windows Godot proof -- debt in GOAL.md section 5: the N2914 proof runs headless on Linux here and waits for a Windows Godot run.",
+        "Descriptor frame: landCore is a LaunchAnimator token, launchDuration/zoomLaunch callee-result values, beginLaunch an op descriptor, each with a throw flag. Owned generic lines not re-claimed: the blank line and the closing brace line; the shared assignment lines with showLaunch are claimed here first and that leg must defer them when it lands.",
+        "FREE-check at HEAD c6fa33a3: java_method exact/prefix/bare 0-hit, all six characteristic body literals and the declaration 0-hit in exact_exprs, registry stem and GD symbol 0-hit, planned files absent, N2914 free in ledger/GOAL/registry, ledger 2377 / registry 24382 before slice. Canonical-only (core/ source, no /type/), mirror contracts untouched at 127."
+      ]
     }
   },
   "version": 1
