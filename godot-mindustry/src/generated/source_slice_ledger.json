@@ -170633,6 +170633,60 @@
         "Arc and upstream callee facts pinned: IntMap.get(id, supplier) returns a stored non-null value as-is, otherwise runs the supplier and puts its result even when null, so a stored null is overwritten and a null supplier result throws at label.x with null already in the map; IntMap.remove on an int id has no null-key trap. WorldLabelComp defaults are text sample text, fontSize 1, z Layer.playerName + 1 = 151, flags flagBackground|flagOutline = 3, parent null and duration 0, and a reused label keeps its old fontSize, parent and z because only x, y, text, flags and duration are overwritten. Expiry in WorldLabelComp.update, entity pooling and the draw path are outside this body and not modeled.",
         "FREE-check at HEAD 5e4d2304: java_method exact/prefix/bare 0-hit, declaration and ten characteristic body literals 0-hit in exact_exprs, the generic return line deferred without re-claim, registry stem and GD symbol 0-hit, planned files absent, N2929 free in ledger/GOAL/registry/git log, ledger 2392 / registry 25129 before slice. Canonical-only (core/ source, no /type/), mirror contracts untouched at 135."
       ]
+    },
+    "N2930": {
+      "status": "done",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_class": "mindustry.core.UI",
+      "java_method": "UI.showStartupInfo(String)",
+      "godot_owner": "SourceUIState.source_ui_show_startup_info_state",
+      "exact_exprs": [
+        "    public void showStartupInfo(String info){",
+        "            getCell(cont).growX();",
+        "            cont.margin(15).add(info).width(400f).wrap().get().setAlignment(Align.left);",
+        "            buttons.button(\"@ok\", this::hide).size(110, 50).pad(4);"
+      ],
+      "source_symbols": [
+        "source_ui_show_startup_info_state_input.info",
+        "source_ui_show_startup_info_state_input.bundle_texts",
+        "source_ui_show_startup_info_state_input.event",
+        "source_ui_show_startup_info_state_input.show_throws",
+        "source_ui_show_startup_info_state_result.ops",
+        "source_ui_show_startup_info_state_result.dialog",
+        "source_ui_show_startup_info_state_result.title",
+        "source_ui_show_startup_info_state_result.title_display",
+        "source_ui_show_startup_info_state_result.info_display",
+        "source_ui_show_startup_info_state_result.ok_display",
+        "source_ui_show_startup_info_state_result.cont_margin",
+        "source_ui_show_startup_info_state_result.label_width",
+        "source_ui_show_startup_info_state_result.wrap",
+        "source_ui_show_startup_info_state_result.label_align",
+        "source_ui_show_startup_info_state_result.line_align",
+        "source_ui_show_startup_info_state_result.ok_size",
+        "source_ui_show_startup_info_state_result.ok_pad",
+        "source_ui_show_startup_info_state_result.shown",
+        "source_ui_show_startup_info_state_result.hidden",
+        "source_ui_show_startup_info_state_result.hide_posted",
+        "source_ui_show_startup_info_state_result.enter_closes",
+        "source_ui_show_startup_info_state_result.hidden_listener_registered",
+        "source_ui_show_startup_info_state_result.fill_parent",
+        "source_ui_show_startup_info_state_result.bundle_lookups",
+        "source_ui_show_startup_info_state_result.thrown_error",
+        "source_ui_show_startup_info_state_result.thrown_stage"
+      ],
+      "tests": [
+        "test_c08_ui_show_startup_info_registration",
+        "test_all_c08_ui_show_startup_info_input_evidence_is_exact",
+        "test_ui_show_startup_info_state",
+        "test_reference_graph_and_actual_c08_ui_show_startup_info"
+      ],
+      "runtime_proof": "/root/C08UIShowStartupInfoProof",
+      "deferred_exprs": [
+        "UI.showStartupInfo(String) Windows Godot proof -- debt in GOAL.md section 5: the N2930 proof runs headless on Linux here and waits for a Windows Godot run.",
+        "Presentation-descriptor frame (main-thread confirmed precedent): the Dialog initializer is an ordered ops descriptor and label bundle resolution is a callee result. The generic dialog open, closeOnBack and show lines are already owned by N2824 and deferred without re-claim; this slice claims the declaration, the getCell grow, the margin 15 width 400 wrap Align.left content line and the ok buttons line, which the draft expected to defer to SLOT-X1, but SLOT-X1 showInfoOnHidden is parked unported so they are exact here. The function sits between show_label (440) and has_announcement (616) by Java order over the functions actually present, leaving the parked 456 and 466 gap.",
+        "Arc callee facts pinned: Align.left is 8 and Label.setAlignment(int) forwards the same value to both labelAlign and lineAlign, so both axes read 8; Label.setText resolves a leading at-sign or dollar through bundle.get(key, raw) with the raw text as fallback and treats null as empty; Dialog.closeOnBack() delegates to closeOnBack with an empty callback, posting hide on escape or back before the callback runs, asymmetric with the synchronous ok hide. No enter keyDown, hidden listener or setFillParent exists in this body.",
+        "FREE-check at HEAD 767055b5: java_method exact/prefix/bare 0-hit, declaration and three characteristic body literals 0-hit in exact_exprs, generic dialog lines deferred to N2824 without re-claim, registry stem and GD symbol 0-hit, planned files absent, N2930 free in ledger/GOAL/registry/git log, ledger 2393 / registry 25152 before slice. Canonical-only (core/ source, no /type/), mirror contracts untouched at 135."
+      ]
     }
   },
   "version": 1

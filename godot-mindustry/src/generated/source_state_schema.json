@@ -425431,6 +425431,284 @@
       },
       "runtime_proof": "/root/C08UIShowLabelProof",
       "rule": "Source-backed UI.showLabel(String,int,float,float,float,int) state."
+    },
+    "source_ui_show_startup_info_state_input": {
+      "status": "active",
+      "owner": "SourceUIState.source_ui_show_startup_info_state",
+      "source_slice": "N2930",
+      "keys": {
+        "info": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "            cont.margin(15).add(info).width(400f).wrap().get().setAlignment(Align.left);",
+          "rule": "Info String or null; null shows an empty label without throwing, a leading at-sign or dollar resolves through the bundle with raw fallback.",
+          "used_by": [
+            "SourceUIState.source_ui_show_startup_info_state"
+          ]
+        },
+        "bundle_texts": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "            cont.margin(15).add(info).width(400f).wrap().get().setAlignment(Align.left);",
+          "rule": "Bundle texts by key for the info label and the ok button label; missing keys fall back to the raw text.",
+          "used_by": [
+            "SourceUIState.source_ui_show_startup_info_state"
+          ]
+        },
+        "event": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "            buttons.button(\"@ok\", this::hide).size(110, 50).pad(4);",
+          "rule": "Descriptor event after show: none, ok hides synchronously, back posts the hide before the empty callback, enter does nothing.",
+          "used_by": [
+            "SourceUIState.source_ui_show_startup_info_state"
+          ]
+        },
+        "show_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "    public void showStartupInfo(String info){",
+          "rule": "Whether the final show callee throws after the whole initializer ran; the dialog stays unshown.",
+          "used_by": [
+            "SourceUIState.source_ui_show_startup_info_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UIShowStartupInfoProof",
+      "rule": "Source-backed UI.showStartupInfo(String) state."
+    },
+    "source_ui_show_startup_info_state_result": {
+      "status": "active",
+      "owner": "SourceUIState.source_ui_show_startup_info_state",
+      "source_slice": "N2930",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "            getCell(cont).growX();",
+          "rule": "Ordered descriptor ops: dialog create, content cell grow, margin, add text, one-arg alignment, ok button, closeOnBack, show, then the event leg.",
+          "used_by": [
+            "SourceUIState.source_ui_show_startup_info_state"
+          ]
+        },
+        "dialog": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "    public void showStartupInfo(String info){",
+          "rule": "Dialog descriptor with empty title, margin 15 content, width 400 wrapped label, both alignments 8, ok button 110 by 50 pad 4, no fill-parent.",
+          "used_by": [
+            "SourceUIState.source_ui_show_startup_info_state"
+          ]
+        },
+        "title": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "    public void showStartupInfo(String info){",
+          "rule": "Dialog title, always the empty string in this body.",
+          "used_by": [
+            "SourceUIState.source_ui_show_startup_info_state"
+          ]
+        },
+        "title_display": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "    public void showStartupInfo(String info){",
+          "rule": "Resolved title display, empty.",
+          "used_by": [
+            "SourceUIState.source_ui_show_startup_info_state"
+          ]
+        },
+        "info_display": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "            cont.margin(15).add(info).width(400f).wrap().get().setAlignment(Align.left);",
+          "rule": "Info label display: null empty, at-sign or dollar bundle resolved with raw fallback, otherwise verbatim.",
+          "used_by": [
+            "SourceUIState.source_ui_show_startup_info_state"
+          ]
+        },
+        "ok_display": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "            buttons.button(\"@ok\", this::hide).size(110, 50).pad(4);",
+          "rule": "Ok button label display resolved from the bundle with raw fallback.",
+          "used_by": [
+            "SourceUIState.source_ui_show_startup_info_state"
+          ]
+        },
+        "cont_margin": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "            cont.margin(15).add(info).width(400f).wrap().get().setAlignment(Align.left);",
+          "rule": "Content margin, 15 on all sides.",
+          "used_by": [
+            "SourceUIState.source_ui_show_startup_info_state"
+          ]
+        },
+        "label_width": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "            cont.margin(15).add(info).width(400f).wrap().get().setAlignment(Align.left);",
+          "rule": "Info label cell width, 400.",
+          "used_by": [
+            "SourceUIState.source_ui_show_startup_info_state"
+          ]
+        },
+        "wrap": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "            cont.margin(15).add(info).width(400f).wrap().get().setAlignment(Align.left);",
+          "rule": "Info label wraps, true.",
+          "used_by": [
+            "SourceUIState.source_ui_show_startup_info_state"
+          ]
+        },
+        "label_align": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "            cont.margin(15).add(info).width(400f).wrap().get().setAlignment(Align.left);",
+          "rule": "Label alignment from the one-argument call, Align.left = 8.",
+          "used_by": [
+            "SourceUIState.source_ui_show_startup_info_state"
+          ]
+        },
+        "line_align": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "            cont.margin(15).add(info).width(400f).wrap().get().setAlignment(Align.left);",
+          "rule": "Line alignment from the same one-argument call, also 8.",
+          "used_by": [
+            "SourceUIState.source_ui_show_startup_info_state"
+          ]
+        },
+        "ok_size": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "            buttons.button(\"@ok\", this::hide).size(110, 50).pad(4);",
+          "rule": "Ok button size, 110 by 50.",
+          "used_by": [
+            "SourceUIState.source_ui_show_startup_info_state"
+          ]
+        },
+        "ok_pad": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "            buttons.button(\"@ok\", this::hide).size(110, 50).pad(4);",
+          "rule": "Ok button pad, 4.",
+          "used_by": [
+            "SourceUIState.source_ui_show_startup_info_state"
+          ]
+        },
+        "shown": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "    public void showStartupInfo(String info){",
+          "rule": "True once show completes; false when show throws.",
+          "used_by": [
+            "SourceUIState.source_ui_show_startup_info_state"
+          ]
+        },
+        "hidden": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "            buttons.button(\"@ok\", this::hide).size(110, 50).pad(4);",
+          "rule": "True only when the ok event hides synchronously.",
+          "used_by": [
+            "SourceUIState.source_ui_show_startup_info_state"
+          ]
+        },
+        "hide_posted": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "            buttons.button(\"@ok\", this::hide).size(110, 50).pad(4);",
+          "rule": "True only when the back event posts the hide before the empty callback.",
+          "used_by": [
+            "SourceUIState.source_ui_show_startup_info_state"
+          ]
+        },
+        "enter_closes": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "            buttons.button(\"@ok\", this::hide).size(110, 50).pad(4);",
+          "rule": "Always false: this body registers no enter key handler.",
+          "used_by": [
+            "SourceUIState.source_ui_show_startup_info_state"
+          ]
+        },
+        "hidden_listener_registered": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "            buttons.button(\"@ok\", this::hide).size(110, 50).pad(4);",
+          "rule": "Always false: this body registers no hidden listener.",
+          "used_by": [
+            "SourceUIState.source_ui_show_startup_info_state"
+          ]
+        },
+        "fill_parent": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "            getCell(cont).growX();",
+          "rule": "Always false: this body never sets fill-parent.",
+          "used_by": [
+            "SourceUIState.source_ui_show_startup_info_state"
+          ]
+        },
+        "bundle_lookups": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "            cont.margin(15).add(info).width(400f).wrap().get().setAlignment(Align.left);",
+          "rule": "Bundle keys looked up in order: the info key when prefixed, then ok.",
+          "used_by": [
+            "SourceUIState.source_ui_show_startup_info_state"
+          ]
+        },
+        "thrown_error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "    public void showStartupInfo(String info){",
+          "rule": "callee_throw when show throws, else null.",
+          "used_by": [
+            "SourceUIState.source_ui_show_startup_info_state"
+          ]
+        },
+        "thrown_stage": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "    public void showStartupInfo(String info){",
+          "rule": "show for the throwing stage, else null.",
+          "used_by": [
+            "SourceUIState.source_ui_show_startup_info_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UIShowStartupInfoProof",
+      "rule": "Source-backed UI.showStartupInfo(String) state."
     }
   },
   "version": 1

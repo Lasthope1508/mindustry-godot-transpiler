@@ -171903,6 +171903,67 @@
       ],
       "runtime_proof": "/root/C08UIShowLabelProof",
       "rule": "Source-backed UI.showLabel(String,int,float,float,float,int) state."
+    },
+    "SourceUIState.source_ui_show_startup_info_state": {
+      "status": "active",
+      "source_slice": "N2930",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "source_method": "UI.showStartupInfo(String)",
+      "params": [
+        {
+          "name": "info",
+          "type": "Variant",
+          "schema": "source_ui_show_startup_info_state_input.info"
+        },
+        {
+          "name": "bundle_texts",
+          "type": "Dictionary",
+          "schema": "source_ui_show_startup_info_state_input.bundle_texts"
+        },
+        {
+          "name": "event",
+          "type": "String",
+          "schema": "source_ui_show_startup_info_state_input.event"
+        },
+        {
+          "name": "show_throws",
+          "type": "bool",
+          "schema": "source_ui_show_startup_info_state_input.show_throws"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "dialog",
+        "title",
+        "title_display",
+        "info_display",
+        "ok_display",
+        "cont_margin",
+        "label_width",
+        "wrap",
+        "label_align",
+        "line_align",
+        "ok_size",
+        "ok_pad",
+        "shown",
+        "hidden",
+        "hide_posted",
+        "enter_closes",
+        "hidden_listener_registered",
+        "fill_parent",
+        "bundle_lookups",
+        "thrown_error",
+        "thrown_stage"
+      ],
+      "tests": [
+        "test_c08_ui_show_startup_info_registration",
+        "test_all_c08_ui_show_startup_info_input_evidence_is_exact",
+        "test_ui_show_startup_info_state",
+        "test_reference_graph_and_actual_c08_ui_show_startup_info"
+      ],
+      "runtime_proof": "/root/C08UIShowStartupInfoProof",
+      "rule": "Source-backed UI.showStartupInfo(String) state."
     }
   },
   "policy": {

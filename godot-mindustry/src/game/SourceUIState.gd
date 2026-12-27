@@ -689,6 +689,63 @@ static func source_ui_show_label_state(info: Variant, id: int, duration: float, 
 	result["added"] = true
 	return result
 
+# UI.showStartupInfo(String) (N2930,
+# UI.java:476-483): presentation descriptor.
+# An empty-title dialog is built by the
+# anonymous initializer before show: the
+# content cell grows horizontally, the info
+# label sits in a margin 15 content table at
+# width 400 wrapped, and the one-argument
+# alignment call sets both the label and line
+# alignment to Align.left. The ok button
+# hides synchronously, back posts the hide
+# before the empty callback, and there is no
+# enter key handler, no hidden listener and
+# no fill-parent. A null info reads as empty
+# and a leading at-sign or dollar resolves
+# through the bundle with the raw text as
+# fallback, as does the ok button label.
+# Between showLabel (440) and hasAnnouncement
+# (616) in Java order; the parked dialogs at
+# 456 and 466 are not ported.
+static func source_ui_show_startup_info_state(info: Variant, bundle_texts: Dictionary, event: String, show_throws: bool) -> Dictionary:
+	var ops: Array = []
+	var bundle_lookups: Array = []
+	var display: String = ""
+	if info != null:
+		display = info
+		if display.length() > 0 and (display.begins_with("@") or display.begins_with("$")):
+			var key: String = display.substr(1)
+			bundle_lookups.append(key)
+			display = bundle_texts.get(key, info)
+	bundle_lookups.append("ok")
+	var ok_display: String = bundle_texts.get("ok", "@ok")
+	var dialog := {"title": "", "title_display": "", "cont_margin": 15, "info": info, "info_display": display, "label_width": 400.0, "wrap": true, "label_align": 8, "line_align": 8, "ok_text": "@ok", "ok_display": ok_display, "ok_size": [110, 50], "ok_pad": 4, "fill_parent": false, "shown": false}
+	var result := {"ops": ops, "dialog": dialog, "title": "", "title_display": "", "info_display": display, "ok_display": ok_display, "cont_margin": 15, "label_width": 400.0, "wrap": true, "label_align": 8, "line_align": 8, "ok_size": [110, 50], "ok_pad": 4, "shown": false, "hidden": false, "hide_posted": false, "enter_closes": false, "hidden_listener_registered": false, "fill_parent": false, "bundle_lookups": bundle_lookups, "thrown_error": null, "thrown_stage": null}
+	ops.append(["dialog_create", ""])
+	ops.append(["cont_cell_grow_x"])
+	ops.append(["cont_margin", 15])
+	ops.append(["cont_add_text", info, display, 400.0, true])
+	ops.append(["set_alignment", 8])
+	ops.append(["buttons_button", "@ok", ok_display, "hide", 110, 50, 4])
+	ops.append(["close_on_back"])
+	ops.append(["show"])
+	if show_throws:
+		result["thrown_error"] = "callee_throw"
+		result["thrown_stage"] = "show"
+		return result
+	result["shown"] = true
+	dialog["shown"] = true
+	if event == "ok":
+		ops.append(["hide"])
+		result["hidden"] = true
+	elif event == "back":
+		ops.append(["post_hide"])
+		result["hide_posted"] = true
+		ops.append(["close_callback_empty"])
+	return result
+
+
 # UI.hasAnnouncement() (N2628, UI.java:616-617):
 #     public boolean hasAnnouncement(){
 #         return lastAnnouncement != null && lastAnnouncement.parent != null;
