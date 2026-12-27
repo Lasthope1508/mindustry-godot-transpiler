@@ -423761,6 +423761,574 @@
       },
       "runtime_proof": "/root/C08RainWeatherDrawUnderProof",
       "rule": "Source-backed RainWeather.drawUnder(WeatherState) state."
+    },
+    "source_repair_beam_weapon_update_state_input": {
+      "status": "active",
+      "owner": "SourceWeaponsCoreState.source_repair_beam_weapon_update_state",
+      "source_slice": "N2925",
+      "keys": {
+        "super_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "        super.update(unit, mount);",
+          "rule": "True when the super update itself throws before anything is read.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_update_state"
+          ]
+        },
+        "unit_null": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "        weaponRotation = unit.rotation - 90,",
+          "rule": "True when unit is null; explodes reading unit.rotation after super.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_update_state"
+          ]
+        },
+        "unit_x": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "        wx = unit.x + Angles.trnsx(weaponRotation, x, y),",
+          "rule": "Unit x added to the trnsx leg.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_update_state"
+          ]
+        },
+        "unit_y": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "        wy = unit.y + Angles.trnsy(weaponRotation, x, y);",
+          "rule": "Unit y added to the trnsy leg.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_update_state"
+          ]
+        },
+        "unit_rotation": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "        weaponRotation = unit.rotation - 90,",
+          "rule": "Unit rotation; weaponRotation is this minus 90, no baseRotation.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_update_state"
+          ]
+        },
+        "unit_team": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "                    if(build != null && build.team == unit.team && build.damaged()){",
+          "rule": "Unit team compared against raycast building teams.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_update_state"
+          ]
+        },
+        "weapon_x": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "        wx = unit.x + Angles.trnsx(weaponRotation, x, y),",
+          "rule": "Weapon x field fed to trnsx.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_update_state"
+          ]
+        },
+        "weapon_y": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "        wy = unit.y + Angles.trnsy(weaponRotation, x, y);",
+          "rule": "Weapon y field fed to trnsy.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_update_state"
+          ]
+        },
+        "mount_null": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "        HealBeamMount heal = (HealBeamMount)mount;",
+          "rule": "True when mount is null; cast passes, mount.shoot explodes.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_update_state"
+          ]
+        },
+        "mount_is_heal": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "        HealBeamMount heal = (HealBeamMount)mount;",
+          "rule": "False models a non-HealBeamMount mount; ClassCastException.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_update_state"
+          ]
+        },
+        "mount_shoot": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "        boolean canShoot = mount.shoot;",
+          "rule": "Mount shoot snapshot taken after super update.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_update_state"
+          ]
+        },
+        "mount_target": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "        heal.strength = Mathf.lerpDelta(heal.strength, Mathf.num(autoTarget ? mount.target != null : canShoot), 0.2f);",
+          "rule": "Mount target token dict or null, read after super update.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_update_state"
+          ]
+        },
+        "auto_target": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "        autoTarget = true;",
+          "rule": "Auto-target flag, initializer default true; false is the manual leg.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_update_state"
+          ]
+        },
+        "rotate": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "        rotate = true;",
+          "rule": "Rotate flag, initializer default true; true short-circuits the cone check.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_update_state"
+          ]
+        },
+        "shoot_cone": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "                if(!rotate && !Angles.within(Angles.angle(wx, wy, heal.aimX, heal.aimY), unit.rotation, shootCone)){",
+          "rule": "Cone margin for the manual aim within check.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_update_state"
+          ]
+        },
+        "heal_target": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "            heal.target = null;",
+          "rule": "Current heal target token before the manual leg clears it.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_update_state"
+          ]
+        },
+        "heal_aim_x": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "                heal.lastEnd.set(heal.aimX, heal.aimY);",
+          "rule": "Manual aim x copied into lastEnd when canShoot.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_update_state"
+          ]
+        },
+        "heal_aim_y": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "                heal.lastEnd.set(heal.aimX, heal.aimY);",
+          "rule": "Manual aim y copied into lastEnd when canShoot.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_update_state"
+          ]
+        },
+        "heal_last_end_x": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "            heal.lastEnd.sub(wx, wy).limit(range()).add(wx, wy);",
+          "rule": "Current lastEnd x before the manual leg.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_update_state"
+          ]
+        },
+        "heal_last_end_y": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "            heal.lastEnd.sub(wx, wy).limit(range()).add(wx, wy);",
+          "rule": "Current lastEnd y before the manual leg.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_update_state"
+          ]
+        },
+        "bullet_null": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "            heal.lastEnd.sub(wx, wy).limit(range()).add(wx, wy);",
+          "rule": "True when bullet is null; range() explodes after sub, before limit/add.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_update_state"
+          ]
+        },
+        "bullet_range": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "            heal.lastEnd.sub(wx, wy).limit(range()).add(wx, wy);",
+          "rule": "Bullet range returned by range() for the limit leg.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_update_state"
+          ]
+        },
+        "target_buildings": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "    public boolean targetBuildings = false, targetUnits = true;",
+          "rule": "Target-buildings flag, default false; gates the raycast snap.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_update_state"
+          ]
+        },
+        "target_units": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "    public boolean targetBuildings = false, targetUnits = true;",
+          "rule": "Target-units flag, default true; manual leg is a TODO no-op.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_update_state"
+          ]
+        },
+        "raycast_builds": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "                    var build = Vars.world.build(x, y);",
+          "rule": "Map of tile key to building token dict or absent for null build.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_update_state"
+          ]
+        },
+        "heal_strength": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "        heal.strength = Mathf.lerpDelta(heal.strength, Mathf.num(autoTarget ? mount.target != null : canShoot), 0.2f);",
+          "rule": "Current beam strength before lerpDelta.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_update_state"
+          ]
+        },
+        "heal_effect_timer": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "        if(canShoot && mount.target instanceof Building b && b.damaged() && (heal.effectTimer += Time.delta) >= reload){",
+          "rule": "Current effect timer before the periodic effect leg.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_update_state"
+          ]
+        },
+        "time_delta": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "        if(canShoot && mount.target instanceof Building b && b.damaged() && (heal.effectTimer += Time.delta) >= reload){",
+          "rule": "Time.delta for lerp, effect timer and heal amount.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_update_state"
+          ]
+        },
+        "reload": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "        reload = 1f;",
+          "rule": "Reload threshold, initializer default 1.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_update_state"
+          ]
+        },
+        "heal_effect_null": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "            healEffect.at(b.x, b.y, 0f, healColor, b.block);",
+          "rule": "True when healEffect is null; at explodes after timer increment.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_update_state"
+          ]
+        },
+        "heal_color": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "            healEffect.at(b.x, b.y, 0f, healColor, b.block);",
+          "rule": "Heal color forwarded to the effect at call.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_update_state"
+          ]
+        },
+        "heal_effect_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "            healEffect.at(b.x, b.y, 0f, healColor, b.block);",
+          "rule": "True when healEffect.at itself throws; timer not reset.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_update_state"
+          ]
+        },
+        "heal_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "            u.heal((u instanceof Building b && b.wasRecentlyDamaged() ? recentDamageMultiplier : 1f) * baseAmount);",
+          "rule": "True when the heal call itself throws.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_update_state"
+          ]
+        },
+        "repair_speed": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "    public float repairSpeed = 0.3f;",
+          "rule": "Repair speed, default 0.3.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_update_state"
+          ]
+        },
+        "fraction_repair_speed": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "    public float fractionRepairSpeed = 0f;",
+          "rule": "Fraction repair speed, default 0.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_update_state"
+          ]
+        },
+        "recent_damage_multiplier": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "    public float recentDamageMultiplier = 0.1f;",
+          "rule": "Recent-damage multiplier, default 0.1.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_update_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08RepairBeamWeaponUpdateProof",
+      "rule": "Source-backed RepairBeamWeapon.update(Unit,WeaponMount) state."
+    },
+    "source_repair_beam_weapon_update_state_result": {
+      "status": "active",
+      "owner": "SourceWeaponsCoreState.source_repair_beam_weapon_update_state",
+      "source_slice": "N2925",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "        super.update(unit, mount);",
+          "rule": "Ordered op descriptors: super_update, raycast, effect, heal.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_update_state"
+          ]
+        },
+        "weapon_rotation": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "        weaponRotation = unit.rotation - 90,",
+          "rule": "Unit rotation minus 90, or null before computed.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_update_state"
+          ]
+        },
+        "wx": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "        wx = unit.x + Angles.trnsx(weaponRotation, x, y),",
+          "rule": "Weapon world x, or null before computed.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_update_state"
+          ]
+        },
+        "wy": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "        wy = unit.y + Angles.trnsy(weaponRotation, x, y);",
+          "rule": "Weapon world y, or null before computed.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_update_state"
+          ]
+        },
+        "can_shoot": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "        boolean canShoot = mount.shoot;",
+          "rule": "Shoot snapshot, possibly turned off by the cone leg.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_update_state"
+          ]
+        },
+        "heal_target": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "                        heal.target = build;",
+          "rule": "Heal target after manual clear and possible raycast snap.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_update_state"
+          ]
+        },
+        "last_end_x": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "                        heal.lastEnd.set(x * tilesize, y * tilesize);",
+          "rule": "Last end x after limit or snap, tile times tilesize on snap.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_update_state"
+          ]
+        },
+        "last_end_y": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "                        heal.lastEnd.set(x * tilesize, y * tilesize);",
+          "rule": "Last end y after limit or snap.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_update_state"
+          ]
+        },
+        "aim_angle": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "                if(!rotate && !Angles.within(Angles.angle(wx, wy, heal.aimX, heal.aimY), unit.rotation, shootCone)){",
+          "rule": "Manual aim angle when the cone check computed it, else null.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_update_state"
+          ]
+        },
+        "within_result": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "                if(!rotate && !Angles.within(Angles.angle(wx, wy, heal.aimX, heal.aimY), unit.rotation, shootCone)){",
+          "rule": "Within result when computed, else null.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_update_state"
+          ]
+        },
+        "raycast_cells": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "                World.raycastEachWorld(wx, wy, heal.lastEnd.x, heal.lastEnd.y, (x, y) -> {",
+          "rule": "Bresenham tile cells visited in order.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_update_state"
+          ]
+        },
+        "strength": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "        heal.strength = Mathf.lerpDelta(heal.strength, Mathf.num(autoTarget ? mount.target != null : canShoot), 0.2f);",
+          "rule": "Beam strength after lerpDelta.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_update_state"
+          ]
+        },
+        "strength_num": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "        heal.strength = Mathf.lerpDelta(heal.strength, Mathf.num(autoTarget ? mount.target != null : canShoot), 0.2f);",
+          "rule": "Lerp target 1 or 0 from the auto/manual leg.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_update_state"
+          ]
+        },
+        "effect_timer": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "            heal.effectTimer = 0f;",
+          "rule": "Effect timer after increment and possible hard reset to 0.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_update_state"
+          ]
+        },
+        "effect_fired": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "            healEffect.at(b.x, b.y, 0f, healColor, b.block);",
+          "rule": "True only when the heal effect at call completed.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_update_state"
+          ]
+        },
+        "base_amount": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "            float baseAmount = repairSpeed * heal.strength * Time.delta + fractionRepairSpeed * heal.strength * Time.delta * u.maxHealth() / 100f;",
+          "rule": "Heal base amount when the heal leg entered, else null.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_update_state"
+          ]
+        },
+        "heal_amount": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "            u.heal((u instanceof Building b && b.wasRecentlyDamaged() ? recentDamageMultiplier : 1f) * baseAmount);",
+          "rule": "Amount passed to heal, multiplier applied, else null.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_update_state"
+          ]
+        },
+        "thrown_error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "        super.update(unit, mount);",
+          "rule": "Thrown error token or null.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_update_state"
+          ]
+        },
+        "thrown_stage": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "        super.update(unit, mount);",
+          "rule": "Stage where the throw happened, or null.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_update_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08RepairBeamWeaponUpdateProof",
+      "rule": "Source-backed RepairBeamWeapon.update(Unit,WeaponMount) state."
     }
   },
   "version": 1

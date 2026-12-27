@@ -392553,6 +392553,886 @@
         "test_reference_graph_and_actual_c08_rain_weather_draw_under"
       ],
       "runtime_proof": "/root/C08RainWeatherDrawUnderProof"
+    },
+    "source_repair_beam_weapon_update_state_input.super_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_update_state",
+      "godot_symbol": "source_repair_beam_weapon_update_state_input.super_throws",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.update(Unit,WeaponMount)",
+      "java_expr": "        super.update(unit, mount);",
+      "rule": "True when the super update itself throws before anything is read.",
+      "tests": [
+        "test_c08_repair_beam_weapon_update_registration",
+        "test_all_c08_repair_beam_weapon_update_input_evidence_is_exact",
+        "test_repair_beam_weapon_update_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_update"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponUpdateProof"
+    },
+    "source_repair_beam_weapon_update_state_input.unit_null": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_update_state",
+      "godot_symbol": "source_repair_beam_weapon_update_state_input.unit_null",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.update(Unit,WeaponMount)",
+      "java_expr": "        weaponRotation = unit.rotation - 90,",
+      "rule": "True when unit is null; explodes reading unit.rotation after super.",
+      "tests": [
+        "test_c08_repair_beam_weapon_update_registration",
+        "test_all_c08_repair_beam_weapon_update_input_evidence_is_exact",
+        "test_repair_beam_weapon_update_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_update"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponUpdateProof"
+    },
+    "source_repair_beam_weapon_update_state_input.unit_x": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_update_state",
+      "godot_symbol": "source_repair_beam_weapon_update_state_input.unit_x",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.update(Unit,WeaponMount)",
+      "java_expr": "        wx = unit.x + Angles.trnsx(weaponRotation, x, y),",
+      "rule": "Unit x added to the trnsx leg.",
+      "tests": [
+        "test_c08_repair_beam_weapon_update_registration",
+        "test_all_c08_repair_beam_weapon_update_input_evidence_is_exact",
+        "test_repair_beam_weapon_update_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_update"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponUpdateProof"
+    },
+    "source_repair_beam_weapon_update_state_input.unit_y": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_update_state",
+      "godot_symbol": "source_repair_beam_weapon_update_state_input.unit_y",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.update(Unit,WeaponMount)",
+      "java_expr": "        wy = unit.y + Angles.trnsy(weaponRotation, x, y);",
+      "rule": "Unit y added to the trnsy leg.",
+      "tests": [
+        "test_c08_repair_beam_weapon_update_registration",
+        "test_all_c08_repair_beam_weapon_update_input_evidence_is_exact",
+        "test_repair_beam_weapon_update_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_update"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponUpdateProof"
+    },
+    "source_repair_beam_weapon_update_state_input.unit_rotation": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_update_state",
+      "godot_symbol": "source_repair_beam_weapon_update_state_input.unit_rotation",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.update(Unit,WeaponMount)",
+      "java_expr": "        weaponRotation = unit.rotation - 90,",
+      "rule": "Unit rotation; weaponRotation is this minus 90, no baseRotation.",
+      "tests": [
+        "test_c08_repair_beam_weapon_update_registration",
+        "test_all_c08_repair_beam_weapon_update_input_evidence_is_exact",
+        "test_repair_beam_weapon_update_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_update"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponUpdateProof"
+    },
+    "source_repair_beam_weapon_update_state_input.unit_team": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_update_state",
+      "godot_symbol": "source_repair_beam_weapon_update_state_input.unit_team",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.update(Unit,WeaponMount)",
+      "java_expr": "                    if(build != null && build.team == unit.team && build.damaged()){",
+      "rule": "Unit team compared against raycast building teams.",
+      "tests": [
+        "test_c08_repair_beam_weapon_update_registration",
+        "test_all_c08_repair_beam_weapon_update_input_evidence_is_exact",
+        "test_repair_beam_weapon_update_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_update"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponUpdateProof"
+    },
+    "source_repair_beam_weapon_update_state_input.weapon_x": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_update_state",
+      "godot_symbol": "source_repair_beam_weapon_update_state_input.weapon_x",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.update(Unit,WeaponMount)",
+      "java_expr": "        wx = unit.x + Angles.trnsx(weaponRotation, x, y),",
+      "rule": "Weapon x field fed to trnsx.",
+      "tests": [
+        "test_c08_repair_beam_weapon_update_registration",
+        "test_all_c08_repair_beam_weapon_update_input_evidence_is_exact",
+        "test_repair_beam_weapon_update_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_update"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponUpdateProof"
+    },
+    "source_repair_beam_weapon_update_state_input.weapon_y": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_update_state",
+      "godot_symbol": "source_repair_beam_weapon_update_state_input.weapon_y",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.update(Unit,WeaponMount)",
+      "java_expr": "        wy = unit.y + Angles.trnsy(weaponRotation, x, y);",
+      "rule": "Weapon y field fed to trnsy.",
+      "tests": [
+        "test_c08_repair_beam_weapon_update_registration",
+        "test_all_c08_repair_beam_weapon_update_input_evidence_is_exact",
+        "test_repair_beam_weapon_update_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_update"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponUpdateProof"
+    },
+    "source_repair_beam_weapon_update_state_input.mount_null": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_update_state",
+      "godot_symbol": "source_repair_beam_weapon_update_state_input.mount_null",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.update(Unit,WeaponMount)",
+      "java_expr": "        HealBeamMount heal = (HealBeamMount)mount;",
+      "rule": "True when mount is null; cast passes, mount.shoot explodes.",
+      "tests": [
+        "test_c08_repair_beam_weapon_update_registration",
+        "test_all_c08_repair_beam_weapon_update_input_evidence_is_exact",
+        "test_repair_beam_weapon_update_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_update"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponUpdateProof"
+    },
+    "source_repair_beam_weapon_update_state_input.mount_is_heal": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_update_state",
+      "godot_symbol": "source_repair_beam_weapon_update_state_input.mount_is_heal",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.update(Unit,WeaponMount)",
+      "java_expr": "        HealBeamMount heal = (HealBeamMount)mount;",
+      "rule": "False models a non-HealBeamMount mount; ClassCastException.",
+      "tests": [
+        "test_c08_repair_beam_weapon_update_registration",
+        "test_all_c08_repair_beam_weapon_update_input_evidence_is_exact",
+        "test_repair_beam_weapon_update_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_update"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponUpdateProof"
+    },
+    "source_repair_beam_weapon_update_state_input.mount_shoot": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_update_state",
+      "godot_symbol": "source_repair_beam_weapon_update_state_input.mount_shoot",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.update(Unit,WeaponMount)",
+      "java_expr": "        boolean canShoot = mount.shoot;",
+      "rule": "Mount shoot snapshot taken after super update.",
+      "tests": [
+        "test_c08_repair_beam_weapon_update_registration",
+        "test_all_c08_repair_beam_weapon_update_input_evidence_is_exact",
+        "test_repair_beam_weapon_update_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_update"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponUpdateProof"
+    },
+    "source_repair_beam_weapon_update_state_input.mount_target": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_update_state",
+      "godot_symbol": "source_repair_beam_weapon_update_state_input.mount_target",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.update(Unit,WeaponMount)",
+      "java_expr": "        heal.strength = Mathf.lerpDelta(heal.strength, Mathf.num(autoTarget ? mount.target != null : canShoot), 0.2f);",
+      "rule": "Mount target token dict or null, read after super update.",
+      "tests": [
+        "test_c08_repair_beam_weapon_update_registration",
+        "test_all_c08_repair_beam_weapon_update_input_evidence_is_exact",
+        "test_repair_beam_weapon_update_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_update"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponUpdateProof"
+    },
+    "source_repair_beam_weapon_update_state_input.auto_target": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_update_state",
+      "godot_symbol": "source_repair_beam_weapon_update_state_input.auto_target",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.update(Unit,WeaponMount)",
+      "java_expr": "        autoTarget = true;",
+      "rule": "Auto-target flag, initializer default true; false is the manual leg.",
+      "tests": [
+        "test_c08_repair_beam_weapon_update_registration",
+        "test_all_c08_repair_beam_weapon_update_input_evidence_is_exact",
+        "test_repair_beam_weapon_update_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_update"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponUpdateProof"
+    },
+    "source_repair_beam_weapon_update_state_input.rotate": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_update_state",
+      "godot_symbol": "source_repair_beam_weapon_update_state_input.rotate",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.update(Unit,WeaponMount)",
+      "java_expr": "        rotate = true;",
+      "rule": "Rotate flag, initializer default true; true short-circuits the cone check.",
+      "tests": [
+        "test_c08_repair_beam_weapon_update_registration",
+        "test_all_c08_repair_beam_weapon_update_input_evidence_is_exact",
+        "test_repair_beam_weapon_update_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_update"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponUpdateProof"
+    },
+    "source_repair_beam_weapon_update_state_input.shoot_cone": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_update_state",
+      "godot_symbol": "source_repair_beam_weapon_update_state_input.shoot_cone",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.update(Unit,WeaponMount)",
+      "java_expr": "                if(!rotate && !Angles.within(Angles.angle(wx, wy, heal.aimX, heal.aimY), unit.rotation, shootCone)){",
+      "rule": "Cone margin for the manual aim within check.",
+      "tests": [
+        "test_c08_repair_beam_weapon_update_registration",
+        "test_all_c08_repair_beam_weapon_update_input_evidence_is_exact",
+        "test_repair_beam_weapon_update_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_update"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponUpdateProof"
+    },
+    "source_repair_beam_weapon_update_state_input.heal_target": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_update_state",
+      "godot_symbol": "source_repair_beam_weapon_update_state_input.heal_target",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.update(Unit,WeaponMount)",
+      "java_expr": "            heal.target = null;",
+      "rule": "Current heal target token before the manual leg clears it.",
+      "tests": [
+        "test_c08_repair_beam_weapon_update_registration",
+        "test_all_c08_repair_beam_weapon_update_input_evidence_is_exact",
+        "test_repair_beam_weapon_update_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_update"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponUpdateProof"
+    },
+    "source_repair_beam_weapon_update_state_input.heal_aim_x": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_update_state",
+      "godot_symbol": "source_repair_beam_weapon_update_state_input.heal_aim_x",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.update(Unit,WeaponMount)",
+      "java_expr": "                heal.lastEnd.set(heal.aimX, heal.aimY);",
+      "rule": "Manual aim x copied into lastEnd when canShoot.",
+      "tests": [
+        "test_c08_repair_beam_weapon_update_registration",
+        "test_all_c08_repair_beam_weapon_update_input_evidence_is_exact",
+        "test_repair_beam_weapon_update_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_update"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponUpdateProof"
+    },
+    "source_repair_beam_weapon_update_state_input.heal_aim_y": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_update_state",
+      "godot_symbol": "source_repair_beam_weapon_update_state_input.heal_aim_y",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.update(Unit,WeaponMount)",
+      "java_expr": "                heal.lastEnd.set(heal.aimX, heal.aimY);",
+      "rule": "Manual aim y copied into lastEnd when canShoot.",
+      "tests": [
+        "test_c08_repair_beam_weapon_update_registration",
+        "test_all_c08_repair_beam_weapon_update_input_evidence_is_exact",
+        "test_repair_beam_weapon_update_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_update"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponUpdateProof"
+    },
+    "source_repair_beam_weapon_update_state_input.heal_last_end_x": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_update_state",
+      "godot_symbol": "source_repair_beam_weapon_update_state_input.heal_last_end_x",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.update(Unit,WeaponMount)",
+      "java_expr": "            heal.lastEnd.sub(wx, wy).limit(range()).add(wx, wy);",
+      "rule": "Current lastEnd x before the manual leg.",
+      "tests": [
+        "test_c08_repair_beam_weapon_update_registration",
+        "test_all_c08_repair_beam_weapon_update_input_evidence_is_exact",
+        "test_repair_beam_weapon_update_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_update"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponUpdateProof"
+    },
+    "source_repair_beam_weapon_update_state_input.heal_last_end_y": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_update_state",
+      "godot_symbol": "source_repair_beam_weapon_update_state_input.heal_last_end_y",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.update(Unit,WeaponMount)",
+      "java_expr": "            heal.lastEnd.sub(wx, wy).limit(range()).add(wx, wy);",
+      "rule": "Current lastEnd y before the manual leg.",
+      "tests": [
+        "test_c08_repair_beam_weapon_update_registration",
+        "test_all_c08_repair_beam_weapon_update_input_evidence_is_exact",
+        "test_repair_beam_weapon_update_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_update"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponUpdateProof"
+    },
+    "source_repair_beam_weapon_update_state_input.bullet_null": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_update_state",
+      "godot_symbol": "source_repair_beam_weapon_update_state_input.bullet_null",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.update(Unit,WeaponMount)",
+      "java_expr": "            heal.lastEnd.sub(wx, wy).limit(range()).add(wx, wy);",
+      "rule": "True when bullet is null; range() explodes after sub, before limit/add.",
+      "tests": [
+        "test_c08_repair_beam_weapon_update_registration",
+        "test_all_c08_repair_beam_weapon_update_input_evidence_is_exact",
+        "test_repair_beam_weapon_update_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_update"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponUpdateProof"
+    },
+    "source_repair_beam_weapon_update_state_input.bullet_range": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_update_state",
+      "godot_symbol": "source_repair_beam_weapon_update_state_input.bullet_range",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.update(Unit,WeaponMount)",
+      "java_expr": "            heal.lastEnd.sub(wx, wy).limit(range()).add(wx, wy);",
+      "rule": "Bullet range returned by range() for the limit leg.",
+      "tests": [
+        "test_c08_repair_beam_weapon_update_registration",
+        "test_all_c08_repair_beam_weapon_update_input_evidence_is_exact",
+        "test_repair_beam_weapon_update_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_update"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponUpdateProof"
+    },
+    "source_repair_beam_weapon_update_state_input.target_buildings": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_update_state",
+      "godot_symbol": "source_repair_beam_weapon_update_state_input.target_buildings",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.update(Unit,WeaponMount)",
+      "java_expr": "    public boolean targetBuildings = false, targetUnits = true;",
+      "rule": "Target-buildings flag, default false; gates the raycast snap.",
+      "tests": [
+        "test_c08_repair_beam_weapon_update_registration",
+        "test_all_c08_repair_beam_weapon_update_input_evidence_is_exact",
+        "test_repair_beam_weapon_update_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_update"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponUpdateProof"
+    },
+    "source_repair_beam_weapon_update_state_input.target_units": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_update_state",
+      "godot_symbol": "source_repair_beam_weapon_update_state_input.target_units",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.update(Unit,WeaponMount)",
+      "java_expr": "    public boolean targetBuildings = false, targetUnits = true;",
+      "rule": "Target-units flag, default true; manual leg is a TODO no-op.",
+      "tests": [
+        "test_c08_repair_beam_weapon_update_registration",
+        "test_all_c08_repair_beam_weapon_update_input_evidence_is_exact",
+        "test_repair_beam_weapon_update_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_update"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponUpdateProof"
+    },
+    "source_repair_beam_weapon_update_state_input.raycast_builds": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_update_state",
+      "godot_symbol": "source_repair_beam_weapon_update_state_input.raycast_builds",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.update(Unit,WeaponMount)",
+      "java_expr": "                    var build = Vars.world.build(x, y);",
+      "rule": "Map of tile key to building token dict or absent for null build.",
+      "tests": [
+        "test_c08_repair_beam_weapon_update_registration",
+        "test_all_c08_repair_beam_weapon_update_input_evidence_is_exact",
+        "test_repair_beam_weapon_update_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_update"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponUpdateProof"
+    },
+    "source_repair_beam_weapon_update_state_input.heal_strength": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_update_state",
+      "godot_symbol": "source_repair_beam_weapon_update_state_input.heal_strength",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.update(Unit,WeaponMount)",
+      "java_expr": "        heal.strength = Mathf.lerpDelta(heal.strength, Mathf.num(autoTarget ? mount.target != null : canShoot), 0.2f);",
+      "rule": "Current beam strength before lerpDelta.",
+      "tests": [
+        "test_c08_repair_beam_weapon_update_registration",
+        "test_all_c08_repair_beam_weapon_update_input_evidence_is_exact",
+        "test_repair_beam_weapon_update_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_update"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponUpdateProof"
+    },
+    "source_repair_beam_weapon_update_state_input.heal_effect_timer": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_update_state",
+      "godot_symbol": "source_repair_beam_weapon_update_state_input.heal_effect_timer",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.update(Unit,WeaponMount)",
+      "java_expr": "        if(canShoot && mount.target instanceof Building b && b.damaged() && (heal.effectTimer += Time.delta) >= reload){",
+      "rule": "Current effect timer before the periodic effect leg.",
+      "tests": [
+        "test_c08_repair_beam_weapon_update_registration",
+        "test_all_c08_repair_beam_weapon_update_input_evidence_is_exact",
+        "test_repair_beam_weapon_update_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_update"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponUpdateProof"
+    },
+    "source_repair_beam_weapon_update_state_input.time_delta": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_update_state",
+      "godot_symbol": "source_repair_beam_weapon_update_state_input.time_delta",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.update(Unit,WeaponMount)",
+      "java_expr": "        if(canShoot && mount.target instanceof Building b && b.damaged() && (heal.effectTimer += Time.delta) >= reload){",
+      "rule": "Time.delta for lerp, effect timer and heal amount.",
+      "tests": [
+        "test_c08_repair_beam_weapon_update_registration",
+        "test_all_c08_repair_beam_weapon_update_input_evidence_is_exact",
+        "test_repair_beam_weapon_update_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_update"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponUpdateProof"
+    },
+    "source_repair_beam_weapon_update_state_input.reload": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_update_state",
+      "godot_symbol": "source_repair_beam_weapon_update_state_input.reload",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.update(Unit,WeaponMount)",
+      "java_expr": "        reload = 1f;",
+      "rule": "Reload threshold, initializer default 1.",
+      "tests": [
+        "test_c08_repair_beam_weapon_update_registration",
+        "test_all_c08_repair_beam_weapon_update_input_evidence_is_exact",
+        "test_repair_beam_weapon_update_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_update"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponUpdateProof"
+    },
+    "source_repair_beam_weapon_update_state_input.heal_effect_null": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_update_state",
+      "godot_symbol": "source_repair_beam_weapon_update_state_input.heal_effect_null",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.update(Unit,WeaponMount)",
+      "java_expr": "            healEffect.at(b.x, b.y, 0f, healColor, b.block);",
+      "rule": "True when healEffect is null; at explodes after timer increment.",
+      "tests": [
+        "test_c08_repair_beam_weapon_update_registration",
+        "test_all_c08_repair_beam_weapon_update_input_evidence_is_exact",
+        "test_repair_beam_weapon_update_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_update"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponUpdateProof"
+    },
+    "source_repair_beam_weapon_update_state_input.heal_color": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_update_state",
+      "godot_symbol": "source_repair_beam_weapon_update_state_input.heal_color",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.update(Unit,WeaponMount)",
+      "java_expr": "            healEffect.at(b.x, b.y, 0f, healColor, b.block);",
+      "rule": "Heal color forwarded to the effect at call.",
+      "tests": [
+        "test_c08_repair_beam_weapon_update_registration",
+        "test_all_c08_repair_beam_weapon_update_input_evidence_is_exact",
+        "test_repair_beam_weapon_update_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_update"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponUpdateProof"
+    },
+    "source_repair_beam_weapon_update_state_input.heal_effect_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_update_state",
+      "godot_symbol": "source_repair_beam_weapon_update_state_input.heal_effect_throws",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.update(Unit,WeaponMount)",
+      "java_expr": "            healEffect.at(b.x, b.y, 0f, healColor, b.block);",
+      "rule": "True when healEffect.at itself throws; timer not reset.",
+      "tests": [
+        "test_c08_repair_beam_weapon_update_registration",
+        "test_all_c08_repair_beam_weapon_update_input_evidence_is_exact",
+        "test_repair_beam_weapon_update_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_update"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponUpdateProof"
+    },
+    "source_repair_beam_weapon_update_state_input.heal_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_update_state",
+      "godot_symbol": "source_repair_beam_weapon_update_state_input.heal_throws",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.update(Unit,WeaponMount)",
+      "java_expr": "            u.heal((u instanceof Building b && b.wasRecentlyDamaged() ? recentDamageMultiplier : 1f) * baseAmount);",
+      "rule": "True when the heal call itself throws.",
+      "tests": [
+        "test_c08_repair_beam_weapon_update_registration",
+        "test_all_c08_repair_beam_weapon_update_input_evidence_is_exact",
+        "test_repair_beam_weapon_update_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_update"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponUpdateProof"
+    },
+    "source_repair_beam_weapon_update_state_input.repair_speed": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_update_state",
+      "godot_symbol": "source_repair_beam_weapon_update_state_input.repair_speed",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.update(Unit,WeaponMount)",
+      "java_expr": "    public float repairSpeed = 0.3f;",
+      "rule": "Repair speed, default 0.3.",
+      "tests": [
+        "test_c08_repair_beam_weapon_update_registration",
+        "test_all_c08_repair_beam_weapon_update_input_evidence_is_exact",
+        "test_repair_beam_weapon_update_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_update"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponUpdateProof"
+    },
+    "source_repair_beam_weapon_update_state_input.fraction_repair_speed": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_update_state",
+      "godot_symbol": "source_repair_beam_weapon_update_state_input.fraction_repair_speed",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.update(Unit,WeaponMount)",
+      "java_expr": "    public float fractionRepairSpeed = 0f;",
+      "rule": "Fraction repair speed, default 0.",
+      "tests": [
+        "test_c08_repair_beam_weapon_update_registration",
+        "test_all_c08_repair_beam_weapon_update_input_evidence_is_exact",
+        "test_repair_beam_weapon_update_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_update"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponUpdateProof"
+    },
+    "source_repair_beam_weapon_update_state_input.recent_damage_multiplier": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_update_state",
+      "godot_symbol": "source_repair_beam_weapon_update_state_input.recent_damage_multiplier",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.update(Unit,WeaponMount)",
+      "java_expr": "    public float recentDamageMultiplier = 0.1f;",
+      "rule": "Recent-damage multiplier, default 0.1.",
+      "tests": [
+        "test_c08_repair_beam_weapon_update_registration",
+        "test_all_c08_repair_beam_weapon_update_input_evidence_is_exact",
+        "test_repair_beam_weapon_update_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_update"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponUpdateProof"
+    },
+    "source_repair_beam_weapon_update_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_update_state",
+      "godot_symbol": "source_repair_beam_weapon_update_state_result.ops",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.update(Unit,WeaponMount)",
+      "java_expr": "        super.update(unit, mount);",
+      "rule": "Ordered op descriptors: super_update, raycast, effect, heal.",
+      "tests": [
+        "test_c08_repair_beam_weapon_update_registration",
+        "test_all_c08_repair_beam_weapon_update_input_evidence_is_exact",
+        "test_repair_beam_weapon_update_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_update"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponUpdateProof"
+    },
+    "source_repair_beam_weapon_update_state_result.weapon_rotation": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_update_state",
+      "godot_symbol": "source_repair_beam_weapon_update_state_result.weapon_rotation",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.update(Unit,WeaponMount)",
+      "java_expr": "        weaponRotation = unit.rotation - 90,",
+      "rule": "Unit rotation minus 90, or null before computed.",
+      "tests": [
+        "test_c08_repair_beam_weapon_update_registration",
+        "test_all_c08_repair_beam_weapon_update_input_evidence_is_exact",
+        "test_repair_beam_weapon_update_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_update"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponUpdateProof"
+    },
+    "source_repair_beam_weapon_update_state_result.wx": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_update_state",
+      "godot_symbol": "source_repair_beam_weapon_update_state_result.wx",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.update(Unit,WeaponMount)",
+      "java_expr": "        wx = unit.x + Angles.trnsx(weaponRotation, x, y),",
+      "rule": "Weapon world x, or null before computed.",
+      "tests": [
+        "test_c08_repair_beam_weapon_update_registration",
+        "test_all_c08_repair_beam_weapon_update_input_evidence_is_exact",
+        "test_repair_beam_weapon_update_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_update"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponUpdateProof"
+    },
+    "source_repair_beam_weapon_update_state_result.wy": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_update_state",
+      "godot_symbol": "source_repair_beam_weapon_update_state_result.wy",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.update(Unit,WeaponMount)",
+      "java_expr": "        wy = unit.y + Angles.trnsy(weaponRotation, x, y);",
+      "rule": "Weapon world y, or null before computed.",
+      "tests": [
+        "test_c08_repair_beam_weapon_update_registration",
+        "test_all_c08_repair_beam_weapon_update_input_evidence_is_exact",
+        "test_repair_beam_weapon_update_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_update"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponUpdateProof"
+    },
+    "source_repair_beam_weapon_update_state_result.can_shoot": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_update_state",
+      "godot_symbol": "source_repair_beam_weapon_update_state_result.can_shoot",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.update(Unit,WeaponMount)",
+      "java_expr": "        boolean canShoot = mount.shoot;",
+      "rule": "Shoot snapshot, possibly turned off by the cone leg.",
+      "tests": [
+        "test_c08_repair_beam_weapon_update_registration",
+        "test_all_c08_repair_beam_weapon_update_input_evidence_is_exact",
+        "test_repair_beam_weapon_update_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_update"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponUpdateProof"
+    },
+    "source_repair_beam_weapon_update_state_result.heal_target": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_update_state",
+      "godot_symbol": "source_repair_beam_weapon_update_state_result.heal_target",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.update(Unit,WeaponMount)",
+      "java_expr": "                        heal.target = build;",
+      "rule": "Heal target after manual clear and possible raycast snap.",
+      "tests": [
+        "test_c08_repair_beam_weapon_update_registration",
+        "test_all_c08_repair_beam_weapon_update_input_evidence_is_exact",
+        "test_repair_beam_weapon_update_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_update"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponUpdateProof"
+    },
+    "source_repair_beam_weapon_update_state_result.last_end_x": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_update_state",
+      "godot_symbol": "source_repair_beam_weapon_update_state_result.last_end_x",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.update(Unit,WeaponMount)",
+      "java_expr": "                        heal.lastEnd.set(x * tilesize, y * tilesize);",
+      "rule": "Last end x after limit or snap, tile times tilesize on snap.",
+      "tests": [
+        "test_c08_repair_beam_weapon_update_registration",
+        "test_all_c08_repair_beam_weapon_update_input_evidence_is_exact",
+        "test_repair_beam_weapon_update_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_update"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponUpdateProof"
+    },
+    "source_repair_beam_weapon_update_state_result.last_end_y": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_update_state",
+      "godot_symbol": "source_repair_beam_weapon_update_state_result.last_end_y",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.update(Unit,WeaponMount)",
+      "java_expr": "                        heal.lastEnd.set(x * tilesize, y * tilesize);",
+      "rule": "Last end y after limit or snap.",
+      "tests": [
+        "test_c08_repair_beam_weapon_update_registration",
+        "test_all_c08_repair_beam_weapon_update_input_evidence_is_exact",
+        "test_repair_beam_weapon_update_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_update"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponUpdateProof"
+    },
+    "source_repair_beam_weapon_update_state_result.aim_angle": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_update_state",
+      "godot_symbol": "source_repair_beam_weapon_update_state_result.aim_angle",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.update(Unit,WeaponMount)",
+      "java_expr": "                if(!rotate && !Angles.within(Angles.angle(wx, wy, heal.aimX, heal.aimY), unit.rotation, shootCone)){",
+      "rule": "Manual aim angle when the cone check computed it, else null.",
+      "tests": [
+        "test_c08_repair_beam_weapon_update_registration",
+        "test_all_c08_repair_beam_weapon_update_input_evidence_is_exact",
+        "test_repair_beam_weapon_update_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_update"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponUpdateProof"
+    },
+    "source_repair_beam_weapon_update_state_result.within_result": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_update_state",
+      "godot_symbol": "source_repair_beam_weapon_update_state_result.within_result",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.update(Unit,WeaponMount)",
+      "java_expr": "                if(!rotate && !Angles.within(Angles.angle(wx, wy, heal.aimX, heal.aimY), unit.rotation, shootCone)){",
+      "rule": "Within result when computed, else null.",
+      "tests": [
+        "test_c08_repair_beam_weapon_update_registration",
+        "test_all_c08_repair_beam_weapon_update_input_evidence_is_exact",
+        "test_repair_beam_weapon_update_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_update"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponUpdateProof"
+    },
+    "source_repair_beam_weapon_update_state_result.raycast_cells": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_update_state",
+      "godot_symbol": "source_repair_beam_weapon_update_state_result.raycast_cells",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.update(Unit,WeaponMount)",
+      "java_expr": "                World.raycastEachWorld(wx, wy, heal.lastEnd.x, heal.lastEnd.y, (x, y) -> {",
+      "rule": "Bresenham tile cells visited in order.",
+      "tests": [
+        "test_c08_repair_beam_weapon_update_registration",
+        "test_all_c08_repair_beam_weapon_update_input_evidence_is_exact",
+        "test_repair_beam_weapon_update_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_update"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponUpdateProof"
+    },
+    "source_repair_beam_weapon_update_state_result.strength": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_update_state",
+      "godot_symbol": "source_repair_beam_weapon_update_state_result.strength",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.update(Unit,WeaponMount)",
+      "java_expr": "        heal.strength = Mathf.lerpDelta(heal.strength, Mathf.num(autoTarget ? mount.target != null : canShoot), 0.2f);",
+      "rule": "Beam strength after lerpDelta.",
+      "tests": [
+        "test_c08_repair_beam_weapon_update_registration",
+        "test_all_c08_repair_beam_weapon_update_input_evidence_is_exact",
+        "test_repair_beam_weapon_update_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_update"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponUpdateProof"
+    },
+    "source_repair_beam_weapon_update_state_result.strength_num": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_update_state",
+      "godot_symbol": "source_repair_beam_weapon_update_state_result.strength_num",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.update(Unit,WeaponMount)",
+      "java_expr": "        heal.strength = Mathf.lerpDelta(heal.strength, Mathf.num(autoTarget ? mount.target != null : canShoot), 0.2f);",
+      "rule": "Lerp target 1 or 0 from the auto/manual leg.",
+      "tests": [
+        "test_c08_repair_beam_weapon_update_registration",
+        "test_all_c08_repair_beam_weapon_update_input_evidence_is_exact",
+        "test_repair_beam_weapon_update_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_update"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponUpdateProof"
+    },
+    "source_repair_beam_weapon_update_state_result.effect_timer": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_update_state",
+      "godot_symbol": "source_repair_beam_weapon_update_state_result.effect_timer",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.update(Unit,WeaponMount)",
+      "java_expr": "            heal.effectTimer = 0f;",
+      "rule": "Effect timer after increment and possible hard reset to 0.",
+      "tests": [
+        "test_c08_repair_beam_weapon_update_registration",
+        "test_all_c08_repair_beam_weapon_update_input_evidence_is_exact",
+        "test_repair_beam_weapon_update_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_update"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponUpdateProof"
+    },
+    "source_repair_beam_weapon_update_state_result.effect_fired": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_update_state",
+      "godot_symbol": "source_repair_beam_weapon_update_state_result.effect_fired",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.update(Unit,WeaponMount)",
+      "java_expr": "            healEffect.at(b.x, b.y, 0f, healColor, b.block);",
+      "rule": "True only when the heal effect at call completed.",
+      "tests": [
+        "test_c08_repair_beam_weapon_update_registration",
+        "test_all_c08_repair_beam_weapon_update_input_evidence_is_exact",
+        "test_repair_beam_weapon_update_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_update"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponUpdateProof"
+    },
+    "source_repair_beam_weapon_update_state_result.base_amount": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_update_state",
+      "godot_symbol": "source_repair_beam_weapon_update_state_result.base_amount",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.update(Unit,WeaponMount)",
+      "java_expr": "            float baseAmount = repairSpeed * heal.strength * Time.delta + fractionRepairSpeed * heal.strength * Time.delta * u.maxHealth() / 100f;",
+      "rule": "Heal base amount when the heal leg entered, else null.",
+      "tests": [
+        "test_c08_repair_beam_weapon_update_registration",
+        "test_all_c08_repair_beam_weapon_update_input_evidence_is_exact",
+        "test_repair_beam_weapon_update_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_update"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponUpdateProof"
+    },
+    "source_repair_beam_weapon_update_state_result.heal_amount": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_update_state",
+      "godot_symbol": "source_repair_beam_weapon_update_state_result.heal_amount",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.update(Unit,WeaponMount)",
+      "java_expr": "            u.heal((u instanceof Building b && b.wasRecentlyDamaged() ? recentDamageMultiplier : 1f) * baseAmount);",
+      "rule": "Amount passed to heal, multiplier applied, else null.",
+      "tests": [
+        "test_c08_repair_beam_weapon_update_registration",
+        "test_all_c08_repair_beam_weapon_update_input_evidence_is_exact",
+        "test_repair_beam_weapon_update_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_update"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponUpdateProof"
+    },
+    "source_repair_beam_weapon_update_state_result.thrown_error": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_update_state",
+      "godot_symbol": "source_repair_beam_weapon_update_state_result.thrown_error",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.update(Unit,WeaponMount)",
+      "java_expr": "        super.update(unit, mount);",
+      "rule": "Thrown error token or null.",
+      "tests": [
+        "test_c08_repair_beam_weapon_update_registration",
+        "test_all_c08_repair_beam_weapon_update_input_evidence_is_exact",
+        "test_repair_beam_weapon_update_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_update"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponUpdateProof"
+    },
+    "source_repair_beam_weapon_update_state_result.thrown_stage": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_update_state",
+      "godot_symbol": "source_repair_beam_weapon_update_state_result.thrown_stage",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.update(Unit,WeaponMount)",
+      "java_expr": "        super.update(unit, mount);",
+      "rule": "Stage where the throw happened, or null.",
+      "tests": [
+        "test_c08_repair_beam_weapon_update_registration",
+        "test_all_c08_repair_beam_weapon_update_input_evidence_is_exact",
+        "test_repair_beam_weapon_update_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_update"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponUpdateProof"
     }
   },
   "version": 1

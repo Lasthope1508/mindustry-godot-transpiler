@@ -13045,6 +13045,225 @@
       "rule": "Source-backed N2919 merged bundle contract.",
       "return_type": "Dictionary"
     },
+    "SourceWeaponsCoreState.source_repair_beam_weapon_update_state": {
+      "canonical_contract": "source_api_contracts.SourceWeaponsCoreState.source_repair_beam_weapon_update_state",
+      "status": "active",
+      "source_slice": "N2925",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "source_method": "RepairBeamWeapon.update(Unit,WeaponMount)",
+      "params": [
+        {
+          "name": "super_throws",
+          "type": "bool",
+          "schema": "source_repair_beam_weapon_update_state_input.super_throws"
+        },
+        {
+          "name": "unit_null",
+          "type": "bool",
+          "schema": "source_repair_beam_weapon_update_state_input.unit_null"
+        },
+        {
+          "name": "unit_x",
+          "type": "float",
+          "schema": "source_repair_beam_weapon_update_state_input.unit_x"
+        },
+        {
+          "name": "unit_y",
+          "type": "float",
+          "schema": "source_repair_beam_weapon_update_state_input.unit_y"
+        },
+        {
+          "name": "unit_rotation",
+          "type": "float",
+          "schema": "source_repair_beam_weapon_update_state_input.unit_rotation"
+        },
+        {
+          "name": "unit_team",
+          "type": "Variant",
+          "schema": "source_repair_beam_weapon_update_state_input.unit_team"
+        },
+        {
+          "name": "weapon_x",
+          "type": "float",
+          "schema": "source_repair_beam_weapon_update_state_input.weapon_x"
+        },
+        {
+          "name": "weapon_y",
+          "type": "float",
+          "schema": "source_repair_beam_weapon_update_state_input.weapon_y"
+        },
+        {
+          "name": "mount_null",
+          "type": "bool",
+          "schema": "source_repair_beam_weapon_update_state_input.mount_null"
+        },
+        {
+          "name": "mount_is_heal",
+          "type": "bool",
+          "schema": "source_repair_beam_weapon_update_state_input.mount_is_heal"
+        },
+        {
+          "name": "mount_shoot",
+          "type": "bool",
+          "schema": "source_repair_beam_weapon_update_state_input.mount_shoot"
+        },
+        {
+          "name": "mount_target",
+          "type": "Variant",
+          "schema": "source_repair_beam_weapon_update_state_input.mount_target"
+        },
+        {
+          "name": "auto_target",
+          "type": "bool",
+          "schema": "source_repair_beam_weapon_update_state_input.auto_target"
+        },
+        {
+          "name": "rotate",
+          "type": "bool",
+          "schema": "source_repair_beam_weapon_update_state_input.rotate"
+        },
+        {
+          "name": "shoot_cone",
+          "type": "float",
+          "schema": "source_repair_beam_weapon_update_state_input.shoot_cone"
+        },
+        {
+          "name": "heal_target",
+          "type": "Variant",
+          "schema": "source_repair_beam_weapon_update_state_input.heal_target"
+        },
+        {
+          "name": "heal_aim_x",
+          "type": "float",
+          "schema": "source_repair_beam_weapon_update_state_input.heal_aim_x"
+        },
+        {
+          "name": "heal_aim_y",
+          "type": "float",
+          "schema": "source_repair_beam_weapon_update_state_input.heal_aim_y"
+        },
+        {
+          "name": "heal_last_end_x",
+          "type": "float",
+          "schema": "source_repair_beam_weapon_update_state_input.heal_last_end_x"
+        },
+        {
+          "name": "heal_last_end_y",
+          "type": "float",
+          "schema": "source_repair_beam_weapon_update_state_input.heal_last_end_y"
+        },
+        {
+          "name": "bullet_null",
+          "type": "bool",
+          "schema": "source_repair_beam_weapon_update_state_input.bullet_null"
+        },
+        {
+          "name": "bullet_range",
+          "type": "float",
+          "schema": "source_repair_beam_weapon_update_state_input.bullet_range"
+        },
+        {
+          "name": "target_buildings",
+          "type": "bool",
+          "schema": "source_repair_beam_weapon_update_state_input.target_buildings"
+        },
+        {
+          "name": "target_units",
+          "type": "bool",
+          "schema": "source_repair_beam_weapon_update_state_input.target_units"
+        },
+        {
+          "name": "raycast_builds",
+          "type": "Dictionary",
+          "schema": "source_repair_beam_weapon_update_state_input.raycast_builds"
+        },
+        {
+          "name": "heal_strength",
+          "type": "float",
+          "schema": "source_repair_beam_weapon_update_state_input.heal_strength"
+        },
+        {
+          "name": "heal_effect_timer",
+          "type": "float",
+          "schema": "source_repair_beam_weapon_update_state_input.heal_effect_timer"
+        },
+        {
+          "name": "time_delta",
+          "type": "float",
+          "schema": "source_repair_beam_weapon_update_state_input.time_delta"
+        },
+        {
+          "name": "reload",
+          "type": "float",
+          "schema": "source_repair_beam_weapon_update_state_input.reload"
+        },
+        {
+          "name": "heal_effect_null",
+          "type": "bool",
+          "schema": "source_repair_beam_weapon_update_state_input.heal_effect_null"
+        },
+        {
+          "name": "heal_color",
+          "type": "Variant",
+          "schema": "source_repair_beam_weapon_update_state_input.heal_color"
+        },
+        {
+          "name": "heal_effect_throws",
+          "type": "bool",
+          "schema": "source_repair_beam_weapon_update_state_input.heal_effect_throws"
+        },
+        {
+          "name": "heal_throws",
+          "type": "bool",
+          "schema": "source_repair_beam_weapon_update_state_input.heal_throws"
+        },
+        {
+          "name": "repair_speed",
+          "type": "float",
+          "schema": "source_repair_beam_weapon_update_state_input.repair_speed"
+        },
+        {
+          "name": "fraction_repair_speed",
+          "type": "float",
+          "schema": "source_repair_beam_weapon_update_state_input.fraction_repair_speed"
+        },
+        {
+          "name": "recent_damage_multiplier",
+          "type": "float",
+          "schema": "source_repair_beam_weapon_update_state_input.recent_damage_multiplier"
+        }
+      ],
+      "return_keys": [
+        "ops",
+        "weapon_rotation",
+        "wx",
+        "wy",
+        "can_shoot",
+        "heal_target",
+        "last_end_x",
+        "last_end_y",
+        "aim_angle",
+        "within_result",
+        "raycast_cells",
+        "strength",
+        "strength_num",
+        "effect_timer",
+        "effect_fired",
+        "base_amount",
+        "heal_amount",
+        "thrown_error",
+        "thrown_stage"
+      ],
+      "tests": [
+        "test_c08_repair_beam_weapon_update_registration",
+        "test_all_c08_repair_beam_weapon_update_input_evidence_is_exact",
+        "test_repair_beam_weapon_update_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_update"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponUpdateProof",
+      "rule": "Source-backed RepairBeamWeapon.update(Unit,WeaponMount) state.",
+      "return_type": "Dictionary"
+    },
     "SourceWeaponsCoreState.source_weapon_add_stats_state; SourceWeaponsCoreState.source_weapon_flip_state; SourceWeaponsCoreState.source_weapon_copy_state; SourceWeaponsCoreState.source_weapon_load_state; SourceWeaponsCoreState.source_weapon_to_string_state": {
       "canonical_contract": "source_api_contracts.SourceWeaponsCoreState.source_weapon_add_stats_state; SourceWeaponsCoreState.source_weapon_flip_state; SourceWeaponsCoreState.source_weapon_copy_state; SourceWeaponsCoreState.source_weapon_load_state; SourceWeaponsCoreState.source_weapon_to_string_state",
       "status": "active",

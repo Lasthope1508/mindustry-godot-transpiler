@@ -1028,6 +1028,160 @@ static func source_repair_beam_weapon_check_target_state(unit_null: bool, unit_t
 static func source_repair_beam_weapon_shoot_state(unit: Variant, mount: Variant, shoot_x: float, shoot_y: float, rotation: float) -> Dictionary:
 	return {"ops": [], "result": null, "thrown_error": null, "thrown_stage": null}
 
+# RepairBeamWeapon.update (N2925,
+# RepairBeamWeapon.java:104-158): descriptor;
+# super update first, manual aim limited and
+# snapped by raycast, strength lerps toward the
+# shoot leg, periodic heal effect, then heal.
+static func source_repair_beam_weapon_update_state(super_throws: bool, unit_null: bool, unit_x: float, unit_y: float, unit_rotation: float, unit_team: Variant, weapon_x: float, weapon_y: float, mount_null: bool, mount_is_heal: bool, mount_shoot: bool, mount_target: Variant, auto_target: bool, rotate: bool, shoot_cone: float, heal_target: Variant, heal_aim_x: float, heal_aim_y: float, heal_last_end_x: float, heal_last_end_y: float, bullet_null: bool, bullet_range: float, target_buildings: bool, target_units: bool, raycast_builds: Dictionary, heal_strength: float, heal_effect_timer: float, time_delta: float, reload: float, heal_effect_null: bool, heal_color: Variant, heal_effect_throws: bool, heal_throws: bool, repair_speed: float, fraction_repair_speed: float, recent_damage_multiplier: float) -> Dictionary:
+	var f32 := func(v: float) -> float: return PackedFloat32Array([v])[0]
+	var ops: Array = [["super_update"]]
+	var out: Dictionary = {"ops": ops, "weapon_rotation": null, "wx": null, "wy": null, "can_shoot": null, "heal_target": heal_target, "last_end_x": heal_last_end_x, "last_end_y": heal_last_end_y, "aim_angle": null, "within_result": null, "raycast_cells": [], "strength": heal_strength, "strength_num": null, "effect_timer": heal_effect_timer, "effect_fired": false, "base_amount": null, "heal_amount": null, "thrown_error": null, "thrown_stage": null}
+	if super_throws:
+		out["thrown_error"] = "SuperThrow"
+		out["thrown_stage"] = "super_update"
+		return out
+	if unit_null:
+		out["thrown_error"] = "NullPointerException"
+		out["thrown_stage"] = "unit_rotation"
+		return out
+	var weapon_rotation: float = f32.call(unit_rotation - 90.0)
+	var trns: Dictionary = source_math_state.source_angles_trns_vec(weapon_rotation, weapon_x, weapon_y)
+	var wx: float = f32.call(unit_x + float(trns.get("x")))
+	var wy: float = f32.call(unit_y + float(trns.get("y")))
+	out["weapon_rotation"] = weapon_rotation
+	out["wx"] = wx
+	out["wy"] = wy
+	if not mount_null and not mount_is_heal:
+		out["thrown_error"] = "ClassCastException"
+		out["thrown_stage"] = "mount_cast"
+		return out
+	if mount_null:
+		out["thrown_error"] = "NullPointerException"
+		out["thrown_stage"] = "mount_shoot"
+		return out
+	var can_shoot: bool = mount_shoot
+	out["can_shoot"] = can_shoot
+	var last_x: float = heal_last_end_x
+	var last_y: float = heal_last_end_y
+	if not auto_target:
+		out["heal_target"] = null
+		if can_shoot:
+			last_x = heal_aim_x
+			last_y = heal_aim_y
+			out["last_end_x"] = last_x
+			out["last_end_y"] = last_y
+			if not rotate:
+				var aim_angle: float = source_math_state.source_angles_angle(wx, wy, heal_aim_x, heal_aim_y)
+				var within: bool = source_math_state.source_angles_within(aim_angle, unit_rotation, shoot_cone)
+				out["aim_angle"] = aim_angle
+				out["within_result"] = within
+				if not within:
+					can_shoot = false
+					out["can_shoot"] = false
+		var sub_x: float = f32.call(last_x - wx)
+		var sub_y: float = f32.call(last_y - wy)
+		if bullet_null:
+			out["last_end_x"] = sub_x
+			out["last_end_y"] = sub_y
+			out["thrown_error"] = "NullPointerException"
+			out["thrown_stage"] = "bullet_range"
+			return out
+		var len2: float = f32.call(f32.call(sub_x * sub_x) + f32.call(sub_y * sub_y))
+		var limit2: float = f32.call(bullet_range * bullet_range)
+		if len2 > limit2:
+			var scl: float = f32.call(sqrt(f32.call(limit2 / len2)))
+			sub_x = f32.call(sub_x * scl)
+			sub_y = f32.call(sub_y * scl)
+		last_x = f32.call(sub_x + wx)
+		last_y = f32.call(sub_y + wy)
+		out["last_end_x"] = last_x
+		out["last_end_y"] = last_y
+		if target_buildings:
+			ops.append(["raycast_each_world", wx, wy, last_x, last_y])
+			var cells: Array = []
+			var x1: int = _repair_beam_to_tile(wx)
+			var y1: int = _repair_beam_to_tile(wy)
+			var x2: int = _repair_beam_to_tile(last_x)
+			var y2: int = _repair_beam_to_tile(last_y)
+			var cx: int = x1
+			var cy: int = y1
+			var dx: int = absi(x2 - cx)
+			var sx: int = 1 if cx < x2 else -1
+			var dy: int = absi(y2 - cy)
+			var sy: int = 1 if cy < y2 else -1
+			var err: int = dx - dy
+			while true:
+				cells.append([cx, cy])
+				var build: Variant = raycast_builds.get(str(cx) + "," + str(cy))
+				var accepted: bool = false
+				if build != null and build.get("team") == unit_team and build.get("damaged") == true:
+					accepted = true
+					out["heal_target"] = build.get("token")
+					last_x = float(cx * 8)
+					last_y = float(cy * 8)
+					out["last_end_x"] = last_x
+					out["last_end_y"] = last_y
+				if accepted:
+					break
+				if cx == x2 and cy == y2:
+					break
+				var e2: int = 2 * err
+				if e2 > -dy:
+					err -= dy
+					cx += sx
+				if e2 < dx:
+					err += dx
+					cy += sy
+			out["raycast_cells"] = cells
+	var strength_num: float = 1.0 if (mount_target != null if auto_target else can_shoot) else 0.0
+	var prod: float = f32.call(0.2 * time_delta)
+	var factor: float = NAN if is_nan(prod) else clampf(prod, 0.0, 1.0)
+	var strength: float = f32.call(heal_strength + f32.call((strength_num - heal_strength) * factor))
+	out["strength_num"] = strength_num
+	out["strength"] = strength
+	var timer: float = heal_effect_timer
+	if can_shoot and mount_target != null and mount_target.get("is_building") == true and mount_target.get("damaged") == true:
+		timer = f32.call(timer + time_delta)
+		out["effect_timer"] = timer
+		if timer >= reload:
+			if heal_effect_null:
+				out["thrown_error"] = "NullPointerException"
+				out["thrown_stage"] = "heal_effect_at"
+				return out
+			ops.append(["heal_effect_at", mount_target.get("x"), mount_target.get("y"), 0.0, heal_color, mount_target.get("block")])
+			if heal_effect_throws:
+				out["thrown_error"] = "HealEffectThrow"
+				out["thrown_stage"] = "heal_effect_at"
+				return out
+			out["effect_fired"] = true
+			out["effect_timer"] = 0.0
+	if can_shoot and mount_target != null and mount_target.get("is_healthc") == true:
+		var leg1: float = f32.call(f32.call(repair_speed * strength) * time_delta)
+		var leg2: float = f32.call(f32.call(f32.call(f32.call(fraction_repair_speed * strength) * time_delta) * float(mount_target.get("max_health"))) / 100.0)
+		var base_amount: float = f32.call(leg1 + leg2)
+		var multiplier: float = recent_damage_multiplier if (mount_target.get("is_building") == true and mount_target.get("was_recently_damaged") == true) else 1.0
+		var heal_amount: float = f32.call(multiplier * base_amount)
+		out["base_amount"] = base_amount
+		out["heal_amount"] = heal_amount
+		ops.append(["heal", mount_target.get("token"), heal_amount])
+		if heal_throws:
+			out["thrown_error"] = "HealThrow"
+			out["thrown_stage"] = "heal"
+			return out
+	return out
+
+static func _repair_beam_to_tile(coord: float) -> int:
+	var v: float = PackedFloat32Array([coord / 8.0])[0]
+	if is_nan(v):
+		return 0
+	var r: float = floor(v + 0.5)
+	if r > 2147483647.0:
+		return 2147483647
+	if r < -2147483648.0:
+		return -2147483648
+	return int(r)
+
 # RepairBeamWeapon.init (N2919,
 # RepairBeamWeapon.java:180-183): descriptor;
 # super init first, then the bullet heal percent
