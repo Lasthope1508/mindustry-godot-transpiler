@@ -34,6 +34,69 @@ static func source_ui_load_colors_state(colors: Dictionary, accent: Color, stat:
 static func source_ui_get_dependencies_state() -> Dictionary:
 	return {"dependencies": ["Control", "outline:Font", "default:Font", "Mods"]}
 
+# UI.updateMargins() (N2913, UI.java:250-266):
+# descriptor. Safe insets are read first, then
+# the edge padding setting scaled and cast to
+# int truncating toward zero, negative padding
+# kept. The four scene margins are overwritten
+# from the insets in left, right, top, bottom
+# order, a short or null insets array leaving
+# partial assignments before the throw, and
+# only then is the padding added to top and
+# bottom in strict portrait or to left and
+# right otherwise, so a repeat call resets
+# from the insets instead of accumulating.
+# Between getDependencies (152) and getIcon
+# (278) in Java order.
+static func source_ui_update_margins_state(insets: Variant, insets_throws: bool, edge_padding: int, scl_factor: float, settings_throws: bool, width: int, height: int, margins: Dictionary) -> Dictionary:
+	var ops: Array = [["get_safe_insets"]]
+	var result_margins: Dictionary = margins.duplicate()
+	var result := {"ops": ops, "margins": result_margins, "custom_padding": null, "portrait": null, "thrown_error": null, "thrown_stage": null, "insets_read": false, "settings_read": false}
+	if insets_throws:
+		result["thrown_error"] = "callee_throw"
+		result["thrown_stage"] = "get_safe_insets"
+		return result
+	result["insets_read"] = true
+	ops.append(["settings_get_int", "uiEdgePadding", 0])
+	if settings_throws:
+		result["thrown_error"] = "callee_throw"
+		result["thrown_stage"] = "settings_get_int"
+		return result
+	result["settings_read"] = true
+	ops.append(["scl", edge_padding])
+	var scaled: float = PackedFloat32Array([float(edge_padding) * scl_factor])[0]
+	var custom_padding: int = 0
+	if is_nan(scaled):
+		custom_padding = 0
+	elif scaled >= 2147483648.0:
+		custom_padding = 2147483647
+	elif scaled < -2147483648.0:
+		custom_padding = -2147483648
+	else:
+		custom_padding = int(scaled)
+	result["custom_padding"] = custom_padding
+	var keys: Array = ["left", "right", "top", "bottom"]
+	for i in range(4):
+		if insets == null:
+			result["thrown_error"] = "NullPointerException"
+			result["thrown_stage"] = "insets_index"
+			return result
+		if i >= insets.size():
+			result["thrown_error"] = "ArrayIndexOutOfBoundsException"
+			result["thrown_stage"] = "insets_index"
+			return result
+		result_margins[keys[i]] = insets[i]
+		ops.append(["margin_assign", keys[i], insets[i]])
+	ops.append(["get_height"])
+	ops.append(["get_width"])
+	var portrait: bool = height > width
+	result["portrait"] = portrait
+	var padded: Array = ["top", "bottom"] if portrait else ["left", "right"]
+	for key in padded:
+		result_margins[key] = result_margins[key] + custom_padding
+		ops.append(["margin_add", key, custom_padding])
+	return result
+
 # UI.getIcon(String) (N2613, UI.java:278-279):
 #     public TextureRegionDrawable getIcon(String name){
 #         if(Icon.icons.containsKey(name)) return Icon.icons.get(name);
@@ -256,6 +319,69 @@ static func source_ui_show_text_input_state(mobile: bool, title_text: Variant, t
 	return result
 
 
+# UI.addDescTooltip(Element, String) (N2913,
+# UI.java:380-396): presentation descriptor. A
+# null description returns before the element
+# is touched. Otherwise the tooltip is fully
+# built first -- black8 background, margin 4,
+# the description label in light gray with arc
+# label bundle resolution, container alpha and
+# scale set for the fade-in, touchable
+# disabled, mobile allowed -- and only then
+# added as a listener, so a null element
+# throws after construction and every call
+# adds one more listener with no dedupe. The
+# container position override ignores the
+# passed coordinates, packs first, then places
+# at the element stage position top-left with
+# the origin at the element height. Between
+# showTextInput (305) and hasAnnouncement
+# (616) in Java order.
+static func source_ui_add_desc_tooltip_state(elem: Variant, description: Variant, bundle_texts: Dictionary, existing_listeners: int, event: String, event_element: Variant, element_pos: Array, element_height: float, event_x: float, event_y: float) -> Dictionary:
+	var ops: Array = []
+	var result := {"ops": ops, "returned_early": false, "tooltip": null, "listener_added": false, "listener_count": existing_listeners, "thrown_error": null, "thrown_stage": null, "target_actor": null, "container_position": null, "container_origin": null, "packed_before_position": false}
+	if description == null:
+		result["returned_early"] = true
+		return result
+	var display: String = description
+	if description.begins_with("@") or description.begins_with("$"):
+		var key: String = description.substr(1)
+		display = bundle_texts.get(key, description)
+	var tooltip := {"background": "black8", "margin_raw": 4.0, "description": description, "description_display": display, "color": "light_gray", "allow_mobile": true, "container_alpha": 0.2, "container_scale": 0.05, "container_touchable": "disabled", "instant": true}
+	result["tooltip"] = tooltip
+	ops.append(["tooltip_create"])
+	ops.append(["contents_background", "black8"])
+	ops.append(["contents_margin", 4.0])
+	ops.append(["contents_add", display, "light_gray"])
+	ops.append(["container_alpha", 0.2])
+	ops.append(["container_scale", 0.05])
+	ops.append(["container_touchable", "disabled"])
+	ops.append(["allow_mobile", true])
+	if elem == null:
+		result["thrown_error"] = "NullPointerException"
+		result["thrown_stage"] = "add_listener"
+		return result
+	ops.append(["add_listener", elem])
+	result["listener_added"] = true
+	result["listener_count"] = existing_listeners + 1
+	if event == "set_container_position":
+		ops.append(["set_container_position", event_x, event_y])
+		result["target_actor"] = event_element
+		if event_element == null:
+			result["thrown_error"] = "NullPointerException"
+			result["thrown_stage"] = "local_to_stage_coordinates"
+			return result
+		ops.append(["local_to_stage_coordinates", 0.0, 0.0])
+		ops.append(["container_pack"])
+		result["packed_before_position"] = true
+		var position: Array = [element_pos[0], element_pos[1], "top_left", 10]
+		ops.append(["container_set_position", position[0], position[1], "top_left", 10])
+		result["container_position"] = position
+		var origin: Array = [0.0, element_height]
+		ops.append(["container_set_origin", 0.0, element_height])
+		result["container_origin"] = origin
+	return result
+
 # UI.hasAnnouncement() (N2628, UI.java:616-617):
 #     public boolean hasAnnouncement(){
 #         return lastAnnouncement != null && lastAnnouncement.parent != null;
@@ -268,6 +394,126 @@ static func source_ui_show_text_input_state(mobile: bool, title_text: Variant, t
 # Java order.
 static func source_ui_has_announcement_state(announcement_present: bool, has_parent: bool) -> Dictionary:
 	return {"has_announcement": announcement_present and has_parent}
+
+# UI.announce(String, float) (N2913,
+# UI.java:626-643): presentation descriptor.
+# The black3 table is built, given the update
+# lambda and the fade-out then remove actions,
+# packed, and ticked once before it ever
+# reaches the scene: that tick runs the fade
+# (completing into the remove action when the
+# duration fits inside the tick) and then the
+# update lambda, which centers the table,
+# brings it to front and attempts a remove
+# when in the menu or the hud is hidden, the
+# menu test short-circuiting the hud read. A
+# missing hud fragment therefore throws during
+# the tick, before the scene add and before
+# the last announcement assignment, while a
+# menu or hidden hud remove attempt before the
+# add changes nothing and the table is added
+# anyway, overwriting the previous last
+# announcement without removing it. Between
+# hasAnnouncement (616) and hideFollowUpMenu
+# (727) in Java order.
+static func source_ui_announce_duration_state(text: Variant, duration: float, bundle_texts: Dictionary, width: int, height: int, is_menu: bool, hud_shown: Variant, last_announcement: Variant, event: String) -> Dictionary:
+	var ops: Array = []
+	var display: String = ""
+	if text != null:
+		display = text
+		if text.begins_with("@") or text.begins_with("$"):
+			var key: String = text.substr(1)
+			display = bundle_texts.get(key, text)
+	var table := {"style": "black3", "touchable": "disabled", "margin_raw": 8.0, "text": text, "text_display": display, "label_style": "outline_label", "label_align": "center", "label_align_value": 1}
+	var result := {"ops": ops, "table": table, "text_display": display, "duration": duration, "alpha_after_act": null, "fade_complete_before_add": false, "remove_action_ran_before_add": false, "update_ran_during_act": false, "position": null, "hud_read_during_act": false, "remove_attempted_before_add": false, "added_to_scene": false, "last_announcement": last_announcement, "previous_last_announcement": last_announcement, "old_announcement_removed": false, "thrown_error": null, "thrown_stage": null, "removed": false, "hud_read": false}
+	ops.append(["table_create", "black3"])
+	ops.append(["touchable", "disabled"])
+	ops.append(["margin", 8.0])
+	ops.append(["add_text", display, "outline_label", "center"])
+	ops.append(["update_register"])
+	ops.append(["actions", ["fade_out", duration, "pow4_in"], ["remove"]])
+	ops.append(["pack"])
+	ops.append(["act", 0.1])
+	var alpha: float = 0.0
+	if duration > 0.1:
+		alpha = 1.0 - pow(0.1 / duration, 4.0)
+	else:
+		alpha = 0.0
+		result["fade_complete_before_add"] = true
+		result["remove_action_ran_before_add"] = true
+	result["alpha_after_act"] = alpha
+	ops.append(["fade_out_tick", alpha])
+	if result["remove_action_ran_before_add"]:
+		ops.append(["remove_action"])
+	result["update_ran_during_act"] = true
+	ops.append(["update_run"])
+	var position: Array = [width / 2.0, height / 2.0, "center", 1]
+	result["position"] = position
+	ops.append(["set_position", position[0], position[1], "center", 1])
+	ops.append(["to_front"])
+	if is_menu:
+		result["remove_attempted_before_add"] = true
+		ops.append(["remove_attempt"])
+	else:
+		result["hud_read_during_act"] = true
+		if hud_shown == null:
+			result["thrown_error"] = "NullPointerException"
+			result["thrown_stage"] = "act_update_hudfrag"
+			return result
+		if hud_shown != true:
+			result["remove_attempted_before_add"] = true
+			ops.append(["remove_attempt"])
+	ops.append(["scene_add"])
+	result["added_to_scene"] = true
+	ops.append(["last_announcement_assign"])
+	result["last_announcement"] = "announcement_table"
+	if event == "update":
+		ops.append(["update_run"])
+		ops.append(["set_position", position[0], position[1], "center", 1])
+		ops.append(["to_front"])
+		if is_menu:
+			result["removed"] = true
+			ops.append(["remove"])
+		else:
+			result["hud_read"] = true
+			if hud_shown != true:
+				result["removed"] = true
+				ops.append(["remove"])
+	return result
+
+
+# UI.hideFollowUpMenu(int) (N2913,
+# UI.java:727-730): descriptor over the
+# follow-up menu map. An absent id is an
+# absolute no-op. A present id is removed from
+# the map before hide runs on the removed
+# dialog, so a null value or a throwing hide
+# leaves the entry already gone. Between
+# announce (626) and formatIcons (736) in
+# Java order.
+static func source_ui_hide_follow_up_menu_state(menu_id: int, follow_up_menus: Dictionary, hide_throws: bool) -> Dictionary:
+	var ops: Array = [["contains_key", menu_id]]
+	var menus: Dictionary = follow_up_menus.duplicate()
+	var result := {"ops": ops, "menus": menus, "present": false, "removed": false, "hide_called": false, "hidden": false, "thrown_error": null, "thrown_stage": null}
+	if not follow_up_menus.has(menu_id):
+		return result
+	result["present"] = true
+	var dialog: Variant = follow_up_menus[menu_id]
+	menus.erase(menu_id)
+	result["removed"] = true
+	ops.append(["remove", menu_id])
+	result["hide_called"] = true
+	ops.append(["hide", dialog])
+	if dialog == null:
+		result["thrown_error"] = "NullPointerException"
+		result["thrown_stage"] = "hide"
+		return result
+	if hide_throws:
+		result["thrown_error"] = "hide_throw"
+		result["thrown_stage"] = "hide"
+		return result
+	result["hidden"] = true
+	return result
 
 # UI.formatIcons(String) (N2641, UI.java:736-760):
 #     public static String formatIcons(String s){

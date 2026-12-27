@@ -166530,6 +166530,278 @@
       ],
       "runtime_proof": "/root/C08UIShowTextInputProof",
       "rule": "Source-backed UI.showTextInput(String,String,int,String,boolean,boolean,Cons<String>,Runnable) state."
+    },
+    "SourceUIState.source_ui_update_margins_state": {
+      "status": "active",
+      "source_slice": "N2913",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "source_method": "UI.updateMargins()",
+      "params": [
+        {
+          "name": "insets",
+          "type": "Variant",
+          "schema": "source_ui_update_margins_state_input.insets"
+        },
+        {
+          "name": "insets_throws",
+          "type": "bool",
+          "schema": "source_ui_update_margins_state_input.insets_throws"
+        },
+        {
+          "name": "edge_padding",
+          "type": "int",
+          "schema": "source_ui_update_margins_state_input.edge_padding"
+        },
+        {
+          "name": "scl_factor",
+          "type": "float",
+          "schema": "source_ui_update_margins_state_input.scl_factor"
+        },
+        {
+          "name": "settings_throws",
+          "type": "bool",
+          "schema": "source_ui_update_margins_state_input.settings_throws"
+        },
+        {
+          "name": "width",
+          "type": "int",
+          "schema": "source_ui_update_margins_state_input.width"
+        },
+        {
+          "name": "height",
+          "type": "int",
+          "schema": "source_ui_update_margins_state_input.height"
+        },
+        {
+          "name": "margins",
+          "type": "Dictionary",
+          "schema": "source_ui_update_margins_state_input.margins"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "margins",
+        "custom_padding",
+        "portrait",
+        "thrown_error",
+        "thrown_stage",
+        "insets_read",
+        "settings_read"
+      ],
+      "tests": [
+        "test_c08_ui_update_margins_registration",
+        "test_all_c08_ui_update_margins_input_evidence_is_exact",
+        "test_ui_update_margins_state",
+        "test_reference_graph_and_actual_c08_ui_update_margins"
+      ],
+      "runtime_proof": "/root/C08UIUpdateMarginsProof",
+      "rule": "Source-backed UI.updateMargins() state."
+    },
+    "SourceUIState.source_ui_add_desc_tooltip_state": {
+      "status": "active",
+      "source_slice": "N2913",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "source_method": "UI.addDescTooltip(Element,String)",
+      "params": [
+        {
+          "name": "elem",
+          "type": "Variant",
+          "schema": "source_ui_add_desc_tooltip_state_input.elem"
+        },
+        {
+          "name": "description",
+          "type": "Variant",
+          "schema": "source_ui_add_desc_tooltip_state_input.description"
+        },
+        {
+          "name": "bundle_texts",
+          "type": "Dictionary",
+          "schema": "source_ui_add_desc_tooltip_state_input.bundle_texts"
+        },
+        {
+          "name": "existing_listeners",
+          "type": "int",
+          "schema": "source_ui_add_desc_tooltip_state_input.existing_listeners"
+        },
+        {
+          "name": "event",
+          "type": "String",
+          "schema": "source_ui_add_desc_tooltip_state_input.event"
+        },
+        {
+          "name": "event_element",
+          "type": "Variant",
+          "schema": "source_ui_add_desc_tooltip_state_input.event_element"
+        },
+        {
+          "name": "element_pos",
+          "type": "Array",
+          "schema": "source_ui_add_desc_tooltip_state_input.element_pos"
+        },
+        {
+          "name": "element_height",
+          "type": "float",
+          "schema": "source_ui_add_desc_tooltip_state_input.element_height"
+        },
+        {
+          "name": "event_x",
+          "type": "float",
+          "schema": "source_ui_add_desc_tooltip_state_input.event_x"
+        },
+        {
+          "name": "event_y",
+          "type": "float",
+          "schema": "source_ui_add_desc_tooltip_state_input.event_y"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "returned_early",
+        "tooltip",
+        "listener_added",
+        "listener_count",
+        "thrown_error",
+        "thrown_stage",
+        "target_actor",
+        "container_position",
+        "container_origin",
+        "packed_before_position"
+      ],
+      "tests": [
+        "test_c08_ui_add_desc_tooltip_registration",
+        "test_all_c08_ui_add_desc_tooltip_input_evidence_is_exact",
+        "test_ui_add_desc_tooltip_state",
+        "test_reference_graph_and_actual_c08_ui_add_desc_tooltip"
+      ],
+      "runtime_proof": "/root/C08UIAddDescTooltipProof",
+      "rule": "Source-backed UI.addDescTooltip(Element,String) state."
+    },
+    "SourceUIState.source_ui_announce_duration_state": {
+      "status": "active",
+      "source_slice": "N2913",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "source_method": "UI.announce(String,float)",
+      "params": [
+        {
+          "name": "text",
+          "type": "Variant",
+          "schema": "source_ui_announce_duration_state_input.text"
+        },
+        {
+          "name": "duration",
+          "type": "float",
+          "schema": "source_ui_announce_duration_state_input.duration"
+        },
+        {
+          "name": "bundle_texts",
+          "type": "Dictionary",
+          "schema": "source_ui_announce_duration_state_input.bundle_texts"
+        },
+        {
+          "name": "width",
+          "type": "int",
+          "schema": "source_ui_announce_duration_state_input.width"
+        },
+        {
+          "name": "height",
+          "type": "int",
+          "schema": "source_ui_announce_duration_state_input.height"
+        },
+        {
+          "name": "is_menu",
+          "type": "bool",
+          "schema": "source_ui_announce_duration_state_input.is_menu"
+        },
+        {
+          "name": "hud_shown",
+          "type": "Variant",
+          "schema": "source_ui_announce_duration_state_input.hud_shown"
+        },
+        {
+          "name": "last_announcement",
+          "type": "Variant",
+          "schema": "source_ui_announce_duration_state_input.last_announcement"
+        },
+        {
+          "name": "event",
+          "type": "String",
+          "schema": "source_ui_announce_duration_state_input.event"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "table",
+        "text_display",
+        "duration",
+        "alpha_after_act",
+        "fade_complete_before_add",
+        "remove_action_ran_before_add",
+        "update_ran_during_act",
+        "position",
+        "hud_read_during_act",
+        "remove_attempted_before_add",
+        "added_to_scene",
+        "last_announcement",
+        "previous_last_announcement",
+        "old_announcement_removed",
+        "thrown_error",
+        "thrown_stage",
+        "removed",
+        "hud_read"
+      ],
+      "tests": [
+        "test_c08_ui_announce_duration_registration",
+        "test_all_c08_ui_announce_duration_input_evidence_is_exact",
+        "test_ui_announce_duration_state",
+        "test_reference_graph_and_actual_c08_ui_announce_duration"
+      ],
+      "runtime_proof": "/root/C08UIAnnounceDurationProof",
+      "rule": "Source-backed UI.announce(String,float) state."
+    },
+    "SourceUIState.source_ui_hide_follow_up_menu_state": {
+      "status": "active",
+      "source_slice": "N2913",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "source_method": "UI.hideFollowUpMenu(int)",
+      "params": [
+        {
+          "name": "menu_id",
+          "type": "int",
+          "schema": "source_ui_hide_follow_up_menu_state_input.menu_id"
+        },
+        {
+          "name": "follow_up_menus",
+          "type": "Dictionary",
+          "schema": "source_ui_hide_follow_up_menu_state_input.follow_up_menus"
+        },
+        {
+          "name": "hide_throws",
+          "type": "bool",
+          "schema": "source_ui_hide_follow_up_menu_state_input.hide_throws"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "menus",
+        "present",
+        "removed",
+        "hide_called",
+        "hidden",
+        "thrown_error",
+        "thrown_stage"
+      ],
+      "tests": [
+        "test_c08_ui_hide_follow_up_menu_registration",
+        "test_all_c08_ui_hide_follow_up_menu_input_evidence_is_exact",
+        "test_ui_hide_follow_up_menu_state",
+        "test_reference_graph_and_actual_c08_ui_hide_follow_up_menu"
+      ],
+      "runtime_proof": "/root/C08UIHideFollowUpMenuProof",
+      "rule": "Source-backed UI.hideFollowUpMenu(int) state."
     }
   },
   "policy": {

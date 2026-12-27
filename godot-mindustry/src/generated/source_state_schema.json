@@ -416107,6 +416107,838 @@
       },
       "runtime_proof": "/root/C08UIShowTextInputProof",
       "rule": "Source-backed UI.showTextInput(String,String,int,String,boolean,boolean,Cons<String>,Runnable) state."
+    },
+    "source_ui_update_margins_state_input": {
+      "status": "active",
+      "owner": "SourceUIState.source_ui_update_margins_state",
+      "source_slice": "N2913",
+      "keys": {
+        "insets": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        int[] insets = Core.graphics.getSafeInsets();",
+          "rule": "Safe insets array or null, read before the settings. Null throws at the first index after the padding is computed; a short array assigns partially then throws; extra elements are ignored.",
+          "used_by": [
+            "SourceUIState.source_ui_update_margins_state"
+          ]
+        },
+        "insets_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        int[] insets = Core.graphics.getSafeInsets();",
+          "rule": "Whether getSafeInsets throws, before the settings are read and before any margin changes.",
+          "used_by": [
+            "SourceUIState.source_ui_update_margins_state"
+          ]
+        },
+        "edge_padding": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        int customPadding = (int)Scl.scl(Core.settings.getInt(\"uiEdgePadding\", 0));",
+          "rule": "The uiEdgePadding setting value, default 0, scaled then cast to int truncating toward zero; negative values subtract from the margins.",
+          "used_by": [
+            "SourceUIState.source_ui_update_margins_state"
+          ]
+        },
+        "scl_factor": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        int customPadding = (int)Scl.scl(Core.settings.getInt(\"uiEdgePadding\", 0));",
+          "rule": "Arc Scl scale factor multiplied into the setting before the truncating cast, float32 product.",
+          "used_by": [
+            "SourceUIState.source_ui_update_margins_state"
+          ]
+        },
+        "settings_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        int customPadding = (int)Scl.scl(Core.settings.getInt(\"uiEdgePadding\", 0));",
+          "rule": "Whether the settings read throws, after the insets read and before any margin assignment.",
+          "used_by": [
+            "SourceUIState.source_ui_update_margins_state"
+          ]
+        },
+        "width": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        if(Core.graphics.getHeight() > Core.graphics.getWidth()){",
+          "rule": "Graphics width, read after the height in the strict portrait test.",
+          "used_by": [
+            "SourceUIState.source_ui_update_margins_state"
+          ]
+        },
+        "height": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        if(Core.graphics.getHeight() > Core.graphics.getWidth()){",
+          "rule": "Graphics height, read before the width; portrait is strict, a square screen takes the left and right leg.",
+          "used_by": [
+            "SourceUIState.source_ui_update_margins_state"
+          ]
+        },
+        "margins": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        Core.scene.marginLeft = insets[0];",
+          "rule": "Scene margins before the call by left, right, top, bottom; overwritten from the insets, the input itself never mutated.",
+          "used_by": [
+            "SourceUIState.source_ui_update_margins_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UIUpdateMarginsProof",
+      "rule": "Source-backed UI.updateMargins() state."
+    },
+    "source_ui_update_margins_state_result": {
+      "status": "active",
+      "owner": "SourceUIState.source_ui_update_margins_state",
+      "source_slice": "N2913",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        Core.scene.marginLeft = insets[0];",
+          "rule": "Ordered descriptor ops: get_safe_insets, settings_get_int, scl, the margin assignments made, get_height, get_width, then the two margin adds.",
+          "used_by": [
+            "SourceUIState.source_ui_update_margins_state"
+          ]
+        },
+        "margins": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        Core.scene.marginBottom = insets[3];",
+          "rule": "Margins after the call, partial on a short insets throw and unchanged on a callee throw.",
+          "used_by": [
+            "SourceUIState.source_ui_update_margins_state"
+          ]
+        },
+        "custom_padding": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        int customPadding = (int)Scl.scl(Core.settings.getInt(\"uiEdgePadding\", 0));",
+          "rule": "Truncated scaled padding, negative kept; null when a callee throw precedes its computation.",
+          "used_by": [
+            "SourceUIState.source_ui_update_margins_state"
+          ]
+        },
+        "portrait": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        if(Core.graphics.getHeight() > Core.graphics.getWidth()){",
+          "rule": "Strict height greater than width; null when a throw precedes the size read.",
+          "used_by": [
+            "SourceUIState.source_ui_update_margins_state"
+          ]
+        },
+        "thrown_error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        Core.scene.marginLeft = insets[0];",
+          "rule": "callee_throw, NullPointerException for null insets, ArrayIndexOutOfBoundsException for short insets, else null.",
+          "used_by": [
+            "SourceUIState.source_ui_update_margins_state"
+          ]
+        },
+        "thrown_stage": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        Core.scene.marginLeft = insets[0];",
+          "rule": "Stage of the throw: get_safe_insets, settings_get_int or insets_index; null when nothing throws.",
+          "used_by": [
+            "SourceUIState.source_ui_update_margins_state"
+          ]
+        },
+        "insets_read": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        int[] insets = Core.graphics.getSafeInsets();",
+          "rule": "True once the insets read returns, before the settings read.",
+          "used_by": [
+            "SourceUIState.source_ui_update_margins_state"
+          ]
+        },
+        "settings_read": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        int customPadding = (int)Scl.scl(Core.settings.getInt(\"uiEdgePadding\", 0));",
+          "rule": "True once the settings read returns and the padding is computed.",
+          "used_by": [
+            "SourceUIState.source_ui_update_margins_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UIUpdateMarginsProof",
+      "rule": "Source-backed UI.updateMargins() state."
+    },
+    "source_ui_add_desc_tooltip_state_input": {
+      "status": "active",
+      "owner": "SourceUIState.source_ui_add_desc_tooltip_state",
+      "source_slice": "N2913",
+      "keys": {
+        "elem": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        elem.addListener(new Tooltip(t -> t.background(Styles.black8).margin(4f).add(description).color(Color.lightGray)){",
+          "rule": "Element token or null. Null with a null description returns early; null with a description throws at addListener after the tooltip is built.",
+          "used_by": [
+            "SourceUIState.source_ui_add_desc_tooltip_state"
+          ]
+        },
+        "description": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        if(description == null) return;",
+          "rule": "Description String or null; null returns before the element is touched. A leading at-sign or dollar bundle-resolves in the label with raw fallback.",
+          "used_by": [
+            "SourceUIState.source_ui_add_desc_tooltip_state"
+          ]
+        },
+        "bundle_texts": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        elem.addListener(new Tooltip(t -> t.background(Styles.black8).margin(4f).add(description).color(Color.lightGray)){",
+          "rule": "Core.bundle callee results by key for the arc label resolution; a missing key falls back to the raw description.",
+          "used_by": [
+            "SourceUIState.source_ui_add_desc_tooltip_state"
+          ]
+        },
+        "existing_listeners": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        elem.addListener(new Tooltip(t -> t.background(Styles.black8).margin(4f).add(description).color(Color.lightGray)){",
+          "rule": "Listener count before the call; each call adds exactly one more with no dedupe.",
+          "used_by": [
+            "SourceUIState.source_ui_add_desc_tooltip_state"
+          ]
+        },
+        "event": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "            protected void setContainerPosition(Element element, float x, float y){",
+          "rule": "Descriptor event after setup: none or set_container_position. No event runs when the description is null or the listener was never added.",
+          "used_by": [
+            "SourceUIState.source_ui_add_desc_tooltip_state"
+          ]
+        },
+        "event_element": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "                this.targetActor = element;",
+          "rule": "Element passed to the position override, recorded as target actor before use; null throws at the stage coordinate read.",
+          "used_by": [
+            "SourceUIState.source_ui_add_desc_tooltip_state"
+          ]
+        },
+        "element_pos": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "                Vec2 pos = element.localToStageCoordinates(Tmp.v1.set(0, 0));",
+          "rule": "Stage coordinates of the element origin, the callee result the container is placed at.",
+          "used_by": [
+            "SourceUIState.source_ui_add_desc_tooltip_state"
+          ]
+        },
+        "element_height": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "                container.setOrigin(0, element.getHeight());",
+          "rule": "Element height, becoming the container origin y after positioning.",
+          "used_by": [
+            "SourceUIState.source_ui_add_desc_tooltip_state"
+          ]
+        },
+        "event_x": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "            protected void setContainerPosition(Element element, float x, float y){",
+          "rule": "Passed x, ignored entirely by the override.",
+          "used_by": [
+            "SourceUIState.source_ui_add_desc_tooltip_state"
+          ]
+        },
+        "event_y": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "            protected void setContainerPosition(Element element, float x, float y){",
+          "rule": "Passed y, ignored entirely by the override.",
+          "used_by": [
+            "SourceUIState.source_ui_add_desc_tooltip_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UIAddDescTooltipProof",
+      "rule": "Source-backed UI.addDescTooltip(Element,String) state."
+    },
+    "source_ui_add_desc_tooltip_state_result": {
+      "status": "active",
+      "owner": "SourceUIState.source_ui_add_desc_tooltip_state",
+      "source_slice": "N2913",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        elem.addListener(new Tooltip(t -> t.background(Styles.black8).margin(4f).add(description).color(Color.lightGray)){",
+          "rule": "Ordered descriptor ops: tooltip construction and contents, container setup, allow_mobile, add_listener, then the event ops. Empty on the null description return.",
+          "used_by": [
+            "SourceUIState.source_ui_add_desc_tooltip_state"
+          ]
+        },
+        "returned_early": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        if(description == null) return;",
+          "rule": "True only on the null description return, element untouched.",
+          "used_by": [
+            "SourceUIState.source_ui_add_desc_tooltip_state"
+          ]
+        },
+        "tooltip": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        elem.addListener(new Tooltip(t -> t.background(Styles.black8).margin(4f).add(description).color(Color.lightGray)){",
+          "rule": "Tooltip descriptor: black8 background, raw margin 4, raw and display description, light gray, allow mobile, container alpha, scale and touchable, instant. Present even when a null element throws; null on the early return.",
+          "used_by": [
+            "SourceUIState.source_ui_add_desc_tooltip_state"
+          ]
+        },
+        "listener_added": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        elem.addListener(new Tooltip(t -> t.background(Styles.black8).margin(4f).add(description).color(Color.lightGray)){",
+          "rule": "True when addListener actually runs on a non-null element.",
+          "used_by": [
+            "SourceUIState.source_ui_add_desc_tooltip_state"
+          ]
+        },
+        "listener_count": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        elem.addListener(new Tooltip(t -> t.background(Styles.black8).margin(4f).add(description).color(Color.lightGray)){",
+          "rule": "Existing count plus one when added, unchanged otherwise; repeat calls keep adding.",
+          "used_by": [
+            "SourceUIState.source_ui_add_desc_tooltip_state"
+          ]
+        },
+        "thrown_error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        elem.addListener(new Tooltip(t -> t.background(Styles.black8).margin(4f).add(description).color(Color.lightGray)){",
+          "rule": "NullPointerException for a null element at addListener or a null event element, else null.",
+          "used_by": [
+            "SourceUIState.source_ui_add_desc_tooltip_state"
+          ]
+        },
+        "thrown_stage": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "                Vec2 pos = element.localToStageCoordinates(Tmp.v1.set(0, 0));",
+          "rule": "Stage of the throw: add_listener or local_to_stage_coordinates; null when nothing throws.",
+          "used_by": [
+            "SourceUIState.source_ui_add_desc_tooltip_state"
+          ]
+        },
+        "target_actor": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "                this.targetActor = element;",
+          "rule": "Event element recorded before the coordinate read, null when the event never runs or the element is null.",
+          "used_by": [
+            "SourceUIState.source_ui_add_desc_tooltip_state"
+          ]
+        },
+        "container_position": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "                container.setPosition(pos.x, pos.y, Align.topLeft);",
+          "rule": "Container position from the element stage coordinates with top_left align value 10, never from the passed x and y; null before the event.",
+          "used_by": [
+            "SourceUIState.source_ui_add_desc_tooltip_state"
+          ]
+        },
+        "container_origin": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "                container.setOrigin(0, element.getHeight());",
+          "rule": "Container origin zero and the element height, set after positioning; null before the event.",
+          "used_by": [
+            "SourceUIState.source_ui_add_desc_tooltip_state"
+          ]
+        },
+        "packed_before_position": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "                container.pack();",
+          "rule": "True when the event packs the container before setting its position.",
+          "used_by": [
+            "SourceUIState.source_ui_add_desc_tooltip_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UIAddDescTooltipProof",
+      "rule": "Source-backed UI.addDescTooltip(Element,String) state."
+    },
+    "source_ui_announce_duration_state_input": {
+      "status": "active",
+      "owner": "SourceUIState.source_ui_announce_duration_state",
+      "source_slice": "N2913",
+      "keys": {
+        "text": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        t.margin(8f).add(text).style(Styles.outlineLabel).labelAlign(Align.center);",
+          "rule": "Announcement String or null; null reads as empty in the label, a leading at-sign or dollar bundle-resolves with raw fallback.",
+          "used_by": [
+            "SourceUIState.source_ui_announce_duration_state"
+          ]
+        },
+        "duration": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        t.actions(Actions.fadeOut(duration, Interp.pow4In), Actions.remove());",
+          "rule": "Fade duration verbatim, zero and negative kept; a duration inside the initial tick completes the fade and runs the remove action before the scene add.",
+          "used_by": [
+            "SourceUIState.source_ui_announce_duration_state"
+          ]
+        },
+        "bundle_texts": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        t.margin(8f).add(text).style(Styles.outlineLabel).labelAlign(Align.center);",
+          "rule": "Core.bundle callee results by key for the arc label resolution; a missing key falls back to the raw text.",
+          "used_by": [
+            "SourceUIState.source_ui_announce_duration_state"
+          ]
+        },
+        "width": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "            t.setPosition(Core.graphics.getWidth()/2f, Core.graphics.getHeight()/2f, Align.center);",
+          "rule": "Graphics width; the update lambda centers at half width, float division.",
+          "used_by": [
+            "SourceUIState.source_ui_announce_duration_state"
+          ]
+        },
+        "height": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "            t.setPosition(Core.graphics.getWidth()/2f, Core.graphics.getHeight()/2f, Align.center);",
+          "rule": "Graphics height; the update lambda centers at half height, float division.",
+          "used_by": [
+            "SourceUIState.source_ui_announce_duration_state"
+          ]
+        },
+        "is_menu": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "            if(state.isMenu() || !ui.hudfrag.shown){",
+          "rule": "Menu state at the update runs; true short-circuits the hud read and attempts the remove.",
+          "used_by": [
+            "SourceUIState.source_ui_announce_duration_state"
+          ]
+        },
+        "hud_shown": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "            if(state.isMenu() || !ui.hudfrag.shown){",
+          "rule": "Hud shown flag, or null for a missing hud fragment, which throws during the initial tick outside the menu before the scene add.",
+          "used_by": [
+            "SourceUIState.source_ui_announce_duration_state"
+          ]
+        },
+        "last_announcement": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        lastAnnouncement = t;",
+          "rule": "Previous last announcement token or null, overwritten without removal on success and kept when the tick throws.",
+          "used_by": [
+            "SourceUIState.source_ui_announce_duration_state"
+          ]
+        },
+        "event": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        t.update(() -> {",
+          "rule": "Descriptor event after setup: none or one later update invocation.",
+          "used_by": [
+            "SourceUIState.source_ui_announce_duration_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UIAnnounceDurationProof",
+      "rule": "Source-backed UI.announce(String,float) state."
+    },
+    "source_ui_announce_duration_state_result": {
+      "status": "active",
+      "owner": "SourceUIState.source_ui_announce_duration_state",
+      "source_slice": "N2913",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        t.act(0.1f);",
+          "rule": "Ordered descriptor ops: table build, update register, actions, pack, the tick with its fade and update run, scene add, last announcement assignment, then the event ops.",
+          "used_by": [
+            "SourceUIState.source_ui_announce_duration_state"
+          ]
+        },
+        "table": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        Table t = new Table(Styles.black3);",
+          "rule": "Table descriptor: black3 style, touchable disabled, raw margin 8, raw and display text, outline label style, center align value 1.",
+          "used_by": [
+            "SourceUIState.source_ui_announce_duration_state"
+          ]
+        },
+        "text_display": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        t.margin(8f).add(text).style(Styles.outlineLabel).labelAlign(Align.center);",
+          "rule": "Label text after arc resolution, null reading as empty and a missing key falling back to the raw text.",
+          "used_by": [
+            "SourceUIState.source_ui_announce_duration_state"
+          ]
+        },
+        "duration": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        t.actions(Actions.fadeOut(duration, Interp.pow4In), Actions.remove());",
+          "rule": "Fade duration verbatim, zero and negative kept.",
+          "used_by": [
+            "SourceUIState.source_ui_announce_duration_state"
+          ]
+        },
+        "alpha_after_act": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        t.act(0.1f);",
+          "rule": "Alpha after the initial tick: one minus the fourth power of tick over duration, zero once the fade completes inside the tick.",
+          "used_by": [
+            "SourceUIState.source_ui_announce_duration_state"
+          ]
+        },
+        "fade_complete_before_add": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        t.actions(Actions.fadeOut(duration, Interp.pow4In), Actions.remove());",
+          "rule": "True when the duration fits inside the initial tick, zero and negative included.",
+          "used_by": [
+            "SourceUIState.source_ui_announce_duration_state"
+          ]
+        },
+        "remove_action_ran_before_add": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        t.actions(Actions.fadeOut(duration, Interp.pow4In), Actions.remove());",
+          "rule": "True when the sequence reaches the remove action during the tick, removing nothing while parentless.",
+          "used_by": [
+            "SourceUIState.source_ui_announce_duration_state"
+          ]
+        },
+        "update_ran_during_act": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        t.update(() -> {",
+          "rule": "True: arc Element.act runs the update lambda after the actions, before the scene add.",
+          "used_by": [
+            "SourceUIState.source_ui_announce_duration_state"
+          ]
+        },
+        "position": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "            t.setPosition(Core.graphics.getWidth()/2f, Core.graphics.getHeight()/2f, Align.center);",
+          "rule": "Center position set by the update run during the tick, half width and half height with center align value 1.",
+          "used_by": [
+            "SourceUIState.source_ui_announce_duration_state"
+          ]
+        },
+        "hud_read_during_act": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "            if(state.isMenu() || !ui.hudfrag.shown){",
+          "rule": "True when the tick update reads the hud flag, false when the menu test short-circuits it.",
+          "used_by": [
+            "SourceUIState.source_ui_announce_duration_state"
+          ]
+        },
+        "remove_attempted_before_add": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "                t.remove();",
+          "rule": "True when the tick update attempts the remove in the menu or with the hud hidden, changing nothing while parentless.",
+          "used_by": [
+            "SourceUIState.source_ui_announce_duration_state"
+          ]
+        },
+        "added_to_scene": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        Core.scene.add(t);",
+          "rule": "True once the scene add runs after the tick; false when the tick throws on a missing hud fragment.",
+          "used_by": [
+            "SourceUIState.source_ui_announce_duration_state"
+          ]
+        },
+        "last_announcement": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        lastAnnouncement = t;",
+          "rule": "The new table token on success, the previous value kept when the tick throws.",
+          "used_by": [
+            "SourceUIState.source_ui_announce_duration_state"
+          ]
+        },
+        "previous_last_announcement": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        lastAnnouncement = t;",
+          "rule": "The overwritten previous announcement, never removed by this call.",
+          "used_by": [
+            "SourceUIState.source_ui_announce_duration_state"
+          ]
+        },
+        "old_announcement_removed": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        lastAnnouncement = t;",
+          "rule": "Always false: the old table is overwritten in the field, not removed.",
+          "used_by": [
+            "SourceUIState.source_ui_announce_duration_state"
+          ]
+        },
+        "thrown_error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "            if(state.isMenu() || !ui.hudfrag.shown){",
+          "rule": "NullPointerException for a missing hud fragment during the tick outside the menu, else null.",
+          "used_by": [
+            "SourceUIState.source_ui_announce_duration_state"
+          ]
+        },
+        "thrown_stage": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "            if(state.isMenu() || !ui.hudfrag.shown){",
+          "rule": "act_update_hudfrag when the tick throws, else null.",
+          "used_by": [
+            "SourceUIState.source_ui_announce_duration_state"
+          ]
+        },
+        "removed": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "                t.remove();",
+          "rule": "True when the later update event removes the added table in the menu or with the hud hidden.",
+          "used_by": [
+            "SourceUIState.source_ui_announce_duration_state"
+          ]
+        },
+        "hud_read": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "            if(state.isMenu() || !ui.hudfrag.shown){",
+          "rule": "True when the later update event reads the hud flag, false when the menu test short-circuits it or no event runs.",
+          "used_by": [
+            "SourceUIState.source_ui_announce_duration_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UIAnnounceDurationProof",
+      "rule": "Source-backed UI.announce(String,float) state."
+    },
+    "source_ui_hide_follow_up_menu_state_input": {
+      "status": "active",
+      "owner": "SourceUIState.source_ui_hide_follow_up_menu_state",
+      "source_slice": "N2913",
+      "keys": {
+        "menu_id": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "    public void hideFollowUpMenu(int menuId) {",
+          "rule": "Menu id looked up in the map, negative and zero ids ordinary keys.",
+          "used_by": [
+            "SourceUIState.source_ui_hide_follow_up_menu_state"
+          ]
+        },
+        "follow_up_menus": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        if(!followUpMenus.containsKey(menuId)) return;",
+          "rule": "Follow-up menu map by id to dialog token or null; the input itself never mutated.",
+          "used_by": [
+            "SourceUIState.source_ui_hide_follow_up_menu_state"
+          ]
+        },
+        "hide_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        followUpMenus.remove(menuId).hide();",
+          "rule": "Whether the dialog hide throws, after the entry is already removed.",
+          "used_by": [
+            "SourceUIState.source_ui_hide_follow_up_menu_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UIHideFollowUpMenuProof",
+      "rule": "Source-backed UI.hideFollowUpMenu(int) state."
+    },
+    "source_ui_hide_follow_up_menu_state_result": {
+      "status": "active",
+      "owner": "SourceUIState.source_ui_hide_follow_up_menu_state",
+      "source_slice": "N2913",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        followUpMenus.remove(menuId).hide();",
+          "rule": "Ordered descriptor ops: contains_key always, then remove and hide only when present.",
+          "used_by": [
+            "SourceUIState.source_ui_hide_follow_up_menu_state"
+          ]
+        },
+        "menus": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        followUpMenus.remove(menuId).hide();",
+          "rule": "Map after the call, the entry gone whenever it was present, even on a null value or throwing hide.",
+          "used_by": [
+            "SourceUIState.source_ui_hide_follow_up_menu_state"
+          ]
+        },
+        "present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        if(!followUpMenus.containsKey(menuId)) return;",
+          "rule": "Whether the id was in the map; absent is an absolute no-op.",
+          "used_by": [
+            "SourceUIState.source_ui_hide_follow_up_menu_state"
+          ]
+        },
+        "removed": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        followUpMenus.remove(menuId).hide();",
+          "rule": "True when the entry was removed, before hide runs.",
+          "used_by": [
+            "SourceUIState.source_ui_hide_follow_up_menu_state"
+          ]
+        },
+        "hide_called": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        followUpMenus.remove(menuId).hide();",
+          "rule": "True when hide is invoked on the removed dialog, including the null and throwing attempts.",
+          "used_by": [
+            "SourceUIState.source_ui_hide_follow_up_menu_state"
+          ]
+        },
+        "hidden": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        followUpMenus.remove(menuId).hide();",
+          "rule": "True only when hide returns normally.",
+          "used_by": [
+            "SourceUIState.source_ui_hide_follow_up_menu_state"
+          ]
+        },
+        "thrown_error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        followUpMenus.remove(menuId).hide();",
+          "rule": "NullPointerException for a null value, hide_throw token for a throwing hide, else null.",
+          "used_by": [
+            "SourceUIState.source_ui_hide_follow_up_menu_state"
+          ]
+        },
+        "thrown_stage": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        followUpMenus.remove(menuId).hide();",
+          "rule": "hide when the throw happens, else null; the entry is already removed either way.",
+          "used_by": [
+            "SourceUIState.source_ui_hide_follow_up_menu_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UIHideFollowUpMenuProof",
+      "rule": "Source-backed UI.hideFollowUpMenu(int) state."
     }
   },
   "version": 1
