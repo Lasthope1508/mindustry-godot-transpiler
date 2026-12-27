@@ -438,6 +438,87 @@ static func source_ui_add_desc_tooltip_state(elem: Variant, description: Variant
 		result["container_origin"] = origin
 	return result
 
+# UI.showInfoToast(String, float) (N2927,
+# UI.java:399-412): presentation descriptor.
+# The shared head matches the fade body: the
+# coreinfo element is found first and the
+# table is built touchable-disabled and
+# fill-parent before the margin guard reads
+# coreinfo, so a missing coreinfo throws
+# after the setup with no update lambda and
+# no assignment; a hidden coreinfo never
+# reads the menu state, and the margin is
+# the preferred height over the scale factor
+# over two, float32 left to right, unclamped.
+# The update lambda is registered before the
+# actions and removes the table once the
+# state is the menu, leaving the last
+# announcement token in place with no
+# parent. The actions delay nine tenths of
+# the duration then fade out one tenth, two
+# separate float32 products taken verbatim,
+# negative and NaN included, then remove.
+# The content nests one level: a black3
+# inner table with margin four holding the
+# outline label, pad top ten on the outer
+# cell; the label resolves a leading at-sign
+# or dollar through the bundle with raw
+# fallback and reads null as empty. The
+# scene add runs before the last
+# announcement assignment, so a throwing add
+# keeps the old announcement, and a new
+# toast overwrites it without removing the
+# old toast. Between addDescTooltip (380)
+# and hasAnnouncement (616) in Java order.
+static func source_ui_show_info_toast_state(info: Variant, duration: float, bundle_texts: Dictionary, cinfo: Variant, scl_factor: float, is_menu: bool, last_announcement: Variant, scene_add_throws: bool, menu_at_update: bool) -> Dictionary:
+	var ops: Array = []
+	var display: String = ""
+	if info != null:
+		display = info
+		if info.begins_with("@") or info.begins_with("$"):
+			var key: String = info.substr(1)
+			display = bundle_texts.get(key, info)
+	var delay_duration: float = PackedFloat32Array([PackedFloat32Array([duration])[0] * PackedFloat32Array([0.9])[0]])[0]
+	var fade_duration: float = PackedFloat32Array([PackedFloat32Array([duration])[0] * PackedFloat32Array([0.1])[0]])[0]
+	var table := {"touchable": "disabled", "fill_parent": true, "margin_top": null, "background": "black3", "inner_margin": 4, "info": info, "info_display": display, "label_style": "outline_label", "pad_top": 10, "parent": null}
+	var result := {"ops": ops, "table": table, "info_display": display, "duration": duration, "delay_duration": delay_duration, "fade_duration": fade_duration, "margin_top": null, "margin_applied": false, "is_menu_read": false, "update_registered": false, "table_removed_by_update": false, "added_to_scene": false, "last_announcement": last_announcement, "last_announcement_assigned": false, "old_toast_removed": false, "thrown_error": null, "thrown_stage": null}
+	ops.append(["find_coreinfo", "coreinfo"])
+	ops.append(["table_create"])
+	ops.append(["touchable", "disabled"])
+	ops.append(["set_fill_parent", true])
+	if cinfo == null:
+		result["thrown_error"] = "NullPointerException"
+		result["thrown_stage"] = "cinfo_visible"
+		return result
+	if cinfo.get("visible") == true:
+		result["is_menu_read"] = true
+		if not is_menu:
+			var margin_top: float = PackedFloat32Array([PackedFloat32Array([float(cinfo.get("pref_height")) / scl_factor])[0] / 2.0])[0]
+			result["margin_top"] = margin_top
+			result["margin_applied"] = true
+			table["margin_top"] = margin_top
+			ops.append(["margin_top", margin_top])
+	ops.append(["update_register"])
+	result["update_registered"] = true
+	ops.append(["actions", ["delay", delay_duration], ["fade_out", fade_duration, "fade"], ["remove"]])
+	ops.append(["top"])
+	ops.append(["inner_table", "black3", 4, display, "outline_label", 10])
+	ops.append(["scene_add"])
+	if scene_add_throws:
+		result["thrown_error"] = "callee_throw"
+		result["thrown_stage"] = "scene_add"
+		return result
+	result["added_to_scene"] = true
+	table["parent"] = "scene"
+	ops.append(["last_announcement_assign"])
+	result["last_announcement"] = table
+	result["last_announcement_assigned"] = true
+	if menu_at_update:
+		ops.append(["update_remove"])
+		table["parent"] = null
+		result["table_removed_by_update"] = true
+	return result
+
 # UI.hasAnnouncement() (N2628, UI.java:616-617):
 #     public boolean hasAnnouncement(){
 #         return lastAnnouncement != null && lastAnnouncement.parent != null;

@@ -171631,6 +171631,87 @@
       ],
       "runtime_proof": "/root/C08UIShowInfoFadeDurationProof",
       "rule": "Source-backed UI.showInfoFade(String,float) state."
+    },
+    "SourceUIState.source_ui_show_info_toast_state": {
+      "status": "active",
+      "source_slice": "N2927",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "source_method": "UI.showInfoToast(String,float)",
+      "params": [
+        {
+          "name": "info",
+          "type": "Variant",
+          "schema": "source_ui_show_info_toast_state_input.info"
+        },
+        {
+          "name": "duration",
+          "type": "float",
+          "schema": "source_ui_show_info_toast_state_input.duration"
+        },
+        {
+          "name": "bundle_texts",
+          "type": "Dictionary",
+          "schema": "source_ui_show_info_toast_state_input.bundle_texts"
+        },
+        {
+          "name": "cinfo",
+          "type": "Variant",
+          "schema": "source_ui_show_info_toast_state_input.cinfo"
+        },
+        {
+          "name": "scl_factor",
+          "type": "float",
+          "schema": "source_ui_show_info_toast_state_input.scl_factor"
+        },
+        {
+          "name": "is_menu",
+          "type": "bool",
+          "schema": "source_ui_show_info_toast_state_input.is_menu"
+        },
+        {
+          "name": "last_announcement",
+          "type": "Variant",
+          "schema": "source_ui_show_info_toast_state_input.last_announcement"
+        },
+        {
+          "name": "scene_add_throws",
+          "type": "bool",
+          "schema": "source_ui_show_info_toast_state_input.scene_add_throws"
+        },
+        {
+          "name": "menu_at_update",
+          "type": "bool",
+          "schema": "source_ui_show_info_toast_state_input.menu_at_update"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "table",
+        "info_display",
+        "duration",
+        "delay_duration",
+        "fade_duration",
+        "margin_top",
+        "margin_applied",
+        "is_menu_read",
+        "update_registered",
+        "table_removed_by_update",
+        "added_to_scene",
+        "last_announcement",
+        "last_announcement_assigned",
+        "old_toast_removed",
+        "thrown_error",
+        "thrown_stage"
+      ],
+      "tests": [
+        "test_c08_ui_show_info_toast_registration",
+        "test_all_c08_ui_show_info_toast_input_evidence_is_exact",
+        "test_ui_show_info_toast_state",
+        "test_reference_graph_and_actual_c08_ui_show_info_toast"
+      ],
+      "runtime_proof": "/root/C08UIShowInfoToastProof",
+      "rule": "Source-backed UI.showInfoToast(String,float) state."
     }
   },
   "policy": {

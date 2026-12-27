@@ -170449,6 +170449,62 @@
         "Arc callee facts pinned from upstream: Group.find returns null when no descendant carries the name; Scl.scl() is scl(1f), a callee result here; arc Label setText resolves a leading at-sign or dollar with raw fallback and reads null as empty. The fade action frames after setup, table layout and the scene graph are not modeled; no last announcement assignment and no update registration exist in this body to model.",
         "FREE-check at HEAD 68cc3216: java_method exact/prefix/bare 0-hit, declaration and all eight body literals 0-hit in exact_exprs, registry stem and GD symbol 0-hit, planned files absent, N2926 free in ledger/GOAL/registry/git log, ledger 2389 / registry 25049 before slice. Canonical-only (core/ source, no /type/), mirror contracts untouched at 135."
       ]
+    },
+    "N2927": {
+      "status": "done",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_class": "mindustry.core.UI",
+      "java_method": "UI.showInfoToast(String,float)",
+      "godot_owner": "SourceUIState.source_ui_show_info_toast_state",
+      "exact_exprs": [
+        "    public void showInfoToast(String info, float duration){",
+        "        table.update(() -> {",
+        "            if(state.isMenu()) table.remove();",
+        "        table.actions(Actions.delay(duration * 0.9f), Actions.fadeOut(duration * 0.1f, Interp.fade), Actions.remove());",
+        "        table.top().table(Styles.black3, t -> t.margin(4).add(info).style(Styles.outlineLabel)).padTop(10);",
+        "        lastAnnouncement = table;"
+      ],
+      "source_symbols": [
+        "source_ui_show_info_toast_state_input.info",
+        "source_ui_show_info_toast_state_input.duration",
+        "source_ui_show_info_toast_state_input.bundle_texts",
+        "source_ui_show_info_toast_state_input.cinfo",
+        "source_ui_show_info_toast_state_input.scl_factor",
+        "source_ui_show_info_toast_state_input.is_menu",
+        "source_ui_show_info_toast_state_input.last_announcement",
+        "source_ui_show_info_toast_state_input.scene_add_throws",
+        "source_ui_show_info_toast_state_input.menu_at_update",
+        "source_ui_show_info_toast_state_result.ops",
+        "source_ui_show_info_toast_state_result.table",
+        "source_ui_show_info_toast_state_result.info_display",
+        "source_ui_show_info_toast_state_result.duration",
+        "source_ui_show_info_toast_state_result.delay_duration",
+        "source_ui_show_info_toast_state_result.fade_duration",
+        "source_ui_show_info_toast_state_result.margin_top",
+        "source_ui_show_info_toast_state_result.margin_applied",
+        "source_ui_show_info_toast_state_result.is_menu_read",
+        "source_ui_show_info_toast_state_result.update_registered",
+        "source_ui_show_info_toast_state_result.table_removed_by_update",
+        "source_ui_show_info_toast_state_result.added_to_scene",
+        "source_ui_show_info_toast_state_result.last_announcement",
+        "source_ui_show_info_toast_state_result.last_announcement_assigned",
+        "source_ui_show_info_toast_state_result.old_toast_removed",
+        "source_ui_show_info_toast_state_result.thrown_error",
+        "source_ui_show_info_toast_state_result.thrown_stage"
+      ],
+      "tests": [
+        "test_c08_ui_show_info_toast_registration",
+        "test_all_c08_ui_show_info_toast_input_evidence_is_exact",
+        "test_ui_show_info_toast_state",
+        "test_reference_graph_and_actual_c08_ui_show_info_toast"
+      ],
+      "runtime_proof": "/root/C08UIShowInfoToastProof",
+      "deferred_exprs": [
+        "UI.showInfoToast(String,float) Windows Godot proof -- debt in GOAL.md section 5: the N2927 proof runs headless on Linux here and waits for a Windows Godot run.",
+        "Presentation-descriptor frame (main-thread confirmed precedent): scene find, table, update lambda, actions and scene add are ops descriptors. Shared lines already owned by N2926 and not re-claimed here: the coreinfo find, table creation, touchable and fill-parent setup, the margin guard line and the scene add line; the generic lambda close line is already owned by earlier slices. This slice claims only the declaration, the update registration and its menu remove, the delay/fade/remove actions, the nested black3 content line and the last announcement assignment. The function sits between add_desc_tooltip (380) and has_announcement (616) by Java order over the functions actually present.",
+        "Arc callee facts pinned from upstream: Group.find returns null when no descendant carries the name; Scl.scl() is scl(1f), a callee result here; arc Label setText resolves a leading at-sign or dollar with raw fallback and reads null as empty. The delay and fade action frames after setup, table layout and the scene graph are not modeled beyond the update lambda removing the table in the menu while the announcement token stays parentless.",
+        "FREE-check at HEAD c7a0065f: java_method exact/prefix/bare 0-hit, declaration and five characteristic body literals 0-hit in exact_exprs, six shared lines owned by N2926 plus the generic lambda close deferred without re-claim, registry stem and GD symbol 0-hit, planned files absent, N2927 free in ledger/GOAL/registry/git log, ledger 2390 / registry 25069 before slice. Canonical-only (core/ source, no /type/), mirror contracts untouched at 135."
+      ]
     }
   },
   "version": 1
