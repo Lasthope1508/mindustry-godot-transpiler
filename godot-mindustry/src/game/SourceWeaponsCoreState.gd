@@ -897,6 +897,49 @@ static func source_point_defense_weapon_check_target_state(unit_null: bool, unit
 	var valid: bool = target.get("hittable") == true
 	return {"ops": ops, "within_result": true, "team_read": true, "type_read": true, "hittable_read": true, "valid": valid, "result": not valid, "thrown_error": null, "thrown_stage": null}
 
+# PointDefenseWeapon.shoot (N2920,
+# PointDefenseWeapon.java:59-76): descriptor;
+# non bullet target returns at once, bullet damage
+# multiplies left to right in float32, strictly
+# greater target damage is set down else the target
+# is removed, then four effects in order and the
+# recoil and heat hard assign last.
+static func source_point_defense_weapon_shoot_state(mount_null: bool, mount_target: Variant, bullet_null: bool, bullet_damage: float, unit_null: bool, unit_damage_multiplier: float, unit_team: Variant, unit_damage_result: float, color: Variant, shoot_x: float, shoot_y: float, rotation: float, random_result: float, beam_effect_null: bool, shoot_effect_null: bool, hit_effect_null: bool, shoot_sound_null: bool, beam_effect_throws: bool, shoot_effect_throws: bool, hit_effect_throws: bool, shoot_sound_throws: bool, mount_recoil: float, mount_heat: float) -> Dictionary:
+	if mount_null:
+		return {"ops": [], "bullet_damage": null, "target_damage_after": null, "target_removed": false, "damage_reads": 0, "mount_recoil": mount_recoil, "mount_heat": mount_heat, "thrown_error": "NullPointerException", "thrown_stage": "mount_target"}
+	if mount_target == null or mount_target.get("is_bullet") != true:
+		return {"ops": [], "bullet_damage": null, "target_damage_after": null, "target_removed": false, "damage_reads": 0, "mount_recoil": mount_recoil, "mount_heat": mount_heat, "thrown_error": null, "thrown_stage": null}
+	if bullet_null:
+		return {"ops": [], "bullet_damage": null, "target_damage_after": null, "target_removed": false, "damage_reads": 0, "mount_recoil": mount_recoil, "mount_heat": mount_heat, "thrown_error": "NullPointerException", "thrown_stage": "bullet_damage"}
+	if unit_null:
+		return {"ops": [], "bullet_damage": null, "target_damage_after": null, "target_removed": false, "damage_reads": 0, "mount_recoil": mount_recoil, "mount_heat": mount_heat, "thrown_error": "NullPointerException", "thrown_stage": "unit_damage_multiplier"}
+	var computed_damage: float = PackedFloat32Array([PackedFloat32Array([bullet_damage * unit_damage_multiplier])[0] * unit_damage_result])[0]
+	var ops: Array = []
+	var target_damage_after: Variant = null
+	var target_removed := false
+	var damage_reads := 1
+	if float(mount_target.get("damage")) > computed_damage:
+		damage_reads = 2
+		var second_read: float = float(mount_target.get("damage")) if mount_target.get("damage_second") == null else float(mount_target.get("damage_second"))
+		target_damage_after = PackedFloat32Array([second_read - computed_damage])[0]
+		ops.append(["target_damage", mount_target.get("token"), target_damage_after])
+	else:
+		target_removed = true
+		ops.append(["target_remove", mount_target.get("token")])
+	ops.append(["beam_effect_at", shoot_x, shoot_y, rotation, color, mount_target.get("token"), float(mount_target.get("x")), float(mount_target.get("y"))])
+	if beam_effect_null or beam_effect_throws:
+		return {"ops": ops, "bullet_damage": computed_damage, "target_damage_after": target_damage_after, "target_removed": target_removed, "damage_reads": damage_reads, "mount_recoil": mount_recoil, "mount_heat": mount_heat, "thrown_error": "NullPointerException" if beam_effect_null else "BeamEffectThrow", "thrown_stage": "beam_effect_at"}
+	ops.append(["shoot_effect_at", shoot_x, shoot_y, rotation, color])
+	if shoot_effect_null or shoot_effect_throws:
+		return {"ops": ops, "bullet_damage": computed_damage, "target_damage_after": target_damage_after, "target_removed": target_removed, "damage_reads": damage_reads, "mount_recoil": mount_recoil, "mount_heat": mount_heat, "thrown_error": "NullPointerException" if shoot_effect_null else "ShootEffectThrow", "thrown_stage": "shoot_effect_at"}
+	ops.append(["hit_effect_at", float(mount_target.get("x")), float(mount_target.get("y")), color])
+	if hit_effect_null or hit_effect_throws:
+		return {"ops": ops, "bullet_damage": computed_damage, "target_damage_after": target_damage_after, "target_removed": target_removed, "damage_reads": damage_reads, "mount_recoil": mount_recoil, "mount_heat": mount_heat, "thrown_error": "NullPointerException" if hit_effect_null else "HitEffectThrow", "thrown_stage": "hit_effect_at"}
+	ops.append(["shoot_sound_at", shoot_x, shoot_y, random_result])
+	if shoot_sound_null or shoot_sound_throws:
+		return {"ops": ops, "bullet_damage": computed_damage, "target_damage_after": target_damage_after, "target_removed": target_removed, "damage_reads": damage_reads, "mount_recoil": mount_recoil, "mount_heat": mount_heat, "thrown_error": "NullPointerException" if shoot_sound_null else "ShootSoundThrow", "thrown_stage": "shoot_sound_at"}
+	return {"ops": ops, "bullet_damage": computed_damage, "target_damage_after": target_damage_after, "target_removed": target_removed, "damage_reads": damage_reads, "mount_recoil": 1.0, "mount_heat": 1.0, "thrown_error": null, "thrown_stage": null}
+
 # RepairBeamWeapon.addStats (N2919,
 # RepairBeamWeapon.java:67-70): presentation
 # descriptor; one row plus the repair speed text,
@@ -994,6 +1037,66 @@ static func source_repair_beam_weapon_init_state(always_continuous: bool, contin
 	if bullet_null:
 		return {"ops": [["super_init"]], "continuous": out_continuous, "heal_percent": current_heal_percent, "thrown_error": "NullPointerException", "thrown_stage": "bullet_heal_percent"}
 	return {"ops": [["super_init"]], "continuous": out_continuous, "heal_percent": fraction_repair_speed, "thrown_error": null, "thrown_stage": null}
+
+# BuildWeapon.update (N2920, BuildWeapon.java:
+# 31-47): descriptor; mount shoot and rotate are
+# assigned before the unit is read, aim follows the
+# build plan while building else the front trns
+# legs, super update runs last on both legs.
+static func source_build_weapon_update_state(unit_null: bool, mount_null: bool, mount_shoot: bool, mount_rotate: bool, actively_building: bool, build_plan_first: Variant, build_plan_second: Variant, unit_x: float, unit_y: float, unit_rotation: float, weapon_x: float, weapon_y: float, shoot_x: float, shoot_y: float, base_rotation: float, mount_aim_x: float, mount_aim_y: float, super_throws: bool) -> Dictionary:
+	if mount_null:
+		return {"ops": [], "mount_shoot": mount_shoot, "mount_rotate": mount_rotate, "aim_x": mount_aim_x, "aim_y": mount_aim_y, "weapon_rotation": null, "super_called": false, "thrown_error": "NullPointerException", "thrown_stage": "mount_shoot"}
+	if unit_null:
+		return {"ops": [], "mount_shoot": false, "mount_rotate": true, "aim_x": mount_aim_x, "aim_y": mount_aim_y, "weapon_rotation": null, "super_called": false, "thrown_error": "NullPointerException", "thrown_stage": "unit_actively_building"}
+	var aim_x: float = mount_aim_x
+	var aim_y: float = mount_aim_y
+	var weapon_rotation: Variant = null
+	if actively_building:
+		if build_plan_first == null:
+			return {"ops": [], "mount_shoot": false, "mount_rotate": true, "aim_x": aim_x, "aim_y": aim_y, "weapon_rotation": null, "super_called": false, "thrown_error": "NullPointerException", "thrown_stage": "build_plan_drawx"}
+		aim_x = float(build_plan_first.get("drawx"))
+		if build_plan_second == null:
+			return {"ops": [], "mount_shoot": false, "mount_rotate": true, "aim_x": aim_x, "aim_y": aim_y, "weapon_rotation": null, "super_called": false, "thrown_error": "NullPointerException", "thrown_stage": "build_plan_drawy"}
+		aim_y = float(build_plan_second.get("drawy"))
+	else:
+		weapon_rotation = PackedFloat32Array([PackedFloat32Array([unit_rotation - 90.0])[0] + base_rotation])[0]
+		var base_offset: Dictionary = source_math_state.source_angles_trns_vec(PackedFloat32Array([unit_rotation - 90.0])[0], weapon_x, weapon_y)
+		var shoot_offset: Dictionary = source_math_state.source_angles_trns_vec(weapon_rotation, shoot_x, shoot_y)
+		aim_x = PackedFloat32Array([PackedFloat32Array([unit_x + float(base_offset.get("x", 0.0))])[0] + float(shoot_offset.get("x", 0.0))])[0]
+		aim_y = PackedFloat32Array([PackedFloat32Array([unit_y + float(base_offset.get("y", 0.0))])[0] + float(shoot_offset.get("y", 0.0))])[0]
+	if super_throws:
+		return {"ops": [["super_update"]], "mount_shoot": false, "mount_rotate": true, "aim_x": aim_x, "aim_y": aim_y, "weapon_rotation": weapon_rotation, "super_called": true, "thrown_error": "SuperThrow", "thrown_stage": "super_update"}
+	return {"ops": [["super_update"]], "mount_shoot": false, "mount_rotate": true, "aim_x": aim_x, "aim_y": aim_y, "weapon_rotation": weapon_rotation, "super_called": true, "thrown_error": null, "thrown_stage": null}
+
+# MineWeapon.update (N2920, MineWeapon.java:
+# 30-46): descriptor; mount shoot and rotate are
+# assigned before the unit is read, aim follows the
+# mine tile while mining else the front trns legs,
+# super update runs last on both legs.
+static func source_mine_weapon_update_state(unit_null: bool, mount_null: bool, mount_shoot: bool, mount_rotate: bool, mining: bool, mine_tile_first: Variant, mine_tile_second: Variant, unit_x: float, unit_y: float, unit_rotation: float, weapon_x: float, weapon_y: float, shoot_x: float, shoot_y: float, base_rotation: float, mount_aim_x: float, mount_aim_y: float, super_throws: bool) -> Dictionary:
+	if mount_null:
+		return {"ops": [], "mount_shoot": mount_shoot, "mount_rotate": mount_rotate, "aim_x": mount_aim_x, "aim_y": mount_aim_y, "weapon_rotation": null, "super_called": false, "thrown_error": "NullPointerException", "thrown_stage": "mount_shoot"}
+	if unit_null:
+		return {"ops": [], "mount_shoot": false, "mount_rotate": true, "aim_x": mount_aim_x, "aim_y": mount_aim_y, "weapon_rotation": null, "super_called": false, "thrown_error": "NullPointerException", "thrown_stage": "unit_mining"}
+	var aim_x: float = mount_aim_x
+	var aim_y: float = mount_aim_y
+	var weapon_rotation: Variant = null
+	if mining:
+		if mine_tile_first == null:
+			return {"ops": [], "mount_shoot": false, "mount_rotate": true, "aim_x": aim_x, "aim_y": aim_y, "weapon_rotation": null, "super_called": false, "thrown_error": "NullPointerException", "thrown_stage": "mine_tile_drawx"}
+		aim_x = float(mine_tile_first.get("drawx"))
+		if mine_tile_second == null:
+			return {"ops": [], "mount_shoot": false, "mount_rotate": true, "aim_x": aim_x, "aim_y": aim_y, "weapon_rotation": null, "super_called": false, "thrown_error": "NullPointerException", "thrown_stage": "mine_tile_drawy"}
+		aim_y = float(mine_tile_second.get("drawy"))
+	else:
+		weapon_rotation = PackedFloat32Array([PackedFloat32Array([unit_rotation - 90.0])[0] + base_rotation])[0]
+		var base_offset: Dictionary = source_math_state.source_angles_trns_vec(PackedFloat32Array([unit_rotation - 90.0])[0], weapon_x, weapon_y)
+		var shoot_offset: Dictionary = source_math_state.source_angles_trns_vec(weapon_rotation, shoot_x, shoot_y)
+		aim_x = PackedFloat32Array([PackedFloat32Array([unit_x + float(base_offset.get("x", 0.0))])[0] + float(shoot_offset.get("x", 0.0))])[0]
+		aim_y = PackedFloat32Array([PackedFloat32Array([unit_y + float(base_offset.get("y", 0.0))])[0] + float(shoot_offset.get("y", 0.0))])[0]
+	if super_throws:
+		return {"ops": [["super_update"]], "mount_shoot": false, "mount_rotate": true, "aim_x": aim_x, "aim_y": aim_y, "weapon_rotation": weapon_rotation, "super_called": true, "thrown_error": "SuperThrow", "thrown_stage": "super_update"}
+	return {"ops": [["super_update"]], "mount_shoot": false, "mount_rotate": true, "aim_x": aim_x, "aim_y": aim_y, "weapon_rotation": weapon_rotation, "super_called": true, "thrown_error": null, "thrown_stage": null}
 
 static func set_rotation_state(mount_states: Array, source_rotation: float) -> Dictionary:
 	var mounts: Array = []

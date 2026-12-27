@@ -1143,6 +1143,7 @@ nhãn slot — số thật cấp lúc spawn từ allocations.json.
 - [ ] N2917 `C08WeaponAddStatsProof` + `C08WeaponFlipProof` + `C08WeaponCopyProof` + `C08WeaponLoadProof` + `C08WeaponToStringProof` — Linux GREEN 2026-12-27 (8 key each). First commit: fbd5be8c.
 - [ ] N2918 `C08PointDefenseBulletWeaponFindTargetProof` + `C08PointDefenseBulletWeaponCheckTargetProof` + `C08PointDefenseBulletWeaponHandleBulletProof` + `C08PointDefenseWeaponAddStatsProof` + `C08PointDefenseWeaponFindTargetProof` + `C08PointDefenseWeaponCheckTargetProof` — Linux GREEN 2026-12-27 (8 key each). First commit: c9dc4fa8.
 - [ ] N2919 `C08RepairBeamWeaponAddStatsProof` + `C08RepairBeamWeaponLoadProof` + `C08RepairBeamWeaponFindTargetProof` + `C08RepairBeamWeaponCheckTargetProof` + `C08RepairBeamWeaponShootProof` + `C08RepairBeamWeaponInitProof` — Linux GREEN 2026-12-27 (8 key each). First commit: f46d04ff.
+- [ ] N2920 `C08BuildWeaponUpdateProof` + `C08MineWeaponUpdateProof` + `C08PointDefenseWeaponShootProof` — Linux GREEN 2026-12-27 (8 key each). First commit: 2718d369.
 - [ ] N2898 `C08NetHandleClientReceivedProof` + `C08NetHandleServerReceivedProof` — Linux GREEN 2026-12-23 (8 key each). First commit: fa72769e.
 - [ ] N2897 `C08NetConnectProof` + `C08NetCloseServerProof` + `C08NetDisconnectProof` + `C08NetSendProof` + `C08NetSendExceptProof` — Linux GREEN 2026-12-23 (8 key each). First commit: abc5df94.
 - [ ] N2886 `C08BlocksLoadProof` — Linux GREEN 2026-12-22 (8 key). First commit: c382eaad.

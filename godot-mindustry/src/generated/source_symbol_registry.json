@@ -388697,6 +388697,1382 @@
         "test_reference_graph_and_actual_c08_repair_beam_weapon_init"
       ],
       "runtime_proof": "/root/C08RepairBeamWeaponInitProof"
+    },
+    "source_build_weapon_update_state_input.unit_null": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_build_weapon_update_state",
+      "godot_symbol": "source_build_weapon_update_state_input.unit_null",
+      "java_source": "core/src/mindustry/type/weapons/BuildWeapon.java",
+      "java_method": "BuildWeapon.update(Unit,WeaponMount)",
+      "java_expr": "        mount.shoot = false;",
+      "rule": "True for a null unit; activelyBuilding throws after the mount assigns.",
+      "tests": [
+        "test_c08_build_weapon_update_registration",
+        "test_all_c08_build_weapon_update_input_evidence_is_exact",
+        "test_build_weapon_update_state",
+        "test_reference_graph_and_actual_c08_build_weapon_update"
+      ],
+      "runtime_proof": "/root/C08BuildWeaponUpdateProof"
+    },
+    "source_build_weapon_update_state_input.mount_null": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_build_weapon_update_state",
+      "godot_symbol": "source_build_weapon_update_state_input.mount_null",
+      "java_source": "core/src/mindustry/type/weapons/BuildWeapon.java",
+      "java_method": "BuildWeapon.update(Unit,WeaponMount)",
+      "java_expr": "        mount.shoot = false;",
+      "rule": "True for a null mount; the shoot assign throws first.",
+      "tests": [
+        "test_c08_build_weapon_update_registration",
+        "test_all_c08_build_weapon_update_input_evidence_is_exact",
+        "test_build_weapon_update_state",
+        "test_reference_graph_and_actual_c08_build_weapon_update"
+      ],
+      "runtime_proof": "/root/C08BuildWeaponUpdateProof"
+    },
+    "source_build_weapon_update_state_input.mount_shoot": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_build_weapon_update_state",
+      "godot_symbol": "source_build_weapon_update_state_input.mount_shoot",
+      "java_source": "core/src/mindustry/type/weapons/BuildWeapon.java",
+      "java_method": "BuildWeapon.update(Unit,WeaponMount)",
+      "java_expr": "        mount.shoot = false;",
+      "rule": "Mount shoot flag before the update, forced false.",
+      "tests": [
+        "test_c08_build_weapon_update_registration",
+        "test_all_c08_build_weapon_update_input_evidence_is_exact",
+        "test_build_weapon_update_state",
+        "test_reference_graph_and_actual_c08_build_weapon_update"
+      ],
+      "runtime_proof": "/root/C08BuildWeaponUpdateProof"
+    },
+    "source_build_weapon_update_state_input.mount_rotate": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_build_weapon_update_state",
+      "godot_symbol": "source_build_weapon_update_state_input.mount_rotate",
+      "java_source": "core/src/mindustry/type/weapons/BuildWeapon.java",
+      "java_method": "BuildWeapon.update(Unit,WeaponMount)",
+      "java_expr": "        mount.rotate = true;",
+      "rule": "Mount rotate flag before the update, forced true.",
+      "tests": [
+        "test_c08_build_weapon_update_registration",
+        "test_all_c08_build_weapon_update_input_evidence_is_exact",
+        "test_build_weapon_update_state",
+        "test_reference_graph_and_actual_c08_build_weapon_update"
+      ],
+      "runtime_proof": "/root/C08BuildWeaponUpdateProof"
+    },
+    "source_build_weapon_update_state_input.actively_building": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_build_weapon_update_state",
+      "godot_symbol": "source_build_weapon_update_state_input.actively_building",
+      "java_source": "core/src/mindustry/type/weapons/BuildWeapon.java",
+      "java_method": "BuildWeapon.update(Unit,WeaponMount)",
+      "java_expr": "            mount.aimX = unit.buildPlan().drawx();",
+      "rule": "unit.activelyBuilding result selecting the plan aim leg.",
+      "tests": [
+        "test_c08_build_weapon_update_registration",
+        "test_all_c08_build_weapon_update_input_evidence_is_exact",
+        "test_build_weapon_update_state",
+        "test_reference_graph_and_actual_c08_build_weapon_update"
+      ],
+      "runtime_proof": "/root/C08BuildWeaponUpdateProof"
+    },
+    "source_build_weapon_update_state_input.build_plan_first": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_build_weapon_update_state",
+      "godot_symbol": "source_build_weapon_update_state_input.build_plan_first",
+      "java_source": "core/src/mindustry/type/weapons/BuildWeapon.java",
+      "java_method": "BuildWeapon.update(Unit,WeaponMount)",
+      "java_expr": "            mount.aimX = unit.buildPlan().drawx();",
+      "rule": "First buildPlan call result with drawx, or null.",
+      "tests": [
+        "test_c08_build_weapon_update_registration",
+        "test_all_c08_build_weapon_update_input_evidence_is_exact",
+        "test_build_weapon_update_state",
+        "test_reference_graph_and_actual_c08_build_weapon_update"
+      ],
+      "runtime_proof": "/root/C08BuildWeaponUpdateProof"
+    },
+    "source_build_weapon_update_state_input.build_plan_second": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_build_weapon_update_state",
+      "godot_symbol": "source_build_weapon_update_state_input.build_plan_second",
+      "java_source": "core/src/mindustry/type/weapons/BuildWeapon.java",
+      "java_method": "BuildWeapon.update(Unit,WeaponMount)",
+      "java_expr": "            mount.aimY = unit.buildPlan().drawy();",
+      "rule": "Second buildPlan call result with drawy, or null.",
+      "tests": [
+        "test_c08_build_weapon_update_registration",
+        "test_all_c08_build_weapon_update_input_evidence_is_exact",
+        "test_build_weapon_update_state",
+        "test_reference_graph_and_actual_c08_build_weapon_update"
+      ],
+      "runtime_proof": "/root/C08BuildWeaponUpdateProof"
+    },
+    "source_build_weapon_update_state_input.unit_x": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_build_weapon_update_state",
+      "godot_symbol": "source_build_weapon_update_state_input.unit_x",
+      "java_source": "core/src/mindustry/type/weapons/BuildWeapon.java",
+      "java_method": "BuildWeapon.update(Unit,WeaponMount)",
+      "java_expr": "            mount.aimX = unit.x + Angles.trnsx(unit.rotation - 90, x, y) + Angles.trnsx(weaponRotation, this.shootX, this.shootY);",
+      "rule": "Unit x for the front aim leg.",
+      "tests": [
+        "test_c08_build_weapon_update_registration",
+        "test_all_c08_build_weapon_update_input_evidence_is_exact",
+        "test_build_weapon_update_state",
+        "test_reference_graph_and_actual_c08_build_weapon_update"
+      ],
+      "runtime_proof": "/root/C08BuildWeaponUpdateProof"
+    },
+    "source_build_weapon_update_state_input.unit_y": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_build_weapon_update_state",
+      "godot_symbol": "source_build_weapon_update_state_input.unit_y",
+      "java_source": "core/src/mindustry/type/weapons/BuildWeapon.java",
+      "java_method": "BuildWeapon.update(Unit,WeaponMount)",
+      "java_expr": "            mount.aimY = unit.y + Angles.trnsy(unit.rotation - 90, x, y) + Angles.trnsy(weaponRotation, this.shootX, this.shootY);",
+      "rule": "Unit y for the front aim leg.",
+      "tests": [
+        "test_c08_build_weapon_update_registration",
+        "test_all_c08_build_weapon_update_input_evidence_is_exact",
+        "test_build_weapon_update_state",
+        "test_reference_graph_and_actual_c08_build_weapon_update"
+      ],
+      "runtime_proof": "/root/C08BuildWeaponUpdateProof"
+    },
+    "source_build_weapon_update_state_input.unit_rotation": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_build_weapon_update_state",
+      "godot_symbol": "source_build_weapon_update_state_input.unit_rotation",
+      "java_source": "core/src/mindustry/type/weapons/BuildWeapon.java",
+      "java_method": "BuildWeapon.update(Unit,WeaponMount)",
+      "java_expr": "            float weaponRotation = unit.rotation - 90 + baseRotation;",
+      "rule": "Unit rotation, minus 90 in both trns legs, unnormalized.",
+      "tests": [
+        "test_c08_build_weapon_update_registration",
+        "test_all_c08_build_weapon_update_input_evidence_is_exact",
+        "test_build_weapon_update_state",
+        "test_reference_graph_and_actual_c08_build_weapon_update"
+      ],
+      "runtime_proof": "/root/C08BuildWeaponUpdateProof"
+    },
+    "source_build_weapon_update_state_input.weapon_x": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_build_weapon_update_state",
+      "godot_symbol": "source_build_weapon_update_state_input.weapon_x",
+      "java_source": "core/src/mindustry/type/weapons/BuildWeapon.java",
+      "java_method": "BuildWeapon.update(Unit,WeaponMount)",
+      "java_expr": "            mount.aimX = unit.x + Angles.trnsx(unit.rotation - 90, x, y) + Angles.trnsx(weaponRotation, this.shootX, this.shootY);",
+      "rule": "Weapon x offset in the first trns leg.",
+      "tests": [
+        "test_c08_build_weapon_update_registration",
+        "test_all_c08_build_weapon_update_input_evidence_is_exact",
+        "test_build_weapon_update_state",
+        "test_reference_graph_and_actual_c08_build_weapon_update"
+      ],
+      "runtime_proof": "/root/C08BuildWeaponUpdateProof"
+    },
+    "source_build_weapon_update_state_input.weapon_y": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_build_weapon_update_state",
+      "godot_symbol": "source_build_weapon_update_state_input.weapon_y",
+      "java_source": "core/src/mindustry/type/weapons/BuildWeapon.java",
+      "java_method": "BuildWeapon.update(Unit,WeaponMount)",
+      "java_expr": "            mount.aimY = unit.y + Angles.trnsy(unit.rotation - 90, x, y) + Angles.trnsy(weaponRotation, this.shootX, this.shootY);",
+      "rule": "Weapon y offset in the first trns leg.",
+      "tests": [
+        "test_c08_build_weapon_update_registration",
+        "test_all_c08_build_weapon_update_input_evidence_is_exact",
+        "test_build_weapon_update_state",
+        "test_reference_graph_and_actual_c08_build_weapon_update"
+      ],
+      "runtime_proof": "/root/C08BuildWeaponUpdateProof"
+    },
+    "source_build_weapon_update_state_input.shoot_x": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_build_weapon_update_state",
+      "godot_symbol": "source_build_weapon_update_state_input.shoot_x",
+      "java_source": "core/src/mindustry/type/weapons/BuildWeapon.java",
+      "java_method": "BuildWeapon.update(Unit,WeaponMount)",
+      "java_expr": "            mount.aimX = unit.x + Angles.trnsx(unit.rotation - 90, x, y) + Angles.trnsx(weaponRotation, this.shootX, this.shootY);",
+      "rule": "Shoot x offset in the second trns leg.",
+      "tests": [
+        "test_c08_build_weapon_update_registration",
+        "test_all_c08_build_weapon_update_input_evidence_is_exact",
+        "test_build_weapon_update_state",
+        "test_reference_graph_and_actual_c08_build_weapon_update"
+      ],
+      "runtime_proof": "/root/C08BuildWeaponUpdateProof"
+    },
+    "source_build_weapon_update_state_input.shoot_y": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_build_weapon_update_state",
+      "godot_symbol": "source_build_weapon_update_state_input.shoot_y",
+      "java_source": "core/src/mindustry/type/weapons/BuildWeapon.java",
+      "java_method": "BuildWeapon.update(Unit,WeaponMount)",
+      "java_expr": "            mount.aimY = unit.y + Angles.trnsy(unit.rotation - 90, x, y) + Angles.trnsy(weaponRotation, this.shootX, this.shootY);",
+      "rule": "Shoot y offset in the second trns leg.",
+      "tests": [
+        "test_c08_build_weapon_update_registration",
+        "test_all_c08_build_weapon_update_input_evidence_is_exact",
+        "test_build_weapon_update_state",
+        "test_reference_graph_and_actual_c08_build_weapon_update"
+      ],
+      "runtime_proof": "/root/C08BuildWeaponUpdateProof"
+    },
+    "source_build_weapon_update_state_input.base_rotation": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_build_weapon_update_state",
+      "godot_symbol": "source_build_weapon_update_state_input.base_rotation",
+      "java_source": "core/src/mindustry/type/weapons/BuildWeapon.java",
+      "java_method": "BuildWeapon.update(Unit,WeaponMount)",
+      "java_expr": "            float weaponRotation = unit.rotation - 90 + baseRotation;",
+      "rule": "Base rotation added after rotation minus 90.",
+      "tests": [
+        "test_c08_build_weapon_update_registration",
+        "test_all_c08_build_weapon_update_input_evidence_is_exact",
+        "test_build_weapon_update_state",
+        "test_reference_graph_and_actual_c08_build_weapon_update"
+      ],
+      "runtime_proof": "/root/C08BuildWeaponUpdateProof"
+    },
+    "source_build_weapon_update_state_input.mount_aim_x": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_build_weapon_update_state",
+      "godot_symbol": "source_build_weapon_update_state_input.mount_aim_x",
+      "java_source": "core/src/mindustry/type/weapons/BuildWeapon.java",
+      "java_method": "BuildWeapon.update(Unit,WeaponMount)",
+      "java_expr": "            mount.aimX = unit.buildPlan().drawx();",
+      "rule": "Mount aim x before the update.",
+      "tests": [
+        "test_c08_build_weapon_update_registration",
+        "test_all_c08_build_weapon_update_input_evidence_is_exact",
+        "test_build_weapon_update_state",
+        "test_reference_graph_and_actual_c08_build_weapon_update"
+      ],
+      "runtime_proof": "/root/C08BuildWeaponUpdateProof"
+    },
+    "source_build_weapon_update_state_input.mount_aim_y": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_build_weapon_update_state",
+      "godot_symbol": "source_build_weapon_update_state_input.mount_aim_y",
+      "java_source": "core/src/mindustry/type/weapons/BuildWeapon.java",
+      "java_method": "BuildWeapon.update(Unit,WeaponMount)",
+      "java_expr": "            mount.aimY = unit.buildPlan().drawy();",
+      "rule": "Mount aim y before the update.",
+      "tests": [
+        "test_c08_build_weapon_update_registration",
+        "test_all_c08_build_weapon_update_input_evidence_is_exact",
+        "test_build_weapon_update_state",
+        "test_reference_graph_and_actual_c08_build_weapon_update"
+      ],
+      "runtime_proof": "/root/C08BuildWeaponUpdateProof"
+    },
+    "source_build_weapon_update_state_input.super_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_build_weapon_update_state",
+      "godot_symbol": "source_build_weapon_update_state_input.super_throws",
+      "java_source": "core/src/mindustry/type/weapons/BuildWeapon.java",
+      "java_method": "BuildWeapon.update(Unit,WeaponMount)",
+      "java_expr": "        super.update(unit, mount);",
+      "rule": "True when super update throws after the aim assigns.",
+      "tests": [
+        "test_c08_build_weapon_update_registration",
+        "test_all_c08_build_weapon_update_input_evidence_is_exact",
+        "test_build_weapon_update_state",
+        "test_reference_graph_and_actual_c08_build_weapon_update"
+      ],
+      "runtime_proof": "/root/C08BuildWeaponUpdateProof"
+    },
+    "source_build_weapon_update_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_build_weapon_update_state",
+      "godot_symbol": "source_build_weapon_update_state_result.ops",
+      "java_source": "core/src/mindustry/type/weapons/BuildWeapon.java",
+      "java_method": "BuildWeapon.update(Unit,WeaponMount)",
+      "java_expr": "        super.update(unit, mount);",
+      "rule": "The super update op when reached.",
+      "tests": [
+        "test_c08_build_weapon_update_registration",
+        "test_all_c08_build_weapon_update_input_evidence_is_exact",
+        "test_build_weapon_update_state",
+        "test_reference_graph_and_actual_c08_build_weapon_update"
+      ],
+      "runtime_proof": "/root/C08BuildWeaponUpdateProof"
+    },
+    "source_build_weapon_update_state_result.mount_shoot": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_build_weapon_update_state",
+      "godot_symbol": "source_build_weapon_update_state_result.mount_shoot",
+      "java_source": "core/src/mindustry/type/weapons/BuildWeapon.java",
+      "java_method": "BuildWeapon.update(Unit,WeaponMount)",
+      "java_expr": "        mount.shoot = false;",
+      "rule": "Mount shoot after the update, false unless the mount was null.",
+      "tests": [
+        "test_c08_build_weapon_update_registration",
+        "test_all_c08_build_weapon_update_input_evidence_is_exact",
+        "test_build_weapon_update_state",
+        "test_reference_graph_and_actual_c08_build_weapon_update"
+      ],
+      "runtime_proof": "/root/C08BuildWeaponUpdateProof"
+    },
+    "source_build_weapon_update_state_result.mount_rotate": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_build_weapon_update_state",
+      "godot_symbol": "source_build_weapon_update_state_result.mount_rotate",
+      "java_source": "core/src/mindustry/type/weapons/BuildWeapon.java",
+      "java_method": "BuildWeapon.update(Unit,WeaponMount)",
+      "java_expr": "        mount.rotate = true;",
+      "rule": "Mount rotate after the update, true unless the mount was null.",
+      "tests": [
+        "test_c08_build_weapon_update_registration",
+        "test_all_c08_build_weapon_update_input_evidence_is_exact",
+        "test_build_weapon_update_state",
+        "test_reference_graph_and_actual_c08_build_weapon_update"
+      ],
+      "runtime_proof": "/root/C08BuildWeaponUpdateProof"
+    },
+    "source_build_weapon_update_state_result.aim_x": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_build_weapon_update_state",
+      "godot_symbol": "source_build_weapon_update_state_result.aim_x",
+      "java_source": "core/src/mindustry/type/weapons/BuildWeapon.java",
+      "java_method": "BuildWeapon.update(Unit,WeaponMount)",
+      "java_expr": "            mount.aimX = unit.x + Angles.trnsx(unit.rotation - 90, x, y) + Angles.trnsx(weaponRotation, this.shootX, this.shootY);",
+      "rule": "Mount aim x after the leg that ran.",
+      "tests": [
+        "test_c08_build_weapon_update_registration",
+        "test_all_c08_build_weapon_update_input_evidence_is_exact",
+        "test_build_weapon_update_state",
+        "test_reference_graph_and_actual_c08_build_weapon_update"
+      ],
+      "runtime_proof": "/root/C08BuildWeaponUpdateProof"
+    },
+    "source_build_weapon_update_state_result.aim_y": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_build_weapon_update_state",
+      "godot_symbol": "source_build_weapon_update_state_result.aim_y",
+      "java_source": "core/src/mindustry/type/weapons/BuildWeapon.java",
+      "java_method": "BuildWeapon.update(Unit,WeaponMount)",
+      "java_expr": "            mount.aimY = unit.y + Angles.trnsy(unit.rotation - 90, x, y) + Angles.trnsy(weaponRotation, this.shootX, this.shootY);",
+      "rule": "Mount aim y after the leg that ran.",
+      "tests": [
+        "test_c08_build_weapon_update_registration",
+        "test_all_c08_build_weapon_update_input_evidence_is_exact",
+        "test_build_weapon_update_state",
+        "test_reference_graph_and_actual_c08_build_weapon_update"
+      ],
+      "runtime_proof": "/root/C08BuildWeaponUpdateProof"
+    },
+    "source_build_weapon_update_state_result.weapon_rotation": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_build_weapon_update_state",
+      "godot_symbol": "source_build_weapon_update_state_result.weapon_rotation",
+      "java_source": "core/src/mindustry/type/weapons/BuildWeapon.java",
+      "java_method": "BuildWeapon.update(Unit,WeaponMount)",
+      "java_expr": "            float weaponRotation = unit.rotation - 90 + baseRotation;",
+      "rule": "unit.rotation - 90 + baseRotation float32 on the front leg, else null.",
+      "tests": [
+        "test_c08_build_weapon_update_registration",
+        "test_all_c08_build_weapon_update_input_evidence_is_exact",
+        "test_build_weapon_update_state",
+        "test_reference_graph_and_actual_c08_build_weapon_update"
+      ],
+      "runtime_proof": "/root/C08BuildWeaponUpdateProof"
+    },
+    "source_build_weapon_update_state_result.super_called": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_build_weapon_update_state",
+      "godot_symbol": "source_build_weapon_update_state_result.super_called",
+      "java_source": "core/src/mindustry/type/weapons/BuildWeapon.java",
+      "java_method": "BuildWeapon.update(Unit,WeaponMount)",
+      "java_expr": "        super.update(unit, mount);",
+      "rule": "True when super update was reached.",
+      "tests": [
+        "test_c08_build_weapon_update_registration",
+        "test_all_c08_build_weapon_update_input_evidence_is_exact",
+        "test_build_weapon_update_state",
+        "test_reference_graph_and_actual_c08_build_weapon_update"
+      ],
+      "runtime_proof": "/root/C08BuildWeaponUpdateProof"
+    },
+    "source_build_weapon_update_state_result.thrown_error": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_build_weapon_update_state",
+      "godot_symbol": "source_build_weapon_update_state_result.thrown_error",
+      "java_source": "core/src/mindustry/type/weapons/BuildWeapon.java",
+      "java_method": "BuildWeapon.update(Unit,WeaponMount)",
+      "java_expr": "        mount.shoot = false;",
+      "rule": "NullPointerException or SuperThrow token, else null.",
+      "tests": [
+        "test_c08_build_weapon_update_registration",
+        "test_all_c08_build_weapon_update_input_evidence_is_exact",
+        "test_build_weapon_update_state",
+        "test_reference_graph_and_actual_c08_build_weapon_update"
+      ],
+      "runtime_proof": "/root/C08BuildWeaponUpdateProof"
+    },
+    "source_build_weapon_update_state_result.thrown_stage": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_build_weapon_update_state",
+      "godot_symbol": "source_build_weapon_update_state_result.thrown_stage",
+      "java_source": "core/src/mindustry/type/weapons/BuildWeapon.java",
+      "java_method": "BuildWeapon.update(Unit,WeaponMount)",
+      "java_expr": "        mount.shoot = false;",
+      "rule": "mount_shoot, unit_actively_building, build_plan_drawx, build_plan_drawy or super_update.",
+      "tests": [
+        "test_c08_build_weapon_update_registration",
+        "test_all_c08_build_weapon_update_input_evidence_is_exact",
+        "test_build_weapon_update_state",
+        "test_reference_graph_and_actual_c08_build_weapon_update"
+      ],
+      "runtime_proof": "/root/C08BuildWeaponUpdateProof"
+    },
+    "source_mine_weapon_update_state_input.unit_null": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_mine_weapon_update_state",
+      "godot_symbol": "source_mine_weapon_update_state_input.unit_null",
+      "java_source": "core/src/mindustry/type/weapons/MineWeapon.java",
+      "java_method": "MineWeapon.update(Unit,WeaponMount)",
+      "java_expr": "        if(unit.mining()){",
+      "rule": "True for a null unit; mining throws after the mount assigns.",
+      "tests": [
+        "test_c08_mine_weapon_update_registration",
+        "test_all_c08_mine_weapon_update_input_evidence_is_exact",
+        "test_mine_weapon_update_state",
+        "test_reference_graph_and_actual_c08_mine_weapon_update"
+      ],
+      "runtime_proof": "/root/C08MineWeaponUpdateProof"
+    },
+    "source_mine_weapon_update_state_input.mount_null": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_mine_weapon_update_state",
+      "godot_symbol": "source_mine_weapon_update_state_input.mount_null",
+      "java_source": "core/src/mindustry/type/weapons/MineWeapon.java",
+      "java_method": "MineWeapon.update(Unit,WeaponMount)",
+      "java_expr": "        if(unit.mining()){",
+      "rule": "True for a null mount; the shoot assign throws first.",
+      "tests": [
+        "test_c08_mine_weapon_update_registration",
+        "test_all_c08_mine_weapon_update_input_evidence_is_exact",
+        "test_mine_weapon_update_state",
+        "test_reference_graph_and_actual_c08_mine_weapon_update"
+      ],
+      "runtime_proof": "/root/C08MineWeaponUpdateProof"
+    },
+    "source_mine_weapon_update_state_input.mount_shoot": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_mine_weapon_update_state",
+      "godot_symbol": "source_mine_weapon_update_state_input.mount_shoot",
+      "java_source": "core/src/mindustry/type/weapons/MineWeapon.java",
+      "java_method": "MineWeapon.update(Unit,WeaponMount)",
+      "java_expr": "        if(unit.mining()){",
+      "rule": "Mount shoot flag before the update, forced false.",
+      "tests": [
+        "test_c08_mine_weapon_update_registration",
+        "test_all_c08_mine_weapon_update_input_evidence_is_exact",
+        "test_mine_weapon_update_state",
+        "test_reference_graph_and_actual_c08_mine_weapon_update"
+      ],
+      "runtime_proof": "/root/C08MineWeaponUpdateProof"
+    },
+    "source_mine_weapon_update_state_input.mount_rotate": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_mine_weapon_update_state",
+      "godot_symbol": "source_mine_weapon_update_state_input.mount_rotate",
+      "java_source": "core/src/mindustry/type/weapons/MineWeapon.java",
+      "java_method": "MineWeapon.update(Unit,WeaponMount)",
+      "java_expr": "        if(unit.mining()){",
+      "rule": "Mount rotate flag before the update, forced true.",
+      "tests": [
+        "test_c08_mine_weapon_update_registration",
+        "test_all_c08_mine_weapon_update_input_evidence_is_exact",
+        "test_mine_weapon_update_state",
+        "test_reference_graph_and_actual_c08_mine_weapon_update"
+      ],
+      "runtime_proof": "/root/C08MineWeaponUpdateProof"
+    },
+    "source_mine_weapon_update_state_input.mining": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_mine_weapon_update_state",
+      "godot_symbol": "source_mine_weapon_update_state_input.mining",
+      "java_source": "core/src/mindustry/type/weapons/MineWeapon.java",
+      "java_method": "MineWeapon.update(Unit,WeaponMount)",
+      "java_expr": "        if(unit.mining()){",
+      "rule": "unit.mining result selecting the tile aim leg.",
+      "tests": [
+        "test_c08_mine_weapon_update_registration",
+        "test_all_c08_mine_weapon_update_input_evidence_is_exact",
+        "test_mine_weapon_update_state",
+        "test_reference_graph_and_actual_c08_mine_weapon_update"
+      ],
+      "runtime_proof": "/root/C08MineWeaponUpdateProof"
+    },
+    "source_mine_weapon_update_state_input.mine_tile_first": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_mine_weapon_update_state",
+      "godot_symbol": "source_mine_weapon_update_state_input.mine_tile_first",
+      "java_source": "core/src/mindustry/type/weapons/MineWeapon.java",
+      "java_method": "MineWeapon.update(Unit,WeaponMount)",
+      "java_expr": "            mount.aimX = unit.mineTile().drawx();",
+      "rule": "First mineTile call result with drawx, or null.",
+      "tests": [
+        "test_c08_mine_weapon_update_registration",
+        "test_all_c08_mine_weapon_update_input_evidence_is_exact",
+        "test_mine_weapon_update_state",
+        "test_reference_graph_and_actual_c08_mine_weapon_update"
+      ],
+      "runtime_proof": "/root/C08MineWeaponUpdateProof"
+    },
+    "source_mine_weapon_update_state_input.mine_tile_second": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_mine_weapon_update_state",
+      "godot_symbol": "source_mine_weapon_update_state_input.mine_tile_second",
+      "java_source": "core/src/mindustry/type/weapons/MineWeapon.java",
+      "java_method": "MineWeapon.update(Unit,WeaponMount)",
+      "java_expr": "            mount.aimY = unit.mineTile().drawy();",
+      "rule": "Second mineTile call result with drawy, or null.",
+      "tests": [
+        "test_c08_mine_weapon_update_registration",
+        "test_all_c08_mine_weapon_update_input_evidence_is_exact",
+        "test_mine_weapon_update_state",
+        "test_reference_graph_and_actual_c08_mine_weapon_update"
+      ],
+      "runtime_proof": "/root/C08MineWeaponUpdateProof"
+    },
+    "source_mine_weapon_update_state_input.unit_x": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_mine_weapon_update_state",
+      "godot_symbol": "source_mine_weapon_update_state_input.unit_x",
+      "java_source": "core/src/mindustry/type/weapons/MineWeapon.java",
+      "java_method": "MineWeapon.update(Unit,WeaponMount)",
+      "java_expr": "            mount.aimX = unit.mineTile().drawx();",
+      "rule": "Unit x for the front aim leg.",
+      "tests": [
+        "test_c08_mine_weapon_update_registration",
+        "test_all_c08_mine_weapon_update_input_evidence_is_exact",
+        "test_mine_weapon_update_state",
+        "test_reference_graph_and_actual_c08_mine_weapon_update"
+      ],
+      "runtime_proof": "/root/C08MineWeaponUpdateProof"
+    },
+    "source_mine_weapon_update_state_input.unit_y": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_mine_weapon_update_state",
+      "godot_symbol": "source_mine_weapon_update_state_input.unit_y",
+      "java_source": "core/src/mindustry/type/weapons/MineWeapon.java",
+      "java_method": "MineWeapon.update(Unit,WeaponMount)",
+      "java_expr": "            mount.aimY = unit.mineTile().drawy();",
+      "rule": "Unit y for the front aim leg.",
+      "tests": [
+        "test_c08_mine_weapon_update_registration",
+        "test_all_c08_mine_weapon_update_input_evidence_is_exact",
+        "test_mine_weapon_update_state",
+        "test_reference_graph_and_actual_c08_mine_weapon_update"
+      ],
+      "runtime_proof": "/root/C08MineWeaponUpdateProof"
+    },
+    "source_mine_weapon_update_state_input.unit_rotation": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_mine_weapon_update_state",
+      "godot_symbol": "source_mine_weapon_update_state_input.unit_rotation",
+      "java_source": "core/src/mindustry/type/weapons/MineWeapon.java",
+      "java_method": "MineWeapon.update(Unit,WeaponMount)",
+      "java_expr": "        if(unit.mining()){",
+      "rule": "Unit rotation, minus 90 in both trns legs, unnormalized.",
+      "tests": [
+        "test_c08_mine_weapon_update_registration",
+        "test_all_c08_mine_weapon_update_input_evidence_is_exact",
+        "test_mine_weapon_update_state",
+        "test_reference_graph_and_actual_c08_mine_weapon_update"
+      ],
+      "runtime_proof": "/root/C08MineWeaponUpdateProof"
+    },
+    "source_mine_weapon_update_state_input.weapon_x": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_mine_weapon_update_state",
+      "godot_symbol": "source_mine_weapon_update_state_input.weapon_x",
+      "java_source": "core/src/mindustry/type/weapons/MineWeapon.java",
+      "java_method": "MineWeapon.update(Unit,WeaponMount)",
+      "java_expr": "            mount.aimX = unit.mineTile().drawx();",
+      "rule": "Weapon x offset in the first trns leg.",
+      "tests": [
+        "test_c08_mine_weapon_update_registration",
+        "test_all_c08_mine_weapon_update_input_evidence_is_exact",
+        "test_mine_weapon_update_state",
+        "test_reference_graph_and_actual_c08_mine_weapon_update"
+      ],
+      "runtime_proof": "/root/C08MineWeaponUpdateProof"
+    },
+    "source_mine_weapon_update_state_input.weapon_y": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_mine_weapon_update_state",
+      "godot_symbol": "source_mine_weapon_update_state_input.weapon_y",
+      "java_source": "core/src/mindustry/type/weapons/MineWeapon.java",
+      "java_method": "MineWeapon.update(Unit,WeaponMount)",
+      "java_expr": "            mount.aimY = unit.mineTile().drawy();",
+      "rule": "Weapon y offset in the first trns leg.",
+      "tests": [
+        "test_c08_mine_weapon_update_registration",
+        "test_all_c08_mine_weapon_update_input_evidence_is_exact",
+        "test_mine_weapon_update_state",
+        "test_reference_graph_and_actual_c08_mine_weapon_update"
+      ],
+      "runtime_proof": "/root/C08MineWeaponUpdateProof"
+    },
+    "source_mine_weapon_update_state_input.shoot_x": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_mine_weapon_update_state",
+      "godot_symbol": "source_mine_weapon_update_state_input.shoot_x",
+      "java_source": "core/src/mindustry/type/weapons/MineWeapon.java",
+      "java_method": "MineWeapon.update(Unit,WeaponMount)",
+      "java_expr": "            mount.aimX = unit.mineTile().drawx();",
+      "rule": "Shoot x offset in the second trns leg.",
+      "tests": [
+        "test_c08_mine_weapon_update_registration",
+        "test_all_c08_mine_weapon_update_input_evidence_is_exact",
+        "test_mine_weapon_update_state",
+        "test_reference_graph_and_actual_c08_mine_weapon_update"
+      ],
+      "runtime_proof": "/root/C08MineWeaponUpdateProof"
+    },
+    "source_mine_weapon_update_state_input.shoot_y": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_mine_weapon_update_state",
+      "godot_symbol": "source_mine_weapon_update_state_input.shoot_y",
+      "java_source": "core/src/mindustry/type/weapons/MineWeapon.java",
+      "java_method": "MineWeapon.update(Unit,WeaponMount)",
+      "java_expr": "            mount.aimY = unit.mineTile().drawy();",
+      "rule": "Shoot y offset in the second trns leg.",
+      "tests": [
+        "test_c08_mine_weapon_update_registration",
+        "test_all_c08_mine_weapon_update_input_evidence_is_exact",
+        "test_mine_weapon_update_state",
+        "test_reference_graph_and_actual_c08_mine_weapon_update"
+      ],
+      "runtime_proof": "/root/C08MineWeaponUpdateProof"
+    },
+    "source_mine_weapon_update_state_input.base_rotation": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_mine_weapon_update_state",
+      "godot_symbol": "source_mine_weapon_update_state_input.base_rotation",
+      "java_source": "core/src/mindustry/type/weapons/MineWeapon.java",
+      "java_method": "MineWeapon.update(Unit,WeaponMount)",
+      "java_expr": "        if(unit.mining()){",
+      "rule": "Base rotation added after rotation minus 90.",
+      "tests": [
+        "test_c08_mine_weapon_update_registration",
+        "test_all_c08_mine_weapon_update_input_evidence_is_exact",
+        "test_mine_weapon_update_state",
+        "test_reference_graph_and_actual_c08_mine_weapon_update"
+      ],
+      "runtime_proof": "/root/C08MineWeaponUpdateProof"
+    },
+    "source_mine_weapon_update_state_input.mount_aim_x": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_mine_weapon_update_state",
+      "godot_symbol": "source_mine_weapon_update_state_input.mount_aim_x",
+      "java_source": "core/src/mindustry/type/weapons/MineWeapon.java",
+      "java_method": "MineWeapon.update(Unit,WeaponMount)",
+      "java_expr": "            mount.aimX = unit.mineTile().drawx();",
+      "rule": "Mount aim x before the update.",
+      "tests": [
+        "test_c08_mine_weapon_update_registration",
+        "test_all_c08_mine_weapon_update_input_evidence_is_exact",
+        "test_mine_weapon_update_state",
+        "test_reference_graph_and_actual_c08_mine_weapon_update"
+      ],
+      "runtime_proof": "/root/C08MineWeaponUpdateProof"
+    },
+    "source_mine_weapon_update_state_input.mount_aim_y": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_mine_weapon_update_state",
+      "godot_symbol": "source_mine_weapon_update_state_input.mount_aim_y",
+      "java_source": "core/src/mindustry/type/weapons/MineWeapon.java",
+      "java_method": "MineWeapon.update(Unit,WeaponMount)",
+      "java_expr": "            mount.aimY = unit.mineTile().drawy();",
+      "rule": "Mount aim y before the update.",
+      "tests": [
+        "test_c08_mine_weapon_update_registration",
+        "test_all_c08_mine_weapon_update_input_evidence_is_exact",
+        "test_mine_weapon_update_state",
+        "test_reference_graph_and_actual_c08_mine_weapon_update"
+      ],
+      "runtime_proof": "/root/C08MineWeaponUpdateProof"
+    },
+    "source_mine_weapon_update_state_input.super_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_mine_weapon_update_state",
+      "godot_symbol": "source_mine_weapon_update_state_input.super_throws",
+      "java_source": "core/src/mindustry/type/weapons/MineWeapon.java",
+      "java_method": "MineWeapon.update(Unit,WeaponMount)",
+      "java_expr": "        if(unit.mining()){",
+      "rule": "True when super update throws after the aim assigns.",
+      "tests": [
+        "test_c08_mine_weapon_update_registration",
+        "test_all_c08_mine_weapon_update_input_evidence_is_exact",
+        "test_mine_weapon_update_state",
+        "test_reference_graph_and_actual_c08_mine_weapon_update"
+      ],
+      "runtime_proof": "/root/C08MineWeaponUpdateProof"
+    },
+    "source_mine_weapon_update_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_mine_weapon_update_state",
+      "godot_symbol": "source_mine_weapon_update_state_result.ops",
+      "java_source": "core/src/mindustry/type/weapons/MineWeapon.java",
+      "java_method": "MineWeapon.update(Unit,WeaponMount)",
+      "java_expr": "        if(unit.mining()){",
+      "rule": "The super update op when reached.",
+      "tests": [
+        "test_c08_mine_weapon_update_registration",
+        "test_all_c08_mine_weapon_update_input_evidence_is_exact",
+        "test_mine_weapon_update_state",
+        "test_reference_graph_and_actual_c08_mine_weapon_update"
+      ],
+      "runtime_proof": "/root/C08MineWeaponUpdateProof"
+    },
+    "source_mine_weapon_update_state_result.mount_shoot": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_mine_weapon_update_state",
+      "godot_symbol": "source_mine_weapon_update_state_result.mount_shoot",
+      "java_source": "core/src/mindustry/type/weapons/MineWeapon.java",
+      "java_method": "MineWeapon.update(Unit,WeaponMount)",
+      "java_expr": "        if(unit.mining()){",
+      "rule": "Mount shoot after the update, false unless the mount was null.",
+      "tests": [
+        "test_c08_mine_weapon_update_registration",
+        "test_all_c08_mine_weapon_update_input_evidence_is_exact",
+        "test_mine_weapon_update_state",
+        "test_reference_graph_and_actual_c08_mine_weapon_update"
+      ],
+      "runtime_proof": "/root/C08MineWeaponUpdateProof"
+    },
+    "source_mine_weapon_update_state_result.mount_rotate": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_mine_weapon_update_state",
+      "godot_symbol": "source_mine_weapon_update_state_result.mount_rotate",
+      "java_source": "core/src/mindustry/type/weapons/MineWeapon.java",
+      "java_method": "MineWeapon.update(Unit,WeaponMount)",
+      "java_expr": "        if(unit.mining()){",
+      "rule": "Mount rotate after the update, true unless the mount was null.",
+      "tests": [
+        "test_c08_mine_weapon_update_registration",
+        "test_all_c08_mine_weapon_update_input_evidence_is_exact",
+        "test_mine_weapon_update_state",
+        "test_reference_graph_and_actual_c08_mine_weapon_update"
+      ],
+      "runtime_proof": "/root/C08MineWeaponUpdateProof"
+    },
+    "source_mine_weapon_update_state_result.aim_x": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_mine_weapon_update_state",
+      "godot_symbol": "source_mine_weapon_update_state_result.aim_x",
+      "java_source": "core/src/mindustry/type/weapons/MineWeapon.java",
+      "java_method": "MineWeapon.update(Unit,WeaponMount)",
+      "java_expr": "            mount.aimX = unit.mineTile().drawx();",
+      "rule": "Mount aim x after the leg that ran.",
+      "tests": [
+        "test_c08_mine_weapon_update_registration",
+        "test_all_c08_mine_weapon_update_input_evidence_is_exact",
+        "test_mine_weapon_update_state",
+        "test_reference_graph_and_actual_c08_mine_weapon_update"
+      ],
+      "runtime_proof": "/root/C08MineWeaponUpdateProof"
+    },
+    "source_mine_weapon_update_state_result.aim_y": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_mine_weapon_update_state",
+      "godot_symbol": "source_mine_weapon_update_state_result.aim_y",
+      "java_source": "core/src/mindustry/type/weapons/MineWeapon.java",
+      "java_method": "MineWeapon.update(Unit,WeaponMount)",
+      "java_expr": "            mount.aimY = unit.mineTile().drawy();",
+      "rule": "Mount aim y after the leg that ran.",
+      "tests": [
+        "test_c08_mine_weapon_update_registration",
+        "test_all_c08_mine_weapon_update_input_evidence_is_exact",
+        "test_mine_weapon_update_state",
+        "test_reference_graph_and_actual_c08_mine_weapon_update"
+      ],
+      "runtime_proof": "/root/C08MineWeaponUpdateProof"
+    },
+    "source_mine_weapon_update_state_result.weapon_rotation": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_mine_weapon_update_state",
+      "godot_symbol": "source_mine_weapon_update_state_result.weapon_rotation",
+      "java_source": "core/src/mindustry/type/weapons/MineWeapon.java",
+      "java_method": "MineWeapon.update(Unit,WeaponMount)",
+      "java_expr": "        if(unit.mining()){",
+      "rule": "unit.rotation - 90 + baseRotation float32 on the front leg, else null.",
+      "tests": [
+        "test_c08_mine_weapon_update_registration",
+        "test_all_c08_mine_weapon_update_input_evidence_is_exact",
+        "test_mine_weapon_update_state",
+        "test_reference_graph_and_actual_c08_mine_weapon_update"
+      ],
+      "runtime_proof": "/root/C08MineWeaponUpdateProof"
+    },
+    "source_mine_weapon_update_state_result.super_called": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_mine_weapon_update_state",
+      "godot_symbol": "source_mine_weapon_update_state_result.super_called",
+      "java_source": "core/src/mindustry/type/weapons/MineWeapon.java",
+      "java_method": "MineWeapon.update(Unit,WeaponMount)",
+      "java_expr": "        if(unit.mining()){",
+      "rule": "True when super update was reached.",
+      "tests": [
+        "test_c08_mine_weapon_update_registration",
+        "test_all_c08_mine_weapon_update_input_evidence_is_exact",
+        "test_mine_weapon_update_state",
+        "test_reference_graph_and_actual_c08_mine_weapon_update"
+      ],
+      "runtime_proof": "/root/C08MineWeaponUpdateProof"
+    },
+    "source_mine_weapon_update_state_result.thrown_error": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_mine_weapon_update_state",
+      "godot_symbol": "source_mine_weapon_update_state_result.thrown_error",
+      "java_source": "core/src/mindustry/type/weapons/MineWeapon.java",
+      "java_method": "MineWeapon.update(Unit,WeaponMount)",
+      "java_expr": "        if(unit.mining()){",
+      "rule": "NullPointerException or SuperThrow token, else null.",
+      "tests": [
+        "test_c08_mine_weapon_update_registration",
+        "test_all_c08_mine_weapon_update_input_evidence_is_exact",
+        "test_mine_weapon_update_state",
+        "test_reference_graph_and_actual_c08_mine_weapon_update"
+      ],
+      "runtime_proof": "/root/C08MineWeaponUpdateProof"
+    },
+    "source_mine_weapon_update_state_result.thrown_stage": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_mine_weapon_update_state",
+      "godot_symbol": "source_mine_weapon_update_state_result.thrown_stage",
+      "java_source": "core/src/mindustry/type/weapons/MineWeapon.java",
+      "java_method": "MineWeapon.update(Unit,WeaponMount)",
+      "java_expr": "        if(unit.mining()){",
+      "rule": "mount_shoot, unit_mining, mine_tile_drawx, mine_tile_drawy or super_update.",
+      "tests": [
+        "test_c08_mine_weapon_update_registration",
+        "test_all_c08_mine_weapon_update_input_evidence_is_exact",
+        "test_mine_weapon_update_state",
+        "test_reference_graph_and_actual_c08_mine_weapon_update"
+      ],
+      "runtime_proof": "/root/C08MineWeaponUpdateProof"
+    },
+    "source_point_defense_weapon_shoot_state_input.mount_null": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_point_defense_weapon_shoot_state",
+      "godot_symbol": "source_point_defense_weapon_shoot_state_input.mount_null",
+      "java_source": "core/src/mindustry/type/weapons/PointDefenseWeapon.java",
+      "java_method": "PointDefenseWeapon.shoot(Unit,WeaponMount,float,float,float)",
+      "java_expr": "        if(!(mount.target instanceof Bullet target)) return;",
+      "rule": "True for a null mount; mount.target throws first.",
+      "tests": [
+        "test_c08_point_defense_weapon_shoot_registration",
+        "test_all_c08_point_defense_weapon_shoot_input_evidence_is_exact",
+        "test_point_defense_weapon_shoot_state",
+        "test_reference_graph_and_actual_c08_point_defense_weapon_shoot"
+      ],
+      "runtime_proof": "/root/C08PointDefenseWeaponShootProof"
+    },
+    "source_point_defense_weapon_shoot_state_input.mount_target": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_point_defense_weapon_shoot_state",
+      "godot_symbol": "source_point_defense_weapon_shoot_state_input.mount_target",
+      "java_source": "core/src/mindustry/type/weapons/PointDefenseWeapon.java",
+      "java_method": "PointDefenseWeapon.shoot(Unit,WeaponMount,float,float,float)",
+      "java_expr": "        if(!(mount.target instanceof Bullet target)) return;",
+      "rule": "Mount target descriptor with is_bullet, damage, x and y, or null.",
+      "tests": [
+        "test_c08_point_defense_weapon_shoot_registration",
+        "test_all_c08_point_defense_weapon_shoot_input_evidence_is_exact",
+        "test_point_defense_weapon_shoot_state",
+        "test_reference_graph_and_actual_c08_point_defense_weapon_shoot"
+      ],
+      "runtime_proof": "/root/C08PointDefenseWeaponShootProof"
+    },
+    "source_point_defense_weapon_shoot_state_input.bullet_null": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_point_defense_weapon_shoot_state",
+      "godot_symbol": "source_point_defense_weapon_shoot_state_input.bullet_null",
+      "java_source": "core/src/mindustry/type/weapons/PointDefenseWeapon.java",
+      "java_method": "PointDefenseWeapon.shoot(Unit,WeaponMount,float,float,float)",
+      "java_expr": "        float bulletDamage = bullet.damage * unit.damageMultiplier() * state.rules.unitDamage(unit.team);",
+      "rule": "True for a null bullet; bullet.damage throws before the unit read.",
+      "tests": [
+        "test_c08_point_defense_weapon_shoot_registration",
+        "test_all_c08_point_defense_weapon_shoot_input_evidence_is_exact",
+        "test_point_defense_weapon_shoot_state",
+        "test_reference_graph_and_actual_c08_point_defense_weapon_shoot"
+      ],
+      "runtime_proof": "/root/C08PointDefenseWeaponShootProof"
+    },
+    "source_point_defense_weapon_shoot_state_input.bullet_damage": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_point_defense_weapon_shoot_state",
+      "godot_symbol": "source_point_defense_weapon_shoot_state_input.bullet_damage",
+      "java_source": "core/src/mindustry/type/weapons/PointDefenseWeapon.java",
+      "java_method": "PointDefenseWeapon.shoot(Unit,WeaponMount,float,float,float)",
+      "java_expr": "        float bulletDamage = bullet.damage * unit.damageMultiplier() * state.rules.unitDamage(unit.team);",
+      "rule": "Bullet damage field, first factor.",
+      "tests": [
+        "test_c08_point_defense_weapon_shoot_registration",
+        "test_all_c08_point_defense_weapon_shoot_input_evidence_is_exact",
+        "test_point_defense_weapon_shoot_state",
+        "test_reference_graph_and_actual_c08_point_defense_weapon_shoot"
+      ],
+      "runtime_proof": "/root/C08PointDefenseWeaponShootProof"
+    },
+    "source_point_defense_weapon_shoot_state_input.unit_null": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_point_defense_weapon_shoot_state",
+      "godot_symbol": "source_point_defense_weapon_shoot_state_input.unit_null",
+      "java_source": "core/src/mindustry/type/weapons/PointDefenseWeapon.java",
+      "java_method": "PointDefenseWeapon.shoot(Unit,WeaponMount,float,float,float)",
+      "java_expr": "        float bulletDamage = bullet.damage * unit.damageMultiplier() * state.rules.unitDamage(unit.team);",
+      "rule": "True for a null unit; damageMultiplier throws after the bullet read.",
+      "tests": [
+        "test_c08_point_defense_weapon_shoot_registration",
+        "test_all_c08_point_defense_weapon_shoot_input_evidence_is_exact",
+        "test_point_defense_weapon_shoot_state",
+        "test_reference_graph_and_actual_c08_point_defense_weapon_shoot"
+      ],
+      "runtime_proof": "/root/C08PointDefenseWeaponShootProof"
+    },
+    "source_point_defense_weapon_shoot_state_input.unit_damage_multiplier": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_point_defense_weapon_shoot_state",
+      "godot_symbol": "source_point_defense_weapon_shoot_state_input.unit_damage_multiplier",
+      "java_source": "core/src/mindustry/type/weapons/PointDefenseWeapon.java",
+      "java_method": "PointDefenseWeapon.shoot(Unit,WeaponMount,float,float,float)",
+      "java_expr": "        float bulletDamage = bullet.damage * unit.damageMultiplier() * state.rules.unitDamage(unit.team);",
+      "rule": "Unit damage multiplier, second factor.",
+      "tests": [
+        "test_c08_point_defense_weapon_shoot_registration",
+        "test_all_c08_point_defense_weapon_shoot_input_evidence_is_exact",
+        "test_point_defense_weapon_shoot_state",
+        "test_reference_graph_and_actual_c08_point_defense_weapon_shoot"
+      ],
+      "runtime_proof": "/root/C08PointDefenseWeaponShootProof"
+    },
+    "source_point_defense_weapon_shoot_state_input.unit_team": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_point_defense_weapon_shoot_state",
+      "godot_symbol": "source_point_defense_weapon_shoot_state_input.unit_team",
+      "java_source": "core/src/mindustry/type/weapons/PointDefenseWeapon.java",
+      "java_method": "PointDefenseWeapon.shoot(Unit,WeaponMount,float,float,float)",
+      "java_expr": "        float bulletDamage = bullet.damage * unit.damageMultiplier() * state.rules.unitDamage(unit.team);",
+      "rule": "Unit team passed to rules unitDamage.",
+      "tests": [
+        "test_c08_point_defense_weapon_shoot_registration",
+        "test_all_c08_point_defense_weapon_shoot_input_evidence_is_exact",
+        "test_point_defense_weapon_shoot_state",
+        "test_reference_graph_and_actual_c08_point_defense_weapon_shoot"
+      ],
+      "runtime_proof": "/root/C08PointDefenseWeaponShootProof"
+    },
+    "source_point_defense_weapon_shoot_state_input.unit_damage_result": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_point_defense_weapon_shoot_state",
+      "godot_symbol": "source_point_defense_weapon_shoot_state_input.unit_damage_result",
+      "java_source": "core/src/mindustry/type/weapons/PointDefenseWeapon.java",
+      "java_method": "PointDefenseWeapon.shoot(Unit,WeaponMount,float,float,float)",
+      "java_expr": "        float bulletDamage = bullet.damage * unit.damageMultiplier() * state.rules.unitDamage(unit.team);",
+      "rule": "Rules unitDamage callee result, third factor.",
+      "tests": [
+        "test_c08_point_defense_weapon_shoot_registration",
+        "test_all_c08_point_defense_weapon_shoot_input_evidence_is_exact",
+        "test_point_defense_weapon_shoot_state",
+        "test_reference_graph_and_actual_c08_point_defense_weapon_shoot"
+      ],
+      "runtime_proof": "/root/C08PointDefenseWeaponShootProof"
+    },
+    "source_point_defense_weapon_shoot_state_input.color": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_point_defense_weapon_shoot_state",
+      "godot_symbol": "source_point_defense_weapon_shoot_state_input.color",
+      "java_source": "core/src/mindustry/type/weapons/PointDefenseWeapon.java",
+      "java_method": "PointDefenseWeapon.shoot(Unit,WeaponMount,float,float,float)",
+      "java_expr": "        beamEffect.at(shootX, shootY, rotation, color, new Vec2().set(target));",
+      "rule": "Weapon color passed to the three effects.",
+      "tests": [
+        "test_c08_point_defense_weapon_shoot_registration",
+        "test_all_c08_point_defense_weapon_shoot_input_evidence_is_exact",
+        "test_point_defense_weapon_shoot_state",
+        "test_reference_graph_and_actual_c08_point_defense_weapon_shoot"
+      ],
+      "runtime_proof": "/root/C08PointDefenseWeaponShootProof"
+    },
+    "source_point_defense_weapon_shoot_state_input.shoot_x": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_point_defense_weapon_shoot_state",
+      "godot_symbol": "source_point_defense_weapon_shoot_state_input.shoot_x",
+      "java_source": "core/src/mindustry/type/weapons/PointDefenseWeapon.java",
+      "java_method": "PointDefenseWeapon.shoot(Unit,WeaponMount,float,float,float)",
+      "java_expr": "        beamEffect.at(shootX, shootY, rotation, color, new Vec2().set(target));",
+      "rule": "Shoot x for beam, shoot effect and sound.",
+      "tests": [
+        "test_c08_point_defense_weapon_shoot_registration",
+        "test_all_c08_point_defense_weapon_shoot_input_evidence_is_exact",
+        "test_point_defense_weapon_shoot_state",
+        "test_reference_graph_and_actual_c08_point_defense_weapon_shoot"
+      ],
+      "runtime_proof": "/root/C08PointDefenseWeaponShootProof"
+    },
+    "source_point_defense_weapon_shoot_state_input.shoot_y": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_point_defense_weapon_shoot_state",
+      "godot_symbol": "source_point_defense_weapon_shoot_state_input.shoot_y",
+      "java_source": "core/src/mindustry/type/weapons/PointDefenseWeapon.java",
+      "java_method": "PointDefenseWeapon.shoot(Unit,WeaponMount,float,float,float)",
+      "java_expr": "        beamEffect.at(shootX, shootY, rotation, color, new Vec2().set(target));",
+      "rule": "Shoot y for beam, shoot effect and sound.",
+      "tests": [
+        "test_c08_point_defense_weapon_shoot_registration",
+        "test_all_c08_point_defense_weapon_shoot_input_evidence_is_exact",
+        "test_point_defense_weapon_shoot_state",
+        "test_reference_graph_and_actual_c08_point_defense_weapon_shoot"
+      ],
+      "runtime_proof": "/root/C08PointDefenseWeaponShootProof"
+    },
+    "source_point_defense_weapon_shoot_state_input.rotation": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_point_defense_weapon_shoot_state",
+      "godot_symbol": "source_point_defense_weapon_shoot_state_input.rotation",
+      "java_source": "core/src/mindustry/type/weapons/PointDefenseWeapon.java",
+      "java_method": "PointDefenseWeapon.shoot(Unit,WeaponMount,float,float,float)",
+      "java_expr": "        beamEffect.at(shootX, shootY, rotation, color, new Vec2().set(target));",
+      "rule": "Rotation for beam and shoot effects.",
+      "tests": [
+        "test_c08_point_defense_weapon_shoot_registration",
+        "test_all_c08_point_defense_weapon_shoot_input_evidence_is_exact",
+        "test_point_defense_weapon_shoot_state",
+        "test_reference_graph_and_actual_c08_point_defense_weapon_shoot"
+      ],
+      "runtime_proof": "/root/C08PointDefenseWeaponShootProof"
+    },
+    "source_point_defense_weapon_shoot_state_input.random_result": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_point_defense_weapon_shoot_state",
+      "godot_symbol": "source_point_defense_weapon_shoot_state_input.random_result",
+      "java_source": "core/src/mindustry/type/weapons/PointDefenseWeapon.java",
+      "java_method": "PointDefenseWeapon.shoot(Unit,WeaponMount,float,float,float)",
+      "java_expr": "        shootSound.at(shootX, shootY, Mathf.random(0.9f, 1.1f));",
+      "rule": "Mathf.random(0.9f, 1.1f) callee result for the sound pitch.",
+      "tests": [
+        "test_c08_point_defense_weapon_shoot_registration",
+        "test_all_c08_point_defense_weapon_shoot_input_evidence_is_exact",
+        "test_point_defense_weapon_shoot_state",
+        "test_reference_graph_and_actual_c08_point_defense_weapon_shoot"
+      ],
+      "runtime_proof": "/root/C08PointDefenseWeaponShootProof"
+    },
+    "source_point_defense_weapon_shoot_state_input.beam_effect_null": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_point_defense_weapon_shoot_state",
+      "godot_symbol": "source_point_defense_weapon_shoot_state_input.beam_effect_null",
+      "java_source": "core/src/mindustry/type/weapons/PointDefenseWeapon.java",
+      "java_method": "PointDefenseWeapon.shoot(Unit,WeaponMount,float,float,float)",
+      "java_expr": "        beamEffect.at(shootX, shootY, rotation, color, new Vec2().set(target));",
+      "rule": "True for a null beam effect.",
+      "tests": [
+        "test_c08_point_defense_weapon_shoot_registration",
+        "test_all_c08_point_defense_weapon_shoot_input_evidence_is_exact",
+        "test_point_defense_weapon_shoot_state",
+        "test_reference_graph_and_actual_c08_point_defense_weapon_shoot"
+      ],
+      "runtime_proof": "/root/C08PointDefenseWeaponShootProof"
+    },
+    "source_point_defense_weapon_shoot_state_input.shoot_effect_null": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_point_defense_weapon_shoot_state",
+      "godot_symbol": "source_point_defense_weapon_shoot_state_input.shoot_effect_null",
+      "java_source": "core/src/mindustry/type/weapons/PointDefenseWeapon.java",
+      "java_method": "PointDefenseWeapon.shoot(Unit,WeaponMount,float,float,float)",
+      "java_expr": "        bullet.shootEffect.at(shootX, shootY, rotation, color);",
+      "rule": "True for a null bullet shoot effect.",
+      "tests": [
+        "test_c08_point_defense_weapon_shoot_registration",
+        "test_all_c08_point_defense_weapon_shoot_input_evidence_is_exact",
+        "test_point_defense_weapon_shoot_state",
+        "test_reference_graph_and_actual_c08_point_defense_weapon_shoot"
+      ],
+      "runtime_proof": "/root/C08PointDefenseWeaponShootProof"
+    },
+    "source_point_defense_weapon_shoot_state_input.hit_effect_null": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_point_defense_weapon_shoot_state",
+      "godot_symbol": "source_point_defense_weapon_shoot_state_input.hit_effect_null",
+      "java_source": "core/src/mindustry/type/weapons/PointDefenseWeapon.java",
+      "java_method": "PointDefenseWeapon.shoot(Unit,WeaponMount,float,float,float)",
+      "java_expr": "        bullet.hitEffect.at(target.x, target.y, color);",
+      "rule": "True for a null bullet hit effect.",
+      "tests": [
+        "test_c08_point_defense_weapon_shoot_registration",
+        "test_all_c08_point_defense_weapon_shoot_input_evidence_is_exact",
+        "test_point_defense_weapon_shoot_state",
+        "test_reference_graph_and_actual_c08_point_defense_weapon_shoot"
+      ],
+      "runtime_proof": "/root/C08PointDefenseWeaponShootProof"
+    },
+    "source_point_defense_weapon_shoot_state_input.shoot_sound_null": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_point_defense_weapon_shoot_state",
+      "godot_symbol": "source_point_defense_weapon_shoot_state_input.shoot_sound_null",
+      "java_source": "core/src/mindustry/type/weapons/PointDefenseWeapon.java",
+      "java_method": "PointDefenseWeapon.shoot(Unit,WeaponMount,float,float,float)",
+      "java_expr": "        shootSound.at(shootX, shootY, Mathf.random(0.9f, 1.1f));",
+      "rule": "True for a null shoot sound.",
+      "tests": [
+        "test_c08_point_defense_weapon_shoot_registration",
+        "test_all_c08_point_defense_weapon_shoot_input_evidence_is_exact",
+        "test_point_defense_weapon_shoot_state",
+        "test_reference_graph_and_actual_c08_point_defense_weapon_shoot"
+      ],
+      "runtime_proof": "/root/C08PointDefenseWeaponShootProof"
+    },
+    "source_point_defense_weapon_shoot_state_input.beam_effect_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_point_defense_weapon_shoot_state",
+      "godot_symbol": "source_point_defense_weapon_shoot_state_input.beam_effect_throws",
+      "java_source": "core/src/mindustry/type/weapons/PointDefenseWeapon.java",
+      "java_method": "PointDefenseWeapon.shoot(Unit,WeaponMount,float,float,float)",
+      "java_expr": "        beamEffect.at(shootX, shootY, rotation, color, new Vec2().set(target));",
+      "rule": "True when the beam effect throws.",
+      "tests": [
+        "test_c08_point_defense_weapon_shoot_registration",
+        "test_all_c08_point_defense_weapon_shoot_input_evidence_is_exact",
+        "test_point_defense_weapon_shoot_state",
+        "test_reference_graph_and_actual_c08_point_defense_weapon_shoot"
+      ],
+      "runtime_proof": "/root/C08PointDefenseWeaponShootProof"
+    },
+    "source_point_defense_weapon_shoot_state_input.shoot_effect_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_point_defense_weapon_shoot_state",
+      "godot_symbol": "source_point_defense_weapon_shoot_state_input.shoot_effect_throws",
+      "java_source": "core/src/mindustry/type/weapons/PointDefenseWeapon.java",
+      "java_method": "PointDefenseWeapon.shoot(Unit,WeaponMount,float,float,float)",
+      "java_expr": "        bullet.shootEffect.at(shootX, shootY, rotation, color);",
+      "rule": "True when the shoot effect throws.",
+      "tests": [
+        "test_c08_point_defense_weapon_shoot_registration",
+        "test_all_c08_point_defense_weapon_shoot_input_evidence_is_exact",
+        "test_point_defense_weapon_shoot_state",
+        "test_reference_graph_and_actual_c08_point_defense_weapon_shoot"
+      ],
+      "runtime_proof": "/root/C08PointDefenseWeaponShootProof"
+    },
+    "source_point_defense_weapon_shoot_state_input.hit_effect_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_point_defense_weapon_shoot_state",
+      "godot_symbol": "source_point_defense_weapon_shoot_state_input.hit_effect_throws",
+      "java_source": "core/src/mindustry/type/weapons/PointDefenseWeapon.java",
+      "java_method": "PointDefenseWeapon.shoot(Unit,WeaponMount,float,float,float)",
+      "java_expr": "        bullet.hitEffect.at(target.x, target.y, color);",
+      "rule": "True when the hit effect throws.",
+      "tests": [
+        "test_c08_point_defense_weapon_shoot_registration",
+        "test_all_c08_point_defense_weapon_shoot_input_evidence_is_exact",
+        "test_point_defense_weapon_shoot_state",
+        "test_reference_graph_and_actual_c08_point_defense_weapon_shoot"
+      ],
+      "runtime_proof": "/root/C08PointDefenseWeaponShootProof"
+    },
+    "source_point_defense_weapon_shoot_state_input.shoot_sound_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_point_defense_weapon_shoot_state",
+      "godot_symbol": "source_point_defense_weapon_shoot_state_input.shoot_sound_throws",
+      "java_source": "core/src/mindustry/type/weapons/PointDefenseWeapon.java",
+      "java_method": "PointDefenseWeapon.shoot(Unit,WeaponMount,float,float,float)",
+      "java_expr": "        shootSound.at(shootX, shootY, Mathf.random(0.9f, 1.1f));",
+      "rule": "True when the shoot sound throws.",
+      "tests": [
+        "test_c08_point_defense_weapon_shoot_registration",
+        "test_all_c08_point_defense_weapon_shoot_input_evidence_is_exact",
+        "test_point_defense_weapon_shoot_state",
+        "test_reference_graph_and_actual_c08_point_defense_weapon_shoot"
+      ],
+      "runtime_proof": "/root/C08PointDefenseWeaponShootProof"
+    },
+    "source_point_defense_weapon_shoot_state_input.mount_recoil": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_point_defense_weapon_shoot_state",
+      "godot_symbol": "source_point_defense_weapon_shoot_state_input.mount_recoil",
+      "java_source": "core/src/mindustry/type/weapons/PointDefenseWeapon.java",
+      "java_method": "PointDefenseWeapon.shoot(Unit,WeaponMount,float,float,float)",
+      "java_expr": "        if(!(mount.target instanceof Bullet target)) return;",
+      "rule": "Mount recoil before the shot.",
+      "tests": [
+        "test_c08_point_defense_weapon_shoot_registration",
+        "test_all_c08_point_defense_weapon_shoot_input_evidence_is_exact",
+        "test_point_defense_weapon_shoot_state",
+        "test_reference_graph_and_actual_c08_point_defense_weapon_shoot"
+      ],
+      "runtime_proof": "/root/C08PointDefenseWeaponShootProof"
+    },
+    "source_point_defense_weapon_shoot_state_input.mount_heat": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_point_defense_weapon_shoot_state",
+      "godot_symbol": "source_point_defense_weapon_shoot_state_input.mount_heat",
+      "java_source": "core/src/mindustry/type/weapons/PointDefenseWeapon.java",
+      "java_method": "PointDefenseWeapon.shoot(Unit,WeaponMount,float,float,float)",
+      "java_expr": "        if(!(mount.target instanceof Bullet target)) return;",
+      "rule": "Mount heat before the shot.",
+      "tests": [
+        "test_c08_point_defense_weapon_shoot_registration",
+        "test_all_c08_point_defense_weapon_shoot_input_evidence_is_exact",
+        "test_point_defense_weapon_shoot_state",
+        "test_reference_graph_and_actual_c08_point_defense_weapon_shoot"
+      ],
+      "runtime_proof": "/root/C08PointDefenseWeaponShootProof"
+    },
+    "source_point_defense_weapon_shoot_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_point_defense_weapon_shoot_state",
+      "godot_symbol": "source_point_defense_weapon_shoot_state_result.ops",
+      "java_source": "core/src/mindustry/type/weapons/PointDefenseWeapon.java",
+      "java_method": "PointDefenseWeapon.shoot(Unit,WeaponMount,float,float,float)",
+      "java_expr": "        beamEffect.at(shootX, shootY, rotation, color, new Vec2().set(target));",
+      "rule": "Damage or remove op then the four effect ops in order.",
+      "tests": [
+        "test_c08_point_defense_weapon_shoot_registration",
+        "test_all_c08_point_defense_weapon_shoot_input_evidence_is_exact",
+        "test_point_defense_weapon_shoot_state",
+        "test_reference_graph_and_actual_c08_point_defense_weapon_shoot"
+      ],
+      "runtime_proof": "/root/C08PointDefenseWeaponShootProof"
+    },
+    "source_point_defense_weapon_shoot_state_result.bullet_damage": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_point_defense_weapon_shoot_state",
+      "godot_symbol": "source_point_defense_weapon_shoot_state_result.bullet_damage",
+      "java_source": "core/src/mindustry/type/weapons/PointDefenseWeapon.java",
+      "java_method": "PointDefenseWeapon.shoot(Unit,WeaponMount,float,float,float)",
+      "java_expr": "        float bulletDamage = bullet.damage * unit.damageMultiplier() * state.rules.unitDamage(unit.team);",
+      "rule": "Computed bullet damage float32, null before it is computed.",
+      "tests": [
+        "test_c08_point_defense_weapon_shoot_registration",
+        "test_all_c08_point_defense_weapon_shoot_input_evidence_is_exact",
+        "test_point_defense_weapon_shoot_state",
+        "test_reference_graph_and_actual_c08_point_defense_weapon_shoot"
+      ],
+      "runtime_proof": "/root/C08PointDefenseWeaponShootProof"
+    },
+    "source_point_defense_weapon_shoot_state_result.target_damage_after": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_point_defense_weapon_shoot_state",
+      "godot_symbol": "source_point_defense_weapon_shoot_state_result.target_damage_after",
+      "java_source": "core/src/mindustry/type/weapons/PointDefenseWeapon.java",
+      "java_method": "PointDefenseWeapon.shoot(Unit,WeaponMount,float,float,float)",
+      "java_expr": "            target.damage(target.damage() - bulletDamage);",
+      "rule": "Damage value set on the strictly greater leg, else null.",
+      "tests": [
+        "test_c08_point_defense_weapon_shoot_registration",
+        "test_all_c08_point_defense_weapon_shoot_input_evidence_is_exact",
+        "test_point_defense_weapon_shoot_state",
+        "test_reference_graph_and_actual_c08_point_defense_weapon_shoot"
+      ],
+      "runtime_proof": "/root/C08PointDefenseWeaponShootProof"
+    },
+    "source_point_defense_weapon_shoot_state_result.target_removed": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_point_defense_weapon_shoot_state",
+      "godot_symbol": "source_point_defense_weapon_shoot_state_result.target_removed",
+      "java_source": "core/src/mindustry/type/weapons/PointDefenseWeapon.java",
+      "java_method": "PointDefenseWeapon.shoot(Unit,WeaponMount,float,float,float)",
+      "java_expr": "        if(target.damage() > bulletDamage){",
+      "rule": "True when the equal or less leg removed the target.",
+      "tests": [
+        "test_c08_point_defense_weapon_shoot_registration",
+        "test_all_c08_point_defense_weapon_shoot_input_evidence_is_exact",
+        "test_point_defense_weapon_shoot_state",
+        "test_reference_graph_and_actual_c08_point_defense_weapon_shoot"
+      ],
+      "runtime_proof": "/root/C08PointDefenseWeaponShootProof"
+    },
+    "source_point_defense_weapon_shoot_state_result.damage_reads": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_point_defense_weapon_shoot_state",
+      "godot_symbol": "source_point_defense_weapon_shoot_state_result.damage_reads",
+      "java_source": "core/src/mindustry/type/weapons/PointDefenseWeapon.java",
+      "java_method": "PointDefenseWeapon.shoot(Unit,WeaponMount,float,float,float)",
+      "java_expr": "        if(target.damage() > bulletDamage){",
+      "rule": "Target damage getter reads: two on the setter leg, one on remove.",
+      "tests": [
+        "test_c08_point_defense_weapon_shoot_registration",
+        "test_all_c08_point_defense_weapon_shoot_input_evidence_is_exact",
+        "test_point_defense_weapon_shoot_state",
+        "test_reference_graph_and_actual_c08_point_defense_weapon_shoot"
+      ],
+      "runtime_proof": "/root/C08PointDefenseWeaponShootProof"
+    },
+    "source_point_defense_weapon_shoot_state_result.mount_recoil": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_point_defense_weapon_shoot_state",
+      "godot_symbol": "source_point_defense_weapon_shoot_state_result.mount_recoil",
+      "java_source": "core/src/mindustry/type/weapons/PointDefenseWeapon.java",
+      "java_method": "PointDefenseWeapon.shoot(Unit,WeaponMount,float,float,float)",
+      "java_expr": "        if(!(mount.target instanceof Bullet target)) return;",
+      "rule": "Mount recoil after the shot, hard assigned 1 on completion.",
+      "tests": [
+        "test_c08_point_defense_weapon_shoot_registration",
+        "test_all_c08_point_defense_weapon_shoot_input_evidence_is_exact",
+        "test_point_defense_weapon_shoot_state",
+        "test_reference_graph_and_actual_c08_point_defense_weapon_shoot"
+      ],
+      "runtime_proof": "/root/C08PointDefenseWeaponShootProof"
+    },
+    "source_point_defense_weapon_shoot_state_result.mount_heat": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_point_defense_weapon_shoot_state",
+      "godot_symbol": "source_point_defense_weapon_shoot_state_result.mount_heat",
+      "java_source": "core/src/mindustry/type/weapons/PointDefenseWeapon.java",
+      "java_method": "PointDefenseWeapon.shoot(Unit,WeaponMount,float,float,float)",
+      "java_expr": "        if(!(mount.target instanceof Bullet target)) return;",
+      "rule": "Mount heat after the shot, hard assigned 1 on completion.",
+      "tests": [
+        "test_c08_point_defense_weapon_shoot_registration",
+        "test_all_c08_point_defense_weapon_shoot_input_evidence_is_exact",
+        "test_point_defense_weapon_shoot_state",
+        "test_reference_graph_and_actual_c08_point_defense_weapon_shoot"
+      ],
+      "runtime_proof": "/root/C08PointDefenseWeaponShootProof"
+    },
+    "source_point_defense_weapon_shoot_state_result.thrown_error": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_point_defense_weapon_shoot_state",
+      "godot_symbol": "source_point_defense_weapon_shoot_state_result.thrown_error",
+      "java_source": "core/src/mindustry/type/weapons/PointDefenseWeapon.java",
+      "java_method": "PointDefenseWeapon.shoot(Unit,WeaponMount,float,float,float)",
+      "java_expr": "        if(!(mount.target instanceof Bullet target)) return;",
+      "rule": "NullPointerException or effect throw token, else null.",
+      "tests": [
+        "test_c08_point_defense_weapon_shoot_registration",
+        "test_all_c08_point_defense_weapon_shoot_input_evidence_is_exact",
+        "test_point_defense_weapon_shoot_state",
+        "test_reference_graph_and_actual_c08_point_defense_weapon_shoot"
+      ],
+      "runtime_proof": "/root/C08PointDefenseWeaponShootProof"
+    },
+    "source_point_defense_weapon_shoot_state_result.thrown_stage": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_point_defense_weapon_shoot_state",
+      "godot_symbol": "source_point_defense_weapon_shoot_state_result.thrown_stage",
+      "java_source": "core/src/mindustry/type/weapons/PointDefenseWeapon.java",
+      "java_method": "PointDefenseWeapon.shoot(Unit,WeaponMount,float,float,float)",
+      "java_expr": "        if(!(mount.target instanceof Bullet target)) return;",
+      "rule": "mount_target, bullet_damage, unit_damage_multiplier or an effect stage.",
+      "tests": [
+        "test_c08_point_defense_weapon_shoot_registration",
+        "test_all_c08_point_defense_weapon_shoot_input_evidence_is_exact",
+        "test_point_defense_weapon_shoot_state",
+        "test_reference_graph_and_actual_c08_point_defense_weapon_shoot"
+      ],
+      "runtime_proof": "/root/C08PointDefenseWeaponShootProof"
     }
   },
   "version": 1

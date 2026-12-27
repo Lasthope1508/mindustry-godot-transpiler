@@ -11702,6 +11702,356 @@
       "rule": "Source-backed UnitType weapons.sumf(Weapon::dps) read from UnitType.java:1136.",
       "return_type": "Dictionary"
     },
+    "SourceWeaponsCoreState.source_build_weapon_update_state; SourceWeaponsCoreState.source_mine_weapon_update_state; SourceWeaponsCoreState.source_point_defense_weapon_shoot_state": {
+      "canonical_contract": "source_api_contracts.SourceWeaponsCoreState.source_build_weapon_update_state; SourceWeaponsCoreState.source_mine_weapon_update_state; SourceWeaponsCoreState.source_point_defense_weapon_shoot_state",
+      "status": "active",
+      "source_slice": "N2920",
+      "java_source": "core/src/mindustry/type/weapons/BuildWeapon.java; core/src/mindustry/type/weapons/MineWeapon.java; core/src/mindustry/type/weapons/PointDefenseWeapon.java",
+      "source_method": "BuildWeapon.update(Unit,WeaponMount); MineWeapon.update(Unit,WeaponMount); PointDefenseWeapon.shoot(Unit,WeaponMount,float,float,float)",
+      "params": [
+        {
+          "name": "unit_null",
+          "type": "bool",
+          "schema": "source_build_weapon_update_state_input.unit_null"
+        },
+        {
+          "name": "mount_null",
+          "type": "bool",
+          "schema": "source_build_weapon_update_state_input.mount_null"
+        },
+        {
+          "name": "mount_shoot",
+          "type": "bool",
+          "schema": "source_build_weapon_update_state_input.mount_shoot"
+        },
+        {
+          "name": "mount_rotate",
+          "type": "bool",
+          "schema": "source_build_weapon_update_state_input.mount_rotate"
+        },
+        {
+          "name": "actively_building",
+          "type": "bool",
+          "schema": "source_build_weapon_update_state_input.actively_building"
+        },
+        {
+          "name": "build_plan_first",
+          "type": "Variant",
+          "schema": "source_build_weapon_update_state_input.build_plan_first"
+        },
+        {
+          "name": "build_plan_second",
+          "type": "Variant",
+          "schema": "source_build_weapon_update_state_input.build_plan_second"
+        },
+        {
+          "name": "unit_x",
+          "type": "float",
+          "schema": "source_build_weapon_update_state_input.unit_x"
+        },
+        {
+          "name": "unit_y",
+          "type": "float",
+          "schema": "source_build_weapon_update_state_input.unit_y"
+        },
+        {
+          "name": "unit_rotation",
+          "type": "float",
+          "schema": "source_build_weapon_update_state_input.unit_rotation"
+        },
+        {
+          "name": "weapon_x",
+          "type": "float",
+          "schema": "source_build_weapon_update_state_input.weapon_x"
+        },
+        {
+          "name": "weapon_y",
+          "type": "float",
+          "schema": "source_build_weapon_update_state_input.weapon_y"
+        },
+        {
+          "name": "shoot_x",
+          "type": "float",
+          "schema": "source_build_weapon_update_state_input.shoot_x"
+        },
+        {
+          "name": "shoot_y",
+          "type": "float",
+          "schema": "source_build_weapon_update_state_input.shoot_y"
+        },
+        {
+          "name": "base_rotation",
+          "type": "float",
+          "schema": "source_build_weapon_update_state_input.base_rotation"
+        },
+        {
+          "name": "mount_aim_x",
+          "type": "float",
+          "schema": "source_build_weapon_update_state_input.mount_aim_x"
+        },
+        {
+          "name": "mount_aim_y",
+          "type": "float",
+          "schema": "source_build_weapon_update_state_input.mount_aim_y"
+        },
+        {
+          "name": "super_throws",
+          "type": "bool",
+          "schema": "source_build_weapon_update_state_input.super_throws"
+        },
+        {
+          "name": "unit_null",
+          "type": "bool",
+          "schema": "source_mine_weapon_update_state_input.unit_null"
+        },
+        {
+          "name": "mount_null",
+          "type": "bool",
+          "schema": "source_mine_weapon_update_state_input.mount_null"
+        },
+        {
+          "name": "mount_shoot",
+          "type": "bool",
+          "schema": "source_mine_weapon_update_state_input.mount_shoot"
+        },
+        {
+          "name": "mount_rotate",
+          "type": "bool",
+          "schema": "source_mine_weapon_update_state_input.mount_rotate"
+        },
+        {
+          "name": "mining",
+          "type": "bool",
+          "schema": "source_mine_weapon_update_state_input.mining"
+        },
+        {
+          "name": "mine_tile_first",
+          "type": "Variant",
+          "schema": "source_mine_weapon_update_state_input.mine_tile_first"
+        },
+        {
+          "name": "mine_tile_second",
+          "type": "Variant",
+          "schema": "source_mine_weapon_update_state_input.mine_tile_second"
+        },
+        {
+          "name": "unit_x",
+          "type": "float",
+          "schema": "source_mine_weapon_update_state_input.unit_x"
+        },
+        {
+          "name": "unit_y",
+          "type": "float",
+          "schema": "source_mine_weapon_update_state_input.unit_y"
+        },
+        {
+          "name": "unit_rotation",
+          "type": "float",
+          "schema": "source_mine_weapon_update_state_input.unit_rotation"
+        },
+        {
+          "name": "weapon_x",
+          "type": "float",
+          "schema": "source_mine_weapon_update_state_input.weapon_x"
+        },
+        {
+          "name": "weapon_y",
+          "type": "float",
+          "schema": "source_mine_weapon_update_state_input.weapon_y"
+        },
+        {
+          "name": "shoot_x",
+          "type": "float",
+          "schema": "source_mine_weapon_update_state_input.shoot_x"
+        },
+        {
+          "name": "shoot_y",
+          "type": "float",
+          "schema": "source_mine_weapon_update_state_input.shoot_y"
+        },
+        {
+          "name": "base_rotation",
+          "type": "float",
+          "schema": "source_mine_weapon_update_state_input.base_rotation"
+        },
+        {
+          "name": "mount_aim_x",
+          "type": "float",
+          "schema": "source_mine_weapon_update_state_input.mount_aim_x"
+        },
+        {
+          "name": "mount_aim_y",
+          "type": "float",
+          "schema": "source_mine_weapon_update_state_input.mount_aim_y"
+        },
+        {
+          "name": "super_throws",
+          "type": "bool",
+          "schema": "source_mine_weapon_update_state_input.super_throws"
+        },
+        {
+          "name": "mount_null",
+          "type": "bool",
+          "schema": "source_point_defense_weapon_shoot_state_input.mount_null"
+        },
+        {
+          "name": "mount_target",
+          "type": "Variant",
+          "schema": "source_point_defense_weapon_shoot_state_input.mount_target"
+        },
+        {
+          "name": "bullet_null",
+          "type": "bool",
+          "schema": "source_point_defense_weapon_shoot_state_input.bullet_null"
+        },
+        {
+          "name": "bullet_damage",
+          "type": "float",
+          "schema": "source_point_defense_weapon_shoot_state_input.bullet_damage"
+        },
+        {
+          "name": "unit_null",
+          "type": "bool",
+          "schema": "source_point_defense_weapon_shoot_state_input.unit_null"
+        },
+        {
+          "name": "unit_damage_multiplier",
+          "type": "float",
+          "schema": "source_point_defense_weapon_shoot_state_input.unit_damage_multiplier"
+        },
+        {
+          "name": "unit_team",
+          "type": "Variant",
+          "schema": "source_point_defense_weapon_shoot_state_input.unit_team"
+        },
+        {
+          "name": "unit_damage_result",
+          "type": "float",
+          "schema": "source_point_defense_weapon_shoot_state_input.unit_damage_result"
+        },
+        {
+          "name": "color",
+          "type": "Variant",
+          "schema": "source_point_defense_weapon_shoot_state_input.color"
+        },
+        {
+          "name": "shoot_x",
+          "type": "float",
+          "schema": "source_point_defense_weapon_shoot_state_input.shoot_x"
+        },
+        {
+          "name": "shoot_y",
+          "type": "float",
+          "schema": "source_point_defense_weapon_shoot_state_input.shoot_y"
+        },
+        {
+          "name": "rotation",
+          "type": "float",
+          "schema": "source_point_defense_weapon_shoot_state_input.rotation"
+        },
+        {
+          "name": "random_result",
+          "type": "float",
+          "schema": "source_point_defense_weapon_shoot_state_input.random_result"
+        },
+        {
+          "name": "beam_effect_null",
+          "type": "bool",
+          "schema": "source_point_defense_weapon_shoot_state_input.beam_effect_null"
+        },
+        {
+          "name": "shoot_effect_null",
+          "type": "bool",
+          "schema": "source_point_defense_weapon_shoot_state_input.shoot_effect_null"
+        },
+        {
+          "name": "hit_effect_null",
+          "type": "bool",
+          "schema": "source_point_defense_weapon_shoot_state_input.hit_effect_null"
+        },
+        {
+          "name": "shoot_sound_null",
+          "type": "bool",
+          "schema": "source_point_defense_weapon_shoot_state_input.shoot_sound_null"
+        },
+        {
+          "name": "beam_effect_throws",
+          "type": "bool",
+          "schema": "source_point_defense_weapon_shoot_state_input.beam_effect_throws"
+        },
+        {
+          "name": "shoot_effect_throws",
+          "type": "bool",
+          "schema": "source_point_defense_weapon_shoot_state_input.shoot_effect_throws"
+        },
+        {
+          "name": "hit_effect_throws",
+          "type": "bool",
+          "schema": "source_point_defense_weapon_shoot_state_input.hit_effect_throws"
+        },
+        {
+          "name": "shoot_sound_throws",
+          "type": "bool",
+          "schema": "source_point_defense_weapon_shoot_state_input.shoot_sound_throws"
+        },
+        {
+          "name": "mount_recoil",
+          "type": "float",
+          "schema": "source_point_defense_weapon_shoot_state_input.mount_recoil"
+        },
+        {
+          "name": "mount_heat",
+          "type": "float",
+          "schema": "source_point_defense_weapon_shoot_state_input.mount_heat"
+        }
+      ],
+      "return_keys": [
+        "ops",
+        "mount_shoot",
+        "mount_rotate",
+        "aim_x",
+        "aim_y",
+        "weapon_rotation",
+        "super_called",
+        "thrown_error",
+        "thrown_stage",
+        "ops",
+        "mount_shoot",
+        "mount_rotate",
+        "aim_x",
+        "aim_y",
+        "weapon_rotation",
+        "super_called",
+        "thrown_error",
+        "thrown_stage",
+        "ops",
+        "bullet_damage",
+        "target_damage_after",
+        "target_removed",
+        "damage_reads",
+        "mount_recoil",
+        "mount_heat",
+        "thrown_error",
+        "thrown_stage"
+      ],
+      "tests": [
+        "test_c08_build_weapon_update_registration",
+        "test_all_c08_build_weapon_update_input_evidence_is_exact",
+        "test_build_weapon_update_state",
+        "test_reference_graph_and_actual_c08_build_weapon_update",
+        "test_c08_mine_weapon_update_registration",
+        "test_all_c08_mine_weapon_update_input_evidence_is_exact",
+        "test_mine_weapon_update_state",
+        "test_reference_graph_and_actual_c08_mine_weapon_update",
+        "test_c08_point_defense_weapon_shoot_registration",
+        "test_all_c08_point_defense_weapon_shoot_input_evidence_is_exact",
+        "test_point_defense_weapon_shoot_state",
+        "test_reference_graph_and_actual_c08_point_defense_weapon_shoot"
+      ],
+      "runtime_proof": "/root/C08BuildWeaponUpdateProof; /root/C08MineWeaponUpdateProof; /root/C08PointDefenseWeaponShootProof",
+      "rule": "Source-backed N2920 merged bundle contract.",
+      "return_type": "Dictionary"
+    },
     "SourceWeaponsCoreState.source_point_defense_bullet_weapon_find_target_state; SourceWeaponsCoreState.source_point_defense_bullet_weapon_check_target_state; SourceWeaponsCoreState.source_point_defense_bullet_weapon_handle_bullet_state; SourceWeaponsCoreState.source_point_defense_weapon_add_stats_state; SourceWeaponsCoreState.source_point_defense_weapon_find_target_state; SourceWeaponsCoreState.source_point_defense_weapon_check_target_state": {
       "canonical_contract": "source_api_contracts.SourceWeaponsCoreState.source_point_defense_bullet_weapon_find_target_state; SourceWeaponsCoreState.source_point_defense_bullet_weapon_check_target_state; SourceWeaponsCoreState.source_point_defense_bullet_weapon_handle_bullet_state; SourceWeaponsCoreState.source_point_defense_weapon_add_stats_state; SourceWeaponsCoreState.source_point_defense_weapon_find_target_state; SourceWeaponsCoreState.source_point_defense_weapon_check_target_state",
       "status": "active",
