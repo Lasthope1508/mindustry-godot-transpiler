@@ -172061,6 +172061,82 @@
       ],
       "runtime_proof": "/root/C08UIShowExceptionTextProof",
       "rule": "Source-backed UI.showException(String, Throwable) state."
+    },
+    "SourceUIState.source_ui_show_text_align_state": {
+      "status": "active",
+      "source_slice": "N2932",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "source_method": "UI.showText(String, String, int)",
+      "params": [
+        {
+          "name": "title_text",
+          "type": "Variant",
+          "schema": "source_ui_show_text_align_state_input.title_text"
+        },
+        {
+          "name": "text",
+          "type": "Variant",
+          "schema": "source_ui_show_text_align_state_input.text"
+        },
+        {
+          "name": "align",
+          "type": "int",
+          "schema": "source_ui_show_text_align_state_input.align"
+        },
+        {
+          "name": "bundle_texts",
+          "type": "Dictionary",
+          "schema": "source_ui_show_text_align_state_input.bundle_texts"
+        },
+        {
+          "name": "event",
+          "type": "String",
+          "schema": "source_ui_show_text_align_state_input.event"
+        },
+        {
+          "name": "show_throws",
+          "type": "bool",
+          "schema": "source_ui_show_text_align_state_input.show_throws"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "dialog",
+        "title",
+        "title_display",
+        "text_display",
+        "ok_display",
+        "image_width",
+        "image_pad",
+        "image_colspan",
+        "image_height",
+        "image_color",
+        "label_width",
+        "wrap",
+        "label_align",
+        "line_align",
+        "ok_size",
+        "ok_pad",
+        "shown",
+        "hidden",
+        "hide_posted",
+        "enter_closes",
+        "hidden_listener_registered",
+        "fill_parent",
+        "cont_margin_set",
+        "bundle_lookups",
+        "thrown_error",
+        "thrown_stage"
+      ],
+      "tests": [
+        "test_c08_ui_show_text_align_registration",
+        "test_all_c08_ui_show_text_align_input_evidence_is_exact",
+        "test_ui_show_text_align_state",
+        "test_reference_graph_and_actual_c08_ui_show_text_align"
+      ],
+      "runtime_proof": "/root/C08UIShowTextAlignProof",
+      "rule": "Source-backed UI.showText(String, String, int) state."
     }
   },
   "policy": {

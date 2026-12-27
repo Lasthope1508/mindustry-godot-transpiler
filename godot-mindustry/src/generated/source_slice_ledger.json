@@ -170763,6 +170763,66 @@
         "Arc callee facts pinned: Strings.getFinalMessage returns the last non-null message along the cause chain and throws on a null throwable at getMessage; I18NBundle.get returns the key surrounded by triple question marks when missing, so explicit at-sign resolution has no raw fallback and a bare at-sign yields six question marks; Collapser cons runs in the constructor after the table is added, toggle flips collapsed, and the details checked supplier reads the negation of collapsed. Label display of the composed text still resolves a leading at-sign or dollar with raw fallback.",
         "FREE-check at HEAD 5ffab9bc: java_method exact/prefix/bare 0-hit, declaration and nine characteristic body literals 0-hit in exact_exprs, owned generic lines deferred to N2794/N2824 without re-claim, registry stem and GD symbol 0-hit, planned files absent, N2931 free in ledger/GOAL/registry/git log, ledger 2394 / registry 25178 before slice. Canonical-only (core/ source, no /type/), mirror contracts untouched at 135."
       ]
+    },
+    "N2932": {
+      "status": "done",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_class": "mindustry.core.UI",
+      "java_method": "UI.showText(String, String, int)",
+      "godot_owner": "SourceUIState.source_ui_show_text_align_state",
+      "exact_exprs": [
+        "    public void showText(String titleText, String text, int align){",
+        "            cont.image().width(400f).pad(2).colspan(2).height(4f).color(Pal.accent);",
+        "            cont.add(text).width(400f).wrap().get().setAlignment(align, align);"
+      ],
+      "source_symbols": [
+        "source_ui_show_text_align_state_input.title_text",
+        "source_ui_show_text_align_state_input.text",
+        "source_ui_show_text_align_state_input.align",
+        "source_ui_show_text_align_state_input.bundle_texts",
+        "source_ui_show_text_align_state_input.event",
+        "source_ui_show_text_align_state_input.show_throws",
+        "source_ui_show_text_align_state_result.ops",
+        "source_ui_show_text_align_state_result.dialog",
+        "source_ui_show_text_align_state_result.title",
+        "source_ui_show_text_align_state_result.title_display",
+        "source_ui_show_text_align_state_result.text_display",
+        "source_ui_show_text_align_state_result.ok_display",
+        "source_ui_show_text_align_state_result.image_width",
+        "source_ui_show_text_align_state_result.image_pad",
+        "source_ui_show_text_align_state_result.image_colspan",
+        "source_ui_show_text_align_state_result.image_height",
+        "source_ui_show_text_align_state_result.image_color",
+        "source_ui_show_text_align_state_result.label_width",
+        "source_ui_show_text_align_state_result.wrap",
+        "source_ui_show_text_align_state_result.label_align",
+        "source_ui_show_text_align_state_result.line_align",
+        "source_ui_show_text_align_state_result.ok_size",
+        "source_ui_show_text_align_state_result.ok_pad",
+        "source_ui_show_text_align_state_result.shown",
+        "source_ui_show_text_align_state_result.hidden",
+        "source_ui_show_text_align_state_result.hide_posted",
+        "source_ui_show_text_align_state_result.enter_closes",
+        "source_ui_show_text_align_state_result.hidden_listener_registered",
+        "source_ui_show_text_align_state_result.fill_parent",
+        "source_ui_show_text_align_state_result.cont_margin_set",
+        "source_ui_show_text_align_state_result.bundle_lookups",
+        "source_ui_show_text_align_state_result.thrown_error",
+        "source_ui_show_text_align_state_result.thrown_stage"
+      ],
+      "tests": [
+        "test_c08_ui_show_text_align_registration",
+        "test_all_c08_ui_show_text_align_input_evidence_is_exact",
+        "test_ui_show_text_align_state",
+        "test_reference_graph_and_actual_c08_ui_show_text_align"
+      ],
+      "runtime_proof": "/root/C08UIShowTextAlignProof",
+      "deferred_exprs": [
+        "UI.showText(String, String, int) Windows Godot proof -- debt in GOAL.md section 5: the N2932 proof runs headless on Linux here and waits for a Windows Godot run.",
+        "Presentation-descriptor frame (main-thread confirmed precedent): the Dialog initializer is an ordered ops descriptor and label bundle resolution is a callee result. The Dialog title open line is already owned by N2912, the content row line by N2931, the ok buttons line by N2930 and the closeOnBack and show lines by N2824, all deferred without re-claim; the draft expected the row and buttons lines to defer to SLOT-X3 and SLOT-X1, but both are parked unported, so the real owners are N2931 and N2930. This slice claims the declaration, the accent image line and the text alignment line. The function sits between show_exception_text (504) and has_announcement (616) by Java order over the functions actually present, leaving the parked delegate at 530 unported.",
+        "Arc callee facts pinned: the Dialog constructor throws IllegalArgumentException for a null title before the initializer runs; Label.setText resolves a leading at-sign or dollar through bundle.get(key, raw) with the raw text as fallback and treats null as empty, for the title label, the text label and the ok button label alike; Pal.accent is ffd37f; Dialog.closeOnBack() delegates to closeOnBack with an empty callback, posting hide on escape or back before the callback runs, asymmetric with the synchronous ok hide. The align int is forwarded verbatim to both axes with no validation, there is no content margin, no fill-parent, no enter keyDown and no hidden listener in this body.",
+        "FREE-check at HEAD 900f74e6: java_method exact/prefix/bare 0-hit, declaration and two characteristic body literals 0-hit in exact_exprs, generic and shared dialog lines deferred to N2912, N2931, N2930 and N2824 without re-claim, registry stem and GD symbol 0-hit, planned files absent, N2932 free in ledger/GOAL/registry/git log, ledger 2395 / registry 25220 before slice. Canonical-only (core/ source, no /type/), mirror contracts untouched at 135."
+      ]
     }
   },
   "version": 1
