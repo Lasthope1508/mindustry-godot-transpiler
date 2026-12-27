@@ -24,6 +24,32 @@ static func source_liquid_catalog_state(content_catalog: Object) -> Dictionary:
 		liquid_id_by_name[liquids[index].id] = index
 	return {"content_liquid_ids": content_liquid_ids, "liquid_id_by_name": liquid_id_by_name}
 
+# TeamEntry.displayExtra(Table) (N2924,
+# TeamEntry.java:21-24): presentation-descriptor;
+# the table chain is modeled as ops in exact
+# Java order. The text is the bundle key built by
+# string concatenation, so a null name becomes
+# the literal null text instead of throwing; the
+# leading at-sign is left for the label bundle
+# lookup in the callee, never resolved here. A
+# null table throws at the add call after the
+# text was already built. Before getContentType
+# (26) in Java order.
+static func source_team_entry_display_extra_state(table: Variant, name: Variant, chain_throws: bool) -> Dictionary:
+	var name_text: String = "null" if name == null else str(name)
+	var text: String = "@team." + name_text + ".log"
+	if table == null:
+		return {"text": text, "ops": [], "thrown_error": "NullPointerException", "thrown_stage": "table_add"}
+	var ops: Array = [["add", text]]
+	if chain_throws:
+		return {"text": text, "ops": ops, "thrown_error": "ChainThrow", "thrown_stage": "table_chain"}
+	ops.append(["pad", 6])
+	ops.append(["pad_top", 20])
+	ops.append(["width", 400.0])
+	ops.append(["wrap"])
+	ops.append(["fill_x"])
+	return {"text": text, "ops": ops, "thrown_error": null, "thrown_stage": null}
+
 # TeamEntry.getContentType() (N2493, TeamEntry.java:27-29):
 #     @Override
 #     public ContentType getContentType(){
@@ -872,6 +898,52 @@ static func source_rain_weather_load_state(splashes_length: int) -> Dictionary:
 		splashes.append("splash-" + str(i))
 		ops.append(["atlas_find", "splash-" + str(i)])
 	return {"ops": ops, "splashes": splashes}
+
+# RainWeather.drawOver(WeatherState) (N2924,
+# RainWeather.java:29-32): delegate descriptor;
+# the Weather rain callee is not ported, so the
+# forward is an op with arguments in exact Java
+# order -- xspeed before yspeed even though the
+# field declaration lists yspeed first. Field
+# reads before the state intensity read are
+# pinned: a null state throws at intensity with
+# stroke and color still unread. After load
+# (20) in Java order.
+static func source_rain_weather_draw_over_state(size_min: float, size_max: float, xspeed: float, yspeed: float, density: float, state_null: bool, intensity: float, stroke: float, color: Variant, draw_rain_throws: bool) -> Dictionary:
+	var fields_read: Array = ["size_min", "size_max", "xspeed", "yspeed", "density"]
+	if state_null:
+		return {"ops": [], "fields_read": fields_read, "draw_rain_called": false, "thrown_error": "NullPointerException", "thrown_stage": "state_intensity"}
+	fields_read.append("state_intensity")
+	fields_read.append("stroke")
+	fields_read.append("color")
+	var ops: Array = [["draw_rain", size_min, size_max, xspeed, yspeed, density, intensity, stroke, color]]
+	if draw_rain_throws:
+		return {"ops": ops, "fields_read": fields_read, "draw_rain_called": true, "thrown_error": "DrawRainThrow", "thrown_stage": "draw_rain"}
+	return {"ops": ops, "fields_read": fields_read, "draw_rain_called": true, "thrown_error": null, "thrown_stage": null}
+
+
+# RainWeather.drawUnder(WeatherState) (N2924,
+# RainWeather.java:34-37): delegate descriptor;
+# the Weather splashes callee is not ported, so
+# the forward is an op with arguments in exact
+# Java order. The splashes array is forwarded
+# by identity, null elements included. A null
+# state throws at intensity before opacity is
+# read. After drawOver (29) in Java order.
+static func source_rain_weather_draw_under_state(splashes: Array, size_max: float, density: float, state_null: bool, intensity: float, opacity: float, splash_time_scale: float, stroke: float, color: Variant, liquid: Variant, draw_splashes_throws: bool) -> Dictionary:
+	var fields_read: Array = ["splashes", "size_max", "density"]
+	if state_null:
+		return {"ops": [], "fields_read": fields_read, "draw_splashes_called": false, "thrown_error": "NullPointerException", "thrown_stage": "state_intensity"}
+	fields_read.append("state_intensity")
+	fields_read.append("state_opacity")
+	fields_read.append("splash_time_scale")
+	fields_read.append("stroke")
+	fields_read.append("color")
+	fields_read.append("liquid")
+	var ops: Array = [["draw_splashes", splashes, size_max, density, intensity, opacity, splash_time_scale, stroke, color, liquid]]
+	if draw_splashes_throws:
+		return {"ops": ops, "fields_read": fields_read, "draw_splashes_called": true, "thrown_error": "DrawSplashesThrow", "thrown_stage": "draw_splashes"}
+	return {"ops": ops, "fields_read": fields_read, "draw_splashes_called": true, "thrown_error": null, "thrown_stage": null}
 
 
 # SectorPreset.isHidden() (N2583, SectorPreset.java:123-125):
@@ -3335,6 +3407,23 @@ static func source_planet_draw_state(mesh: Variant, params: Variant, projection:
 	var ops: Array = [["mesh_render", params, projection, transform]]
 	if render_throws:
 		return {"ops": ops, "render_called": true, "thrown_error": "RenderThrow", "thrown_stage": "mesh_render"}
+	return {"ops": ops, "render_called": true, "thrown_error": null, "thrown_stage": null}
+
+# Planet.drawClouds(PlanetParams, Mat3D, Mat3D)
+# (N2924, Planet.java:555-559): presentation
+# descriptor; the cloud mesh render is an op
+# forwarded verbatim in argument order. TRAP
+# (guard): unlike the unguarded mesh draw at
+# Java 533, a null cloud mesh is an absolute
+# no-op here, even with null params, projection
+# and transform. After draw (533) and before
+# fill (586) in Java order.
+static func source_planet_draw_clouds_state(cloud_mesh: Variant, params: Variant, projection: Variant, transform: Variant, render_throws: bool) -> Dictionary:
+	if cloud_mesh == null:
+		return {"ops": [], "render_called": false, "thrown_error": null, "thrown_stage": null}
+	var ops: Array = [["cloud_mesh_render", params, projection, transform]]
+	if render_throws:
+		return {"ops": ops, "render_called": true, "thrown_error": "RenderThrow", "thrown_stage": "cloud_mesh_render"}
 	return {"ops": ops, "render_called": true, "thrown_error": null, "thrown_stage": null}
 
 # Planet.fill/renderSectors/setPlane (N2827, Planet.java:586-712):

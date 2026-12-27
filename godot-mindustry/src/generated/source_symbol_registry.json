@@ -391801,6 +391801,758 @@
         "test_reference_graph_and_actual_c08_mirror_filter_draw"
       ],
       "runtime_proof": "/root/C08MirrorFilterDrawProof"
+    },
+    "source_planet_draw_clouds_state_input.cloud_mesh": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_draw_clouds_state",
+      "godot_symbol": "source_planet_draw_clouds_state_input.cloud_mesh",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.drawClouds(PlanetParams,Mat3D,Mat3D)",
+      "java_expr": "        if(cloudMesh != null){",
+      "rule": "The cloud mesh field token, or null; null is an absolute no-op.",
+      "tests": [
+        "test_c08_planet_draw_clouds_registration",
+        "test_all_c08_planet_draw_clouds_input_evidence_is_exact",
+        "test_planet_draw_clouds_state",
+        "test_reference_graph_and_actual_c08_planet_draw_clouds"
+      ],
+      "runtime_proof": "/root/C08PlanetDrawCloudsProof"
+    },
+    "source_planet_draw_clouds_state_input.params": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_draw_clouds_state",
+      "godot_symbol": "source_planet_draw_clouds_state_input.params",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.drawClouds(PlanetParams,Mat3D,Mat3D)",
+      "java_expr": "            cloudMesh.render(params, projection, transform);",
+      "rule": "PlanetParams forwarded verbatim, null included.",
+      "tests": [
+        "test_c08_planet_draw_clouds_registration",
+        "test_all_c08_planet_draw_clouds_input_evidence_is_exact",
+        "test_planet_draw_clouds_state",
+        "test_reference_graph_and_actual_c08_planet_draw_clouds"
+      ],
+      "runtime_proof": "/root/C08PlanetDrawCloudsProof"
+    },
+    "source_planet_draw_clouds_state_input.projection": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_draw_clouds_state",
+      "godot_symbol": "source_planet_draw_clouds_state_input.projection",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.drawClouds(PlanetParams,Mat3D,Mat3D)",
+      "java_expr": "            cloudMesh.render(params, projection, transform);",
+      "rule": "Projection Mat3D forwarded verbatim, null included.",
+      "tests": [
+        "test_c08_planet_draw_clouds_registration",
+        "test_all_c08_planet_draw_clouds_input_evidence_is_exact",
+        "test_planet_draw_clouds_state",
+        "test_reference_graph_and_actual_c08_planet_draw_clouds"
+      ],
+      "runtime_proof": "/root/C08PlanetDrawCloudsProof"
+    },
+    "source_planet_draw_clouds_state_input.transform": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_draw_clouds_state",
+      "godot_symbol": "source_planet_draw_clouds_state_input.transform",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.drawClouds(PlanetParams,Mat3D,Mat3D)",
+      "java_expr": "            cloudMesh.render(params, projection, transform);",
+      "rule": "Transform Mat3D forwarded verbatim, null included.",
+      "tests": [
+        "test_c08_planet_draw_clouds_registration",
+        "test_all_c08_planet_draw_clouds_input_evidence_is_exact",
+        "test_planet_draw_clouds_state",
+        "test_reference_graph_and_actual_c08_planet_draw_clouds"
+      ],
+      "runtime_proof": "/root/C08PlanetDrawCloudsProof"
+    },
+    "source_planet_draw_clouds_state_input.render_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_draw_clouds_state",
+      "godot_symbol": "source_planet_draw_clouds_state_input.render_throws",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.drawClouds(PlanetParams,Mat3D,Mat3D)",
+      "java_expr": "            cloudMesh.render(params, projection, transform);",
+      "rule": "True when cloudMesh.render itself throws after the forward.",
+      "tests": [
+        "test_c08_planet_draw_clouds_registration",
+        "test_all_c08_planet_draw_clouds_input_evidence_is_exact",
+        "test_planet_draw_clouds_state",
+        "test_reference_graph_and_actual_c08_planet_draw_clouds"
+      ],
+      "runtime_proof": "/root/C08PlanetDrawCloudsProof"
+    },
+    "source_planet_draw_clouds_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_draw_clouds_state",
+      "godot_symbol": "source_planet_draw_clouds_state_result.ops",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.drawClouds(PlanetParams,Mat3D,Mat3D)",
+      "java_expr": "            cloudMesh.render(params, projection, transform);",
+      "rule": "The cloud_mesh_render op with forwarded args when the cloud mesh is present.",
+      "tests": [
+        "test_c08_planet_draw_clouds_registration",
+        "test_all_c08_planet_draw_clouds_input_evidence_is_exact",
+        "test_planet_draw_clouds_state",
+        "test_reference_graph_and_actual_c08_planet_draw_clouds"
+      ],
+      "runtime_proof": "/root/C08PlanetDrawCloudsProof"
+    },
+    "source_planet_draw_clouds_state_result.render_called": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_draw_clouds_state",
+      "godot_symbol": "source_planet_draw_clouds_state_result.render_called",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.drawClouds(PlanetParams,Mat3D,Mat3D)",
+      "java_expr": "        if(cloudMesh != null){",
+      "rule": "True only when the cloud mesh is non-null and render was reached.",
+      "tests": [
+        "test_c08_planet_draw_clouds_registration",
+        "test_all_c08_planet_draw_clouds_input_evidence_is_exact",
+        "test_planet_draw_clouds_state",
+        "test_reference_graph_and_actual_c08_planet_draw_clouds"
+      ],
+      "runtime_proof": "/root/C08PlanetDrawCloudsProof"
+    },
+    "source_planet_draw_clouds_state_result.thrown_error": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_draw_clouds_state",
+      "godot_symbol": "source_planet_draw_clouds_state_result.thrown_error",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.drawClouds(PlanetParams,Mat3D,Mat3D)",
+      "java_expr": "            cloudMesh.render(params, projection, transform);",
+      "rule": "RenderThrow token when the callee throws, else null; null cloud mesh never throws.",
+      "tests": [
+        "test_c08_planet_draw_clouds_registration",
+        "test_all_c08_planet_draw_clouds_input_evidence_is_exact",
+        "test_planet_draw_clouds_state",
+        "test_reference_graph_and_actual_c08_planet_draw_clouds"
+      ],
+      "runtime_proof": "/root/C08PlanetDrawCloudsProof"
+    },
+    "source_planet_draw_clouds_state_result.thrown_stage": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_draw_clouds_state",
+      "godot_symbol": "source_planet_draw_clouds_state_result.thrown_stage",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.drawClouds(PlanetParams,Mat3D,Mat3D)",
+      "java_expr": "            cloudMesh.render(params, projection, transform);",
+      "rule": "cloud_mesh_render when thrown, else null.",
+      "tests": [
+        "test_c08_planet_draw_clouds_registration",
+        "test_all_c08_planet_draw_clouds_input_evidence_is_exact",
+        "test_planet_draw_clouds_state",
+        "test_reference_graph_and_actual_c08_planet_draw_clouds"
+      ],
+      "runtime_proof": "/root/C08PlanetDrawCloudsProof"
+    },
+    "source_team_entry_display_extra_state_input.table": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_team_entry_display_extra_state",
+      "godot_symbol": "source_team_entry_display_extra_state_input.table",
+      "java_source": "core/src/mindustry/type/TeamEntry.java",
+      "java_method": "TeamEntry.displayExtra(Table)",
+      "java_expr": "        table.add(\"@team.\" + name + \".log\").pad(6).padTop(20).width(400f).wrap().fillX();",
+      "rule": "The table token, or null; null throws at the add call.",
+      "tests": [
+        "test_c08_team_entry_display_extra_registration",
+        "test_all_c08_team_entry_display_extra_input_evidence_is_exact",
+        "test_team_entry_display_extra_state",
+        "test_reference_graph_and_actual_c08_team_entry_display_extra"
+      ],
+      "runtime_proof": "/root/C08TeamEntryDisplayExtraProof"
+    },
+    "source_team_entry_display_extra_state_input.name": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_team_entry_display_extra_state",
+      "godot_symbol": "source_team_entry_display_extra_state_input.name",
+      "java_source": "core/src/mindustry/type/TeamEntry.java",
+      "java_method": "TeamEntry.displayExtra(Table)",
+      "java_expr": "        table.add(\"@team.\" + name + \".log\").pad(6).padTop(20).width(400f).wrap().fillX();",
+      "rule": "The UnlockableContent name, or null; null concatenates as the literal null text.",
+      "tests": [
+        "test_c08_team_entry_display_extra_registration",
+        "test_all_c08_team_entry_display_extra_input_evidence_is_exact",
+        "test_team_entry_display_extra_state",
+        "test_reference_graph_and_actual_c08_team_entry_display_extra"
+      ],
+      "runtime_proof": "/root/C08TeamEntryDisplayExtraProof"
+    },
+    "source_team_entry_display_extra_state_input.chain_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_team_entry_display_extra_state",
+      "godot_symbol": "source_team_entry_display_extra_state_input.chain_throws",
+      "java_source": "core/src/mindustry/type/TeamEntry.java",
+      "java_method": "TeamEntry.displayExtra(Table)",
+      "java_expr": "        table.add(\"@team.\" + name + \".log\").pad(6).padTop(20).width(400f).wrap().fillX();",
+      "rule": "True when a chain call after add throws.",
+      "tests": [
+        "test_c08_team_entry_display_extra_registration",
+        "test_all_c08_team_entry_display_extra_input_evidence_is_exact",
+        "test_team_entry_display_extra_state",
+        "test_reference_graph_and_actual_c08_team_entry_display_extra"
+      ],
+      "runtime_proof": "/root/C08TeamEntryDisplayExtraProof"
+    },
+    "source_team_entry_display_extra_state_result.text": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_team_entry_display_extra_state",
+      "godot_symbol": "source_team_entry_display_extra_state_result.text",
+      "java_source": "core/src/mindustry/type/TeamEntry.java",
+      "java_method": "TeamEntry.displayExtra(Table)",
+      "java_expr": "        table.add(\"@team.\" + name + \".log\").pad(6).padTop(20).width(400f).wrap().fillX();",
+      "rule": "The bundle key text built by concatenation, unresolved.",
+      "tests": [
+        "test_c08_team_entry_display_extra_registration",
+        "test_all_c08_team_entry_display_extra_input_evidence_is_exact",
+        "test_team_entry_display_extra_state",
+        "test_reference_graph_and_actual_c08_team_entry_display_extra"
+      ],
+      "runtime_proof": "/root/C08TeamEntryDisplayExtraProof"
+    },
+    "source_team_entry_display_extra_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_team_entry_display_extra_state",
+      "godot_symbol": "source_team_entry_display_extra_state_result.ops",
+      "java_source": "core/src/mindustry/type/TeamEntry.java",
+      "java_method": "TeamEntry.displayExtra(Table)",
+      "java_expr": "        table.add(\"@team.\" + name + \".log\").pad(6).padTop(20).width(400f).wrap().fillX();",
+      "rule": "Chain ops in exact order: add, pad, pad_top, width, wrap, fill_x.",
+      "tests": [
+        "test_c08_team_entry_display_extra_registration",
+        "test_all_c08_team_entry_display_extra_input_evidence_is_exact",
+        "test_team_entry_display_extra_state",
+        "test_reference_graph_and_actual_c08_team_entry_display_extra"
+      ],
+      "runtime_proof": "/root/C08TeamEntryDisplayExtraProof"
+    },
+    "source_team_entry_display_extra_state_result.thrown_error": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_team_entry_display_extra_state",
+      "godot_symbol": "source_team_entry_display_extra_state_result.thrown_error",
+      "java_source": "core/src/mindustry/type/TeamEntry.java",
+      "java_method": "TeamEntry.displayExtra(Table)",
+      "java_expr": "        table.add(\"@team.\" + name + \".log\").pad(6).padTop(20).width(400f).wrap().fillX();",
+      "rule": "NullPointerException or ChainThrow token, else null.",
+      "tests": [
+        "test_c08_team_entry_display_extra_registration",
+        "test_all_c08_team_entry_display_extra_input_evidence_is_exact",
+        "test_team_entry_display_extra_state",
+        "test_reference_graph_and_actual_c08_team_entry_display_extra"
+      ],
+      "runtime_proof": "/root/C08TeamEntryDisplayExtraProof"
+    },
+    "source_team_entry_display_extra_state_result.thrown_stage": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_team_entry_display_extra_state",
+      "godot_symbol": "source_team_entry_display_extra_state_result.thrown_stage",
+      "java_source": "core/src/mindustry/type/TeamEntry.java",
+      "java_method": "TeamEntry.displayExtra(Table)",
+      "java_expr": "        table.add(\"@team.\" + name + \".log\").pad(6).padTop(20).width(400f).wrap().fillX();",
+      "rule": "table_add or table_chain when thrown, else null.",
+      "tests": [
+        "test_c08_team_entry_display_extra_registration",
+        "test_all_c08_team_entry_display_extra_input_evidence_is_exact",
+        "test_team_entry_display_extra_state",
+        "test_reference_graph_and_actual_c08_team_entry_display_extra"
+      ],
+      "runtime_proof": "/root/C08TeamEntryDisplayExtraProof"
+    },
+    "source_rain_weather_draw_over_state_input.size_min": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_rain_weather_draw_over_state",
+      "godot_symbol": "source_rain_weather_draw_over_state_input.size_min",
+      "java_source": "core/src/mindustry/type/weather/RainWeather.java",
+      "java_method": "RainWeather.drawOver(WeatherState)",
+      "java_expr": "    public float yspeed = 5f, xspeed = 1.5f, padding = 16f, density = 1200f, stroke = 0.75f, sizeMin = 8f, sizeMax = 40f, splashTimeScale = 22f;",
+      "rule": "sizeMin field, default 8f, read first.",
+      "tests": [
+        "test_c08_rain_weather_draw_over_registration",
+        "test_all_c08_rain_weather_draw_over_input_evidence_is_exact",
+        "test_rain_weather_draw_over_state",
+        "test_reference_graph_and_actual_c08_rain_weather_draw_over"
+      ],
+      "runtime_proof": "/root/C08RainWeatherDrawOverProof"
+    },
+    "source_rain_weather_draw_over_state_input.size_max": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_rain_weather_draw_over_state",
+      "godot_symbol": "source_rain_weather_draw_over_state_input.size_max",
+      "java_source": "core/src/mindustry/type/weather/RainWeather.java",
+      "java_method": "RainWeather.drawOver(WeatherState)",
+      "java_expr": "    public float yspeed = 5f, xspeed = 1.5f, padding = 16f, density = 1200f, stroke = 0.75f, sizeMin = 8f, sizeMax = 40f, splashTimeScale = 22f;",
+      "rule": "sizeMax field, default 40f, read second.",
+      "tests": [
+        "test_c08_rain_weather_draw_over_registration",
+        "test_all_c08_rain_weather_draw_over_input_evidence_is_exact",
+        "test_rain_weather_draw_over_state",
+        "test_reference_graph_and_actual_c08_rain_weather_draw_over"
+      ],
+      "runtime_proof": "/root/C08RainWeatherDrawOverProof"
+    },
+    "source_rain_weather_draw_over_state_input.xspeed": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_rain_weather_draw_over_state",
+      "godot_symbol": "source_rain_weather_draw_over_state_input.xspeed",
+      "java_source": "core/src/mindustry/type/weather/RainWeather.java",
+      "java_method": "RainWeather.drawOver(WeatherState)",
+      "java_expr": "        drawRain(sizeMin, sizeMax, xspeed, yspeed, density, state.intensity, stroke, color);",
+      "rule": "xspeed field, default 1.5f, forwarded before yspeed.",
+      "tests": [
+        "test_c08_rain_weather_draw_over_registration",
+        "test_all_c08_rain_weather_draw_over_input_evidence_is_exact",
+        "test_rain_weather_draw_over_state",
+        "test_reference_graph_and_actual_c08_rain_weather_draw_over"
+      ],
+      "runtime_proof": "/root/C08RainWeatherDrawOverProof"
+    },
+    "source_rain_weather_draw_over_state_input.yspeed": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_rain_weather_draw_over_state",
+      "godot_symbol": "source_rain_weather_draw_over_state_input.yspeed",
+      "java_source": "core/src/mindustry/type/weather/RainWeather.java",
+      "java_method": "RainWeather.drawOver(WeatherState)",
+      "java_expr": "        drawRain(sizeMin, sizeMax, xspeed, yspeed, density, state.intensity, stroke, color);",
+      "rule": "yspeed field, default 5f, forwarded after xspeed.",
+      "tests": [
+        "test_c08_rain_weather_draw_over_registration",
+        "test_all_c08_rain_weather_draw_over_input_evidence_is_exact",
+        "test_rain_weather_draw_over_state",
+        "test_reference_graph_and_actual_c08_rain_weather_draw_over"
+      ],
+      "runtime_proof": "/root/C08RainWeatherDrawOverProof"
+    },
+    "source_rain_weather_draw_over_state_input.density": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_rain_weather_draw_over_state",
+      "godot_symbol": "source_rain_weather_draw_over_state_input.density",
+      "java_source": "core/src/mindustry/type/weather/RainWeather.java",
+      "java_method": "RainWeather.drawOver(WeatherState)",
+      "java_expr": "        drawRain(sizeMin, sizeMax, xspeed, yspeed, density, state.intensity, stroke, color);",
+      "rule": "density field, default 1200f, read before state.intensity.",
+      "tests": [
+        "test_c08_rain_weather_draw_over_registration",
+        "test_all_c08_rain_weather_draw_over_input_evidence_is_exact",
+        "test_rain_weather_draw_over_state",
+        "test_reference_graph_and_actual_c08_rain_weather_draw_over"
+      ],
+      "runtime_proof": "/root/C08RainWeatherDrawOverProof"
+    },
+    "source_rain_weather_draw_over_state_input.state_null": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_rain_weather_draw_over_state",
+      "godot_symbol": "source_rain_weather_draw_over_state_input.state_null",
+      "java_source": "core/src/mindustry/type/weather/RainWeather.java",
+      "java_method": "RainWeather.drawOver(WeatherState)",
+      "java_expr": "        drawRain(sizeMin, sizeMax, xspeed, yspeed, density, state.intensity, stroke, color);",
+      "rule": "True when the WeatherState argument is null; throws at intensity.",
+      "tests": [
+        "test_c08_rain_weather_draw_over_registration",
+        "test_all_c08_rain_weather_draw_over_input_evidence_is_exact",
+        "test_rain_weather_draw_over_state",
+        "test_reference_graph_and_actual_c08_rain_weather_draw_over"
+      ],
+      "runtime_proof": "/root/C08RainWeatherDrawOverProof"
+    },
+    "source_rain_weather_draw_over_state_input.intensity": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_rain_weather_draw_over_state",
+      "godot_symbol": "source_rain_weather_draw_over_state_input.intensity",
+      "java_source": "core/src/mindustry/type/weather/RainWeather.java",
+      "java_method": "RainWeather.drawOver(WeatherState)",
+      "java_expr": "        drawRain(sizeMin, sizeMax, xspeed, yspeed, density, state.intensity, stroke, color);",
+      "rule": "state.intensity forwarded verbatim, unclamped.",
+      "tests": [
+        "test_c08_rain_weather_draw_over_registration",
+        "test_all_c08_rain_weather_draw_over_input_evidence_is_exact",
+        "test_rain_weather_draw_over_state",
+        "test_reference_graph_and_actual_c08_rain_weather_draw_over"
+      ],
+      "runtime_proof": "/root/C08RainWeatherDrawOverProof"
+    },
+    "source_rain_weather_draw_over_state_input.stroke": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_rain_weather_draw_over_state",
+      "godot_symbol": "source_rain_weather_draw_over_state_input.stroke",
+      "java_source": "core/src/mindustry/type/weather/RainWeather.java",
+      "java_method": "RainWeather.drawOver(WeatherState)",
+      "java_expr": "        drawRain(sizeMin, sizeMax, xspeed, yspeed, density, state.intensity, stroke, color);",
+      "rule": "stroke field, default 0.75f, read after state.intensity.",
+      "tests": [
+        "test_c08_rain_weather_draw_over_registration",
+        "test_all_c08_rain_weather_draw_over_input_evidence_is_exact",
+        "test_rain_weather_draw_over_state",
+        "test_reference_graph_and_actual_c08_rain_weather_draw_over"
+      ],
+      "runtime_proof": "/root/C08RainWeatherDrawOverProof"
+    },
+    "source_rain_weather_draw_over_state_input.color": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_rain_weather_draw_over_state",
+      "godot_symbol": "source_rain_weather_draw_over_state_input.color",
+      "java_source": "core/src/mindustry/type/weather/RainWeather.java",
+      "java_method": "RainWeather.drawOver(WeatherState)",
+      "java_expr": "    public Color color = Color.valueOf(\"7a95eaff\");",
+      "rule": "color field token, default 7a95eaff, read last.",
+      "tests": [
+        "test_c08_rain_weather_draw_over_registration",
+        "test_all_c08_rain_weather_draw_over_input_evidence_is_exact",
+        "test_rain_weather_draw_over_state",
+        "test_reference_graph_and_actual_c08_rain_weather_draw_over"
+      ],
+      "runtime_proof": "/root/C08RainWeatherDrawOverProof"
+    },
+    "source_rain_weather_draw_over_state_input.draw_rain_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_rain_weather_draw_over_state",
+      "godot_symbol": "source_rain_weather_draw_over_state_input.draw_rain_throws",
+      "java_source": "core/src/mindustry/type/weather/RainWeather.java",
+      "java_method": "RainWeather.drawOver(WeatherState)",
+      "java_expr": "        drawRain(sizeMin, sizeMax, xspeed, yspeed, density, state.intensity, stroke, color);",
+      "rule": "True when the rain callee itself throws after the forward.",
+      "tests": [
+        "test_c08_rain_weather_draw_over_registration",
+        "test_all_c08_rain_weather_draw_over_input_evidence_is_exact",
+        "test_rain_weather_draw_over_state",
+        "test_reference_graph_and_actual_c08_rain_weather_draw_over"
+      ],
+      "runtime_proof": "/root/C08RainWeatherDrawOverProof"
+    },
+    "source_rain_weather_draw_over_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_rain_weather_draw_over_state",
+      "godot_symbol": "source_rain_weather_draw_over_state_result.ops",
+      "java_source": "core/src/mindustry/type/weather/RainWeather.java",
+      "java_method": "RainWeather.drawOver(WeatherState)",
+      "java_expr": "        drawRain(sizeMin, sizeMax, xspeed, yspeed, density, state.intensity, stroke, color);",
+      "rule": "The draw_rain op with forwarded args in exact order.",
+      "tests": [
+        "test_c08_rain_weather_draw_over_registration",
+        "test_all_c08_rain_weather_draw_over_input_evidence_is_exact",
+        "test_rain_weather_draw_over_state",
+        "test_reference_graph_and_actual_c08_rain_weather_draw_over"
+      ],
+      "runtime_proof": "/root/C08RainWeatherDrawOverProof"
+    },
+    "source_rain_weather_draw_over_state_result.fields_read": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_rain_weather_draw_over_state",
+      "godot_symbol": "source_rain_weather_draw_over_state_result.fields_read",
+      "java_source": "core/src/mindustry/type/weather/RainWeather.java",
+      "java_method": "RainWeather.drawOver(WeatherState)",
+      "java_expr": "        drawRain(sizeMin, sizeMax, xspeed, yspeed, density, state.intensity, stroke, color);",
+      "rule": "Field read order; stroke and color absent when the state is null.",
+      "tests": [
+        "test_c08_rain_weather_draw_over_registration",
+        "test_all_c08_rain_weather_draw_over_input_evidence_is_exact",
+        "test_rain_weather_draw_over_state",
+        "test_reference_graph_and_actual_c08_rain_weather_draw_over"
+      ],
+      "runtime_proof": "/root/C08RainWeatherDrawOverProof"
+    },
+    "source_rain_weather_draw_over_state_result.draw_rain_called": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_rain_weather_draw_over_state",
+      "godot_symbol": "source_rain_weather_draw_over_state_result.draw_rain_called",
+      "java_source": "core/src/mindustry/type/weather/RainWeather.java",
+      "java_method": "RainWeather.drawOver(WeatherState)",
+      "java_expr": "        drawRain(sizeMin, sizeMax, xspeed, yspeed, density, state.intensity, stroke, color);",
+      "rule": "True only when the forward was reached.",
+      "tests": [
+        "test_c08_rain_weather_draw_over_registration",
+        "test_all_c08_rain_weather_draw_over_input_evidence_is_exact",
+        "test_rain_weather_draw_over_state",
+        "test_reference_graph_and_actual_c08_rain_weather_draw_over"
+      ],
+      "runtime_proof": "/root/C08RainWeatherDrawOverProof"
+    },
+    "source_rain_weather_draw_over_state_result.thrown_error": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_rain_weather_draw_over_state",
+      "godot_symbol": "source_rain_weather_draw_over_state_result.thrown_error",
+      "java_source": "core/src/mindustry/type/weather/RainWeather.java",
+      "java_method": "RainWeather.drawOver(WeatherState)",
+      "java_expr": "        drawRain(sizeMin, sizeMax, xspeed, yspeed, density, state.intensity, stroke, color);",
+      "rule": "NullPointerException or DrawRainThrow token, else null.",
+      "tests": [
+        "test_c08_rain_weather_draw_over_registration",
+        "test_all_c08_rain_weather_draw_over_input_evidence_is_exact",
+        "test_rain_weather_draw_over_state",
+        "test_reference_graph_and_actual_c08_rain_weather_draw_over"
+      ],
+      "runtime_proof": "/root/C08RainWeatherDrawOverProof"
+    },
+    "source_rain_weather_draw_over_state_result.thrown_stage": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_rain_weather_draw_over_state",
+      "godot_symbol": "source_rain_weather_draw_over_state_result.thrown_stage",
+      "java_source": "core/src/mindustry/type/weather/RainWeather.java",
+      "java_method": "RainWeather.drawOver(WeatherState)",
+      "java_expr": "        drawRain(sizeMin, sizeMax, xspeed, yspeed, density, state.intensity, stroke, color);",
+      "rule": "state_intensity or draw_rain when thrown, else null.",
+      "tests": [
+        "test_c08_rain_weather_draw_over_registration",
+        "test_all_c08_rain_weather_draw_over_input_evidence_is_exact",
+        "test_rain_weather_draw_over_state",
+        "test_reference_graph_and_actual_c08_rain_weather_draw_over"
+      ],
+      "runtime_proof": "/root/C08RainWeatherDrawOverProof"
+    },
+    "source_rain_weather_draw_under_state_input.splashes": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_rain_weather_draw_under_state",
+      "godot_symbol": "source_rain_weather_draw_under_state_input.splashes",
+      "java_source": "core/src/mindustry/type/weather/RainWeather.java",
+      "java_method": "RainWeather.drawUnder(WeatherState)",
+      "java_expr": "    public TextureRegion[] splashes = new TextureRegion[12];",
+      "rule": "The 12-element splashes array forwarded by identity, null elements included.",
+      "tests": [
+        "test_c08_rain_weather_draw_under_registration",
+        "test_all_c08_rain_weather_draw_under_input_evidence_is_exact",
+        "test_rain_weather_draw_under_state",
+        "test_reference_graph_and_actual_c08_rain_weather_draw_under"
+      ],
+      "runtime_proof": "/root/C08RainWeatherDrawUnderProof"
+    },
+    "source_rain_weather_draw_under_state_input.size_max": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_rain_weather_draw_under_state",
+      "godot_symbol": "source_rain_weather_draw_under_state_input.size_max",
+      "java_source": "core/src/mindustry/type/weather/RainWeather.java",
+      "java_method": "RainWeather.drawUnder(WeatherState)",
+      "java_expr": "    public float yspeed = 5f, xspeed = 1.5f, padding = 16f, density = 1200f, stroke = 0.75f, sizeMin = 8f, sizeMax = 40f, splashTimeScale = 22f;",
+      "rule": "sizeMax field, default 40f, read second.",
+      "tests": [
+        "test_c08_rain_weather_draw_under_registration",
+        "test_all_c08_rain_weather_draw_under_input_evidence_is_exact",
+        "test_rain_weather_draw_under_state",
+        "test_reference_graph_and_actual_c08_rain_weather_draw_under"
+      ],
+      "runtime_proof": "/root/C08RainWeatherDrawUnderProof"
+    },
+    "source_rain_weather_draw_under_state_input.density": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_rain_weather_draw_under_state",
+      "godot_symbol": "source_rain_weather_draw_under_state_input.density",
+      "java_source": "core/src/mindustry/type/weather/RainWeather.java",
+      "java_method": "RainWeather.drawUnder(WeatherState)",
+      "java_expr": "        drawSplashes(splashes, sizeMax, density, state.intensity, state.opacity, splashTimeScale, stroke, color, liquid);",
+      "rule": "density field, default 1200f, read before state.intensity.",
+      "tests": [
+        "test_c08_rain_weather_draw_under_registration",
+        "test_all_c08_rain_weather_draw_under_input_evidence_is_exact",
+        "test_rain_weather_draw_under_state",
+        "test_reference_graph_and_actual_c08_rain_weather_draw_under"
+      ],
+      "runtime_proof": "/root/C08RainWeatherDrawUnderProof"
+    },
+    "source_rain_weather_draw_under_state_input.state_null": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_rain_weather_draw_under_state",
+      "godot_symbol": "source_rain_weather_draw_under_state_input.state_null",
+      "java_source": "core/src/mindustry/type/weather/RainWeather.java",
+      "java_method": "RainWeather.drawUnder(WeatherState)",
+      "java_expr": "        drawSplashes(splashes, sizeMax, density, state.intensity, state.opacity, splashTimeScale, stroke, color, liquid);",
+      "rule": "True when the WeatherState argument is null; throws at intensity.",
+      "tests": [
+        "test_c08_rain_weather_draw_under_registration",
+        "test_all_c08_rain_weather_draw_under_input_evidence_is_exact",
+        "test_rain_weather_draw_under_state",
+        "test_reference_graph_and_actual_c08_rain_weather_draw_under"
+      ],
+      "runtime_proof": "/root/C08RainWeatherDrawUnderProof"
+    },
+    "source_rain_weather_draw_under_state_input.intensity": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_rain_weather_draw_under_state",
+      "godot_symbol": "source_rain_weather_draw_under_state_input.intensity",
+      "java_source": "core/src/mindustry/type/weather/RainWeather.java",
+      "java_method": "RainWeather.drawUnder(WeatherState)",
+      "java_expr": "        drawSplashes(splashes, sizeMax, density, state.intensity, state.opacity, splashTimeScale, stroke, color, liquid);",
+      "rule": "state.intensity forwarded verbatim, read before opacity.",
+      "tests": [
+        "test_c08_rain_weather_draw_under_registration",
+        "test_all_c08_rain_weather_draw_under_input_evidence_is_exact",
+        "test_rain_weather_draw_under_state",
+        "test_reference_graph_and_actual_c08_rain_weather_draw_under"
+      ],
+      "runtime_proof": "/root/C08RainWeatherDrawUnderProof"
+    },
+    "source_rain_weather_draw_under_state_input.opacity": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_rain_weather_draw_under_state",
+      "godot_symbol": "source_rain_weather_draw_under_state_input.opacity",
+      "java_source": "core/src/mindustry/type/weather/RainWeather.java",
+      "java_method": "RainWeather.drawUnder(WeatherState)",
+      "java_expr": "        drawSplashes(splashes, sizeMax, density, state.intensity, state.opacity, splashTimeScale, stroke, color, liquid);",
+      "rule": "state.opacity forwarded verbatim, read after intensity.",
+      "tests": [
+        "test_c08_rain_weather_draw_under_registration",
+        "test_all_c08_rain_weather_draw_under_input_evidence_is_exact",
+        "test_rain_weather_draw_under_state",
+        "test_reference_graph_and_actual_c08_rain_weather_draw_under"
+      ],
+      "runtime_proof": "/root/C08RainWeatherDrawUnderProof"
+    },
+    "source_rain_weather_draw_under_state_input.splash_time_scale": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_rain_weather_draw_under_state",
+      "godot_symbol": "source_rain_weather_draw_under_state_input.splash_time_scale",
+      "java_source": "core/src/mindustry/type/weather/RainWeather.java",
+      "java_method": "RainWeather.drawUnder(WeatherState)",
+      "java_expr": "    public float yspeed = 5f, xspeed = 1.5f, padding = 16f, density = 1200f, stroke = 0.75f, sizeMin = 8f, sizeMax = 40f, splashTimeScale = 22f;",
+      "rule": "splashTimeScale field, default 22f.",
+      "tests": [
+        "test_c08_rain_weather_draw_under_registration",
+        "test_all_c08_rain_weather_draw_under_input_evidence_is_exact",
+        "test_rain_weather_draw_under_state",
+        "test_reference_graph_and_actual_c08_rain_weather_draw_under"
+      ],
+      "runtime_proof": "/root/C08RainWeatherDrawUnderProof"
+    },
+    "source_rain_weather_draw_under_state_input.stroke": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_rain_weather_draw_under_state",
+      "godot_symbol": "source_rain_weather_draw_under_state_input.stroke",
+      "java_source": "core/src/mindustry/type/weather/RainWeather.java",
+      "java_method": "RainWeather.drawUnder(WeatherState)",
+      "java_expr": "        drawSplashes(splashes, sizeMax, density, state.intensity, state.opacity, splashTimeScale, stroke, color, liquid);",
+      "rule": "stroke field, default 0.75f.",
+      "tests": [
+        "test_c08_rain_weather_draw_under_registration",
+        "test_all_c08_rain_weather_draw_under_input_evidence_is_exact",
+        "test_rain_weather_draw_under_state",
+        "test_reference_graph_and_actual_c08_rain_weather_draw_under"
+      ],
+      "runtime_proof": "/root/C08RainWeatherDrawUnderProof"
+    },
+    "source_rain_weather_draw_under_state_input.color": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_rain_weather_draw_under_state",
+      "godot_symbol": "source_rain_weather_draw_under_state_input.color",
+      "java_source": "core/src/mindustry/type/weather/RainWeather.java",
+      "java_method": "RainWeather.drawUnder(WeatherState)",
+      "java_expr": "    public Color color = Color.valueOf(\"7a95eaff\");",
+      "rule": "color field token, default 7a95eaff.",
+      "tests": [
+        "test_c08_rain_weather_draw_under_registration",
+        "test_all_c08_rain_weather_draw_under_input_evidence_is_exact",
+        "test_rain_weather_draw_under_state",
+        "test_reference_graph_and_actual_c08_rain_weather_draw_under"
+      ],
+      "runtime_proof": "/root/C08RainWeatherDrawUnderProof"
+    },
+    "source_rain_weather_draw_under_state_input.liquid": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_rain_weather_draw_under_state",
+      "godot_symbol": "source_rain_weather_draw_under_state_input.liquid",
+      "java_source": "core/src/mindustry/type/weather/RainWeather.java",
+      "java_method": "RainWeather.drawUnder(WeatherState)",
+      "java_expr": "    public Liquid liquid = Liquids.water;",
+      "rule": "liquid field token, default Liquids.water, read last.",
+      "tests": [
+        "test_c08_rain_weather_draw_under_registration",
+        "test_all_c08_rain_weather_draw_under_input_evidence_is_exact",
+        "test_rain_weather_draw_under_state",
+        "test_reference_graph_and_actual_c08_rain_weather_draw_under"
+      ],
+      "runtime_proof": "/root/C08RainWeatherDrawUnderProof"
+    },
+    "source_rain_weather_draw_under_state_input.draw_splashes_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_rain_weather_draw_under_state",
+      "godot_symbol": "source_rain_weather_draw_under_state_input.draw_splashes_throws",
+      "java_source": "core/src/mindustry/type/weather/RainWeather.java",
+      "java_method": "RainWeather.drawUnder(WeatherState)",
+      "java_expr": "        drawSplashes(splashes, sizeMax, density, state.intensity, state.opacity, splashTimeScale, stroke, color, liquid);",
+      "rule": "True when the splashes callee itself throws after the forward.",
+      "tests": [
+        "test_c08_rain_weather_draw_under_registration",
+        "test_all_c08_rain_weather_draw_under_input_evidence_is_exact",
+        "test_rain_weather_draw_under_state",
+        "test_reference_graph_and_actual_c08_rain_weather_draw_under"
+      ],
+      "runtime_proof": "/root/C08RainWeatherDrawUnderProof"
+    },
+    "source_rain_weather_draw_under_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_rain_weather_draw_under_state",
+      "godot_symbol": "source_rain_weather_draw_under_state_result.ops",
+      "java_source": "core/src/mindustry/type/weather/RainWeather.java",
+      "java_method": "RainWeather.drawUnder(WeatherState)",
+      "java_expr": "        drawSplashes(splashes, sizeMax, density, state.intensity, state.opacity, splashTimeScale, stroke, color, liquid);",
+      "rule": "The draw_splashes op with forwarded args in exact order.",
+      "tests": [
+        "test_c08_rain_weather_draw_under_registration",
+        "test_all_c08_rain_weather_draw_under_input_evidence_is_exact",
+        "test_rain_weather_draw_under_state",
+        "test_reference_graph_and_actual_c08_rain_weather_draw_under"
+      ],
+      "runtime_proof": "/root/C08RainWeatherDrawUnderProof"
+    },
+    "source_rain_weather_draw_under_state_result.fields_read": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_rain_weather_draw_under_state",
+      "godot_symbol": "source_rain_weather_draw_under_state_result.fields_read",
+      "java_source": "core/src/mindustry/type/weather/RainWeather.java",
+      "java_method": "RainWeather.drawUnder(WeatherState)",
+      "java_expr": "        drawSplashes(splashes, sizeMax, density, state.intensity, state.opacity, splashTimeScale, stroke, color, liquid);",
+      "rule": "Field read order; opacity and later fields absent when the state is null.",
+      "tests": [
+        "test_c08_rain_weather_draw_under_registration",
+        "test_all_c08_rain_weather_draw_under_input_evidence_is_exact",
+        "test_rain_weather_draw_under_state",
+        "test_reference_graph_and_actual_c08_rain_weather_draw_under"
+      ],
+      "runtime_proof": "/root/C08RainWeatherDrawUnderProof"
+    },
+    "source_rain_weather_draw_under_state_result.draw_splashes_called": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_rain_weather_draw_under_state",
+      "godot_symbol": "source_rain_weather_draw_under_state_result.draw_splashes_called",
+      "java_source": "core/src/mindustry/type/weather/RainWeather.java",
+      "java_method": "RainWeather.drawUnder(WeatherState)",
+      "java_expr": "        drawSplashes(splashes, sizeMax, density, state.intensity, state.opacity, splashTimeScale, stroke, color, liquid);",
+      "rule": "True only when the forward was reached.",
+      "tests": [
+        "test_c08_rain_weather_draw_under_registration",
+        "test_all_c08_rain_weather_draw_under_input_evidence_is_exact",
+        "test_rain_weather_draw_under_state",
+        "test_reference_graph_and_actual_c08_rain_weather_draw_under"
+      ],
+      "runtime_proof": "/root/C08RainWeatherDrawUnderProof"
+    },
+    "source_rain_weather_draw_under_state_result.thrown_error": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_rain_weather_draw_under_state",
+      "godot_symbol": "source_rain_weather_draw_under_state_result.thrown_error",
+      "java_source": "core/src/mindustry/type/weather/RainWeather.java",
+      "java_method": "RainWeather.drawUnder(WeatherState)",
+      "java_expr": "        drawSplashes(splashes, sizeMax, density, state.intensity, state.opacity, splashTimeScale, stroke, color, liquid);",
+      "rule": "NullPointerException or DrawSplashesThrow token, else null.",
+      "tests": [
+        "test_c08_rain_weather_draw_under_registration",
+        "test_all_c08_rain_weather_draw_under_input_evidence_is_exact",
+        "test_rain_weather_draw_under_state",
+        "test_reference_graph_and_actual_c08_rain_weather_draw_under"
+      ],
+      "runtime_proof": "/root/C08RainWeatherDrawUnderProof"
+    },
+    "source_rain_weather_draw_under_state_result.thrown_stage": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_rain_weather_draw_under_state",
+      "godot_symbol": "source_rain_weather_draw_under_state_result.thrown_stage",
+      "java_source": "core/src/mindustry/type/weather/RainWeather.java",
+      "java_method": "RainWeather.drawUnder(WeatherState)",
+      "java_expr": "        drawSplashes(splashes, sizeMax, density, state.intensity, state.opacity, splashTimeScale, stroke, color, liquid);",
+      "rule": "state_intensity or draw_splashes when thrown, else null.",
+      "tests": [
+        "test_c08_rain_weather_draw_under_registration",
+        "test_all_c08_rain_weather_draw_under_input_evidence_is_exact",
+        "test_rain_weather_draw_under_state",
+        "test_reference_graph_and_actual_c08_rain_weather_draw_under"
+      ],
+      "runtime_proof": "/root/C08RainWeatherDrawUnderProof"
     }
   },
   "version": 1

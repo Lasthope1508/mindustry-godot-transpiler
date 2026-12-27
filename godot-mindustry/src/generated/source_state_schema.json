@@ -423219,6 +423219,548 @@
       },
       "runtime_proof": "/root/C08MirrorFilterDrawProof",
       "rule": "Source-backed MirrorFilter.draw(Image) state."
+    },
+    "source_planet_draw_clouds_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_planet_draw_clouds_state",
+      "source_slice": "N2924",
+      "keys": {
+        "cloud_mesh": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        if(cloudMesh != null){",
+          "rule": "The cloud mesh field token, or null; null is an absolute no-op.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_draw_clouds_state"
+          ]
+        },
+        "params": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "            cloudMesh.render(params, projection, transform);",
+          "rule": "PlanetParams forwarded verbatim, null included.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_draw_clouds_state"
+          ]
+        },
+        "projection": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "            cloudMesh.render(params, projection, transform);",
+          "rule": "Projection Mat3D forwarded verbatim, null included.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_draw_clouds_state"
+          ]
+        },
+        "transform": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "            cloudMesh.render(params, projection, transform);",
+          "rule": "Transform Mat3D forwarded verbatim, null included.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_draw_clouds_state"
+          ]
+        },
+        "render_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "            cloudMesh.render(params, projection, transform);",
+          "rule": "True when cloudMesh.render itself throws after the forward.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_draw_clouds_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PlanetDrawCloudsProof",
+      "rule": "Source-backed Planet.drawClouds(PlanetParams,Mat3D,Mat3D) state."
+    },
+    "source_planet_draw_clouds_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_planet_draw_clouds_state",
+      "source_slice": "N2924",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "            cloudMesh.render(params, projection, transform);",
+          "rule": "The cloud_mesh_render op with forwarded args when the cloud mesh is present.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_draw_clouds_state"
+          ]
+        },
+        "render_called": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        if(cloudMesh != null){",
+          "rule": "True only when the cloud mesh is non-null and render was reached.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_draw_clouds_state"
+          ]
+        },
+        "thrown_error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "            cloudMesh.render(params, projection, transform);",
+          "rule": "RenderThrow token when the callee throws, else null; null cloud mesh never throws.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_draw_clouds_state"
+          ]
+        },
+        "thrown_stage": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "            cloudMesh.render(params, projection, transform);",
+          "rule": "cloud_mesh_render when thrown, else null.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_draw_clouds_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PlanetDrawCloudsProof",
+      "rule": "Source-backed Planet.drawClouds(PlanetParams,Mat3D,Mat3D) state."
+    },
+    "source_team_entry_display_extra_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_team_entry_display_extra_state",
+      "source_slice": "N2924",
+      "keys": {
+        "table": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/TeamEntry.java",
+          "java_expr": "        table.add(\"@team.\" + name + \".log\").pad(6).padTop(20).width(400f).wrap().fillX();",
+          "rule": "The table token, or null; null throws at the add call.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_team_entry_display_extra_state"
+          ]
+        },
+        "name": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/TeamEntry.java",
+          "java_expr": "        table.add(\"@team.\" + name + \".log\").pad(6).padTop(20).width(400f).wrap().fillX();",
+          "rule": "The UnlockableContent name, or null; null concatenates as the literal null text.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_team_entry_display_extra_state"
+          ]
+        },
+        "chain_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/TeamEntry.java",
+          "java_expr": "        table.add(\"@team.\" + name + \".log\").pad(6).padTop(20).width(400f).wrap().fillX();",
+          "rule": "True when a chain call after add throws.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_team_entry_display_extra_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TeamEntryDisplayExtraProof",
+      "rule": "Source-backed TeamEntry.displayExtra(Table) state."
+    },
+    "source_team_entry_display_extra_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_team_entry_display_extra_state",
+      "source_slice": "N2924",
+      "keys": {
+        "text": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/TeamEntry.java",
+          "java_expr": "        table.add(\"@team.\" + name + \".log\").pad(6).padTop(20).width(400f).wrap().fillX();",
+          "rule": "The bundle key text built by concatenation, unresolved.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_team_entry_display_extra_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/TeamEntry.java",
+          "java_expr": "        table.add(\"@team.\" + name + \".log\").pad(6).padTop(20).width(400f).wrap().fillX();",
+          "rule": "Chain ops in exact order: add, pad, pad_top, width, wrap, fill_x.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_team_entry_display_extra_state"
+          ]
+        },
+        "thrown_error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/TeamEntry.java",
+          "java_expr": "        table.add(\"@team.\" + name + \".log\").pad(6).padTop(20).width(400f).wrap().fillX();",
+          "rule": "NullPointerException or ChainThrow token, else null.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_team_entry_display_extra_state"
+          ]
+        },
+        "thrown_stage": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/TeamEntry.java",
+          "java_expr": "        table.add(\"@team.\" + name + \".log\").pad(6).padTop(20).width(400f).wrap().fillX();",
+          "rule": "table_add or table_chain when thrown, else null.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_team_entry_display_extra_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TeamEntryDisplayExtraProof",
+      "rule": "Source-backed TeamEntry.displayExtra(Table) state."
+    },
+    "source_rain_weather_draw_over_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_rain_weather_draw_over_state",
+      "source_slice": "N2924",
+      "keys": {
+        "size_min": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weather/RainWeather.java",
+          "java_expr": "    public float yspeed = 5f, xspeed = 1.5f, padding = 16f, density = 1200f, stroke = 0.75f, sizeMin = 8f, sizeMax = 40f, splashTimeScale = 22f;",
+          "rule": "sizeMin field, default 8f, read first.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_rain_weather_draw_over_state"
+          ]
+        },
+        "size_max": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weather/RainWeather.java",
+          "java_expr": "    public float yspeed = 5f, xspeed = 1.5f, padding = 16f, density = 1200f, stroke = 0.75f, sizeMin = 8f, sizeMax = 40f, splashTimeScale = 22f;",
+          "rule": "sizeMax field, default 40f, read second.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_rain_weather_draw_over_state"
+          ]
+        },
+        "xspeed": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weather/RainWeather.java",
+          "java_expr": "        drawRain(sizeMin, sizeMax, xspeed, yspeed, density, state.intensity, stroke, color);",
+          "rule": "xspeed field, default 1.5f, forwarded before yspeed.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_rain_weather_draw_over_state"
+          ]
+        },
+        "yspeed": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weather/RainWeather.java",
+          "java_expr": "        drawRain(sizeMin, sizeMax, xspeed, yspeed, density, state.intensity, stroke, color);",
+          "rule": "yspeed field, default 5f, forwarded after xspeed.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_rain_weather_draw_over_state"
+          ]
+        },
+        "density": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weather/RainWeather.java",
+          "java_expr": "        drawRain(sizeMin, sizeMax, xspeed, yspeed, density, state.intensity, stroke, color);",
+          "rule": "density field, default 1200f, read before state.intensity.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_rain_weather_draw_over_state"
+          ]
+        },
+        "state_null": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weather/RainWeather.java",
+          "java_expr": "        drawRain(sizeMin, sizeMax, xspeed, yspeed, density, state.intensity, stroke, color);",
+          "rule": "True when the WeatherState argument is null; throws at intensity.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_rain_weather_draw_over_state"
+          ]
+        },
+        "intensity": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weather/RainWeather.java",
+          "java_expr": "        drawRain(sizeMin, sizeMax, xspeed, yspeed, density, state.intensity, stroke, color);",
+          "rule": "state.intensity forwarded verbatim, unclamped.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_rain_weather_draw_over_state"
+          ]
+        },
+        "stroke": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weather/RainWeather.java",
+          "java_expr": "        drawRain(sizeMin, sizeMax, xspeed, yspeed, density, state.intensity, stroke, color);",
+          "rule": "stroke field, default 0.75f, read after state.intensity.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_rain_weather_draw_over_state"
+          ]
+        },
+        "color": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weather/RainWeather.java",
+          "java_expr": "    public Color color = Color.valueOf(\"7a95eaff\");",
+          "rule": "color field token, default 7a95eaff, read last.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_rain_weather_draw_over_state"
+          ]
+        },
+        "draw_rain_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weather/RainWeather.java",
+          "java_expr": "        drawRain(sizeMin, sizeMax, xspeed, yspeed, density, state.intensity, stroke, color);",
+          "rule": "True when the rain callee itself throws after the forward.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_rain_weather_draw_over_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08RainWeatherDrawOverProof",
+      "rule": "Source-backed RainWeather.drawOver(WeatherState) state."
+    },
+    "source_rain_weather_draw_over_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_rain_weather_draw_over_state",
+      "source_slice": "N2924",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weather/RainWeather.java",
+          "java_expr": "        drawRain(sizeMin, sizeMax, xspeed, yspeed, density, state.intensity, stroke, color);",
+          "rule": "The draw_rain op with forwarded args in exact order.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_rain_weather_draw_over_state"
+          ]
+        },
+        "fields_read": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weather/RainWeather.java",
+          "java_expr": "        drawRain(sizeMin, sizeMax, xspeed, yspeed, density, state.intensity, stroke, color);",
+          "rule": "Field read order; stroke and color absent when the state is null.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_rain_weather_draw_over_state"
+          ]
+        },
+        "draw_rain_called": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weather/RainWeather.java",
+          "java_expr": "        drawRain(sizeMin, sizeMax, xspeed, yspeed, density, state.intensity, stroke, color);",
+          "rule": "True only when the forward was reached.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_rain_weather_draw_over_state"
+          ]
+        },
+        "thrown_error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weather/RainWeather.java",
+          "java_expr": "        drawRain(sizeMin, sizeMax, xspeed, yspeed, density, state.intensity, stroke, color);",
+          "rule": "NullPointerException or DrawRainThrow token, else null.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_rain_weather_draw_over_state"
+          ]
+        },
+        "thrown_stage": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weather/RainWeather.java",
+          "java_expr": "        drawRain(sizeMin, sizeMax, xspeed, yspeed, density, state.intensity, stroke, color);",
+          "rule": "state_intensity or draw_rain when thrown, else null.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_rain_weather_draw_over_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08RainWeatherDrawOverProof",
+      "rule": "Source-backed RainWeather.drawOver(WeatherState) state."
+    },
+    "source_rain_weather_draw_under_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_rain_weather_draw_under_state",
+      "source_slice": "N2924",
+      "keys": {
+        "splashes": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weather/RainWeather.java",
+          "java_expr": "    public TextureRegion[] splashes = new TextureRegion[12];",
+          "rule": "The 12-element splashes array forwarded by identity, null elements included.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_rain_weather_draw_under_state"
+          ]
+        },
+        "size_max": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weather/RainWeather.java",
+          "java_expr": "    public float yspeed = 5f, xspeed = 1.5f, padding = 16f, density = 1200f, stroke = 0.75f, sizeMin = 8f, sizeMax = 40f, splashTimeScale = 22f;",
+          "rule": "sizeMax field, default 40f, read second.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_rain_weather_draw_under_state"
+          ]
+        },
+        "density": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weather/RainWeather.java",
+          "java_expr": "        drawSplashes(splashes, sizeMax, density, state.intensity, state.opacity, splashTimeScale, stroke, color, liquid);",
+          "rule": "density field, default 1200f, read before state.intensity.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_rain_weather_draw_under_state"
+          ]
+        },
+        "state_null": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weather/RainWeather.java",
+          "java_expr": "        drawSplashes(splashes, sizeMax, density, state.intensity, state.opacity, splashTimeScale, stroke, color, liquid);",
+          "rule": "True when the WeatherState argument is null; throws at intensity.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_rain_weather_draw_under_state"
+          ]
+        },
+        "intensity": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weather/RainWeather.java",
+          "java_expr": "        drawSplashes(splashes, sizeMax, density, state.intensity, state.opacity, splashTimeScale, stroke, color, liquid);",
+          "rule": "state.intensity forwarded verbatim, read before opacity.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_rain_weather_draw_under_state"
+          ]
+        },
+        "opacity": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weather/RainWeather.java",
+          "java_expr": "        drawSplashes(splashes, sizeMax, density, state.intensity, state.opacity, splashTimeScale, stroke, color, liquid);",
+          "rule": "state.opacity forwarded verbatim, read after intensity.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_rain_weather_draw_under_state"
+          ]
+        },
+        "splash_time_scale": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weather/RainWeather.java",
+          "java_expr": "    public float yspeed = 5f, xspeed = 1.5f, padding = 16f, density = 1200f, stroke = 0.75f, sizeMin = 8f, sizeMax = 40f, splashTimeScale = 22f;",
+          "rule": "splashTimeScale field, default 22f.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_rain_weather_draw_under_state"
+          ]
+        },
+        "stroke": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weather/RainWeather.java",
+          "java_expr": "        drawSplashes(splashes, sizeMax, density, state.intensity, state.opacity, splashTimeScale, stroke, color, liquid);",
+          "rule": "stroke field, default 0.75f.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_rain_weather_draw_under_state"
+          ]
+        },
+        "color": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weather/RainWeather.java",
+          "java_expr": "    public Color color = Color.valueOf(\"7a95eaff\");",
+          "rule": "color field token, default 7a95eaff.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_rain_weather_draw_under_state"
+          ]
+        },
+        "liquid": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weather/RainWeather.java",
+          "java_expr": "    public Liquid liquid = Liquids.water;",
+          "rule": "liquid field token, default Liquids.water, read last.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_rain_weather_draw_under_state"
+          ]
+        },
+        "draw_splashes_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weather/RainWeather.java",
+          "java_expr": "        drawSplashes(splashes, sizeMax, density, state.intensity, state.opacity, splashTimeScale, stroke, color, liquid);",
+          "rule": "True when the splashes callee itself throws after the forward.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_rain_weather_draw_under_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08RainWeatherDrawUnderProof",
+      "rule": "Source-backed RainWeather.drawUnder(WeatherState) state."
+    },
+    "source_rain_weather_draw_under_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_rain_weather_draw_under_state",
+      "source_slice": "N2924",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weather/RainWeather.java",
+          "java_expr": "        drawSplashes(splashes, sizeMax, density, state.intensity, state.opacity, splashTimeScale, stroke, color, liquid);",
+          "rule": "The draw_splashes op with forwarded args in exact order.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_rain_weather_draw_under_state"
+          ]
+        },
+        "fields_read": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weather/RainWeather.java",
+          "java_expr": "        drawSplashes(splashes, sizeMax, density, state.intensity, state.opacity, splashTimeScale, stroke, color, liquid);",
+          "rule": "Field read order; opacity and later fields absent when the state is null.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_rain_weather_draw_under_state"
+          ]
+        },
+        "draw_splashes_called": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weather/RainWeather.java",
+          "java_expr": "        drawSplashes(splashes, sizeMax, density, state.intensity, state.opacity, splashTimeScale, stroke, color, liquid);",
+          "rule": "True only when the forward was reached.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_rain_weather_draw_under_state"
+          ]
+        },
+        "thrown_error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weather/RainWeather.java",
+          "java_expr": "        drawSplashes(splashes, sizeMax, density, state.intensity, state.opacity, splashTimeScale, stroke, color, liquid);",
+          "rule": "NullPointerException or DrawSplashesThrow token, else null.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_rain_weather_draw_under_state"
+          ]
+        },
+        "thrown_stage": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weather/RainWeather.java",
+          "java_expr": "        drawSplashes(splashes, sizeMax, density, state.intensity, state.opacity, splashTimeScale, stroke, color, liquid);",
+          "rule": "state_intensity or draw_splashes when thrown, else null.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_rain_weather_draw_under_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08RainWeatherDrawUnderProof",
+      "rule": "Source-backed RainWeather.drawUnder(WeatherState) state."
     }
   },
   "version": 1

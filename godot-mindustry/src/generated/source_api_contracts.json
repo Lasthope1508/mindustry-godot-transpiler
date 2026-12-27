@@ -170912,6 +170912,440 @@
       ],
       "runtime_proof": "/root/C08MirrorFilterDrawProof",
       "rule": "Source-backed MirrorFilter.draw(Image) state."
+    },
+    "SourceContentRegistryRuntimeState.source_planet_draw_clouds_state": {
+      "status": "active",
+      "source_slice": "N2924",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "source_method": "Planet.drawClouds(PlanetParams,Mat3D,Mat3D)",
+      "params": [
+        {
+          "name": "cloud_mesh",
+          "type": "Variant",
+          "schema": "source_planet_draw_clouds_state_input.cloud_mesh"
+        },
+        {
+          "name": "params",
+          "type": "Variant",
+          "schema": "source_planet_draw_clouds_state_input.params"
+        },
+        {
+          "name": "projection",
+          "type": "Variant",
+          "schema": "source_planet_draw_clouds_state_input.projection"
+        },
+        {
+          "name": "transform",
+          "type": "Variant",
+          "schema": "source_planet_draw_clouds_state_input.transform"
+        },
+        {
+          "name": "render_throws",
+          "type": "bool",
+          "schema": "source_planet_draw_clouds_state_input.render_throws"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "render_called",
+        "thrown_error",
+        "thrown_stage"
+      ],
+      "tests": [
+        "test_c08_planet_draw_clouds_registration",
+        "test_all_c08_planet_draw_clouds_input_evidence_is_exact",
+        "test_planet_draw_clouds_state",
+        "test_reference_graph_and_actual_c08_planet_draw_clouds"
+      ],
+      "runtime_proof": "/root/C08PlanetDrawCloudsProof",
+      "rule": "Source-backed Planet.drawClouds(PlanetParams,Mat3D,Mat3D) state."
+    },
+    "SourceContentRegistryRuntimeState.source_team_entry_display_extra_state": {
+      "status": "active",
+      "source_slice": "N2924",
+      "java_source": "core/src/mindustry/type/TeamEntry.java",
+      "source_method": "TeamEntry.displayExtra(Table)",
+      "params": [
+        {
+          "name": "table",
+          "type": "Variant",
+          "schema": "source_team_entry_display_extra_state_input.table"
+        },
+        {
+          "name": "name",
+          "type": "Variant",
+          "schema": "source_team_entry_display_extra_state_input.name"
+        },
+        {
+          "name": "chain_throws",
+          "type": "bool",
+          "schema": "source_team_entry_display_extra_state_input.chain_throws"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "text",
+        "ops",
+        "thrown_error",
+        "thrown_stage"
+      ],
+      "tests": [
+        "test_c08_team_entry_display_extra_registration",
+        "test_all_c08_team_entry_display_extra_input_evidence_is_exact",
+        "test_team_entry_display_extra_state",
+        "test_reference_graph_and_actual_c08_team_entry_display_extra"
+      ],
+      "runtime_proof": "/root/C08TeamEntryDisplayExtraProof",
+      "rule": "Source-backed TeamEntry.displayExtra(Table) state."
+    },
+    "SourceContentRegistryRuntimeState.source_rain_weather_draw_over_state": {
+      "status": "active",
+      "source_slice": "N2924",
+      "java_source": "core/src/mindustry/type/weather/RainWeather.java",
+      "source_method": "RainWeather.drawOver(WeatherState)",
+      "params": [
+        {
+          "name": "size_min",
+          "type": "float",
+          "schema": "source_rain_weather_draw_over_state_input.size_min"
+        },
+        {
+          "name": "size_max",
+          "type": "float",
+          "schema": "source_rain_weather_draw_over_state_input.size_max"
+        },
+        {
+          "name": "xspeed",
+          "type": "float",
+          "schema": "source_rain_weather_draw_over_state_input.xspeed"
+        },
+        {
+          "name": "yspeed",
+          "type": "float",
+          "schema": "source_rain_weather_draw_over_state_input.yspeed"
+        },
+        {
+          "name": "density",
+          "type": "float",
+          "schema": "source_rain_weather_draw_over_state_input.density"
+        },
+        {
+          "name": "state_null",
+          "type": "bool",
+          "schema": "source_rain_weather_draw_over_state_input.state_null"
+        },
+        {
+          "name": "intensity",
+          "type": "float",
+          "schema": "source_rain_weather_draw_over_state_input.intensity"
+        },
+        {
+          "name": "stroke",
+          "type": "float",
+          "schema": "source_rain_weather_draw_over_state_input.stroke"
+        },
+        {
+          "name": "color",
+          "type": "Variant",
+          "schema": "source_rain_weather_draw_over_state_input.color"
+        },
+        {
+          "name": "draw_rain_throws",
+          "type": "bool",
+          "schema": "source_rain_weather_draw_over_state_input.draw_rain_throws"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "fields_read",
+        "draw_rain_called",
+        "thrown_error",
+        "thrown_stage"
+      ],
+      "tests": [
+        "test_c08_rain_weather_draw_over_registration",
+        "test_all_c08_rain_weather_draw_over_input_evidence_is_exact",
+        "test_rain_weather_draw_over_state",
+        "test_reference_graph_and_actual_c08_rain_weather_draw_over"
+      ],
+      "runtime_proof": "/root/C08RainWeatherDrawOverProof",
+      "rule": "Source-backed RainWeather.drawOver(WeatherState) state."
+    },
+    "SourceContentRegistryRuntimeState.source_rain_weather_draw_under_state": {
+      "status": "active",
+      "source_slice": "N2924",
+      "java_source": "core/src/mindustry/type/weather/RainWeather.java",
+      "source_method": "RainWeather.drawUnder(WeatherState)",
+      "params": [
+        {
+          "name": "splashes",
+          "type": "Array",
+          "schema": "source_rain_weather_draw_under_state_input.splashes"
+        },
+        {
+          "name": "size_max",
+          "type": "float",
+          "schema": "source_rain_weather_draw_under_state_input.size_max"
+        },
+        {
+          "name": "density",
+          "type": "float",
+          "schema": "source_rain_weather_draw_under_state_input.density"
+        },
+        {
+          "name": "state_null",
+          "type": "bool",
+          "schema": "source_rain_weather_draw_under_state_input.state_null"
+        },
+        {
+          "name": "intensity",
+          "type": "float",
+          "schema": "source_rain_weather_draw_under_state_input.intensity"
+        },
+        {
+          "name": "opacity",
+          "type": "float",
+          "schema": "source_rain_weather_draw_under_state_input.opacity"
+        },
+        {
+          "name": "splash_time_scale",
+          "type": "float",
+          "schema": "source_rain_weather_draw_under_state_input.splash_time_scale"
+        },
+        {
+          "name": "stroke",
+          "type": "float",
+          "schema": "source_rain_weather_draw_under_state_input.stroke"
+        },
+        {
+          "name": "color",
+          "type": "Variant",
+          "schema": "source_rain_weather_draw_under_state_input.color"
+        },
+        {
+          "name": "liquid",
+          "type": "Variant",
+          "schema": "source_rain_weather_draw_under_state_input.liquid"
+        },
+        {
+          "name": "draw_splashes_throws",
+          "type": "bool",
+          "schema": "source_rain_weather_draw_under_state_input.draw_splashes_throws"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "fields_read",
+        "draw_splashes_called",
+        "thrown_error",
+        "thrown_stage"
+      ],
+      "tests": [
+        "test_c08_rain_weather_draw_under_registration",
+        "test_all_c08_rain_weather_draw_under_input_evidence_is_exact",
+        "test_rain_weather_draw_under_state",
+        "test_reference_graph_and_actual_c08_rain_weather_draw_under"
+      ],
+      "runtime_proof": "/root/C08RainWeatherDrawUnderProof",
+      "rule": "Source-backed RainWeather.drawUnder(WeatherState) state."
+    },
+    "SourceContentRegistryRuntimeState.source_planet_draw_clouds_state; SourceContentRegistryRuntimeState.source_team_entry_display_extra_state; SourceContentRegistryRuntimeState.source_rain_weather_draw_over_state; SourceContentRegistryRuntimeState.source_rain_weather_draw_under_state": {
+      "status": "active",
+      "source_slice": "N2924",
+      "java_source": "core/src/mindustry/type/Planet.java; core/src/mindustry/type/TeamEntry.java; core/src/mindustry/type/weather/RainWeather.java",
+      "source_method": "Planet.drawClouds(PlanetParams,Mat3D,Mat3D); TeamEntry.displayExtra(Table); RainWeather.drawOver(WeatherState); RainWeather.drawUnder(WeatherState)",
+      "params": [
+        {
+          "name": "cloud_mesh",
+          "type": "Variant",
+          "schema": "source_planet_draw_clouds_state_input.cloud_mesh"
+        },
+        {
+          "name": "params",
+          "type": "Variant",
+          "schema": "source_planet_draw_clouds_state_input.params"
+        },
+        {
+          "name": "projection",
+          "type": "Variant",
+          "schema": "source_planet_draw_clouds_state_input.projection"
+        },
+        {
+          "name": "transform",
+          "type": "Variant",
+          "schema": "source_planet_draw_clouds_state_input.transform"
+        },
+        {
+          "name": "render_throws",
+          "type": "bool",
+          "schema": "source_planet_draw_clouds_state_input.render_throws"
+        },
+        {
+          "name": "table",
+          "type": "Variant",
+          "schema": "source_team_entry_display_extra_state_input.table"
+        },
+        {
+          "name": "name",
+          "type": "Variant",
+          "schema": "source_team_entry_display_extra_state_input.name"
+        },
+        {
+          "name": "chain_throws",
+          "type": "bool",
+          "schema": "source_team_entry_display_extra_state_input.chain_throws"
+        },
+        {
+          "name": "size_min",
+          "type": "float",
+          "schema": "source_rain_weather_draw_over_state_input.size_min"
+        },
+        {
+          "name": "size_max",
+          "type": "float",
+          "schema": "source_rain_weather_draw_over_state_input.size_max"
+        },
+        {
+          "name": "xspeed",
+          "type": "float",
+          "schema": "source_rain_weather_draw_over_state_input.xspeed"
+        },
+        {
+          "name": "yspeed",
+          "type": "float",
+          "schema": "source_rain_weather_draw_over_state_input.yspeed"
+        },
+        {
+          "name": "density",
+          "type": "float",
+          "schema": "source_rain_weather_draw_over_state_input.density"
+        },
+        {
+          "name": "state_null",
+          "type": "bool",
+          "schema": "source_rain_weather_draw_over_state_input.state_null"
+        },
+        {
+          "name": "intensity",
+          "type": "float",
+          "schema": "source_rain_weather_draw_over_state_input.intensity"
+        },
+        {
+          "name": "stroke",
+          "type": "float",
+          "schema": "source_rain_weather_draw_over_state_input.stroke"
+        },
+        {
+          "name": "color",
+          "type": "Variant",
+          "schema": "source_rain_weather_draw_over_state_input.color"
+        },
+        {
+          "name": "draw_rain_throws",
+          "type": "bool",
+          "schema": "source_rain_weather_draw_over_state_input.draw_rain_throws"
+        },
+        {
+          "name": "splashes",
+          "type": "Array",
+          "schema": "source_rain_weather_draw_under_state_input.splashes"
+        },
+        {
+          "name": "size_max",
+          "type": "float",
+          "schema": "source_rain_weather_draw_under_state_input.size_max"
+        },
+        {
+          "name": "density",
+          "type": "float",
+          "schema": "source_rain_weather_draw_under_state_input.density"
+        },
+        {
+          "name": "state_null",
+          "type": "bool",
+          "schema": "source_rain_weather_draw_under_state_input.state_null"
+        },
+        {
+          "name": "intensity",
+          "type": "float",
+          "schema": "source_rain_weather_draw_under_state_input.intensity"
+        },
+        {
+          "name": "opacity",
+          "type": "float",
+          "schema": "source_rain_weather_draw_under_state_input.opacity"
+        },
+        {
+          "name": "splash_time_scale",
+          "type": "float",
+          "schema": "source_rain_weather_draw_under_state_input.splash_time_scale"
+        },
+        {
+          "name": "stroke",
+          "type": "float",
+          "schema": "source_rain_weather_draw_under_state_input.stroke"
+        },
+        {
+          "name": "color",
+          "type": "Variant",
+          "schema": "source_rain_weather_draw_under_state_input.color"
+        },
+        {
+          "name": "liquid",
+          "type": "Variant",
+          "schema": "source_rain_weather_draw_under_state_input.liquid"
+        },
+        {
+          "name": "draw_splashes_throws",
+          "type": "bool",
+          "schema": "source_rain_weather_draw_under_state_input.draw_splashes_throws"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "render_called",
+        "thrown_error",
+        "thrown_stage",
+        "text",
+        "ops",
+        "thrown_error",
+        "thrown_stage",
+        "ops",
+        "fields_read",
+        "draw_rain_called",
+        "thrown_error",
+        "thrown_stage",
+        "ops",
+        "fields_read",
+        "draw_splashes_called",
+        "thrown_error",
+        "thrown_stage"
+      ],
+      "tests": [
+        "test_c08_planet_draw_clouds_registration",
+        "test_all_c08_planet_draw_clouds_input_evidence_is_exact",
+        "test_planet_draw_clouds_state",
+        "test_reference_graph_and_actual_c08_planet_draw_clouds",
+        "test_c08_team_entry_display_extra_registration",
+        "test_all_c08_team_entry_display_extra_input_evidence_is_exact",
+        "test_team_entry_display_extra_state",
+        "test_reference_graph_and_actual_c08_team_entry_display_extra",
+        "test_c08_rain_weather_draw_over_registration",
+        "test_all_c08_rain_weather_draw_over_input_evidence_is_exact",
+        "test_rain_weather_draw_over_state",
+        "test_reference_graph_and_actual_c08_rain_weather_draw_over",
+        "test_c08_rain_weather_draw_under_registration",
+        "test_all_c08_rain_weather_draw_under_input_evidence_is_exact",
+        "test_rain_weather_draw_under_state",
+        "test_reference_graph_and_actual_c08_rain_weather_draw_under"
+      ],
+      "runtime_proof": "/root/C08PlanetDrawCloudsProof; /root/C08TeamEntryDisplayExtraProof; /root/C08RainWeatherDrawOverProof; /root/C08RainWeatherDrawUnderProof",
+      "canonical_contract": "source_api_contracts.SourceContentRegistryRuntimeState.source_planet_draw_clouds_state; SourceContentRegistryRuntimeState.source_team_entry_display_extra_state; SourceContentRegistryRuntimeState.source_rain_weather_draw_over_state; SourceContentRegistryRuntimeState.source_rain_weather_draw_under_state",
+      "rule": "Source-backed N2924 merged bundle contract."
     }
   },
   "policy": {
