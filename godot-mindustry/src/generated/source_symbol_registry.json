@@ -394169,6 +394169,550 @@
         "test_reference_graph_and_actual_c08_ui_show_info_toast"
       ],
       "runtime_proof": "/root/C08UIShowInfoToastProof"
+    },
+    "source_ui_show_info_popup_state_input.info": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_info_popup_state",
+      "godot_symbol": "source_ui_show_info_popup_state_input.info",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showInfoPopup(String,String,float,int,int,int,int,int)",
+      "java_expr": "        if(info == null){ // null info allows deletion of old popups provided they have ids",
+      "rule": "Info String or null; null selects the delete leg, non-null shows with arc label bundle resolution and raw fallback.",
+      "tests": [
+        "test_c08_ui_show_info_popup_registration",
+        "test_all_c08_ui_show_info_popup_input_evidence_is_exact",
+        "test_ui_show_info_popup_state",
+        "test_reference_graph_and_actual_c08_ui_show_info_popup"
+      ],
+      "runtime_proof": "/root/C08UIShowInfoPopupProof"
+    },
+    "source_ui_show_info_popup_state_input.id": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_info_popup_state",
+      "godot_symbol": "source_ui_show_info_popup_state_input.id",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showInfoPopup(String,String,float,int,int,int,int,int)",
+      "java_expr": "            var table = popups.remove(id);",
+      "rule": "Popup id String or null; null throws in the delete leg through ObjectMap.remove, and registers nothing in the show leg.",
+      "tests": [
+        "test_c08_ui_show_info_popup_registration",
+        "test_all_c08_ui_show_info_popup_input_evidence_is_exact",
+        "test_ui_show_info_popup_state",
+        "test_reference_graph_and_actual_c08_ui_show_info_popup"
+      ],
+      "runtime_proof": "/root/C08UIShowInfoPopupProof"
+    },
+    "source_ui_show_info_popup_state_input.duration": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_info_popup_state",
+      "godot_symbol": "source_ui_show_info_popup_state_input.duration",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showInfoPopup(String,String,float,int,int,int,int,int)",
+      "java_expr": "        table.actions(Actions.delay(duration), Actions.remove(), Actions.run(() -> { if(id != null) popups.remove(id); }));",
+      "rule": "Delay duration verbatim, negative and NaN kept with no validation.",
+      "tests": [
+        "test_c08_ui_show_info_popup_registration",
+        "test_all_c08_ui_show_info_popup_input_evidence_is_exact",
+        "test_ui_show_info_popup_state",
+        "test_reference_graph_and_actual_c08_ui_show_info_popup"
+      ],
+      "runtime_proof": "/root/C08UIShowInfoPopupProof"
+    },
+    "source_ui_show_info_popup_state_input.align": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_info_popup_state",
+      "godot_symbol": "source_ui_show_info_popup_state_input.align",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showInfoPopup(String,String,float,int,int,int,int,int)",
+      "java_expr": "        table.align(align).table(Styles.black3, t -> t.margin(4).add(info).style(Styles.outlineLabel)).pad(top, left, bottom, right);",
+      "rule": "Raw arc Align int forwarded to table.align with no validation.",
+      "tests": [
+        "test_c08_ui_show_info_popup_registration",
+        "test_all_c08_ui_show_info_popup_input_evidence_is_exact",
+        "test_ui_show_info_popup_state",
+        "test_reference_graph_and_actual_c08_ui_show_info_popup"
+      ],
+      "runtime_proof": "/root/C08UIShowInfoPopupProof"
+    },
+    "source_ui_show_info_popup_state_input.top": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_info_popup_state",
+      "godot_symbol": "source_ui_show_info_popup_state_input.top",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showInfoPopup(String,String,float,int,int,int,int,int)",
+      "java_expr": "        table.align(align).table(Styles.black3, t -> t.margin(4).add(info).style(Styles.outlineLabel)).pad(top, left, bottom, right);",
+      "rule": "Top pad, first of the pad order top, left, bottom, right.",
+      "tests": [
+        "test_c08_ui_show_info_popup_registration",
+        "test_all_c08_ui_show_info_popup_input_evidence_is_exact",
+        "test_ui_show_info_popup_state",
+        "test_reference_graph_and_actual_c08_ui_show_info_popup"
+      ],
+      "runtime_proof": "/root/C08UIShowInfoPopupProof"
+    },
+    "source_ui_show_info_popup_state_input.left": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_info_popup_state",
+      "godot_symbol": "source_ui_show_info_popup_state_input.left",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showInfoPopup(String,String,float,int,int,int,int,int)",
+      "java_expr": "        table.align(align).table(Styles.black3, t -> t.margin(4).add(info).style(Styles.outlineLabel)).pad(top, left, bottom, right);",
+      "rule": "Left pad, second of the pad order.",
+      "tests": [
+        "test_c08_ui_show_info_popup_registration",
+        "test_all_c08_ui_show_info_popup_input_evidence_is_exact",
+        "test_ui_show_info_popup_state",
+        "test_reference_graph_and_actual_c08_ui_show_info_popup"
+      ],
+      "runtime_proof": "/root/C08UIShowInfoPopupProof"
+    },
+    "source_ui_show_info_popup_state_input.bottom": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_info_popup_state",
+      "godot_symbol": "source_ui_show_info_popup_state_input.bottom",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showInfoPopup(String,String,float,int,int,int,int,int)",
+      "java_expr": "        table.align(align).table(Styles.black3, t -> t.margin(4).add(info).style(Styles.outlineLabel)).pad(top, left, bottom, right);",
+      "rule": "Bottom pad, third of the pad order.",
+      "tests": [
+        "test_c08_ui_show_info_popup_registration",
+        "test_all_c08_ui_show_info_popup_input_evidence_is_exact",
+        "test_ui_show_info_popup_state",
+        "test_reference_graph_and_actual_c08_ui_show_info_popup"
+      ],
+      "runtime_proof": "/root/C08UIShowInfoPopupProof"
+    },
+    "source_ui_show_info_popup_state_input.right": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_info_popup_state",
+      "godot_symbol": "source_ui_show_info_popup_state_input.right",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showInfoPopup(String,String,float,int,int,int,int,int)",
+      "java_expr": "        table.align(align).table(Styles.black3, t -> t.margin(4).add(info).style(Styles.outlineLabel)).pad(top, left, bottom, right);",
+      "rule": "Right pad, last of the pad order.",
+      "tests": [
+        "test_c08_ui_show_info_popup_registration",
+        "test_all_c08_ui_show_info_popup_input_evidence_is_exact",
+        "test_ui_show_info_popup_state",
+        "test_reference_graph_and_actual_c08_ui_show_info_popup"
+      ],
+      "runtime_proof": "/root/C08UIShowInfoPopupProof"
+    },
+    "source_ui_show_info_popup_state_input.bundle_texts": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_info_popup_state",
+      "godot_symbol": "source_ui_show_info_popup_state_input.bundle_texts",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showInfoPopup(String,String,float,int,int,int,int,int)",
+      "java_expr": "        table.align(align).table(Styles.black3, t -> t.margin(4).add(info).style(Styles.outlineLabel)).pad(top, left, bottom, right);",
+      "rule": "Core.bundle callee results by key for the arc label resolution; a missing key falls back to the raw text.",
+      "tests": [
+        "test_c08_ui_show_info_popup_registration",
+        "test_all_c08_ui_show_info_popup_input_evidence_is_exact",
+        "test_ui_show_info_popup_state",
+        "test_reference_graph_and_actual_c08_ui_show_info_popup"
+      ],
+      "runtime_proof": "/root/C08UIShowInfoPopupProof"
+    },
+    "source_ui_show_info_popup_state_input.popups": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_info_popup_state",
+      "godot_symbol": "source_ui_show_info_popup_state_input.popups",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showInfoPopup(String,String,float,int,int,int,int,int)",
+      "java_expr": "            Table old = popups.put(id, table);",
+      "rule": "Popups ObjectMap descriptor by id before the call; copied, never mutated in place, other ids kept.",
+      "tests": [
+        "test_c08_ui_show_info_popup_registration",
+        "test_all_c08_ui_show_info_popup_input_evidence_is_exact",
+        "test_ui_show_info_popup_state",
+        "test_reference_graph_and_actual_c08_ui_show_info_popup"
+      ],
+      "runtime_proof": "/root/C08UIShowInfoPopupProof"
+    },
+    "source_ui_show_info_popup_state_input.scene_add_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_info_popup_state",
+      "godot_symbol": "source_ui_show_info_popup_state_input.scene_add_throws",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showInfoPopup(String,String,float,int,int,int,int,int)",
+      "java_expr": "        Core.scene.add(table);",
+      "rule": "Whether the scene add callee throws; the map already holds the new table and the old is already removed.",
+      "tests": [
+        "test_c08_ui_show_info_popup_registration",
+        "test_all_c08_ui_show_info_popup_input_evidence_is_exact",
+        "test_ui_show_info_popup_state",
+        "test_reference_graph_and_actual_c08_ui_show_info_popup"
+      ],
+      "runtime_proof": "/root/C08UIShowInfoPopupProof"
+    },
+    "source_ui_show_info_popup_state_input.menu_at_update": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_info_popup_state",
+      "godot_symbol": "source_ui_show_info_popup_state_input.menu_at_update",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showInfoPopup(String,String,float,int,int,int,int,int)",
+      "java_expr": "            if(state.isMenu()){",
+      "rule": "Menu state when the registered update lambda later runs; true removes the table and then the id mapping.",
+      "tests": [
+        "test_c08_ui_show_info_popup_registration",
+        "test_all_c08_ui_show_info_popup_input_evidence_is_exact",
+        "test_ui_show_info_popup_state",
+        "test_reference_graph_and_actual_c08_ui_show_info_popup"
+      ],
+      "runtime_proof": "/root/C08UIShowInfoPopupProof"
+    },
+    "source_ui_show_info_popup_state_input.actions_expired": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_info_popup_state",
+      "godot_symbol": "source_ui_show_info_popup_state_input.actions_expired",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showInfoPopup(String,String,float,int,int,int,int,int)",
+      "java_expr": "        table.actions(Actions.delay(duration), Actions.remove(), Actions.run(() -> { if(id != null) popups.remove(id); }));",
+      "rule": "Whether the queued actions later expire; the remove action drops the table and the run removes the id mapping.",
+      "tests": [
+        "test_c08_ui_show_info_popup_registration",
+        "test_all_c08_ui_show_info_popup_input_evidence_is_exact",
+        "test_ui_show_info_popup_state",
+        "test_reference_graph_and_actual_c08_ui_show_info_popup"
+      ],
+      "runtime_proof": "/root/C08UIShowInfoPopupProof"
+    },
+    "source_ui_show_info_popup_state_input.replaced_before_event": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_info_popup_state",
+      "godot_symbol": "source_ui_show_info_popup_state_input.replaced_before_event",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showInfoPopup(String,String,float,int,int,int,int,int)",
+      "java_expr": "            Table old = popups.put(id, table);",
+      "rule": "Whether a newer popup replaced this id mapping before the update or expiry event; the old lambda then evicts the newer mapping by id.",
+      "tests": [
+        "test_c08_ui_show_info_popup_registration",
+        "test_all_c08_ui_show_info_popup_input_evidence_is_exact",
+        "test_ui_show_info_popup_state",
+        "test_reference_graph_and_actual_c08_ui_show_info_popup"
+      ],
+      "runtime_proof": "/root/C08UIShowInfoPopupProof"
+    },
+    "source_ui_show_info_popup_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_info_popup_state",
+      "godot_symbol": "source_ui_show_info_popup_state_result.ops",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showInfoPopup(String,String,float,int,int,int,int,int)",
+      "java_expr": "        table.actions(Actions.delay(duration), Actions.remove(), Actions.run(() -> { if(id != null) popups.remove(id); }));",
+      "rule": "Ordered descriptor ops: delete leg popups remove then optional table remove; show leg table create, optional popups put and old remove, fill parent, touchable, update register, actions, align, inner table, scene add, then optional update and expiry removals.",
+      "tests": [
+        "test_c08_ui_show_info_popup_registration",
+        "test_all_c08_ui_show_info_popup_input_evidence_is_exact",
+        "test_ui_show_info_popup_state",
+        "test_reference_graph_and_actual_c08_ui_show_info_popup"
+      ],
+      "runtime_proof": "/root/C08UIShowInfoPopupProof"
+    },
+    "source_ui_show_info_popup_state_result.table": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_info_popup_state",
+      "godot_symbol": "source_ui_show_info_popup_state_result.table",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showInfoPopup(String,String,float,int,int,int,int,int)",
+      "java_expr": "        Table table = new Table();",
+      "rule": "New table descriptor in the show leg, null in the delete leg: fill parent true, touchable disabled, black3 background, inner margin 4, raw and display info, outline label style, align, pad, parent scene or null.",
+      "tests": [
+        "test_c08_ui_show_info_popup_registration",
+        "test_all_c08_ui_show_info_popup_input_evidence_is_exact",
+        "test_ui_show_info_popup_state",
+        "test_reference_graph_and_actual_c08_ui_show_info_popup"
+      ],
+      "runtime_proof": "/root/C08UIShowInfoPopupProof"
+    },
+    "source_ui_show_info_popup_state_result.info_display": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_info_popup_state",
+      "godot_symbol": "source_ui_show_info_popup_state_result.info_display",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showInfoPopup(String,String,float,int,int,int,int,int)",
+      "java_expr": "        table.align(align).table(Styles.black3, t -> t.margin(4).add(info).style(Styles.outlineLabel)).pad(top, left, bottom, right);",
+      "rule": "Label text after arc resolution in the show leg, empty in the delete leg.",
+      "tests": [
+        "test_c08_ui_show_info_popup_registration",
+        "test_all_c08_ui_show_info_popup_input_evidence_is_exact",
+        "test_ui_show_info_popup_state",
+        "test_reference_graph_and_actual_c08_ui_show_info_popup"
+      ],
+      "runtime_proof": "/root/C08UIShowInfoPopupProof"
+    },
+    "source_ui_show_info_popup_state_result.duration": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_info_popup_state",
+      "godot_symbol": "source_ui_show_info_popup_state_result.duration",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showInfoPopup(String,String,float,int,int,int,int,int)",
+      "java_expr": "        table.actions(Actions.delay(duration), Actions.remove(), Actions.run(() -> { if(id != null) popups.remove(id); }));",
+      "rule": "Delay duration verbatim, negative and NaN kept.",
+      "tests": [
+        "test_c08_ui_show_info_popup_registration",
+        "test_all_c08_ui_show_info_popup_input_evidence_is_exact",
+        "test_ui_show_info_popup_state",
+        "test_reference_graph_and_actual_c08_ui_show_info_popup"
+      ],
+      "runtime_proof": "/root/C08UIShowInfoPopupProof"
+    },
+    "source_ui_show_info_popup_state_result.align": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_info_popup_state",
+      "godot_symbol": "source_ui_show_info_popup_state_result.align",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showInfoPopup(String,String,float,int,int,int,int,int)",
+      "java_expr": "        table.align(align).table(Styles.black3, t -> t.margin(4).add(info).style(Styles.outlineLabel)).pad(top, left, bottom, right);",
+      "rule": "Align int verbatim, unvalidated.",
+      "tests": [
+        "test_c08_ui_show_info_popup_registration",
+        "test_all_c08_ui_show_info_popup_input_evidence_is_exact",
+        "test_ui_show_info_popup_state",
+        "test_reference_graph_and_actual_c08_ui_show_info_popup"
+      ],
+      "runtime_proof": "/root/C08UIShowInfoPopupProof"
+    },
+    "source_ui_show_info_popup_state_result.pad": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_info_popup_state",
+      "godot_symbol": "source_ui_show_info_popup_state_result.pad",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showInfoPopup(String,String,float,int,int,int,int,int)",
+      "java_expr": "        table.align(align).table(Styles.black3, t -> t.margin(4).add(info).style(Styles.outlineLabel)).pad(top, left, bottom, right);",
+      "rule": "Pad values in top, left, bottom, right parameter order.",
+      "tests": [
+        "test_c08_ui_show_info_popup_registration",
+        "test_all_c08_ui_show_info_popup_input_evidence_is_exact",
+        "test_ui_show_info_popup_state",
+        "test_reference_graph_and_actual_c08_ui_show_info_popup"
+      ],
+      "runtime_proof": "/root/C08UIShowInfoPopupProof"
+    },
+    "source_ui_show_info_popup_state_result.popups": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_info_popup_state",
+      "godot_symbol": "source_ui_show_info_popup_state_result.popups",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showInfoPopup(String,String,float,int,int,int,int,int)",
+      "java_expr": "            Table old = popups.put(id, table);",
+      "rule": "Popups map after the call and any modeled event: put before old remove, delete and event removals by id, other ids kept.",
+      "tests": [
+        "test_c08_ui_show_info_popup_registration",
+        "test_all_c08_ui_show_info_popup_input_evidence_is_exact",
+        "test_ui_show_info_popup_state",
+        "test_reference_graph_and_actual_c08_ui_show_info_popup"
+      ],
+      "runtime_proof": "/root/C08UIShowInfoPopupProof"
+    },
+    "source_ui_show_info_popup_state_result.popup_registered": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_info_popup_state",
+      "godot_symbol": "source_ui_show_info_popup_state_result.popup_registered",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showInfoPopup(String,String,float,int,int,int,int,int)",
+      "java_expr": "        if(id != null){",
+      "rule": "True only when the show leg puts the new table under a non-null id.",
+      "tests": [
+        "test_c08_ui_show_info_popup_registration",
+        "test_all_c08_ui_show_info_popup_input_evidence_is_exact",
+        "test_ui_show_info_popup_state",
+        "test_reference_graph_and_actual_c08_ui_show_info_popup"
+      ],
+      "runtime_proof": "/root/C08UIShowInfoPopupProof"
+    },
+    "source_ui_show_info_popup_state_result.old_table_removed": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_info_popup_state",
+      "godot_symbol": "source_ui_show_info_popup_state_result.old_table_removed",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showInfoPopup(String,String,float,int,int,int,int,int)",
+      "java_expr": "            if(old != null) old.remove();",
+      "rule": "True when a replaced old table existed under the id and was removed after the put.",
+      "tests": [
+        "test_c08_ui_show_info_popup_registration",
+        "test_all_c08_ui_show_info_popup_input_evidence_is_exact",
+        "test_ui_show_info_popup_state",
+        "test_reference_graph_and_actual_c08_ui_show_info_popup"
+      ],
+      "runtime_proof": "/root/C08UIShowInfoPopupProof"
+    },
+    "source_ui_show_info_popup_state_result.deleted_table": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_info_popup_state",
+      "godot_symbol": "source_ui_show_info_popup_state_result.deleted_table",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showInfoPopup(String,String,float,int,int,int,int,int)",
+      "java_expr": "            var table = popups.remove(id);",
+      "rule": "Table returned by the delete leg map removal, or null when missing, in the show leg, or when a null id throws.",
+      "tests": [
+        "test_c08_ui_show_info_popup_registration",
+        "test_all_c08_ui_show_info_popup_input_evidence_is_exact",
+        "test_ui_show_info_popup_state",
+        "test_reference_graph_and_actual_c08_ui_show_info_popup"
+      ],
+      "runtime_proof": "/root/C08UIShowInfoPopupProof"
+    },
+    "source_ui_show_info_popup_state_result.deleted_table_removed": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_info_popup_state",
+      "godot_symbol": "source_ui_show_info_popup_state_result.deleted_table_removed",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showInfoPopup(String,String,float,int,int,int,int,int)",
+      "java_expr": "            if(table != null) table.remove();",
+      "rule": "True only when the delete leg found a table and removed it from the scene.",
+      "tests": [
+        "test_c08_ui_show_info_popup_registration",
+        "test_all_c08_ui_show_info_popup_input_evidence_is_exact",
+        "test_ui_show_info_popup_state",
+        "test_reference_graph_and_actual_c08_ui_show_info_popup"
+      ],
+      "runtime_proof": "/root/C08UIShowInfoPopupProof"
+    },
+    "source_ui_show_info_popup_state_result.update_registered": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_info_popup_state",
+      "godot_symbol": "source_ui_show_info_popup_state_result.update_registered",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showInfoPopup(String,String,float,int,int,int,int,int)",
+      "java_expr": "        table.update(() -> {",
+      "rule": "True in the show leg once the update lambda is registered, false in the delete leg.",
+      "tests": [
+        "test_c08_ui_show_info_popup_registration",
+        "test_all_c08_ui_show_info_popup_input_evidence_is_exact",
+        "test_ui_show_info_popup_state",
+        "test_reference_graph_and_actual_c08_ui_show_info_popup"
+      ],
+      "runtime_proof": "/root/C08UIShowInfoPopupProof"
+    },
+    "source_ui_show_info_popup_state_result.table_removed_by_update": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_info_popup_state",
+      "godot_symbol": "source_ui_show_info_popup_state_result.table_removed_by_update",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showInfoPopup(String,String,float,int,int,int,int,int)",
+      "java_expr": "                table.remove();",
+      "rule": "True when the update lambda later runs in the menu and removes the table.",
+      "tests": [
+        "test_c08_ui_show_info_popup_registration",
+        "test_all_c08_ui_show_info_popup_input_evidence_is_exact",
+        "test_ui_show_info_popup_state",
+        "test_reference_graph_and_actual_c08_ui_show_info_popup"
+      ],
+      "runtime_proof": "/root/C08UIShowInfoPopupProof"
+    },
+    "source_ui_show_info_popup_state_result.mapping_evicted_by_update": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_info_popup_state",
+      "godot_symbol": "source_ui_show_info_popup_state_result.mapping_evicted_by_update",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showInfoPopup(String,String,float,int,int,int,int,int)",
+      "java_expr": "                if(id != null) popups.remove(id);",
+      "rule": "True when the menu update removes an id mapping, its own or a newer replacement.",
+      "tests": [
+        "test_c08_ui_show_info_popup_registration",
+        "test_all_c08_ui_show_info_popup_input_evidence_is_exact",
+        "test_ui_show_info_popup_state",
+        "test_reference_graph_and_actual_c08_ui_show_info_popup"
+      ],
+      "runtime_proof": "/root/C08UIShowInfoPopupProof"
+    },
+    "source_ui_show_info_popup_state_result.table_removed_by_actions": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_info_popup_state",
+      "godot_symbol": "source_ui_show_info_popup_state_result.table_removed_by_actions",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showInfoPopup(String,String,float,int,int,int,int,int)",
+      "java_expr": "        table.actions(Actions.delay(duration), Actions.remove(), Actions.run(() -> { if(id != null) popups.remove(id); }));",
+      "rule": "True when the queued remove action later expires and drops the table.",
+      "tests": [
+        "test_c08_ui_show_info_popup_registration",
+        "test_all_c08_ui_show_info_popup_input_evidence_is_exact",
+        "test_ui_show_info_popup_state",
+        "test_reference_graph_and_actual_c08_ui_show_info_popup"
+      ],
+      "runtime_proof": "/root/C08UIShowInfoPopupProof"
+    },
+    "source_ui_show_info_popup_state_result.mapping_evicted_by_run": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_info_popup_state",
+      "godot_symbol": "source_ui_show_info_popup_state_result.mapping_evicted_by_run",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showInfoPopup(String,String,float,int,int,int,int,int)",
+      "java_expr": "        table.actions(Actions.delay(duration), Actions.remove(), Actions.run(() -> { if(id != null) popups.remove(id); }));",
+      "rule": "True when the expiry run removes an id mapping, its own or a newer replacement.",
+      "tests": [
+        "test_c08_ui_show_info_popup_registration",
+        "test_all_c08_ui_show_info_popup_input_evidence_is_exact",
+        "test_ui_show_info_popup_state",
+        "test_reference_graph_and_actual_c08_ui_show_info_popup"
+      ],
+      "runtime_proof": "/root/C08UIShowInfoPopupProof"
+    },
+    "source_ui_show_info_popup_state_result.newer_mapping_evicted": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_info_popup_state",
+      "godot_symbol": "source_ui_show_info_popup_state_result.newer_mapping_evicted",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showInfoPopup(String,String,float,int,int,int,int,int)",
+      "java_expr": "                if(id != null) popups.remove(id);",
+      "rule": "True when a replaced old popup fires late and evicts the newer mapping by id, the remove-by-id trap.",
+      "tests": [
+        "test_c08_ui_show_info_popup_registration",
+        "test_all_c08_ui_show_info_popup_input_evidence_is_exact",
+        "test_ui_show_info_popup_state",
+        "test_reference_graph_and_actual_c08_ui_show_info_popup"
+      ],
+      "runtime_proof": "/root/C08UIShowInfoPopupProof"
+    },
+    "source_ui_show_info_popup_state_result.added_to_scene": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_info_popup_state",
+      "godot_symbol": "source_ui_show_info_popup_state_result.added_to_scene",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showInfoPopup(String,String,float,int,int,int,int,int)",
+      "java_expr": "        Core.scene.add(table);",
+      "rule": "True once the scene add runs; false in the delete leg or when the add throws.",
+      "tests": [
+        "test_c08_ui_show_info_popup_registration",
+        "test_all_c08_ui_show_info_popup_input_evidence_is_exact",
+        "test_ui_show_info_popup_state",
+        "test_reference_graph_and_actual_c08_ui_show_info_popup"
+      ],
+      "runtime_proof": "/root/C08UIShowInfoPopupProof"
+    },
+    "source_ui_show_info_popup_state_result.thrown_error": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_info_popup_state",
+      "godot_symbol": "source_ui_show_info_popup_state_result.thrown_error",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showInfoPopup(String,String,float,int,int,int,int,int)",
+      "java_expr": "            var table = popups.remove(id);",
+      "rule": "NullPointerException for a null id in the delete leg, callee_throw for a throwing scene add, else null.",
+      "tests": [
+        "test_c08_ui_show_info_popup_registration",
+        "test_all_c08_ui_show_info_popup_input_evidence_is_exact",
+        "test_ui_show_info_popup_state",
+        "test_reference_graph_and_actual_c08_ui_show_info_popup"
+      ],
+      "runtime_proof": "/root/C08UIShowInfoPopupProof"
+    },
+    "source_ui_show_info_popup_state_result.thrown_stage": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_info_popup_state",
+      "godot_symbol": "source_ui_show_info_popup_state_result.thrown_stage",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showInfoPopup(String,String,float,int,int,int,int,int)",
+      "java_expr": "            var table = popups.remove(id);",
+      "rule": "popups_remove_null_id when the delete leg throws, scene_add when the add throws, else null.",
+      "tests": [
+        "test_c08_ui_show_info_popup_registration",
+        "test_all_c08_ui_show_info_popup_input_evidence_is_exact",
+        "test_ui_show_info_popup_state",
+        "test_reference_graph_and_actual_c08_ui_show_info_popup"
+      ],
+      "runtime_proof": "/root/C08UIShowInfoPopupProof"
     }
   },
   "version": 1

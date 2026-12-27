@@ -424825,6 +424825,364 @@
       },
       "runtime_proof": "/root/C08UIShowInfoToastProof",
       "rule": "Source-backed UI.showInfoToast(String,float) state."
+    },
+    "source_ui_show_info_popup_state_input": {
+      "status": "active",
+      "owner": "SourceUIState.source_ui_show_info_popup_state",
+      "source_slice": "N2928",
+      "keys": {
+        "info": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        if(info == null){ // null info allows deletion of old popups provided they have ids",
+          "rule": "Info String or null; null selects the delete leg, non-null shows with arc label bundle resolution and raw fallback.",
+          "used_by": [
+            "SourceUIState.source_ui_show_info_popup_state"
+          ]
+        },
+        "id": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "            var table = popups.remove(id);",
+          "rule": "Popup id String or null; null throws in the delete leg through ObjectMap.remove, and registers nothing in the show leg.",
+          "used_by": [
+            "SourceUIState.source_ui_show_info_popup_state"
+          ]
+        },
+        "duration": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        table.actions(Actions.delay(duration), Actions.remove(), Actions.run(() -> { if(id != null) popups.remove(id); }));",
+          "rule": "Delay duration verbatim, negative and NaN kept with no validation.",
+          "used_by": [
+            "SourceUIState.source_ui_show_info_popup_state"
+          ]
+        },
+        "align": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        table.align(align).table(Styles.black3, t -> t.margin(4).add(info).style(Styles.outlineLabel)).pad(top, left, bottom, right);",
+          "rule": "Raw arc Align int forwarded to table.align with no validation.",
+          "used_by": [
+            "SourceUIState.source_ui_show_info_popup_state"
+          ]
+        },
+        "top": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        table.align(align).table(Styles.black3, t -> t.margin(4).add(info).style(Styles.outlineLabel)).pad(top, left, bottom, right);",
+          "rule": "Top pad, first of the pad order top, left, bottom, right.",
+          "used_by": [
+            "SourceUIState.source_ui_show_info_popup_state"
+          ]
+        },
+        "left": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        table.align(align).table(Styles.black3, t -> t.margin(4).add(info).style(Styles.outlineLabel)).pad(top, left, bottom, right);",
+          "rule": "Left pad, second of the pad order.",
+          "used_by": [
+            "SourceUIState.source_ui_show_info_popup_state"
+          ]
+        },
+        "bottom": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        table.align(align).table(Styles.black3, t -> t.margin(4).add(info).style(Styles.outlineLabel)).pad(top, left, bottom, right);",
+          "rule": "Bottom pad, third of the pad order.",
+          "used_by": [
+            "SourceUIState.source_ui_show_info_popup_state"
+          ]
+        },
+        "right": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        table.align(align).table(Styles.black3, t -> t.margin(4).add(info).style(Styles.outlineLabel)).pad(top, left, bottom, right);",
+          "rule": "Right pad, last of the pad order.",
+          "used_by": [
+            "SourceUIState.source_ui_show_info_popup_state"
+          ]
+        },
+        "bundle_texts": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        table.align(align).table(Styles.black3, t -> t.margin(4).add(info).style(Styles.outlineLabel)).pad(top, left, bottom, right);",
+          "rule": "Core.bundle callee results by key for the arc label resolution; a missing key falls back to the raw text.",
+          "used_by": [
+            "SourceUIState.source_ui_show_info_popup_state"
+          ]
+        },
+        "popups": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "            Table old = popups.put(id, table);",
+          "rule": "Popups ObjectMap descriptor by id before the call; copied, never mutated in place, other ids kept.",
+          "used_by": [
+            "SourceUIState.source_ui_show_info_popup_state"
+          ]
+        },
+        "scene_add_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        Core.scene.add(table);",
+          "rule": "Whether the scene add callee throws; the map already holds the new table and the old is already removed.",
+          "used_by": [
+            "SourceUIState.source_ui_show_info_popup_state"
+          ]
+        },
+        "menu_at_update": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "            if(state.isMenu()){",
+          "rule": "Menu state when the registered update lambda later runs; true removes the table and then the id mapping.",
+          "used_by": [
+            "SourceUIState.source_ui_show_info_popup_state"
+          ]
+        },
+        "actions_expired": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        table.actions(Actions.delay(duration), Actions.remove(), Actions.run(() -> { if(id != null) popups.remove(id); }));",
+          "rule": "Whether the queued actions later expire; the remove action drops the table and the run removes the id mapping.",
+          "used_by": [
+            "SourceUIState.source_ui_show_info_popup_state"
+          ]
+        },
+        "replaced_before_event": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "            Table old = popups.put(id, table);",
+          "rule": "Whether a newer popup replaced this id mapping before the update or expiry event; the old lambda then evicts the newer mapping by id.",
+          "used_by": [
+            "SourceUIState.source_ui_show_info_popup_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UIShowInfoPopupProof",
+      "rule": "Source-backed UI.showInfoPopup(String,String,float,int,int,int,int,int) state."
+    },
+    "source_ui_show_info_popup_state_result": {
+      "status": "active",
+      "owner": "SourceUIState.source_ui_show_info_popup_state",
+      "source_slice": "N2928",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        table.actions(Actions.delay(duration), Actions.remove(), Actions.run(() -> { if(id != null) popups.remove(id); }));",
+          "rule": "Ordered descriptor ops: delete leg popups remove then optional table remove; show leg table create, optional popups put and old remove, fill parent, touchable, update register, actions, align, inner table, scene add, then optional update and expiry removals.",
+          "used_by": [
+            "SourceUIState.source_ui_show_info_popup_state"
+          ]
+        },
+        "table": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        Table table = new Table();",
+          "rule": "New table descriptor in the show leg, null in the delete leg: fill parent true, touchable disabled, black3 background, inner margin 4, raw and display info, outline label style, align, pad, parent scene or null.",
+          "used_by": [
+            "SourceUIState.source_ui_show_info_popup_state"
+          ]
+        },
+        "info_display": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        table.align(align).table(Styles.black3, t -> t.margin(4).add(info).style(Styles.outlineLabel)).pad(top, left, bottom, right);",
+          "rule": "Label text after arc resolution in the show leg, empty in the delete leg.",
+          "used_by": [
+            "SourceUIState.source_ui_show_info_popup_state"
+          ]
+        },
+        "duration": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        table.actions(Actions.delay(duration), Actions.remove(), Actions.run(() -> { if(id != null) popups.remove(id); }));",
+          "rule": "Delay duration verbatim, negative and NaN kept.",
+          "used_by": [
+            "SourceUIState.source_ui_show_info_popup_state"
+          ]
+        },
+        "align": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        table.align(align).table(Styles.black3, t -> t.margin(4).add(info).style(Styles.outlineLabel)).pad(top, left, bottom, right);",
+          "rule": "Align int verbatim, unvalidated.",
+          "used_by": [
+            "SourceUIState.source_ui_show_info_popup_state"
+          ]
+        },
+        "pad": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        table.align(align).table(Styles.black3, t -> t.margin(4).add(info).style(Styles.outlineLabel)).pad(top, left, bottom, right);",
+          "rule": "Pad values in top, left, bottom, right parameter order.",
+          "used_by": [
+            "SourceUIState.source_ui_show_info_popup_state"
+          ]
+        },
+        "popups": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "            Table old = popups.put(id, table);",
+          "rule": "Popups map after the call and any modeled event: put before old remove, delete and event removals by id, other ids kept.",
+          "used_by": [
+            "SourceUIState.source_ui_show_info_popup_state"
+          ]
+        },
+        "popup_registered": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        if(id != null){",
+          "rule": "True only when the show leg puts the new table under a non-null id.",
+          "used_by": [
+            "SourceUIState.source_ui_show_info_popup_state"
+          ]
+        },
+        "old_table_removed": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "            if(old != null) old.remove();",
+          "rule": "True when a replaced old table existed under the id and was removed after the put.",
+          "used_by": [
+            "SourceUIState.source_ui_show_info_popup_state"
+          ]
+        },
+        "deleted_table": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "            var table = popups.remove(id);",
+          "rule": "Table returned by the delete leg map removal, or null when missing, in the show leg, or when a null id throws.",
+          "used_by": [
+            "SourceUIState.source_ui_show_info_popup_state"
+          ]
+        },
+        "deleted_table_removed": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "            if(table != null) table.remove();",
+          "rule": "True only when the delete leg found a table and removed it from the scene.",
+          "used_by": [
+            "SourceUIState.source_ui_show_info_popup_state"
+          ]
+        },
+        "update_registered": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        table.update(() -> {",
+          "rule": "True in the show leg once the update lambda is registered, false in the delete leg.",
+          "used_by": [
+            "SourceUIState.source_ui_show_info_popup_state"
+          ]
+        },
+        "table_removed_by_update": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "                table.remove();",
+          "rule": "True when the update lambda later runs in the menu and removes the table.",
+          "used_by": [
+            "SourceUIState.source_ui_show_info_popup_state"
+          ]
+        },
+        "mapping_evicted_by_update": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "                if(id != null) popups.remove(id);",
+          "rule": "True when the menu update removes an id mapping, its own or a newer replacement.",
+          "used_by": [
+            "SourceUIState.source_ui_show_info_popup_state"
+          ]
+        },
+        "table_removed_by_actions": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        table.actions(Actions.delay(duration), Actions.remove(), Actions.run(() -> { if(id != null) popups.remove(id); }));",
+          "rule": "True when the queued remove action later expires and drops the table.",
+          "used_by": [
+            "SourceUIState.source_ui_show_info_popup_state"
+          ]
+        },
+        "mapping_evicted_by_run": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        table.actions(Actions.delay(duration), Actions.remove(), Actions.run(() -> { if(id != null) popups.remove(id); }));",
+          "rule": "True when the expiry run removes an id mapping, its own or a newer replacement.",
+          "used_by": [
+            "SourceUIState.source_ui_show_info_popup_state"
+          ]
+        },
+        "newer_mapping_evicted": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "                if(id != null) popups.remove(id);",
+          "rule": "True when a replaced old popup fires late and evicts the newer mapping by id, the remove-by-id trap.",
+          "used_by": [
+            "SourceUIState.source_ui_show_info_popup_state"
+          ]
+        },
+        "added_to_scene": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        Core.scene.add(table);",
+          "rule": "True once the scene add runs; false in the delete leg or when the add throws.",
+          "used_by": [
+            "SourceUIState.source_ui_show_info_popup_state"
+          ]
+        },
+        "thrown_error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "            var table = popups.remove(id);",
+          "rule": "NullPointerException for a null id in the delete leg, callee_throw for a throwing scene add, else null.",
+          "used_by": [
+            "SourceUIState.source_ui_show_info_popup_state"
+          ]
+        },
+        "thrown_stage": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "            var table = popups.remove(id);",
+          "rule": "popups_remove_null_id when the delete leg throws, scene_add when the add throws, else null.",
+          "used_by": [
+            "SourceUIState.source_ui_show_info_popup_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UIShowInfoPopupProof",
+      "rule": "Source-backed UI.showInfoPopup(String,String,float,int,int,int,int,int) state."
     }
   },
   "version": 1

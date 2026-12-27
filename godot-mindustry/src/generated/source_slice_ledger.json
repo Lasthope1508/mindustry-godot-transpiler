@@ -170505,6 +170505,76 @@
         "Arc callee facts pinned from upstream: Group.find returns null when no descendant carries the name; Scl.scl() is scl(1f), a callee result here; arc Label setText resolves a leading at-sign or dollar with raw fallback and reads null as empty. The delay and fade action frames after setup, table layout and the scene graph are not modeled beyond the update lambda removing the table in the menu while the announcement token stays parentless.",
         "FREE-check at HEAD c7a0065f: java_method exact/prefix/bare 0-hit, declaration and five characteristic body literals 0-hit in exact_exprs, six shared lines owned by N2926 plus the generic lambda close deferred without re-claim, registry stem and GD symbol 0-hit, planned files absent, N2927 free in ledger/GOAL/registry/git log, ledger 2390 / registry 25069 before slice. Canonical-only (core/ source, no /type/), mirror contracts untouched at 135."
       ]
+    },
+    "N2928": {
+      "status": "done",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_class": "mindustry.core.UI",
+      "java_method": "UI.showInfoPopup(String,String,float,int,int,int,int,int)",
+      "godot_owner": "SourceUIState.source_ui_show_info_popup_state",
+      "exact_exprs": [
+        "    public void showInfoPopup(@Nullable String info, @Nullable String id, float duration, int align, int top, int left, int bottom, int right){",
+        "        if(info == null){ // null info allows deletion of old popups provided they have ids",
+        "            var table = popups.remove(id);",
+        "            if(table != null) table.remove();",
+        "        if(id != null){",
+        "            Table old = popups.put(id, table);",
+        "            if(old != null) old.remove();",
+        "            if(state.isMenu()){",
+        "                table.remove();",
+        "                if(id != null) popups.remove(id);",
+        "        table.actions(Actions.delay(duration), Actions.remove(), Actions.run(() -> { if(id != null) popups.remove(id); }));",
+        "        table.align(align).table(Styles.black3, t -> t.margin(4).add(info).style(Styles.outlineLabel)).pad(top, left, bottom, right);"
+      ],
+      "source_symbols": [
+        "source_ui_show_info_popup_state_input.info",
+        "source_ui_show_info_popup_state_input.id",
+        "source_ui_show_info_popup_state_input.duration",
+        "source_ui_show_info_popup_state_input.align",
+        "source_ui_show_info_popup_state_input.top",
+        "source_ui_show_info_popup_state_input.left",
+        "source_ui_show_info_popup_state_input.bottom",
+        "source_ui_show_info_popup_state_input.right",
+        "source_ui_show_info_popup_state_input.bundle_texts",
+        "source_ui_show_info_popup_state_input.popups",
+        "source_ui_show_info_popup_state_input.scene_add_throws",
+        "source_ui_show_info_popup_state_input.menu_at_update",
+        "source_ui_show_info_popup_state_input.actions_expired",
+        "source_ui_show_info_popup_state_input.replaced_before_event",
+        "source_ui_show_info_popup_state_result.ops",
+        "source_ui_show_info_popup_state_result.table",
+        "source_ui_show_info_popup_state_result.info_display",
+        "source_ui_show_info_popup_state_result.duration",
+        "source_ui_show_info_popup_state_result.align",
+        "source_ui_show_info_popup_state_result.pad",
+        "source_ui_show_info_popup_state_result.popups",
+        "source_ui_show_info_popup_state_result.popup_registered",
+        "source_ui_show_info_popup_state_result.old_table_removed",
+        "source_ui_show_info_popup_state_result.deleted_table",
+        "source_ui_show_info_popup_state_result.deleted_table_removed",
+        "source_ui_show_info_popup_state_result.update_registered",
+        "source_ui_show_info_popup_state_result.table_removed_by_update",
+        "source_ui_show_info_popup_state_result.mapping_evicted_by_update",
+        "source_ui_show_info_popup_state_result.table_removed_by_actions",
+        "source_ui_show_info_popup_state_result.mapping_evicted_by_run",
+        "source_ui_show_info_popup_state_result.newer_mapping_evicted",
+        "source_ui_show_info_popup_state_result.added_to_scene",
+        "source_ui_show_info_popup_state_result.thrown_error",
+        "source_ui_show_info_popup_state_result.thrown_stage"
+      ],
+      "tests": [
+        "test_c08_ui_show_info_popup_registration",
+        "test_all_c08_ui_show_info_popup_input_evidence_is_exact",
+        "test_ui_show_info_popup_state",
+        "test_reference_graph_and_actual_c08_ui_show_info_popup"
+      ],
+      "runtime_proof": "/root/C08UIShowInfoPopupProof",
+      "deferred_exprs": [
+        "UI.showInfoPopup(String,String,float,int,int,int,int,int) Windows Godot proof -- debt in GOAL.md section 5: the N2928 proof runs headless on Linux here and waits for a Windows Godot run.",
+        "Presentation-descriptor frame (main-thread confirmed precedent): the popups map, table, update lambda, actions and scene add are ops descriptors. Shared lines already owned and not re-claimed here: table creation, fill-parent, touchable and scene add by N2926, the update registration line by N2927, and the generic return and lambda-close lines by earlier slices. This slice claims only the declaration, the delete leg, the id guard with put-before-old-remove, the update lambda menu body, the delay/remove/run actions and the align/black3/pad content line. The function sits between show_info_toast (399) and has_announcement (616) by Java order over the functions actually present.",
+        "Arc callee facts pinned from upstream: ObjectMap.remove reads key.hashCode() first, so a null id in the delete leg throws NullPointerException before any map change, while put is only reached under the non-null id guard; arc Label setText resolves a leading at-sign or dollar with raw fallback. The delay frame after setup, table layout and the scene graph are not modeled beyond the update lambda and expiry run removing by id, evicting a newer mapping when a replaced popup fires late.",
+        "FREE-check at HEAD 65c4ecdd: java_method exact/prefix/bare 0-hit, declaration and eleven characteristic body literals 0-hit in exact_exprs, four shared lines owned by N2926, the update line owned by N2927 and two generic lines deferred without re-claim, registry stem and GD symbol 0-hit, planned files absent, N2928 free in ledger/GOAL/registry/git log, ledger 2391 / registry 25095 before slice. Canonical-only (core/ source, no /type/), mirror contracts untouched at 135."
+      ]
     }
   },
   "version": 1

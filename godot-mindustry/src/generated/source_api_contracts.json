@@ -171712,6 +171712,115 @@
       ],
       "runtime_proof": "/root/C08UIShowInfoToastProof",
       "rule": "Source-backed UI.showInfoToast(String,float) state."
+    },
+    "SourceUIState.source_ui_show_info_popup_state": {
+      "status": "active",
+      "source_slice": "N2928",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "source_method": "UI.showInfoPopup(String,String,float,int,int,int,int,int)",
+      "params": [
+        {
+          "name": "info",
+          "type": "Variant",
+          "schema": "source_ui_show_info_popup_state_input.info"
+        },
+        {
+          "name": "id",
+          "type": "Variant",
+          "schema": "source_ui_show_info_popup_state_input.id"
+        },
+        {
+          "name": "duration",
+          "type": "float",
+          "schema": "source_ui_show_info_popup_state_input.duration"
+        },
+        {
+          "name": "align",
+          "type": "int",
+          "schema": "source_ui_show_info_popup_state_input.align"
+        },
+        {
+          "name": "top",
+          "type": "int",
+          "schema": "source_ui_show_info_popup_state_input.top"
+        },
+        {
+          "name": "left",
+          "type": "int",
+          "schema": "source_ui_show_info_popup_state_input.left"
+        },
+        {
+          "name": "bottom",
+          "type": "int",
+          "schema": "source_ui_show_info_popup_state_input.bottom"
+        },
+        {
+          "name": "right",
+          "type": "int",
+          "schema": "source_ui_show_info_popup_state_input.right"
+        },
+        {
+          "name": "bundle_texts",
+          "type": "Dictionary",
+          "schema": "source_ui_show_info_popup_state_input.bundle_texts"
+        },
+        {
+          "name": "popups",
+          "type": "Dictionary",
+          "schema": "source_ui_show_info_popup_state_input.popups"
+        },
+        {
+          "name": "scene_add_throws",
+          "type": "bool",
+          "schema": "source_ui_show_info_popup_state_input.scene_add_throws"
+        },
+        {
+          "name": "menu_at_update",
+          "type": "bool",
+          "schema": "source_ui_show_info_popup_state_input.menu_at_update"
+        },
+        {
+          "name": "actions_expired",
+          "type": "bool",
+          "schema": "source_ui_show_info_popup_state_input.actions_expired"
+        },
+        {
+          "name": "replaced_before_event",
+          "type": "bool",
+          "schema": "source_ui_show_info_popup_state_input.replaced_before_event"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "table",
+        "info_display",
+        "duration",
+        "align",
+        "pad",
+        "popups",
+        "popup_registered",
+        "old_table_removed",
+        "deleted_table",
+        "deleted_table_removed",
+        "update_registered",
+        "table_removed_by_update",
+        "mapping_evicted_by_update",
+        "table_removed_by_actions",
+        "mapping_evicted_by_run",
+        "newer_mapping_evicted",
+        "added_to_scene",
+        "thrown_error",
+        "thrown_stage"
+      ],
+      "tests": [
+        "test_c08_ui_show_info_popup_registration",
+        "test_all_c08_ui_show_info_popup_input_evidence_is_exact",
+        "test_ui_show_info_popup_state",
+        "test_reference_graph_and_actual_c08_ui_show_info_popup"
+      ],
+      "runtime_proof": "/root/C08UIShowInfoPopupProof",
+      "rule": "Source-backed UI.showInfoPopup(String,String,float,int,int,int,int,int) state."
     }
   },
   "policy": {

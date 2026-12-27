@@ -519,6 +519,104 @@ static func source_ui_show_info_toast_state(info: Variant, duration: float, bund
 		result["table_removed_by_update"] = true
 	return result
 
+# UI.showInfoPopup(String, String, float,
+# int, int, int, int, int) (N2928,
+# UI.java:415-437): presentation descriptor.
+# Null info is the delete leg: the id mapping
+# is removed first and the returned table only
+# then removed, with nothing created; a null
+# id there throws inside the map removal
+# before any change, a missing id is a clean
+# no-op. The show leg creates the table
+# first and, for a non-null id, puts it in
+# the map before removing the replaced old
+# table; a null id registers nothing. Setup
+# runs fill-parent before touchable, then the
+# update lambda and the delay, remove and
+# run actions. Both the menu update and the
+# expiry run remove by id, not identity, so
+# a replaced popup firing late evicts the
+# newer mapping. Content aligns raw, nests
+# the black3 inner table and pads in
+# parameter order; the scene add runs last.
+# Between showInfoToast (399) and
+# hasAnnouncement (616) in Java order.
+static func source_ui_show_info_popup_state(info: Variant, id: Variant, duration: float, align: int, top: int, left: int, bottom: int, right: int, bundle_texts: Dictionary, popups: Dictionary, scene_add_throws: bool, menu_at_update: bool, actions_expired: bool, replaced_before_event: bool) -> Dictionary:
+	var ops: Array = []
+	var result_popups: Dictionary = popups.duplicate()
+	var result := {"ops": ops, "table": null, "info_display": "", "duration": duration, "align": align, "pad": [top, left, bottom, right], "popups": result_popups, "popup_registered": false, "old_table_removed": false, "deleted_table": null, "deleted_table_removed": false, "update_registered": false, "table_removed_by_update": false, "mapping_evicted_by_update": false, "table_removed_by_actions": false, "mapping_evicted_by_run": false, "newer_mapping_evicted": false, "added_to_scene": false, "thrown_error": null, "thrown_stage": null}
+	if info == null:
+		ops.append(["popups_remove", id])
+		if id == null:
+			result["thrown_error"] = "NullPointerException"
+			result["thrown_stage"] = "popups_remove_null_id"
+			return result
+		if result_popups.has(id):
+			result["deleted_table"] = result_popups[id]
+			result_popups.erase(id)
+			ops.append(["table_remove"])
+			result["deleted_table_removed"] = true
+		return result
+	var display: String = info
+	if info.begins_with("@") or info.begins_with("$"):
+		var key: String = info.substr(1)
+		display = bundle_texts.get(key, info)
+	var table := {"fill_parent": true, "touchable": "disabled", "background": "black3", "inner_margin": 4, "info": info, "info_display": display, "label_style": "outline_label", "align": align, "pad": [top, left, bottom, right], "parent": null}
+	result["table"] = table
+	result["info_display"] = display
+	ops.append(["table_create"])
+	if id != null:
+		var had_old: bool = result_popups.has(id)
+		result_popups[id] = table
+		ops.append(["popups_put", id])
+		result["popup_registered"] = true
+		if had_old:
+			ops.append(["old_table_remove"])
+			result["old_table_removed"] = true
+	ops.append(["set_fill_parent", true])
+	ops.append(["touchable", "disabled"])
+	ops.append(["update_register"])
+	result["update_registered"] = true
+	ops.append(["actions", ["delay", duration], ["remove"], ["run_remove_popup", id]])
+	ops.append(["align", align])
+	ops.append(["inner_table", "black3", 4, display, "outline_label", [top, left, bottom, right]])
+	ops.append(["scene_add"])
+	if scene_add_throws:
+		result["thrown_error"] = "callee_throw"
+		result["thrown_stage"] = "scene_add"
+		return result
+	result["added_to_scene"] = true
+	table["parent"] = "scene"
+	var newer_present: bool = false
+	if replaced_before_event and id != null:
+		result_popups[id] = {"token": "newer_table"}
+		newer_present = true
+	if menu_at_update:
+		ops.append(["update_remove"])
+		table["parent"] = null
+		result["table_removed_by_update"] = true
+		if id != null:
+			ops.append(["popups_remove_id", id])
+			if result_popups.has(id):
+				result_popups.erase(id)
+				result["mapping_evicted_by_update"] = true
+				if newer_present:
+					result["newer_mapping_evicted"] = true
+					newer_present = false
+	if actions_expired:
+		ops.append(["actions_remove"])
+		table["parent"] = null
+		result["table_removed_by_actions"] = true
+		if id != null:
+			ops.append(["run_popups_remove_id", id])
+			if result_popups.has(id):
+				result_popups.erase(id)
+				result["mapping_evicted_by_run"] = true
+				if newer_present:
+					result["newer_mapping_evicted"] = true
+					newer_present = false
+	return result
+
 # UI.hasAnnouncement() (N2628, UI.java:616-617):
 #     public boolean hasAnnouncement(){
 #         return lastAnnouncement != null && lastAnnouncement.parent != null;
