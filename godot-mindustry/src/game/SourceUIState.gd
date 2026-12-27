@@ -617,6 +617,78 @@ static func source_ui_show_info_popup_state(info: Variant, id: Variant, duration
 					newer_present = false
 	return result
 
+# UI.showLabel(String, int, float, float,
+# float, int) (N2929, UI.java:440-454):
+# entity descriptor. The delete leg removes
+# the label from the map first, then calls
+# remove on it; a missing int id is a clean
+# no-op and the entry is already gone when
+# the remove callee throws. The show leg
+# reuses a stored non-null label as-is,
+# otherwise the create supplier runs and its
+# result is put, even when null, which then
+# throws at the first assignment. Exactly
+# five fields are overwritten in order, so
+# font size, parent and z keep old values.
+# Flags narrow through a byte cast and wrap.
+# Text is assigned raw with no bundle pass.
+# The entity add runs last. Between
+# showInfoPopup (415) and hasAnnouncement
+# (616) in Java order.
+static func source_ui_show_label_state(info: Variant, id: int, duration: float, worldx: float, worldy: float, flags: int, labels: Dictionary, created_label: Variant, label_remove_throws: bool, label_add_throws: bool) -> Dictionary:
+	var ops: Array = []
+	var result_labels: Dictionary = labels.duplicate()
+	var flags_byte: int = wrapi(flags, -128, 128)
+	var result := {"ops": ops, "label": null, "labels": result_labels, "label_created": false, "label_reused": false, "deleted_label": null, "deleted_label_removed": false, "added": false, "flags_byte": flags_byte, "text": "", "duration": duration, "thrown_error": null, "thrown_stage": null}
+	if info == null:
+		ops.append(["labels_remove", id])
+		if result_labels.has(id):
+			result["deleted_label"] = result_labels[id]
+			result_labels.erase(id)
+			if result["deleted_label"] != null:
+				ops.append(["label_remove"])
+				if label_remove_throws:
+					result["thrown_error"] = "callee_throw"
+					result["thrown_stage"] = "label_remove"
+					return result
+				result["deleted_label_removed"] = true
+		return result
+	ops.append(["labels_get", id])
+	var label: Variant = result_labels.get(id, null)
+	if label == null:
+		ops.append(["world_label_create"])
+		label = created_label.duplicate() if created_label is Dictionary else created_label
+		result_labels[id] = label
+		ops.append(["labels_put", id])
+		result["label_created"] = true
+	else:
+		label = label.duplicate() if label is Dictionary else label
+		result_labels[id] = label
+		result["label_reused"] = true
+	result["label"] = label
+	if label == null:
+		result["thrown_error"] = "NullPointerException"
+		result["thrown_stage"] = "label_x_assign"
+		return result
+	label["x"] = worldx
+	ops.append(["assign_x", worldx])
+	label["y"] = worldy
+	ops.append(["assign_y", worldy])
+	label["text"] = info
+	ops.append(["assign_text", info])
+	result["text"] = info
+	label["flags"] = flags_byte
+	ops.append(["assign_flags", flags_byte])
+	label["duration"] = duration
+	ops.append(["assign_duration", duration])
+	ops.append(["label_add"])
+	if label_add_throws:
+		result["thrown_error"] = "callee_throw"
+		result["thrown_stage"] = "label_add"
+		return result
+	result["added"] = true
+	return result
+
 # UI.hasAnnouncement() (N2628, UI.java:616-617):
 #     public boolean hasAnnouncement(){
 #         return lastAnnouncement != null && lastAnnouncement.parent != null;

@@ -394713,6 +394713,374 @@
         "test_reference_graph_and_actual_c08_ui_show_info_popup"
       ],
       "runtime_proof": "/root/C08UIShowInfoPopupProof"
+    },
+    "source_ui_show_label_state_input.info": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_label_state",
+      "godot_symbol": "source_ui_show_label_state_input.info",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showLabel(String,int,float,float,float,int)",
+      "java_expr": "        if(info == null){ // null info allows deletion of old labels provided they have ids",
+      "rule": "Info String or null; null selects the delete leg, non-null is assigned straight to the text field with no bundle resolution.",
+      "tests": [
+        "test_c08_ui_show_label_registration",
+        "test_all_c08_ui_show_label_input_evidence_is_exact",
+        "test_ui_show_label_state",
+        "test_reference_graph_and_actual_c08_ui_show_label"
+      ],
+      "runtime_proof": "/root/C08UIShowLabelProof"
+    },
+    "source_ui_show_label_state_input.id": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_label_state",
+      "godot_symbol": "source_ui_show_label_state_input.id",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showLabel(String,int,float,float,float,int)",
+      "java_expr": "            var label = labels.remove(id);",
+      "rule": "Label id int key of the labels IntMap; no null-key trap in either leg.",
+      "tests": [
+        "test_c08_ui_show_label_registration",
+        "test_all_c08_ui_show_label_input_evidence_is_exact",
+        "test_ui_show_label_state",
+        "test_reference_graph_and_actual_c08_ui_show_label"
+      ],
+      "runtime_proof": "/root/C08UIShowLabelProof"
+    },
+    "source_ui_show_label_state_input.duration": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_label_state",
+      "godot_symbol": "source_ui_show_label_state_input.duration",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showLabel(String,int,float,float,float,int)",
+      "java_expr": "        label.duration = duration;",
+      "rule": "Duration stored verbatim, negative, zero and NaN kept; expiry lives in WorldLabelComp.update outside this body.",
+      "tests": [
+        "test_c08_ui_show_label_registration",
+        "test_all_c08_ui_show_label_input_evidence_is_exact",
+        "test_ui_show_label_state",
+        "test_reference_graph_and_actual_c08_ui_show_label"
+      ],
+      "runtime_proof": "/root/C08UIShowLabelProof"
+    },
+    "source_ui_show_label_state_input.worldx": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_label_state",
+      "godot_symbol": "source_ui_show_label_state_input.worldx",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showLabel(String,int,float,float,float,int)",
+      "java_expr": "        label.x = worldx;",
+      "rule": "World x assigned verbatim to the label x field.",
+      "tests": [
+        "test_c08_ui_show_label_registration",
+        "test_all_c08_ui_show_label_input_evidence_is_exact",
+        "test_ui_show_label_state",
+        "test_reference_graph_and_actual_c08_ui_show_label"
+      ],
+      "runtime_proof": "/root/C08UIShowLabelProof"
+    },
+    "source_ui_show_label_state_input.worldy": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_label_state",
+      "godot_symbol": "source_ui_show_label_state_input.worldy",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showLabel(String,int,float,float,float,int)",
+      "java_expr": "        label.y = worldy;",
+      "rule": "World y assigned verbatim to the label y field.",
+      "tests": [
+        "test_c08_ui_show_label_registration",
+        "test_all_c08_ui_show_label_input_evidence_is_exact",
+        "test_ui_show_label_state",
+        "test_reference_graph_and_actual_c08_ui_show_label"
+      ],
+      "runtime_proof": "/root/C08UIShowLabelProof"
+    },
+    "source_ui_show_label_state_input.flags": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_label_state",
+      "godot_symbol": "source_ui_show_label_state_input.flags",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showLabel(String,int,float,float,float,int)",
+      "java_expr": "        label.flags = (byte)flags; // flag | flag2 at call site turns it into an int so the flags param here has to be int or casting has to be done at every call site",
+      "rule": "Flags int narrowed through a Java byte cast with wrap, 256 to 0 and 128 to -128.",
+      "tests": [
+        "test_c08_ui_show_label_registration",
+        "test_all_c08_ui_show_label_input_evidence_is_exact",
+        "test_ui_show_label_state",
+        "test_reference_graph_and_actual_c08_ui_show_label"
+      ],
+      "runtime_proof": "/root/C08UIShowLabelProof"
+    },
+    "source_ui_show_label_state_input.labels": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_label_state",
+      "godot_symbol": "source_ui_show_label_state_input.labels",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showLabel(String,int,float,float,float,int)",
+      "java_expr": "        var label = labels.get(id, WorldLabel::create); // todo: pool?",
+      "rule": "Labels IntMap descriptor by int id before the call; copied, never mutated in place, other ids kept.",
+      "tests": [
+        "test_c08_ui_show_label_registration",
+        "test_all_c08_ui_show_label_input_evidence_is_exact",
+        "test_ui_show_label_state",
+        "test_reference_graph_and_actual_c08_ui_show_label"
+      ],
+      "runtime_proof": "/root/C08UIShowLabelProof"
+    },
+    "source_ui_show_label_state_input.created_label": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_label_state",
+      "godot_symbol": "source_ui_show_label_state_input.created_label",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showLabel(String,int,float,float,float,int)",
+      "java_expr": "        var label = labels.get(id, WorldLabel::create); // todo: pool?",
+      "rule": "WorldLabel.create supplier result descriptor, used only when no non-null label is stored; a null result is put in the map and then throws at the x assignment.",
+      "tests": [
+        "test_c08_ui_show_label_registration",
+        "test_all_c08_ui_show_label_input_evidence_is_exact",
+        "test_ui_show_label_state",
+        "test_reference_graph_and_actual_c08_ui_show_label"
+      ],
+      "runtime_proof": "/root/C08UIShowLabelProof"
+    },
+    "source_ui_show_label_state_input.label_remove_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_label_state",
+      "godot_symbol": "source_ui_show_label_state_input.label_remove_throws",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showLabel(String,int,float,float,float,int)",
+      "java_expr": "            if(label != null) label.remove();",
+      "rule": "Whether the delete leg label remove callee throws; the map entry is already erased.",
+      "tests": [
+        "test_c08_ui_show_label_registration",
+        "test_all_c08_ui_show_label_input_evidence_is_exact",
+        "test_ui_show_label_state",
+        "test_reference_graph_and_actual_c08_ui_show_label"
+      ],
+      "runtime_proof": "/root/C08UIShowLabelProof"
+    },
+    "source_ui_show_label_state_input.label_add_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_label_state",
+      "godot_symbol": "source_ui_show_label_state_input.label_add_throws",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showLabel(String,int,float,float,float,int)",
+      "java_expr": "        label.add();",
+      "rule": "Whether the final entity add callee throws; the map and all five fields are already updated.",
+      "tests": [
+        "test_c08_ui_show_label_registration",
+        "test_all_c08_ui_show_label_input_evidence_is_exact",
+        "test_ui_show_label_state",
+        "test_reference_graph_and_actual_c08_ui_show_label"
+      ],
+      "runtime_proof": "/root/C08UIShowLabelProof"
+    },
+    "source_ui_show_label_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_label_state",
+      "godot_symbol": "source_ui_show_label_state_result.ops",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showLabel(String,int,float,float,float,int)",
+      "java_expr": "        label.add();",
+      "rule": "Ordered descriptor ops: delete leg labels remove then optional label remove; show leg labels get, optional create and put, the five field assignments in order, then label add.",
+      "tests": [
+        "test_c08_ui_show_label_registration",
+        "test_all_c08_ui_show_label_input_evidence_is_exact",
+        "test_ui_show_label_state",
+        "test_reference_graph_and_actual_c08_ui_show_label"
+      ],
+      "runtime_proof": "/root/C08UIShowLabelProof"
+    },
+    "source_ui_show_label_state_result.label": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_label_state",
+      "godot_symbol": "source_ui_show_label_state_result.label",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showLabel(String,int,float,float,float,int)",
+      "java_expr": "        var label = labels.get(id, WorldLabel::create); // todo: pool?",
+      "rule": "Label descriptor after the five assignments in the show leg, null in the delete leg or when the supplier result is null; fontSize, parent and z keep their previous values.",
+      "tests": [
+        "test_c08_ui_show_label_registration",
+        "test_all_c08_ui_show_label_input_evidence_is_exact",
+        "test_ui_show_label_state",
+        "test_reference_graph_and_actual_c08_ui_show_label"
+      ],
+      "runtime_proof": "/root/C08UIShowLabelProof"
+    },
+    "source_ui_show_label_state_result.labels": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_label_state",
+      "godot_symbol": "source_ui_show_label_state_result.labels",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showLabel(String,int,float,float,float,int)",
+      "java_expr": "            var label = labels.remove(id);",
+      "rule": "Labels map after the call: delete removes the entry first, show puts only on the supplier leg, other ids kept.",
+      "tests": [
+        "test_c08_ui_show_label_registration",
+        "test_all_c08_ui_show_label_input_evidence_is_exact",
+        "test_ui_show_label_state",
+        "test_reference_graph_and_actual_c08_ui_show_label"
+      ],
+      "runtime_proof": "/root/C08UIShowLabelProof"
+    },
+    "source_ui_show_label_state_result.label_created": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_label_state",
+      "godot_symbol": "source_ui_show_label_state_result.label_created",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showLabel(String,int,float,float,float,int)",
+      "java_expr": "        var label = labels.get(id, WorldLabel::create); // todo: pool?",
+      "rule": "True when the supplier ran because the id was absent or stored null.",
+      "tests": [
+        "test_c08_ui_show_label_registration",
+        "test_all_c08_ui_show_label_input_evidence_is_exact",
+        "test_ui_show_label_state",
+        "test_reference_graph_and_actual_c08_ui_show_label"
+      ],
+      "runtime_proof": "/root/C08UIShowLabelProof"
+    },
+    "source_ui_show_label_state_result.label_reused": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_label_state",
+      "godot_symbol": "source_ui_show_label_state_result.label_reused",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showLabel(String,int,float,float,float,int)",
+      "java_expr": "        var label = labels.get(id, WorldLabel::create); // todo: pool?",
+      "rule": "True when a stored non-null label was reused as the same object.",
+      "tests": [
+        "test_c08_ui_show_label_registration",
+        "test_all_c08_ui_show_label_input_evidence_is_exact",
+        "test_ui_show_label_state",
+        "test_reference_graph_and_actual_c08_ui_show_label"
+      ],
+      "runtime_proof": "/root/C08UIShowLabelProof"
+    },
+    "source_ui_show_label_state_result.deleted_label": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_label_state",
+      "godot_symbol": "source_ui_show_label_state_result.deleted_label",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showLabel(String,int,float,float,float,int)",
+      "java_expr": "            var label = labels.remove(id);",
+      "rule": "Label returned by the delete leg map removal, or null when missing or in the show leg.",
+      "tests": [
+        "test_c08_ui_show_label_registration",
+        "test_all_c08_ui_show_label_input_evidence_is_exact",
+        "test_ui_show_label_state",
+        "test_reference_graph_and_actual_c08_ui_show_label"
+      ],
+      "runtime_proof": "/root/C08UIShowLabelProof"
+    },
+    "source_ui_show_label_state_result.deleted_label_removed": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_label_state",
+      "godot_symbol": "source_ui_show_label_state_result.deleted_label_removed",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showLabel(String,int,float,float,float,int)",
+      "java_expr": "            if(label != null) label.remove();",
+      "rule": "True only when the delete leg found a label and its remove callee completed.",
+      "tests": [
+        "test_c08_ui_show_label_registration",
+        "test_all_c08_ui_show_label_input_evidence_is_exact",
+        "test_ui_show_label_state",
+        "test_reference_graph_and_actual_c08_ui_show_label"
+      ],
+      "runtime_proof": "/root/C08UIShowLabelProof"
+    },
+    "source_ui_show_label_state_result.added": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_label_state",
+      "godot_symbol": "source_ui_show_label_state_result.added",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showLabel(String,int,float,float,float,int)",
+      "java_expr": "        label.add();",
+      "rule": "True once the final entity add completes; false in the delete leg or when the add throws.",
+      "tests": [
+        "test_c08_ui_show_label_registration",
+        "test_all_c08_ui_show_label_input_evidence_is_exact",
+        "test_ui_show_label_state",
+        "test_reference_graph_and_actual_c08_ui_show_label"
+      ],
+      "runtime_proof": "/root/C08UIShowLabelProof"
+    },
+    "source_ui_show_label_state_result.flags_byte": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_label_state",
+      "godot_symbol": "source_ui_show_label_state_result.flags_byte",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showLabel(String,int,float,float,float,int)",
+      "java_expr": "        label.flags = (byte)flags; // flag | flag2 at call site turns it into an int so the flags param here has to be int or casting has to be done at every call site",
+      "rule": "Flags after the Java byte narrowing wrap.",
+      "tests": [
+        "test_c08_ui_show_label_registration",
+        "test_all_c08_ui_show_label_input_evidence_is_exact",
+        "test_ui_show_label_state",
+        "test_reference_graph_and_actual_c08_ui_show_label"
+      ],
+      "runtime_proof": "/root/C08UIShowLabelProof"
+    },
+    "source_ui_show_label_state_result.text": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_label_state",
+      "godot_symbol": "source_ui_show_label_state_result.text",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showLabel(String,int,float,float,float,int)",
+      "java_expr": "        label.text = info;",
+      "rule": "Text assigned to the label verbatim in the show leg, empty in the delete leg; a leading at-sign stays literal.",
+      "tests": [
+        "test_c08_ui_show_label_registration",
+        "test_all_c08_ui_show_label_input_evidence_is_exact",
+        "test_ui_show_label_state",
+        "test_reference_graph_and_actual_c08_ui_show_label"
+      ],
+      "runtime_proof": "/root/C08UIShowLabelProof"
+    },
+    "source_ui_show_label_state_result.duration": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_label_state",
+      "godot_symbol": "source_ui_show_label_state_result.duration",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showLabel(String,int,float,float,float,int)",
+      "java_expr": "        label.duration = duration;",
+      "rule": "Duration verbatim, negative and NaN kept.",
+      "tests": [
+        "test_c08_ui_show_label_registration",
+        "test_all_c08_ui_show_label_input_evidence_is_exact",
+        "test_ui_show_label_state",
+        "test_reference_graph_and_actual_c08_ui_show_label"
+      ],
+      "runtime_proof": "/root/C08UIShowLabelProof"
+    },
+    "source_ui_show_label_state_result.thrown_error": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_label_state",
+      "godot_symbol": "source_ui_show_label_state_result.thrown_error",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showLabel(String,int,float,float,float,int)",
+      "java_expr": "        label.x = worldx;",
+      "rule": "NullPointerException for a null supplier result, callee_throw for a throwing remove or add, else null.",
+      "tests": [
+        "test_c08_ui_show_label_registration",
+        "test_all_c08_ui_show_label_input_evidence_is_exact",
+        "test_ui_show_label_state",
+        "test_reference_graph_and_actual_c08_ui_show_label"
+      ],
+      "runtime_proof": "/root/C08UIShowLabelProof"
+    },
+    "source_ui_show_label_state_result.thrown_stage": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_label_state",
+      "godot_symbol": "source_ui_show_label_state_result.thrown_stage",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showLabel(String,int,float,float,float,int)",
+      "java_expr": "        label.x = worldx;",
+      "rule": "label_x_assign, label_remove or label_add for the throwing stage, else null.",
+      "tests": [
+        "test_c08_ui_show_label_registration",
+        "test_all_c08_ui_show_label_input_evidence_is_exact",
+        "test_ui_show_label_state",
+        "test_reference_graph_and_actual_c08_ui_show_label"
+      ],
+      "runtime_proof": "/root/C08UIShowLabelProof"
     }
   },
   "version": 1

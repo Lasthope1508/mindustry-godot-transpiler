@@ -170575,6 +170575,64 @@
         "Arc callee facts pinned from upstream: ObjectMap.remove reads key.hashCode() first, so a null id in the delete leg throws NullPointerException before any map change, while put is only reached under the non-null id guard; arc Label setText resolves a leading at-sign or dollar with raw fallback. The delay frame after setup, table layout and the scene graph are not modeled beyond the update lambda and expiry run removing by id, evicting a newer mapping when a replaced popup fires late.",
         "FREE-check at HEAD 65c4ecdd: java_method exact/prefix/bare 0-hit, declaration and eleven characteristic body literals 0-hit in exact_exprs, four shared lines owned by N2926, the update line owned by N2927 and two generic lines deferred without re-claim, registry stem and GD symbol 0-hit, planned files absent, N2928 free in ledger/GOAL/registry/git log, ledger 2391 / registry 25095 before slice. Canonical-only (core/ source, no /type/), mirror contracts untouched at 135."
       ]
+    },
+    "N2929": {
+      "status": "done",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_class": "mindustry.core.UI",
+      "java_method": "UI.showLabel(String,int,float,float,float,int)",
+      "godot_owner": "SourceUIState.source_ui_show_label_state",
+      "exact_exprs": [
+        "    public void showLabel(@Nullable String info, int id, float duration, float worldx, float worldy, int flags){",
+        "        if(info == null){ // null info allows deletion of old labels provided they have ids",
+        "            var label = labels.remove(id);",
+        "            if(label != null) label.remove();",
+        "        var label = labels.get(id, WorldLabel::create); // todo: pool?",
+        "        label.x = worldx;",
+        "        label.y = worldy;",
+        "        label.text = info;",
+        "        label.flags = (byte)flags; // flag | flag2 at call site turns it into an int so the flags param here has to be int or casting has to be done at every call site",
+        "        label.duration = duration;",
+        "        label.add();"
+      ],
+      "source_symbols": [
+        "source_ui_show_label_state_input.info",
+        "source_ui_show_label_state_input.id",
+        "source_ui_show_label_state_input.duration",
+        "source_ui_show_label_state_input.worldx",
+        "source_ui_show_label_state_input.worldy",
+        "source_ui_show_label_state_input.flags",
+        "source_ui_show_label_state_input.labels",
+        "source_ui_show_label_state_input.created_label",
+        "source_ui_show_label_state_input.label_remove_throws",
+        "source_ui_show_label_state_input.label_add_throws",
+        "source_ui_show_label_state_result.ops",
+        "source_ui_show_label_state_result.label",
+        "source_ui_show_label_state_result.labels",
+        "source_ui_show_label_state_result.label_created",
+        "source_ui_show_label_state_result.label_reused",
+        "source_ui_show_label_state_result.deleted_label",
+        "source_ui_show_label_state_result.deleted_label_removed",
+        "source_ui_show_label_state_result.added",
+        "source_ui_show_label_state_result.flags_byte",
+        "source_ui_show_label_state_result.text",
+        "source_ui_show_label_state_result.duration",
+        "source_ui_show_label_state_result.thrown_error",
+        "source_ui_show_label_state_result.thrown_stage"
+      ],
+      "tests": [
+        "test_c08_ui_show_label_registration",
+        "test_all_c08_ui_show_label_input_evidence_is_exact",
+        "test_ui_show_label_state",
+        "test_reference_graph_and_actual_c08_ui_show_label"
+      ],
+      "runtime_proof": "/root/C08UIShowLabelProof",
+      "deferred_exprs": [
+        "UI.showLabel(String,int,float,float,float,int) Windows Godot proof -- debt in GOAL.md section 5: the N2929 proof runs headless on Linux here and waits for a Windows Godot run.",
+        "Entity/descriptor frame (main-thread confirmed precedent): the labels IntMap and the WorldLabel are descriptors, create/add/remove are ops and callee results. The generic return line is already owned by earlier slices and deferred without re-claim; this slice claims the declaration, both legs, the supplier get, the five field assignments in order and the final add. The function sits between show_info_popup (415) and has_announcement (616) by Java order over the functions actually present.",
+        "Arc and upstream callee facts pinned: IntMap.get(id, supplier) returns a stored non-null value as-is, otherwise runs the supplier and puts its result even when null, so a stored null is overwritten and a null supplier result throws at label.x with null already in the map; IntMap.remove on an int id has no null-key trap. WorldLabelComp defaults are text sample text, fontSize 1, z Layer.playerName + 1 = 151, flags flagBackground|flagOutline = 3, parent null and duration 0, and a reused label keeps its old fontSize, parent and z because only x, y, text, flags and duration are overwritten. Expiry in WorldLabelComp.update, entity pooling and the draw path are outside this body and not modeled.",
+        "FREE-check at HEAD 5e4d2304: java_method exact/prefix/bare 0-hit, declaration and ten characteristic body literals 0-hit in exact_exprs, the generic return line deferred without re-claim, registry stem and GD symbol 0-hit, planned files absent, N2929 free in ledger/GOAL/registry/git log, ledger 2392 / registry 25129 before slice. Canonical-only (core/ source, no /type/), mirror contracts untouched at 135."
+      ]
     }
   },
   "version": 1

@@ -171821,6 +171821,88 @@
       ],
       "runtime_proof": "/root/C08UIShowInfoPopupProof",
       "rule": "Source-backed UI.showInfoPopup(String,String,float,int,int,int,int,int) state."
+    },
+    "SourceUIState.source_ui_show_label_state": {
+      "status": "active",
+      "source_slice": "N2929",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "source_method": "UI.showLabel(String,int,float,float,float,int)",
+      "params": [
+        {
+          "name": "info",
+          "type": "Variant",
+          "schema": "source_ui_show_label_state_input.info"
+        },
+        {
+          "name": "id",
+          "type": "int",
+          "schema": "source_ui_show_label_state_input.id"
+        },
+        {
+          "name": "duration",
+          "type": "float",
+          "schema": "source_ui_show_label_state_input.duration"
+        },
+        {
+          "name": "worldx",
+          "type": "float",
+          "schema": "source_ui_show_label_state_input.worldx"
+        },
+        {
+          "name": "worldy",
+          "type": "float",
+          "schema": "source_ui_show_label_state_input.worldy"
+        },
+        {
+          "name": "flags",
+          "type": "int",
+          "schema": "source_ui_show_label_state_input.flags"
+        },
+        {
+          "name": "labels",
+          "type": "Dictionary",
+          "schema": "source_ui_show_label_state_input.labels"
+        },
+        {
+          "name": "created_label",
+          "type": "Variant",
+          "schema": "source_ui_show_label_state_input.created_label"
+        },
+        {
+          "name": "label_remove_throws",
+          "type": "bool",
+          "schema": "source_ui_show_label_state_input.label_remove_throws"
+        },
+        {
+          "name": "label_add_throws",
+          "type": "bool",
+          "schema": "source_ui_show_label_state_input.label_add_throws"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "label",
+        "labels",
+        "label_created",
+        "label_reused",
+        "deleted_label",
+        "deleted_label_removed",
+        "added",
+        "flags_byte",
+        "text",
+        "duration",
+        "thrown_error",
+        "thrown_stage"
+      ],
+      "tests": [
+        "test_c08_ui_show_label_registration",
+        "test_all_c08_ui_show_label_input_evidence_is_exact",
+        "test_ui_show_label_state",
+        "test_reference_graph_and_actual_c08_ui_show_label"
+      ],
+      "runtime_proof": "/root/C08UIShowLabelProof",
+      "rule": "Source-backed UI.showLabel(String,int,float,float,float,int) state."
     }
   },
   "policy": {

@@ -425183,6 +425183,254 @@
       },
       "runtime_proof": "/root/C08UIShowInfoPopupProof",
       "rule": "Source-backed UI.showInfoPopup(String,String,float,int,int,int,int,int) state."
+    },
+    "source_ui_show_label_state_input": {
+      "status": "active",
+      "owner": "SourceUIState.source_ui_show_label_state",
+      "source_slice": "N2929",
+      "keys": {
+        "info": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        if(info == null){ // null info allows deletion of old labels provided they have ids",
+          "rule": "Info String or null; null selects the delete leg, non-null is assigned straight to the text field with no bundle resolution.",
+          "used_by": [
+            "SourceUIState.source_ui_show_label_state"
+          ]
+        },
+        "id": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "            var label = labels.remove(id);",
+          "rule": "Label id int key of the labels IntMap; no null-key trap in either leg.",
+          "used_by": [
+            "SourceUIState.source_ui_show_label_state"
+          ]
+        },
+        "duration": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        label.duration = duration;",
+          "rule": "Duration stored verbatim, negative, zero and NaN kept; expiry lives in WorldLabelComp.update outside this body.",
+          "used_by": [
+            "SourceUIState.source_ui_show_label_state"
+          ]
+        },
+        "worldx": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        label.x = worldx;",
+          "rule": "World x assigned verbatim to the label x field.",
+          "used_by": [
+            "SourceUIState.source_ui_show_label_state"
+          ]
+        },
+        "worldy": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        label.y = worldy;",
+          "rule": "World y assigned verbatim to the label y field.",
+          "used_by": [
+            "SourceUIState.source_ui_show_label_state"
+          ]
+        },
+        "flags": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        label.flags = (byte)flags; // flag | flag2 at call site turns it into an int so the flags param here has to be int or casting has to be done at every call site",
+          "rule": "Flags int narrowed through a Java byte cast with wrap, 256 to 0 and 128 to -128.",
+          "used_by": [
+            "SourceUIState.source_ui_show_label_state"
+          ]
+        },
+        "labels": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        var label = labels.get(id, WorldLabel::create); // todo: pool?",
+          "rule": "Labels IntMap descriptor by int id before the call; copied, never mutated in place, other ids kept.",
+          "used_by": [
+            "SourceUIState.source_ui_show_label_state"
+          ]
+        },
+        "created_label": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        var label = labels.get(id, WorldLabel::create); // todo: pool?",
+          "rule": "WorldLabel.create supplier result descriptor, used only when no non-null label is stored; a null result is put in the map and then throws at the x assignment.",
+          "used_by": [
+            "SourceUIState.source_ui_show_label_state"
+          ]
+        },
+        "label_remove_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "            if(label != null) label.remove();",
+          "rule": "Whether the delete leg label remove callee throws; the map entry is already erased.",
+          "used_by": [
+            "SourceUIState.source_ui_show_label_state"
+          ]
+        },
+        "label_add_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        label.add();",
+          "rule": "Whether the final entity add callee throws; the map and all five fields are already updated.",
+          "used_by": [
+            "SourceUIState.source_ui_show_label_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UIShowLabelProof",
+      "rule": "Source-backed UI.showLabel(String,int,float,float,float,int) state."
+    },
+    "source_ui_show_label_state_result": {
+      "status": "active",
+      "owner": "SourceUIState.source_ui_show_label_state",
+      "source_slice": "N2929",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        label.add();",
+          "rule": "Ordered descriptor ops: delete leg labels remove then optional label remove; show leg labels get, optional create and put, the five field assignments in order, then label add.",
+          "used_by": [
+            "SourceUIState.source_ui_show_label_state"
+          ]
+        },
+        "label": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        var label = labels.get(id, WorldLabel::create); // todo: pool?",
+          "rule": "Label descriptor after the five assignments in the show leg, null in the delete leg or when the supplier result is null; fontSize, parent and z keep their previous values.",
+          "used_by": [
+            "SourceUIState.source_ui_show_label_state"
+          ]
+        },
+        "labels": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "            var label = labels.remove(id);",
+          "rule": "Labels map after the call: delete removes the entry first, show puts only on the supplier leg, other ids kept.",
+          "used_by": [
+            "SourceUIState.source_ui_show_label_state"
+          ]
+        },
+        "label_created": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        var label = labels.get(id, WorldLabel::create); // todo: pool?",
+          "rule": "True when the supplier ran because the id was absent or stored null.",
+          "used_by": [
+            "SourceUIState.source_ui_show_label_state"
+          ]
+        },
+        "label_reused": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        var label = labels.get(id, WorldLabel::create); // todo: pool?",
+          "rule": "True when a stored non-null label was reused as the same object.",
+          "used_by": [
+            "SourceUIState.source_ui_show_label_state"
+          ]
+        },
+        "deleted_label": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "            var label = labels.remove(id);",
+          "rule": "Label returned by the delete leg map removal, or null when missing or in the show leg.",
+          "used_by": [
+            "SourceUIState.source_ui_show_label_state"
+          ]
+        },
+        "deleted_label_removed": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "            if(label != null) label.remove();",
+          "rule": "True only when the delete leg found a label and its remove callee completed.",
+          "used_by": [
+            "SourceUIState.source_ui_show_label_state"
+          ]
+        },
+        "added": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        label.add();",
+          "rule": "True once the final entity add completes; false in the delete leg or when the add throws.",
+          "used_by": [
+            "SourceUIState.source_ui_show_label_state"
+          ]
+        },
+        "flags_byte": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        label.flags = (byte)flags; // flag | flag2 at call site turns it into an int so the flags param here has to be int or casting has to be done at every call site",
+          "rule": "Flags after the Java byte narrowing wrap.",
+          "used_by": [
+            "SourceUIState.source_ui_show_label_state"
+          ]
+        },
+        "text": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        label.text = info;",
+          "rule": "Text assigned to the label verbatim in the show leg, empty in the delete leg; a leading at-sign stays literal.",
+          "used_by": [
+            "SourceUIState.source_ui_show_label_state"
+          ]
+        },
+        "duration": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        label.duration = duration;",
+          "rule": "Duration verbatim, negative and NaN kept.",
+          "used_by": [
+            "SourceUIState.source_ui_show_label_state"
+          ]
+        },
+        "thrown_error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        label.x = worldx;",
+          "rule": "NullPointerException for a null supplier result, callee_throw for a throwing remove or add, else null.",
+          "used_by": [
+            "SourceUIState.source_ui_show_label_state"
+          ]
+        },
+        "thrown_stage": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        label.x = worldx;",
+          "rule": "label_x_assign, label_remove or label_add for the throwing stage, else null.",
+          "used_by": [
+            "SourceUIState.source_ui_show_label_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UIShowLabelProof",
+      "rule": "Source-backed UI.showLabel(String,int,float,float,float,int) state."
     }
   },
   "version": 1
