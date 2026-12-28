@@ -174537,6 +174537,430 @@
       ],
       "runtime_proof": "/root/C08RendererDrawBackgroundProof",
       "rule": "Source-backed Renderer.drawBackground() state."
+    },
+    "SourceContentRegistryRuntimeState.source_status_effect_draw_state": {
+      "status": "active",
+      "source_slice": "N2950",
+      "java_source": "core/src/mindustry/type/StatusEffect.java",
+      "source_method": "StatusEffect.draw(Unit)",
+      "params": [
+        {
+          "name": "unit",
+          "type": "Variant",
+          "schema": "source_status_effect_draw_state_input.unit"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "thrown_error",
+        "thrown_stage"
+      ],
+      "tests": [
+        "test_c08_status_effect_draw_registration",
+        "test_all_c08_status_effect_draw_input_evidence_is_exact",
+        "test_status_effect_draw_state",
+        "test_reference_graph_and_actual_c08_status_effect_draw"
+      ],
+      "runtime_proof": "/root/C08StatusEffectDrawProof",
+      "rule": "Source-backed StatusEffect.draw(Unit) state."
+    },
+    "SourceUnitTypeState.source_unit_type_draw_trail_state": {
+      "status": "active",
+      "source_slice": "N2950",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "source_method": "UnitType.drawTrail(Unit)",
+      "params": [
+        {
+          "name": "unit_null",
+          "type": "bool",
+          "schema": "source_unit_type_draw_trail_state_input.unit_null"
+        },
+        {
+          "name": "trail_present",
+          "type": "bool",
+          "schema": "source_unit_type_draw_trail_state_input.trail_present"
+        },
+        {
+          "name": "trail_length",
+          "type": "int",
+          "schema": "source_unit_type_draw_trail_state_input.trail_length"
+        },
+        {
+          "name": "trail_color",
+          "type": "Variant",
+          "schema": "source_unit_type_draw_trail_state_input.trail_color"
+        },
+        {
+          "name": "team_null",
+          "type": "bool",
+          "schema": "source_unit_type_draw_trail_state_input.team_null"
+        },
+        {
+          "name": "team_color",
+          "type": "Variant",
+          "schema": "source_unit_type_draw_trail_state_input.team_color"
+        },
+        {
+          "name": "engine_size",
+          "type": "float",
+          "schema": "source_unit_type_draw_trail_state_input.engine_size"
+        },
+        {
+          "name": "time",
+          "type": "float",
+          "schema": "source_unit_type_draw_trail_state_input.time"
+        },
+        {
+          "name": "use_engine_elevation",
+          "type": "bool",
+          "schema": "source_unit_type_draw_trail_state_input.use_engine_elevation"
+        },
+        {
+          "name": "unit_elevation",
+          "type": "float",
+          "schema": "source_unit_type_draw_trail_state_input.unit_elevation"
+        },
+        {
+          "name": "trail_scl",
+          "type": "float",
+          "schema": "source_unit_type_draw_trail_state_input.trail_scl"
+        },
+        {
+          "name": "draw_throws",
+          "type": "bool",
+          "schema": "source_unit_type_draw_trail_state_input.draw_throws"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "trail_created",
+        "color_used",
+        "width",
+        "thrown_error",
+        "thrown_stage"
+      ],
+      "tests": [
+        "test_c08_unit_type_draw_trail_registration",
+        "test_all_c08_unit_type_draw_trail_input_evidence_is_exact",
+        "test_unit_type_draw_trail_state",
+        "test_reference_graph_and_actual_c08_unit_type_draw_trail"
+      ],
+      "runtime_proof": "/root/C08UnitTypeDrawTrailProof",
+      "rule": "Source-backed UnitType.drawTrail(Unit) state."
+    },
+    "SourceUnitTypeState.source_unit_type_draw_cell_state": {
+      "status": "active",
+      "source_slice": "N2950",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "source_method": "UnitType.drawCell(Unit)",
+      "params": [
+        {
+          "name": "unit_null",
+          "type": "bool",
+          "schema": "source_unit_type_draw_cell_state_input.unit_null"
+        },
+        {
+          "name": "apply_color_throws",
+          "type": "bool",
+          "schema": "source_unit_type_draw_cell_state_input.apply_color_throws"
+        },
+        {
+          "name": "cell_color",
+          "type": "Variant",
+          "schema": "source_unit_type_draw_cell_state_input.cell_color"
+        },
+        {
+          "name": "cell_color_throws",
+          "type": "bool",
+          "schema": "source_unit_type_draw_cell_state_input.cell_color_throws"
+        },
+        {
+          "name": "cell_region",
+          "type": "Variant",
+          "schema": "source_unit_type_draw_cell_state_input.cell_region"
+        },
+        {
+          "name": "unit_x",
+          "type": "float",
+          "schema": "source_unit_type_draw_cell_state_input.unit_x"
+        },
+        {
+          "name": "unit_y",
+          "type": "float",
+          "schema": "source_unit_type_draw_cell_state_input.unit_y"
+        },
+        {
+          "name": "unit_rotation",
+          "type": "float",
+          "schema": "source_unit_type_draw_cell_state_input.unit_rotation"
+        },
+        {
+          "name": "rect_throws",
+          "type": "bool",
+          "schema": "source_unit_type_draw_cell_state_input.rect_throws"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "rect_angle",
+        "reset_called",
+        "thrown_error",
+        "thrown_stage"
+      ],
+      "tests": [
+        "test_c08_unit_type_draw_cell_registration",
+        "test_all_c08_unit_type_draw_cell_input_evidence_is_exact",
+        "test_unit_type_draw_cell_state",
+        "test_reference_graph_and_actual_c08_unit_type_draw_cell"
+      ],
+      "runtime_proof": "/root/C08UnitTypeDrawCellProof",
+      "rule": "Source-backed UnitType.drawCell(Unit) state."
+    },
+    "SourceUnitTypeState.source_unit_type_draw_light_state": {
+      "status": "active",
+      "source_slice": "N2950",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "source_method": "UnitType.drawLight(Unit)",
+      "params": [
+        {
+          "name": "unit_null",
+          "type": "bool",
+          "schema": "source_unit_type_draw_light_state_input.unit_null"
+        },
+        {
+          "name": "light_radius",
+          "type": "float",
+          "schema": "source_unit_type_draw_light_state_input.light_radius"
+        },
+        {
+          "name": "unit_x",
+          "type": "float",
+          "schema": "source_unit_type_draw_light_state_input.unit_x"
+        },
+        {
+          "name": "unit_y",
+          "type": "float",
+          "schema": "source_unit_type_draw_light_state_input.unit_y"
+        },
+        {
+          "name": "light_color",
+          "type": "Variant",
+          "schema": "source_unit_type_draw_light_state_input.light_color"
+        },
+        {
+          "name": "light_opacity",
+          "type": "float",
+          "schema": "source_unit_type_draw_light_state_input.light_opacity"
+        },
+        {
+          "name": "light_throws",
+          "type": "bool",
+          "schema": "source_unit_type_draw_light_state_input.light_throws"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "light_called",
+        "thrown_error",
+        "thrown_stage"
+      ],
+      "tests": [
+        "test_c08_unit_type_draw_light_registration",
+        "test_all_c08_unit_type_draw_light_input_evidence_is_exact",
+        "test_unit_type_draw_light_state",
+        "test_reference_graph_and_actual_c08_unit_type_draw_light"
+      ],
+      "runtime_proof": "/root/C08UnitTypeDrawLightProof",
+      "rule": "Source-backed UnitType.drawLight(Unit) state."
+    },
+    "SourceContentRegistryRuntimeState.source_status_effect_draw_state; SourceUnitTypeState.source_unit_type_draw_trail_state; SourceUnitTypeState.source_unit_type_draw_cell_state; SourceUnitTypeState.source_unit_type_draw_light_state": {
+      "status": "active",
+      "source_slice": "N2950",
+      "java_source": "core/src/mindustry/type/StatusEffect.java; core/src/mindustry/type/UnitType.java",
+      "source_method": "StatusEffect.draw(Unit); UnitType.drawTrail(Unit); UnitType.drawCell(Unit); UnitType.drawLight(Unit)",
+      "params": [
+        {
+          "name": "unit",
+          "type": "Variant",
+          "schema": "source_status_effect_draw_state_input.unit"
+        },
+        {
+          "name": "unit_null",
+          "type": "bool",
+          "schema": "source_unit_type_draw_trail_state_input.unit_null"
+        },
+        {
+          "name": "trail_present",
+          "type": "bool",
+          "schema": "source_unit_type_draw_trail_state_input.trail_present"
+        },
+        {
+          "name": "trail_length",
+          "type": "int",
+          "schema": "source_unit_type_draw_trail_state_input.trail_length"
+        },
+        {
+          "name": "trail_color",
+          "type": "Variant",
+          "schema": "source_unit_type_draw_trail_state_input.trail_color"
+        },
+        {
+          "name": "team_null",
+          "type": "bool",
+          "schema": "source_unit_type_draw_trail_state_input.team_null"
+        },
+        {
+          "name": "team_color",
+          "type": "Variant",
+          "schema": "source_unit_type_draw_trail_state_input.team_color"
+        },
+        {
+          "name": "engine_size",
+          "type": "float",
+          "schema": "source_unit_type_draw_trail_state_input.engine_size"
+        },
+        {
+          "name": "time",
+          "type": "float",
+          "schema": "source_unit_type_draw_trail_state_input.time"
+        },
+        {
+          "name": "use_engine_elevation",
+          "type": "bool",
+          "schema": "source_unit_type_draw_trail_state_input.use_engine_elevation"
+        },
+        {
+          "name": "unit_elevation",
+          "type": "float",
+          "schema": "source_unit_type_draw_trail_state_input.unit_elevation"
+        },
+        {
+          "name": "trail_scl",
+          "type": "float",
+          "schema": "source_unit_type_draw_trail_state_input.trail_scl"
+        },
+        {
+          "name": "draw_throws",
+          "type": "bool",
+          "schema": "source_unit_type_draw_trail_state_input.draw_throws"
+        },
+        {
+          "name": "unit_null",
+          "type": "bool",
+          "schema": "source_unit_type_draw_cell_state_input.unit_null"
+        },
+        {
+          "name": "apply_color_throws",
+          "type": "bool",
+          "schema": "source_unit_type_draw_cell_state_input.apply_color_throws"
+        },
+        {
+          "name": "cell_color",
+          "type": "Variant",
+          "schema": "source_unit_type_draw_cell_state_input.cell_color"
+        },
+        {
+          "name": "cell_color_throws",
+          "type": "bool",
+          "schema": "source_unit_type_draw_cell_state_input.cell_color_throws"
+        },
+        {
+          "name": "cell_region",
+          "type": "Variant",
+          "schema": "source_unit_type_draw_cell_state_input.cell_region"
+        },
+        {
+          "name": "unit_x",
+          "type": "float",
+          "schema": "source_unit_type_draw_cell_state_input.unit_x"
+        },
+        {
+          "name": "unit_y",
+          "type": "float",
+          "schema": "source_unit_type_draw_cell_state_input.unit_y"
+        },
+        {
+          "name": "unit_rotation",
+          "type": "float",
+          "schema": "source_unit_type_draw_cell_state_input.unit_rotation"
+        },
+        {
+          "name": "rect_throws",
+          "type": "bool",
+          "schema": "source_unit_type_draw_cell_state_input.rect_throws"
+        },
+        {
+          "name": "unit_null",
+          "type": "bool",
+          "schema": "source_unit_type_draw_light_state_input.unit_null"
+        },
+        {
+          "name": "light_radius",
+          "type": "float",
+          "schema": "source_unit_type_draw_light_state_input.light_radius"
+        },
+        {
+          "name": "unit_x",
+          "type": "float",
+          "schema": "source_unit_type_draw_light_state_input.unit_x"
+        },
+        {
+          "name": "unit_y",
+          "type": "float",
+          "schema": "source_unit_type_draw_light_state_input.unit_y"
+        },
+        {
+          "name": "light_color",
+          "type": "Variant",
+          "schema": "source_unit_type_draw_light_state_input.light_color"
+        },
+        {
+          "name": "light_opacity",
+          "type": "float",
+          "schema": "source_unit_type_draw_light_state_input.light_opacity"
+        },
+        {
+          "name": "light_throws",
+          "type": "bool",
+          "schema": "source_unit_type_draw_light_state_input.light_throws"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "thrown_error",
+        "thrown_stage",
+        "trail_created",
+        "color_used",
+        "width",
+        "rect_angle",
+        "reset_called",
+        "light_called"
+      ],
+      "tests": [
+        "test_c08_status_effect_draw_registration",
+        "test_all_c08_status_effect_draw_input_evidence_is_exact",
+        "test_status_effect_draw_state",
+        "test_reference_graph_and_actual_c08_status_effect_draw",
+        "test_c08_unit_type_draw_trail_registration",
+        "test_all_c08_unit_type_draw_trail_input_evidence_is_exact",
+        "test_unit_type_draw_trail_state",
+        "test_reference_graph_and_actual_c08_unit_type_draw_trail",
+        "test_c08_unit_type_draw_cell_registration",
+        "test_all_c08_unit_type_draw_cell_input_evidence_is_exact",
+        "test_unit_type_draw_cell_state",
+        "test_reference_graph_and_actual_c08_unit_type_draw_cell",
+        "test_c08_unit_type_draw_light_registration",
+        "test_all_c08_unit_type_draw_light_input_evidence_is_exact",
+        "test_unit_type_draw_light_state",
+        "test_reference_graph_and_actual_c08_unit_type_draw_light"
+      ],
+      "runtime_proof": "/root/C08StatusEffectDrawProof; /root/C08UnitTypeDrawTrailProof; /root/C08UnitTypeDrawCellProof; /root/C08UnitTypeDrawLightProof",
+      "rule": "Source-backed StatusEffect.draw(Unit); UnitType.drawTrail(Unit); UnitType.drawCell(Unit); UnitType.drawLight(Unit) state."
     }
   },
   "policy": {

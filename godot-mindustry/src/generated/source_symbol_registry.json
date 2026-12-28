@@ -407913,6 +407913,758 @@
         "test_reference_graph_and_actual_c08_renderer_draw_background"
       ],
       "runtime_proof": "/root/C08RendererDrawBackgroundProof"
+    },
+    "source_status_effect_draw_state_input.unit": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_status_effect_draw_state",
+      "godot_symbol": "source_status_effect_draw_state_input.unit",
+      "java_source": "core/src/mindustry/type/StatusEffect.java",
+      "java_method": "StatusEffect.draw(Unit)",
+      "java_expr": "    public void draw(Unit unit){",
+      "rule": "Unit token forwarded nowhere; the empty base body ignores it, null included.",
+      "tests": [
+        "test_c08_status_effect_draw_registration",
+        "test_all_c08_status_effect_draw_input_evidence_is_exact",
+        "test_status_effect_draw_state",
+        "test_reference_graph_and_actual_c08_status_effect_draw"
+      ],
+      "runtime_proof": "/root/C08StatusEffectDrawProof"
+    },
+    "source_status_effect_draw_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_status_effect_draw_state",
+      "godot_symbol": "source_status_effect_draw_state_result.ops",
+      "java_source": "core/src/mindustry/type/StatusEffect.java",
+      "java_method": "StatusEffect.draw(Unit)",
+      "java_expr": "    public void draw(Unit unit){",
+      "rule": "Always empty: the base body has no statements.",
+      "tests": [
+        "test_c08_status_effect_draw_registration",
+        "test_all_c08_status_effect_draw_input_evidence_is_exact",
+        "test_status_effect_draw_state",
+        "test_reference_graph_and_actual_c08_status_effect_draw"
+      ],
+      "runtime_proof": "/root/C08StatusEffectDrawProof"
+    },
+    "source_status_effect_draw_state_result.thrown_error": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_status_effect_draw_state",
+      "godot_symbol": "source_status_effect_draw_state_result.thrown_error",
+      "java_source": "core/src/mindustry/type/StatusEffect.java",
+      "java_method": "StatusEffect.draw(Unit)",
+      "java_expr": "    public void draw(Unit unit){",
+      "rule": "Always null; even a null unit cannot throw in an empty body.",
+      "tests": [
+        "test_c08_status_effect_draw_registration",
+        "test_all_c08_status_effect_draw_input_evidence_is_exact",
+        "test_status_effect_draw_state",
+        "test_reference_graph_and_actual_c08_status_effect_draw"
+      ],
+      "runtime_proof": "/root/C08StatusEffectDrawProof"
+    },
+    "source_status_effect_draw_state_result.thrown_stage": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_status_effect_draw_state",
+      "godot_symbol": "source_status_effect_draw_state_result.thrown_stage",
+      "java_source": "core/src/mindustry/type/StatusEffect.java",
+      "java_method": "StatusEffect.draw(Unit)",
+      "java_expr": "    public void draw(Unit unit){",
+      "rule": "Always null.",
+      "tests": [
+        "test_c08_status_effect_draw_registration",
+        "test_all_c08_status_effect_draw_input_evidence_is_exact",
+        "test_status_effect_draw_state",
+        "test_reference_graph_and_actual_c08_status_effect_draw"
+      ],
+      "runtime_proof": "/root/C08StatusEffectDrawProof"
+    },
+    "source_unit_type_draw_trail_state_input.unit_null": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_draw_trail_state",
+      "godot_symbol": "source_unit_type_draw_trail_state_input.unit_null",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.drawTrail(Unit)",
+      "java_expr": "        if(unit.trail == null){",
+      "rule": "True when unit is null; explodes at the trail read.",
+      "tests": [
+        "test_c08_unit_type_draw_trail_registration",
+        "test_all_c08_unit_type_draw_trail_input_evidence_is_exact",
+        "test_unit_type_draw_trail_state",
+        "test_reference_graph_and_actual_c08_unit_type_draw_trail"
+      ],
+      "runtime_proof": "/root/C08UnitTypeDrawTrailProof"
+    },
+    "source_unit_type_draw_trail_state_input.trail_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_draw_trail_state",
+      "godot_symbol": "source_unit_type_draw_trail_state_input.trail_present",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.drawTrail(Unit)",
+      "java_expr": "        if(unit.trail == null){",
+      "rule": "True when unit.trail already exists; no creation.",
+      "tests": [
+        "test_c08_unit_type_draw_trail_registration",
+        "test_all_c08_unit_type_draw_trail_input_evidence_is_exact",
+        "test_unit_type_draw_trail_state",
+        "test_reference_graph_and_actual_c08_unit_type_draw_trail"
+      ],
+      "runtime_proof": "/root/C08UnitTypeDrawTrailProof"
+    },
+    "source_unit_type_draw_trail_state_input.trail_length": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_draw_trail_state",
+      "godot_symbol": "source_unit_type_draw_trail_state_input.trail_length",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.drawTrail(Unit)",
+      "java_expr": "            unit.trail = new Trail(trailLength);",
+      "rule": "Trail capacity forwarded verbatim, 0 default included.",
+      "tests": [
+        "test_c08_unit_type_draw_trail_registration",
+        "test_all_c08_unit_type_draw_trail_input_evidence_is_exact",
+        "test_unit_type_draw_trail_state",
+        "test_reference_graph_and_actual_c08_unit_type_draw_trail"
+      ],
+      "runtime_proof": "/root/C08UnitTypeDrawTrailProof"
+    },
+    "source_unit_type_draw_trail_state_input.trail_color": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_draw_trail_state",
+      "godot_symbol": "source_unit_type_draw_trail_state_input.trail_color",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.drawTrail(Unit)",
+      "java_expr": "        trail.draw(trailColor == null ? unit.team.color : trailColor, (engineSize + Mathf.absin(Time.time, 2f, engineSize / 4f) * (useEngineElevation ? unit.elevation : 1f)) * trailScl);",
+      "rule": "Explicit trail color token, or null to fall back to team color.",
+      "tests": [
+        "test_c08_unit_type_draw_trail_registration",
+        "test_all_c08_unit_type_draw_trail_input_evidence_is_exact",
+        "test_unit_type_draw_trail_state",
+        "test_reference_graph_and_actual_c08_unit_type_draw_trail"
+      ],
+      "runtime_proof": "/root/C08UnitTypeDrawTrailProof"
+    },
+    "source_unit_type_draw_trail_state_input.team_null": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_draw_trail_state",
+      "godot_symbol": "source_unit_type_draw_trail_state_input.team_null",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.drawTrail(Unit)",
+      "java_expr": "        trail.draw(trailColor == null ? unit.team.color : trailColor, (engineSize + Mathf.absin(Time.time, 2f, engineSize / 4f) * (useEngineElevation ? unit.elevation : 1f)) * trailScl);",
+      "rule": "True when unit.team is null; read only on the trailColor-null leg.",
+      "tests": [
+        "test_c08_unit_type_draw_trail_registration",
+        "test_all_c08_unit_type_draw_trail_input_evidence_is_exact",
+        "test_unit_type_draw_trail_state",
+        "test_reference_graph_and_actual_c08_unit_type_draw_trail"
+      ],
+      "runtime_proof": "/root/C08UnitTypeDrawTrailProof"
+    },
+    "source_unit_type_draw_trail_state_input.team_color": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_draw_trail_state",
+      "godot_symbol": "source_unit_type_draw_trail_state_input.team_color",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.drawTrail(Unit)",
+      "java_expr": "        trail.draw(trailColor == null ? unit.team.color : trailColor, (engineSize + Mathf.absin(Time.time, 2f, engineSize / 4f) * (useEngineElevation ? unit.elevation : 1f)) * trailScl);",
+      "rule": "Team color token used when trailColor is null.",
+      "tests": [
+        "test_c08_unit_type_draw_trail_registration",
+        "test_all_c08_unit_type_draw_trail_input_evidence_is_exact",
+        "test_unit_type_draw_trail_state",
+        "test_reference_graph_and_actual_c08_unit_type_draw_trail"
+      ],
+      "runtime_proof": "/root/C08UnitTypeDrawTrailProof"
+    },
+    "source_unit_type_draw_trail_state_input.engine_size": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_draw_trail_state",
+      "godot_symbol": "source_unit_type_draw_trail_state_input.engine_size",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.drawTrail(Unit)",
+      "java_expr": "        trail.draw(trailColor == null ? unit.team.color : trailColor, (engineSize + Mathf.absin(Time.time, 2f, engineSize / 4f) * (useEngineElevation ? unit.elevation : 1f)) * trailScl);",
+      "rule": "Engine size, 2.5 default; absin magnitude is engineSize/4.",
+      "tests": [
+        "test_c08_unit_type_draw_trail_registration",
+        "test_all_c08_unit_type_draw_trail_input_evidence_is_exact",
+        "test_unit_type_draw_trail_state",
+        "test_reference_graph_and_actual_c08_unit_type_draw_trail"
+      ],
+      "runtime_proof": "/root/C08UnitTypeDrawTrailProof"
+    },
+    "source_unit_type_draw_trail_state_input.time": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_draw_trail_state",
+      "godot_symbol": "source_unit_type_draw_trail_state_input.time",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.drawTrail(Unit)",
+      "java_expr": "        trail.draw(trailColor == null ? unit.team.color : trailColor, (engineSize + Mathf.absin(Time.time, 2f, engineSize / 4f) * (useEngineElevation ? unit.elevation : 1f)) * trailScl);",
+      "rule": "Time.time fed to Mathf.absin(time, 2, engineSize/4).",
+      "tests": [
+        "test_c08_unit_type_draw_trail_registration",
+        "test_all_c08_unit_type_draw_trail_input_evidence_is_exact",
+        "test_unit_type_draw_trail_state",
+        "test_reference_graph_and_actual_c08_unit_type_draw_trail"
+      ],
+      "runtime_proof": "/root/C08UnitTypeDrawTrailProof"
+    },
+    "source_unit_type_draw_trail_state_input.use_engine_elevation": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_draw_trail_state",
+      "godot_symbol": "source_unit_type_draw_trail_state_input.use_engine_elevation",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.drawTrail(Unit)",
+      "java_expr": "        trail.draw(trailColor == null ? unit.team.color : trailColor, (engineSize + Mathf.absin(Time.time, 2f, engineSize / 4f) * (useEngineElevation ? unit.elevation : 1f)) * trailScl);",
+      "rule": "True scales the absin term by unit elevation, false by exactly 1.",
+      "tests": [
+        "test_c08_unit_type_draw_trail_registration",
+        "test_all_c08_unit_type_draw_trail_input_evidence_is_exact",
+        "test_unit_type_draw_trail_state",
+        "test_reference_graph_and_actual_c08_unit_type_draw_trail"
+      ],
+      "runtime_proof": "/root/C08UnitTypeDrawTrailProof"
+    },
+    "source_unit_type_draw_trail_state_input.unit_elevation": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_draw_trail_state",
+      "godot_symbol": "source_unit_type_draw_trail_state_input.unit_elevation",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.drawTrail(Unit)",
+      "java_expr": "        trail.draw(trailColor == null ? unit.team.color : trailColor, (engineSize + Mathf.absin(Time.time, 2f, engineSize / 4f) * (useEngineElevation ? unit.elevation : 1f)) * trailScl);",
+      "rule": "Unit elevation read only when useEngineElevation.",
+      "tests": [
+        "test_c08_unit_type_draw_trail_registration",
+        "test_all_c08_unit_type_draw_trail_input_evidence_is_exact",
+        "test_unit_type_draw_trail_state",
+        "test_reference_graph_and_actual_c08_unit_type_draw_trail"
+      ],
+      "runtime_proof": "/root/C08UnitTypeDrawTrailProof"
+    },
+    "source_unit_type_draw_trail_state_input.trail_scl": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_draw_trail_state",
+      "godot_symbol": "source_unit_type_draw_trail_state_input.trail_scl",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.drawTrail(Unit)",
+      "java_expr": "        trail.draw(trailColor == null ? unit.team.color : trailColor, (engineSize + Mathf.absin(Time.time, 2f, engineSize / 4f) * (useEngineElevation ? unit.elevation : 1f)) * trailScl);",
+      "rule": "Outer width scale, 1 default.",
+      "tests": [
+        "test_c08_unit_type_draw_trail_registration",
+        "test_all_c08_unit_type_draw_trail_input_evidence_is_exact",
+        "test_unit_type_draw_trail_state",
+        "test_reference_graph_and_actual_c08_unit_type_draw_trail"
+      ],
+      "runtime_proof": "/root/C08UnitTypeDrawTrailProof"
+    },
+    "source_unit_type_draw_trail_state_input.draw_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_draw_trail_state",
+      "godot_symbol": "source_unit_type_draw_trail_state_input.draw_throws",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.drawTrail(Unit)",
+      "java_expr": "        trail.draw(trailColor == null ? unit.team.color : trailColor, (engineSize + Mathf.absin(Time.time, 2f, engineSize / 4f) * (useEngineElevation ? unit.elevation : 1f)) * trailScl);",
+      "rule": "True when Trail.draw itself throws after the call.",
+      "tests": [
+        "test_c08_unit_type_draw_trail_registration",
+        "test_all_c08_unit_type_draw_trail_input_evidence_is_exact",
+        "test_unit_type_draw_trail_state",
+        "test_reference_graph_and_actual_c08_unit_type_draw_trail"
+      ],
+      "runtime_proof": "/root/C08UnitTypeDrawTrailProof"
+    },
+    "source_unit_type_draw_trail_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_draw_trail_state",
+      "godot_symbol": "source_unit_type_draw_trail_state_result.ops",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.drawTrail(Unit)",
+      "java_expr": "        trail.draw(trailColor == null ? unit.team.color : trailColor, (engineSize + Mathf.absin(Time.time, 2f, engineSize / 4f) * (useEngineElevation ? unit.elevation : 1f)) * trailScl);",
+      "rule": "trail_create (only when absent) then trail_draw with resolved color and width.",
+      "tests": [
+        "test_c08_unit_type_draw_trail_registration",
+        "test_all_c08_unit_type_draw_trail_input_evidence_is_exact",
+        "test_unit_type_draw_trail_state",
+        "test_reference_graph_and_actual_c08_unit_type_draw_trail"
+      ],
+      "runtime_proof": "/root/C08UnitTypeDrawTrailProof"
+    },
+    "source_unit_type_draw_trail_state_result.trail_created": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_draw_trail_state",
+      "godot_symbol": "source_unit_type_draw_trail_state_result.trail_created",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.drawTrail(Unit)",
+      "java_expr": "            unit.trail = new Trail(trailLength);",
+      "rule": "True only when a new Trail was assigned into the unit.",
+      "tests": [
+        "test_c08_unit_type_draw_trail_registration",
+        "test_all_c08_unit_type_draw_trail_input_evidence_is_exact",
+        "test_unit_type_draw_trail_state",
+        "test_reference_graph_and_actual_c08_unit_type_draw_trail"
+      ],
+      "runtime_proof": "/root/C08UnitTypeDrawTrailProof"
+    },
+    "source_unit_type_draw_trail_state_result.color_used": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_draw_trail_state",
+      "godot_symbol": "source_unit_type_draw_trail_state_result.color_used",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.drawTrail(Unit)",
+      "java_expr": "        trail.draw(trailColor == null ? unit.team.color : trailColor, (engineSize + Mathf.absin(Time.time, 2f, engineSize / 4f) * (useEngineElevation ? unit.elevation : 1f)) * trailScl);",
+      "rule": "trailColor when non-null, else team color; null when thrown before resolution.",
+      "tests": [
+        "test_c08_unit_type_draw_trail_registration",
+        "test_all_c08_unit_type_draw_trail_input_evidence_is_exact",
+        "test_unit_type_draw_trail_state",
+        "test_reference_graph_and_actual_c08_unit_type_draw_trail"
+      ],
+      "runtime_proof": "/root/C08UnitTypeDrawTrailProof"
+    },
+    "source_unit_type_draw_trail_state_result.width": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_draw_trail_state",
+      "godot_symbol": "source_unit_type_draw_trail_state_result.width",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.drawTrail(Unit)",
+      "java_expr": "        trail.draw(trailColor == null ? unit.team.color : trailColor, (engineSize + Mathf.absin(Time.time, 2f, engineSize / 4f) * (useEngineElevation ? unit.elevation : 1f)) * trailScl);",
+      "rule": "(engineSize + absin(time,2,engineSize/4) * elevationFactor) * trailScl, float32 stepwise; null when thrown before.",
+      "tests": [
+        "test_c08_unit_type_draw_trail_registration",
+        "test_all_c08_unit_type_draw_trail_input_evidence_is_exact",
+        "test_unit_type_draw_trail_state",
+        "test_reference_graph_and_actual_c08_unit_type_draw_trail"
+      ],
+      "runtime_proof": "/root/C08UnitTypeDrawTrailProof"
+    },
+    "source_unit_type_draw_trail_state_result.thrown_error": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_draw_trail_state",
+      "godot_symbol": "source_unit_type_draw_trail_state_result.thrown_error",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.drawTrail(Unit)",
+      "java_expr": "        if(unit.trail == null){",
+      "rule": "NullPointerException / TrailDrawThrow token, else null.",
+      "tests": [
+        "test_c08_unit_type_draw_trail_registration",
+        "test_all_c08_unit_type_draw_trail_input_evidence_is_exact",
+        "test_unit_type_draw_trail_state",
+        "test_reference_graph_and_actual_c08_unit_type_draw_trail"
+      ],
+      "runtime_proof": "/root/C08UnitTypeDrawTrailProof"
+    },
+    "source_unit_type_draw_trail_state_result.thrown_stage": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_draw_trail_state",
+      "godot_symbol": "source_unit_type_draw_trail_state_result.thrown_stage",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.drawTrail(Unit)",
+      "java_expr": "        if(unit.trail == null){",
+      "rule": "unit_trail, team_color or trail_draw when thrown, else null.",
+      "tests": [
+        "test_c08_unit_type_draw_trail_registration",
+        "test_all_c08_unit_type_draw_trail_input_evidence_is_exact",
+        "test_unit_type_draw_trail_state",
+        "test_reference_graph_and_actual_c08_unit_type_draw_trail"
+      ],
+      "runtime_proof": "/root/C08UnitTypeDrawTrailProof"
+    },
+    "source_unit_type_draw_cell_state_input.unit_null": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_draw_cell_state",
+      "godot_symbol": "source_unit_type_draw_cell_state_input.unit_null",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.drawCell(Unit)",
+      "java_expr": "        applyColor(unit);",
+      "rule": "True when unit is null; explodes inside applyColor first.",
+      "tests": [
+        "test_c08_unit_type_draw_cell_registration",
+        "test_all_c08_unit_type_draw_cell_input_evidence_is_exact",
+        "test_unit_type_draw_cell_state",
+        "test_reference_graph_and_actual_c08_unit_type_draw_cell"
+      ],
+      "runtime_proof": "/root/C08UnitTypeDrawCellProof"
+    },
+    "source_unit_type_draw_cell_state_input.apply_color_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_draw_cell_state",
+      "godot_symbol": "source_unit_type_draw_cell_state_input.apply_color_throws",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.drawCell(Unit)",
+      "java_expr": "        applyColor(unit);",
+      "rule": "True when applyColor itself throws.",
+      "tests": [
+        "test_c08_unit_type_draw_cell_registration",
+        "test_all_c08_unit_type_draw_cell_input_evidence_is_exact",
+        "test_unit_type_draw_cell_state",
+        "test_reference_graph_and_actual_c08_unit_type_draw_cell"
+      ],
+      "runtime_proof": "/root/C08UnitTypeDrawCellProof"
+    },
+    "source_unit_type_draw_cell_state_input.cell_color": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_draw_cell_state",
+      "godot_symbol": "source_unit_type_draw_cell_state_input.cell_color",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.drawCell(Unit)",
+      "java_expr": "        Draw.color(cellColor(unit));",
+      "rule": "cellColor(unit) callee result forwarded to Draw.color.",
+      "tests": [
+        "test_c08_unit_type_draw_cell_registration",
+        "test_all_c08_unit_type_draw_cell_input_evidence_is_exact",
+        "test_unit_type_draw_cell_state",
+        "test_reference_graph_and_actual_c08_unit_type_draw_cell"
+      ],
+      "runtime_proof": "/root/C08UnitTypeDrawCellProof"
+    },
+    "source_unit_type_draw_cell_state_input.cell_color_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_draw_cell_state",
+      "godot_symbol": "source_unit_type_draw_cell_state_input.cell_color_throws",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.drawCell(Unit)",
+      "java_expr": "        Draw.color(cellColor(unit));",
+      "rule": "True when cellColor(unit) throws before Draw.color.",
+      "tests": [
+        "test_c08_unit_type_draw_cell_registration",
+        "test_all_c08_unit_type_draw_cell_input_evidence_is_exact",
+        "test_unit_type_draw_cell_state",
+        "test_reference_graph_and_actual_c08_unit_type_draw_cell"
+      ],
+      "runtime_proof": "/root/C08UnitTypeDrawCellProof"
+    },
+    "source_unit_type_draw_cell_state_input.cell_region": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_draw_cell_state",
+      "godot_symbol": "source_unit_type_draw_cell_state_input.cell_region",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.drawCell(Unit)",
+      "java_expr": "        Draw.rect(cellRegion, unit.x, unit.y, unit.rotation - 90);",
+      "rule": "Cell region token forwarded to Draw.rect.",
+      "tests": [
+        "test_c08_unit_type_draw_cell_registration",
+        "test_all_c08_unit_type_draw_cell_input_evidence_is_exact",
+        "test_unit_type_draw_cell_state",
+        "test_reference_graph_and_actual_c08_unit_type_draw_cell"
+      ],
+      "runtime_proof": "/root/C08UnitTypeDrawCellProof"
+    },
+    "source_unit_type_draw_cell_state_input.unit_x": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_draw_cell_state",
+      "godot_symbol": "source_unit_type_draw_cell_state_input.unit_x",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.drawCell(Unit)",
+      "java_expr": "        Draw.rect(cellRegion, unit.x, unit.y, unit.rotation - 90);",
+      "rule": "Unit x forwarded verbatim.",
+      "tests": [
+        "test_c08_unit_type_draw_cell_registration",
+        "test_all_c08_unit_type_draw_cell_input_evidence_is_exact",
+        "test_unit_type_draw_cell_state",
+        "test_reference_graph_and_actual_c08_unit_type_draw_cell"
+      ],
+      "runtime_proof": "/root/C08UnitTypeDrawCellProof"
+    },
+    "source_unit_type_draw_cell_state_input.unit_y": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_draw_cell_state",
+      "godot_symbol": "source_unit_type_draw_cell_state_input.unit_y",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.drawCell(Unit)",
+      "java_expr": "        Draw.rect(cellRegion, unit.x, unit.y, unit.rotation - 90);",
+      "rule": "Unit y forwarded verbatim.",
+      "tests": [
+        "test_c08_unit_type_draw_cell_registration",
+        "test_all_c08_unit_type_draw_cell_input_evidence_is_exact",
+        "test_unit_type_draw_cell_state",
+        "test_reference_graph_and_actual_c08_unit_type_draw_cell"
+      ],
+      "runtime_proof": "/root/C08UnitTypeDrawCellProof"
+    },
+    "source_unit_type_draw_cell_state_input.unit_rotation": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_draw_cell_state",
+      "godot_symbol": "source_unit_type_draw_cell_state_input.unit_rotation",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.drawCell(Unit)",
+      "java_expr": "        Draw.rect(cellRegion, unit.x, unit.y, unit.rotation - 90);",
+      "rule": "Unit rotation; rect angle is rotation - 90.",
+      "tests": [
+        "test_c08_unit_type_draw_cell_registration",
+        "test_all_c08_unit_type_draw_cell_input_evidence_is_exact",
+        "test_unit_type_draw_cell_state",
+        "test_reference_graph_and_actual_c08_unit_type_draw_cell"
+      ],
+      "runtime_proof": "/root/C08UnitTypeDrawCellProof"
+    },
+    "source_unit_type_draw_cell_state_input.rect_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_draw_cell_state",
+      "godot_symbol": "source_unit_type_draw_cell_state_input.rect_throws",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.drawCell(Unit)",
+      "java_expr": "        Draw.rect(cellRegion, unit.x, unit.y, unit.rotation - 90);",
+      "rule": "True when Draw.rect throws; Draw.reset then never runs.",
+      "tests": [
+        "test_c08_unit_type_draw_cell_registration",
+        "test_all_c08_unit_type_draw_cell_input_evidence_is_exact",
+        "test_unit_type_draw_cell_state",
+        "test_reference_graph_and_actual_c08_unit_type_draw_cell"
+      ],
+      "runtime_proof": "/root/C08UnitTypeDrawCellProof"
+    },
+    "source_unit_type_draw_cell_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_draw_cell_state",
+      "godot_symbol": "source_unit_type_draw_cell_state_result.ops",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.drawCell(Unit)",
+      "java_expr": "        Draw.rect(cellRegion, unit.x, unit.y, unit.rotation - 90);",
+      "rule": "apply_color, draw_color, draw_rect, draw_reset in Java order as reached.",
+      "tests": [
+        "test_c08_unit_type_draw_cell_registration",
+        "test_all_c08_unit_type_draw_cell_input_evidence_is_exact",
+        "test_unit_type_draw_cell_state",
+        "test_reference_graph_and_actual_c08_unit_type_draw_cell"
+      ],
+      "runtime_proof": "/root/C08UnitTypeDrawCellProof"
+    },
+    "source_unit_type_draw_cell_state_result.rect_angle": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_draw_cell_state",
+      "godot_symbol": "source_unit_type_draw_cell_state_result.rect_angle",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.drawCell(Unit)",
+      "java_expr": "        Draw.rect(cellRegion, unit.x, unit.y, unit.rotation - 90);",
+      "rule": "rotation - 90 once rect is reached, else null.",
+      "tests": [
+        "test_c08_unit_type_draw_cell_registration",
+        "test_all_c08_unit_type_draw_cell_input_evidence_is_exact",
+        "test_unit_type_draw_cell_state",
+        "test_reference_graph_and_actual_c08_unit_type_draw_cell"
+      ],
+      "runtime_proof": "/root/C08UnitTypeDrawCellProof"
+    },
+    "source_unit_type_draw_cell_state_result.reset_called": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_draw_cell_state",
+      "godot_symbol": "source_unit_type_draw_cell_state_result.reset_called",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.drawCell(Unit)",
+      "java_expr": "        Draw.rect(cellRegion, unit.x, unit.y, unit.rotation - 90);",
+      "rule": "True only when Draw.reset after the rect ran.",
+      "tests": [
+        "test_c08_unit_type_draw_cell_registration",
+        "test_all_c08_unit_type_draw_cell_input_evidence_is_exact",
+        "test_unit_type_draw_cell_state",
+        "test_reference_graph_and_actual_c08_unit_type_draw_cell"
+      ],
+      "runtime_proof": "/root/C08UnitTypeDrawCellProof"
+    },
+    "source_unit_type_draw_cell_state_result.thrown_error": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_draw_cell_state",
+      "godot_symbol": "source_unit_type_draw_cell_state_result.thrown_error",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.drawCell(Unit)",
+      "java_expr": "        applyColor(unit);",
+      "rule": "NullPointerException / callee throw token, else null.",
+      "tests": [
+        "test_c08_unit_type_draw_cell_registration",
+        "test_all_c08_unit_type_draw_cell_input_evidence_is_exact",
+        "test_unit_type_draw_cell_state",
+        "test_reference_graph_and_actual_c08_unit_type_draw_cell"
+      ],
+      "runtime_proof": "/root/C08UnitTypeDrawCellProof"
+    },
+    "source_unit_type_draw_cell_state_result.thrown_stage": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_draw_cell_state",
+      "godot_symbol": "source_unit_type_draw_cell_state_result.thrown_stage",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.drawCell(Unit)",
+      "java_expr": "        applyColor(unit);",
+      "rule": "apply_color, cell_color or draw_rect when thrown, else null.",
+      "tests": [
+        "test_c08_unit_type_draw_cell_registration",
+        "test_all_c08_unit_type_draw_cell_input_evidence_is_exact",
+        "test_unit_type_draw_cell_state",
+        "test_reference_graph_and_actual_c08_unit_type_draw_cell"
+      ],
+      "runtime_proof": "/root/C08UnitTypeDrawCellProof"
+    },
+    "source_unit_type_draw_light_state_input.unit_null": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_draw_light_state",
+      "godot_symbol": "source_unit_type_draw_light_state_input.unit_null",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.drawLight(Unit)",
+      "java_expr": "            Drawf.light(unit.x, unit.y, lightRadius, lightColor, lightOpacity);",
+      "rule": "True when unit is null; read only inside the radius guard.",
+      "tests": [
+        "test_c08_unit_type_draw_light_registration",
+        "test_all_c08_unit_type_draw_light_input_evidence_is_exact",
+        "test_unit_type_draw_light_state",
+        "test_reference_graph_and_actual_c08_unit_type_draw_light"
+      ],
+      "runtime_proof": "/root/C08UnitTypeDrawLightProof"
+    },
+    "source_unit_type_draw_light_state_input.light_radius": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_draw_light_state",
+      "godot_symbol": "source_unit_type_draw_light_state_input.light_radius",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.drawLight(Unit)",
+      "java_expr": "        if(lightRadius > 0){",
+      "rule": "Strict > 0 guard; 0, negative and NaN are absolute no-ops.",
+      "tests": [
+        "test_c08_unit_type_draw_light_registration",
+        "test_all_c08_unit_type_draw_light_input_evidence_is_exact",
+        "test_unit_type_draw_light_state",
+        "test_reference_graph_and_actual_c08_unit_type_draw_light"
+      ],
+      "runtime_proof": "/root/C08UnitTypeDrawLightProof"
+    },
+    "source_unit_type_draw_light_state_input.unit_x": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_draw_light_state",
+      "godot_symbol": "source_unit_type_draw_light_state_input.unit_x",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.drawLight(Unit)",
+      "java_expr": "            Drawf.light(unit.x, unit.y, lightRadius, lightColor, lightOpacity);",
+      "rule": "Unit x forwarded verbatim.",
+      "tests": [
+        "test_c08_unit_type_draw_light_registration",
+        "test_all_c08_unit_type_draw_light_input_evidence_is_exact",
+        "test_unit_type_draw_light_state",
+        "test_reference_graph_and_actual_c08_unit_type_draw_light"
+      ],
+      "runtime_proof": "/root/C08UnitTypeDrawLightProof"
+    },
+    "source_unit_type_draw_light_state_input.unit_y": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_draw_light_state",
+      "godot_symbol": "source_unit_type_draw_light_state_input.unit_y",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.drawLight(Unit)",
+      "java_expr": "            Drawf.light(unit.x, unit.y, lightRadius, lightColor, lightOpacity);",
+      "rule": "Unit y forwarded verbatim.",
+      "tests": [
+        "test_c08_unit_type_draw_light_registration",
+        "test_all_c08_unit_type_draw_light_input_evidence_is_exact",
+        "test_unit_type_draw_light_state",
+        "test_reference_graph_and_actual_c08_unit_type_draw_light"
+      ],
+      "runtime_proof": "/root/C08UnitTypeDrawLightProof"
+    },
+    "source_unit_type_draw_light_state_input.light_color": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_draw_light_state",
+      "godot_symbol": "source_unit_type_draw_light_state_input.light_color",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.drawLight(Unit)",
+      "java_expr": "            Drawf.light(unit.x, unit.y, lightRadius, lightColor, lightOpacity);",
+      "rule": "Light color token forwarded verbatim.",
+      "tests": [
+        "test_c08_unit_type_draw_light_registration",
+        "test_all_c08_unit_type_draw_light_input_evidence_is_exact",
+        "test_unit_type_draw_light_state",
+        "test_reference_graph_and_actual_c08_unit_type_draw_light"
+      ],
+      "runtime_proof": "/root/C08UnitTypeDrawLightProof"
+    },
+    "source_unit_type_draw_light_state_input.light_opacity": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_draw_light_state",
+      "godot_symbol": "source_unit_type_draw_light_state_input.light_opacity",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.drawLight(Unit)",
+      "java_expr": "            Drawf.light(unit.x, unit.y, lightRadius, lightColor, lightOpacity);",
+      "rule": "Light opacity forwarded verbatim, 0.6 default.",
+      "tests": [
+        "test_c08_unit_type_draw_light_registration",
+        "test_all_c08_unit_type_draw_light_input_evidence_is_exact",
+        "test_unit_type_draw_light_state",
+        "test_reference_graph_and_actual_c08_unit_type_draw_light"
+      ],
+      "runtime_proof": "/root/C08UnitTypeDrawLightProof"
+    },
+    "source_unit_type_draw_light_state_input.light_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_draw_light_state",
+      "godot_symbol": "source_unit_type_draw_light_state_input.light_throws",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.drawLight(Unit)",
+      "java_expr": "            Drawf.light(unit.x, unit.y, lightRadius, lightColor, lightOpacity);",
+      "rule": "True when Drawf.light itself throws after the call.",
+      "tests": [
+        "test_c08_unit_type_draw_light_registration",
+        "test_all_c08_unit_type_draw_light_input_evidence_is_exact",
+        "test_unit_type_draw_light_state",
+        "test_reference_graph_and_actual_c08_unit_type_draw_light"
+      ],
+      "runtime_proof": "/root/C08UnitTypeDrawLightProof"
+    },
+    "source_unit_type_draw_light_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_draw_light_state",
+      "godot_symbol": "source_unit_type_draw_light_state_result.ops",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.drawLight(Unit)",
+      "java_expr": "            Drawf.light(unit.x, unit.y, lightRadius, lightColor, lightOpacity);",
+      "rule": "Single drawf_light op when radius > 0 and unit present.",
+      "tests": [
+        "test_c08_unit_type_draw_light_registration",
+        "test_all_c08_unit_type_draw_light_input_evidence_is_exact",
+        "test_unit_type_draw_light_state",
+        "test_reference_graph_and_actual_c08_unit_type_draw_light"
+      ],
+      "runtime_proof": "/root/C08UnitTypeDrawLightProof"
+    },
+    "source_unit_type_draw_light_state_result.light_called": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_draw_light_state",
+      "godot_symbol": "source_unit_type_draw_light_state_result.light_called",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.drawLight(Unit)",
+      "java_expr": "        if(lightRadius > 0){",
+      "rule": "True only when Drawf.light was reached.",
+      "tests": [
+        "test_c08_unit_type_draw_light_registration",
+        "test_all_c08_unit_type_draw_light_input_evidence_is_exact",
+        "test_unit_type_draw_light_state",
+        "test_reference_graph_and_actual_c08_unit_type_draw_light"
+      ],
+      "runtime_proof": "/root/C08UnitTypeDrawLightProof"
+    },
+    "source_unit_type_draw_light_state_result.thrown_error": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_draw_light_state",
+      "godot_symbol": "source_unit_type_draw_light_state_result.thrown_error",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.drawLight(Unit)",
+      "java_expr": "            Drawf.light(unit.x, unit.y, lightRadius, lightColor, lightOpacity);",
+      "rule": "NullPointerException / DrawfLightThrow token, else null.",
+      "tests": [
+        "test_c08_unit_type_draw_light_registration",
+        "test_all_c08_unit_type_draw_light_input_evidence_is_exact",
+        "test_unit_type_draw_light_state",
+        "test_reference_graph_and_actual_c08_unit_type_draw_light"
+      ],
+      "runtime_proof": "/root/C08UnitTypeDrawLightProof"
+    },
+    "source_unit_type_draw_light_state_result.thrown_stage": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_draw_light_state",
+      "godot_symbol": "source_unit_type_draw_light_state_result.thrown_stage",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.drawLight(Unit)",
+      "java_expr": "            Drawf.light(unit.x, unit.y, lightRadius, lightColor, lightOpacity);",
+      "rule": "unit_x or drawf_light when thrown, else null.",
+      "tests": [
+        "test_c08_unit_type_draw_light_registration",
+        "test_all_c08_unit_type_draw_light_input_evidence_is_exact",
+        "test_unit_type_draw_light_state",
+        "test_reference_graph_and_actual_c08_unit_type_draw_light"
+      ],
+      "runtime_proof": "/root/C08UnitTypeDrawLightProof"
     }
   },
   "version": 1

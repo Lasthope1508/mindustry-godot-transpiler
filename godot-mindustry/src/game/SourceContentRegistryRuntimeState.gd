@@ -5100,6 +5100,18 @@ static func source_status_effect_draw_timed_state(unit: Variant, _time: float, d
 		return {"ops": ops, "draw_called": true, "time_forwarded": false, "thrown_error": "DrawThrow", "thrown_stage": "draw_unit"}
 	return {"ops": ops, "draw_called": true, "time_forwarded": false, "thrown_error": null, "thrown_stage": null}
 
+# StatusEffect.draw(Unit) (N2950,
+# StatusEffect.java:207-209): empty base body,
+# absolute no-op for any unit including null.
+# TRAP (asymmetry): the timed delegate above
+# forwards to this virtual method, so an
+# override may throw where the base cannot.
+# Ops-descriptor pure-draw frame (precedent
+# N2923/N2924). After the timed delegate
+# (Java 203), before MapLocales (Java order).
+static func source_status_effect_draw_state(_unit: Variant) -> Dictionary:
+	return {"ops": [], "thrown_error": null, "thrown_stage": null}
+
 # MapLocales.write(Json) (N2799, MapLocales.java:15-19):
 # Json descriptor -- one writeValue op per locale
 # entry in map iteration order, value typed StringMap

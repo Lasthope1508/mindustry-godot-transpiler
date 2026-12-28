@@ -1427,6 +1427,87 @@ static func source_unit_type_draw_soft_shadow_alpha_state(unit_null: bool, unit_
 	return {"ops": ops, "alpha_forwarded": alpha, "rotation_forwarded": unit_rotation, "thrown_error": null, "thrown_stage": null}
 
 
+# UnitType.drawTrail(Unit) (N2950,
+# UnitType.java:1718-1724): ops-descriptor
+# pure-draw frame (precedent N2923/N2924).
+# TRAP (mutation): a null trail creates
+# Trail(trailLength) assigned into the unit
+# before color resolution, so the assignment
+# survives a team-color NPE. TRAP (fallback):
+# trailColor null reads unit.team.color, team
+# untouched otherwise. Width is float32
+# stepwise: (engineSize + absin(time, 2,
+# engineSize/4) * elevationFactor) * trailScl,
+# arc absin(in, scl, mag) =
+# (sin(in/(scl*2))*mag + mag)/2. After
+# drawSoftShadow alpha (Java 1672), before
+# drawCell (Java order).
+static func source_unit_type_draw_trail_state(unit_null: bool, trail_present: bool, trail_length: int, trail_color: Variant, team_null: bool, team_color: Variant, engine_size: float, time: float, use_engine_elevation: bool, unit_elevation: float, trail_scl: float, draw_throws: bool) -> Dictionary:
+	if unit_null:
+		return {"ops": [], "trail_created": false, "color_used": null, "width": null, "thrown_error": "NullPointerException", "thrown_stage": "unit_trail"}
+	var ops: Array = []
+	var trail_created := false
+	if not trail_present:
+		ops.append(["trail_create", trail_length])
+		trail_created = true
+	var color_used: Variant = trail_color
+	if trail_color == null:
+		if team_null:
+			return {"ops": ops, "trail_created": trail_created, "color_used": null, "width": null, "thrown_error": "NullPointerException", "thrown_stage": "team_color"}
+		color_used = team_color
+	var f32 := func(v: float) -> float: return PackedFloat32Array([v])[0]
+	var mag: float = f32.call(engine_size / 4.0)
+	var absin: float = f32.call((f32.call(sin(f32.call(time / 4.0))) * mag + mag) / 2.0)
+	var factor: float = unit_elevation if use_engine_elevation else 1.0
+	var width: float = f32.call(f32.call(engine_size + f32.call(absin * factor)) * trail_scl)
+	ops.append(["trail_draw", color_used, width])
+	if draw_throws:
+		return {"ops": ops, "trail_created": trail_created, "color_used": color_used, "width": width, "thrown_error": "TrailDrawThrow", "thrown_stage": "trail_draw"}
+	return {"ops": ops, "trail_created": trail_created, "color_used": color_used, "width": width, "thrown_error": null, "thrown_stage": null}
+
+
+# UnitType.drawCell(Unit) (N2950,
+# UnitType.java:1789-1795): ops-descriptor.
+# applyColor first, Draw.color(cellColor(unit)),
+# rect at rotation - 90, reset last with no
+# try-finally -- any throw cuts the rest and
+# reset never runs. After drawTrail, before
+# drawLight (Java order).
+static func source_unit_type_draw_cell_state(unit_null: bool, apply_color_throws: bool, cell_color: Variant, cell_color_throws: bool, cell_region: Variant, unit_x: float, unit_y: float, unit_rotation: float, rect_throws: bool) -> Dictionary:
+	var ops: Array = [["apply_color"]]
+	if unit_null:
+		return {"ops": ops, "rect_angle": null, "reset_called": false, "thrown_error": "NullPointerException", "thrown_stage": "apply_color"}
+	if apply_color_throws:
+		return {"ops": ops, "rect_angle": null, "reset_called": false, "thrown_error": "ApplyColorThrow", "thrown_stage": "apply_color"}
+	if cell_color_throws:
+		return {"ops": ops, "rect_angle": null, "reset_called": false, "thrown_error": "CellColorThrow", "thrown_stage": "cell_color"}
+	ops.append(["draw_color", cell_color])
+	var rect_angle: float = unit_rotation - 90.0
+	ops.append(["draw_rect", cell_region, unit_x, unit_y, rect_angle])
+	if rect_throws:
+		return {"ops": ops, "rect_angle": rect_angle, "reset_called": false, "thrown_error": "DrawRectThrow", "thrown_stage": "draw_rect"}
+	ops.append(["draw_reset"])
+	return {"ops": ops, "rect_angle": rect_angle, "reset_called": true, "thrown_error": null, "thrown_stage": null}
+
+
+# UnitType.drawLight(Unit) (N2950,
+# UnitType.java:1802-1806): ops-descriptor.
+# TRAP (guard order): lightRadius > 0 strict
+# is read before the unit, so radius 0,
+# negative or NaN is an absolute no-op even
+# for a null unit. After drawCell, last
+# UnitType draw method in this home.
+static func source_unit_type_draw_light_state(unit_null: bool, light_radius: float, unit_x: float, unit_y: float, light_color: Variant, light_opacity: float, light_throws: bool) -> Dictionary:
+	if not (light_radius > 0.0):
+		return {"ops": [], "light_called": false, "thrown_error": null, "thrown_stage": null}
+	if unit_null:
+		return {"ops": [], "light_called": false, "thrown_error": "NullPointerException", "thrown_stage": "unit_x"}
+	var ops: Array = [["drawf_light", unit_x, unit_y, light_radius, light_color, light_opacity]]
+	if light_throws:
+		return {"ops": ops, "light_called": true, "thrown_error": "DrawfLightThrow", "thrown_stage": "drawf_light"}
+	return {"ops": ops, "light_called": true, "thrown_error": null, "thrown_stage": null}
+
+
 static func generated_create_controller_bridge_state(controller_get: Callable, unit: Variant) -> Dictionary:
 	var result: Variant = _generated_call(source_text.SOURCE_UNIT_TYPE_CREATE_CONTROLLER_GENERATED_METHOD, [controller_get, unit])
 	var canonical := create_controller_state(controller_get, unit)

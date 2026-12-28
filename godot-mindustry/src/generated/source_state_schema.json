@@ -433811,6 +433811,548 @@
       },
       "runtime_proof": "/root/C08RendererDrawBackgroundProof",
       "rule": "Source-backed Renderer.drawBackground() state."
+    },
+    "source_status_effect_draw_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_status_effect_draw_state",
+      "source_slice": "N2950",
+      "keys": {
+        "unit": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/StatusEffect.java",
+          "java_expr": "    public void draw(Unit unit){",
+          "rule": "Unit token forwarded nowhere; the empty base body ignores it, null included.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_status_effect_draw_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08StatusEffectDrawProof",
+      "rule": "Source-backed StatusEffect.draw(Unit) state."
+    },
+    "source_status_effect_draw_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_status_effect_draw_state",
+      "source_slice": "N2950",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/StatusEffect.java",
+          "java_expr": "    public void draw(Unit unit){",
+          "rule": "Always empty: the base body has no statements.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_status_effect_draw_state"
+          ]
+        },
+        "thrown_error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/StatusEffect.java",
+          "java_expr": "    public void draw(Unit unit){",
+          "rule": "Always null; even a null unit cannot throw in an empty body.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_status_effect_draw_state"
+          ]
+        },
+        "thrown_stage": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/StatusEffect.java",
+          "java_expr": "    public void draw(Unit unit){",
+          "rule": "Always null.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_status_effect_draw_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08StatusEffectDrawProof",
+      "rule": "Source-backed StatusEffect.draw(Unit) state."
+    },
+    "source_unit_type_draw_trail_state_input": {
+      "status": "active",
+      "owner": "SourceUnitTypeState.source_unit_type_draw_trail_state",
+      "source_slice": "N2950",
+      "keys": {
+        "unit_null": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        if(unit.trail == null){",
+          "rule": "True when unit is null; explodes at the trail read.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_draw_trail_state"
+          ]
+        },
+        "trail_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        if(unit.trail == null){",
+          "rule": "True when unit.trail already exists; no creation.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_draw_trail_state"
+          ]
+        },
+        "trail_length": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "            unit.trail = new Trail(trailLength);",
+          "rule": "Trail capacity forwarded verbatim, 0 default included.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_draw_trail_state"
+          ]
+        },
+        "trail_color": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        trail.draw(trailColor == null ? unit.team.color : trailColor, (engineSize + Mathf.absin(Time.time, 2f, engineSize / 4f) * (useEngineElevation ? unit.elevation : 1f)) * trailScl);",
+          "rule": "Explicit trail color token, or null to fall back to team color.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_draw_trail_state"
+          ]
+        },
+        "team_null": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        trail.draw(trailColor == null ? unit.team.color : trailColor, (engineSize + Mathf.absin(Time.time, 2f, engineSize / 4f) * (useEngineElevation ? unit.elevation : 1f)) * trailScl);",
+          "rule": "True when unit.team is null; read only on the trailColor-null leg.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_draw_trail_state"
+          ]
+        },
+        "team_color": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        trail.draw(trailColor == null ? unit.team.color : trailColor, (engineSize + Mathf.absin(Time.time, 2f, engineSize / 4f) * (useEngineElevation ? unit.elevation : 1f)) * trailScl);",
+          "rule": "Team color token used when trailColor is null.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_draw_trail_state"
+          ]
+        },
+        "engine_size": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        trail.draw(trailColor == null ? unit.team.color : trailColor, (engineSize + Mathf.absin(Time.time, 2f, engineSize / 4f) * (useEngineElevation ? unit.elevation : 1f)) * trailScl);",
+          "rule": "Engine size, 2.5 default; absin magnitude is engineSize/4.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_draw_trail_state"
+          ]
+        },
+        "time": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        trail.draw(trailColor == null ? unit.team.color : trailColor, (engineSize + Mathf.absin(Time.time, 2f, engineSize / 4f) * (useEngineElevation ? unit.elevation : 1f)) * trailScl);",
+          "rule": "Time.time fed to Mathf.absin(time, 2, engineSize/4).",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_draw_trail_state"
+          ]
+        },
+        "use_engine_elevation": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        trail.draw(trailColor == null ? unit.team.color : trailColor, (engineSize + Mathf.absin(Time.time, 2f, engineSize / 4f) * (useEngineElevation ? unit.elevation : 1f)) * trailScl);",
+          "rule": "True scales the absin term by unit elevation, false by exactly 1.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_draw_trail_state"
+          ]
+        },
+        "unit_elevation": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        trail.draw(trailColor == null ? unit.team.color : trailColor, (engineSize + Mathf.absin(Time.time, 2f, engineSize / 4f) * (useEngineElevation ? unit.elevation : 1f)) * trailScl);",
+          "rule": "Unit elevation read only when useEngineElevation.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_draw_trail_state"
+          ]
+        },
+        "trail_scl": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        trail.draw(trailColor == null ? unit.team.color : trailColor, (engineSize + Mathf.absin(Time.time, 2f, engineSize / 4f) * (useEngineElevation ? unit.elevation : 1f)) * trailScl);",
+          "rule": "Outer width scale, 1 default.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_draw_trail_state"
+          ]
+        },
+        "draw_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        trail.draw(trailColor == null ? unit.team.color : trailColor, (engineSize + Mathf.absin(Time.time, 2f, engineSize / 4f) * (useEngineElevation ? unit.elevation : 1f)) * trailScl);",
+          "rule": "True when Trail.draw itself throws after the call.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_draw_trail_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UnitTypeDrawTrailProof",
+      "rule": "Source-backed UnitType.drawTrail(Unit) state."
+    },
+    "source_unit_type_draw_trail_state_result": {
+      "status": "active",
+      "owner": "SourceUnitTypeState.source_unit_type_draw_trail_state",
+      "source_slice": "N2950",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        trail.draw(trailColor == null ? unit.team.color : trailColor, (engineSize + Mathf.absin(Time.time, 2f, engineSize / 4f) * (useEngineElevation ? unit.elevation : 1f)) * trailScl);",
+          "rule": "trail_create (only when absent) then trail_draw with resolved color and width.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_draw_trail_state"
+          ]
+        },
+        "trail_created": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "            unit.trail = new Trail(trailLength);",
+          "rule": "True only when a new Trail was assigned into the unit.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_draw_trail_state"
+          ]
+        },
+        "color_used": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        trail.draw(trailColor == null ? unit.team.color : trailColor, (engineSize + Mathf.absin(Time.time, 2f, engineSize / 4f) * (useEngineElevation ? unit.elevation : 1f)) * trailScl);",
+          "rule": "trailColor when non-null, else team color; null when thrown before resolution.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_draw_trail_state"
+          ]
+        },
+        "width": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        trail.draw(trailColor == null ? unit.team.color : trailColor, (engineSize + Mathf.absin(Time.time, 2f, engineSize / 4f) * (useEngineElevation ? unit.elevation : 1f)) * trailScl);",
+          "rule": "(engineSize + absin(time,2,engineSize/4) * elevationFactor) * trailScl, float32 stepwise; null when thrown before.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_draw_trail_state"
+          ]
+        },
+        "thrown_error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        if(unit.trail == null){",
+          "rule": "NullPointerException / TrailDrawThrow token, else null.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_draw_trail_state"
+          ]
+        },
+        "thrown_stage": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        if(unit.trail == null){",
+          "rule": "unit_trail, team_color or trail_draw when thrown, else null.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_draw_trail_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UnitTypeDrawTrailProof",
+      "rule": "Source-backed UnitType.drawTrail(Unit) state."
+    },
+    "source_unit_type_draw_cell_state_input": {
+      "status": "active",
+      "owner": "SourceUnitTypeState.source_unit_type_draw_cell_state",
+      "source_slice": "N2950",
+      "keys": {
+        "unit_null": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        applyColor(unit);",
+          "rule": "True when unit is null; explodes inside applyColor first.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_draw_cell_state"
+          ]
+        },
+        "apply_color_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        applyColor(unit);",
+          "rule": "True when applyColor itself throws.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_draw_cell_state"
+          ]
+        },
+        "cell_color": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        Draw.color(cellColor(unit));",
+          "rule": "cellColor(unit) callee result forwarded to Draw.color.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_draw_cell_state"
+          ]
+        },
+        "cell_color_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        Draw.color(cellColor(unit));",
+          "rule": "True when cellColor(unit) throws before Draw.color.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_draw_cell_state"
+          ]
+        },
+        "cell_region": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        Draw.rect(cellRegion, unit.x, unit.y, unit.rotation - 90);",
+          "rule": "Cell region token forwarded to Draw.rect.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_draw_cell_state"
+          ]
+        },
+        "unit_x": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        Draw.rect(cellRegion, unit.x, unit.y, unit.rotation - 90);",
+          "rule": "Unit x forwarded verbatim.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_draw_cell_state"
+          ]
+        },
+        "unit_y": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        Draw.rect(cellRegion, unit.x, unit.y, unit.rotation - 90);",
+          "rule": "Unit y forwarded verbatim.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_draw_cell_state"
+          ]
+        },
+        "unit_rotation": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        Draw.rect(cellRegion, unit.x, unit.y, unit.rotation - 90);",
+          "rule": "Unit rotation; rect angle is rotation - 90.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_draw_cell_state"
+          ]
+        },
+        "rect_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        Draw.rect(cellRegion, unit.x, unit.y, unit.rotation - 90);",
+          "rule": "True when Draw.rect throws; Draw.reset then never runs.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_draw_cell_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UnitTypeDrawCellProof",
+      "rule": "Source-backed UnitType.drawCell(Unit) state."
+    },
+    "source_unit_type_draw_cell_state_result": {
+      "status": "active",
+      "owner": "SourceUnitTypeState.source_unit_type_draw_cell_state",
+      "source_slice": "N2950",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        Draw.rect(cellRegion, unit.x, unit.y, unit.rotation - 90);",
+          "rule": "apply_color, draw_color, draw_rect, draw_reset in Java order as reached.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_draw_cell_state"
+          ]
+        },
+        "rect_angle": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        Draw.rect(cellRegion, unit.x, unit.y, unit.rotation - 90);",
+          "rule": "rotation - 90 once rect is reached, else null.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_draw_cell_state"
+          ]
+        },
+        "reset_called": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        Draw.rect(cellRegion, unit.x, unit.y, unit.rotation - 90);",
+          "rule": "True only when Draw.reset after the rect ran.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_draw_cell_state"
+          ]
+        },
+        "thrown_error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        applyColor(unit);",
+          "rule": "NullPointerException / callee throw token, else null.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_draw_cell_state"
+          ]
+        },
+        "thrown_stage": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        applyColor(unit);",
+          "rule": "apply_color, cell_color or draw_rect when thrown, else null.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_draw_cell_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UnitTypeDrawCellProof",
+      "rule": "Source-backed UnitType.drawCell(Unit) state."
+    },
+    "source_unit_type_draw_light_state_input": {
+      "status": "active",
+      "owner": "SourceUnitTypeState.source_unit_type_draw_light_state",
+      "source_slice": "N2950",
+      "keys": {
+        "unit_null": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "            Drawf.light(unit.x, unit.y, lightRadius, lightColor, lightOpacity);",
+          "rule": "True when unit is null; read only inside the radius guard.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_draw_light_state"
+          ]
+        },
+        "light_radius": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        if(lightRadius > 0){",
+          "rule": "Strict > 0 guard; 0, negative and NaN are absolute no-ops.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_draw_light_state"
+          ]
+        },
+        "unit_x": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "            Drawf.light(unit.x, unit.y, lightRadius, lightColor, lightOpacity);",
+          "rule": "Unit x forwarded verbatim.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_draw_light_state"
+          ]
+        },
+        "unit_y": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "            Drawf.light(unit.x, unit.y, lightRadius, lightColor, lightOpacity);",
+          "rule": "Unit y forwarded verbatim.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_draw_light_state"
+          ]
+        },
+        "light_color": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "            Drawf.light(unit.x, unit.y, lightRadius, lightColor, lightOpacity);",
+          "rule": "Light color token forwarded verbatim.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_draw_light_state"
+          ]
+        },
+        "light_opacity": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "            Drawf.light(unit.x, unit.y, lightRadius, lightColor, lightOpacity);",
+          "rule": "Light opacity forwarded verbatim, 0.6 default.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_draw_light_state"
+          ]
+        },
+        "light_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "            Drawf.light(unit.x, unit.y, lightRadius, lightColor, lightOpacity);",
+          "rule": "True when Drawf.light itself throws after the call.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_draw_light_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UnitTypeDrawLightProof",
+      "rule": "Source-backed UnitType.drawLight(Unit) state."
+    },
+    "source_unit_type_draw_light_state_result": {
+      "status": "active",
+      "owner": "SourceUnitTypeState.source_unit_type_draw_light_state",
+      "source_slice": "N2950",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "            Drawf.light(unit.x, unit.y, lightRadius, lightColor, lightOpacity);",
+          "rule": "Single drawf_light op when radius > 0 and unit present.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_draw_light_state"
+          ]
+        },
+        "light_called": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        if(lightRadius > 0){",
+          "rule": "True only when Drawf.light was reached.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_draw_light_state"
+          ]
+        },
+        "thrown_error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "            Drawf.light(unit.x, unit.y, lightRadius, lightColor, lightOpacity);",
+          "rule": "NullPointerException / DrawfLightThrow token, else null.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_draw_light_state"
+          ]
+        },
+        "thrown_stage": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "            Drawf.light(unit.x, unit.y, lightRadius, lightColor, lightOpacity);",
+          "rule": "unit_x or drawf_light when thrown, else null.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_draw_light_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UnitTypeDrawLightProof",
+      "rule": "Source-backed UnitType.drawLight(Unit) state."
     }
   },
   "version": 1
