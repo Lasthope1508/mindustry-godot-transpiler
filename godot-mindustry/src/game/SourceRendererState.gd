@@ -539,6 +539,315 @@ static func source_renderer_toggle_bloom_state(enabled: bool, bloom_present: boo
 		return {"ops": [["bloom_dispose", bloom]], "bloom": null, "bloom_present": false}
 	return {"ops": [], "bloom": null, "bloom_present": false}
 
+# Renderer.draw() (Renderer.java:304-430, N2953):
+# ops-descriptor event and layer-register frame
+# (pure-draw precedent N2923/N2924/N2948). The
+# registration order is the semantics: preDraw,
+# previews, camera, NaN reset, clear, reset,
+# effect buffer, projection, blocks, sort, draw
+# trigger, previews again, pixelate, background
+# through walls, block-building range, matching
+# environment renderers, light, darkness, bloom,
+# commanded input, plans, shield and build-beam
+# ranges, markers, reset, overlay, fog, space,
+# global launch, drawOver, blocks, groups,
+# hitboxes, reset, flush, unsort, postDraw. No
+# try-finally: a throw cuts every later stage.
+# Registered lambdas are descriptor events; the
+# space lambda guards on animator and landTime
+# while the global launch leg outside it only
+# needs the animator, so landTime at or below
+# zero still draws global. Layer values are the
+# Layer constants, offsets float32.
+static func source_renderer_draw_state(throw_stage: String, camera_position_x: float, camera_position_y: float, player_x: float, player_y: float, clear_color: Variant, animate_water: bool, animate_shields: bool, graphics_width: int, graphics_height: int, pixelate: bool, env_renderers: Array, rules_env: int, lighting: bool, draw_light: bool, enable_darkness: bool, bloom_present: bool, settings: Dictionary, prior_bloom_blur_passes: int, shield_shader_present: bool, camerascale: float, objective_markers: Array, state_markers: Array, fog: bool, launch_animator_present: bool, land_time: float, invoke_lambda: String, lambda_throw_stage: String) -> Dictionary:
+	var ops: Array = []
+	var registered: Dictionary = {}
+	var pos_x: float = camera_position_x
+	var pos_y: float = camera_position_y
+	var x_read: bool = false
+	var y_read: bool = false
+	var bloom_intensity: Variant = null
+	var blur_passes: int = prior_bloom_blur_passes
+	var scale_factor: Variant = null
+	var marker_draws: Array = []
+	var thrown_stage: Variant = null
+	if thrown_stage == null:
+		ops.append(["fire", "preDraw"])
+		if throw_stage == "pre_draw":
+			thrown_stage = "pre_draw"
+	if thrown_stage == null:
+		ops.append(["check_previews"])
+		if throw_stage == "check_previews_1":
+			thrown_stage = "check_previews_1"
+	if thrown_stage == null:
+		ops.append(["camera_update"])
+		if throw_stage == "camera_update":
+			thrown_stage = "camera_update"
+	if thrown_stage == null:
+		x_read = true
+		if is_nan(pos_x):
+			pos_x = player_x
+			pos_y = player_y
+			ops.append(["camera_position_set_player", player_x, player_y])
+		else:
+			y_read = true
+			if is_nan(pos_y):
+				pos_x = player_x
+				pos_y = player_y
+				ops.append(["camera_position_set_player", player_x, player_y])
+	if thrown_stage == null:
+		ops.append(["clear", clear_color])
+		if throw_stage == "clear":
+			thrown_stage = "clear"
+	if thrown_stage == null:
+		ops.append(["draw_reset"])
+		if throw_stage == "draw_reset_1":
+			thrown_stage = "draw_reset_1"
+	if thrown_stage == null and (animate_water or animate_shields):
+		ops.append(["effect_buffer_resize", graphics_width, graphics_height])
+		if throw_stage == "effect_buffer_resize":
+			thrown_stage = "effect_buffer_resize"
+	if thrown_stage == null:
+		ops.append(["draw_proj"])
+		if throw_stage == "draw_proj":
+			thrown_stage = "draw_proj"
+	if thrown_stage == null:
+		ops.append(["blocks_check_changes"])
+		if throw_stage == "blocks_check_changes":
+			thrown_stage = "blocks_check_changes"
+	if thrown_stage == null:
+		ops.append(["blocks_process_blocks"])
+		if throw_stage == "blocks_process_blocks":
+			thrown_stage = "blocks_process_blocks"
+	if thrown_stage == null:
+		ops.append(["draw_sort", true])
+		if throw_stage == "draw_sort_true":
+			thrown_stage = "draw_sort_true"
+	if thrown_stage == null:
+		ops.append(["fire", "draw"])
+		if throw_stage == "trigger_draw":
+			thrown_stage = "trigger_draw"
+	if thrown_stage == null:
+		ops.append(["check_previews"])
+		if throw_stage == "check_previews_2":
+			thrown_stage = "check_previews_2"
+	if thrown_stage == null and pixelate:
+		ops.append(["pixelator_register"])
+		if throw_stage == "pixelator_register":
+			thrown_stage = "pixelator_register"
+	if thrown_stage == null:
+		ops.append(["draw", -10.0, "background"])
+		registered["background"] = true
+		if throw_stage == "draw_background_register":
+			thrown_stage = "draw_background_register"
+	if thrown_stage == null:
+		ops.append(["draw", 0.0, "floor"])
+		registered["floor"] = true
+		if throw_stage == "draw_floor_register":
+			thrown_stage = "draw_floor_register"
+	if thrown_stage == null:
+		ops.append(["draw", 29.0, "shadows"])
+		registered["shadows"] = true
+		if throw_stage == "draw_shadows_register":
+			thrown_stage = "draw_shadows_register"
+	if thrown_stage == null:
+		ops.append(["draw", _renderer_f32(30.0 - 0.09), "walls"])
+		registered["walls"] = true
+		if throw_stage == "draw_walls_register":
+			thrown_stage = "draw_walls_register"
+	if thrown_stage == null:
+		ops.append(["draw_range", 40.0, "block_building"])
+		registered["block_building"] = true
+		if throw_stage == "draw_range_block_building":
+			thrown_stage = "draw_range_block_building"
+	if thrown_stage == null:
+		for entry in env_renderers:
+			if (int(entry[0]) & rules_env) == int(entry[0]):
+				ops.append(["env_renderer_run", entry[1]])
+				if throw_stage == "env_renderer":
+					thrown_stage = "env_renderer"
+					break
+	if thrown_stage == null and lighting and draw_light:
+		ops.append(["draw", 140.0, "light"])
+		registered["light"] = true
+		if throw_stage == "draw_light_register":
+			thrown_stage = "draw_light_register"
+	if thrown_stage == null and enable_darkness:
+		ops.append(["draw", 80.0, "darkness"])
+		registered["darkness"] = true
+		if throw_stage == "draw_darkness_register":
+			thrown_stage = "draw_darkness_register"
+	if thrown_stage == null and bloom_present:
+		ops.append(["bloom_resize", graphics_width, graphics_height])
+		if throw_stage == "bloom_resize":
+			thrown_stage = "bloom_resize"
+	if thrown_stage == null and bloom_present:
+		ops.append(["settings_get", "bloomintensity"])
+		if throw_stage == "bloom_intensity_settings":
+			thrown_stage = "bloom_intensity_settings"
+		else:
+			bloom_intensity = _renderer_f32(float(int(settings.get("bloomintensity", 6))) / 4.0 + 1.0)
+			ops.append(["bloom_set_intensity", bloom_intensity])
+	if thrown_stage == null and bloom_present:
+		ops.append(["settings_get", "bloomblur"])
+		if throw_stage == "bloom_blur_settings":
+			thrown_stage = "bloom_blur_settings"
+		else:
+			blur_passes = int(settings.get("bloomblur", 1))
+			ops.append(["bloom_blur_passes", blur_passes])
+	if thrown_stage == null and bloom_present:
+		ops.append(["draw", _renderer_f32(100.0 - 0.02), "bloom_capture"])
+		registered["bloom_capture"] = true
+		if throw_stage == "bloom_capture_register":
+			thrown_stage = "bloom_capture_register"
+	if thrown_stage == null and bloom_present:
+		ops.append(["draw", _renderer_f32(110.0 + 0.02), "bloom_render"])
+		registered["bloom_render"] = true
+		if throw_stage == "bloom_render_register":
+			thrown_stage = "bloom_render_register"
+	if thrown_stage == null:
+		ops.append(["draw_commanded"])
+		if throw_stage == "draw_commanded":
+			thrown_stage = "draw_commanded"
+	if thrown_stage == null:
+		ops.append(["draw", 85.0, "plans"])
+		registered["plans"] = true
+		if throw_stage == "draw_plans_register":
+			thrown_stage = "draw_plans_register"
+	if thrown_stage == null and animate_shields and shield_shader_present:
+		ops.append(["draw_range", 125.0, 1.0, "shields"])
+		registered["shields"] = true
+		if throw_stage == "draw_range_shields":
+			thrown_stage = "draw_range_shields"
+	if thrown_stage == null and animate_shields and shield_shader_present:
+		ops.append(["draw_range", 122.0, 1.0, "build_beam"])
+		registered["build_beam"] = true
+		if throw_stage == "draw_range_build_beam":
+			thrown_stage = "draw_range_build_beam"
+	if thrown_stage == null:
+		var display_scale: float = source_renderer_get_display_scale_state(camerascale).get("display_scale")
+		scale_factor = _renderer_f32(4.0 / display_scale)
+		for entry in objective_markers:
+			if entry[1] == true:
+				var marker_scale: float = scale_factor if entry[2] == true else 1.0
+				ops.append(["marker_draw", "objective", entry[0], marker_scale])
+				marker_draws.append(["objective", entry[0], marker_scale])
+				if throw_stage == "objective_marker_draw":
+					thrown_stage = "objective_marker_draw"
+					break
+	if thrown_stage == null:
+		for entry in state_markers:
+			if entry[1] == true:
+				var marker_scale: float = scale_factor if entry[2] == true else 1.0
+				ops.append(["marker_draw", "state", entry[0], marker_scale])
+				marker_draws.append(["state", entry[0], marker_scale])
+				if throw_stage == "state_marker_draw":
+					thrown_stage = "state_marker_draw"
+					break
+	if thrown_stage == null:
+		ops.append(["draw_reset"])
+		if throw_stage == "draw_reset_2":
+			thrown_stage = "draw_reset_2"
+	if thrown_stage == null:
+		ops.append(["draw", 120.0, "overlay_ui"])
+		registered["overlay_ui"] = true
+		if throw_stage == "draw_overlay_ui_register":
+			thrown_stage = "draw_overlay_ui_register"
+	if thrown_stage == null and fog:
+		ops.append(["draw", 155.0, "fog"])
+		registered["fog"] = true
+		if throw_stage == "draw_fog_register":
+			thrown_stage = "draw_fog_register"
+	if thrown_stage == null:
+		ops.append(["draw", 160.0, "space"])
+		registered["space"] = true
+		if throw_stage == "draw_space_register":
+			thrown_stage = "draw_space_register"
+	if thrown_stage == null and launch_animator_present:
+		ops.append(["draw_z", 160.0])
+		ops.append(["draw_launch_global_z"])
+		if throw_stage == "draw_launch_global_z":
+			thrown_stage = "draw_launch_global_z"
+		else:
+			ops.append(["draw_reset"])
+	if thrown_stage == null:
+		ops.append(["fire", "drawOver"])
+		if throw_stage == "trigger_draw_over":
+			thrown_stage = "trigger_draw_over"
+	if thrown_stage == null:
+		ops.append(["blocks_draw_blocks"])
+		if throw_stage == "blocks_draw_blocks":
+			thrown_stage = "blocks_draw_blocks"
+	if thrown_stage == null:
+		ops.append(["groups_draw"])
+		if throw_stage == "groups_draw":
+			thrown_stage = "groups_draw"
+	if thrown_stage == null:
+		ops.append(["settings_get", "drawhitboxes"])
+		if throw_stage == "drawhitboxes_settings":
+			thrown_stage = "drawhitboxes_settings"
+		elif settings.get("drawhitboxes", false) == true:
+			ops.append(["debug_collision_draw"])
+			if throw_stage == "debug_collision_draw":
+				thrown_stage = "debug_collision_draw"
+	if thrown_stage == null:
+		ops.append(["draw_reset"])
+		if throw_stage == "draw_reset_3":
+			thrown_stage = "draw_reset_3"
+	if thrown_stage == null:
+		ops.append(["draw_flush"])
+		if throw_stage == "draw_flush":
+			thrown_stage = "draw_flush"
+	if thrown_stage == null:
+		ops.append(["draw_sort", false])
+		if throw_stage == "draw_sort_false":
+			thrown_stage = "draw_sort_false"
+	if thrown_stage == null:
+		ops.append(["fire", "postDraw"])
+		if throw_stage == "trigger_post_draw":
+			thrown_stage = "trigger_post_draw"
+	var lambda_ops: Array = []
+	var lambda_thrown_stage: Variant = null
+	var lambda_key: String = invoke_lambda
+	if lambda_key.ends_with("_begin") or lambda_key.ends_with("_end"):
+		lambda_key = lambda_key.trim_suffix("_begin").trim_suffix("_end")
+	if invoke_lambda != "" and registered.get(lambda_key, false) == true:
+		match invoke_lambda:
+			"walls":
+				lambda_ops.append(["floor_begin_draw"])
+				if lambda_throw_stage == "floor_begin_draw":
+					lambda_thrown_stage = "floor_begin_draw"
+				else:
+					lambda_ops.append(["floor_draw_layer", "walls"])
+					if lambda_throw_stage == "floor_draw_layer":
+						lambda_thrown_stage = "floor_draw_layer"
+			"block_building_begin":
+				lambda_ops.append(["draw_shader", "blockbuild", true])
+				if lambda_throw_stage == "draw_shader":
+					lambda_thrown_stage = "draw_shader"
+			"block_building_end":
+				lambda_ops.append(["draw_shader_reset"])
+				if lambda_throw_stage == "draw_shader_reset":
+					lambda_thrown_stage = "draw_shader_reset"
+			"shields_begin", "build_beam_begin":
+				lambda_ops.append(["effect_buffer_begin", "clear"])
+				if lambda_throw_stage == "effect_buffer_begin":
+					lambda_thrown_stage = "effect_buffer_begin"
+			"shields_end", "build_beam_end":
+				lambda_ops.append(["effect_buffer_end"])
+				if lambda_throw_stage == "effect_buffer_end":
+					lambda_thrown_stage = "effect_buffer_end"
+				else:
+					lambda_ops.append(["effect_buffer_blit", "shield" if invoke_lambda == "shields_end" else "buildBeam"])
+					if lambda_throw_stage == "effect_buffer_blit":
+						lambda_thrown_stage = "effect_buffer_blit"
+			"space":
+				if launch_animator_present and land_time > 0.0:
+					lambda_ops.append(["draw_launch"])
+					if lambda_throw_stage == "draw_launch":
+						lambda_thrown_stage = "draw_launch"
+	return {"ops": ops, "camera_position_x": pos_x, "camera_position_y": pos_y, "position_x_read": x_read, "position_y_read": y_read, "bloom_intensity": bloom_intensity, "bloom_blur_passes": blur_passes, "scale_factor": scale_factor, "marker_draws": marker_draws, "lambda_ops": lambda_ops, "lambda_thrown_stage": lambda_thrown_stage, "thrown_stage": thrown_stage}
+
 # Renderer.drawBackground() (Renderer.java:432-506,
 # N2949): ops-descriptor texture/framebuffer frame
 # (pure-draw precedent N2923/N2924). Three legs run

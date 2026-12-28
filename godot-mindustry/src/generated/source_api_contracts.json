@@ -175434,6 +175434,177 @@
       "runtime_proof": "/root/C08LiquidDrawPuddleProof; /root/C08CellLiquidDrawPuddleProof",
       "canonical_contract": "source_api_contracts.SourceContentRegistryRuntimeState.source_liquid_draw_puddle_state; SourceContentRegistryRuntimeState.source_cell_liquid_draw_puddle_state",
       "rule": "Source-backed Liquid.drawPuddle(Puddle); CellLiquid.drawPuddle(Puddle) state."
+    },
+    "SourceRendererState.source_renderer_draw_state": {
+      "status": "active",
+      "source_slice": "N2953",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "source_method": "Renderer.draw()",
+      "params": [
+        {
+          "name": "throw_stage",
+          "type": "String",
+          "schema": "source_renderer_draw_state_input.throw_stage"
+        },
+        {
+          "name": "camera_position_x",
+          "type": "float",
+          "schema": "source_renderer_draw_state_input.camera_position_x"
+        },
+        {
+          "name": "camera_position_y",
+          "type": "float",
+          "schema": "source_renderer_draw_state_input.camera_position_y"
+        },
+        {
+          "name": "player_x",
+          "type": "float",
+          "schema": "source_renderer_draw_state_input.player_x"
+        },
+        {
+          "name": "player_y",
+          "type": "float",
+          "schema": "source_renderer_draw_state_input.player_y"
+        },
+        {
+          "name": "clear_color",
+          "type": "Variant",
+          "schema": "source_renderer_draw_state_input.clear_color"
+        },
+        {
+          "name": "animate_water",
+          "type": "bool",
+          "schema": "source_renderer_draw_state_input.animate_water"
+        },
+        {
+          "name": "animate_shields",
+          "type": "bool",
+          "schema": "source_renderer_draw_state_input.animate_shields"
+        },
+        {
+          "name": "graphics_width",
+          "type": "int",
+          "schema": "source_renderer_draw_state_input.graphics_width"
+        },
+        {
+          "name": "graphics_height",
+          "type": "int",
+          "schema": "source_renderer_draw_state_input.graphics_height"
+        },
+        {
+          "name": "pixelate",
+          "type": "bool",
+          "schema": "source_renderer_draw_state_input.pixelate"
+        },
+        {
+          "name": "env_renderers",
+          "type": "Array",
+          "schema": "source_renderer_draw_state_input.env_renderers"
+        },
+        {
+          "name": "rules_env",
+          "type": "int",
+          "schema": "source_renderer_draw_state_input.rules_env"
+        },
+        {
+          "name": "lighting",
+          "type": "bool",
+          "schema": "source_renderer_draw_state_input.lighting"
+        },
+        {
+          "name": "draw_light",
+          "type": "bool",
+          "schema": "source_renderer_draw_state_input.draw_light"
+        },
+        {
+          "name": "enable_darkness",
+          "type": "bool",
+          "schema": "source_renderer_draw_state_input.enable_darkness"
+        },
+        {
+          "name": "bloom_present",
+          "type": "bool",
+          "schema": "source_renderer_draw_state_input.bloom_present"
+        },
+        {
+          "name": "settings",
+          "type": "Dictionary",
+          "schema": "source_renderer_draw_state_input.settings"
+        },
+        {
+          "name": "prior_bloom_blur_passes",
+          "type": "int",
+          "schema": "source_renderer_draw_state_input.prior_bloom_blur_passes"
+        },
+        {
+          "name": "shield_shader_present",
+          "type": "bool",
+          "schema": "source_renderer_draw_state_input.shield_shader_present"
+        },
+        {
+          "name": "camerascale",
+          "type": "float",
+          "schema": "source_renderer_draw_state_input.camerascale"
+        },
+        {
+          "name": "objective_markers",
+          "type": "Array",
+          "schema": "source_renderer_draw_state_input.objective_markers"
+        },
+        {
+          "name": "state_markers",
+          "type": "Array",
+          "schema": "source_renderer_draw_state_input.state_markers"
+        },
+        {
+          "name": "fog",
+          "type": "bool",
+          "schema": "source_renderer_draw_state_input.fog"
+        },
+        {
+          "name": "launch_animator_present",
+          "type": "bool",
+          "schema": "source_renderer_draw_state_input.launch_animator_present"
+        },
+        {
+          "name": "land_time",
+          "type": "float",
+          "schema": "source_renderer_draw_state_input.land_time"
+        },
+        {
+          "name": "invoke_lambda",
+          "type": "String",
+          "schema": "source_renderer_draw_state_input.invoke_lambda"
+        },
+        {
+          "name": "lambda_throw_stage",
+          "type": "String",
+          "schema": "source_renderer_draw_state_input.lambda_throw_stage"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "camera_position_x",
+        "camera_position_y",
+        "position_x_read",
+        "position_y_read",
+        "bloom_intensity",
+        "bloom_blur_passes",
+        "scale_factor",
+        "marker_draws",
+        "lambda_ops",
+        "lambda_thrown_stage",
+        "thrown_stage"
+      ],
+      "tests": [
+        "test_c08_renderer_draw_registration",
+        "test_all_c08_renderer_draw_input_evidence_is_exact",
+        "test_renderer_draw_state",
+        "test_reference_graph_and_actual_c08_renderer_draw"
+      ],
+      "runtime_proof": "/root/C08RendererDrawProof",
+      "rule": "Source-backed Renderer.draw() state."
     }
   },
   "policy": {

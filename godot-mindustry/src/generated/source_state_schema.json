@@ -435027,6 +435027,424 @@
       },
       "runtime_proof": "/root/C08CellLiquidDrawPuddleProof",
       "rule": "Source-backed CellLiquid.drawPuddle(Puddle) state."
+    },
+    "source_renderer_draw_state_input": {
+      "status": "active",
+      "owner": "SourceRendererState.source_renderer_draw_state",
+      "source_slice": "N2953",
+      "keys": {
+        "throw_stage": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "    public void draw(){",
+          "rule": "Stage whose descriptor op throws, empty for none.",
+          "used_by": [
+            "SourceRendererState.source_renderer_draw_state"
+          ]
+        },
+        "camera_position_x": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        if(Float.isNaN(camera.position.x) || Float.isNaN(camera.position.y)){",
+          "rule": "Camera x before the NaN check.",
+          "used_by": [
+            "SourceRendererState.source_renderer_draw_state"
+          ]
+        },
+        "camera_position_y": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        if(Float.isNaN(camera.position.x) || Float.isNaN(camera.position.y)){",
+          "rule": "Camera y before the NaN check.",
+          "used_by": [
+            "SourceRendererState.source_renderer_draw_state"
+          ]
+        },
+        "player_x": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "            camera.position.set(player);",
+          "rule": "Player x copied on NaN position.",
+          "used_by": [
+            "SourceRendererState.source_renderer_draw_state"
+          ]
+        },
+        "player_y": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "            camera.position.set(player);",
+          "rule": "Player y copied on NaN position.",
+          "used_by": [
+            "SourceRendererState.source_renderer_draw_state"
+          ]
+        },
+        "clear_color": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        graphics.clear(clearColor);",
+          "rule": "Clear color token.",
+          "used_by": [
+            "SourceRendererState.source_renderer_draw_state"
+          ]
+        },
+        "animate_water": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        if(animateWater || animateShields){",
+          "rule": "Whether water animation resizes the effect buffer.",
+          "used_by": [
+            "SourceRendererState.source_renderer_draw_state"
+          ]
+        },
+        "animate_shields": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        if(animateWater || animateShields){",
+          "rule": "Whether shield animation resizes and registers ranges.",
+          "used_by": [
+            "SourceRendererState.source_renderer_draw_state"
+          ]
+        },
+        "graphics_width": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "            effectBuffer.resize(graphics.getWidth(), graphics.getHeight());",
+          "rule": "Graphics width in pixels.",
+          "used_by": [
+            "SourceRendererState.source_renderer_draw_state"
+          ]
+        },
+        "graphics_height": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "            effectBuffer.resize(graphics.getWidth(), graphics.getHeight());",
+          "rule": "Graphics height in pixels.",
+          "used_by": [
+            "SourceRendererState.source_renderer_draw_state"
+          ]
+        },
+        "pixelate": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        if(renderer.pixelate){",
+          "rule": "Whether pixelation registers.",
+          "used_by": [
+            "SourceRendererState.source_renderer_draw_state"
+          ]
+        },
+        "env_renderers": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        for(var renderer : envRenderers){",
+          "rule": "Environment renderers as env and token pairs.",
+          "used_by": [
+            "SourceRendererState.source_renderer_draw_state"
+          ]
+        },
+        "rules_env": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "            if((renderer.env & state.rules.env) == renderer.env){",
+          "rule": "Rules environment mask.",
+          "used_by": [
+            "SourceRendererState.source_renderer_draw_state"
+          ]
+        },
+        "lighting": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        if(state.rules.lighting && drawLight){",
+          "rule": "Whether rules lighting is on.",
+          "used_by": [
+            "SourceRendererState.source_renderer_draw_state"
+          ]
+        },
+        "draw_light": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        if(state.rules.lighting && drawLight){",
+          "rule": "Whether light drawing is enabled.",
+          "used_by": [
+            "SourceRendererState.source_renderer_draw_state"
+          ]
+        },
+        "enable_darkness": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        if(enableDarkness){",
+          "rule": "Whether darkness registers.",
+          "used_by": [
+            "SourceRendererState.source_renderer_draw_state"
+          ]
+        },
+        "bloom_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        if(bloom != null){",
+          "rule": "Whether bloom exists.",
+          "used_by": [
+            "SourceRendererState.source_renderer_draw_state"
+          ]
+        },
+        "settings": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "            bloom.setBloomIntensity(settings.getInt(\"bloomintensity\", 6) / 4f + 1f);",
+          "rule": "Resolved settings values by key.",
+          "used_by": [
+            "SourceRendererState.source_renderer_draw_state"
+          ]
+        },
+        "prior_bloom_blur_passes": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "            bloom.blurPasses = settings.getInt(\"bloomblur\", 1);",
+          "rule": "Bloom blur passes before the frame.",
+          "used_by": [
+            "SourceRendererState.source_renderer_draw_state"
+          ]
+        },
+        "shield_shader_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        if(animateShields && Shaders.shield != null){",
+          "rule": "Whether the shield shader exists.",
+          "used_by": [
+            "SourceRendererState.source_renderer_draw_state"
+          ]
+        },
+        "camerascale": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        float scaleFactor = 4f / renderer.getDisplayScale();",
+          "rule": "Camera scale read through getDisplayScale.",
+          "used_by": [
+            "SourceRendererState.source_renderer_draw_state"
+          ]
+        },
+        "objective_markers": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        state.rules.objectives.eachRunning(obj -> {",
+          "rule": "Running objective markers as token, world and autoscale triples.",
+          "used_by": [
+            "SourceRendererState.source_renderer_draw_state"
+          ]
+        },
+        "state_markers": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        for(var marker : state.markers){",
+          "rule": "State markers as token, world and autoscale triples.",
+          "used_by": [
+            "SourceRendererState.source_renderer_draw_state"
+          ]
+        },
+        "fog": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        if(state.rules.fog) Draw.draw(Layer.fogOfWar, fog::drawFog);",
+          "rule": "Whether fog registers.",
+          "used_by": [
+            "SourceRendererState.source_renderer_draw_state"
+          ]
+        },
+        "launch_animator_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "            if(launchAnimator == null || landTime <= 0f) return;",
+          "rule": "Whether a launch animator is set.",
+          "used_by": [
+            "SourceRendererState.source_renderer_draw_state"
+          ]
+        },
+        "land_time": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "            if(launchAnimator == null || landTime <= 0f) return;",
+          "rule": "Landing timer for the space lambda.",
+          "used_by": [
+            "SourceRendererState.source_renderer_draw_state"
+          ]
+        },
+        "invoke_lambda": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        Draw.draw(Layer.space, () -> {",
+          "rule": "Registered lambda to invoke as descriptor event, empty for none.",
+          "used_by": [
+            "SourceRendererState.source_renderer_draw_state"
+          ]
+        },
+        "lambda_throw_stage": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "                effectBuffer.end();",
+          "rule": "Lambda stage that throws, empty for none.",
+          "used_by": [
+            "SourceRendererState.source_renderer_draw_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08RendererDrawProof",
+      "rule": "Source-backed Renderer.draw() state."
+    },
+    "source_renderer_draw_state_result": {
+      "status": "active",
+      "owner": "SourceRendererState.source_renderer_draw_state",
+      "source_slice": "N2953",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        Events.fire(Trigger.preDraw);",
+          "rule": "Ordered descriptor ops for the frame.",
+          "used_by": [
+            "SourceRendererState.source_renderer_draw_state"
+          ]
+        },
+        "camera_position_x": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "            camera.position.set(player);",
+          "rule": "Camera x after the NaN check.",
+          "used_by": [
+            "SourceRendererState.source_renderer_draw_state"
+          ]
+        },
+        "camera_position_y": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "            camera.position.set(player);",
+          "rule": "Camera y after the NaN check.",
+          "used_by": [
+            "SourceRendererState.source_renderer_draw_state"
+          ]
+        },
+        "position_x_read": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        if(Float.isNaN(camera.position.x) || Float.isNaN(camera.position.y)){",
+          "rule": "True once camera x was read.",
+          "used_by": [
+            "SourceRendererState.source_renderer_draw_state"
+          ]
+        },
+        "position_y_read": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        if(Float.isNaN(camera.position.x) || Float.isNaN(camera.position.y)){",
+          "rule": "True once camera y was read, short-circuited by NaN x.",
+          "used_by": [
+            "SourceRendererState.source_renderer_draw_state"
+          ]
+        },
+        "bloom_intensity": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "            bloom.setBloomIntensity(settings.getInt(\"bloomintensity\", 6) / 4f + 1f);",
+          "rule": "Bloom intensity set, else null.",
+          "used_by": [
+            "SourceRendererState.source_renderer_draw_state"
+          ]
+        },
+        "bloom_blur_passes": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "            bloom.blurPasses = settings.getInt(\"bloomblur\", 1);",
+          "rule": "Bloom blur passes after the frame.",
+          "used_by": [
+            "SourceRendererState.source_renderer_draw_state"
+          ]
+        },
+        "scale_factor": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        float scaleFactor = 4f / renderer.getDisplayScale();",
+          "rule": "Marker scale factor, else null before that line.",
+          "used_by": [
+            "SourceRendererState.source_renderer_draw_state"
+          ]
+        },
+        "marker_draws": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "                    marker.draw(marker.autoscale ? scaleFactor : 1);",
+          "rule": "Marker draws as source, token and scale triples.",
+          "used_by": [
+            "SourceRendererState.source_renderer_draw_state"
+          ]
+        },
+        "lambda_ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "            blocks.floor.beginDraw();",
+          "rule": "Ops from the invoked registered lambda.",
+          "used_by": [
+            "SourceRendererState.source_renderer_draw_state"
+          ]
+        },
+        "lambda_thrown_stage": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "                effectBuffer.end();",
+          "rule": "Propagating lambda throw stage, else null.",
+          "used_by": [
+            "SourceRendererState.source_renderer_draw_state"
+          ]
+        },
+        "thrown_stage": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "    public void draw(){",
+          "rule": "Propagating throw stage, else null.",
+          "used_by": [
+            "SourceRendererState.source_renderer_draw_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08RendererDrawProof",
+      "rule": "Source-backed Renderer.draw() state."
     }
   },
   "version": 1

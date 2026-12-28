@@ -409657,6 +409657,646 @@
         "test_reference_graph_and_actual_c08_cell_liquid_draw_puddle"
       ],
       "runtime_proof": "/root/C08CellLiquidDrawPuddleProof"
+    },
+    "source_renderer_draw_state_input.throw_stage": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_draw_state",
+      "godot_symbol": "source_renderer_draw_state_input.throw_stage",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.draw()",
+      "java_expr": "    public void draw(){",
+      "rule": "Stage whose descriptor op throws, empty for none.",
+      "tests": [
+        "test_c08_renderer_draw_registration",
+        "test_all_c08_renderer_draw_input_evidence_is_exact",
+        "test_renderer_draw_state",
+        "test_reference_graph_and_actual_c08_renderer_draw"
+      ],
+      "runtime_proof": "/root/C08RendererDrawProof"
+    },
+    "source_renderer_draw_state_input.camera_position_x": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_draw_state",
+      "godot_symbol": "source_renderer_draw_state_input.camera_position_x",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.draw()",
+      "java_expr": "        if(Float.isNaN(camera.position.x) || Float.isNaN(camera.position.y)){",
+      "rule": "Camera x before the NaN check.",
+      "tests": [
+        "test_c08_renderer_draw_registration",
+        "test_all_c08_renderer_draw_input_evidence_is_exact",
+        "test_renderer_draw_state",
+        "test_reference_graph_and_actual_c08_renderer_draw"
+      ],
+      "runtime_proof": "/root/C08RendererDrawProof"
+    },
+    "source_renderer_draw_state_input.camera_position_y": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_draw_state",
+      "godot_symbol": "source_renderer_draw_state_input.camera_position_y",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.draw()",
+      "java_expr": "        if(Float.isNaN(camera.position.x) || Float.isNaN(camera.position.y)){",
+      "rule": "Camera y before the NaN check.",
+      "tests": [
+        "test_c08_renderer_draw_registration",
+        "test_all_c08_renderer_draw_input_evidence_is_exact",
+        "test_renderer_draw_state",
+        "test_reference_graph_and_actual_c08_renderer_draw"
+      ],
+      "runtime_proof": "/root/C08RendererDrawProof"
+    },
+    "source_renderer_draw_state_input.player_x": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_draw_state",
+      "godot_symbol": "source_renderer_draw_state_input.player_x",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.draw()",
+      "java_expr": "            camera.position.set(player);",
+      "rule": "Player x copied on NaN position.",
+      "tests": [
+        "test_c08_renderer_draw_registration",
+        "test_all_c08_renderer_draw_input_evidence_is_exact",
+        "test_renderer_draw_state",
+        "test_reference_graph_and_actual_c08_renderer_draw"
+      ],
+      "runtime_proof": "/root/C08RendererDrawProof"
+    },
+    "source_renderer_draw_state_input.player_y": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_draw_state",
+      "godot_symbol": "source_renderer_draw_state_input.player_y",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.draw()",
+      "java_expr": "            camera.position.set(player);",
+      "rule": "Player y copied on NaN position.",
+      "tests": [
+        "test_c08_renderer_draw_registration",
+        "test_all_c08_renderer_draw_input_evidence_is_exact",
+        "test_renderer_draw_state",
+        "test_reference_graph_and_actual_c08_renderer_draw"
+      ],
+      "runtime_proof": "/root/C08RendererDrawProof"
+    },
+    "source_renderer_draw_state_input.clear_color": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_draw_state",
+      "godot_symbol": "source_renderer_draw_state_input.clear_color",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.draw()",
+      "java_expr": "        graphics.clear(clearColor);",
+      "rule": "Clear color token.",
+      "tests": [
+        "test_c08_renderer_draw_registration",
+        "test_all_c08_renderer_draw_input_evidence_is_exact",
+        "test_renderer_draw_state",
+        "test_reference_graph_and_actual_c08_renderer_draw"
+      ],
+      "runtime_proof": "/root/C08RendererDrawProof"
+    },
+    "source_renderer_draw_state_input.animate_water": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_draw_state",
+      "godot_symbol": "source_renderer_draw_state_input.animate_water",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.draw()",
+      "java_expr": "        if(animateWater || animateShields){",
+      "rule": "Whether water animation resizes the effect buffer.",
+      "tests": [
+        "test_c08_renderer_draw_registration",
+        "test_all_c08_renderer_draw_input_evidence_is_exact",
+        "test_renderer_draw_state",
+        "test_reference_graph_and_actual_c08_renderer_draw"
+      ],
+      "runtime_proof": "/root/C08RendererDrawProof"
+    },
+    "source_renderer_draw_state_input.animate_shields": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_draw_state",
+      "godot_symbol": "source_renderer_draw_state_input.animate_shields",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.draw()",
+      "java_expr": "        if(animateWater || animateShields){",
+      "rule": "Whether shield animation resizes and registers ranges.",
+      "tests": [
+        "test_c08_renderer_draw_registration",
+        "test_all_c08_renderer_draw_input_evidence_is_exact",
+        "test_renderer_draw_state",
+        "test_reference_graph_and_actual_c08_renderer_draw"
+      ],
+      "runtime_proof": "/root/C08RendererDrawProof"
+    },
+    "source_renderer_draw_state_input.graphics_width": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_draw_state",
+      "godot_symbol": "source_renderer_draw_state_input.graphics_width",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.draw()",
+      "java_expr": "            effectBuffer.resize(graphics.getWidth(), graphics.getHeight());",
+      "rule": "Graphics width in pixels.",
+      "tests": [
+        "test_c08_renderer_draw_registration",
+        "test_all_c08_renderer_draw_input_evidence_is_exact",
+        "test_renderer_draw_state",
+        "test_reference_graph_and_actual_c08_renderer_draw"
+      ],
+      "runtime_proof": "/root/C08RendererDrawProof"
+    },
+    "source_renderer_draw_state_input.graphics_height": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_draw_state",
+      "godot_symbol": "source_renderer_draw_state_input.graphics_height",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.draw()",
+      "java_expr": "            effectBuffer.resize(graphics.getWidth(), graphics.getHeight());",
+      "rule": "Graphics height in pixels.",
+      "tests": [
+        "test_c08_renderer_draw_registration",
+        "test_all_c08_renderer_draw_input_evidence_is_exact",
+        "test_renderer_draw_state",
+        "test_reference_graph_and_actual_c08_renderer_draw"
+      ],
+      "runtime_proof": "/root/C08RendererDrawProof"
+    },
+    "source_renderer_draw_state_input.pixelate": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_draw_state",
+      "godot_symbol": "source_renderer_draw_state_input.pixelate",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.draw()",
+      "java_expr": "        if(renderer.pixelate){",
+      "rule": "Whether pixelation registers.",
+      "tests": [
+        "test_c08_renderer_draw_registration",
+        "test_all_c08_renderer_draw_input_evidence_is_exact",
+        "test_renderer_draw_state",
+        "test_reference_graph_and_actual_c08_renderer_draw"
+      ],
+      "runtime_proof": "/root/C08RendererDrawProof"
+    },
+    "source_renderer_draw_state_input.env_renderers": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_draw_state",
+      "godot_symbol": "source_renderer_draw_state_input.env_renderers",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.draw()",
+      "java_expr": "        for(var renderer : envRenderers){",
+      "rule": "Environment renderers as env and token pairs.",
+      "tests": [
+        "test_c08_renderer_draw_registration",
+        "test_all_c08_renderer_draw_input_evidence_is_exact",
+        "test_renderer_draw_state",
+        "test_reference_graph_and_actual_c08_renderer_draw"
+      ],
+      "runtime_proof": "/root/C08RendererDrawProof"
+    },
+    "source_renderer_draw_state_input.rules_env": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_draw_state",
+      "godot_symbol": "source_renderer_draw_state_input.rules_env",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.draw()",
+      "java_expr": "            if((renderer.env & state.rules.env) == renderer.env){",
+      "rule": "Rules environment mask.",
+      "tests": [
+        "test_c08_renderer_draw_registration",
+        "test_all_c08_renderer_draw_input_evidence_is_exact",
+        "test_renderer_draw_state",
+        "test_reference_graph_and_actual_c08_renderer_draw"
+      ],
+      "runtime_proof": "/root/C08RendererDrawProof"
+    },
+    "source_renderer_draw_state_input.lighting": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_draw_state",
+      "godot_symbol": "source_renderer_draw_state_input.lighting",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.draw()",
+      "java_expr": "        if(state.rules.lighting && drawLight){",
+      "rule": "Whether rules lighting is on.",
+      "tests": [
+        "test_c08_renderer_draw_registration",
+        "test_all_c08_renderer_draw_input_evidence_is_exact",
+        "test_renderer_draw_state",
+        "test_reference_graph_and_actual_c08_renderer_draw"
+      ],
+      "runtime_proof": "/root/C08RendererDrawProof"
+    },
+    "source_renderer_draw_state_input.draw_light": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_draw_state",
+      "godot_symbol": "source_renderer_draw_state_input.draw_light",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.draw()",
+      "java_expr": "        if(state.rules.lighting && drawLight){",
+      "rule": "Whether light drawing is enabled.",
+      "tests": [
+        "test_c08_renderer_draw_registration",
+        "test_all_c08_renderer_draw_input_evidence_is_exact",
+        "test_renderer_draw_state",
+        "test_reference_graph_and_actual_c08_renderer_draw"
+      ],
+      "runtime_proof": "/root/C08RendererDrawProof"
+    },
+    "source_renderer_draw_state_input.enable_darkness": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_draw_state",
+      "godot_symbol": "source_renderer_draw_state_input.enable_darkness",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.draw()",
+      "java_expr": "        if(enableDarkness){",
+      "rule": "Whether darkness registers.",
+      "tests": [
+        "test_c08_renderer_draw_registration",
+        "test_all_c08_renderer_draw_input_evidence_is_exact",
+        "test_renderer_draw_state",
+        "test_reference_graph_and_actual_c08_renderer_draw"
+      ],
+      "runtime_proof": "/root/C08RendererDrawProof"
+    },
+    "source_renderer_draw_state_input.bloom_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_draw_state",
+      "godot_symbol": "source_renderer_draw_state_input.bloom_present",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.draw()",
+      "java_expr": "        if(bloom != null){",
+      "rule": "Whether bloom exists.",
+      "tests": [
+        "test_c08_renderer_draw_registration",
+        "test_all_c08_renderer_draw_input_evidence_is_exact",
+        "test_renderer_draw_state",
+        "test_reference_graph_and_actual_c08_renderer_draw"
+      ],
+      "runtime_proof": "/root/C08RendererDrawProof"
+    },
+    "source_renderer_draw_state_input.settings": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_draw_state",
+      "godot_symbol": "source_renderer_draw_state_input.settings",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.draw()",
+      "java_expr": "            bloom.setBloomIntensity(settings.getInt(\"bloomintensity\", 6) / 4f + 1f);",
+      "rule": "Resolved settings values by key.",
+      "tests": [
+        "test_c08_renderer_draw_registration",
+        "test_all_c08_renderer_draw_input_evidence_is_exact",
+        "test_renderer_draw_state",
+        "test_reference_graph_and_actual_c08_renderer_draw"
+      ],
+      "runtime_proof": "/root/C08RendererDrawProof"
+    },
+    "source_renderer_draw_state_input.prior_bloom_blur_passes": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_draw_state",
+      "godot_symbol": "source_renderer_draw_state_input.prior_bloom_blur_passes",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.draw()",
+      "java_expr": "            bloom.blurPasses = settings.getInt(\"bloomblur\", 1);",
+      "rule": "Bloom blur passes before the frame.",
+      "tests": [
+        "test_c08_renderer_draw_registration",
+        "test_all_c08_renderer_draw_input_evidence_is_exact",
+        "test_renderer_draw_state",
+        "test_reference_graph_and_actual_c08_renderer_draw"
+      ],
+      "runtime_proof": "/root/C08RendererDrawProof"
+    },
+    "source_renderer_draw_state_input.shield_shader_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_draw_state",
+      "godot_symbol": "source_renderer_draw_state_input.shield_shader_present",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.draw()",
+      "java_expr": "        if(animateShields && Shaders.shield != null){",
+      "rule": "Whether the shield shader exists.",
+      "tests": [
+        "test_c08_renderer_draw_registration",
+        "test_all_c08_renderer_draw_input_evidence_is_exact",
+        "test_renderer_draw_state",
+        "test_reference_graph_and_actual_c08_renderer_draw"
+      ],
+      "runtime_proof": "/root/C08RendererDrawProof"
+    },
+    "source_renderer_draw_state_input.camerascale": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_draw_state",
+      "godot_symbol": "source_renderer_draw_state_input.camerascale",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.draw()",
+      "java_expr": "        float scaleFactor = 4f / renderer.getDisplayScale();",
+      "rule": "Camera scale read through getDisplayScale.",
+      "tests": [
+        "test_c08_renderer_draw_registration",
+        "test_all_c08_renderer_draw_input_evidence_is_exact",
+        "test_renderer_draw_state",
+        "test_reference_graph_and_actual_c08_renderer_draw"
+      ],
+      "runtime_proof": "/root/C08RendererDrawProof"
+    },
+    "source_renderer_draw_state_input.objective_markers": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_draw_state",
+      "godot_symbol": "source_renderer_draw_state_input.objective_markers",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.draw()",
+      "java_expr": "        state.rules.objectives.eachRunning(obj -> {",
+      "rule": "Running objective markers as token, world and autoscale triples.",
+      "tests": [
+        "test_c08_renderer_draw_registration",
+        "test_all_c08_renderer_draw_input_evidence_is_exact",
+        "test_renderer_draw_state",
+        "test_reference_graph_and_actual_c08_renderer_draw"
+      ],
+      "runtime_proof": "/root/C08RendererDrawProof"
+    },
+    "source_renderer_draw_state_input.state_markers": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_draw_state",
+      "godot_symbol": "source_renderer_draw_state_input.state_markers",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.draw()",
+      "java_expr": "        for(var marker : state.markers){",
+      "rule": "State markers as token, world and autoscale triples.",
+      "tests": [
+        "test_c08_renderer_draw_registration",
+        "test_all_c08_renderer_draw_input_evidence_is_exact",
+        "test_renderer_draw_state",
+        "test_reference_graph_and_actual_c08_renderer_draw"
+      ],
+      "runtime_proof": "/root/C08RendererDrawProof"
+    },
+    "source_renderer_draw_state_input.fog": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_draw_state",
+      "godot_symbol": "source_renderer_draw_state_input.fog",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.draw()",
+      "java_expr": "        if(state.rules.fog) Draw.draw(Layer.fogOfWar, fog::drawFog);",
+      "rule": "Whether fog registers.",
+      "tests": [
+        "test_c08_renderer_draw_registration",
+        "test_all_c08_renderer_draw_input_evidence_is_exact",
+        "test_renderer_draw_state",
+        "test_reference_graph_and_actual_c08_renderer_draw"
+      ],
+      "runtime_proof": "/root/C08RendererDrawProof"
+    },
+    "source_renderer_draw_state_input.launch_animator_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_draw_state",
+      "godot_symbol": "source_renderer_draw_state_input.launch_animator_present",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.draw()",
+      "java_expr": "            if(launchAnimator == null || landTime <= 0f) return;",
+      "rule": "Whether a launch animator is set.",
+      "tests": [
+        "test_c08_renderer_draw_registration",
+        "test_all_c08_renderer_draw_input_evidence_is_exact",
+        "test_renderer_draw_state",
+        "test_reference_graph_and_actual_c08_renderer_draw"
+      ],
+      "runtime_proof": "/root/C08RendererDrawProof"
+    },
+    "source_renderer_draw_state_input.land_time": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_draw_state",
+      "godot_symbol": "source_renderer_draw_state_input.land_time",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.draw()",
+      "java_expr": "            if(launchAnimator == null || landTime <= 0f) return;",
+      "rule": "Landing timer for the space lambda.",
+      "tests": [
+        "test_c08_renderer_draw_registration",
+        "test_all_c08_renderer_draw_input_evidence_is_exact",
+        "test_renderer_draw_state",
+        "test_reference_graph_and_actual_c08_renderer_draw"
+      ],
+      "runtime_proof": "/root/C08RendererDrawProof"
+    },
+    "source_renderer_draw_state_input.invoke_lambda": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_draw_state",
+      "godot_symbol": "source_renderer_draw_state_input.invoke_lambda",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.draw()",
+      "java_expr": "        Draw.draw(Layer.space, () -> {",
+      "rule": "Registered lambda to invoke as descriptor event, empty for none.",
+      "tests": [
+        "test_c08_renderer_draw_registration",
+        "test_all_c08_renderer_draw_input_evidence_is_exact",
+        "test_renderer_draw_state",
+        "test_reference_graph_and_actual_c08_renderer_draw"
+      ],
+      "runtime_proof": "/root/C08RendererDrawProof"
+    },
+    "source_renderer_draw_state_input.lambda_throw_stage": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_draw_state",
+      "godot_symbol": "source_renderer_draw_state_input.lambda_throw_stage",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.draw()",
+      "java_expr": "                effectBuffer.end();",
+      "rule": "Lambda stage that throws, empty for none.",
+      "tests": [
+        "test_c08_renderer_draw_registration",
+        "test_all_c08_renderer_draw_input_evidence_is_exact",
+        "test_renderer_draw_state",
+        "test_reference_graph_and_actual_c08_renderer_draw"
+      ],
+      "runtime_proof": "/root/C08RendererDrawProof"
+    },
+    "source_renderer_draw_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_draw_state",
+      "godot_symbol": "source_renderer_draw_state_result.ops",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.draw()",
+      "java_expr": "        Events.fire(Trigger.preDraw);",
+      "rule": "Ordered descriptor ops for the frame.",
+      "tests": [
+        "test_c08_renderer_draw_registration",
+        "test_all_c08_renderer_draw_input_evidence_is_exact",
+        "test_renderer_draw_state",
+        "test_reference_graph_and_actual_c08_renderer_draw"
+      ],
+      "runtime_proof": "/root/C08RendererDrawProof"
+    },
+    "source_renderer_draw_state_result.camera_position_x": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_draw_state",
+      "godot_symbol": "source_renderer_draw_state_result.camera_position_x",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.draw()",
+      "java_expr": "            camera.position.set(player);",
+      "rule": "Camera x after the NaN check.",
+      "tests": [
+        "test_c08_renderer_draw_registration",
+        "test_all_c08_renderer_draw_input_evidence_is_exact",
+        "test_renderer_draw_state",
+        "test_reference_graph_and_actual_c08_renderer_draw"
+      ],
+      "runtime_proof": "/root/C08RendererDrawProof"
+    },
+    "source_renderer_draw_state_result.camera_position_y": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_draw_state",
+      "godot_symbol": "source_renderer_draw_state_result.camera_position_y",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.draw()",
+      "java_expr": "            camera.position.set(player);",
+      "rule": "Camera y after the NaN check.",
+      "tests": [
+        "test_c08_renderer_draw_registration",
+        "test_all_c08_renderer_draw_input_evidence_is_exact",
+        "test_renderer_draw_state",
+        "test_reference_graph_and_actual_c08_renderer_draw"
+      ],
+      "runtime_proof": "/root/C08RendererDrawProof"
+    },
+    "source_renderer_draw_state_result.position_x_read": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_draw_state",
+      "godot_symbol": "source_renderer_draw_state_result.position_x_read",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.draw()",
+      "java_expr": "        if(Float.isNaN(camera.position.x) || Float.isNaN(camera.position.y)){",
+      "rule": "True once camera x was read.",
+      "tests": [
+        "test_c08_renderer_draw_registration",
+        "test_all_c08_renderer_draw_input_evidence_is_exact",
+        "test_renderer_draw_state",
+        "test_reference_graph_and_actual_c08_renderer_draw"
+      ],
+      "runtime_proof": "/root/C08RendererDrawProof"
+    },
+    "source_renderer_draw_state_result.position_y_read": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_draw_state",
+      "godot_symbol": "source_renderer_draw_state_result.position_y_read",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.draw()",
+      "java_expr": "        if(Float.isNaN(camera.position.x) || Float.isNaN(camera.position.y)){",
+      "rule": "True once camera y was read, short-circuited by NaN x.",
+      "tests": [
+        "test_c08_renderer_draw_registration",
+        "test_all_c08_renderer_draw_input_evidence_is_exact",
+        "test_renderer_draw_state",
+        "test_reference_graph_and_actual_c08_renderer_draw"
+      ],
+      "runtime_proof": "/root/C08RendererDrawProof"
+    },
+    "source_renderer_draw_state_result.bloom_intensity": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_draw_state",
+      "godot_symbol": "source_renderer_draw_state_result.bloom_intensity",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.draw()",
+      "java_expr": "            bloom.setBloomIntensity(settings.getInt(\"bloomintensity\", 6) / 4f + 1f);",
+      "rule": "Bloom intensity set, else null.",
+      "tests": [
+        "test_c08_renderer_draw_registration",
+        "test_all_c08_renderer_draw_input_evidence_is_exact",
+        "test_renderer_draw_state",
+        "test_reference_graph_and_actual_c08_renderer_draw"
+      ],
+      "runtime_proof": "/root/C08RendererDrawProof"
+    },
+    "source_renderer_draw_state_result.bloom_blur_passes": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_draw_state",
+      "godot_symbol": "source_renderer_draw_state_result.bloom_blur_passes",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.draw()",
+      "java_expr": "            bloom.blurPasses = settings.getInt(\"bloomblur\", 1);",
+      "rule": "Bloom blur passes after the frame.",
+      "tests": [
+        "test_c08_renderer_draw_registration",
+        "test_all_c08_renderer_draw_input_evidence_is_exact",
+        "test_renderer_draw_state",
+        "test_reference_graph_and_actual_c08_renderer_draw"
+      ],
+      "runtime_proof": "/root/C08RendererDrawProof"
+    },
+    "source_renderer_draw_state_result.scale_factor": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_draw_state",
+      "godot_symbol": "source_renderer_draw_state_result.scale_factor",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.draw()",
+      "java_expr": "        float scaleFactor = 4f / renderer.getDisplayScale();",
+      "rule": "Marker scale factor, else null before that line.",
+      "tests": [
+        "test_c08_renderer_draw_registration",
+        "test_all_c08_renderer_draw_input_evidence_is_exact",
+        "test_renderer_draw_state",
+        "test_reference_graph_and_actual_c08_renderer_draw"
+      ],
+      "runtime_proof": "/root/C08RendererDrawProof"
+    },
+    "source_renderer_draw_state_result.marker_draws": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_draw_state",
+      "godot_symbol": "source_renderer_draw_state_result.marker_draws",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.draw()",
+      "java_expr": "                    marker.draw(marker.autoscale ? scaleFactor : 1);",
+      "rule": "Marker draws as source, token and scale triples.",
+      "tests": [
+        "test_c08_renderer_draw_registration",
+        "test_all_c08_renderer_draw_input_evidence_is_exact",
+        "test_renderer_draw_state",
+        "test_reference_graph_and_actual_c08_renderer_draw"
+      ],
+      "runtime_proof": "/root/C08RendererDrawProof"
+    },
+    "source_renderer_draw_state_result.lambda_ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_draw_state",
+      "godot_symbol": "source_renderer_draw_state_result.lambda_ops",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.draw()",
+      "java_expr": "            blocks.floor.beginDraw();",
+      "rule": "Ops from the invoked registered lambda.",
+      "tests": [
+        "test_c08_renderer_draw_registration",
+        "test_all_c08_renderer_draw_input_evidence_is_exact",
+        "test_renderer_draw_state",
+        "test_reference_graph_and_actual_c08_renderer_draw"
+      ],
+      "runtime_proof": "/root/C08RendererDrawProof"
+    },
+    "source_renderer_draw_state_result.lambda_thrown_stage": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_draw_state",
+      "godot_symbol": "source_renderer_draw_state_result.lambda_thrown_stage",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.draw()",
+      "java_expr": "                effectBuffer.end();",
+      "rule": "Propagating lambda throw stage, else null.",
+      "tests": [
+        "test_c08_renderer_draw_registration",
+        "test_all_c08_renderer_draw_input_evidence_is_exact",
+        "test_renderer_draw_state",
+        "test_reference_graph_and_actual_c08_renderer_draw"
+      ],
+      "runtime_proof": "/root/C08RendererDrawProof"
+    },
+    "source_renderer_draw_state_result.thrown_stage": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_draw_state",
+      "godot_symbol": "source_renderer_draw_state_result.thrown_stage",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.draw()",
+      "java_expr": "    public void draw(){",
+      "rule": "Propagating throw stage, else null.",
+      "tests": [
+        "test_c08_renderer_draw_registration",
+        "test_all_c08_renderer_draw_input_evidence_is_exact",
+        "test_renderer_draw_state",
+        "test_reference_graph_and_actual_c08_renderer_draw"
+      ],
+      "runtime_proof": "/root/C08RendererDrawProof"
     }
   },
   "version": 1
