@@ -171227,6 +171227,61 @@
         "Arc callee facts pinned: the Dialog super constructor throws IllegalArgumentException for a null title before any op and builds the title label and title table in the root, which the initializer removes and re-adds into cont at width 400; Table.pane(Cons) creates the inner table and runs the consumer before the ScrollPane is created and added, so null options or a null row explodes with the message built but the pane never added and growX never run; Label.setText resolves a leading at-sign or dollar through bundle.get(key, raw) with the raw text as fallback and treats null as empty, for the title, message and button labels alike, and a bare at-sign looks up the empty key; Label.setAlignment(int) forwards the same value to both axes, Align.center is 1; Pal.accent is ffd37f. Option numbering counts only non-null cells across rows, an empty row creates no button row, and a null cell still occupies its column so the lastWidth size applies only when the final column itself is non-null. Widths are Java int arithmetic with truncating division: fullWidth 400 minus 8 per extra column, width fullWidth over length, lastWidth the remainder; a 60-cell row gives fullWidth -72, width -1, lastWidth -13. No show call exists in the method; the dialog is returned unshown.",
         "FREE-check at HEAD d9756fb5: java_method exact, prefix and bare 0-hit, declaration and 23 characteristic body literals 0-hit in exact_exprs, shared lines deferred to N2824 and N2931 without re-claim, registry stem and GD symbol 0-hit, planned files absent, N2938 free in ledger/GOAL/registry/git log, ledger 2401 / registry 25423 before slice. Canonical-only (core/ source, no /type/), mirror contracts untouched at 135."
       ]
+    },
+    "N2939": {
+      "status": "done",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_class": "mindustry.core.UI",
+      "java_method": "UI.showMenu(String, String, String[][], Intc)",
+      "godot_owner": "SourceUIState.source_ui_show_menu_state",
+      "exact_exprs": [
+        "    public void showMenu(String title, String message, String[][] options, Intc callback){",
+        "        Dialog dialog = newMenuDialog(title, message, options, (option, myself) -> {",
+        "            callback.get(option);",
+        "            myself.hide();",
+        "        dialog.closeOnBack(() -> callback.get(-1));"
+      ],
+      "source_symbols": [
+        "source_ui_show_menu_state_input.title",
+        "source_ui_show_menu_state_input.message",
+        "source_ui_show_menu_state_input.options",
+        "source_ui_show_menu_state_input.bundle_texts",
+        "source_ui_show_menu_state_input.callback_present",
+        "source_ui_show_menu_state_input.callback_throws",
+        "source_ui_show_menu_state_input.event",
+        "source_ui_show_menu_state_input.event_option",
+        "source_ui_show_menu_state_input.show_throws",
+        "source_ui_show_menu_state_result.ops",
+        "source_ui_show_menu_state_result.dialog",
+        "source_ui_show_menu_state_result.title",
+        "source_ui_show_menu_state_result.title_display",
+        "source_ui_show_menu_state_result.message",
+        "source_ui_show_menu_state_result.message_display",
+        "source_ui_show_menu_state_result.buttons",
+        "source_ui_show_menu_state_result.option_count",
+        "source_ui_show_menu_state_result.bundle_lookups",
+        "source_ui_show_menu_state_result.close_on_back_registered",
+        "source_ui_show_menu_state_result.shown",
+        "source_ui_show_menu_state_result.hidden",
+        "source_ui_show_menu_state_result.hide_posted",
+        "source_ui_show_menu_state_result.callback_called",
+        "source_ui_show_menu_state_result.callback_option",
+        "source_ui_show_menu_state_result.thrown_error",
+        "source_ui_show_menu_state_result.thrown_stage"
+      ],
+      "tests": [
+        "test_c08_ui_show_menu_registration",
+        "test_all_c08_ui_show_menu_input_evidence_is_exact",
+        "test_ui_show_menu_state",
+        "test_reference_graph_and_actual_c08_ui_show_menu"
+      ],
+      "runtime_proof": "/root/C08UIShowMenuProof",
+      "deferred_exprs": [
+        "UI.showMenu(String, String, String[][], Intc) Windows Godot proof -- debt in GOAL.md section 5: the N2939 proof runs headless on Linux here and waits for a Windows Godot run.",
+        "Presentation-descriptor callee-result frame (main-thread confirmed precedent): the dialog descriptor, buttons, option count and bundle lookups are the newMenuDialog callee result owned by N2938, closeOnBack registration and show are descriptor ops, and the Intc callback is a callee result. This slice claims the declaration and 4 characteristic body literals; the closing lambda brace is owned by earlier slices, dialog.show() by N2935 and the generic closing brace by earlier slices, all deferred without re-claim. The function sits between new_menu_dialog (658) and hide_follow_up_menu (727) by Java order, leaving the showFollowUpMenu gap at 705.",
+        "Arc callee facts pinned: Dialog.closeOnBack(Runnable) registers a keyDown listener that on escape or back posts this::hide to Core.app before running the callback synchronously, so callback.get(-1) runs after the hide is posted but before it executes; other keys do nothing. Dialog.hide() is a no-op when not shown and otherwise hides with the default hide action; Dialog.show() shows on Core.scene. The button listener lambda runs callback.get(option) before myself.hide(), the reverse of the confirm family hide-before-callback order, so a null or throwing callback leaves the dialog shown. Construction is entirely the N2938 callee: a null title throws IllegalArgumentException before any op, null options throws at the for-each and a null row at its length read, all before closeOnBack registration and show in this method.",
+        "FREE-check at HEAD c90e7ec4: java_method exact, prefix and bare 0-hit, declaration and 4 characteristic body literals 0-hit in exact_exprs, shared lines deferred to earlier slices and N2935 without re-claim, registry stem and GD symbol 0-hit, planned files absent, N2939 free in ledger/GOAL/registry/git log, ledger 2402 / registry 25459 before slice. Canonical-only (core/ source, no /type/), mirror contracts untouched at 135."
+      ]
     }
   },
   "version": 1

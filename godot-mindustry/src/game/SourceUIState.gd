@@ -1574,6 +1574,59 @@ static func source_ui_new_menu_dialog_state(title: Variant, message: Variant, op
 	return result
 
 
+static func source_ui_show_menu_state(title: Variant, message: Variant, options: Variant, bundle_texts: Dictionary, callback_present: bool, callback_throws: bool, event: String, event_option: int, show_throws: bool) -> Dictionary:
+	var built := source_ui_new_menu_dialog_state(title, message, options, bundle_texts, true, false, -1)
+	var ops: Array = built["ops"]
+	var dialog: Dictionary = built["dialog"]
+	var result := {"ops": ops, "dialog": dialog, "title": title, "title_display": built["title_display"], "message": message, "message_display": built["message_display"], "buttons": built["buttons"], "option_count": built["option_count"], "bundle_lookups": built["bundle_lookups"], "close_on_back_registered": false, "shown": false, "hidden": false, "hide_posted": false, "callback_called": false, "callback_option": null, "thrown_error": built["thrown_error"], "thrown_stage": built["thrown_stage"]}
+	if built["thrown_error"] != null:
+		return result
+	ops.append(["close_on_back_registered"])
+	result["close_on_back_registered"] = true
+	ops.append(["show"])
+	if show_throws:
+		result["thrown_error"] = "callee_throw"
+		result["thrown_stage"] = "show"
+		return result
+	result["shown"] = true
+	dialog["shown"] = true
+	if event == "button":
+		var found: bool = false
+		for button in built["buttons"]:
+			if button["option"] == event_option:
+				found = true
+		if found:
+			if not callback_present:
+				result["thrown_error"] = "null_pointer"
+				result["thrown_stage"] = "callback_get"
+				return result
+			ops.append(["callback_get", event_option])
+			result["callback_called"] = true
+			result["callback_option"] = event_option
+			if callback_throws:
+				result["thrown_error"] = "callee_throw"
+				result["thrown_stage"] = "callback_get"
+				return result
+			ops.append(["hide"])
+			result["hidden"] = true
+			result["shown"] = false
+			dialog["shown"] = false
+	elif event == "escape" or event == "back":
+		ops.append(["post_hide"])
+		result["hide_posted"] = true
+		if not callback_present:
+			result["thrown_error"] = "null_pointer"
+			result["thrown_stage"] = "callback_get"
+			return result
+		ops.append(["callback_get", -1])
+		result["callback_called"] = true
+		result["callback_option"] = -1
+		if callback_throws:
+			result["thrown_error"] = "callee_throw"
+			result["thrown_stage"] = "callback_get"
+	return result
+
+
 # UI.hideFollowUpMenu(int) (N2913,
 # UI.java:727-730): descriptor over the
 # follow-up menu map. An absent id is an
