@@ -173275,6 +173275,192 @@
       ],
       "runtime_proof": "/root/C08UIInitProof",
       "rule": "Source-backed UI.init() state."
+    },
+    "SourceRendererState.source_renderer_init_state": {
+      "status": "active",
+      "source_slice": "N2945",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "source_method": "Renderer.init()",
+      "params": [
+        {
+          "name": "prior_planets",
+          "type": "Variant",
+          "schema": "source_renderer_init_state_input.prior_planets"
+        },
+        {
+          "name": "new_planets",
+          "type": "Variant",
+          "schema": "source_renderer_init_state_input.new_planets"
+        },
+        {
+          "name": "planets_throws",
+          "type": "bool",
+          "schema": "source_renderer_init_state_input.planets_throws"
+        },
+        {
+          "name": "bloom_setting",
+          "type": "Variant",
+          "schema": "source_renderer_init_state_input.bloom_setting"
+        },
+        {
+          "name": "settings_throws",
+          "type": "bool",
+          "schema": "source_renderer_init_state_input.settings_throws"
+        },
+        {
+          "name": "prior_bloom",
+          "type": "Variant",
+          "schema": "source_renderer_init_state_input.prior_bloom"
+        },
+        {
+          "name": "bloom_after_setup",
+          "type": "Variant",
+          "schema": "source_renderer_init_state_input.bloom_after_setup"
+        },
+        {
+          "name": "bloom_after_setup_throw",
+          "type": "Variant",
+          "schema": "source_renderer_init_state_input.bloom_after_setup_throw"
+        },
+        {
+          "name": "setup_bloom_throws",
+          "type": "bool",
+          "schema": "source_renderer_init_state_input.setup_bloom_throws"
+        },
+        {
+          "name": "env_renderers_throws",
+          "type": "bool",
+          "schema": "source_renderer_init_state_input.env_renderers_throws"
+        },
+        {
+          "name": "atlas_regions",
+          "type": "Dictionary",
+          "schema": "source_renderer_init_state_input.atlas_regions"
+        },
+        {
+          "name": "error_region",
+          "type": "Variant",
+          "schema": "source_renderer_init_state_input.error_region"
+        },
+        {
+          "name": "prior_bubbles",
+          "type": "Array",
+          "schema": "source_renderer_init_state_input.prior_bubbles"
+        },
+        {
+          "name": "prior_splashes",
+          "type": "Array",
+          "schema": "source_renderer_init_state_input.prior_splashes"
+        },
+        {
+          "name": "prior_fluid_frames",
+          "type": "Variant",
+          "schema": "source_renderer_init_state_input.prior_fluid_frames"
+        },
+        {
+          "name": "fluid_frames_after_load",
+          "type": "Variant",
+          "schema": "source_renderer_init_state_input.fluid_frames_after_load"
+        },
+        {
+          "name": "fluid_frames_after_load_throw",
+          "type": "Variant",
+          "schema": "source_renderer_init_state_input.fluid_frames_after_load_throw"
+        },
+        {
+          "name": "load_fluid_frames_throws",
+          "type": "bool",
+          "schema": "source_renderer_init_state_input.load_fluid_frames_throws"
+        },
+        {
+          "name": "prior_client_listeners",
+          "type": "int",
+          "schema": "source_renderer_init_state_input.prior_client_listeners"
+        },
+        {
+          "name": "client_listener_throws",
+          "type": "bool",
+          "schema": "source_renderer_init_state_input.client_listener_throws"
+        },
+        {
+          "name": "assets_load_throws",
+          "type": "bool",
+          "schema": "source_renderer_init_state_input.assets_load_throws"
+        },
+        {
+          "name": "prior_world_listeners",
+          "type": "int",
+          "schema": "source_renderer_init_state_input.prior_world_listeners"
+        },
+        {
+          "name": "world_listener_throws",
+          "type": "bool",
+          "schema": "source_renderer_init_state_input.world_listener_throws"
+        },
+        {
+          "name": "invoke_events",
+          "type": "bool",
+          "schema": "source_renderer_init_state_input.invoke_events"
+        },
+        {
+          "name": "fluid_frames_after_reload",
+          "type": "Variant",
+          "schema": "source_renderer_init_state_input.fluid_frames_after_reload"
+        },
+        {
+          "name": "reload_fluid_frames_throws",
+          "type": "bool",
+          "schema": "source_renderer_init_state_input.reload_fluid_frames_throws"
+        },
+        {
+          "name": "texture_wrap_throws",
+          "type": "bool",
+          "schema": "source_renderer_init_state_input.texture_wrap_throws"
+        },
+        {
+          "name": "texture_filter_throws",
+          "type": "bool",
+          "schema": "source_renderer_init_state_input.texture_filter_throws"
+        },
+        {
+          "name": "background_buffer",
+          "type": "Variant",
+          "schema": "source_renderer_init_state_input.background_buffer"
+        },
+        {
+          "name": "background_dispose_throws",
+          "type": "bool",
+          "schema": "source_renderer_init_state_input.background_dispose_throws"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "planets",
+        "bloom_setting_resolved",
+        "bloom",
+        "env_renderers_initialized",
+        "bubbles",
+        "splashes",
+        "fluid_frames",
+        "client_load_listeners",
+        "clouds_loaded_assigned",
+        "world_load_listeners",
+        "background_buffer",
+        "client_lambda_result",
+        "clouds_lambda_result",
+        "world_lambda_result",
+        "thrown_error",
+        "thrown_stage"
+      ],
+      "tests": [
+        "test_c08_renderer_init_registration",
+        "test_all_c08_renderer_init_input_evidence_is_exact",
+        "test_renderer_init_state",
+        "test_reference_graph_and_actual_c08_renderer_init"
+      ],
+      "runtime_proof": "/root/C08RendererInitProof",
+      "rule": "Source-backed Renderer.init() state."
     }
   },
   "policy": {

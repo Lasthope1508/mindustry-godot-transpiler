@@ -403129,6 +403129,758 @@
         "test_reference_graph_and_actual_c08_ui_init"
       ],
       "runtime_proof": "/root/C08UIInitProof"
+    },
+    "source_renderer_init_state_input.prior_planets": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_init_state",
+      "godot_symbol": "source_renderer_init_state_input.prior_planets",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.init()",
+      "java_expr": "        planets = new PlanetRenderer();",
+      "rule": "Planet renderer token before construction overwrites it.",
+      "tests": [
+        "test_c08_renderer_init_registration",
+        "test_all_c08_renderer_init_input_evidence_is_exact",
+        "test_renderer_init_state",
+        "test_reference_graph_and_actual_c08_renderer_init"
+      ],
+      "runtime_proof": "/root/C08RendererInitProof"
+    },
+    "source_renderer_init_state_input.new_planets": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_init_state",
+      "godot_symbol": "source_renderer_init_state_input.new_planets",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.init()",
+      "java_expr": "        planets = new PlanetRenderer();",
+      "rule": "Fresh planet renderer token assigned on success.",
+      "tests": [
+        "test_c08_renderer_init_registration",
+        "test_all_c08_renderer_init_input_evidence_is_exact",
+        "test_renderer_init_state",
+        "test_reference_graph_and_actual_c08_renderer_init"
+      ],
+      "runtime_proof": "/root/C08RendererInitProof"
+    },
+    "source_renderer_init_state_input.planets_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_init_state",
+      "godot_symbol": "source_renderer_init_state_input.planets_throws",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.init()",
+      "java_expr": "        planets = new PlanetRenderer();",
+      "rule": "Whether planet renderer construction throws.",
+      "tests": [
+        "test_c08_renderer_init_registration",
+        "test_all_c08_renderer_init_input_evidence_is_exact",
+        "test_renderer_init_state",
+        "test_reference_graph_and_actual_c08_renderer_init"
+      ],
+      "runtime_proof": "/root/C08RendererInitProof"
+    },
+    "source_renderer_init_state_input.bloom_setting": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_init_state",
+      "godot_symbol": "source_renderer_init_state_input.bloom_setting",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.init()",
+      "java_expr": "        if(settings.getBool(\"bloom\", true)){",
+      "rule": "Stored bloom setting, or null when absent so the true default applies.",
+      "tests": [
+        "test_c08_renderer_init_registration",
+        "test_all_c08_renderer_init_input_evidence_is_exact",
+        "test_renderer_init_state",
+        "test_reference_graph_and_actual_c08_renderer_init"
+      ],
+      "runtime_proof": "/root/C08RendererInitProof"
+    },
+    "source_renderer_init_state_input.settings_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_init_state",
+      "godot_symbol": "source_renderer_init_state_input.settings_throws",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.init()",
+      "java_expr": "        if(settings.getBool(\"bloom\", true)){",
+      "rule": "Whether reading the bloom setting throws.",
+      "tests": [
+        "test_c08_renderer_init_registration",
+        "test_all_c08_renderer_init_input_evidence_is_exact",
+        "test_renderer_init_state",
+        "test_reference_graph_and_actual_c08_renderer_init"
+      ],
+      "runtime_proof": "/root/C08RendererInitProof"
+    },
+    "source_renderer_init_state_input.prior_bloom": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_init_state",
+      "godot_symbol": "source_renderer_init_state_input.prior_bloom",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.init()",
+      "java_expr": "            setupBloom();",
+      "rule": "Bloom token before setup.",
+      "tests": [
+        "test_c08_renderer_init_registration",
+        "test_all_c08_renderer_init_input_evidence_is_exact",
+        "test_renderer_init_state",
+        "test_reference_graph_and_actual_c08_renderer_init"
+      ],
+      "runtime_proof": "/root/C08RendererInitProof"
+    },
+    "source_renderer_init_state_input.bloom_after_setup": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_init_state",
+      "godot_symbol": "source_renderer_init_state_input.bloom_after_setup",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.init()",
+      "java_expr": "            setupBloom();",
+      "rule": "Bloom token after successful setup.",
+      "tests": [
+        "test_c08_renderer_init_registration",
+        "test_all_c08_renderer_init_input_evidence_is_exact",
+        "test_renderer_init_state",
+        "test_reference_graph_and_actual_c08_renderer_init"
+      ],
+      "runtime_proof": "/root/C08RendererInitProof"
+    },
+    "source_renderer_init_state_input.bloom_after_setup_throw": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_init_state",
+      "godot_symbol": "source_renderer_init_state_input.bloom_after_setup_throw",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.init()",
+      "java_expr": "            setupBloom();",
+      "rule": "Bloom token left when setup propagates a throw.",
+      "tests": [
+        "test_c08_renderer_init_registration",
+        "test_all_c08_renderer_init_input_evidence_is_exact",
+        "test_renderer_init_state",
+        "test_reference_graph_and_actual_c08_renderer_init"
+      ],
+      "runtime_proof": "/root/C08RendererInitProof"
+    },
+    "source_renderer_init_state_input.setup_bloom_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_init_state",
+      "godot_symbol": "source_renderer_init_state_input.setup_bloom_throws",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.init()",
+      "java_expr": "            setupBloom();",
+      "rule": "Whether setupBloom propagates a throw.",
+      "tests": [
+        "test_c08_renderer_init_registration",
+        "test_all_c08_renderer_init_input_evidence_is_exact",
+        "test_renderer_init_state",
+        "test_reference_graph_and_actual_c08_renderer_init"
+      ],
+      "runtime_proof": "/root/C08RendererInitProof"
+    },
+    "source_renderer_init_state_input.env_renderers_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_init_state",
+      "godot_symbol": "source_renderer_init_state_input.env_renderers_throws",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.init()",
+      "java_expr": "        EnvRenderers.init();",
+      "rule": "Whether environment renderer init throws.",
+      "tests": [
+        "test_c08_renderer_init_registration",
+        "test_all_c08_renderer_init_input_evidence_is_exact",
+        "test_renderer_init_state",
+        "test_reference_graph_and_actual_c08_renderer_init"
+      ],
+      "runtime_proof": "/root/C08RendererInitProof"
+    },
+    "source_renderer_init_state_input.atlas_regions": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_init_state",
+      "godot_symbol": "source_renderer_init_state_input.atlas_regions",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.init()",
+      "java_expr": "        for(int i = 0; i < bubbles.length; i++) bubbles[i] = atlas.find(\"bubble-\" + i);",
+      "rule": "Atlas regions by name for bubble and splash finds.",
+      "tests": [
+        "test_c08_renderer_init_registration",
+        "test_all_c08_renderer_init_input_evidence_is_exact",
+        "test_renderer_init_state",
+        "test_reference_graph_and_actual_c08_renderer_init"
+      ],
+      "runtime_proof": "/root/C08RendererInitProof"
+    },
+    "source_renderer_init_state_input.error_region": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_init_state",
+      "godot_symbol": "source_renderer_init_state_input.error_region",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.init()",
+      "java_expr": "        for(int i = 0; i < bubbles.length; i++) bubbles[i] = atlas.find(\"bubble-\" + i);",
+      "rule": "Atlas error region token, or null when undefined.",
+      "tests": [
+        "test_c08_renderer_init_registration",
+        "test_all_c08_renderer_init_input_evidence_is_exact",
+        "test_renderer_init_state",
+        "test_reference_graph_and_actual_c08_renderer_init"
+      ],
+      "runtime_proof": "/root/C08RendererInitProof"
+    },
+    "source_renderer_init_state_input.prior_bubbles": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_init_state",
+      "godot_symbol": "source_renderer_init_state_input.prior_bubbles",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.init()",
+      "java_expr": "        for(int i = 0; i < bubbles.length; i++) bubbles[i] = atlas.find(\"bubble-\" + i);",
+      "rule": "Bubble slots before the find loop.",
+      "tests": [
+        "test_c08_renderer_init_registration",
+        "test_all_c08_renderer_init_input_evidence_is_exact",
+        "test_renderer_init_state",
+        "test_reference_graph_and_actual_c08_renderer_init"
+      ],
+      "runtime_proof": "/root/C08RendererInitProof"
+    },
+    "source_renderer_init_state_input.prior_splashes": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_init_state",
+      "godot_symbol": "source_renderer_init_state_input.prior_splashes",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.init()",
+      "java_expr": "        for(int i = 0; i < splashes.length; i++) splashes[i] = atlas.find(\"splash-\" + i);",
+      "rule": "Splash slots before the find loop.",
+      "tests": [
+        "test_c08_renderer_init_registration",
+        "test_all_c08_renderer_init_input_evidence_is_exact",
+        "test_renderer_init_state",
+        "test_reference_graph_and_actual_c08_renderer_init"
+      ],
+      "runtime_proof": "/root/C08RendererInitProof"
+    },
+    "source_renderer_init_state_input.prior_fluid_frames": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_init_state",
+      "godot_symbol": "source_renderer_init_state_input.prior_fluid_frames",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.init()",
+      "java_expr": "        loadFluidFrames();",
+      "rule": "Fluid frames token before loading.",
+      "tests": [
+        "test_c08_renderer_init_registration",
+        "test_all_c08_renderer_init_input_evidence_is_exact",
+        "test_renderer_init_state",
+        "test_reference_graph_and_actual_c08_renderer_init"
+      ],
+      "runtime_proof": "/root/C08RendererInitProof"
+    },
+    "source_renderer_init_state_input.fluid_frames_after_load": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_init_state",
+      "godot_symbol": "source_renderer_init_state_input.fluid_frames_after_load",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.init()",
+      "java_expr": "        loadFluidFrames();",
+      "rule": "Fluid frames token after successful loading.",
+      "tests": [
+        "test_c08_renderer_init_registration",
+        "test_all_c08_renderer_init_input_evidence_is_exact",
+        "test_renderer_init_state",
+        "test_reference_graph_and_actual_c08_renderer_init"
+      ],
+      "runtime_proof": "/root/C08RendererInitProof"
+    },
+    "source_renderer_init_state_input.fluid_frames_after_load_throw": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_init_state",
+      "godot_symbol": "source_renderer_init_state_input.fluid_frames_after_load_throw",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.init()",
+      "java_expr": "        loadFluidFrames();",
+      "rule": "Partial fluid frames token left on a load throw.",
+      "tests": [
+        "test_c08_renderer_init_registration",
+        "test_all_c08_renderer_init_input_evidence_is_exact",
+        "test_renderer_init_state",
+        "test_reference_graph_and_actual_c08_renderer_init"
+      ],
+      "runtime_proof": "/root/C08RendererInitProof"
+    },
+    "source_renderer_init_state_input.load_fluid_frames_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_init_state",
+      "godot_symbol": "source_renderer_init_state_input.load_fluid_frames_throws",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.init()",
+      "java_expr": "        loadFluidFrames();",
+      "rule": "Whether loading fluid frames throws.",
+      "tests": [
+        "test_c08_renderer_init_registration",
+        "test_all_c08_renderer_init_input_evidence_is_exact",
+        "test_renderer_init_state",
+        "test_reference_graph_and_actual_c08_renderer_init"
+      ],
+      "runtime_proof": "/root/C08RendererInitProof"
+    },
+    "source_renderer_init_state_input.prior_client_listeners": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_init_state",
+      "godot_symbol": "source_renderer_init_state_input.prior_client_listeners",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.init()",
+      "java_expr": "        Events.on(ClientLoadEvent.class, e -> {",
+      "rule": "Client load listeners already registered.",
+      "tests": [
+        "test_c08_renderer_init_registration",
+        "test_all_c08_renderer_init_input_evidence_is_exact",
+        "test_renderer_init_state",
+        "test_reference_graph_and_actual_c08_renderer_init"
+      ],
+      "runtime_proof": "/root/C08RendererInitProof"
+    },
+    "source_renderer_init_state_input.client_listener_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_init_state",
+      "godot_symbol": "source_renderer_init_state_input.client_listener_throws",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.init()",
+      "java_expr": "        Events.on(ClientLoadEvent.class, e -> {",
+      "rule": "Whether registering the client listener throws.",
+      "tests": [
+        "test_c08_renderer_init_registration",
+        "test_all_c08_renderer_init_input_evidence_is_exact",
+        "test_renderer_init_state",
+        "test_reference_graph_and_actual_c08_renderer_init"
+      ],
+      "runtime_proof": "/root/C08RendererInitProof"
+    },
+    "source_renderer_init_state_input.assets_load_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_init_state",
+      "godot_symbol": "source_renderer_init_state_input.assets_load_throws",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.init()",
+      "java_expr": "        assets.load(\"sprites/clouds.png\", Texture.class).loaded = t -> {",
+      "rule": "Whether loading the clouds asset throws.",
+      "tests": [
+        "test_c08_renderer_init_registration",
+        "test_all_c08_renderer_init_input_evidence_is_exact",
+        "test_renderer_init_state",
+        "test_reference_graph_and_actual_c08_renderer_init"
+      ],
+      "runtime_proof": "/root/C08RendererInitProof"
+    },
+    "source_renderer_init_state_input.prior_world_listeners": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_init_state",
+      "godot_symbol": "source_renderer_init_state_input.prior_world_listeners",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.init()",
+      "java_expr": "        Events.on(WorldLoadEvent.class, e -> {",
+      "rule": "World load listeners already registered.",
+      "tests": [
+        "test_c08_renderer_init_registration",
+        "test_all_c08_renderer_init_input_evidence_is_exact",
+        "test_renderer_init_state",
+        "test_reference_graph_and_actual_c08_renderer_init"
+      ],
+      "runtime_proof": "/root/C08RendererInitProof"
+    },
+    "source_renderer_init_state_input.world_listener_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_init_state",
+      "godot_symbol": "source_renderer_init_state_input.world_listener_throws",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.init()",
+      "java_expr": "        Events.on(WorldLoadEvent.class, e -> {",
+      "rule": "Whether registering the world listener throws.",
+      "tests": [
+        "test_c08_renderer_init_registration",
+        "test_all_c08_renderer_init_input_evidence_is_exact",
+        "test_renderer_init_state",
+        "test_reference_graph_and_actual_c08_renderer_init"
+      ],
+      "runtime_proof": "/root/C08RendererInitProof"
+    },
+    "source_renderer_init_state_input.invoke_events": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_init_state",
+      "godot_symbol": "source_renderer_init_state_input.invoke_events",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.init()",
+      "java_expr": "        Events.on(ClientLoadEvent.class, e -> {",
+      "rule": "Whether lambdas registered this run fire afterwards.",
+      "tests": [
+        "test_c08_renderer_init_registration",
+        "test_all_c08_renderer_init_input_evidence_is_exact",
+        "test_renderer_init_state",
+        "test_reference_graph_and_actual_c08_renderer_init"
+      ],
+      "runtime_proof": "/root/C08RendererInitProof"
+    },
+    "source_renderer_init_state_input.fluid_frames_after_reload": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_init_state",
+      "godot_symbol": "source_renderer_init_state_input.fluid_frames_after_reload",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.init()",
+      "java_expr": "            loadFluidFrames();",
+      "rule": "Fluid frames token after the client lambda reloads.",
+      "tests": [
+        "test_c08_renderer_init_registration",
+        "test_all_c08_renderer_init_input_evidence_is_exact",
+        "test_renderer_init_state",
+        "test_reference_graph_and_actual_c08_renderer_init"
+      ],
+      "runtime_proof": "/root/C08RendererInitProof"
+    },
+    "source_renderer_init_state_input.reload_fluid_frames_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_init_state",
+      "godot_symbol": "source_renderer_init_state_input.reload_fluid_frames_throws",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.init()",
+      "java_expr": "            loadFluidFrames();",
+      "rule": "Whether the client lambda reload throws.",
+      "tests": [
+        "test_c08_renderer_init_registration",
+        "test_all_c08_renderer_init_input_evidence_is_exact",
+        "test_renderer_init_state",
+        "test_reference_graph_and_actual_c08_renderer_init"
+      ],
+      "runtime_proof": "/root/C08RendererInitProof"
+    },
+    "source_renderer_init_state_input.texture_wrap_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_init_state",
+      "godot_symbol": "source_renderer_init_state_input.texture_wrap_throws",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.init()",
+      "java_expr": "            t.setWrap(TextureWrap.repeat);",
+      "rule": "Whether setting repeat wrap throws.",
+      "tests": [
+        "test_c08_renderer_init_registration",
+        "test_all_c08_renderer_init_input_evidence_is_exact",
+        "test_renderer_init_state",
+        "test_reference_graph_and_actual_c08_renderer_init"
+      ],
+      "runtime_proof": "/root/C08RendererInitProof"
+    },
+    "source_renderer_init_state_input.texture_filter_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_init_state",
+      "godot_symbol": "source_renderer_init_state_input.texture_filter_throws",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.init()",
+      "java_expr": "            t.setFilter(TextureFilter.linear);",
+      "rule": "Whether setting linear filter throws.",
+      "tests": [
+        "test_c08_renderer_init_registration",
+        "test_all_c08_renderer_init_input_evidence_is_exact",
+        "test_renderer_init_state",
+        "test_reference_graph_and_actual_c08_renderer_init"
+      ],
+      "runtime_proof": "/root/C08RendererInitProof"
+    },
+    "source_renderer_init_state_input.background_buffer": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_init_state",
+      "godot_symbol": "source_renderer_init_state_input.background_buffer",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.init()",
+      "java_expr": "            if(backgroundBuffer != null){",
+      "rule": "Background buffer token for the world lambda.",
+      "tests": [
+        "test_c08_renderer_init_registration",
+        "test_all_c08_renderer_init_input_evidence_is_exact",
+        "test_renderer_init_state",
+        "test_reference_graph_and_actual_c08_renderer_init"
+      ],
+      "runtime_proof": "/root/C08RendererInitProof"
+    },
+    "source_renderer_init_state_input.background_dispose_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_init_state",
+      "godot_symbol": "source_renderer_init_state_input.background_dispose_throws",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.init()",
+      "java_expr": "                backgroundBuffer.dispose();",
+      "rule": "Whether disposing the background buffer throws.",
+      "tests": [
+        "test_c08_renderer_init_registration",
+        "test_all_c08_renderer_init_input_evidence_is_exact",
+        "test_renderer_init_state",
+        "test_reference_graph_and_actual_c08_renderer_init"
+      ],
+      "runtime_proof": "/root/C08RendererInitProof"
+    },
+    "source_renderer_init_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_init_state",
+      "godot_symbol": "source_renderer_init_state_result.ops",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.init()",
+      "java_expr": "    public void init(){",
+      "rule": "Ordered descriptor ops from construction through lambda events.",
+      "tests": [
+        "test_c08_renderer_init_registration",
+        "test_all_c08_renderer_init_input_evidence_is_exact",
+        "test_renderer_init_state",
+        "test_reference_graph_and_actual_c08_renderer_init"
+      ],
+      "runtime_proof": "/root/C08RendererInitProof"
+    },
+    "source_renderer_init_state_result.planets": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_init_state",
+      "godot_symbol": "source_renderer_init_state_result.planets",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.init()",
+      "java_expr": "        planets = new PlanetRenderer();",
+      "rule": "Planet renderer token after init.",
+      "tests": [
+        "test_c08_renderer_init_registration",
+        "test_all_c08_renderer_init_input_evidence_is_exact",
+        "test_renderer_init_state",
+        "test_reference_graph_and_actual_c08_renderer_init"
+      ],
+      "runtime_proof": "/root/C08RendererInitProof"
+    },
+    "source_renderer_init_state_result.bloom_setting_resolved": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_init_state",
+      "godot_symbol": "source_renderer_init_state_result.bloom_setting_resolved",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.init()",
+      "java_expr": "        if(settings.getBool(\"bloom\", true)){",
+      "rule": "Resolved bloom setting with the true default, or null before the read.",
+      "tests": [
+        "test_c08_renderer_init_registration",
+        "test_all_c08_renderer_init_input_evidence_is_exact",
+        "test_renderer_init_state",
+        "test_reference_graph_and_actual_c08_renderer_init"
+      ],
+      "runtime_proof": "/root/C08RendererInitProof"
+    },
+    "source_renderer_init_state_result.bloom": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_init_state",
+      "godot_symbol": "source_renderer_init_state_result.bloom",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.init()",
+      "java_expr": "            setupBloom();",
+      "rule": "Bloom token after init.",
+      "tests": [
+        "test_c08_renderer_init_registration",
+        "test_all_c08_renderer_init_input_evidence_is_exact",
+        "test_renderer_init_state",
+        "test_reference_graph_and_actual_c08_renderer_init"
+      ],
+      "runtime_proof": "/root/C08RendererInitProof"
+    },
+    "source_renderer_init_state_result.env_renderers_initialized": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_init_state",
+      "godot_symbol": "source_renderer_init_state_result.env_renderers_initialized",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.init()",
+      "java_expr": "        EnvRenderers.init();",
+      "rule": "True once environment renderers initialized.",
+      "tests": [
+        "test_c08_renderer_init_registration",
+        "test_all_c08_renderer_init_input_evidence_is_exact",
+        "test_renderer_init_state",
+        "test_reference_graph_and_actual_c08_renderer_init"
+      ],
+      "runtime_proof": "/root/C08RendererInitProof"
+    },
+    "source_renderer_init_state_result.bubbles": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_init_state",
+      "godot_symbol": "source_renderer_init_state_result.bubbles",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.init()",
+      "java_expr": "        for(int i = 0; i < bubbles.length; i++) bubbles[i] = atlas.find(\"bubble-\" + i);",
+      "rule": "Bubble region slots after the find loop.",
+      "tests": [
+        "test_c08_renderer_init_registration",
+        "test_all_c08_renderer_init_input_evidence_is_exact",
+        "test_renderer_init_state",
+        "test_reference_graph_and_actual_c08_renderer_init"
+      ],
+      "runtime_proof": "/root/C08RendererInitProof"
+    },
+    "source_renderer_init_state_result.splashes": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_init_state",
+      "godot_symbol": "source_renderer_init_state_result.splashes",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.init()",
+      "java_expr": "        for(int i = 0; i < splashes.length; i++) splashes[i] = atlas.find(\"splash-\" + i);",
+      "rule": "Splash region slots after the find loop.",
+      "tests": [
+        "test_c08_renderer_init_registration",
+        "test_all_c08_renderer_init_input_evidence_is_exact",
+        "test_renderer_init_state",
+        "test_reference_graph_and_actual_c08_renderer_init"
+      ],
+      "runtime_proof": "/root/C08RendererInitProof"
+    },
+    "source_renderer_init_state_result.fluid_frames": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_init_state",
+      "godot_symbol": "source_renderer_init_state_result.fluid_frames",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.init()",
+      "java_expr": "        loadFluidFrames();",
+      "rule": "Fluid frames token after init and any client lambda.",
+      "tests": [
+        "test_c08_renderer_init_registration",
+        "test_all_c08_renderer_init_input_evidence_is_exact",
+        "test_renderer_init_state",
+        "test_reference_graph_and_actual_c08_renderer_init"
+      ],
+      "runtime_proof": "/root/C08RendererInitProof"
+    },
+    "source_renderer_init_state_result.client_load_listeners": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_init_state",
+      "godot_symbol": "source_renderer_init_state_result.client_load_listeners",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.init()",
+      "java_expr": "        Events.on(ClientLoadEvent.class, e -> {",
+      "rule": "Client load listener count after registration.",
+      "tests": [
+        "test_c08_renderer_init_registration",
+        "test_all_c08_renderer_init_input_evidence_is_exact",
+        "test_renderer_init_state",
+        "test_reference_graph_and_actual_c08_renderer_init"
+      ],
+      "runtime_proof": "/root/C08RendererInitProof"
+    },
+    "source_renderer_init_state_result.clouds_loaded_assigned": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_init_state",
+      "godot_symbol": "source_renderer_init_state_result.clouds_loaded_assigned",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.init()",
+      "java_expr": "        assets.load(\"sprites/clouds.png\", Texture.class).loaded = t -> {",
+      "rule": "True once the clouds loaded callback is assigned.",
+      "tests": [
+        "test_c08_renderer_init_registration",
+        "test_all_c08_renderer_init_input_evidence_is_exact",
+        "test_renderer_init_state",
+        "test_reference_graph_and_actual_c08_renderer_init"
+      ],
+      "runtime_proof": "/root/C08RendererInitProof"
+    },
+    "source_renderer_init_state_result.world_load_listeners": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_init_state",
+      "godot_symbol": "source_renderer_init_state_result.world_load_listeners",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.init()",
+      "java_expr": "        Events.on(WorldLoadEvent.class, e -> {",
+      "rule": "World load listener count after registration.",
+      "tests": [
+        "test_c08_renderer_init_registration",
+        "test_all_c08_renderer_init_input_evidence_is_exact",
+        "test_renderer_init_state",
+        "test_reference_graph_and_actual_c08_renderer_init"
+      ],
+      "runtime_proof": "/root/C08RendererInitProof"
+    },
+    "source_renderer_init_state_result.background_buffer": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_init_state",
+      "godot_symbol": "source_renderer_init_state_result.background_buffer",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.init()",
+      "java_expr": "                backgroundBuffer = null;",
+      "rule": "Background buffer token after any world lambda.",
+      "tests": [
+        "test_c08_renderer_init_registration",
+        "test_all_c08_renderer_init_input_evidence_is_exact",
+        "test_renderer_init_state",
+        "test_reference_graph_and_actual_c08_renderer_init"
+      ],
+      "runtime_proof": "/root/C08RendererInitProof"
+    },
+    "source_renderer_init_state_result.client_lambda_result": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_init_state",
+      "godot_symbol": "source_renderer_init_state_result.client_lambda_result",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.init()",
+      "java_expr": "        Events.on(ClientLoadEvent.class, e -> {",
+      "rule": "Client lambda outcome when fired, else null.",
+      "tests": [
+        "test_c08_renderer_init_registration",
+        "test_all_c08_renderer_init_input_evidence_is_exact",
+        "test_renderer_init_state",
+        "test_reference_graph_and_actual_c08_renderer_init"
+      ],
+      "runtime_proof": "/root/C08RendererInitProof"
+    },
+    "source_renderer_init_state_result.clouds_lambda_result": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_init_state",
+      "godot_symbol": "source_renderer_init_state_result.clouds_lambda_result",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.init()",
+      "java_expr": "            t.setWrap(TextureWrap.repeat);",
+      "rule": "Clouds lambda outcome when fired, else null.",
+      "tests": [
+        "test_c08_renderer_init_registration",
+        "test_all_c08_renderer_init_input_evidence_is_exact",
+        "test_renderer_init_state",
+        "test_reference_graph_and_actual_c08_renderer_init"
+      ],
+      "runtime_proof": "/root/C08RendererInitProof"
+    },
+    "source_renderer_init_state_result.world_lambda_result": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_init_state",
+      "godot_symbol": "source_renderer_init_state_result.world_lambda_result",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.init()",
+      "java_expr": "            if(backgroundBuffer != null){",
+      "rule": "World lambda outcome when fired, else null.",
+      "tests": [
+        "test_c08_renderer_init_registration",
+        "test_all_c08_renderer_init_input_evidence_is_exact",
+        "test_renderer_init_state",
+        "test_reference_graph_and_actual_c08_renderer_init"
+      ],
+      "runtime_proof": "/root/C08RendererInitProof"
+    },
+    "source_renderer_init_state_result.thrown_error": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_init_state",
+      "godot_symbol": "source_renderer_init_state_result.thrown_error",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.init()",
+      "java_expr": "    public void init(){",
+      "rule": "callee_throw or the arc atlas message, else null.",
+      "tests": [
+        "test_c08_renderer_init_registration",
+        "test_all_c08_renderer_init_input_evidence_is_exact",
+        "test_renderer_init_state",
+        "test_reference_graph_and_actual_c08_renderer_init"
+      ],
+      "runtime_proof": "/root/C08RendererInitProof"
+    },
+    "source_renderer_init_state_result.thrown_stage": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_init_state",
+      "godot_symbol": "source_renderer_init_state_result.thrown_stage",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.init()",
+      "java_expr": "    public void init(){",
+      "rule": "Stage that threw, else null.",
+      "tests": [
+        "test_c08_renderer_init_registration",
+        "test_all_c08_renderer_init_input_evidence_is_exact",
+        "test_renderer_init_state",
+        "test_reference_graph_and_actual_c08_renderer_init"
+      ],
+      "runtime_proof": "/root/C08RendererInitProof"
     }
   },
   "version": 1

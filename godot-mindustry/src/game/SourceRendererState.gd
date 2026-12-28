@@ -57,6 +57,130 @@ static func source_renderer_add_custom_background_state(custom_backgrounds: Dict
 	return {"custom_backgrounds": result, "name": name}
 
 
+# Renderer.init() (Renderer.java:99-129, N2945):
+# Frame: descriptor atlas/event-listener ops
+# (main-thread confirmed precedent). Planets
+# constructs first and overwrites the old
+# token; the bloom setting defaults true when
+# absent and only then setupBloom runs; env
+# renderers init before sixteen bubble and
+# twelve splash atlas finds in Java order, a
+# missing region taking the error region or
+# throwing the arc message with earlier slots
+# kept. Fluid frames load, then the client
+# listener, the clouds asset loaded callback
+# and the world listener register in order,
+# listeners accumulating across runs. A throw
+# at any stage keeps earlier ops and stops
+# later registration; registered lambdas can
+# still fire afterwards, unregistered never.
+static func source_renderer_init_state(prior_planets: Variant, new_planets: Variant, planets_throws: bool, bloom_setting: Variant, settings_throws: bool, prior_bloom: Variant, bloom_after_setup: Variant, bloom_after_setup_throw: Variant, setup_bloom_throws: bool, env_renderers_throws: bool, atlas_regions: Dictionary, error_region: Variant, prior_bubbles: Array, prior_splashes: Array, prior_fluid_frames: Variant, fluid_frames_after_load: Variant, fluid_frames_after_load_throw: Variant, load_fluid_frames_throws: bool, prior_client_listeners: int, client_listener_throws: bool, assets_load_throws: bool, prior_world_listeners: int, world_listener_throws: bool, invoke_events: bool, fluid_frames_after_reload: Variant, reload_fluid_frames_throws: bool, texture_wrap_throws: bool, texture_filter_throws: bool, background_buffer: Variant, background_dispose_throws: bool) -> Dictionary:
+	var ops: Array = []
+	var result: Dictionary = {"ops": ops, "planets": prior_planets, "bloom_setting_resolved": null, "bloom": prior_bloom, "env_renderers_initialized": false, "bubbles": prior_bubbles.duplicate(), "splashes": prior_splashes.duplicate(), "fluid_frames": prior_fluid_frames, "client_load_listeners": prior_client_listeners, "clouds_loaded_assigned": false, "world_load_listeners": prior_world_listeners, "background_buffer": background_buffer, "client_lambda_result": null, "clouds_lambda_result": null, "world_lambda_result": null, "thrown_error": null, "thrown_stage": null}
+	ops.append(["planets_create"])
+	if planets_throws:
+		result["thrown_error"] = "callee_throw"
+		result["thrown_stage"] = "planets_create"
+		return _renderer_init_events(result, invoke_events, fluid_frames_after_reload, reload_fluid_frames_throws, texture_wrap_throws, texture_filter_throws, background_dispose_throws)
+	result["planets"] = new_planets
+	ops.append(["settings_get_bool", "bloom", true])
+	if settings_throws:
+		result["thrown_error"] = "callee_throw"
+		result["thrown_stage"] = "settings_get_bool"
+		return _renderer_init_events(result, invoke_events, fluid_frames_after_reload, reload_fluid_frames_throws, texture_wrap_throws, texture_filter_throws, background_dispose_throws)
+	var bloom_on: bool = true if bloom_setting == null else bloom_setting == true
+	result["bloom_setting_resolved"] = bloom_on
+	if bloom_on:
+		ops.append(["setup_bloom"])
+		if setup_bloom_throws:
+			result["bloom"] = bloom_after_setup_throw
+			result["thrown_error"] = "callee_throw"
+			result["thrown_stage"] = "setup_bloom"
+			return _renderer_init_events(result, invoke_events, fluid_frames_after_reload, reload_fluid_frames_throws, texture_wrap_throws, texture_filter_throws, background_dispose_throws)
+		result["bloom"] = bloom_after_setup
+	ops.append(["env_renderers_init"])
+	if env_renderers_throws:
+		result["thrown_error"] = "callee_throw"
+		result["thrown_stage"] = "env_renderers_init"
+		return _renderer_init_events(result, invoke_events, fluid_frames_after_reload, reload_fluid_frames_throws, texture_wrap_throws, texture_filter_throws, background_dispose_throws)
+	result["env_renderers_initialized"] = true
+	for spec in [["bubbles", "bubble-"], ["splashes", "splash-"]]:
+		var slots: Array = result[spec[0]]
+		for i in range(slots.size()):
+			var region_name: String = str(spec[1]) + str(i)
+			ops.append(["atlas_find", region_name])
+			if atlas_regions.has(region_name) and atlas_regions.get(region_name) != null:
+				slots[i] = atlas_regions.get(region_name)
+			elif not atlas_regions.has(region_name) and error_region != null:
+				slots[i] = error_region
+			else:
+				result["thrown_error"] = "IllegalArgumentException: The region \"" + region_name + "\" does not exist!"
+				result["thrown_stage"] = "atlas_find_" + region_name.replace("-", "_")
+				return _renderer_init_events(result, invoke_events, fluid_frames_after_reload, reload_fluid_frames_throws, texture_wrap_throws, texture_filter_throws, background_dispose_throws)
+	ops.append(["load_fluid_frames"])
+	if load_fluid_frames_throws:
+		result["fluid_frames"] = fluid_frames_after_load_throw
+		result["thrown_error"] = "callee_throw"
+		result["thrown_stage"] = "load_fluid_frames"
+		return _renderer_init_events(result, invoke_events, fluid_frames_after_reload, reload_fluid_frames_throws, texture_wrap_throws, texture_filter_throws, background_dispose_throws)
+	result["fluid_frames"] = fluid_frames_after_load
+	ops.append(["events_on", "ClientLoadEvent"])
+	if client_listener_throws:
+		result["thrown_error"] = "callee_throw"
+		result["thrown_stage"] = "events_on_client_load"
+		return _renderer_init_events(result, invoke_events, fluid_frames_after_reload, reload_fluid_frames_throws, texture_wrap_throws, texture_filter_throws, background_dispose_throws)
+	result["client_load_listeners"] = prior_client_listeners + 1
+	ops.append(["assets_load", "sprites/clouds.png", "Texture"])
+	if assets_load_throws:
+		result["thrown_error"] = "callee_throw"
+		result["thrown_stage"] = "assets_load"
+		return _renderer_init_events(result, invoke_events, fluid_frames_after_reload, reload_fluid_frames_throws, texture_wrap_throws, texture_filter_throws, background_dispose_throws)
+	ops.append(["clouds_loaded_assign"])
+	result["clouds_loaded_assigned"] = true
+	ops.append(["events_on", "WorldLoadEvent"])
+	if world_listener_throws:
+		result["thrown_error"] = "callee_throw"
+		result["thrown_stage"] = "events_on_world_load"
+		return _renderer_init_events(result, invoke_events, fluid_frames_after_reload, reload_fluid_frames_throws, texture_wrap_throws, texture_filter_throws, background_dispose_throws)
+	result["world_load_listeners"] = prior_world_listeners + 1
+	return _renderer_init_events(result, invoke_events, fluid_frames_after_reload, reload_fluid_frames_throws, texture_wrap_throws, texture_filter_throws, background_dispose_throws)
+
+static func _renderer_init_events(result: Dictionary, invoke_events: bool, fluid_frames_after_reload: Variant, reload_fluid_frames_throws: bool, texture_wrap_throws: bool, texture_filter_throws: bool, background_dispose_throws: bool) -> Dictionary:
+	if not invoke_events:
+		return result
+	var ops: Array = result["ops"]
+	if result["client_load_listeners"] > 0 and _renderer_init_registered(ops, "ClientLoadEvent"):
+		ops.append(["client_lambda_load_fluid_frames"])
+		if reload_fluid_frames_throws:
+			result["client_lambda_result"] = "throws"
+		else:
+			result["fluid_frames"] = fluid_frames_after_reload
+			result["client_lambda_result"] = "load_fluid_frames"
+	if result["clouds_loaded_assigned"] == true:
+		ops.append(["clouds_set_wrap", "repeat"])
+		if texture_wrap_throws:
+			result["clouds_lambda_result"] = "throws_set_wrap"
+		else:
+			ops.append(["clouds_set_filter", "linear"])
+			result["clouds_lambda_result"] = "throws_set_filter" if texture_filter_throws else "wrap_repeat_filter_linear"
+	if _renderer_init_registered(ops, "WorldLoadEvent"):
+		if result["background_buffer"] != null:
+			ops.append(["background_buffer_dispose", result["background_buffer"]])
+			if background_dispose_throws:
+				result["world_lambda_result"] = "throws_dispose"
+			else:
+				result["background_buffer"] = null
+				result["world_lambda_result"] = "disposed_and_nulled"
+		else:
+			result["world_lambda_result"] = "noop_null_buffer"
+	return result
+
+static func _renderer_init_registered(ops: Array, event_name: String) -> bool:
+	for op in ops:
+		if op[0] == "events_on" and op[1] == event_name:
+			return true
+	return false
+
 # Renderer.loadFluidFrames() (N2815, Renderer.
 # java:131-142): atlas descriptor -- the region
 # map and error region token are precomputed,

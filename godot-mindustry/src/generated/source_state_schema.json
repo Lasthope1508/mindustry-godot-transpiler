@@ -430731,6 +430731,494 @@
       },
       "runtime_proof": "/root/C08UIInitProof",
       "rule": "Source-backed UI.init() state."
+    },
+    "source_renderer_init_state_input": {
+      "status": "active",
+      "owner": "SourceRendererState.source_renderer_init_state",
+      "source_slice": "N2945",
+      "keys": {
+        "prior_planets": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        planets = new PlanetRenderer();",
+          "rule": "Planet renderer token before construction overwrites it.",
+          "used_by": [
+            "SourceRendererState.source_renderer_init_state"
+          ]
+        },
+        "new_planets": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        planets = new PlanetRenderer();",
+          "rule": "Fresh planet renderer token assigned on success.",
+          "used_by": [
+            "SourceRendererState.source_renderer_init_state"
+          ]
+        },
+        "planets_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        planets = new PlanetRenderer();",
+          "rule": "Whether planet renderer construction throws.",
+          "used_by": [
+            "SourceRendererState.source_renderer_init_state"
+          ]
+        },
+        "bloom_setting": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        if(settings.getBool(\"bloom\", true)){",
+          "rule": "Stored bloom setting, or null when absent so the true default applies.",
+          "used_by": [
+            "SourceRendererState.source_renderer_init_state"
+          ]
+        },
+        "settings_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        if(settings.getBool(\"bloom\", true)){",
+          "rule": "Whether reading the bloom setting throws.",
+          "used_by": [
+            "SourceRendererState.source_renderer_init_state"
+          ]
+        },
+        "prior_bloom": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "            setupBloom();",
+          "rule": "Bloom token before setup.",
+          "used_by": [
+            "SourceRendererState.source_renderer_init_state"
+          ]
+        },
+        "bloom_after_setup": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "            setupBloom();",
+          "rule": "Bloom token after successful setup.",
+          "used_by": [
+            "SourceRendererState.source_renderer_init_state"
+          ]
+        },
+        "bloom_after_setup_throw": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "            setupBloom();",
+          "rule": "Bloom token left when setup propagates a throw.",
+          "used_by": [
+            "SourceRendererState.source_renderer_init_state"
+          ]
+        },
+        "setup_bloom_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "            setupBloom();",
+          "rule": "Whether setupBloom propagates a throw.",
+          "used_by": [
+            "SourceRendererState.source_renderer_init_state"
+          ]
+        },
+        "env_renderers_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        EnvRenderers.init();",
+          "rule": "Whether environment renderer init throws.",
+          "used_by": [
+            "SourceRendererState.source_renderer_init_state"
+          ]
+        },
+        "atlas_regions": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        for(int i = 0; i < bubbles.length; i++) bubbles[i] = atlas.find(\"bubble-\" + i);",
+          "rule": "Atlas regions by name for bubble and splash finds.",
+          "used_by": [
+            "SourceRendererState.source_renderer_init_state"
+          ]
+        },
+        "error_region": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        for(int i = 0; i < bubbles.length; i++) bubbles[i] = atlas.find(\"bubble-\" + i);",
+          "rule": "Atlas error region token, or null when undefined.",
+          "used_by": [
+            "SourceRendererState.source_renderer_init_state"
+          ]
+        },
+        "prior_bubbles": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        for(int i = 0; i < bubbles.length; i++) bubbles[i] = atlas.find(\"bubble-\" + i);",
+          "rule": "Bubble slots before the find loop.",
+          "used_by": [
+            "SourceRendererState.source_renderer_init_state"
+          ]
+        },
+        "prior_splashes": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        for(int i = 0; i < splashes.length; i++) splashes[i] = atlas.find(\"splash-\" + i);",
+          "rule": "Splash slots before the find loop.",
+          "used_by": [
+            "SourceRendererState.source_renderer_init_state"
+          ]
+        },
+        "prior_fluid_frames": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        loadFluidFrames();",
+          "rule": "Fluid frames token before loading.",
+          "used_by": [
+            "SourceRendererState.source_renderer_init_state"
+          ]
+        },
+        "fluid_frames_after_load": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        loadFluidFrames();",
+          "rule": "Fluid frames token after successful loading.",
+          "used_by": [
+            "SourceRendererState.source_renderer_init_state"
+          ]
+        },
+        "fluid_frames_after_load_throw": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        loadFluidFrames();",
+          "rule": "Partial fluid frames token left on a load throw.",
+          "used_by": [
+            "SourceRendererState.source_renderer_init_state"
+          ]
+        },
+        "load_fluid_frames_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        loadFluidFrames();",
+          "rule": "Whether loading fluid frames throws.",
+          "used_by": [
+            "SourceRendererState.source_renderer_init_state"
+          ]
+        },
+        "prior_client_listeners": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        Events.on(ClientLoadEvent.class, e -> {",
+          "rule": "Client load listeners already registered.",
+          "used_by": [
+            "SourceRendererState.source_renderer_init_state"
+          ]
+        },
+        "client_listener_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        Events.on(ClientLoadEvent.class, e -> {",
+          "rule": "Whether registering the client listener throws.",
+          "used_by": [
+            "SourceRendererState.source_renderer_init_state"
+          ]
+        },
+        "assets_load_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        assets.load(\"sprites/clouds.png\", Texture.class).loaded = t -> {",
+          "rule": "Whether loading the clouds asset throws.",
+          "used_by": [
+            "SourceRendererState.source_renderer_init_state"
+          ]
+        },
+        "prior_world_listeners": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        Events.on(WorldLoadEvent.class, e -> {",
+          "rule": "World load listeners already registered.",
+          "used_by": [
+            "SourceRendererState.source_renderer_init_state"
+          ]
+        },
+        "world_listener_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        Events.on(WorldLoadEvent.class, e -> {",
+          "rule": "Whether registering the world listener throws.",
+          "used_by": [
+            "SourceRendererState.source_renderer_init_state"
+          ]
+        },
+        "invoke_events": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        Events.on(ClientLoadEvent.class, e -> {",
+          "rule": "Whether lambdas registered this run fire afterwards.",
+          "used_by": [
+            "SourceRendererState.source_renderer_init_state"
+          ]
+        },
+        "fluid_frames_after_reload": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "            loadFluidFrames();",
+          "rule": "Fluid frames token after the client lambda reloads.",
+          "used_by": [
+            "SourceRendererState.source_renderer_init_state"
+          ]
+        },
+        "reload_fluid_frames_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "            loadFluidFrames();",
+          "rule": "Whether the client lambda reload throws.",
+          "used_by": [
+            "SourceRendererState.source_renderer_init_state"
+          ]
+        },
+        "texture_wrap_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "            t.setWrap(TextureWrap.repeat);",
+          "rule": "Whether setting repeat wrap throws.",
+          "used_by": [
+            "SourceRendererState.source_renderer_init_state"
+          ]
+        },
+        "texture_filter_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "            t.setFilter(TextureFilter.linear);",
+          "rule": "Whether setting linear filter throws.",
+          "used_by": [
+            "SourceRendererState.source_renderer_init_state"
+          ]
+        },
+        "background_buffer": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "            if(backgroundBuffer != null){",
+          "rule": "Background buffer token for the world lambda.",
+          "used_by": [
+            "SourceRendererState.source_renderer_init_state"
+          ]
+        },
+        "background_dispose_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "                backgroundBuffer.dispose();",
+          "rule": "Whether disposing the background buffer throws.",
+          "used_by": [
+            "SourceRendererState.source_renderer_init_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08RendererInitProof",
+      "rule": "Source-backed Renderer.init() state."
+    },
+    "source_renderer_init_state_result": {
+      "status": "active",
+      "owner": "SourceRendererState.source_renderer_init_state",
+      "source_slice": "N2945",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "    public void init(){",
+          "rule": "Ordered descriptor ops from construction through lambda events.",
+          "used_by": [
+            "SourceRendererState.source_renderer_init_state"
+          ]
+        },
+        "planets": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        planets = new PlanetRenderer();",
+          "rule": "Planet renderer token after init.",
+          "used_by": [
+            "SourceRendererState.source_renderer_init_state"
+          ]
+        },
+        "bloom_setting_resolved": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        if(settings.getBool(\"bloom\", true)){",
+          "rule": "Resolved bloom setting with the true default, or null before the read.",
+          "used_by": [
+            "SourceRendererState.source_renderer_init_state"
+          ]
+        },
+        "bloom": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "            setupBloom();",
+          "rule": "Bloom token after init.",
+          "used_by": [
+            "SourceRendererState.source_renderer_init_state"
+          ]
+        },
+        "env_renderers_initialized": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        EnvRenderers.init();",
+          "rule": "True once environment renderers initialized.",
+          "used_by": [
+            "SourceRendererState.source_renderer_init_state"
+          ]
+        },
+        "bubbles": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        for(int i = 0; i < bubbles.length; i++) bubbles[i] = atlas.find(\"bubble-\" + i);",
+          "rule": "Bubble region slots after the find loop.",
+          "used_by": [
+            "SourceRendererState.source_renderer_init_state"
+          ]
+        },
+        "splashes": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        for(int i = 0; i < splashes.length; i++) splashes[i] = atlas.find(\"splash-\" + i);",
+          "rule": "Splash region slots after the find loop.",
+          "used_by": [
+            "SourceRendererState.source_renderer_init_state"
+          ]
+        },
+        "fluid_frames": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        loadFluidFrames();",
+          "rule": "Fluid frames token after init and any client lambda.",
+          "used_by": [
+            "SourceRendererState.source_renderer_init_state"
+          ]
+        },
+        "client_load_listeners": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        Events.on(ClientLoadEvent.class, e -> {",
+          "rule": "Client load listener count after registration.",
+          "used_by": [
+            "SourceRendererState.source_renderer_init_state"
+          ]
+        },
+        "clouds_loaded_assigned": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        assets.load(\"sprites/clouds.png\", Texture.class).loaded = t -> {",
+          "rule": "True once the clouds loaded callback is assigned.",
+          "used_by": [
+            "SourceRendererState.source_renderer_init_state"
+          ]
+        },
+        "world_load_listeners": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        Events.on(WorldLoadEvent.class, e -> {",
+          "rule": "World load listener count after registration.",
+          "used_by": [
+            "SourceRendererState.source_renderer_init_state"
+          ]
+        },
+        "background_buffer": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "                backgroundBuffer = null;",
+          "rule": "Background buffer token after any world lambda.",
+          "used_by": [
+            "SourceRendererState.source_renderer_init_state"
+          ]
+        },
+        "client_lambda_result": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        Events.on(ClientLoadEvent.class, e -> {",
+          "rule": "Client lambda outcome when fired, else null.",
+          "used_by": [
+            "SourceRendererState.source_renderer_init_state"
+          ]
+        },
+        "clouds_lambda_result": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "            t.setWrap(TextureWrap.repeat);",
+          "rule": "Clouds lambda outcome when fired, else null.",
+          "used_by": [
+            "SourceRendererState.source_renderer_init_state"
+          ]
+        },
+        "world_lambda_result": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "            if(backgroundBuffer != null){",
+          "rule": "World lambda outcome when fired, else null.",
+          "used_by": [
+            "SourceRendererState.source_renderer_init_state"
+          ]
+        },
+        "thrown_error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "    public void init(){",
+          "rule": "callee_throw or the arc atlas message, else null.",
+          "used_by": [
+            "SourceRendererState.source_renderer_init_state"
+          ]
+        },
+        "thrown_stage": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "    public void init(){",
+          "rule": "Stage that threw, else null.",
+          "used_by": [
+            "SourceRendererState.source_renderer_init_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08RendererInitProof",
+      "rule": "Source-backed Renderer.init() state."
     }
   },
   "version": 1
