@@ -556,3 +556,148 @@ static func source_renderer_show_launch_state(land_core: Variant, hide_config_th
 		result["thrown_stage"] = "begin_launch"
 		return result
 	return result
+
+
+# Map screenshot descriptor: memory guard with the
+# parked info callee, frame buffer capture with the
+# unported draw callee as an op, restore only on
+# the success leg, executor lambda and posted fade
+# lambda as descriptor events. A throw inside the
+# capture is caught, logged and shown, and the lod
+# flag always resets in the finally leg. After
+# showLaunch (564) in Java order, last Renderer
+# method before the inner class.
+static func source_renderer_take_map_screenshot_state(world_width: int, world_height: int, tilesize: int, check_screenshot_memory: bool, mobile: bool, show_info_throws: bool, prior_lod_disable: bool, prior_draw_weather: bool, prior_disable_ui: bool, camera_width: float, camera_height: float, camera_position_x: float, camera_position_y: float, frame_buffer_throws: bool, buffer_begin_throws: bool, draw_throws: bool, draw_flush_throws: bool, pixels_throws: bool, lines: PackedByteArray, buffer_end_throws: bool, buffer_dispose_throws: bool, submit_throws: bool, invoke_submit: bool, pixmap_throws: bool, buffers_copy_throws: bool, screenshot_directory: String, time_millis: int, write_png_throws: bool, pixmap_dispose_throws: bool, post_throws: bool, invoke_post: bool, bundle_screenshot_format: String, show_info_fade_throws: bool, log_err_throws: bool, show_exception_throws: bool) -> Dictionary:
+	var ops: Array = []
+	var w := wrapi(world_width * tilesize, -2147483648, 2147483648)
+	var h := wrapi(world_height * tilesize, -2147483648, 2147483648)
+	var memory := wrapi(wrapi(w * h, -2147483648, 2147483648) * 4, -2147483648, 2147483648) / 1024 / 1024
+	var result := {"ops": ops, "w": w, "h": h, "memory": memory, "returned_early": false, "lod_disable": prior_lod_disable, "draw_weather": prior_draw_weather, "disable_ui": prior_disable_ui, "camera_width": _renderer_f32(camera_width), "camera_height": _renderer_f32(camera_height), "camera_position_x": _renderer_f32(camera_position_x), "camera_position_y": _renderer_f32(camera_position_y), "buffer_disposed": false, "submitted": false, "lambda_result": null, "post_result": null, "caught_stage": null, "thrown_error": null, "thrown_stage": null}
+	if check_screenshot_memory and memory >= (65 if mobile else 120):
+		ops.append(["show_info", "@screenshot.invalid"])
+		if show_info_throws:
+			result["thrown_error"] = "show_info_throw"
+			result["thrown_stage"] = "show_info"
+			return result
+		result["returned_early"] = true
+		return result
+	var caught_stage: Variant = null
+	result["lod_disable"] = true
+	ops.append(["lod_disable", true])
+	ops.append(["frame_buffer_create", w, h])
+	if frame_buffer_throws:
+		caught_stage = "frame_buffer"
+	if caught_stage == null:
+		result["draw_weather"] = false
+		var vp_w := _renderer_f32(camera_width)
+		var vp_h := _renderer_f32(camera_height)
+		var px := _renderer_f32(camera_position_x)
+		var py := _renderer_f32(camera_position_y)
+		result["disable_ui"] = true
+		result["camera_width"] = _renderer_f32(float(w))
+		result["camera_height"] = _renderer_f32(float(h))
+		result["camera_position_x"] = _renderer_f32(_renderer_f32(float(w) / 2.0) + _renderer_f32(float(tilesize) / 2.0))
+		result["camera_position_y"] = _renderer_f32(_renderer_f32(float(h) / 2.0) + _renderer_f32(float(tilesize) / 2.0))
+		ops.append(["buffer_begin", "clear"])
+		if buffer_begin_throws:
+			caught_stage = "buffer_begin"
+		if caught_stage == null:
+			ops.append(["draw"])
+			if draw_throws:
+				caught_stage = "draw"
+		if caught_stage == null:
+			ops.append(["draw_flush"])
+			if draw_flush_throws:
+				caught_stage = "draw_flush"
+		if caught_stage == null:
+			ops.append(["get_frame_buffer_pixels", 0, 0, w, h, true])
+			if pixels_throws:
+				caught_stage = "get_frame_buffer_pixels"
+		if caught_stage == null:
+			ops.append(["buffer_end"])
+			if buffer_end_throws:
+				caught_stage = "buffer_end"
+		if caught_stage == null:
+			result["disable_ui"] = false
+			result["camera_width"] = vp_w
+			result["camera_height"] = vp_h
+			result["camera_position_x"] = px
+			result["camera_position_y"] = py
+			result["draw_weather"] = true
+			ops.append(["buffer_dispose"])
+			if buffer_dispose_throws:
+				caught_stage = "buffer_dispose"
+			else:
+				result["buffer_disposed"] = true
+		if caught_stage == null:
+			ops.append(["submit"])
+			if submit_throws:
+				caught_stage = "submit"
+			else:
+				result["submitted"] = true
+	if caught_stage != null:
+		result["caught_stage"] = caught_stage
+		ops.append(["log_err", caught_stage])
+		if log_err_throws:
+			result["thrown_error"] = "log_err_throw"
+			result["thrown_stage"] = "log_err"
+			result["lod_disable"] = false
+			return result
+		ops.append(["show_exception", "@screenshot.error", caught_stage])
+		if show_exception_throws:
+			result["thrown_error"] = "show_exception_throw"
+			result["thrown_stage"] = "show_exception"
+			result["lod_disable"] = false
+			return result
+	result["lod_disable"] = false
+	if result["submitted"] == true and invoke_submit:
+		var lambda_ops: Array = []
+		var work := PackedByteArray(lines)
+		var lambda_result := {"ops": lambda_ops, "lines": work, "file": null, "pixmap_disposed": false, "posted": false, "thrown_error": null, "thrown_stage": null}
+		var lambda_stage: Variant = null
+		var i := 0
+		while i < work.size():
+			if i + 3 >= work.size():
+				lambda_stage = "alpha_loop"
+				break
+			work[i + 3] = 255
+			i += 4
+		lambda_result["lines"] = work
+		if lambda_stage == null:
+			lambda_ops.append(["pixmap_create", w, h])
+			if pixmap_throws:
+				lambda_stage = "pixmap_create"
+		if lambda_stage == null:
+			lambda_ops.append(["buffers_copy", 0, work.size()])
+			if buffers_copy_throws:
+				lambda_stage = "buffers_copy"
+		if lambda_stage == null:
+			var file := screenshot_directory + "screenshot-" + str(time_millis) + ".png"
+			lambda_result["file"] = file
+			lambda_ops.append(["write_png", file])
+			if write_png_throws:
+				lambda_stage = "write_png"
+			if lambda_stage == null:
+				lambda_ops.append(["pixmap_dispose"])
+				if pixmap_dispose_throws:
+					lambda_stage = "pixmap_dispose"
+				else:
+					lambda_result["pixmap_disposed"] = true
+			if lambda_stage == null:
+				lambda_ops.append(["app_post"])
+				if post_throws:
+					lambda_stage = "app_post"
+				else:
+					lambda_result["posted"] = true
+		if lambda_stage != null:
+			lambda_result["thrown_error"] = str(lambda_stage) + "_throw"
+			lambda_result["thrown_stage"] = lambda_stage
+		result["lambda_result"] = lambda_result
+		if lambda_result["posted"] == true and invoke_post:
+			var text := bundle_screenshot_format.replace("{0}", str(lambda_result["file"]))
+			var post_result := {"ops": [["show_info_fade", text]], "text": text, "thrown_error": null, "thrown_stage": null}
+			if show_info_fade_throws:
+				post_result["thrown_error"] = "show_info_fade_throw"
+				post_result["thrown_stage"] = "show_info_fade"
+			result["post_result"] = post_result
+	return result

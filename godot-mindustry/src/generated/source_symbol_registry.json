@@ -403881,6 +403881,870 @@
         "test_reference_graph_and_actual_c08_renderer_init"
       ],
       "runtime_proof": "/root/C08RendererInitProof"
+    },
+    "source_renderer_take_map_screenshot_state_input.world_width": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_take_map_screenshot_state",
+      "godot_symbol": "source_renderer_take_map_screenshot_state_input.world_width",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.takeMapScreenshot()",
+      "java_expr": "        int w = world.width() * tilesize, h = world.height() * tilesize;",
+      "rule": "World width in tiles.",
+      "tests": [
+        "test_c08_renderer_take_map_screenshot_registration",
+        "test_all_c08_renderer_take_map_screenshot_input_evidence_is_exact",
+        "test_renderer_take_map_screenshot_state",
+        "test_reference_graph_and_actual_c08_renderer_take_map_screenshot"
+      ],
+      "runtime_proof": "/root/C08RendererTakeMapScreenshotProof"
+    },
+    "source_renderer_take_map_screenshot_state_input.world_height": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_take_map_screenshot_state",
+      "godot_symbol": "source_renderer_take_map_screenshot_state_input.world_height",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.takeMapScreenshot()",
+      "java_expr": "        int w = world.width() * tilesize, h = world.height() * tilesize;",
+      "rule": "World height in tiles.",
+      "tests": [
+        "test_c08_renderer_take_map_screenshot_registration",
+        "test_all_c08_renderer_take_map_screenshot_input_evidence_is_exact",
+        "test_renderer_take_map_screenshot_state",
+        "test_reference_graph_and_actual_c08_renderer_take_map_screenshot"
+      ],
+      "runtime_proof": "/root/C08RendererTakeMapScreenshotProof"
+    },
+    "source_renderer_take_map_screenshot_state_input.tilesize": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_take_map_screenshot_state",
+      "godot_symbol": "source_renderer_take_map_screenshot_state_input.tilesize",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.takeMapScreenshot()",
+      "java_expr": "        int w = world.width() * tilesize, h = world.height() * tilesize;",
+      "rule": "Tile size in pixels, final 8 upstream.",
+      "tests": [
+        "test_c08_renderer_take_map_screenshot_registration",
+        "test_all_c08_renderer_take_map_screenshot_input_evidence_is_exact",
+        "test_renderer_take_map_screenshot_state",
+        "test_reference_graph_and_actual_c08_renderer_take_map_screenshot"
+      ],
+      "runtime_proof": "/root/C08RendererTakeMapScreenshotProof"
+    },
+    "source_renderer_take_map_screenshot_state_input.check_screenshot_memory": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_take_map_screenshot_state",
+      "godot_symbol": "source_renderer_take_map_screenshot_state_input.check_screenshot_memory",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.takeMapScreenshot()",
+      "java_expr": "        if(Vars.checkScreenshotMemory && memory >= (mobile ? 65 : 120)){",
+      "rule": "Whether the memory guard is armed.",
+      "tests": [
+        "test_c08_renderer_take_map_screenshot_registration",
+        "test_all_c08_renderer_take_map_screenshot_input_evidence_is_exact",
+        "test_renderer_take_map_screenshot_state",
+        "test_reference_graph_and_actual_c08_renderer_take_map_screenshot"
+      ],
+      "runtime_proof": "/root/C08RendererTakeMapScreenshotProof"
+    },
+    "source_renderer_take_map_screenshot_state_input.mobile": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_take_map_screenshot_state",
+      "godot_symbol": "source_renderer_take_map_screenshot_state_input.mobile",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.takeMapScreenshot()",
+      "java_expr": "        if(Vars.checkScreenshotMemory && memory >= (mobile ? 65 : 120)){",
+      "rule": "Mobile threshold 65 instead of 120.",
+      "tests": [
+        "test_c08_renderer_take_map_screenshot_registration",
+        "test_all_c08_renderer_take_map_screenshot_input_evidence_is_exact",
+        "test_renderer_take_map_screenshot_state",
+        "test_reference_graph_and_actual_c08_renderer_take_map_screenshot"
+      ],
+      "runtime_proof": "/root/C08RendererTakeMapScreenshotProof"
+    },
+    "source_renderer_take_map_screenshot_state_input.show_info_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_take_map_screenshot_state",
+      "godot_symbol": "source_renderer_take_map_screenshot_state_input.show_info_throws",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.takeMapScreenshot()",
+      "java_expr": "            ui.showInfo(\"@screenshot.invalid\");",
+      "rule": "Whether the parked guard info callee throws.",
+      "tests": [
+        "test_c08_renderer_take_map_screenshot_registration",
+        "test_all_c08_renderer_take_map_screenshot_input_evidence_is_exact",
+        "test_renderer_take_map_screenshot_state",
+        "test_reference_graph_and_actual_c08_renderer_take_map_screenshot"
+      ],
+      "runtime_proof": "/root/C08RendererTakeMapScreenshotProof"
+    },
+    "source_renderer_take_map_screenshot_state_input.prior_lod_disable": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_take_map_screenshot_state",
+      "godot_symbol": "source_renderer_take_map_screenshot_state_input.prior_lod_disable",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.takeMapScreenshot()",
+      "java_expr": "            Lod.disable = true;",
+      "rule": "Lod disable flag before the try.",
+      "tests": [
+        "test_c08_renderer_take_map_screenshot_registration",
+        "test_all_c08_renderer_take_map_screenshot_input_evidence_is_exact",
+        "test_renderer_take_map_screenshot_state",
+        "test_reference_graph_and_actual_c08_renderer_take_map_screenshot"
+      ],
+      "runtime_proof": "/root/C08RendererTakeMapScreenshotProof"
+    },
+    "source_renderer_take_map_screenshot_state_input.prior_draw_weather": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_take_map_screenshot_state",
+      "godot_symbol": "source_renderer_take_map_screenshot_state_input.prior_draw_weather",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.takeMapScreenshot()",
+      "java_expr": "            drawWeather = false;",
+      "rule": "Weather flag before capture.",
+      "tests": [
+        "test_c08_renderer_take_map_screenshot_registration",
+        "test_all_c08_renderer_take_map_screenshot_input_evidence_is_exact",
+        "test_renderer_take_map_screenshot_state",
+        "test_reference_graph_and_actual_c08_renderer_take_map_screenshot"
+      ],
+      "runtime_proof": "/root/C08RendererTakeMapScreenshotProof"
+    },
+    "source_renderer_take_map_screenshot_state_input.prior_disable_ui": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_take_map_screenshot_state",
+      "godot_symbol": "source_renderer_take_map_screenshot_state_input.prior_disable_ui",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.takeMapScreenshot()",
+      "java_expr": "            disableUI = true;",
+      "rule": "UI disable flag before capture.",
+      "tests": [
+        "test_c08_renderer_take_map_screenshot_registration",
+        "test_all_c08_renderer_take_map_screenshot_input_evidence_is_exact",
+        "test_renderer_take_map_screenshot_state",
+        "test_reference_graph_and_actual_c08_renderer_take_map_screenshot"
+      ],
+      "runtime_proof": "/root/C08RendererTakeMapScreenshotProof"
+    },
+    "source_renderer_take_map_screenshot_state_input.camera_width": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_take_map_screenshot_state",
+      "godot_symbol": "source_renderer_take_map_screenshot_state_input.camera_width",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.takeMapScreenshot()",
+      "java_expr": "            float vpW = camera.width, vpH = camera.height, px = camera.position.x, py = camera.position.y;",
+      "rule": "Camera width saved and restored.",
+      "tests": [
+        "test_c08_renderer_take_map_screenshot_registration",
+        "test_all_c08_renderer_take_map_screenshot_input_evidence_is_exact",
+        "test_renderer_take_map_screenshot_state",
+        "test_reference_graph_and_actual_c08_renderer_take_map_screenshot"
+      ],
+      "runtime_proof": "/root/C08RendererTakeMapScreenshotProof"
+    },
+    "source_renderer_take_map_screenshot_state_input.camera_height": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_take_map_screenshot_state",
+      "godot_symbol": "source_renderer_take_map_screenshot_state_input.camera_height",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.takeMapScreenshot()",
+      "java_expr": "            float vpW = camera.width, vpH = camera.height, px = camera.position.x, py = camera.position.y;",
+      "rule": "Camera height saved and restored.",
+      "tests": [
+        "test_c08_renderer_take_map_screenshot_registration",
+        "test_all_c08_renderer_take_map_screenshot_input_evidence_is_exact",
+        "test_renderer_take_map_screenshot_state",
+        "test_reference_graph_and_actual_c08_renderer_take_map_screenshot"
+      ],
+      "runtime_proof": "/root/C08RendererTakeMapScreenshotProof"
+    },
+    "source_renderer_take_map_screenshot_state_input.camera_position_x": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_take_map_screenshot_state",
+      "godot_symbol": "source_renderer_take_map_screenshot_state_input.camera_position_x",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.takeMapScreenshot()",
+      "java_expr": "            float vpW = camera.width, vpH = camera.height, px = camera.position.x, py = camera.position.y;",
+      "rule": "Camera x saved and restored.",
+      "tests": [
+        "test_c08_renderer_take_map_screenshot_registration",
+        "test_all_c08_renderer_take_map_screenshot_input_evidence_is_exact",
+        "test_renderer_take_map_screenshot_state",
+        "test_reference_graph_and_actual_c08_renderer_take_map_screenshot"
+      ],
+      "runtime_proof": "/root/C08RendererTakeMapScreenshotProof"
+    },
+    "source_renderer_take_map_screenshot_state_input.camera_position_y": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_take_map_screenshot_state",
+      "godot_symbol": "source_renderer_take_map_screenshot_state_input.camera_position_y",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.takeMapScreenshot()",
+      "java_expr": "            float vpW = camera.width, vpH = camera.height, px = camera.position.x, py = camera.position.y;",
+      "rule": "Camera y saved and restored.",
+      "tests": [
+        "test_c08_renderer_take_map_screenshot_registration",
+        "test_all_c08_renderer_take_map_screenshot_input_evidence_is_exact",
+        "test_renderer_take_map_screenshot_state",
+        "test_reference_graph_and_actual_c08_renderer_take_map_screenshot"
+      ],
+      "runtime_proof": "/root/C08RendererTakeMapScreenshotProof"
+    },
+    "source_renderer_take_map_screenshot_state_input.frame_buffer_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_take_map_screenshot_state",
+      "godot_symbol": "source_renderer_take_map_screenshot_state_input.frame_buffer_throws",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.takeMapScreenshot()",
+      "java_expr": "            FrameBuffer buffer = new FrameBuffer(w, h);",
+      "rule": "Whether frame buffer construction throws.",
+      "tests": [
+        "test_c08_renderer_take_map_screenshot_registration",
+        "test_all_c08_renderer_take_map_screenshot_input_evidence_is_exact",
+        "test_renderer_take_map_screenshot_state",
+        "test_reference_graph_and_actual_c08_renderer_take_map_screenshot"
+      ],
+      "runtime_proof": "/root/C08RendererTakeMapScreenshotProof"
+    },
+    "source_renderer_take_map_screenshot_state_input.buffer_begin_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_take_map_screenshot_state",
+      "godot_symbol": "source_renderer_take_map_screenshot_state_input.buffer_begin_throws",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.takeMapScreenshot()",
+      "java_expr": "            FrameBuffer buffer = new FrameBuffer(w, h);",
+      "rule": "Whether buffer begin throws.",
+      "tests": [
+        "test_c08_renderer_take_map_screenshot_registration",
+        "test_all_c08_renderer_take_map_screenshot_input_evidence_is_exact",
+        "test_renderer_take_map_screenshot_state",
+        "test_reference_graph_and_actual_c08_renderer_take_map_screenshot"
+      ],
+      "runtime_proof": "/root/C08RendererTakeMapScreenshotProof"
+    },
+    "source_renderer_take_map_screenshot_state_input.draw_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_take_map_screenshot_state",
+      "godot_symbol": "source_renderer_take_map_screenshot_state_input.draw_throws",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.takeMapScreenshot()",
+      "java_expr": "            draw();",
+      "rule": "Whether the unported draw callee throws.",
+      "tests": [
+        "test_c08_renderer_take_map_screenshot_registration",
+        "test_all_c08_renderer_take_map_screenshot_input_evidence_is_exact",
+        "test_renderer_take_map_screenshot_state",
+        "test_reference_graph_and_actual_c08_renderer_take_map_screenshot"
+      ],
+      "runtime_proof": "/root/C08RendererTakeMapScreenshotProof"
+    },
+    "source_renderer_take_map_screenshot_state_input.draw_flush_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_take_map_screenshot_state",
+      "godot_symbol": "source_renderer_take_map_screenshot_state_input.draw_flush_throws",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.takeMapScreenshot()",
+      "java_expr": "            draw();",
+      "rule": "Whether flush throws.",
+      "tests": [
+        "test_c08_renderer_take_map_screenshot_registration",
+        "test_all_c08_renderer_take_map_screenshot_input_evidence_is_exact",
+        "test_renderer_take_map_screenshot_state",
+        "test_reference_graph_and_actual_c08_renderer_take_map_screenshot"
+      ],
+      "runtime_proof": "/root/C08RendererTakeMapScreenshotProof"
+    },
+    "source_renderer_take_map_screenshot_state_input.pixels_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_take_map_screenshot_state",
+      "godot_symbol": "source_renderer_take_map_screenshot_state_input.pixels_throws",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.takeMapScreenshot()",
+      "java_expr": "            byte[] lines = ScreenUtils.getFrameBufferPixels(0, 0, w, h, true);",
+      "rule": "Whether reading frame buffer pixels throws.",
+      "tests": [
+        "test_c08_renderer_take_map_screenshot_registration",
+        "test_all_c08_renderer_take_map_screenshot_input_evidence_is_exact",
+        "test_renderer_take_map_screenshot_state",
+        "test_reference_graph_and_actual_c08_renderer_take_map_screenshot"
+      ],
+      "runtime_proof": "/root/C08RendererTakeMapScreenshotProof"
+    },
+    "source_renderer_take_map_screenshot_state_input.lines": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_take_map_screenshot_state",
+      "godot_symbol": "source_renderer_take_map_screenshot_state_input.lines",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.takeMapScreenshot()",
+      "java_expr": "            byte[] lines = ScreenUtils.getFrameBufferPixels(0, 0, w, h, true);",
+      "rule": "Pixel bytes the read returns.",
+      "tests": [
+        "test_c08_renderer_take_map_screenshot_registration",
+        "test_all_c08_renderer_take_map_screenshot_input_evidence_is_exact",
+        "test_renderer_take_map_screenshot_state",
+        "test_reference_graph_and_actual_c08_renderer_take_map_screenshot"
+      ],
+      "runtime_proof": "/root/C08RendererTakeMapScreenshotProof"
+    },
+    "source_renderer_take_map_screenshot_state_input.buffer_end_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_take_map_screenshot_state",
+      "godot_symbol": "source_renderer_take_map_screenshot_state_input.buffer_end_throws",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.takeMapScreenshot()",
+      "java_expr": "            byte[] lines = ScreenUtils.getFrameBufferPixels(0, 0, w, h, true);",
+      "rule": "Whether buffer end throws.",
+      "tests": [
+        "test_c08_renderer_take_map_screenshot_registration",
+        "test_all_c08_renderer_take_map_screenshot_input_evidence_is_exact",
+        "test_renderer_take_map_screenshot_state",
+        "test_reference_graph_and_actual_c08_renderer_take_map_screenshot"
+      ],
+      "runtime_proof": "/root/C08RendererTakeMapScreenshotProof"
+    },
+    "source_renderer_take_map_screenshot_state_input.buffer_dispose_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_take_map_screenshot_state",
+      "godot_symbol": "source_renderer_take_map_screenshot_state_input.buffer_dispose_throws",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.takeMapScreenshot()",
+      "java_expr": "            buffer.dispose();",
+      "rule": "Whether buffer dispose throws.",
+      "tests": [
+        "test_c08_renderer_take_map_screenshot_registration",
+        "test_all_c08_renderer_take_map_screenshot_input_evidence_is_exact",
+        "test_renderer_take_map_screenshot_state",
+        "test_reference_graph_and_actual_c08_renderer_take_map_screenshot"
+      ],
+      "runtime_proof": "/root/C08RendererTakeMapScreenshotProof"
+    },
+    "source_renderer_take_map_screenshot_state_input.submit_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_take_map_screenshot_state",
+      "godot_symbol": "source_renderer_take_map_screenshot_state_input.submit_throws",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.takeMapScreenshot()",
+      "java_expr": "            buffer.dispose();",
+      "rule": "Whether executor submit throws.",
+      "tests": [
+        "test_c08_renderer_take_map_screenshot_registration",
+        "test_all_c08_renderer_take_map_screenshot_input_evidence_is_exact",
+        "test_renderer_take_map_screenshot_state",
+        "test_reference_graph_and_actual_c08_renderer_take_map_screenshot"
+      ],
+      "runtime_proof": "/root/C08RendererTakeMapScreenshotProof"
+    },
+    "source_renderer_take_map_screenshot_state_input.invoke_submit": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_take_map_screenshot_state",
+      "godot_symbol": "source_renderer_take_map_screenshot_state_input.invoke_submit",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.takeMapScreenshot()",
+      "java_expr": "            buffer.dispose();",
+      "rule": "Whether the submitted lambda runs afterwards.",
+      "tests": [
+        "test_c08_renderer_take_map_screenshot_registration",
+        "test_all_c08_renderer_take_map_screenshot_input_evidence_is_exact",
+        "test_renderer_take_map_screenshot_state",
+        "test_reference_graph_and_actual_c08_renderer_take_map_screenshot"
+      ],
+      "runtime_proof": "/root/C08RendererTakeMapScreenshotProof"
+    },
+    "source_renderer_take_map_screenshot_state_input.pixmap_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_take_map_screenshot_state",
+      "godot_symbol": "source_renderer_take_map_screenshot_state_input.pixmap_throws",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.takeMapScreenshot()",
+      "java_expr": "                Pixmap fullPixmap = new Pixmap(w, h);",
+      "rule": "Whether pixmap construction throws.",
+      "tests": [
+        "test_c08_renderer_take_map_screenshot_registration",
+        "test_all_c08_renderer_take_map_screenshot_input_evidence_is_exact",
+        "test_renderer_take_map_screenshot_state",
+        "test_reference_graph_and_actual_c08_renderer_take_map_screenshot"
+      ],
+      "runtime_proof": "/root/C08RendererTakeMapScreenshotProof"
+    },
+    "source_renderer_take_map_screenshot_state_input.buffers_copy_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_take_map_screenshot_state",
+      "godot_symbol": "source_renderer_take_map_screenshot_state_input.buffers_copy_throws",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.takeMapScreenshot()",
+      "java_expr": "                Buffers.copy(lines, 0, fullPixmap.pixels, lines.length);",
+      "rule": "Whether the pixel copy throws.",
+      "tests": [
+        "test_c08_renderer_take_map_screenshot_registration",
+        "test_all_c08_renderer_take_map_screenshot_input_evidence_is_exact",
+        "test_renderer_take_map_screenshot_state",
+        "test_reference_graph_and_actual_c08_renderer_take_map_screenshot"
+      ],
+      "runtime_proof": "/root/C08RendererTakeMapScreenshotProof"
+    },
+    "source_renderer_take_map_screenshot_state_input.screenshot_directory": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_take_map_screenshot_state",
+      "godot_symbol": "source_renderer_take_map_screenshot_state_input.screenshot_directory",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.takeMapScreenshot()",
+      "java_expr": "                Fi file = screenshotDirectory.child(\"screenshot-\" + Time.millis() + \".png\");",
+      "rule": "Screenshot directory path prefix.",
+      "tests": [
+        "test_c08_renderer_take_map_screenshot_registration",
+        "test_all_c08_renderer_take_map_screenshot_input_evidence_is_exact",
+        "test_renderer_take_map_screenshot_state",
+        "test_reference_graph_and_actual_c08_renderer_take_map_screenshot"
+      ],
+      "runtime_proof": "/root/C08RendererTakeMapScreenshotProof"
+    },
+    "source_renderer_take_map_screenshot_state_input.time_millis": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_take_map_screenshot_state",
+      "godot_symbol": "source_renderer_take_map_screenshot_state_input.time_millis",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.takeMapScreenshot()",
+      "java_expr": "                Fi file = screenshotDirectory.child(\"screenshot-\" + Time.millis() + \".png\");",
+      "rule": "Millis stamp for the file name.",
+      "tests": [
+        "test_c08_renderer_take_map_screenshot_registration",
+        "test_all_c08_renderer_take_map_screenshot_input_evidence_is_exact",
+        "test_renderer_take_map_screenshot_state",
+        "test_reference_graph_and_actual_c08_renderer_take_map_screenshot"
+      ],
+      "runtime_proof": "/root/C08RendererTakeMapScreenshotProof"
+    },
+    "source_renderer_take_map_screenshot_state_input.write_png_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_take_map_screenshot_state",
+      "godot_symbol": "source_renderer_take_map_screenshot_state_input.write_png_throws",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.takeMapScreenshot()",
+      "java_expr": "                PixmapIO.writePng(file, fullPixmap);",
+      "rule": "Whether writing the png throws.",
+      "tests": [
+        "test_c08_renderer_take_map_screenshot_registration",
+        "test_all_c08_renderer_take_map_screenshot_input_evidence_is_exact",
+        "test_renderer_take_map_screenshot_state",
+        "test_reference_graph_and_actual_c08_renderer_take_map_screenshot"
+      ],
+      "runtime_proof": "/root/C08RendererTakeMapScreenshotProof"
+    },
+    "source_renderer_take_map_screenshot_state_input.pixmap_dispose_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_take_map_screenshot_state",
+      "godot_symbol": "source_renderer_take_map_screenshot_state_input.pixmap_dispose_throws",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.takeMapScreenshot()",
+      "java_expr": "                fullPixmap.dispose();",
+      "rule": "Whether pixmap dispose throws.",
+      "tests": [
+        "test_c08_renderer_take_map_screenshot_registration",
+        "test_all_c08_renderer_take_map_screenshot_input_evidence_is_exact",
+        "test_renderer_take_map_screenshot_state",
+        "test_reference_graph_and_actual_c08_renderer_take_map_screenshot"
+      ],
+      "runtime_proof": "/root/C08RendererTakeMapScreenshotProof"
+    },
+    "source_renderer_take_map_screenshot_state_input.post_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_take_map_screenshot_state",
+      "godot_symbol": "source_renderer_take_map_screenshot_state_input.post_throws",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.takeMapScreenshot()",
+      "java_expr": "                app.post(() -> ui.showInfoFade(bundle.format(\"screenshot\", file.toString())));",
+      "rule": "Whether posting the fade lambda throws.",
+      "tests": [
+        "test_c08_renderer_take_map_screenshot_registration",
+        "test_all_c08_renderer_take_map_screenshot_input_evidence_is_exact",
+        "test_renderer_take_map_screenshot_state",
+        "test_reference_graph_and_actual_c08_renderer_take_map_screenshot"
+      ],
+      "runtime_proof": "/root/C08RendererTakeMapScreenshotProof"
+    },
+    "source_renderer_take_map_screenshot_state_input.invoke_post": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_take_map_screenshot_state",
+      "godot_symbol": "source_renderer_take_map_screenshot_state_input.invoke_post",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.takeMapScreenshot()",
+      "java_expr": "                app.post(() -> ui.showInfoFade(bundle.format(\"screenshot\", file.toString())));",
+      "rule": "Whether the posted lambda runs afterwards.",
+      "tests": [
+        "test_c08_renderer_take_map_screenshot_registration",
+        "test_all_c08_renderer_take_map_screenshot_input_evidence_is_exact",
+        "test_renderer_take_map_screenshot_state",
+        "test_reference_graph_and_actual_c08_renderer_take_map_screenshot"
+      ],
+      "runtime_proof": "/root/C08RendererTakeMapScreenshotProof"
+    },
+    "source_renderer_take_map_screenshot_state_input.bundle_screenshot_format": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_take_map_screenshot_state",
+      "godot_symbol": "source_renderer_take_map_screenshot_state_input.bundle_screenshot_format",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.takeMapScreenshot()",
+      "java_expr": "                app.post(() -> ui.showInfoFade(bundle.format(\"screenshot\", file.toString())));",
+      "rule": "Bundle screenshot format with one placeholder.",
+      "tests": [
+        "test_c08_renderer_take_map_screenshot_registration",
+        "test_all_c08_renderer_take_map_screenshot_input_evidence_is_exact",
+        "test_renderer_take_map_screenshot_state",
+        "test_reference_graph_and_actual_c08_renderer_take_map_screenshot"
+      ],
+      "runtime_proof": "/root/C08RendererTakeMapScreenshotProof"
+    },
+    "source_renderer_take_map_screenshot_state_input.show_info_fade_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_take_map_screenshot_state",
+      "godot_symbol": "source_renderer_take_map_screenshot_state_input.show_info_fade_throws",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.takeMapScreenshot()",
+      "java_expr": "                app.post(() -> ui.showInfoFade(bundle.format(\"screenshot\", file.toString())));",
+      "rule": "Whether the parked fade delegate throws.",
+      "tests": [
+        "test_c08_renderer_take_map_screenshot_registration",
+        "test_all_c08_renderer_take_map_screenshot_input_evidence_is_exact",
+        "test_renderer_take_map_screenshot_state",
+        "test_reference_graph_and_actual_c08_renderer_take_map_screenshot"
+      ],
+      "runtime_proof": "/root/C08RendererTakeMapScreenshotProof"
+    },
+    "source_renderer_take_map_screenshot_state_input.log_err_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_take_map_screenshot_state",
+      "godot_symbol": "source_renderer_take_map_screenshot_state_input.log_err_throws",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.takeMapScreenshot()",
+      "java_expr": "            Vars.ui.showException(\"@screenshot.error\", e);",
+      "rule": "Whether logging the caught error throws.",
+      "tests": [
+        "test_c08_renderer_take_map_screenshot_registration",
+        "test_all_c08_renderer_take_map_screenshot_input_evidence_is_exact",
+        "test_renderer_take_map_screenshot_state",
+        "test_reference_graph_and_actual_c08_renderer_take_map_screenshot"
+      ],
+      "runtime_proof": "/root/C08RendererTakeMapScreenshotProof"
+    },
+    "source_renderer_take_map_screenshot_state_input.show_exception_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_take_map_screenshot_state",
+      "godot_symbol": "source_renderer_take_map_screenshot_state_input.show_exception_throws",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.takeMapScreenshot()",
+      "java_expr": "            Vars.ui.showException(\"@screenshot.error\", e);",
+      "rule": "Whether showing the caught error throws.",
+      "tests": [
+        "test_c08_renderer_take_map_screenshot_registration",
+        "test_all_c08_renderer_take_map_screenshot_input_evidence_is_exact",
+        "test_renderer_take_map_screenshot_state",
+        "test_reference_graph_and_actual_c08_renderer_take_map_screenshot"
+      ],
+      "runtime_proof": "/root/C08RendererTakeMapScreenshotProof"
+    },
+    "source_renderer_take_map_screenshot_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_take_map_screenshot_state",
+      "godot_symbol": "source_renderer_take_map_screenshot_state_result.ops",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.takeMapScreenshot()",
+      "java_expr": "    public void takeMapScreenshot(){",
+      "rule": "Ordered descriptor ops from guard through submit.",
+      "tests": [
+        "test_c08_renderer_take_map_screenshot_registration",
+        "test_all_c08_renderer_take_map_screenshot_input_evidence_is_exact",
+        "test_renderer_take_map_screenshot_state",
+        "test_reference_graph_and_actual_c08_renderer_take_map_screenshot"
+      ],
+      "runtime_proof": "/root/C08RendererTakeMapScreenshotProof"
+    },
+    "source_renderer_take_map_screenshot_state_result.w": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_take_map_screenshot_state",
+      "godot_symbol": "source_renderer_take_map_screenshot_state_result.w",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.takeMapScreenshot()",
+      "java_expr": "        int w = world.width() * tilesize, h = world.height() * tilesize;",
+      "rule": "Pixel width.",
+      "tests": [
+        "test_c08_renderer_take_map_screenshot_registration",
+        "test_all_c08_renderer_take_map_screenshot_input_evidence_is_exact",
+        "test_renderer_take_map_screenshot_state",
+        "test_reference_graph_and_actual_c08_renderer_take_map_screenshot"
+      ],
+      "runtime_proof": "/root/C08RendererTakeMapScreenshotProof"
+    },
+    "source_renderer_take_map_screenshot_state_result.h": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_take_map_screenshot_state",
+      "godot_symbol": "source_renderer_take_map_screenshot_state_result.h",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.takeMapScreenshot()",
+      "java_expr": "        int w = world.width() * tilesize, h = world.height() * tilesize;",
+      "rule": "Pixel height.",
+      "tests": [
+        "test_c08_renderer_take_map_screenshot_registration",
+        "test_all_c08_renderer_take_map_screenshot_input_evidence_is_exact",
+        "test_renderer_take_map_screenshot_state",
+        "test_reference_graph_and_actual_c08_renderer_take_map_screenshot"
+      ],
+      "runtime_proof": "/root/C08RendererTakeMapScreenshotProof"
+    },
+    "source_renderer_take_map_screenshot_state_result.memory": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_take_map_screenshot_state",
+      "godot_symbol": "source_renderer_take_map_screenshot_state_result.memory",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.takeMapScreenshot()",
+      "java_expr": "        int memory = w * h * 4 / 1024 / 1024;",
+      "rule": "Estimated megabytes, wrapping int math.",
+      "tests": [
+        "test_c08_renderer_take_map_screenshot_registration",
+        "test_all_c08_renderer_take_map_screenshot_input_evidence_is_exact",
+        "test_renderer_take_map_screenshot_state",
+        "test_reference_graph_and_actual_c08_renderer_take_map_screenshot"
+      ],
+      "runtime_proof": "/root/C08RendererTakeMapScreenshotProof"
+    },
+    "source_renderer_take_map_screenshot_state_result.returned_early": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_take_map_screenshot_state",
+      "godot_symbol": "source_renderer_take_map_screenshot_state_result.returned_early",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.takeMapScreenshot()",
+      "java_expr": "            ui.showInfo(\"@screenshot.invalid\");",
+      "rule": "True when the guard returned.",
+      "tests": [
+        "test_c08_renderer_take_map_screenshot_registration",
+        "test_all_c08_renderer_take_map_screenshot_input_evidence_is_exact",
+        "test_renderer_take_map_screenshot_state",
+        "test_reference_graph_and_actual_c08_renderer_take_map_screenshot"
+      ],
+      "runtime_proof": "/root/C08RendererTakeMapScreenshotProof"
+    },
+    "source_renderer_take_map_screenshot_state_result.lod_disable": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_take_map_screenshot_state",
+      "godot_symbol": "source_renderer_take_map_screenshot_state_result.lod_disable",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.takeMapScreenshot()",
+      "java_expr": "            Lod.disable = false;",
+      "rule": "Lod disable flag after the finally leg.",
+      "tests": [
+        "test_c08_renderer_take_map_screenshot_registration",
+        "test_all_c08_renderer_take_map_screenshot_input_evidence_is_exact",
+        "test_renderer_take_map_screenshot_state",
+        "test_reference_graph_and_actual_c08_renderer_take_map_screenshot"
+      ],
+      "runtime_proof": "/root/C08RendererTakeMapScreenshotProof"
+    },
+    "source_renderer_take_map_screenshot_state_result.draw_weather": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_take_map_screenshot_state",
+      "godot_symbol": "source_renderer_take_map_screenshot_state_result.draw_weather",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.takeMapScreenshot()",
+      "java_expr": "            drawWeather = true;",
+      "rule": "Weather flag after capture.",
+      "tests": [
+        "test_c08_renderer_take_map_screenshot_registration",
+        "test_all_c08_renderer_take_map_screenshot_input_evidence_is_exact",
+        "test_renderer_take_map_screenshot_state",
+        "test_reference_graph_and_actual_c08_renderer_take_map_screenshot"
+      ],
+      "runtime_proof": "/root/C08RendererTakeMapScreenshotProof"
+    },
+    "source_renderer_take_map_screenshot_state_result.disable_ui": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_take_map_screenshot_state",
+      "godot_symbol": "source_renderer_take_map_screenshot_state_result.disable_ui",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.takeMapScreenshot()",
+      "java_expr": "            disableUI = false;",
+      "rule": "UI disable flag after capture.",
+      "tests": [
+        "test_c08_renderer_take_map_screenshot_registration",
+        "test_all_c08_renderer_take_map_screenshot_input_evidence_is_exact",
+        "test_renderer_take_map_screenshot_state",
+        "test_reference_graph_and_actual_c08_renderer_take_map_screenshot"
+      ],
+      "runtime_proof": "/root/C08RendererTakeMapScreenshotProof"
+    },
+    "source_renderer_take_map_screenshot_state_result.camera_width": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_take_map_screenshot_state",
+      "godot_symbol": "source_renderer_take_map_screenshot_state_result.camera_width",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.takeMapScreenshot()",
+      "java_expr": "            camera.width = vpW;",
+      "rule": "Camera width after capture.",
+      "tests": [
+        "test_c08_renderer_take_map_screenshot_registration",
+        "test_all_c08_renderer_take_map_screenshot_input_evidence_is_exact",
+        "test_renderer_take_map_screenshot_state",
+        "test_reference_graph_and_actual_c08_renderer_take_map_screenshot"
+      ],
+      "runtime_proof": "/root/C08RendererTakeMapScreenshotProof"
+    },
+    "source_renderer_take_map_screenshot_state_result.camera_height": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_take_map_screenshot_state",
+      "godot_symbol": "source_renderer_take_map_screenshot_state_result.camera_height",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.takeMapScreenshot()",
+      "java_expr": "            camera.height = vpH;",
+      "rule": "Camera height after capture.",
+      "tests": [
+        "test_c08_renderer_take_map_screenshot_registration",
+        "test_all_c08_renderer_take_map_screenshot_input_evidence_is_exact",
+        "test_renderer_take_map_screenshot_state",
+        "test_reference_graph_and_actual_c08_renderer_take_map_screenshot"
+      ],
+      "runtime_proof": "/root/C08RendererTakeMapScreenshotProof"
+    },
+    "source_renderer_take_map_screenshot_state_result.camera_position_x": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_take_map_screenshot_state",
+      "godot_symbol": "source_renderer_take_map_screenshot_state_result.camera_position_x",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.takeMapScreenshot()",
+      "java_expr": "            camera.position.set(px, py);",
+      "rule": "Camera x after capture.",
+      "tests": [
+        "test_c08_renderer_take_map_screenshot_registration",
+        "test_all_c08_renderer_take_map_screenshot_input_evidence_is_exact",
+        "test_renderer_take_map_screenshot_state",
+        "test_reference_graph_and_actual_c08_renderer_take_map_screenshot"
+      ],
+      "runtime_proof": "/root/C08RendererTakeMapScreenshotProof"
+    },
+    "source_renderer_take_map_screenshot_state_result.camera_position_y": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_take_map_screenshot_state",
+      "godot_symbol": "source_renderer_take_map_screenshot_state_result.camera_position_y",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.takeMapScreenshot()",
+      "java_expr": "            camera.position.set(px, py);",
+      "rule": "Camera y after capture.",
+      "tests": [
+        "test_c08_renderer_take_map_screenshot_registration",
+        "test_all_c08_renderer_take_map_screenshot_input_evidence_is_exact",
+        "test_renderer_take_map_screenshot_state",
+        "test_reference_graph_and_actual_c08_renderer_take_map_screenshot"
+      ],
+      "runtime_proof": "/root/C08RendererTakeMapScreenshotProof"
+    },
+    "source_renderer_take_map_screenshot_state_result.buffer_disposed": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_take_map_screenshot_state",
+      "godot_symbol": "source_renderer_take_map_screenshot_state_result.buffer_disposed",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.takeMapScreenshot()",
+      "java_expr": "            buffer.dispose();",
+      "rule": "True once the buffer disposed.",
+      "tests": [
+        "test_c08_renderer_take_map_screenshot_registration",
+        "test_all_c08_renderer_take_map_screenshot_input_evidence_is_exact",
+        "test_renderer_take_map_screenshot_state",
+        "test_reference_graph_and_actual_c08_renderer_take_map_screenshot"
+      ],
+      "runtime_proof": "/root/C08RendererTakeMapScreenshotProof"
+    },
+    "source_renderer_take_map_screenshot_state_result.submitted": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_take_map_screenshot_state",
+      "godot_symbol": "source_renderer_take_map_screenshot_state_result.submitted",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.takeMapScreenshot()",
+      "java_expr": "            buffer.dispose();",
+      "rule": "True once the lambda submitted.",
+      "tests": [
+        "test_c08_renderer_take_map_screenshot_registration",
+        "test_all_c08_renderer_take_map_screenshot_input_evidence_is_exact",
+        "test_renderer_take_map_screenshot_state",
+        "test_reference_graph_and_actual_c08_renderer_take_map_screenshot"
+      ],
+      "runtime_proof": "/root/C08RendererTakeMapScreenshotProof"
+    },
+    "source_renderer_take_map_screenshot_state_result.lambda_result": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_take_map_screenshot_state",
+      "godot_symbol": "source_renderer_take_map_screenshot_state_result.lambda_result",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.takeMapScreenshot()",
+      "java_expr": "                for(int i = 0; i < lines.length; i += 4){",
+      "rule": "Submitted lambda outcome when run, else null.",
+      "tests": [
+        "test_c08_renderer_take_map_screenshot_registration",
+        "test_all_c08_renderer_take_map_screenshot_input_evidence_is_exact",
+        "test_renderer_take_map_screenshot_state",
+        "test_reference_graph_and_actual_c08_renderer_take_map_screenshot"
+      ],
+      "runtime_proof": "/root/C08RendererTakeMapScreenshotProof"
+    },
+    "source_renderer_take_map_screenshot_state_result.post_result": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_take_map_screenshot_state",
+      "godot_symbol": "source_renderer_take_map_screenshot_state_result.post_result",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.takeMapScreenshot()",
+      "java_expr": "                app.post(() -> ui.showInfoFade(bundle.format(\"screenshot\", file.toString())));",
+      "rule": "Posted lambda outcome when run, else null.",
+      "tests": [
+        "test_c08_renderer_take_map_screenshot_registration",
+        "test_all_c08_renderer_take_map_screenshot_input_evidence_is_exact",
+        "test_renderer_take_map_screenshot_state",
+        "test_reference_graph_and_actual_c08_renderer_take_map_screenshot"
+      ],
+      "runtime_proof": "/root/C08RendererTakeMapScreenshotProof"
+    },
+    "source_renderer_take_map_screenshot_state_result.caught_stage": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_take_map_screenshot_state",
+      "godot_symbol": "source_renderer_take_map_screenshot_state_result.caught_stage",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.takeMapScreenshot()",
+      "java_expr": "            Vars.ui.showException(\"@screenshot.error\", e);",
+      "rule": "Stage the catch handled, else null.",
+      "tests": [
+        "test_c08_renderer_take_map_screenshot_registration",
+        "test_all_c08_renderer_take_map_screenshot_input_evidence_is_exact",
+        "test_renderer_take_map_screenshot_state",
+        "test_reference_graph_and_actual_c08_renderer_take_map_screenshot"
+      ],
+      "runtime_proof": "/root/C08RendererTakeMapScreenshotProof"
+    },
+    "source_renderer_take_map_screenshot_state_result.thrown_error": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_take_map_screenshot_state",
+      "godot_symbol": "source_renderer_take_map_screenshot_state_result.thrown_error",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.takeMapScreenshot()",
+      "java_expr": "    public void takeMapScreenshot(){",
+      "rule": "Propagating throw name, else null.",
+      "tests": [
+        "test_c08_renderer_take_map_screenshot_registration",
+        "test_all_c08_renderer_take_map_screenshot_input_evidence_is_exact",
+        "test_renderer_take_map_screenshot_state",
+        "test_reference_graph_and_actual_c08_renderer_take_map_screenshot"
+      ],
+      "runtime_proof": "/root/C08RendererTakeMapScreenshotProof"
+    },
+    "source_renderer_take_map_screenshot_state_result.thrown_stage": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_take_map_screenshot_state",
+      "godot_symbol": "source_renderer_take_map_screenshot_state_result.thrown_stage",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.takeMapScreenshot()",
+      "java_expr": "    public void takeMapScreenshot(){",
+      "rule": "Propagating throw stage, else null.",
+      "tests": [
+        "test_c08_renderer_take_map_screenshot_registration",
+        "test_all_c08_renderer_take_map_screenshot_input_evidence_is_exact",
+        "test_renderer_take_map_screenshot_state",
+        "test_reference_graph_and_actual_c08_renderer_take_map_screenshot"
+      ],
+      "runtime_proof": "/root/C08RendererTakeMapScreenshotProof"
     }
   },
   "version": 1

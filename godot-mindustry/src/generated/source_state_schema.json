@@ -431219,6 +431219,564 @@
       },
       "runtime_proof": "/root/C08RendererInitProof",
       "rule": "Source-backed Renderer.init() state."
+    },
+    "source_renderer_take_map_screenshot_state_input": {
+      "status": "active",
+      "owner": "SourceRendererState.source_renderer_take_map_screenshot_state",
+      "source_slice": "N2946",
+      "keys": {
+        "world_width": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        int w = world.width() * tilesize, h = world.height() * tilesize;",
+          "rule": "World width in tiles.",
+          "used_by": [
+            "SourceRendererState.source_renderer_take_map_screenshot_state"
+          ]
+        },
+        "world_height": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        int w = world.width() * tilesize, h = world.height() * tilesize;",
+          "rule": "World height in tiles.",
+          "used_by": [
+            "SourceRendererState.source_renderer_take_map_screenshot_state"
+          ]
+        },
+        "tilesize": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        int w = world.width() * tilesize, h = world.height() * tilesize;",
+          "rule": "Tile size in pixels, final 8 upstream.",
+          "used_by": [
+            "SourceRendererState.source_renderer_take_map_screenshot_state"
+          ]
+        },
+        "check_screenshot_memory": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        if(Vars.checkScreenshotMemory && memory >= (mobile ? 65 : 120)){",
+          "rule": "Whether the memory guard is armed.",
+          "used_by": [
+            "SourceRendererState.source_renderer_take_map_screenshot_state"
+          ]
+        },
+        "mobile": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        if(Vars.checkScreenshotMemory && memory >= (mobile ? 65 : 120)){",
+          "rule": "Mobile threshold 65 instead of 120.",
+          "used_by": [
+            "SourceRendererState.source_renderer_take_map_screenshot_state"
+          ]
+        },
+        "show_info_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "            ui.showInfo(\"@screenshot.invalid\");",
+          "rule": "Whether the parked guard info callee throws.",
+          "used_by": [
+            "SourceRendererState.source_renderer_take_map_screenshot_state"
+          ]
+        },
+        "prior_lod_disable": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "            Lod.disable = true;",
+          "rule": "Lod disable flag before the try.",
+          "used_by": [
+            "SourceRendererState.source_renderer_take_map_screenshot_state"
+          ]
+        },
+        "prior_draw_weather": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "            drawWeather = false;",
+          "rule": "Weather flag before capture.",
+          "used_by": [
+            "SourceRendererState.source_renderer_take_map_screenshot_state"
+          ]
+        },
+        "prior_disable_ui": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "            disableUI = true;",
+          "rule": "UI disable flag before capture.",
+          "used_by": [
+            "SourceRendererState.source_renderer_take_map_screenshot_state"
+          ]
+        },
+        "camera_width": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "            float vpW = camera.width, vpH = camera.height, px = camera.position.x, py = camera.position.y;",
+          "rule": "Camera width saved and restored.",
+          "used_by": [
+            "SourceRendererState.source_renderer_take_map_screenshot_state"
+          ]
+        },
+        "camera_height": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "            float vpW = camera.width, vpH = camera.height, px = camera.position.x, py = camera.position.y;",
+          "rule": "Camera height saved and restored.",
+          "used_by": [
+            "SourceRendererState.source_renderer_take_map_screenshot_state"
+          ]
+        },
+        "camera_position_x": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "            float vpW = camera.width, vpH = camera.height, px = camera.position.x, py = camera.position.y;",
+          "rule": "Camera x saved and restored.",
+          "used_by": [
+            "SourceRendererState.source_renderer_take_map_screenshot_state"
+          ]
+        },
+        "camera_position_y": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "            float vpW = camera.width, vpH = camera.height, px = camera.position.x, py = camera.position.y;",
+          "rule": "Camera y saved and restored.",
+          "used_by": [
+            "SourceRendererState.source_renderer_take_map_screenshot_state"
+          ]
+        },
+        "frame_buffer_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "            FrameBuffer buffer = new FrameBuffer(w, h);",
+          "rule": "Whether frame buffer construction throws.",
+          "used_by": [
+            "SourceRendererState.source_renderer_take_map_screenshot_state"
+          ]
+        },
+        "buffer_begin_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "            FrameBuffer buffer = new FrameBuffer(w, h);",
+          "rule": "Whether buffer begin throws.",
+          "used_by": [
+            "SourceRendererState.source_renderer_take_map_screenshot_state"
+          ]
+        },
+        "draw_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "            draw();",
+          "rule": "Whether the unported draw callee throws.",
+          "used_by": [
+            "SourceRendererState.source_renderer_take_map_screenshot_state"
+          ]
+        },
+        "draw_flush_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "            draw();",
+          "rule": "Whether flush throws.",
+          "used_by": [
+            "SourceRendererState.source_renderer_take_map_screenshot_state"
+          ]
+        },
+        "pixels_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "            byte[] lines = ScreenUtils.getFrameBufferPixels(0, 0, w, h, true);",
+          "rule": "Whether reading frame buffer pixels throws.",
+          "used_by": [
+            "SourceRendererState.source_renderer_take_map_screenshot_state"
+          ]
+        },
+        "lines": {
+          "type": "PackedByteArray",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "            byte[] lines = ScreenUtils.getFrameBufferPixels(0, 0, w, h, true);",
+          "rule": "Pixel bytes the read returns.",
+          "used_by": [
+            "SourceRendererState.source_renderer_take_map_screenshot_state"
+          ]
+        },
+        "buffer_end_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "            byte[] lines = ScreenUtils.getFrameBufferPixels(0, 0, w, h, true);",
+          "rule": "Whether buffer end throws.",
+          "used_by": [
+            "SourceRendererState.source_renderer_take_map_screenshot_state"
+          ]
+        },
+        "buffer_dispose_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "            buffer.dispose();",
+          "rule": "Whether buffer dispose throws.",
+          "used_by": [
+            "SourceRendererState.source_renderer_take_map_screenshot_state"
+          ]
+        },
+        "submit_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "            buffer.dispose();",
+          "rule": "Whether executor submit throws.",
+          "used_by": [
+            "SourceRendererState.source_renderer_take_map_screenshot_state"
+          ]
+        },
+        "invoke_submit": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "            buffer.dispose();",
+          "rule": "Whether the submitted lambda runs afterwards.",
+          "used_by": [
+            "SourceRendererState.source_renderer_take_map_screenshot_state"
+          ]
+        },
+        "pixmap_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "                Pixmap fullPixmap = new Pixmap(w, h);",
+          "rule": "Whether pixmap construction throws.",
+          "used_by": [
+            "SourceRendererState.source_renderer_take_map_screenshot_state"
+          ]
+        },
+        "buffers_copy_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "                Buffers.copy(lines, 0, fullPixmap.pixels, lines.length);",
+          "rule": "Whether the pixel copy throws.",
+          "used_by": [
+            "SourceRendererState.source_renderer_take_map_screenshot_state"
+          ]
+        },
+        "screenshot_directory": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "                Fi file = screenshotDirectory.child(\"screenshot-\" + Time.millis() + \".png\");",
+          "rule": "Screenshot directory path prefix.",
+          "used_by": [
+            "SourceRendererState.source_renderer_take_map_screenshot_state"
+          ]
+        },
+        "time_millis": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "                Fi file = screenshotDirectory.child(\"screenshot-\" + Time.millis() + \".png\");",
+          "rule": "Millis stamp for the file name.",
+          "used_by": [
+            "SourceRendererState.source_renderer_take_map_screenshot_state"
+          ]
+        },
+        "write_png_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "                PixmapIO.writePng(file, fullPixmap);",
+          "rule": "Whether writing the png throws.",
+          "used_by": [
+            "SourceRendererState.source_renderer_take_map_screenshot_state"
+          ]
+        },
+        "pixmap_dispose_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "                fullPixmap.dispose();",
+          "rule": "Whether pixmap dispose throws.",
+          "used_by": [
+            "SourceRendererState.source_renderer_take_map_screenshot_state"
+          ]
+        },
+        "post_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "                app.post(() -> ui.showInfoFade(bundle.format(\"screenshot\", file.toString())));",
+          "rule": "Whether posting the fade lambda throws.",
+          "used_by": [
+            "SourceRendererState.source_renderer_take_map_screenshot_state"
+          ]
+        },
+        "invoke_post": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "                app.post(() -> ui.showInfoFade(bundle.format(\"screenshot\", file.toString())));",
+          "rule": "Whether the posted lambda runs afterwards.",
+          "used_by": [
+            "SourceRendererState.source_renderer_take_map_screenshot_state"
+          ]
+        },
+        "bundle_screenshot_format": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "                app.post(() -> ui.showInfoFade(bundle.format(\"screenshot\", file.toString())));",
+          "rule": "Bundle screenshot format with one placeholder.",
+          "used_by": [
+            "SourceRendererState.source_renderer_take_map_screenshot_state"
+          ]
+        },
+        "show_info_fade_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "                app.post(() -> ui.showInfoFade(bundle.format(\"screenshot\", file.toString())));",
+          "rule": "Whether the parked fade delegate throws.",
+          "used_by": [
+            "SourceRendererState.source_renderer_take_map_screenshot_state"
+          ]
+        },
+        "log_err_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "            Vars.ui.showException(\"@screenshot.error\", e);",
+          "rule": "Whether logging the caught error throws.",
+          "used_by": [
+            "SourceRendererState.source_renderer_take_map_screenshot_state"
+          ]
+        },
+        "show_exception_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "            Vars.ui.showException(\"@screenshot.error\", e);",
+          "rule": "Whether showing the caught error throws.",
+          "used_by": [
+            "SourceRendererState.source_renderer_take_map_screenshot_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08RendererTakeMapScreenshotProof",
+      "rule": "Source-backed Renderer.takeMapScreenshot() state."
+    },
+    "source_renderer_take_map_screenshot_state_result": {
+      "status": "active",
+      "owner": "SourceRendererState.source_renderer_take_map_screenshot_state",
+      "source_slice": "N2946",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "    public void takeMapScreenshot(){",
+          "rule": "Ordered descriptor ops from guard through submit.",
+          "used_by": [
+            "SourceRendererState.source_renderer_take_map_screenshot_state"
+          ]
+        },
+        "w": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        int w = world.width() * tilesize, h = world.height() * tilesize;",
+          "rule": "Pixel width.",
+          "used_by": [
+            "SourceRendererState.source_renderer_take_map_screenshot_state"
+          ]
+        },
+        "h": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        int w = world.width() * tilesize, h = world.height() * tilesize;",
+          "rule": "Pixel height.",
+          "used_by": [
+            "SourceRendererState.source_renderer_take_map_screenshot_state"
+          ]
+        },
+        "memory": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        int memory = w * h * 4 / 1024 / 1024;",
+          "rule": "Estimated megabytes, wrapping int math.",
+          "used_by": [
+            "SourceRendererState.source_renderer_take_map_screenshot_state"
+          ]
+        },
+        "returned_early": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "            ui.showInfo(\"@screenshot.invalid\");",
+          "rule": "True when the guard returned.",
+          "used_by": [
+            "SourceRendererState.source_renderer_take_map_screenshot_state"
+          ]
+        },
+        "lod_disable": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "            Lod.disable = false;",
+          "rule": "Lod disable flag after the finally leg.",
+          "used_by": [
+            "SourceRendererState.source_renderer_take_map_screenshot_state"
+          ]
+        },
+        "draw_weather": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "            drawWeather = true;",
+          "rule": "Weather flag after capture.",
+          "used_by": [
+            "SourceRendererState.source_renderer_take_map_screenshot_state"
+          ]
+        },
+        "disable_ui": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "            disableUI = false;",
+          "rule": "UI disable flag after capture.",
+          "used_by": [
+            "SourceRendererState.source_renderer_take_map_screenshot_state"
+          ]
+        },
+        "camera_width": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "            camera.width = vpW;",
+          "rule": "Camera width after capture.",
+          "used_by": [
+            "SourceRendererState.source_renderer_take_map_screenshot_state"
+          ]
+        },
+        "camera_height": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "            camera.height = vpH;",
+          "rule": "Camera height after capture.",
+          "used_by": [
+            "SourceRendererState.source_renderer_take_map_screenshot_state"
+          ]
+        },
+        "camera_position_x": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "            camera.position.set(px, py);",
+          "rule": "Camera x after capture.",
+          "used_by": [
+            "SourceRendererState.source_renderer_take_map_screenshot_state"
+          ]
+        },
+        "camera_position_y": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "            camera.position.set(px, py);",
+          "rule": "Camera y after capture.",
+          "used_by": [
+            "SourceRendererState.source_renderer_take_map_screenshot_state"
+          ]
+        },
+        "buffer_disposed": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "            buffer.dispose();",
+          "rule": "True once the buffer disposed.",
+          "used_by": [
+            "SourceRendererState.source_renderer_take_map_screenshot_state"
+          ]
+        },
+        "submitted": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "            buffer.dispose();",
+          "rule": "True once the lambda submitted.",
+          "used_by": [
+            "SourceRendererState.source_renderer_take_map_screenshot_state"
+          ]
+        },
+        "lambda_result": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "                for(int i = 0; i < lines.length; i += 4){",
+          "rule": "Submitted lambda outcome when run, else null.",
+          "used_by": [
+            "SourceRendererState.source_renderer_take_map_screenshot_state"
+          ]
+        },
+        "post_result": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "                app.post(() -> ui.showInfoFade(bundle.format(\"screenshot\", file.toString())));",
+          "rule": "Posted lambda outcome when run, else null.",
+          "used_by": [
+            "SourceRendererState.source_renderer_take_map_screenshot_state"
+          ]
+        },
+        "caught_stage": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "            Vars.ui.showException(\"@screenshot.error\", e);",
+          "rule": "Stage the catch handled, else null.",
+          "used_by": [
+            "SourceRendererState.source_renderer_take_map_screenshot_state"
+          ]
+        },
+        "thrown_error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "    public void takeMapScreenshot(){",
+          "rule": "Propagating throw name, else null.",
+          "used_by": [
+            "SourceRendererState.source_renderer_take_map_screenshot_state"
+          ]
+        },
+        "thrown_stage": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "    public void takeMapScreenshot(){",
+          "rule": "Propagating throw stage, else null.",
+          "used_by": [
+            "SourceRendererState.source_renderer_take_map_screenshot_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08RendererTakeMapScreenshotProof",
+      "rule": "Source-backed Renderer.takeMapScreenshot() state."
     }
   },
   "version": 1

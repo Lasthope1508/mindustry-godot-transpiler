@@ -173461,6 +173461,219 @@
       ],
       "runtime_proof": "/root/C08RendererInitProof",
       "rule": "Source-backed Renderer.init() state."
+    },
+    "SourceRendererState.source_renderer_take_map_screenshot_state": {
+      "status": "active",
+      "source_slice": "N2946",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "source_method": "Renderer.takeMapScreenshot()",
+      "params": [
+        {
+          "name": "world_width",
+          "type": "int",
+          "schema": "source_renderer_take_map_screenshot_state_input.world_width"
+        },
+        {
+          "name": "world_height",
+          "type": "int",
+          "schema": "source_renderer_take_map_screenshot_state_input.world_height"
+        },
+        {
+          "name": "tilesize",
+          "type": "int",
+          "schema": "source_renderer_take_map_screenshot_state_input.tilesize"
+        },
+        {
+          "name": "check_screenshot_memory",
+          "type": "bool",
+          "schema": "source_renderer_take_map_screenshot_state_input.check_screenshot_memory"
+        },
+        {
+          "name": "mobile",
+          "type": "bool",
+          "schema": "source_renderer_take_map_screenshot_state_input.mobile"
+        },
+        {
+          "name": "show_info_throws",
+          "type": "bool",
+          "schema": "source_renderer_take_map_screenshot_state_input.show_info_throws"
+        },
+        {
+          "name": "prior_lod_disable",
+          "type": "bool",
+          "schema": "source_renderer_take_map_screenshot_state_input.prior_lod_disable"
+        },
+        {
+          "name": "prior_draw_weather",
+          "type": "bool",
+          "schema": "source_renderer_take_map_screenshot_state_input.prior_draw_weather"
+        },
+        {
+          "name": "prior_disable_ui",
+          "type": "bool",
+          "schema": "source_renderer_take_map_screenshot_state_input.prior_disable_ui"
+        },
+        {
+          "name": "camera_width",
+          "type": "float",
+          "schema": "source_renderer_take_map_screenshot_state_input.camera_width"
+        },
+        {
+          "name": "camera_height",
+          "type": "float",
+          "schema": "source_renderer_take_map_screenshot_state_input.camera_height"
+        },
+        {
+          "name": "camera_position_x",
+          "type": "float",
+          "schema": "source_renderer_take_map_screenshot_state_input.camera_position_x"
+        },
+        {
+          "name": "camera_position_y",
+          "type": "float",
+          "schema": "source_renderer_take_map_screenshot_state_input.camera_position_y"
+        },
+        {
+          "name": "frame_buffer_throws",
+          "type": "bool",
+          "schema": "source_renderer_take_map_screenshot_state_input.frame_buffer_throws"
+        },
+        {
+          "name": "buffer_begin_throws",
+          "type": "bool",
+          "schema": "source_renderer_take_map_screenshot_state_input.buffer_begin_throws"
+        },
+        {
+          "name": "draw_throws",
+          "type": "bool",
+          "schema": "source_renderer_take_map_screenshot_state_input.draw_throws"
+        },
+        {
+          "name": "draw_flush_throws",
+          "type": "bool",
+          "schema": "source_renderer_take_map_screenshot_state_input.draw_flush_throws"
+        },
+        {
+          "name": "pixels_throws",
+          "type": "bool",
+          "schema": "source_renderer_take_map_screenshot_state_input.pixels_throws"
+        },
+        {
+          "name": "lines",
+          "type": "PackedByteArray",
+          "schema": "source_renderer_take_map_screenshot_state_input.lines"
+        },
+        {
+          "name": "buffer_end_throws",
+          "type": "bool",
+          "schema": "source_renderer_take_map_screenshot_state_input.buffer_end_throws"
+        },
+        {
+          "name": "buffer_dispose_throws",
+          "type": "bool",
+          "schema": "source_renderer_take_map_screenshot_state_input.buffer_dispose_throws"
+        },
+        {
+          "name": "submit_throws",
+          "type": "bool",
+          "schema": "source_renderer_take_map_screenshot_state_input.submit_throws"
+        },
+        {
+          "name": "invoke_submit",
+          "type": "bool",
+          "schema": "source_renderer_take_map_screenshot_state_input.invoke_submit"
+        },
+        {
+          "name": "pixmap_throws",
+          "type": "bool",
+          "schema": "source_renderer_take_map_screenshot_state_input.pixmap_throws"
+        },
+        {
+          "name": "buffers_copy_throws",
+          "type": "bool",
+          "schema": "source_renderer_take_map_screenshot_state_input.buffers_copy_throws"
+        },
+        {
+          "name": "screenshot_directory",
+          "type": "String",
+          "schema": "source_renderer_take_map_screenshot_state_input.screenshot_directory"
+        },
+        {
+          "name": "time_millis",
+          "type": "int",
+          "schema": "source_renderer_take_map_screenshot_state_input.time_millis"
+        },
+        {
+          "name": "write_png_throws",
+          "type": "bool",
+          "schema": "source_renderer_take_map_screenshot_state_input.write_png_throws"
+        },
+        {
+          "name": "pixmap_dispose_throws",
+          "type": "bool",
+          "schema": "source_renderer_take_map_screenshot_state_input.pixmap_dispose_throws"
+        },
+        {
+          "name": "post_throws",
+          "type": "bool",
+          "schema": "source_renderer_take_map_screenshot_state_input.post_throws"
+        },
+        {
+          "name": "invoke_post",
+          "type": "bool",
+          "schema": "source_renderer_take_map_screenshot_state_input.invoke_post"
+        },
+        {
+          "name": "bundle_screenshot_format",
+          "type": "String",
+          "schema": "source_renderer_take_map_screenshot_state_input.bundle_screenshot_format"
+        },
+        {
+          "name": "show_info_fade_throws",
+          "type": "bool",
+          "schema": "source_renderer_take_map_screenshot_state_input.show_info_fade_throws"
+        },
+        {
+          "name": "log_err_throws",
+          "type": "bool",
+          "schema": "source_renderer_take_map_screenshot_state_input.log_err_throws"
+        },
+        {
+          "name": "show_exception_throws",
+          "type": "bool",
+          "schema": "source_renderer_take_map_screenshot_state_input.show_exception_throws"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "w",
+        "h",
+        "memory",
+        "returned_early",
+        "lod_disable",
+        "draw_weather",
+        "disable_ui",
+        "camera_width",
+        "camera_height",
+        "camera_position_x",
+        "camera_position_y",
+        "buffer_disposed",
+        "submitted",
+        "lambda_result",
+        "post_result",
+        "caught_stage",
+        "thrown_error",
+        "thrown_stage"
+      ],
+      "tests": [
+        "test_c08_renderer_take_map_screenshot_registration",
+        "test_all_c08_renderer_take_map_screenshot_input_evidence_is_exact",
+        "test_renderer_take_map_screenshot_state",
+        "test_reference_graph_and_actual_c08_renderer_take_map_screenshot"
+      ],
+      "runtime_proof": "/root/C08RendererTakeMapScreenshotProof",
+      "rule": "Source-backed Renderer.takeMapScreenshot() state."
     }
   },
   "policy": {
