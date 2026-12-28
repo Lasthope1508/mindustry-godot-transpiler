@@ -1181,6 +1181,65 @@ static func _repair_beam_to_tile(coord: float) -> int:
 	if r < -2147483648.0:
 		return -2147483648
 	return int(r)
+# RepairBeamWeapon.draw (N2955, RepairBeamWeapon.java:
+# 161-177): ops-descriptor; super draw first, the heal
+# cast runs before the canShoot gate, weaponRotation
+# ignores mount rotation while the beam angle adds it,
+# a null or controllable target passes null, beam width
+# adds absin(widthSinScl, widthSinMag) at Time.time, z
+# restore is skipped on a beam throw.
+static func source_repair_beam_weapon_draw_state(super_throws: bool, unit_null: bool, mount_null: bool, mount_is_heal: bool, can_shoot: bool, unit_rotation: float, unit_x: float, unit_y: float, weapon_x: float, weapon_y: float, mount_rotation: float, shoot_y: float, unit_id: int, mount_target: Variant, mount_target_sized: bool, controllable: bool, unit_team: Variant, heal_strength: float, pulse_stroke: float, pulse_radius: float, beam_width: float, width_sin_scl: float, width_sin_mag: float, time: float, heal_last_end: Variant, heal_offset: Variant, laser_color: Variant, laser_top_color: Variant, laser: Variant, laser_end: Variant, laser_top: Variant, laser_top_end: Variant, prior_z: float, beam_throws: bool) -> Dictionary:
+	var f32 := func(v: float) -> float: return PackedFloat32Array([v])[0]
+	var out: Dictionary = {"ops": [["super_draw"]], "can_shoot": null, "weapon_rotation": null, "wx": null, "wy": null, "z_saved": null, "beam_angle": null, "beam_target": null, "beam_width_value": null, "z_restored": false, "thrown_error": null, "thrown_stage": null}
+	if super_throws:
+		out["thrown_error"] = "SuperThrow"
+		out["thrown_stage"] = "super_draw"
+		return out
+	if not mount_null and not mount_is_heal:
+		out["thrown_error"] = "ClassCastException"
+		out["thrown_stage"] = "mount_cast"
+		return out
+	if unit_null:
+		out["thrown_error"] = "NullPointerException"
+		out["thrown_stage"] = "unit_can_shoot"
+		return out
+	out["can_shoot"] = can_shoot
+	if not can_shoot:
+		return out
+	var weapon_rotation: float = f32.call(unit_rotation - 90.0)
+	out["weapon_rotation"] = weapon_rotation
+	var trns: Dictionary = source_math_state.source_angles_trns_vec(weapon_rotation, weapon_x, weapon_y)
+	var wx: float = f32.call(unit_x + float(trns.get("x", 0.0)))
+	var wy: float = f32.call(unit_y + float(trns.get("y", 0.0)))
+	out["wx"] = wx
+	out["wy"] = wy
+	out["z_saved"] = prior_z
+	if mount_null:
+		out["thrown_error"] = "NullPointerException"
+		out["thrown_stage"] = "mount_rotation"
+		return out
+	var beam_angle: float = f32.call(unit_rotation + mount_rotation)
+	out["beam_angle"] = beam_angle
+	var beam_target: Variant = null
+	if mount_target != null and not controllable:
+		if not mount_target_sized:
+			out["thrown_error"] = "ClassCastException"
+			out["thrown_stage"] = "target_cast"
+			return out
+		beam_target = mount_target
+	out["beam_target"] = beam_target
+	var absin_value: float = f32.call((source_math_state.source_arc_mathf_sin_scaled(time, f32.call(width_sin_scl * 2.0), width_sin_mag) + width_sin_mag) / 2.0)
+	var beam_width_value: float = f32.call(beam_width + absin_value)
+	out["beam_width_value"] = beam_width_value
+	out["ops"].append(["draw_beam", wx, wy, beam_angle, shoot_y, unit_id, beam_target, unit_team, heal_strength, pulse_stroke, pulse_radius, beam_width_value, heal_last_end, heal_offset, laser_color, laser_top_color, laser, laser_end, laser_top, laser_top_end])
+	if beam_throws:
+		out["thrown_error"] = "BeamThrow"
+		out["thrown_stage"] = "draw_beam"
+		return out
+	out["ops"].append(["draw_z", prior_z])
+	out["z_restored"] = true
+	return out
+
 
 # RepairBeamWeapon.init (N2919,
 # RepairBeamWeapon.java:180-183): descriptor;
@@ -1222,6 +1281,58 @@ static func source_build_weapon_update_state(unit_null: bool, mount_null: bool, 
 		return {"ops": [["super_update"]], "mount_shoot": false, "mount_rotate": true, "aim_x": aim_x, "aim_y": aim_y, "weapon_rotation": weapon_rotation, "super_called": true, "thrown_error": "SuperThrow", "thrown_stage": "super_update"}
 	return {"ops": [["super_update"]], "mount_shoot": false, "mount_rotate": true, "aim_x": aim_x, "aim_y": aim_y, "weapon_rotation": weapon_rotation, "super_called": true, "thrown_error": null, "thrown_stage": null}
 
+# BuildWeapon.draw (N2955, BuildWeapon.java:50-66):
+# ops-descriptor; super draw runs first unconditionally,
+# the building gate only guards the beam leg, z is saved
+# inside the gate and restored after the beam, so a beam
+# throw leaves z unrestored.
+static func source_build_weapon_draw_state(super_throws: bool, unit_null: bool, actively_building: bool, rotate: bool, mount_null: bool, mount_rotation: float, mount_recoil: float, unit_rotation: float, unit_x: float, unit_y: float, weapon_x: float, weapon_y: float, shoot_x: float, shoot_y: float, prior_z: float, beam_throws: bool) -> Dictionary:
+	var f32 := func(v: float) -> float: return PackedFloat32Array([v])[0]
+	var out: Dictionary = {"ops": [["super_draw"]], "gate": null, "z_saved": null, "rotation": null, "weapon_rotation": null, "wx": null, "wy": null, "px": null, "py": null, "z_restored": false, "thrown_error": null, "thrown_stage": null}
+	if super_throws:
+		out["thrown_error"] = "SuperThrow"
+		out["thrown_stage"] = "super_draw"
+		return out
+	if unit_null:
+		out["thrown_error"] = "NullPointerException"
+		out["thrown_stage"] = "unit_actively_building"
+		return out
+	out["gate"] = actively_building
+	if not actively_building:
+		return out
+	out["z_saved"] = prior_z
+	var rotation: float = f32.call(unit_rotation - 90.0)
+	out["rotation"] = rotation
+	if rotate and mount_null:
+		out["thrown_error"] = "NullPointerException"
+		out["thrown_stage"] = "mount_rotation"
+		return out
+	var weapon_rotation: float = f32.call(rotation + (mount_rotation if rotate else 0.0))
+	out["weapon_rotation"] = weapon_rotation
+	if mount_null:
+		out["thrown_error"] = "NullPointerException"
+		out["thrown_stage"] = "mount_recoil"
+		return out
+	var base_offset: Dictionary = source_math_state.source_angles_trns_vec(rotation, weapon_x, weapon_y)
+	var recoil_offset: Dictionary = source_math_state.source_angles_trns_vec(weapon_rotation, 0.0, -mount_recoil)
+	var wx: float = f32.call(f32.call(unit_x + float(base_offset.get("x", 0.0))) + float(recoil_offset.get("x", 0.0)))
+	var wy: float = f32.call(f32.call(unit_y + float(base_offset.get("y", 0.0))) + float(recoil_offset.get("y", 0.0)))
+	out["wx"] = wx
+	out["wy"] = wy
+	var shoot_offset: Dictionary = source_math_state.source_angles_trns_vec(weapon_rotation, shoot_x, shoot_y)
+	var px: float = f32.call(wx + float(shoot_offset.get("x", 0.0)))
+	var py: float = f32.call(wy + float(shoot_offset.get("y", 0.0)))
+	out["px"] = px
+	out["py"] = py
+	out["ops"].append(["draw_building_beam", px, py])
+	if beam_throws:
+		out["thrown_error"] = "BeamThrow"
+		out["thrown_stage"] = "draw_building_beam"
+		return out
+	out["ops"].append(["draw_z", prior_z])
+	out["z_restored"] = true
+	return out
+
 # MineWeapon.update (N2920, MineWeapon.java:
 # 30-46): descriptor; mount shoot and rotate are
 # assigned before the unit is read, aim follows the
@@ -1251,6 +1362,65 @@ static func source_mine_weapon_update_state(unit_null: bool, mount_null: bool, m
 	if super_throws:
 		return {"ops": [["super_update"]], "mount_shoot": false, "mount_rotate": true, "aim_x": aim_x, "aim_y": aim_y, "weapon_rotation": weapon_rotation, "super_called": true, "thrown_error": "SuperThrow", "thrown_stage": "super_update"}
 	return {"ops": [["super_update"]], "mount_shoot": false, "mount_rotate": true, "aim_x": aim_x, "aim_y": aim_y, "weapon_rotation": weapon_rotation, "super_called": true, "thrown_error": null, "thrown_stage": null}
+
+# MineWeapon.draw (N2955, MineWeapon.java:49-65):
+# ops-descriptor; super draw first, mining gate guards
+# the beam leg, sY adds absin(time, 1.1, 0.5), the type
+# is read only at the beam call after px/py, z restore
+# is skipped on any throw inside the gate.
+static func source_mine_weapon_draw_state(super_throws: bool, unit_null: bool, mining: bool, rotate: bool, mount_null: bool, mount_rotation: float, mount_recoil: float, unit_rotation: float, unit_x: float, unit_y: float, weapon_x: float, weapon_y: float, shoot_x: float, shoot_y: float, time: float, unit_type_null: bool, prior_z: float, beam_throws: bool) -> Dictionary:
+	var f32 := func(v: float) -> float: return PackedFloat32Array([v])[0]
+	var out: Dictionary = {"ops": [["super_draw"]], "gate": null, "z_saved": null, "rotation": null, "weapon_rotation": null, "wx": null, "wy": null, "s_y": null, "px": null, "py": null, "z_restored": false, "thrown_error": null, "thrown_stage": null}
+	if super_throws:
+		out["thrown_error"] = "SuperThrow"
+		out["thrown_stage"] = "super_draw"
+		return out
+	if unit_null:
+		out["thrown_error"] = "NullPointerException"
+		out["thrown_stage"] = "unit_mining"
+		return out
+	out["gate"] = mining
+	if not mining:
+		return out
+	out["z_saved"] = prior_z
+	var rotation: float = f32.call(unit_rotation - 90.0)
+	out["rotation"] = rotation
+	if rotate and mount_null:
+		out["thrown_error"] = "NullPointerException"
+		out["thrown_stage"] = "mount_rotation"
+		return out
+	var weapon_rotation: float = f32.call(rotation + (mount_rotation if rotate else 0.0))
+	out["weapon_rotation"] = weapon_rotation
+	if mount_null:
+		out["thrown_error"] = "NullPointerException"
+		out["thrown_stage"] = "mount_recoil"
+		return out
+	var base_offset: Dictionary = source_math_state.source_angles_trns_vec(rotation, weapon_x, weapon_y)
+	var recoil_offset: Dictionary = source_math_state.source_angles_trns_vec(weapon_rotation, 0.0, -mount_recoil)
+	var wx: float = f32.call(f32.call(unit_x + float(base_offset.get("x", 0.0))) + float(recoil_offset.get("x", 0.0)))
+	var wy: float = f32.call(f32.call(unit_y + float(base_offset.get("y", 0.0))) + float(recoil_offset.get("y", 0.0)))
+	out["wx"] = wx
+	out["wy"] = wy
+	var absin_value: float = f32.call((source_math_state.source_arc_mathf_sin_scaled(time, 2.2, 0.5) + 0.5) / 2.0)
+	var s_y: float = f32.call(shoot_y + absin_value)
+	out["s_y"] = s_y
+	var shoot_offset: Dictionary = source_math_state.source_angles_trns_vec(weapon_rotation, shoot_x, s_y)
+	var px: float = f32.call(wx + float(shoot_offset.get("x", 0.0)))
+	var py: float = f32.call(wy + float(shoot_offset.get("y", 0.0)))
+	out["px"] = px
+	out["py"] = py
+	if unit_type_null:
+		out["thrown_error"] = "NullPointerException"
+		out["thrown_stage"] = "unit_type"
+		return out
+	out["ops"].append(["draw_mining_beam", px, py])
+	if beam_throws:
+		out["thrown_error"] = "BeamThrow"
+		out["thrown_stage"] = "draw_mining_beam"
+		return out
+	out["ops"].append(["draw_z", prior_z])
+	out["z_restored"] = true
+	return out
 
 static func set_rotation_state(mount_states: Array, source_rotation: float) -> Dictionary:
 	var mounts: Array = []

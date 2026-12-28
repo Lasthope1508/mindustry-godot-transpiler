@@ -435971,6 +435971,1110 @@
       },
       "runtime_proof": "/root/C08PlanetDrawSelectionProof",
       "rule": "Source-backed Planet.drawSelection(VertexBatch3D,Sector,Color,float,float) state."
+    },
+    "source_build_weapon_draw_state_input": {
+      "status": "active",
+      "owner": "SourceWeaponsCoreState.source_build_weapon_draw_state",
+      "source_slice": "N2955",
+      "keys": {
+        "super_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/BuildWeapon.java",
+          "java_expr": "        super.draw(unit, mount);",
+          "rule": "True when super.draw throws; cuts the gate read.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_build_weapon_draw_state"
+          ]
+        },
+        "unit_null": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/BuildWeapon.java",
+          "java_expr": "        if(unit.activelyBuilding()){",
+          "rule": "True when unit is null; explodes at activelyBuilding after super.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_build_weapon_draw_state"
+          ]
+        },
+        "actively_building": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/BuildWeapon.java",
+          "java_expr": "        if(unit.activelyBuilding()){",
+          "rule": "Gate result; false returns after super only.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_build_weapon_draw_state"
+          ]
+        },
+        "rotate": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/BuildWeapon.java",
+          "java_expr": "            weaponRotation  = rotation + (rotate ? mount.rotation : 0),",
+          "rule": "Weapon rotate flag; gates the mount.rotation read.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_build_weapon_draw_state"
+          ]
+        },
+        "mount_null": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/BuildWeapon.java",
+          "java_expr": "            weaponRotation  = rotation + (rotate ? mount.rotation : 0),",
+          "rule": "True when mount is null; explodes at rotation when rotate, else at recoil.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_build_weapon_draw_state"
+          ]
+        },
+        "mount_rotation": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/BuildWeapon.java",
+          "java_expr": "            weaponRotation  = rotation + (rotate ? mount.rotation : 0),",
+          "rule": "Mount rotation added only when rotate.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_build_weapon_draw_state"
+          ]
+        },
+        "mount_recoil": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/BuildWeapon.java",
+          "java_expr": "            wx = unit.x + Angles.trnsx(rotation, x, y) + Angles.trnsx(weaponRotation, 0, -mount.recoil),",
+          "rule": "Mount recoil subtracted along weaponRotation.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_build_weapon_draw_state"
+          ]
+        },
+        "unit_rotation": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/BuildWeapon.java",
+          "java_expr": "            rotation = unit.rotation - 90,",
+          "rule": "Unit rotation; rotation = unit.rotation - 90.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_build_weapon_draw_state"
+          ]
+        },
+        "unit_x": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/BuildWeapon.java",
+          "java_expr": "            wx = unit.x + Angles.trnsx(rotation, x, y) + Angles.trnsx(weaponRotation, 0, -mount.recoil),",
+          "rule": "Unit x.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_build_weapon_draw_state"
+          ]
+        },
+        "unit_y": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/BuildWeapon.java",
+          "java_expr": "            wy = unit.y + Angles.trnsy(rotation, x, y) + Angles.trnsy(weaponRotation, 0, -mount.recoil),",
+          "rule": "Unit y.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_build_weapon_draw_state"
+          ]
+        },
+        "weapon_x": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/BuildWeapon.java",
+          "java_expr": "            wx = unit.x + Angles.trnsx(rotation, x, y) + Angles.trnsx(weaponRotation, 0, -mount.recoil),",
+          "rule": "Weapon x offset.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_build_weapon_draw_state"
+          ]
+        },
+        "weapon_y": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/BuildWeapon.java",
+          "java_expr": "            wy = unit.y + Angles.trnsy(rotation, x, y) + Angles.trnsy(weaponRotation, 0, -mount.recoil),",
+          "rule": "Weapon y offset.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_build_weapon_draw_state"
+          ]
+        },
+        "shoot_x": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/BuildWeapon.java",
+          "java_expr": "            px = wx + Angles.trnsx(weaponRotation, this.shootX, this.shootY),",
+          "rule": "Shoot x offset for px.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_build_weapon_draw_state"
+          ]
+        },
+        "shoot_y": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/BuildWeapon.java",
+          "java_expr": "            py = wy + Angles.trnsy(weaponRotation, this.shootX, this.shootY);",
+          "rule": "Shoot y offset for py.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_build_weapon_draw_state"
+          ]
+        },
+        "prior_z": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/BuildWeapon.java",
+          "java_expr": "            z = Draw.z(),",
+          "rule": "Draw.z() saved inside the gate.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_build_weapon_draw_state"
+          ]
+        },
+        "beam_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/BuildWeapon.java",
+          "java_expr": "            unit.drawBuildingBeam(px, py);",
+          "rule": "True when drawBuildingBeam throws; z restore skipped.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_build_weapon_draw_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08BuildWeaponDrawProof",
+      "rule": "Source-backed BuildWeapon.draw(Unit,WeaponMount) state."
+    },
+    "source_build_weapon_draw_state_result": {
+      "status": "active",
+      "owner": "SourceWeaponsCoreState.source_build_weapon_draw_state",
+      "source_slice": "N2955",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/BuildWeapon.java",
+          "java_expr": "        super.draw(unit, mount);",
+          "rule": "Super draw op, then beam and z restore ops inside the gate.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_build_weapon_draw_state"
+          ]
+        },
+        "gate": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/BuildWeapon.java",
+          "java_expr": "        if(unit.activelyBuilding()){",
+          "rule": "activelyBuilding result; null when super threw or unit null.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_build_weapon_draw_state"
+          ]
+        },
+        "z_saved": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/BuildWeapon.java",
+          "java_expr": "            z = Draw.z(),",
+          "rule": "Saved Draw.z(); null outside the gate.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_build_weapon_draw_state"
+          ]
+        },
+        "rotation": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/BuildWeapon.java",
+          "java_expr": "            rotation = unit.rotation - 90,",
+          "rule": "unit.rotation - 90 float32; null outside the gate.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_build_weapon_draw_state"
+          ]
+        },
+        "weapon_rotation": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/BuildWeapon.java",
+          "java_expr": "            weaponRotation  = rotation + (rotate ? mount.rotation : 0),",
+          "rule": "rotation + (rotate ? mount.rotation : 0); null before computed.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_build_weapon_draw_state"
+          ]
+        },
+        "wx": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/BuildWeapon.java",
+          "java_expr": "            wx = unit.x + Angles.trnsx(rotation, x, y) + Angles.trnsx(weaponRotation, 0, -mount.recoil),",
+          "rule": "Beam origin x; null before computed.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_build_weapon_draw_state"
+          ]
+        },
+        "wy": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/BuildWeapon.java",
+          "java_expr": "            wy = unit.y + Angles.trnsy(rotation, x, y) + Angles.trnsy(weaponRotation, 0, -mount.recoil),",
+          "rule": "Beam origin y; null before computed.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_build_weapon_draw_state"
+          ]
+        },
+        "px": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/BuildWeapon.java",
+          "java_expr": "            px = wx + Angles.trnsx(weaponRotation, this.shootX, this.shootY),",
+          "rule": "Beam target x; null before computed.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_build_weapon_draw_state"
+          ]
+        },
+        "py": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/BuildWeapon.java",
+          "java_expr": "            py = wy + Angles.trnsy(weaponRotation, this.shootX, this.shootY);",
+          "rule": "Beam target y; null before computed.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_build_weapon_draw_state"
+          ]
+        },
+        "z_restored": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/BuildWeapon.java",
+          "java_expr": "            Draw.z(z);",
+          "rule": "True only when Draw.z(z) ran.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_build_weapon_draw_state"
+          ]
+        },
+        "thrown_error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/BuildWeapon.java",
+          "java_expr": "    public void draw(Unit unit, WeaponMount mount){",
+          "rule": "SuperThrow/NullPointerException/BeamThrow, else null.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_build_weapon_draw_state"
+          ]
+        },
+        "thrown_stage": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/BuildWeapon.java",
+          "java_expr": "    public void draw(Unit unit, WeaponMount mount){",
+          "rule": "super_draw/unit_actively_building/mount_rotation/mount_recoil/draw_building_beam, else null.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_build_weapon_draw_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08BuildWeaponDrawProof",
+      "rule": "Source-backed BuildWeapon.draw(Unit,WeaponMount) state."
+    },
+    "source_mine_weapon_draw_state_input": {
+      "status": "active",
+      "owner": "SourceWeaponsCoreState.source_mine_weapon_draw_state",
+      "source_slice": "N2955",
+      "keys": {
+        "super_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/MineWeapon.java",
+          "java_expr": "        super.draw(unit, mount);",
+          "rule": "True when super.draw throws; cuts the gate read.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_mine_weapon_draw_state"
+          ]
+        },
+        "unit_null": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/MineWeapon.java",
+          "java_expr": "        if(unit.mining()){",
+          "rule": "True when unit is null; explodes at mining after super.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_mine_weapon_draw_state"
+          ]
+        },
+        "mining": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/MineWeapon.java",
+          "java_expr": "        if(unit.mining()){",
+          "rule": "Gate result; false returns after super only.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_mine_weapon_draw_state"
+          ]
+        },
+        "rotate": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/MineWeapon.java",
+          "java_expr": "                weaponRotation  = rotation + (rotate ? mount.rotation : 0),",
+          "rule": "Weapon rotate flag; gates the mount.rotation read.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_mine_weapon_draw_state"
+          ]
+        },
+        "mount_null": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/MineWeapon.java",
+          "java_expr": "                weaponRotation  = rotation + (rotate ? mount.rotation : 0),",
+          "rule": "True when mount is null; explodes at rotation when rotate, else at recoil.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_mine_weapon_draw_state"
+          ]
+        },
+        "mount_rotation": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/MineWeapon.java",
+          "java_expr": "                weaponRotation  = rotation + (rotate ? mount.rotation : 0),",
+          "rule": "Mount rotation added only when rotate.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_mine_weapon_draw_state"
+          ]
+        },
+        "mount_recoil": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/MineWeapon.java",
+          "java_expr": "                wx = unit.x + Angles.trnsx(rotation, x, y) + Angles.trnsx(weaponRotation, 0, -mount.recoil),",
+          "rule": "Mount recoil subtracted along weaponRotation.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_mine_weapon_draw_state"
+          ]
+        },
+        "unit_rotation": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/MineWeapon.java",
+          "java_expr": "                rotation = unit.rotation - 90,",
+          "rule": "Unit rotation; rotation = unit.rotation - 90.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_mine_weapon_draw_state"
+          ]
+        },
+        "unit_x": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/MineWeapon.java",
+          "java_expr": "                wx = unit.x + Angles.trnsx(rotation, x, y) + Angles.trnsx(weaponRotation, 0, -mount.recoil),",
+          "rule": "Unit x.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_mine_weapon_draw_state"
+          ]
+        },
+        "unit_y": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/MineWeapon.java",
+          "java_expr": "                wy = unit.y + Angles.trnsy(rotation, x, y) + Angles.trnsy(weaponRotation, 0, -mount.recoil),",
+          "rule": "Unit y.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_mine_weapon_draw_state"
+          ]
+        },
+        "weapon_x": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/MineWeapon.java",
+          "java_expr": "                wx = unit.x + Angles.trnsx(rotation, x, y) + Angles.trnsx(weaponRotation, 0, -mount.recoil),",
+          "rule": "Weapon x offset.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_mine_weapon_draw_state"
+          ]
+        },
+        "weapon_y": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/MineWeapon.java",
+          "java_expr": "                wy = unit.y + Angles.trnsy(rotation, x, y) + Angles.trnsy(weaponRotation, 0, -mount.recoil),",
+          "rule": "Weapon y offset.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_mine_weapon_draw_state"
+          ]
+        },
+        "shoot_x": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/MineWeapon.java",
+          "java_expr": "                px = wx + Angles.trnsx(weaponRotation, shootX, sY),",
+          "rule": "Shoot x offset for px.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_mine_weapon_draw_state"
+          ]
+        },
+        "shoot_y": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/MineWeapon.java",
+          "java_expr": "                sY = shootY + Mathf.absin(Time.time, 1.1f, 0.5f),",
+          "rule": "Shoot y offset before the absin addition.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_mine_weapon_draw_state"
+          ]
+        },
+        "time": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/MineWeapon.java",
+          "java_expr": "                sY = shootY + Mathf.absin(Time.time, 1.1f, 0.5f),",
+          "rule": "Time.time for absin(time, 1.1, 0.5).",
+          "used_by": [
+            "SourceWeaponsCoreState.source_mine_weapon_draw_state"
+          ]
+        },
+        "unit_type_null": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/MineWeapon.java",
+          "java_expr": "            unit.type.drawMiningBeam(unit, px, py);",
+          "rule": "True when unit.type is null; explodes at the beam call.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_mine_weapon_draw_state"
+          ]
+        },
+        "prior_z": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/MineWeapon.java",
+          "java_expr": "                z = Draw.z(),",
+          "rule": "Draw.z() saved inside the gate.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_mine_weapon_draw_state"
+          ]
+        },
+        "beam_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/MineWeapon.java",
+          "java_expr": "            unit.type.drawMiningBeam(unit, px, py);",
+          "rule": "True when drawMiningBeam throws; z restore skipped.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_mine_weapon_draw_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MineWeaponDrawProof",
+      "rule": "Source-backed MineWeapon.draw(Unit,WeaponMount) state."
+    },
+    "source_mine_weapon_draw_state_result": {
+      "status": "active",
+      "owner": "SourceWeaponsCoreState.source_mine_weapon_draw_state",
+      "source_slice": "N2955",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/MineWeapon.java",
+          "java_expr": "        super.draw(unit, mount);",
+          "rule": "Super draw op, then beam and z restore ops inside the gate.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_mine_weapon_draw_state"
+          ]
+        },
+        "gate": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/MineWeapon.java",
+          "java_expr": "        if(unit.mining()){",
+          "rule": "mining result; null when super threw or unit null.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_mine_weapon_draw_state"
+          ]
+        },
+        "z_saved": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/MineWeapon.java",
+          "java_expr": "                z = Draw.z(),",
+          "rule": "Saved Draw.z(); null outside the gate.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_mine_weapon_draw_state"
+          ]
+        },
+        "rotation": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/MineWeapon.java",
+          "java_expr": "                rotation = unit.rotation - 90,",
+          "rule": "unit.rotation - 90 float32; null outside the gate.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_mine_weapon_draw_state"
+          ]
+        },
+        "weapon_rotation": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/MineWeapon.java",
+          "java_expr": "                weaponRotation  = rotation + (rotate ? mount.rotation : 0),",
+          "rule": "rotation + (rotate ? mount.rotation : 0); null before computed.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_mine_weapon_draw_state"
+          ]
+        },
+        "wx": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/MineWeapon.java",
+          "java_expr": "                wx = unit.x + Angles.trnsx(rotation, x, y) + Angles.trnsx(weaponRotation, 0, -mount.recoil),",
+          "rule": "Beam origin x; null before computed.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_mine_weapon_draw_state"
+          ]
+        },
+        "wy": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/MineWeapon.java",
+          "java_expr": "                wy = unit.y + Angles.trnsy(rotation, x, y) + Angles.trnsy(weaponRotation, 0, -mount.recoil),",
+          "rule": "Beam origin y; null before computed.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_mine_weapon_draw_state"
+          ]
+        },
+        "s_y": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/MineWeapon.java",
+          "java_expr": "                sY = shootY + Mathf.absin(Time.time, 1.1f, 0.5f),",
+          "rule": "shootY + absin(time,1.1,0.5) float32; null before computed.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_mine_weapon_draw_state"
+          ]
+        },
+        "px": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/MineWeapon.java",
+          "java_expr": "                px = wx + Angles.trnsx(weaponRotation, shootX, sY),",
+          "rule": "Beam target x; null before computed.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_mine_weapon_draw_state"
+          ]
+        },
+        "py": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/MineWeapon.java",
+          "java_expr": "                py = wy + Angles.trnsy(weaponRotation, shootX, sY);",
+          "rule": "Beam target y; null before computed.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_mine_weapon_draw_state"
+          ]
+        },
+        "z_restored": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/MineWeapon.java",
+          "java_expr": "            Draw.z(z);",
+          "rule": "True only when Draw.z(z) ran.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_mine_weapon_draw_state"
+          ]
+        },
+        "thrown_error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/MineWeapon.java",
+          "java_expr": "    public void draw(Unit unit, WeaponMount mount){",
+          "rule": "SuperThrow/NullPointerException/BeamThrow, else null.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_mine_weapon_draw_state"
+          ]
+        },
+        "thrown_stage": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/MineWeapon.java",
+          "java_expr": "    public void draw(Unit unit, WeaponMount mount){",
+          "rule": "super_draw/unit_mining/mount_rotation/mount_recoil/unit_type/draw_mining_beam, else null.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_mine_weapon_draw_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MineWeaponDrawProof",
+      "rule": "Source-backed MineWeapon.draw(Unit,WeaponMount) state."
+    },
+    "source_repair_beam_weapon_draw_state_input": {
+      "status": "active",
+      "owner": "SourceWeaponsCoreState.source_repair_beam_weapon_draw_state",
+      "source_slice": "N2955",
+      "keys": {
+        "super_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "        super.draw(unit, mount);",
+          "rule": "True when super.draw throws; cuts the cast.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_draw_state"
+          ]
+        },
+        "unit_null": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "        if(unit.canShoot()){",
+          "rule": "True when unit is null; explodes at canShoot after the cast.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_draw_state"
+          ]
+        },
+        "mount_null": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "        HealBeamMount heal = (HealBeamMount)mount;",
+          "rule": "True when mount is null; passes the cast, explodes at mount.rotation in the beam args.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_draw_state"
+          ]
+        },
+        "mount_is_heal": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "        HealBeamMount heal = (HealBeamMount)mount;",
+          "rule": "False with a non-null mount explodes ClassCastException at the cast.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_draw_state"
+          ]
+        },
+        "can_shoot": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "        if(unit.canShoot()){",
+          "rule": "unit.canShoot() gate; false returns after super and cast.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_draw_state"
+          ]
+        },
+        "unit_rotation": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "                weaponRotation = unit.rotation - 90,",
+          "rule": "Unit rotation for weaponRotation and beam angle.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_draw_state"
+          ]
+        },
+        "unit_x": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "                wx = unit.x + Angles.trnsx(weaponRotation, x, y),",
+          "rule": "Unit x.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_draw_state"
+          ]
+        },
+        "unit_y": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "                wy = unit.y + Angles.trnsy(weaponRotation, x, y),",
+          "rule": "Unit y.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_draw_state"
+          ]
+        },
+        "weapon_x": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "                wx = unit.x + Angles.trnsx(weaponRotation, x, y),",
+          "rule": "Weapon x offset.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_draw_state"
+          ]
+        },
+        "weapon_y": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "                wy = unit.y + Angles.trnsy(weaponRotation, x, y),",
+          "rule": "Weapon y offset.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_draw_state"
+          ]
+        },
+        "mount_rotation": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "            RepairTurret.drawBeam(wx, wy, unit.rotation + mount.rotation, shootY, unit.id, mount.target == null || controllable ? null : (Sized)mount.target, unit.team, heal.strength,",
+          "rule": "Mount rotation added to the beam angle only.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_draw_state"
+          ]
+        },
+        "shoot_y": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "            RepairTurret.drawBeam(wx, wy, unit.rotation + mount.rotation, shootY, unit.id, mount.target == null || controllable ? null : (Sized)mount.target, unit.team, heal.strength,",
+          "rule": "Shoot y passed to drawBeam.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_draw_state"
+          ]
+        },
+        "unit_id": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "            RepairTurret.drawBeam(wx, wy, unit.rotation + mount.rotation, shootY, unit.id, mount.target == null || controllable ? null : (Sized)mount.target, unit.team, heal.strength,",
+          "rule": "Unit id passed to drawBeam.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_draw_state"
+          ]
+        },
+        "mount_target": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "            RepairTurret.drawBeam(wx, wy, unit.rotation + mount.rotation, shootY, unit.id, mount.target == null || controllable ? null : (Sized)mount.target, unit.team, heal.strength,",
+          "rule": "Mount target; null passes null.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_draw_state"
+          ]
+        },
+        "mount_target_sized": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "            RepairTurret.drawBeam(wx, wy, unit.rotation + mount.rotation, shootY, unit.id, mount.target == null || controllable ? null : (Sized)mount.target, unit.team, heal.strength,",
+          "rule": "False with a non-null non-controllable target explodes at the Sized cast.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_draw_state"
+          ]
+        },
+        "controllable": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "            RepairTurret.drawBeam(wx, wy, unit.rotation + mount.rotation, shootY, unit.id, mount.target == null || controllable ? null : (Sized)mount.target, unit.team, heal.strength,",
+          "rule": "True passes a null target regardless.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_draw_state"
+          ]
+        },
+        "unit_team": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "            RepairTurret.drawBeam(wx, wy, unit.rotation + mount.rotation, shootY, unit.id, mount.target == null || controllable ? null : (Sized)mount.target, unit.team, heal.strength,",
+          "rule": "Unit team passed to drawBeam.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_draw_state"
+          ]
+        },
+        "heal_strength": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "            RepairTurret.drawBeam(wx, wy, unit.rotation + mount.rotation, shootY, unit.id, mount.target == null || controllable ? null : (Sized)mount.target, unit.team, heal.strength,",
+          "rule": "Heal strength passed to drawBeam.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_draw_state"
+          ]
+        },
+        "pulse_stroke": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "            pulseStroke, pulseRadius, beamWidth + Mathf.absin(widthSinScl, widthSinMag), heal.lastEnd, heal.offset, laserColor, laserTopColor,",
+          "rule": "Pulse stroke passed to drawBeam.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_draw_state"
+          ]
+        },
+        "pulse_radius": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "            pulseStroke, pulseRadius, beamWidth + Mathf.absin(widthSinScl, widthSinMag), heal.lastEnd, heal.offset, laserColor, laserTopColor,",
+          "rule": "Pulse radius passed to drawBeam.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_draw_state"
+          ]
+        },
+        "beam_width": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "            pulseStroke, pulseRadius, beamWidth + Mathf.absin(widthSinScl, widthSinMag), heal.lastEnd, heal.offset, laserColor, laserTopColor,",
+          "rule": "Base beam width before absin.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_draw_state"
+          ]
+        },
+        "width_sin_scl": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "            pulseStroke, pulseRadius, beamWidth + Mathf.absin(widthSinScl, widthSinMag), heal.lastEnd, heal.offset, laserColor, laserTopColor,",
+          "rule": "absin scale for the beam width.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_draw_state"
+          ]
+        },
+        "width_sin_mag": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "            pulseStroke, pulseRadius, beamWidth + Mathf.absin(widthSinScl, widthSinMag), heal.lastEnd, heal.offset, laserColor, laserTopColor,",
+          "rule": "absin magnitude for the beam width.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_draw_state"
+          ]
+        },
+        "time": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "            pulseStroke, pulseRadius, beamWidth + Mathf.absin(widthSinScl, widthSinMag), heal.lastEnd, heal.offset, laserColor, laserTopColor,",
+          "rule": "Time.time for the 2-arg absin.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_draw_state"
+          ]
+        },
+        "heal_last_end": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "            pulseStroke, pulseRadius, beamWidth + Mathf.absin(widthSinScl, widthSinMag), heal.lastEnd, heal.offset, laserColor, laserTopColor,",
+          "rule": "Heal lastEnd passed to drawBeam.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_draw_state"
+          ]
+        },
+        "heal_offset": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "            pulseStroke, pulseRadius, beamWidth + Mathf.absin(widthSinScl, widthSinMag), heal.lastEnd, heal.offset, laserColor, laserTopColor,",
+          "rule": "Heal offset passed to drawBeam.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_draw_state"
+          ]
+        },
+        "laser_color": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "            pulseStroke, pulseRadius, beamWidth + Mathf.absin(widthSinScl, widthSinMag), heal.lastEnd, heal.offset, laserColor, laserTopColor,",
+          "rule": "Laser color passed to drawBeam.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_draw_state"
+          ]
+        },
+        "laser_top_color": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "            pulseStroke, pulseRadius, beamWidth + Mathf.absin(widthSinScl, widthSinMag), heal.lastEnd, heal.offset, laserColor, laserTopColor,",
+          "rule": "Laser top color passed to drawBeam.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_draw_state"
+          ]
+        },
+        "laser": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "            laser, laserEnd, laserTop, laserTopEnd);",
+          "rule": "Laser region passed to drawBeam.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_draw_state"
+          ]
+        },
+        "laser_end": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "            laser, laserEnd, laserTop, laserTopEnd);",
+          "rule": "Laser end region passed to drawBeam.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_draw_state"
+          ]
+        },
+        "laser_top": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "            laser, laserEnd, laserTop, laserTopEnd);",
+          "rule": "Laser top region passed to drawBeam.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_draw_state"
+          ]
+        },
+        "laser_top_end": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "            laser, laserEnd, laserTop, laserTopEnd);",
+          "rule": "Laser top end region passed to drawBeam.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_draw_state"
+          ]
+        },
+        "prior_z": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "                z = Draw.z();",
+          "rule": "Draw.z() saved inside the gate.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_draw_state"
+          ]
+        },
+        "beam_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "            RepairTurret.drawBeam(wx, wy, unit.rotation + mount.rotation, shootY, unit.id, mount.target == null || controllable ? null : (Sized)mount.target, unit.team, heal.strength,",
+          "rule": "True when drawBeam throws; z restore skipped.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_draw_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08RepairBeamWeaponDrawProof",
+      "rule": "Source-backed RepairBeamWeapon.draw(Unit,WeaponMount) state."
+    },
+    "source_repair_beam_weapon_draw_state_result": {
+      "status": "active",
+      "owner": "SourceWeaponsCoreState.source_repair_beam_weapon_draw_state",
+      "source_slice": "N2955",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "            RepairTurret.drawBeam(wx, wy, unit.rotation + mount.rotation, shootY, unit.id, mount.target == null || controllable ? null : (Sized)mount.target, unit.team, heal.strength,",
+          "rule": "Super draw op, then drawBeam and z restore ops inside the gate.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_draw_state"
+          ]
+        },
+        "can_shoot": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "        if(unit.canShoot()){",
+          "rule": "Gate result; null when super/cast/unit exploded first.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_draw_state"
+          ]
+        },
+        "weapon_rotation": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "                weaponRotation = unit.rotation - 90,",
+          "rule": "unit.rotation - 90 float32; null outside the gate.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_draw_state"
+          ]
+        },
+        "wx": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "                wx = unit.x + Angles.trnsx(weaponRotation, x, y),",
+          "rule": "Beam origin x; null before computed.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_draw_state"
+          ]
+        },
+        "wy": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "                wy = unit.y + Angles.trnsy(weaponRotation, x, y),",
+          "rule": "Beam origin y; null before computed.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_draw_state"
+          ]
+        },
+        "z_saved": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "                z = Draw.z();",
+          "rule": "Saved Draw.z(); null outside the gate.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_draw_state"
+          ]
+        },
+        "beam_angle": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "            RepairTurret.drawBeam(wx, wy, unit.rotation + mount.rotation, shootY, unit.id, mount.target == null || controllable ? null : (Sized)mount.target, unit.team, heal.strength,",
+          "rule": "unit.rotation + mount.rotation; null before computed.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_draw_state"
+          ]
+        },
+        "beam_target": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "            RepairTurret.drawBeam(wx, wy, unit.rotation + mount.rotation, shootY, unit.id, mount.target == null || controllable ? null : (Sized)mount.target, unit.team, heal.strength,",
+          "rule": "Target passed to drawBeam, null when absent or controllable.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_draw_state"
+          ]
+        },
+        "beam_width_value": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "            pulseStroke, pulseRadius, beamWidth + Mathf.absin(widthSinScl, widthSinMag), heal.lastEnd, heal.offset, laserColor, laserTopColor,",
+          "rule": "beamWidth + absin(widthSinScl,widthSinMag) float32; null before computed.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_draw_state"
+          ]
+        },
+        "z_restored": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "            Draw.z(z);",
+          "rule": "True only when Draw.z(z) ran.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_draw_state"
+          ]
+        },
+        "thrown_error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "    public void draw(Unit unit, WeaponMount mount){",
+          "rule": "SuperThrow/ClassCastException/NullPointerException/BeamThrow, else null.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_draw_state"
+          ]
+        },
+        "thrown_stage": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+          "java_expr": "    public void draw(Unit unit, WeaponMount mount){",
+          "rule": "super_draw/mount_cast/unit_can_shoot/mount_rotation/target_cast/draw_beam, else null.",
+          "used_by": [
+            "SourceWeaponsCoreState.source_repair_beam_weapon_draw_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08RepairBeamWeaponDrawProof",
+      "rule": "Source-backed RepairBeamWeapon.draw(Unit,WeaponMount) state."
     }
   },
   "version": 1

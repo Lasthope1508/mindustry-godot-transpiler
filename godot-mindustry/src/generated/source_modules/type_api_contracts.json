@@ -12747,6 +12747,411 @@
       "rule": "Source-backed UnitType weapons.sumf(Weapon::dps) read from UnitType.java:1136.",
       "return_type": "Dictionary"
     },
+    "SourceWeaponsCoreState.source_build_weapon_draw_state; SourceWeaponsCoreState.source_mine_weapon_draw_state; SourceWeaponsCoreState.source_repair_beam_weapon_draw_state": {
+      "canonical_contract": "source_api_contracts.SourceWeaponsCoreState.source_build_weapon_draw_state; SourceWeaponsCoreState.source_mine_weapon_draw_state; SourceWeaponsCoreState.source_repair_beam_weapon_draw_state",
+      "status": "active",
+      "source_slice": "N2955",
+      "java_source": "core/src/mindustry/type/weapons/BuildWeapon.java; core/src/mindustry/type/weapons/MineWeapon.java; core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "source_method": "BuildWeapon.draw(Unit,WeaponMount); MineWeapon.draw(Unit,WeaponMount); RepairBeamWeapon.draw(Unit,WeaponMount)",
+      "params": [
+        {
+          "name": "super_throws",
+          "type": "bool",
+          "schema": "source_build_weapon_draw_state_input.super_throws"
+        },
+        {
+          "name": "unit_null",
+          "type": "bool",
+          "schema": "source_build_weapon_draw_state_input.unit_null"
+        },
+        {
+          "name": "actively_building",
+          "type": "bool",
+          "schema": "source_build_weapon_draw_state_input.actively_building"
+        },
+        {
+          "name": "rotate",
+          "type": "bool",
+          "schema": "source_build_weapon_draw_state_input.rotate"
+        },
+        {
+          "name": "mount_null",
+          "type": "bool",
+          "schema": "source_build_weapon_draw_state_input.mount_null"
+        },
+        {
+          "name": "mount_rotation",
+          "type": "float",
+          "schema": "source_build_weapon_draw_state_input.mount_rotation"
+        },
+        {
+          "name": "mount_recoil",
+          "type": "float",
+          "schema": "source_build_weapon_draw_state_input.mount_recoil"
+        },
+        {
+          "name": "unit_rotation",
+          "type": "float",
+          "schema": "source_build_weapon_draw_state_input.unit_rotation"
+        },
+        {
+          "name": "unit_x",
+          "type": "float",
+          "schema": "source_build_weapon_draw_state_input.unit_x"
+        },
+        {
+          "name": "unit_y",
+          "type": "float",
+          "schema": "source_build_weapon_draw_state_input.unit_y"
+        },
+        {
+          "name": "weapon_x",
+          "type": "float",
+          "schema": "source_build_weapon_draw_state_input.weapon_x"
+        },
+        {
+          "name": "weapon_y",
+          "type": "float",
+          "schema": "source_build_weapon_draw_state_input.weapon_y"
+        },
+        {
+          "name": "shoot_x",
+          "type": "float",
+          "schema": "source_build_weapon_draw_state_input.shoot_x"
+        },
+        {
+          "name": "shoot_y",
+          "type": "float",
+          "schema": "source_build_weapon_draw_state_input.shoot_y"
+        },
+        {
+          "name": "prior_z",
+          "type": "float",
+          "schema": "source_build_weapon_draw_state_input.prior_z"
+        },
+        {
+          "name": "beam_throws",
+          "type": "bool",
+          "schema": "source_build_weapon_draw_state_input.beam_throws"
+        },
+        {
+          "name": "super_throws",
+          "type": "bool",
+          "schema": "source_mine_weapon_draw_state_input.super_throws"
+        },
+        {
+          "name": "unit_null",
+          "type": "bool",
+          "schema": "source_mine_weapon_draw_state_input.unit_null"
+        },
+        {
+          "name": "mining",
+          "type": "bool",
+          "schema": "source_mine_weapon_draw_state_input.mining"
+        },
+        {
+          "name": "rotate",
+          "type": "bool",
+          "schema": "source_mine_weapon_draw_state_input.rotate"
+        },
+        {
+          "name": "mount_null",
+          "type": "bool",
+          "schema": "source_mine_weapon_draw_state_input.mount_null"
+        },
+        {
+          "name": "mount_rotation",
+          "type": "float",
+          "schema": "source_mine_weapon_draw_state_input.mount_rotation"
+        },
+        {
+          "name": "mount_recoil",
+          "type": "float",
+          "schema": "source_mine_weapon_draw_state_input.mount_recoil"
+        },
+        {
+          "name": "unit_rotation",
+          "type": "float",
+          "schema": "source_mine_weapon_draw_state_input.unit_rotation"
+        },
+        {
+          "name": "unit_x",
+          "type": "float",
+          "schema": "source_mine_weapon_draw_state_input.unit_x"
+        },
+        {
+          "name": "unit_y",
+          "type": "float",
+          "schema": "source_mine_weapon_draw_state_input.unit_y"
+        },
+        {
+          "name": "weapon_x",
+          "type": "float",
+          "schema": "source_mine_weapon_draw_state_input.weapon_x"
+        },
+        {
+          "name": "weapon_y",
+          "type": "float",
+          "schema": "source_mine_weapon_draw_state_input.weapon_y"
+        },
+        {
+          "name": "shoot_x",
+          "type": "float",
+          "schema": "source_mine_weapon_draw_state_input.shoot_x"
+        },
+        {
+          "name": "shoot_y",
+          "type": "float",
+          "schema": "source_mine_weapon_draw_state_input.shoot_y"
+        },
+        {
+          "name": "time",
+          "type": "float",
+          "schema": "source_mine_weapon_draw_state_input.time"
+        },
+        {
+          "name": "unit_type_null",
+          "type": "bool",
+          "schema": "source_mine_weapon_draw_state_input.unit_type_null"
+        },
+        {
+          "name": "prior_z",
+          "type": "float",
+          "schema": "source_mine_weapon_draw_state_input.prior_z"
+        },
+        {
+          "name": "beam_throws",
+          "type": "bool",
+          "schema": "source_mine_weapon_draw_state_input.beam_throws"
+        },
+        {
+          "name": "super_throws",
+          "type": "bool",
+          "schema": "source_repair_beam_weapon_draw_state_input.super_throws"
+        },
+        {
+          "name": "unit_null",
+          "type": "bool",
+          "schema": "source_repair_beam_weapon_draw_state_input.unit_null"
+        },
+        {
+          "name": "mount_null",
+          "type": "bool",
+          "schema": "source_repair_beam_weapon_draw_state_input.mount_null"
+        },
+        {
+          "name": "mount_is_heal",
+          "type": "bool",
+          "schema": "source_repair_beam_weapon_draw_state_input.mount_is_heal"
+        },
+        {
+          "name": "can_shoot",
+          "type": "bool",
+          "schema": "source_repair_beam_weapon_draw_state_input.can_shoot"
+        },
+        {
+          "name": "unit_rotation",
+          "type": "float",
+          "schema": "source_repair_beam_weapon_draw_state_input.unit_rotation"
+        },
+        {
+          "name": "unit_x",
+          "type": "float",
+          "schema": "source_repair_beam_weapon_draw_state_input.unit_x"
+        },
+        {
+          "name": "unit_y",
+          "type": "float",
+          "schema": "source_repair_beam_weapon_draw_state_input.unit_y"
+        },
+        {
+          "name": "weapon_x",
+          "type": "float",
+          "schema": "source_repair_beam_weapon_draw_state_input.weapon_x"
+        },
+        {
+          "name": "weapon_y",
+          "type": "float",
+          "schema": "source_repair_beam_weapon_draw_state_input.weapon_y"
+        },
+        {
+          "name": "mount_rotation",
+          "type": "float",
+          "schema": "source_repair_beam_weapon_draw_state_input.mount_rotation"
+        },
+        {
+          "name": "shoot_y",
+          "type": "float",
+          "schema": "source_repair_beam_weapon_draw_state_input.shoot_y"
+        },
+        {
+          "name": "unit_id",
+          "type": "int",
+          "schema": "source_repair_beam_weapon_draw_state_input.unit_id"
+        },
+        {
+          "name": "mount_target",
+          "type": "Variant",
+          "schema": "source_repair_beam_weapon_draw_state_input.mount_target"
+        },
+        {
+          "name": "mount_target_sized",
+          "type": "bool",
+          "schema": "source_repair_beam_weapon_draw_state_input.mount_target_sized"
+        },
+        {
+          "name": "controllable",
+          "type": "bool",
+          "schema": "source_repair_beam_weapon_draw_state_input.controllable"
+        },
+        {
+          "name": "unit_team",
+          "type": "Variant",
+          "schema": "source_repair_beam_weapon_draw_state_input.unit_team"
+        },
+        {
+          "name": "heal_strength",
+          "type": "float",
+          "schema": "source_repair_beam_weapon_draw_state_input.heal_strength"
+        },
+        {
+          "name": "pulse_stroke",
+          "type": "float",
+          "schema": "source_repair_beam_weapon_draw_state_input.pulse_stroke"
+        },
+        {
+          "name": "pulse_radius",
+          "type": "float",
+          "schema": "source_repair_beam_weapon_draw_state_input.pulse_radius"
+        },
+        {
+          "name": "beam_width",
+          "type": "float",
+          "schema": "source_repair_beam_weapon_draw_state_input.beam_width"
+        },
+        {
+          "name": "width_sin_scl",
+          "type": "float",
+          "schema": "source_repair_beam_weapon_draw_state_input.width_sin_scl"
+        },
+        {
+          "name": "width_sin_mag",
+          "type": "float",
+          "schema": "source_repair_beam_weapon_draw_state_input.width_sin_mag"
+        },
+        {
+          "name": "time",
+          "type": "float",
+          "schema": "source_repair_beam_weapon_draw_state_input.time"
+        },
+        {
+          "name": "heal_last_end",
+          "type": "Variant",
+          "schema": "source_repair_beam_weapon_draw_state_input.heal_last_end"
+        },
+        {
+          "name": "heal_offset",
+          "type": "Variant",
+          "schema": "source_repair_beam_weapon_draw_state_input.heal_offset"
+        },
+        {
+          "name": "laser_color",
+          "type": "Variant",
+          "schema": "source_repair_beam_weapon_draw_state_input.laser_color"
+        },
+        {
+          "name": "laser_top_color",
+          "type": "Variant",
+          "schema": "source_repair_beam_weapon_draw_state_input.laser_top_color"
+        },
+        {
+          "name": "laser",
+          "type": "Variant",
+          "schema": "source_repair_beam_weapon_draw_state_input.laser"
+        },
+        {
+          "name": "laser_end",
+          "type": "Variant",
+          "schema": "source_repair_beam_weapon_draw_state_input.laser_end"
+        },
+        {
+          "name": "laser_top",
+          "type": "Variant",
+          "schema": "source_repair_beam_weapon_draw_state_input.laser_top"
+        },
+        {
+          "name": "laser_top_end",
+          "type": "Variant",
+          "schema": "source_repair_beam_weapon_draw_state_input.laser_top_end"
+        },
+        {
+          "name": "prior_z",
+          "type": "float",
+          "schema": "source_repair_beam_weapon_draw_state_input.prior_z"
+        },
+        {
+          "name": "beam_throws",
+          "type": "bool",
+          "schema": "source_repair_beam_weapon_draw_state_input.beam_throws"
+        }
+      ],
+      "return_keys": [
+        "ops",
+        "gate",
+        "z_saved",
+        "rotation",
+        "weapon_rotation",
+        "wx",
+        "wy",
+        "px",
+        "py",
+        "z_restored",
+        "thrown_error",
+        "thrown_stage",
+        "ops",
+        "gate",
+        "z_saved",
+        "rotation",
+        "weapon_rotation",
+        "wx",
+        "wy",
+        "s_y",
+        "px",
+        "py",
+        "z_restored",
+        "thrown_error",
+        "thrown_stage",
+        "ops",
+        "can_shoot",
+        "weapon_rotation",
+        "wx",
+        "wy",
+        "z_saved",
+        "beam_angle",
+        "beam_target",
+        "beam_width_value",
+        "z_restored",
+        "thrown_error",
+        "thrown_stage"
+      ],
+      "tests": [
+        "test_c08_build_weapon_draw_registration",
+        "test_all_c08_build_weapon_draw_input_evidence_is_exact",
+        "test_build_weapon_draw_state",
+        "test_reference_graph_and_actual_c08_build_weapon_draw",
+        "test_c08_mine_weapon_draw_registration",
+        "test_all_c08_mine_weapon_draw_input_evidence_is_exact",
+        "test_mine_weapon_draw_state",
+        "test_reference_graph_and_actual_c08_mine_weapon_draw",
+        "test_c08_repair_beam_weapon_draw_registration",
+        "test_all_c08_repair_beam_weapon_draw_input_evidence_is_exact",
+        "test_repair_beam_weapon_draw_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_draw"
+      ],
+      "runtime_proof": "/root/C08BuildWeaponDrawProof; /root/C08MineWeaponDrawProof; /root/C08RepairBeamWeaponDrawProof",
+      "rule": "Source-backed BuildWeapon.draw(Unit,WeaponMount); MineWeapon.draw(Unit,WeaponMount); RepairBeamWeapon.draw(Unit,WeaponMount) state.",
+      "return_type": "Dictionary"
+    },
     "SourceWeaponsCoreState.source_build_weapon_update_state; SourceWeaponsCoreState.source_mine_weapon_update_state; SourceWeaponsCoreState.source_point_defense_weapon_shoot_state": {
       "canonical_contract": "source_api_contracts.SourceWeaponsCoreState.source_build_weapon_update_state; SourceWeaponsCoreState.source_mine_weapon_update_state; SourceWeaponsCoreState.source_point_defense_weapon_shoot_state",
       "status": "active",

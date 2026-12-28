@@ -411081,6 +411081,1686 @@
         "test_reference_graph_and_actual_c08_planet_draw_selection"
       ],
       "runtime_proof": "/root/C08PlanetDrawSelectionProof"
+    },
+    "source_build_weapon_draw_state_input.super_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_build_weapon_draw_state",
+      "godot_symbol": "source_build_weapon_draw_state_input.super_throws",
+      "java_source": "core/src/mindustry/type/weapons/BuildWeapon.java",
+      "java_method": "BuildWeapon.draw(Unit,WeaponMount)",
+      "java_expr": "        super.draw(unit, mount);",
+      "rule": "True when super.draw throws; cuts the gate read.",
+      "tests": [
+        "test_c08_build_weapon_draw_registration",
+        "test_all_c08_build_weapon_draw_input_evidence_is_exact",
+        "test_build_weapon_draw_state",
+        "test_reference_graph_and_actual_c08_build_weapon_draw"
+      ],
+      "runtime_proof": "/root/C08BuildWeaponDrawProof"
+    },
+    "source_build_weapon_draw_state_input.unit_null": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_build_weapon_draw_state",
+      "godot_symbol": "source_build_weapon_draw_state_input.unit_null",
+      "java_source": "core/src/mindustry/type/weapons/BuildWeapon.java",
+      "java_method": "BuildWeapon.draw(Unit,WeaponMount)",
+      "java_expr": "        if(unit.activelyBuilding()){",
+      "rule": "True when unit is null; explodes at activelyBuilding after super.",
+      "tests": [
+        "test_c08_build_weapon_draw_registration",
+        "test_all_c08_build_weapon_draw_input_evidence_is_exact",
+        "test_build_weapon_draw_state",
+        "test_reference_graph_and_actual_c08_build_weapon_draw"
+      ],
+      "runtime_proof": "/root/C08BuildWeaponDrawProof"
+    },
+    "source_build_weapon_draw_state_input.actively_building": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_build_weapon_draw_state",
+      "godot_symbol": "source_build_weapon_draw_state_input.actively_building",
+      "java_source": "core/src/mindustry/type/weapons/BuildWeapon.java",
+      "java_method": "BuildWeapon.draw(Unit,WeaponMount)",
+      "java_expr": "        if(unit.activelyBuilding()){",
+      "rule": "Gate result; false returns after super only.",
+      "tests": [
+        "test_c08_build_weapon_draw_registration",
+        "test_all_c08_build_weapon_draw_input_evidence_is_exact",
+        "test_build_weapon_draw_state",
+        "test_reference_graph_and_actual_c08_build_weapon_draw"
+      ],
+      "runtime_proof": "/root/C08BuildWeaponDrawProof"
+    },
+    "source_build_weapon_draw_state_input.rotate": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_build_weapon_draw_state",
+      "godot_symbol": "source_build_weapon_draw_state_input.rotate",
+      "java_source": "core/src/mindustry/type/weapons/BuildWeapon.java",
+      "java_method": "BuildWeapon.draw(Unit,WeaponMount)",
+      "java_expr": "            weaponRotation  = rotation + (rotate ? mount.rotation : 0),",
+      "rule": "Weapon rotate flag; gates the mount.rotation read.",
+      "tests": [
+        "test_c08_build_weapon_draw_registration",
+        "test_all_c08_build_weapon_draw_input_evidence_is_exact",
+        "test_build_weapon_draw_state",
+        "test_reference_graph_and_actual_c08_build_weapon_draw"
+      ],
+      "runtime_proof": "/root/C08BuildWeaponDrawProof"
+    },
+    "source_build_weapon_draw_state_input.mount_null": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_build_weapon_draw_state",
+      "godot_symbol": "source_build_weapon_draw_state_input.mount_null",
+      "java_source": "core/src/mindustry/type/weapons/BuildWeapon.java",
+      "java_method": "BuildWeapon.draw(Unit,WeaponMount)",
+      "java_expr": "            weaponRotation  = rotation + (rotate ? mount.rotation : 0),",
+      "rule": "True when mount is null; explodes at rotation when rotate, else at recoil.",
+      "tests": [
+        "test_c08_build_weapon_draw_registration",
+        "test_all_c08_build_weapon_draw_input_evidence_is_exact",
+        "test_build_weapon_draw_state",
+        "test_reference_graph_and_actual_c08_build_weapon_draw"
+      ],
+      "runtime_proof": "/root/C08BuildWeaponDrawProof"
+    },
+    "source_build_weapon_draw_state_input.mount_rotation": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_build_weapon_draw_state",
+      "godot_symbol": "source_build_weapon_draw_state_input.mount_rotation",
+      "java_source": "core/src/mindustry/type/weapons/BuildWeapon.java",
+      "java_method": "BuildWeapon.draw(Unit,WeaponMount)",
+      "java_expr": "            weaponRotation  = rotation + (rotate ? mount.rotation : 0),",
+      "rule": "Mount rotation added only when rotate.",
+      "tests": [
+        "test_c08_build_weapon_draw_registration",
+        "test_all_c08_build_weapon_draw_input_evidence_is_exact",
+        "test_build_weapon_draw_state",
+        "test_reference_graph_and_actual_c08_build_weapon_draw"
+      ],
+      "runtime_proof": "/root/C08BuildWeaponDrawProof"
+    },
+    "source_build_weapon_draw_state_input.mount_recoil": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_build_weapon_draw_state",
+      "godot_symbol": "source_build_weapon_draw_state_input.mount_recoil",
+      "java_source": "core/src/mindustry/type/weapons/BuildWeapon.java",
+      "java_method": "BuildWeapon.draw(Unit,WeaponMount)",
+      "java_expr": "            wx = unit.x + Angles.trnsx(rotation, x, y) + Angles.trnsx(weaponRotation, 0, -mount.recoil),",
+      "rule": "Mount recoil subtracted along weaponRotation.",
+      "tests": [
+        "test_c08_build_weapon_draw_registration",
+        "test_all_c08_build_weapon_draw_input_evidence_is_exact",
+        "test_build_weapon_draw_state",
+        "test_reference_graph_and_actual_c08_build_weapon_draw"
+      ],
+      "runtime_proof": "/root/C08BuildWeaponDrawProof"
+    },
+    "source_build_weapon_draw_state_input.unit_rotation": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_build_weapon_draw_state",
+      "godot_symbol": "source_build_weapon_draw_state_input.unit_rotation",
+      "java_source": "core/src/mindustry/type/weapons/BuildWeapon.java",
+      "java_method": "BuildWeapon.draw(Unit,WeaponMount)",
+      "java_expr": "            rotation = unit.rotation - 90,",
+      "rule": "Unit rotation; rotation = unit.rotation - 90.",
+      "tests": [
+        "test_c08_build_weapon_draw_registration",
+        "test_all_c08_build_weapon_draw_input_evidence_is_exact",
+        "test_build_weapon_draw_state",
+        "test_reference_graph_and_actual_c08_build_weapon_draw"
+      ],
+      "runtime_proof": "/root/C08BuildWeaponDrawProof"
+    },
+    "source_build_weapon_draw_state_input.unit_x": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_build_weapon_draw_state",
+      "godot_symbol": "source_build_weapon_draw_state_input.unit_x",
+      "java_source": "core/src/mindustry/type/weapons/BuildWeapon.java",
+      "java_method": "BuildWeapon.draw(Unit,WeaponMount)",
+      "java_expr": "            wx = unit.x + Angles.trnsx(rotation, x, y) + Angles.trnsx(weaponRotation, 0, -mount.recoil),",
+      "rule": "Unit x.",
+      "tests": [
+        "test_c08_build_weapon_draw_registration",
+        "test_all_c08_build_weapon_draw_input_evidence_is_exact",
+        "test_build_weapon_draw_state",
+        "test_reference_graph_and_actual_c08_build_weapon_draw"
+      ],
+      "runtime_proof": "/root/C08BuildWeaponDrawProof"
+    },
+    "source_build_weapon_draw_state_input.unit_y": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_build_weapon_draw_state",
+      "godot_symbol": "source_build_weapon_draw_state_input.unit_y",
+      "java_source": "core/src/mindustry/type/weapons/BuildWeapon.java",
+      "java_method": "BuildWeapon.draw(Unit,WeaponMount)",
+      "java_expr": "            wy = unit.y + Angles.trnsy(rotation, x, y) + Angles.trnsy(weaponRotation, 0, -mount.recoil),",
+      "rule": "Unit y.",
+      "tests": [
+        "test_c08_build_weapon_draw_registration",
+        "test_all_c08_build_weapon_draw_input_evidence_is_exact",
+        "test_build_weapon_draw_state",
+        "test_reference_graph_and_actual_c08_build_weapon_draw"
+      ],
+      "runtime_proof": "/root/C08BuildWeaponDrawProof"
+    },
+    "source_build_weapon_draw_state_input.weapon_x": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_build_weapon_draw_state",
+      "godot_symbol": "source_build_weapon_draw_state_input.weapon_x",
+      "java_source": "core/src/mindustry/type/weapons/BuildWeapon.java",
+      "java_method": "BuildWeapon.draw(Unit,WeaponMount)",
+      "java_expr": "            wx = unit.x + Angles.trnsx(rotation, x, y) + Angles.trnsx(weaponRotation, 0, -mount.recoil),",
+      "rule": "Weapon x offset.",
+      "tests": [
+        "test_c08_build_weapon_draw_registration",
+        "test_all_c08_build_weapon_draw_input_evidence_is_exact",
+        "test_build_weapon_draw_state",
+        "test_reference_graph_and_actual_c08_build_weapon_draw"
+      ],
+      "runtime_proof": "/root/C08BuildWeaponDrawProof"
+    },
+    "source_build_weapon_draw_state_input.weapon_y": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_build_weapon_draw_state",
+      "godot_symbol": "source_build_weapon_draw_state_input.weapon_y",
+      "java_source": "core/src/mindustry/type/weapons/BuildWeapon.java",
+      "java_method": "BuildWeapon.draw(Unit,WeaponMount)",
+      "java_expr": "            wy = unit.y + Angles.trnsy(rotation, x, y) + Angles.trnsy(weaponRotation, 0, -mount.recoil),",
+      "rule": "Weapon y offset.",
+      "tests": [
+        "test_c08_build_weapon_draw_registration",
+        "test_all_c08_build_weapon_draw_input_evidence_is_exact",
+        "test_build_weapon_draw_state",
+        "test_reference_graph_and_actual_c08_build_weapon_draw"
+      ],
+      "runtime_proof": "/root/C08BuildWeaponDrawProof"
+    },
+    "source_build_weapon_draw_state_input.shoot_x": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_build_weapon_draw_state",
+      "godot_symbol": "source_build_weapon_draw_state_input.shoot_x",
+      "java_source": "core/src/mindustry/type/weapons/BuildWeapon.java",
+      "java_method": "BuildWeapon.draw(Unit,WeaponMount)",
+      "java_expr": "            px = wx + Angles.trnsx(weaponRotation, this.shootX, this.shootY),",
+      "rule": "Shoot x offset for px.",
+      "tests": [
+        "test_c08_build_weapon_draw_registration",
+        "test_all_c08_build_weapon_draw_input_evidence_is_exact",
+        "test_build_weapon_draw_state",
+        "test_reference_graph_and_actual_c08_build_weapon_draw"
+      ],
+      "runtime_proof": "/root/C08BuildWeaponDrawProof"
+    },
+    "source_build_weapon_draw_state_input.shoot_y": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_build_weapon_draw_state",
+      "godot_symbol": "source_build_weapon_draw_state_input.shoot_y",
+      "java_source": "core/src/mindustry/type/weapons/BuildWeapon.java",
+      "java_method": "BuildWeapon.draw(Unit,WeaponMount)",
+      "java_expr": "            py = wy + Angles.trnsy(weaponRotation, this.shootX, this.shootY);",
+      "rule": "Shoot y offset for py.",
+      "tests": [
+        "test_c08_build_weapon_draw_registration",
+        "test_all_c08_build_weapon_draw_input_evidence_is_exact",
+        "test_build_weapon_draw_state",
+        "test_reference_graph_and_actual_c08_build_weapon_draw"
+      ],
+      "runtime_proof": "/root/C08BuildWeaponDrawProof"
+    },
+    "source_build_weapon_draw_state_input.prior_z": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_build_weapon_draw_state",
+      "godot_symbol": "source_build_weapon_draw_state_input.prior_z",
+      "java_source": "core/src/mindustry/type/weapons/BuildWeapon.java",
+      "java_method": "BuildWeapon.draw(Unit,WeaponMount)",
+      "java_expr": "            z = Draw.z(),",
+      "rule": "Draw.z() saved inside the gate.",
+      "tests": [
+        "test_c08_build_weapon_draw_registration",
+        "test_all_c08_build_weapon_draw_input_evidence_is_exact",
+        "test_build_weapon_draw_state",
+        "test_reference_graph_and_actual_c08_build_weapon_draw"
+      ],
+      "runtime_proof": "/root/C08BuildWeaponDrawProof"
+    },
+    "source_build_weapon_draw_state_input.beam_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_build_weapon_draw_state",
+      "godot_symbol": "source_build_weapon_draw_state_input.beam_throws",
+      "java_source": "core/src/mindustry/type/weapons/BuildWeapon.java",
+      "java_method": "BuildWeapon.draw(Unit,WeaponMount)",
+      "java_expr": "            unit.drawBuildingBeam(px, py);",
+      "rule": "True when drawBuildingBeam throws; z restore skipped.",
+      "tests": [
+        "test_c08_build_weapon_draw_registration",
+        "test_all_c08_build_weapon_draw_input_evidence_is_exact",
+        "test_build_weapon_draw_state",
+        "test_reference_graph_and_actual_c08_build_weapon_draw"
+      ],
+      "runtime_proof": "/root/C08BuildWeaponDrawProof"
+    },
+    "source_build_weapon_draw_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_build_weapon_draw_state",
+      "godot_symbol": "source_build_weapon_draw_state_result.ops",
+      "java_source": "core/src/mindustry/type/weapons/BuildWeapon.java",
+      "java_method": "BuildWeapon.draw(Unit,WeaponMount)",
+      "java_expr": "        super.draw(unit, mount);",
+      "rule": "Super draw op, then beam and z restore ops inside the gate.",
+      "tests": [
+        "test_c08_build_weapon_draw_registration",
+        "test_all_c08_build_weapon_draw_input_evidence_is_exact",
+        "test_build_weapon_draw_state",
+        "test_reference_graph_and_actual_c08_build_weapon_draw"
+      ],
+      "runtime_proof": "/root/C08BuildWeaponDrawProof"
+    },
+    "source_build_weapon_draw_state_result.gate": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_build_weapon_draw_state",
+      "godot_symbol": "source_build_weapon_draw_state_result.gate",
+      "java_source": "core/src/mindustry/type/weapons/BuildWeapon.java",
+      "java_method": "BuildWeapon.draw(Unit,WeaponMount)",
+      "java_expr": "        if(unit.activelyBuilding()){",
+      "rule": "activelyBuilding result; null when super threw or unit null.",
+      "tests": [
+        "test_c08_build_weapon_draw_registration",
+        "test_all_c08_build_weapon_draw_input_evidence_is_exact",
+        "test_build_weapon_draw_state",
+        "test_reference_graph_and_actual_c08_build_weapon_draw"
+      ],
+      "runtime_proof": "/root/C08BuildWeaponDrawProof"
+    },
+    "source_build_weapon_draw_state_result.z_saved": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_build_weapon_draw_state",
+      "godot_symbol": "source_build_weapon_draw_state_result.z_saved",
+      "java_source": "core/src/mindustry/type/weapons/BuildWeapon.java",
+      "java_method": "BuildWeapon.draw(Unit,WeaponMount)",
+      "java_expr": "            z = Draw.z(),",
+      "rule": "Saved Draw.z(); null outside the gate.",
+      "tests": [
+        "test_c08_build_weapon_draw_registration",
+        "test_all_c08_build_weapon_draw_input_evidence_is_exact",
+        "test_build_weapon_draw_state",
+        "test_reference_graph_and_actual_c08_build_weapon_draw"
+      ],
+      "runtime_proof": "/root/C08BuildWeaponDrawProof"
+    },
+    "source_build_weapon_draw_state_result.rotation": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_build_weapon_draw_state",
+      "godot_symbol": "source_build_weapon_draw_state_result.rotation",
+      "java_source": "core/src/mindustry/type/weapons/BuildWeapon.java",
+      "java_method": "BuildWeapon.draw(Unit,WeaponMount)",
+      "java_expr": "            rotation = unit.rotation - 90,",
+      "rule": "unit.rotation - 90 float32; null outside the gate.",
+      "tests": [
+        "test_c08_build_weapon_draw_registration",
+        "test_all_c08_build_weapon_draw_input_evidence_is_exact",
+        "test_build_weapon_draw_state",
+        "test_reference_graph_and_actual_c08_build_weapon_draw"
+      ],
+      "runtime_proof": "/root/C08BuildWeaponDrawProof"
+    },
+    "source_build_weapon_draw_state_result.weapon_rotation": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_build_weapon_draw_state",
+      "godot_symbol": "source_build_weapon_draw_state_result.weapon_rotation",
+      "java_source": "core/src/mindustry/type/weapons/BuildWeapon.java",
+      "java_method": "BuildWeapon.draw(Unit,WeaponMount)",
+      "java_expr": "            weaponRotation  = rotation + (rotate ? mount.rotation : 0),",
+      "rule": "rotation + (rotate ? mount.rotation : 0); null before computed.",
+      "tests": [
+        "test_c08_build_weapon_draw_registration",
+        "test_all_c08_build_weapon_draw_input_evidence_is_exact",
+        "test_build_weapon_draw_state",
+        "test_reference_graph_and_actual_c08_build_weapon_draw"
+      ],
+      "runtime_proof": "/root/C08BuildWeaponDrawProof"
+    },
+    "source_build_weapon_draw_state_result.wx": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_build_weapon_draw_state",
+      "godot_symbol": "source_build_weapon_draw_state_result.wx",
+      "java_source": "core/src/mindustry/type/weapons/BuildWeapon.java",
+      "java_method": "BuildWeapon.draw(Unit,WeaponMount)",
+      "java_expr": "            wx = unit.x + Angles.trnsx(rotation, x, y) + Angles.trnsx(weaponRotation, 0, -mount.recoil),",
+      "rule": "Beam origin x; null before computed.",
+      "tests": [
+        "test_c08_build_weapon_draw_registration",
+        "test_all_c08_build_weapon_draw_input_evidence_is_exact",
+        "test_build_weapon_draw_state",
+        "test_reference_graph_and_actual_c08_build_weapon_draw"
+      ],
+      "runtime_proof": "/root/C08BuildWeaponDrawProof"
+    },
+    "source_build_weapon_draw_state_result.wy": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_build_weapon_draw_state",
+      "godot_symbol": "source_build_weapon_draw_state_result.wy",
+      "java_source": "core/src/mindustry/type/weapons/BuildWeapon.java",
+      "java_method": "BuildWeapon.draw(Unit,WeaponMount)",
+      "java_expr": "            wy = unit.y + Angles.trnsy(rotation, x, y) + Angles.trnsy(weaponRotation, 0, -mount.recoil),",
+      "rule": "Beam origin y; null before computed.",
+      "tests": [
+        "test_c08_build_weapon_draw_registration",
+        "test_all_c08_build_weapon_draw_input_evidence_is_exact",
+        "test_build_weapon_draw_state",
+        "test_reference_graph_and_actual_c08_build_weapon_draw"
+      ],
+      "runtime_proof": "/root/C08BuildWeaponDrawProof"
+    },
+    "source_build_weapon_draw_state_result.px": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_build_weapon_draw_state",
+      "godot_symbol": "source_build_weapon_draw_state_result.px",
+      "java_source": "core/src/mindustry/type/weapons/BuildWeapon.java",
+      "java_method": "BuildWeapon.draw(Unit,WeaponMount)",
+      "java_expr": "            px = wx + Angles.trnsx(weaponRotation, this.shootX, this.shootY),",
+      "rule": "Beam target x; null before computed.",
+      "tests": [
+        "test_c08_build_weapon_draw_registration",
+        "test_all_c08_build_weapon_draw_input_evidence_is_exact",
+        "test_build_weapon_draw_state",
+        "test_reference_graph_and_actual_c08_build_weapon_draw"
+      ],
+      "runtime_proof": "/root/C08BuildWeaponDrawProof"
+    },
+    "source_build_weapon_draw_state_result.py": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_build_weapon_draw_state",
+      "godot_symbol": "source_build_weapon_draw_state_result.py",
+      "java_source": "core/src/mindustry/type/weapons/BuildWeapon.java",
+      "java_method": "BuildWeapon.draw(Unit,WeaponMount)",
+      "java_expr": "            py = wy + Angles.trnsy(weaponRotation, this.shootX, this.shootY);",
+      "rule": "Beam target y; null before computed.",
+      "tests": [
+        "test_c08_build_weapon_draw_registration",
+        "test_all_c08_build_weapon_draw_input_evidence_is_exact",
+        "test_build_weapon_draw_state",
+        "test_reference_graph_and_actual_c08_build_weapon_draw"
+      ],
+      "runtime_proof": "/root/C08BuildWeaponDrawProof"
+    },
+    "source_build_weapon_draw_state_result.z_restored": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_build_weapon_draw_state",
+      "godot_symbol": "source_build_weapon_draw_state_result.z_restored",
+      "java_source": "core/src/mindustry/type/weapons/BuildWeapon.java",
+      "java_method": "BuildWeapon.draw(Unit,WeaponMount)",
+      "java_expr": "            Draw.z(z);",
+      "rule": "True only when Draw.z(z) ran.",
+      "tests": [
+        "test_c08_build_weapon_draw_registration",
+        "test_all_c08_build_weapon_draw_input_evidence_is_exact",
+        "test_build_weapon_draw_state",
+        "test_reference_graph_and_actual_c08_build_weapon_draw"
+      ],
+      "runtime_proof": "/root/C08BuildWeaponDrawProof"
+    },
+    "source_build_weapon_draw_state_result.thrown_error": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_build_weapon_draw_state",
+      "godot_symbol": "source_build_weapon_draw_state_result.thrown_error",
+      "java_source": "core/src/mindustry/type/weapons/BuildWeapon.java",
+      "java_method": "BuildWeapon.draw(Unit,WeaponMount)",
+      "java_expr": "    public void draw(Unit unit, WeaponMount mount){",
+      "rule": "SuperThrow/NullPointerException/BeamThrow, else null.",
+      "tests": [
+        "test_c08_build_weapon_draw_registration",
+        "test_all_c08_build_weapon_draw_input_evidence_is_exact",
+        "test_build_weapon_draw_state",
+        "test_reference_graph_and_actual_c08_build_weapon_draw"
+      ],
+      "runtime_proof": "/root/C08BuildWeaponDrawProof"
+    },
+    "source_build_weapon_draw_state_result.thrown_stage": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_build_weapon_draw_state",
+      "godot_symbol": "source_build_weapon_draw_state_result.thrown_stage",
+      "java_source": "core/src/mindustry/type/weapons/BuildWeapon.java",
+      "java_method": "BuildWeapon.draw(Unit,WeaponMount)",
+      "java_expr": "    public void draw(Unit unit, WeaponMount mount){",
+      "rule": "super_draw/unit_actively_building/mount_rotation/mount_recoil/draw_building_beam, else null.",
+      "tests": [
+        "test_c08_build_weapon_draw_registration",
+        "test_all_c08_build_weapon_draw_input_evidence_is_exact",
+        "test_build_weapon_draw_state",
+        "test_reference_graph_and_actual_c08_build_weapon_draw"
+      ],
+      "runtime_proof": "/root/C08BuildWeaponDrawProof"
+    },
+    "source_mine_weapon_draw_state_input.super_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_mine_weapon_draw_state",
+      "godot_symbol": "source_mine_weapon_draw_state_input.super_throws",
+      "java_source": "core/src/mindustry/type/weapons/MineWeapon.java",
+      "java_method": "MineWeapon.draw(Unit,WeaponMount)",
+      "java_expr": "        super.draw(unit, mount);",
+      "rule": "True when super.draw throws; cuts the gate read.",
+      "tests": [
+        "test_c08_mine_weapon_draw_registration",
+        "test_all_c08_mine_weapon_draw_input_evidence_is_exact",
+        "test_mine_weapon_draw_state",
+        "test_reference_graph_and_actual_c08_mine_weapon_draw"
+      ],
+      "runtime_proof": "/root/C08MineWeaponDrawProof"
+    },
+    "source_mine_weapon_draw_state_input.unit_null": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_mine_weapon_draw_state",
+      "godot_symbol": "source_mine_weapon_draw_state_input.unit_null",
+      "java_source": "core/src/mindustry/type/weapons/MineWeapon.java",
+      "java_method": "MineWeapon.draw(Unit,WeaponMount)",
+      "java_expr": "        if(unit.mining()){",
+      "rule": "True when unit is null; explodes at mining after super.",
+      "tests": [
+        "test_c08_mine_weapon_draw_registration",
+        "test_all_c08_mine_weapon_draw_input_evidence_is_exact",
+        "test_mine_weapon_draw_state",
+        "test_reference_graph_and_actual_c08_mine_weapon_draw"
+      ],
+      "runtime_proof": "/root/C08MineWeaponDrawProof"
+    },
+    "source_mine_weapon_draw_state_input.mining": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_mine_weapon_draw_state",
+      "godot_symbol": "source_mine_weapon_draw_state_input.mining",
+      "java_source": "core/src/mindustry/type/weapons/MineWeapon.java",
+      "java_method": "MineWeapon.draw(Unit,WeaponMount)",
+      "java_expr": "        if(unit.mining()){",
+      "rule": "Gate result; false returns after super only.",
+      "tests": [
+        "test_c08_mine_weapon_draw_registration",
+        "test_all_c08_mine_weapon_draw_input_evidence_is_exact",
+        "test_mine_weapon_draw_state",
+        "test_reference_graph_and_actual_c08_mine_weapon_draw"
+      ],
+      "runtime_proof": "/root/C08MineWeaponDrawProof"
+    },
+    "source_mine_weapon_draw_state_input.rotate": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_mine_weapon_draw_state",
+      "godot_symbol": "source_mine_weapon_draw_state_input.rotate",
+      "java_source": "core/src/mindustry/type/weapons/MineWeapon.java",
+      "java_method": "MineWeapon.draw(Unit,WeaponMount)",
+      "java_expr": "                weaponRotation  = rotation + (rotate ? mount.rotation : 0),",
+      "rule": "Weapon rotate flag; gates the mount.rotation read.",
+      "tests": [
+        "test_c08_mine_weapon_draw_registration",
+        "test_all_c08_mine_weapon_draw_input_evidence_is_exact",
+        "test_mine_weapon_draw_state",
+        "test_reference_graph_and_actual_c08_mine_weapon_draw"
+      ],
+      "runtime_proof": "/root/C08MineWeaponDrawProof"
+    },
+    "source_mine_weapon_draw_state_input.mount_null": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_mine_weapon_draw_state",
+      "godot_symbol": "source_mine_weapon_draw_state_input.mount_null",
+      "java_source": "core/src/mindustry/type/weapons/MineWeapon.java",
+      "java_method": "MineWeapon.draw(Unit,WeaponMount)",
+      "java_expr": "                weaponRotation  = rotation + (rotate ? mount.rotation : 0),",
+      "rule": "True when mount is null; explodes at rotation when rotate, else at recoil.",
+      "tests": [
+        "test_c08_mine_weapon_draw_registration",
+        "test_all_c08_mine_weapon_draw_input_evidence_is_exact",
+        "test_mine_weapon_draw_state",
+        "test_reference_graph_and_actual_c08_mine_weapon_draw"
+      ],
+      "runtime_proof": "/root/C08MineWeaponDrawProof"
+    },
+    "source_mine_weapon_draw_state_input.mount_rotation": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_mine_weapon_draw_state",
+      "godot_symbol": "source_mine_weapon_draw_state_input.mount_rotation",
+      "java_source": "core/src/mindustry/type/weapons/MineWeapon.java",
+      "java_method": "MineWeapon.draw(Unit,WeaponMount)",
+      "java_expr": "                weaponRotation  = rotation + (rotate ? mount.rotation : 0),",
+      "rule": "Mount rotation added only when rotate.",
+      "tests": [
+        "test_c08_mine_weapon_draw_registration",
+        "test_all_c08_mine_weapon_draw_input_evidence_is_exact",
+        "test_mine_weapon_draw_state",
+        "test_reference_graph_and_actual_c08_mine_weapon_draw"
+      ],
+      "runtime_proof": "/root/C08MineWeaponDrawProof"
+    },
+    "source_mine_weapon_draw_state_input.mount_recoil": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_mine_weapon_draw_state",
+      "godot_symbol": "source_mine_weapon_draw_state_input.mount_recoil",
+      "java_source": "core/src/mindustry/type/weapons/MineWeapon.java",
+      "java_method": "MineWeapon.draw(Unit,WeaponMount)",
+      "java_expr": "                wx = unit.x + Angles.trnsx(rotation, x, y) + Angles.trnsx(weaponRotation, 0, -mount.recoil),",
+      "rule": "Mount recoil subtracted along weaponRotation.",
+      "tests": [
+        "test_c08_mine_weapon_draw_registration",
+        "test_all_c08_mine_weapon_draw_input_evidence_is_exact",
+        "test_mine_weapon_draw_state",
+        "test_reference_graph_and_actual_c08_mine_weapon_draw"
+      ],
+      "runtime_proof": "/root/C08MineWeaponDrawProof"
+    },
+    "source_mine_weapon_draw_state_input.unit_rotation": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_mine_weapon_draw_state",
+      "godot_symbol": "source_mine_weapon_draw_state_input.unit_rotation",
+      "java_source": "core/src/mindustry/type/weapons/MineWeapon.java",
+      "java_method": "MineWeapon.draw(Unit,WeaponMount)",
+      "java_expr": "                rotation = unit.rotation - 90,",
+      "rule": "Unit rotation; rotation = unit.rotation - 90.",
+      "tests": [
+        "test_c08_mine_weapon_draw_registration",
+        "test_all_c08_mine_weapon_draw_input_evidence_is_exact",
+        "test_mine_weapon_draw_state",
+        "test_reference_graph_and_actual_c08_mine_weapon_draw"
+      ],
+      "runtime_proof": "/root/C08MineWeaponDrawProof"
+    },
+    "source_mine_weapon_draw_state_input.unit_x": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_mine_weapon_draw_state",
+      "godot_symbol": "source_mine_weapon_draw_state_input.unit_x",
+      "java_source": "core/src/mindustry/type/weapons/MineWeapon.java",
+      "java_method": "MineWeapon.draw(Unit,WeaponMount)",
+      "java_expr": "                wx = unit.x + Angles.trnsx(rotation, x, y) + Angles.trnsx(weaponRotation, 0, -mount.recoil),",
+      "rule": "Unit x.",
+      "tests": [
+        "test_c08_mine_weapon_draw_registration",
+        "test_all_c08_mine_weapon_draw_input_evidence_is_exact",
+        "test_mine_weapon_draw_state",
+        "test_reference_graph_and_actual_c08_mine_weapon_draw"
+      ],
+      "runtime_proof": "/root/C08MineWeaponDrawProof"
+    },
+    "source_mine_weapon_draw_state_input.unit_y": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_mine_weapon_draw_state",
+      "godot_symbol": "source_mine_weapon_draw_state_input.unit_y",
+      "java_source": "core/src/mindustry/type/weapons/MineWeapon.java",
+      "java_method": "MineWeapon.draw(Unit,WeaponMount)",
+      "java_expr": "                wy = unit.y + Angles.trnsy(rotation, x, y) + Angles.trnsy(weaponRotation, 0, -mount.recoil),",
+      "rule": "Unit y.",
+      "tests": [
+        "test_c08_mine_weapon_draw_registration",
+        "test_all_c08_mine_weapon_draw_input_evidence_is_exact",
+        "test_mine_weapon_draw_state",
+        "test_reference_graph_and_actual_c08_mine_weapon_draw"
+      ],
+      "runtime_proof": "/root/C08MineWeaponDrawProof"
+    },
+    "source_mine_weapon_draw_state_input.weapon_x": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_mine_weapon_draw_state",
+      "godot_symbol": "source_mine_weapon_draw_state_input.weapon_x",
+      "java_source": "core/src/mindustry/type/weapons/MineWeapon.java",
+      "java_method": "MineWeapon.draw(Unit,WeaponMount)",
+      "java_expr": "                wx = unit.x + Angles.trnsx(rotation, x, y) + Angles.trnsx(weaponRotation, 0, -mount.recoil),",
+      "rule": "Weapon x offset.",
+      "tests": [
+        "test_c08_mine_weapon_draw_registration",
+        "test_all_c08_mine_weapon_draw_input_evidence_is_exact",
+        "test_mine_weapon_draw_state",
+        "test_reference_graph_and_actual_c08_mine_weapon_draw"
+      ],
+      "runtime_proof": "/root/C08MineWeaponDrawProof"
+    },
+    "source_mine_weapon_draw_state_input.weapon_y": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_mine_weapon_draw_state",
+      "godot_symbol": "source_mine_weapon_draw_state_input.weapon_y",
+      "java_source": "core/src/mindustry/type/weapons/MineWeapon.java",
+      "java_method": "MineWeapon.draw(Unit,WeaponMount)",
+      "java_expr": "                wy = unit.y + Angles.trnsy(rotation, x, y) + Angles.trnsy(weaponRotation, 0, -mount.recoil),",
+      "rule": "Weapon y offset.",
+      "tests": [
+        "test_c08_mine_weapon_draw_registration",
+        "test_all_c08_mine_weapon_draw_input_evidence_is_exact",
+        "test_mine_weapon_draw_state",
+        "test_reference_graph_and_actual_c08_mine_weapon_draw"
+      ],
+      "runtime_proof": "/root/C08MineWeaponDrawProof"
+    },
+    "source_mine_weapon_draw_state_input.shoot_x": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_mine_weapon_draw_state",
+      "godot_symbol": "source_mine_weapon_draw_state_input.shoot_x",
+      "java_source": "core/src/mindustry/type/weapons/MineWeapon.java",
+      "java_method": "MineWeapon.draw(Unit,WeaponMount)",
+      "java_expr": "                px = wx + Angles.trnsx(weaponRotation, shootX, sY),",
+      "rule": "Shoot x offset for px.",
+      "tests": [
+        "test_c08_mine_weapon_draw_registration",
+        "test_all_c08_mine_weapon_draw_input_evidence_is_exact",
+        "test_mine_weapon_draw_state",
+        "test_reference_graph_and_actual_c08_mine_weapon_draw"
+      ],
+      "runtime_proof": "/root/C08MineWeaponDrawProof"
+    },
+    "source_mine_weapon_draw_state_input.shoot_y": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_mine_weapon_draw_state",
+      "godot_symbol": "source_mine_weapon_draw_state_input.shoot_y",
+      "java_source": "core/src/mindustry/type/weapons/MineWeapon.java",
+      "java_method": "MineWeapon.draw(Unit,WeaponMount)",
+      "java_expr": "                sY = shootY + Mathf.absin(Time.time, 1.1f, 0.5f),",
+      "rule": "Shoot y offset before the absin addition.",
+      "tests": [
+        "test_c08_mine_weapon_draw_registration",
+        "test_all_c08_mine_weapon_draw_input_evidence_is_exact",
+        "test_mine_weapon_draw_state",
+        "test_reference_graph_and_actual_c08_mine_weapon_draw"
+      ],
+      "runtime_proof": "/root/C08MineWeaponDrawProof"
+    },
+    "source_mine_weapon_draw_state_input.time": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_mine_weapon_draw_state",
+      "godot_symbol": "source_mine_weapon_draw_state_input.time",
+      "java_source": "core/src/mindustry/type/weapons/MineWeapon.java",
+      "java_method": "MineWeapon.draw(Unit,WeaponMount)",
+      "java_expr": "                sY = shootY + Mathf.absin(Time.time, 1.1f, 0.5f),",
+      "rule": "Time.time for absin(time, 1.1, 0.5).",
+      "tests": [
+        "test_c08_mine_weapon_draw_registration",
+        "test_all_c08_mine_weapon_draw_input_evidence_is_exact",
+        "test_mine_weapon_draw_state",
+        "test_reference_graph_and_actual_c08_mine_weapon_draw"
+      ],
+      "runtime_proof": "/root/C08MineWeaponDrawProof"
+    },
+    "source_mine_weapon_draw_state_input.unit_type_null": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_mine_weapon_draw_state",
+      "godot_symbol": "source_mine_weapon_draw_state_input.unit_type_null",
+      "java_source": "core/src/mindustry/type/weapons/MineWeapon.java",
+      "java_method": "MineWeapon.draw(Unit,WeaponMount)",
+      "java_expr": "            unit.type.drawMiningBeam(unit, px, py);",
+      "rule": "True when unit.type is null; explodes at the beam call.",
+      "tests": [
+        "test_c08_mine_weapon_draw_registration",
+        "test_all_c08_mine_weapon_draw_input_evidence_is_exact",
+        "test_mine_weapon_draw_state",
+        "test_reference_graph_and_actual_c08_mine_weapon_draw"
+      ],
+      "runtime_proof": "/root/C08MineWeaponDrawProof"
+    },
+    "source_mine_weapon_draw_state_input.prior_z": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_mine_weapon_draw_state",
+      "godot_symbol": "source_mine_weapon_draw_state_input.prior_z",
+      "java_source": "core/src/mindustry/type/weapons/MineWeapon.java",
+      "java_method": "MineWeapon.draw(Unit,WeaponMount)",
+      "java_expr": "                z = Draw.z(),",
+      "rule": "Draw.z() saved inside the gate.",
+      "tests": [
+        "test_c08_mine_weapon_draw_registration",
+        "test_all_c08_mine_weapon_draw_input_evidence_is_exact",
+        "test_mine_weapon_draw_state",
+        "test_reference_graph_and_actual_c08_mine_weapon_draw"
+      ],
+      "runtime_proof": "/root/C08MineWeaponDrawProof"
+    },
+    "source_mine_weapon_draw_state_input.beam_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_mine_weapon_draw_state",
+      "godot_symbol": "source_mine_weapon_draw_state_input.beam_throws",
+      "java_source": "core/src/mindustry/type/weapons/MineWeapon.java",
+      "java_method": "MineWeapon.draw(Unit,WeaponMount)",
+      "java_expr": "            unit.type.drawMiningBeam(unit, px, py);",
+      "rule": "True when drawMiningBeam throws; z restore skipped.",
+      "tests": [
+        "test_c08_mine_weapon_draw_registration",
+        "test_all_c08_mine_weapon_draw_input_evidence_is_exact",
+        "test_mine_weapon_draw_state",
+        "test_reference_graph_and_actual_c08_mine_weapon_draw"
+      ],
+      "runtime_proof": "/root/C08MineWeaponDrawProof"
+    },
+    "source_mine_weapon_draw_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_mine_weapon_draw_state",
+      "godot_symbol": "source_mine_weapon_draw_state_result.ops",
+      "java_source": "core/src/mindustry/type/weapons/MineWeapon.java",
+      "java_method": "MineWeapon.draw(Unit,WeaponMount)",
+      "java_expr": "        super.draw(unit, mount);",
+      "rule": "Super draw op, then beam and z restore ops inside the gate.",
+      "tests": [
+        "test_c08_mine_weapon_draw_registration",
+        "test_all_c08_mine_weapon_draw_input_evidence_is_exact",
+        "test_mine_weapon_draw_state",
+        "test_reference_graph_and_actual_c08_mine_weapon_draw"
+      ],
+      "runtime_proof": "/root/C08MineWeaponDrawProof"
+    },
+    "source_mine_weapon_draw_state_result.gate": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_mine_weapon_draw_state",
+      "godot_symbol": "source_mine_weapon_draw_state_result.gate",
+      "java_source": "core/src/mindustry/type/weapons/MineWeapon.java",
+      "java_method": "MineWeapon.draw(Unit,WeaponMount)",
+      "java_expr": "        if(unit.mining()){",
+      "rule": "mining result; null when super threw or unit null.",
+      "tests": [
+        "test_c08_mine_weapon_draw_registration",
+        "test_all_c08_mine_weapon_draw_input_evidence_is_exact",
+        "test_mine_weapon_draw_state",
+        "test_reference_graph_and_actual_c08_mine_weapon_draw"
+      ],
+      "runtime_proof": "/root/C08MineWeaponDrawProof"
+    },
+    "source_mine_weapon_draw_state_result.z_saved": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_mine_weapon_draw_state",
+      "godot_symbol": "source_mine_weapon_draw_state_result.z_saved",
+      "java_source": "core/src/mindustry/type/weapons/MineWeapon.java",
+      "java_method": "MineWeapon.draw(Unit,WeaponMount)",
+      "java_expr": "                z = Draw.z(),",
+      "rule": "Saved Draw.z(); null outside the gate.",
+      "tests": [
+        "test_c08_mine_weapon_draw_registration",
+        "test_all_c08_mine_weapon_draw_input_evidence_is_exact",
+        "test_mine_weapon_draw_state",
+        "test_reference_graph_and_actual_c08_mine_weapon_draw"
+      ],
+      "runtime_proof": "/root/C08MineWeaponDrawProof"
+    },
+    "source_mine_weapon_draw_state_result.rotation": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_mine_weapon_draw_state",
+      "godot_symbol": "source_mine_weapon_draw_state_result.rotation",
+      "java_source": "core/src/mindustry/type/weapons/MineWeapon.java",
+      "java_method": "MineWeapon.draw(Unit,WeaponMount)",
+      "java_expr": "                rotation = unit.rotation - 90,",
+      "rule": "unit.rotation - 90 float32; null outside the gate.",
+      "tests": [
+        "test_c08_mine_weapon_draw_registration",
+        "test_all_c08_mine_weapon_draw_input_evidence_is_exact",
+        "test_mine_weapon_draw_state",
+        "test_reference_graph_and_actual_c08_mine_weapon_draw"
+      ],
+      "runtime_proof": "/root/C08MineWeaponDrawProof"
+    },
+    "source_mine_weapon_draw_state_result.weapon_rotation": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_mine_weapon_draw_state",
+      "godot_symbol": "source_mine_weapon_draw_state_result.weapon_rotation",
+      "java_source": "core/src/mindustry/type/weapons/MineWeapon.java",
+      "java_method": "MineWeapon.draw(Unit,WeaponMount)",
+      "java_expr": "                weaponRotation  = rotation + (rotate ? mount.rotation : 0),",
+      "rule": "rotation + (rotate ? mount.rotation : 0); null before computed.",
+      "tests": [
+        "test_c08_mine_weapon_draw_registration",
+        "test_all_c08_mine_weapon_draw_input_evidence_is_exact",
+        "test_mine_weapon_draw_state",
+        "test_reference_graph_and_actual_c08_mine_weapon_draw"
+      ],
+      "runtime_proof": "/root/C08MineWeaponDrawProof"
+    },
+    "source_mine_weapon_draw_state_result.wx": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_mine_weapon_draw_state",
+      "godot_symbol": "source_mine_weapon_draw_state_result.wx",
+      "java_source": "core/src/mindustry/type/weapons/MineWeapon.java",
+      "java_method": "MineWeapon.draw(Unit,WeaponMount)",
+      "java_expr": "                wx = unit.x + Angles.trnsx(rotation, x, y) + Angles.trnsx(weaponRotation, 0, -mount.recoil),",
+      "rule": "Beam origin x; null before computed.",
+      "tests": [
+        "test_c08_mine_weapon_draw_registration",
+        "test_all_c08_mine_weapon_draw_input_evidence_is_exact",
+        "test_mine_weapon_draw_state",
+        "test_reference_graph_and_actual_c08_mine_weapon_draw"
+      ],
+      "runtime_proof": "/root/C08MineWeaponDrawProof"
+    },
+    "source_mine_weapon_draw_state_result.wy": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_mine_weapon_draw_state",
+      "godot_symbol": "source_mine_weapon_draw_state_result.wy",
+      "java_source": "core/src/mindustry/type/weapons/MineWeapon.java",
+      "java_method": "MineWeapon.draw(Unit,WeaponMount)",
+      "java_expr": "                wy = unit.y + Angles.trnsy(rotation, x, y) + Angles.trnsy(weaponRotation, 0, -mount.recoil),",
+      "rule": "Beam origin y; null before computed.",
+      "tests": [
+        "test_c08_mine_weapon_draw_registration",
+        "test_all_c08_mine_weapon_draw_input_evidence_is_exact",
+        "test_mine_weapon_draw_state",
+        "test_reference_graph_and_actual_c08_mine_weapon_draw"
+      ],
+      "runtime_proof": "/root/C08MineWeaponDrawProof"
+    },
+    "source_mine_weapon_draw_state_result.s_y": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_mine_weapon_draw_state",
+      "godot_symbol": "source_mine_weapon_draw_state_result.s_y",
+      "java_source": "core/src/mindustry/type/weapons/MineWeapon.java",
+      "java_method": "MineWeapon.draw(Unit,WeaponMount)",
+      "java_expr": "                sY = shootY + Mathf.absin(Time.time, 1.1f, 0.5f),",
+      "rule": "shootY + absin(time,1.1,0.5) float32; null before computed.",
+      "tests": [
+        "test_c08_mine_weapon_draw_registration",
+        "test_all_c08_mine_weapon_draw_input_evidence_is_exact",
+        "test_mine_weapon_draw_state",
+        "test_reference_graph_and_actual_c08_mine_weapon_draw"
+      ],
+      "runtime_proof": "/root/C08MineWeaponDrawProof"
+    },
+    "source_mine_weapon_draw_state_result.px": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_mine_weapon_draw_state",
+      "godot_symbol": "source_mine_weapon_draw_state_result.px",
+      "java_source": "core/src/mindustry/type/weapons/MineWeapon.java",
+      "java_method": "MineWeapon.draw(Unit,WeaponMount)",
+      "java_expr": "                px = wx + Angles.trnsx(weaponRotation, shootX, sY),",
+      "rule": "Beam target x; null before computed.",
+      "tests": [
+        "test_c08_mine_weapon_draw_registration",
+        "test_all_c08_mine_weapon_draw_input_evidence_is_exact",
+        "test_mine_weapon_draw_state",
+        "test_reference_graph_and_actual_c08_mine_weapon_draw"
+      ],
+      "runtime_proof": "/root/C08MineWeaponDrawProof"
+    },
+    "source_mine_weapon_draw_state_result.py": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_mine_weapon_draw_state",
+      "godot_symbol": "source_mine_weapon_draw_state_result.py",
+      "java_source": "core/src/mindustry/type/weapons/MineWeapon.java",
+      "java_method": "MineWeapon.draw(Unit,WeaponMount)",
+      "java_expr": "                py = wy + Angles.trnsy(weaponRotation, shootX, sY);",
+      "rule": "Beam target y; null before computed.",
+      "tests": [
+        "test_c08_mine_weapon_draw_registration",
+        "test_all_c08_mine_weapon_draw_input_evidence_is_exact",
+        "test_mine_weapon_draw_state",
+        "test_reference_graph_and_actual_c08_mine_weapon_draw"
+      ],
+      "runtime_proof": "/root/C08MineWeaponDrawProof"
+    },
+    "source_mine_weapon_draw_state_result.z_restored": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_mine_weapon_draw_state",
+      "godot_symbol": "source_mine_weapon_draw_state_result.z_restored",
+      "java_source": "core/src/mindustry/type/weapons/MineWeapon.java",
+      "java_method": "MineWeapon.draw(Unit,WeaponMount)",
+      "java_expr": "            Draw.z(z);",
+      "rule": "True only when Draw.z(z) ran.",
+      "tests": [
+        "test_c08_mine_weapon_draw_registration",
+        "test_all_c08_mine_weapon_draw_input_evidence_is_exact",
+        "test_mine_weapon_draw_state",
+        "test_reference_graph_and_actual_c08_mine_weapon_draw"
+      ],
+      "runtime_proof": "/root/C08MineWeaponDrawProof"
+    },
+    "source_mine_weapon_draw_state_result.thrown_error": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_mine_weapon_draw_state",
+      "godot_symbol": "source_mine_weapon_draw_state_result.thrown_error",
+      "java_source": "core/src/mindustry/type/weapons/MineWeapon.java",
+      "java_method": "MineWeapon.draw(Unit,WeaponMount)",
+      "java_expr": "    public void draw(Unit unit, WeaponMount mount){",
+      "rule": "SuperThrow/NullPointerException/BeamThrow, else null.",
+      "tests": [
+        "test_c08_mine_weapon_draw_registration",
+        "test_all_c08_mine_weapon_draw_input_evidence_is_exact",
+        "test_mine_weapon_draw_state",
+        "test_reference_graph_and_actual_c08_mine_weapon_draw"
+      ],
+      "runtime_proof": "/root/C08MineWeaponDrawProof"
+    },
+    "source_mine_weapon_draw_state_result.thrown_stage": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_mine_weapon_draw_state",
+      "godot_symbol": "source_mine_weapon_draw_state_result.thrown_stage",
+      "java_source": "core/src/mindustry/type/weapons/MineWeapon.java",
+      "java_method": "MineWeapon.draw(Unit,WeaponMount)",
+      "java_expr": "    public void draw(Unit unit, WeaponMount mount){",
+      "rule": "super_draw/unit_mining/mount_rotation/mount_recoil/unit_type/draw_mining_beam, else null.",
+      "tests": [
+        "test_c08_mine_weapon_draw_registration",
+        "test_all_c08_mine_weapon_draw_input_evidence_is_exact",
+        "test_mine_weapon_draw_state",
+        "test_reference_graph_and_actual_c08_mine_weapon_draw"
+      ],
+      "runtime_proof": "/root/C08MineWeaponDrawProof"
+    },
+    "source_repair_beam_weapon_draw_state_input.super_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_draw_state",
+      "godot_symbol": "source_repair_beam_weapon_draw_state_input.super_throws",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.draw(Unit,WeaponMount)",
+      "java_expr": "        super.draw(unit, mount);",
+      "rule": "True when super.draw throws; cuts the cast.",
+      "tests": [
+        "test_c08_repair_beam_weapon_draw_registration",
+        "test_all_c08_repair_beam_weapon_draw_input_evidence_is_exact",
+        "test_repair_beam_weapon_draw_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_draw"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponDrawProof"
+    },
+    "source_repair_beam_weapon_draw_state_input.unit_null": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_draw_state",
+      "godot_symbol": "source_repair_beam_weapon_draw_state_input.unit_null",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.draw(Unit,WeaponMount)",
+      "java_expr": "        if(unit.canShoot()){",
+      "rule": "True when unit is null; explodes at canShoot after the cast.",
+      "tests": [
+        "test_c08_repair_beam_weapon_draw_registration",
+        "test_all_c08_repair_beam_weapon_draw_input_evidence_is_exact",
+        "test_repair_beam_weapon_draw_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_draw"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponDrawProof"
+    },
+    "source_repair_beam_weapon_draw_state_input.mount_null": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_draw_state",
+      "godot_symbol": "source_repair_beam_weapon_draw_state_input.mount_null",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.draw(Unit,WeaponMount)",
+      "java_expr": "        HealBeamMount heal = (HealBeamMount)mount;",
+      "rule": "True when mount is null; passes the cast, explodes at mount.rotation in the beam args.",
+      "tests": [
+        "test_c08_repair_beam_weapon_draw_registration",
+        "test_all_c08_repair_beam_weapon_draw_input_evidence_is_exact",
+        "test_repair_beam_weapon_draw_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_draw"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponDrawProof"
+    },
+    "source_repair_beam_weapon_draw_state_input.mount_is_heal": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_draw_state",
+      "godot_symbol": "source_repair_beam_weapon_draw_state_input.mount_is_heal",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.draw(Unit,WeaponMount)",
+      "java_expr": "        HealBeamMount heal = (HealBeamMount)mount;",
+      "rule": "False with a non-null mount explodes ClassCastException at the cast.",
+      "tests": [
+        "test_c08_repair_beam_weapon_draw_registration",
+        "test_all_c08_repair_beam_weapon_draw_input_evidence_is_exact",
+        "test_repair_beam_weapon_draw_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_draw"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponDrawProof"
+    },
+    "source_repair_beam_weapon_draw_state_input.can_shoot": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_draw_state",
+      "godot_symbol": "source_repair_beam_weapon_draw_state_input.can_shoot",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.draw(Unit,WeaponMount)",
+      "java_expr": "        if(unit.canShoot()){",
+      "rule": "unit.canShoot() gate; false returns after super and cast.",
+      "tests": [
+        "test_c08_repair_beam_weapon_draw_registration",
+        "test_all_c08_repair_beam_weapon_draw_input_evidence_is_exact",
+        "test_repair_beam_weapon_draw_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_draw"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponDrawProof"
+    },
+    "source_repair_beam_weapon_draw_state_input.unit_rotation": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_draw_state",
+      "godot_symbol": "source_repair_beam_weapon_draw_state_input.unit_rotation",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.draw(Unit,WeaponMount)",
+      "java_expr": "                weaponRotation = unit.rotation - 90,",
+      "rule": "Unit rotation for weaponRotation and beam angle.",
+      "tests": [
+        "test_c08_repair_beam_weapon_draw_registration",
+        "test_all_c08_repair_beam_weapon_draw_input_evidence_is_exact",
+        "test_repair_beam_weapon_draw_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_draw"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponDrawProof"
+    },
+    "source_repair_beam_weapon_draw_state_input.unit_x": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_draw_state",
+      "godot_symbol": "source_repair_beam_weapon_draw_state_input.unit_x",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.draw(Unit,WeaponMount)",
+      "java_expr": "                wx = unit.x + Angles.trnsx(weaponRotation, x, y),",
+      "rule": "Unit x.",
+      "tests": [
+        "test_c08_repair_beam_weapon_draw_registration",
+        "test_all_c08_repair_beam_weapon_draw_input_evidence_is_exact",
+        "test_repair_beam_weapon_draw_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_draw"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponDrawProof"
+    },
+    "source_repair_beam_weapon_draw_state_input.unit_y": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_draw_state",
+      "godot_symbol": "source_repair_beam_weapon_draw_state_input.unit_y",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.draw(Unit,WeaponMount)",
+      "java_expr": "                wy = unit.y + Angles.trnsy(weaponRotation, x, y),",
+      "rule": "Unit y.",
+      "tests": [
+        "test_c08_repair_beam_weapon_draw_registration",
+        "test_all_c08_repair_beam_weapon_draw_input_evidence_is_exact",
+        "test_repair_beam_weapon_draw_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_draw"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponDrawProof"
+    },
+    "source_repair_beam_weapon_draw_state_input.weapon_x": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_draw_state",
+      "godot_symbol": "source_repair_beam_weapon_draw_state_input.weapon_x",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.draw(Unit,WeaponMount)",
+      "java_expr": "                wx = unit.x + Angles.trnsx(weaponRotation, x, y),",
+      "rule": "Weapon x offset.",
+      "tests": [
+        "test_c08_repair_beam_weapon_draw_registration",
+        "test_all_c08_repair_beam_weapon_draw_input_evidence_is_exact",
+        "test_repair_beam_weapon_draw_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_draw"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponDrawProof"
+    },
+    "source_repair_beam_weapon_draw_state_input.weapon_y": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_draw_state",
+      "godot_symbol": "source_repair_beam_weapon_draw_state_input.weapon_y",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.draw(Unit,WeaponMount)",
+      "java_expr": "                wy = unit.y + Angles.trnsy(weaponRotation, x, y),",
+      "rule": "Weapon y offset.",
+      "tests": [
+        "test_c08_repair_beam_weapon_draw_registration",
+        "test_all_c08_repair_beam_weapon_draw_input_evidence_is_exact",
+        "test_repair_beam_weapon_draw_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_draw"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponDrawProof"
+    },
+    "source_repair_beam_weapon_draw_state_input.mount_rotation": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_draw_state",
+      "godot_symbol": "source_repair_beam_weapon_draw_state_input.mount_rotation",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.draw(Unit,WeaponMount)",
+      "java_expr": "            RepairTurret.drawBeam(wx, wy, unit.rotation + mount.rotation, shootY, unit.id, mount.target == null || controllable ? null : (Sized)mount.target, unit.team, heal.strength,",
+      "rule": "Mount rotation added to the beam angle only.",
+      "tests": [
+        "test_c08_repair_beam_weapon_draw_registration",
+        "test_all_c08_repair_beam_weapon_draw_input_evidence_is_exact",
+        "test_repair_beam_weapon_draw_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_draw"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponDrawProof"
+    },
+    "source_repair_beam_weapon_draw_state_input.shoot_y": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_draw_state",
+      "godot_symbol": "source_repair_beam_weapon_draw_state_input.shoot_y",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.draw(Unit,WeaponMount)",
+      "java_expr": "            RepairTurret.drawBeam(wx, wy, unit.rotation + mount.rotation, shootY, unit.id, mount.target == null || controllable ? null : (Sized)mount.target, unit.team, heal.strength,",
+      "rule": "Shoot y passed to drawBeam.",
+      "tests": [
+        "test_c08_repair_beam_weapon_draw_registration",
+        "test_all_c08_repair_beam_weapon_draw_input_evidence_is_exact",
+        "test_repair_beam_weapon_draw_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_draw"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponDrawProof"
+    },
+    "source_repair_beam_weapon_draw_state_input.unit_id": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_draw_state",
+      "godot_symbol": "source_repair_beam_weapon_draw_state_input.unit_id",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.draw(Unit,WeaponMount)",
+      "java_expr": "            RepairTurret.drawBeam(wx, wy, unit.rotation + mount.rotation, shootY, unit.id, mount.target == null || controllable ? null : (Sized)mount.target, unit.team, heal.strength,",
+      "rule": "Unit id passed to drawBeam.",
+      "tests": [
+        "test_c08_repair_beam_weapon_draw_registration",
+        "test_all_c08_repair_beam_weapon_draw_input_evidence_is_exact",
+        "test_repair_beam_weapon_draw_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_draw"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponDrawProof"
+    },
+    "source_repair_beam_weapon_draw_state_input.mount_target": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_draw_state",
+      "godot_symbol": "source_repair_beam_weapon_draw_state_input.mount_target",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.draw(Unit,WeaponMount)",
+      "java_expr": "            RepairTurret.drawBeam(wx, wy, unit.rotation + mount.rotation, shootY, unit.id, mount.target == null || controllable ? null : (Sized)mount.target, unit.team, heal.strength,",
+      "rule": "Mount target; null passes null.",
+      "tests": [
+        "test_c08_repair_beam_weapon_draw_registration",
+        "test_all_c08_repair_beam_weapon_draw_input_evidence_is_exact",
+        "test_repair_beam_weapon_draw_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_draw"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponDrawProof"
+    },
+    "source_repair_beam_weapon_draw_state_input.mount_target_sized": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_draw_state",
+      "godot_symbol": "source_repair_beam_weapon_draw_state_input.mount_target_sized",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.draw(Unit,WeaponMount)",
+      "java_expr": "            RepairTurret.drawBeam(wx, wy, unit.rotation + mount.rotation, shootY, unit.id, mount.target == null || controllable ? null : (Sized)mount.target, unit.team, heal.strength,",
+      "rule": "False with a non-null non-controllable target explodes at the Sized cast.",
+      "tests": [
+        "test_c08_repair_beam_weapon_draw_registration",
+        "test_all_c08_repair_beam_weapon_draw_input_evidence_is_exact",
+        "test_repair_beam_weapon_draw_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_draw"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponDrawProof"
+    },
+    "source_repair_beam_weapon_draw_state_input.controllable": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_draw_state",
+      "godot_symbol": "source_repair_beam_weapon_draw_state_input.controllable",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.draw(Unit,WeaponMount)",
+      "java_expr": "            RepairTurret.drawBeam(wx, wy, unit.rotation + mount.rotation, shootY, unit.id, mount.target == null || controllable ? null : (Sized)mount.target, unit.team, heal.strength,",
+      "rule": "True passes a null target regardless.",
+      "tests": [
+        "test_c08_repair_beam_weapon_draw_registration",
+        "test_all_c08_repair_beam_weapon_draw_input_evidence_is_exact",
+        "test_repair_beam_weapon_draw_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_draw"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponDrawProof"
+    },
+    "source_repair_beam_weapon_draw_state_input.unit_team": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_draw_state",
+      "godot_symbol": "source_repair_beam_weapon_draw_state_input.unit_team",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.draw(Unit,WeaponMount)",
+      "java_expr": "            RepairTurret.drawBeam(wx, wy, unit.rotation + mount.rotation, shootY, unit.id, mount.target == null || controllable ? null : (Sized)mount.target, unit.team, heal.strength,",
+      "rule": "Unit team passed to drawBeam.",
+      "tests": [
+        "test_c08_repair_beam_weapon_draw_registration",
+        "test_all_c08_repair_beam_weapon_draw_input_evidence_is_exact",
+        "test_repair_beam_weapon_draw_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_draw"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponDrawProof"
+    },
+    "source_repair_beam_weapon_draw_state_input.heal_strength": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_draw_state",
+      "godot_symbol": "source_repair_beam_weapon_draw_state_input.heal_strength",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.draw(Unit,WeaponMount)",
+      "java_expr": "            RepairTurret.drawBeam(wx, wy, unit.rotation + mount.rotation, shootY, unit.id, mount.target == null || controllable ? null : (Sized)mount.target, unit.team, heal.strength,",
+      "rule": "Heal strength passed to drawBeam.",
+      "tests": [
+        "test_c08_repair_beam_weapon_draw_registration",
+        "test_all_c08_repair_beam_weapon_draw_input_evidence_is_exact",
+        "test_repair_beam_weapon_draw_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_draw"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponDrawProof"
+    },
+    "source_repair_beam_weapon_draw_state_input.pulse_stroke": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_draw_state",
+      "godot_symbol": "source_repair_beam_weapon_draw_state_input.pulse_stroke",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.draw(Unit,WeaponMount)",
+      "java_expr": "            pulseStroke, pulseRadius, beamWidth + Mathf.absin(widthSinScl, widthSinMag), heal.lastEnd, heal.offset, laserColor, laserTopColor,",
+      "rule": "Pulse stroke passed to drawBeam.",
+      "tests": [
+        "test_c08_repair_beam_weapon_draw_registration",
+        "test_all_c08_repair_beam_weapon_draw_input_evidence_is_exact",
+        "test_repair_beam_weapon_draw_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_draw"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponDrawProof"
+    },
+    "source_repair_beam_weapon_draw_state_input.pulse_radius": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_draw_state",
+      "godot_symbol": "source_repair_beam_weapon_draw_state_input.pulse_radius",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.draw(Unit,WeaponMount)",
+      "java_expr": "            pulseStroke, pulseRadius, beamWidth + Mathf.absin(widthSinScl, widthSinMag), heal.lastEnd, heal.offset, laserColor, laserTopColor,",
+      "rule": "Pulse radius passed to drawBeam.",
+      "tests": [
+        "test_c08_repair_beam_weapon_draw_registration",
+        "test_all_c08_repair_beam_weapon_draw_input_evidence_is_exact",
+        "test_repair_beam_weapon_draw_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_draw"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponDrawProof"
+    },
+    "source_repair_beam_weapon_draw_state_input.beam_width": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_draw_state",
+      "godot_symbol": "source_repair_beam_weapon_draw_state_input.beam_width",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.draw(Unit,WeaponMount)",
+      "java_expr": "            pulseStroke, pulseRadius, beamWidth + Mathf.absin(widthSinScl, widthSinMag), heal.lastEnd, heal.offset, laserColor, laserTopColor,",
+      "rule": "Base beam width before absin.",
+      "tests": [
+        "test_c08_repair_beam_weapon_draw_registration",
+        "test_all_c08_repair_beam_weapon_draw_input_evidence_is_exact",
+        "test_repair_beam_weapon_draw_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_draw"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponDrawProof"
+    },
+    "source_repair_beam_weapon_draw_state_input.width_sin_scl": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_draw_state",
+      "godot_symbol": "source_repair_beam_weapon_draw_state_input.width_sin_scl",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.draw(Unit,WeaponMount)",
+      "java_expr": "            pulseStroke, pulseRadius, beamWidth + Mathf.absin(widthSinScl, widthSinMag), heal.lastEnd, heal.offset, laserColor, laserTopColor,",
+      "rule": "absin scale for the beam width.",
+      "tests": [
+        "test_c08_repair_beam_weapon_draw_registration",
+        "test_all_c08_repair_beam_weapon_draw_input_evidence_is_exact",
+        "test_repair_beam_weapon_draw_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_draw"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponDrawProof"
+    },
+    "source_repair_beam_weapon_draw_state_input.width_sin_mag": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_draw_state",
+      "godot_symbol": "source_repair_beam_weapon_draw_state_input.width_sin_mag",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.draw(Unit,WeaponMount)",
+      "java_expr": "            pulseStroke, pulseRadius, beamWidth + Mathf.absin(widthSinScl, widthSinMag), heal.lastEnd, heal.offset, laserColor, laserTopColor,",
+      "rule": "absin magnitude for the beam width.",
+      "tests": [
+        "test_c08_repair_beam_weapon_draw_registration",
+        "test_all_c08_repair_beam_weapon_draw_input_evidence_is_exact",
+        "test_repair_beam_weapon_draw_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_draw"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponDrawProof"
+    },
+    "source_repair_beam_weapon_draw_state_input.time": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_draw_state",
+      "godot_symbol": "source_repair_beam_weapon_draw_state_input.time",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.draw(Unit,WeaponMount)",
+      "java_expr": "            pulseStroke, pulseRadius, beamWidth + Mathf.absin(widthSinScl, widthSinMag), heal.lastEnd, heal.offset, laserColor, laserTopColor,",
+      "rule": "Time.time for the 2-arg absin.",
+      "tests": [
+        "test_c08_repair_beam_weapon_draw_registration",
+        "test_all_c08_repair_beam_weapon_draw_input_evidence_is_exact",
+        "test_repair_beam_weapon_draw_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_draw"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponDrawProof"
+    },
+    "source_repair_beam_weapon_draw_state_input.heal_last_end": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_draw_state",
+      "godot_symbol": "source_repair_beam_weapon_draw_state_input.heal_last_end",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.draw(Unit,WeaponMount)",
+      "java_expr": "            pulseStroke, pulseRadius, beamWidth + Mathf.absin(widthSinScl, widthSinMag), heal.lastEnd, heal.offset, laserColor, laserTopColor,",
+      "rule": "Heal lastEnd passed to drawBeam.",
+      "tests": [
+        "test_c08_repair_beam_weapon_draw_registration",
+        "test_all_c08_repair_beam_weapon_draw_input_evidence_is_exact",
+        "test_repair_beam_weapon_draw_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_draw"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponDrawProof"
+    },
+    "source_repair_beam_weapon_draw_state_input.heal_offset": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_draw_state",
+      "godot_symbol": "source_repair_beam_weapon_draw_state_input.heal_offset",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.draw(Unit,WeaponMount)",
+      "java_expr": "            pulseStroke, pulseRadius, beamWidth + Mathf.absin(widthSinScl, widthSinMag), heal.lastEnd, heal.offset, laserColor, laserTopColor,",
+      "rule": "Heal offset passed to drawBeam.",
+      "tests": [
+        "test_c08_repair_beam_weapon_draw_registration",
+        "test_all_c08_repair_beam_weapon_draw_input_evidence_is_exact",
+        "test_repair_beam_weapon_draw_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_draw"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponDrawProof"
+    },
+    "source_repair_beam_weapon_draw_state_input.laser_color": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_draw_state",
+      "godot_symbol": "source_repair_beam_weapon_draw_state_input.laser_color",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.draw(Unit,WeaponMount)",
+      "java_expr": "            pulseStroke, pulseRadius, beamWidth + Mathf.absin(widthSinScl, widthSinMag), heal.lastEnd, heal.offset, laserColor, laserTopColor,",
+      "rule": "Laser color passed to drawBeam.",
+      "tests": [
+        "test_c08_repair_beam_weapon_draw_registration",
+        "test_all_c08_repair_beam_weapon_draw_input_evidence_is_exact",
+        "test_repair_beam_weapon_draw_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_draw"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponDrawProof"
+    },
+    "source_repair_beam_weapon_draw_state_input.laser_top_color": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_draw_state",
+      "godot_symbol": "source_repair_beam_weapon_draw_state_input.laser_top_color",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.draw(Unit,WeaponMount)",
+      "java_expr": "            pulseStroke, pulseRadius, beamWidth + Mathf.absin(widthSinScl, widthSinMag), heal.lastEnd, heal.offset, laserColor, laserTopColor,",
+      "rule": "Laser top color passed to drawBeam.",
+      "tests": [
+        "test_c08_repair_beam_weapon_draw_registration",
+        "test_all_c08_repair_beam_weapon_draw_input_evidence_is_exact",
+        "test_repair_beam_weapon_draw_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_draw"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponDrawProof"
+    },
+    "source_repair_beam_weapon_draw_state_input.laser": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_draw_state",
+      "godot_symbol": "source_repair_beam_weapon_draw_state_input.laser",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.draw(Unit,WeaponMount)",
+      "java_expr": "            laser, laserEnd, laserTop, laserTopEnd);",
+      "rule": "Laser region passed to drawBeam.",
+      "tests": [
+        "test_c08_repair_beam_weapon_draw_registration",
+        "test_all_c08_repair_beam_weapon_draw_input_evidence_is_exact",
+        "test_repair_beam_weapon_draw_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_draw"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponDrawProof"
+    },
+    "source_repair_beam_weapon_draw_state_input.laser_end": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_draw_state",
+      "godot_symbol": "source_repair_beam_weapon_draw_state_input.laser_end",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.draw(Unit,WeaponMount)",
+      "java_expr": "            laser, laserEnd, laserTop, laserTopEnd);",
+      "rule": "Laser end region passed to drawBeam.",
+      "tests": [
+        "test_c08_repair_beam_weapon_draw_registration",
+        "test_all_c08_repair_beam_weapon_draw_input_evidence_is_exact",
+        "test_repair_beam_weapon_draw_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_draw"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponDrawProof"
+    },
+    "source_repair_beam_weapon_draw_state_input.laser_top": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_draw_state",
+      "godot_symbol": "source_repair_beam_weapon_draw_state_input.laser_top",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.draw(Unit,WeaponMount)",
+      "java_expr": "            laser, laserEnd, laserTop, laserTopEnd);",
+      "rule": "Laser top region passed to drawBeam.",
+      "tests": [
+        "test_c08_repair_beam_weapon_draw_registration",
+        "test_all_c08_repair_beam_weapon_draw_input_evidence_is_exact",
+        "test_repair_beam_weapon_draw_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_draw"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponDrawProof"
+    },
+    "source_repair_beam_weapon_draw_state_input.laser_top_end": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_draw_state",
+      "godot_symbol": "source_repair_beam_weapon_draw_state_input.laser_top_end",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.draw(Unit,WeaponMount)",
+      "java_expr": "            laser, laserEnd, laserTop, laserTopEnd);",
+      "rule": "Laser top end region passed to drawBeam.",
+      "tests": [
+        "test_c08_repair_beam_weapon_draw_registration",
+        "test_all_c08_repair_beam_weapon_draw_input_evidence_is_exact",
+        "test_repair_beam_weapon_draw_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_draw"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponDrawProof"
+    },
+    "source_repair_beam_weapon_draw_state_input.prior_z": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_draw_state",
+      "godot_symbol": "source_repair_beam_weapon_draw_state_input.prior_z",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.draw(Unit,WeaponMount)",
+      "java_expr": "                z = Draw.z();",
+      "rule": "Draw.z() saved inside the gate.",
+      "tests": [
+        "test_c08_repair_beam_weapon_draw_registration",
+        "test_all_c08_repair_beam_weapon_draw_input_evidence_is_exact",
+        "test_repair_beam_weapon_draw_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_draw"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponDrawProof"
+    },
+    "source_repair_beam_weapon_draw_state_input.beam_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_draw_state",
+      "godot_symbol": "source_repair_beam_weapon_draw_state_input.beam_throws",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.draw(Unit,WeaponMount)",
+      "java_expr": "            RepairTurret.drawBeam(wx, wy, unit.rotation + mount.rotation, shootY, unit.id, mount.target == null || controllable ? null : (Sized)mount.target, unit.team, heal.strength,",
+      "rule": "True when drawBeam throws; z restore skipped.",
+      "tests": [
+        "test_c08_repair_beam_weapon_draw_registration",
+        "test_all_c08_repair_beam_weapon_draw_input_evidence_is_exact",
+        "test_repair_beam_weapon_draw_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_draw"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponDrawProof"
+    },
+    "source_repair_beam_weapon_draw_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_draw_state",
+      "godot_symbol": "source_repair_beam_weapon_draw_state_result.ops",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.draw(Unit,WeaponMount)",
+      "java_expr": "            RepairTurret.drawBeam(wx, wy, unit.rotation + mount.rotation, shootY, unit.id, mount.target == null || controllable ? null : (Sized)mount.target, unit.team, heal.strength,",
+      "rule": "Super draw op, then drawBeam and z restore ops inside the gate.",
+      "tests": [
+        "test_c08_repair_beam_weapon_draw_registration",
+        "test_all_c08_repair_beam_weapon_draw_input_evidence_is_exact",
+        "test_repair_beam_weapon_draw_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_draw"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponDrawProof"
+    },
+    "source_repair_beam_weapon_draw_state_result.can_shoot": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_draw_state",
+      "godot_symbol": "source_repair_beam_weapon_draw_state_result.can_shoot",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.draw(Unit,WeaponMount)",
+      "java_expr": "        if(unit.canShoot()){",
+      "rule": "Gate result; null when super/cast/unit exploded first.",
+      "tests": [
+        "test_c08_repair_beam_weapon_draw_registration",
+        "test_all_c08_repair_beam_weapon_draw_input_evidence_is_exact",
+        "test_repair_beam_weapon_draw_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_draw"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponDrawProof"
+    },
+    "source_repair_beam_weapon_draw_state_result.weapon_rotation": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_draw_state",
+      "godot_symbol": "source_repair_beam_weapon_draw_state_result.weapon_rotation",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.draw(Unit,WeaponMount)",
+      "java_expr": "                weaponRotation = unit.rotation - 90,",
+      "rule": "unit.rotation - 90 float32; null outside the gate.",
+      "tests": [
+        "test_c08_repair_beam_weapon_draw_registration",
+        "test_all_c08_repair_beam_weapon_draw_input_evidence_is_exact",
+        "test_repair_beam_weapon_draw_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_draw"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponDrawProof"
+    },
+    "source_repair_beam_weapon_draw_state_result.wx": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_draw_state",
+      "godot_symbol": "source_repair_beam_weapon_draw_state_result.wx",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.draw(Unit,WeaponMount)",
+      "java_expr": "                wx = unit.x + Angles.trnsx(weaponRotation, x, y),",
+      "rule": "Beam origin x; null before computed.",
+      "tests": [
+        "test_c08_repair_beam_weapon_draw_registration",
+        "test_all_c08_repair_beam_weapon_draw_input_evidence_is_exact",
+        "test_repair_beam_weapon_draw_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_draw"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponDrawProof"
+    },
+    "source_repair_beam_weapon_draw_state_result.wy": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_draw_state",
+      "godot_symbol": "source_repair_beam_weapon_draw_state_result.wy",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.draw(Unit,WeaponMount)",
+      "java_expr": "                wy = unit.y + Angles.trnsy(weaponRotation, x, y),",
+      "rule": "Beam origin y; null before computed.",
+      "tests": [
+        "test_c08_repair_beam_weapon_draw_registration",
+        "test_all_c08_repair_beam_weapon_draw_input_evidence_is_exact",
+        "test_repair_beam_weapon_draw_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_draw"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponDrawProof"
+    },
+    "source_repair_beam_weapon_draw_state_result.z_saved": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_draw_state",
+      "godot_symbol": "source_repair_beam_weapon_draw_state_result.z_saved",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.draw(Unit,WeaponMount)",
+      "java_expr": "                z = Draw.z();",
+      "rule": "Saved Draw.z(); null outside the gate.",
+      "tests": [
+        "test_c08_repair_beam_weapon_draw_registration",
+        "test_all_c08_repair_beam_weapon_draw_input_evidence_is_exact",
+        "test_repair_beam_weapon_draw_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_draw"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponDrawProof"
+    },
+    "source_repair_beam_weapon_draw_state_result.beam_angle": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_draw_state",
+      "godot_symbol": "source_repair_beam_weapon_draw_state_result.beam_angle",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.draw(Unit,WeaponMount)",
+      "java_expr": "            RepairTurret.drawBeam(wx, wy, unit.rotation + mount.rotation, shootY, unit.id, mount.target == null || controllable ? null : (Sized)mount.target, unit.team, heal.strength,",
+      "rule": "unit.rotation + mount.rotation; null before computed.",
+      "tests": [
+        "test_c08_repair_beam_weapon_draw_registration",
+        "test_all_c08_repair_beam_weapon_draw_input_evidence_is_exact",
+        "test_repair_beam_weapon_draw_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_draw"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponDrawProof"
+    },
+    "source_repair_beam_weapon_draw_state_result.beam_target": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_draw_state",
+      "godot_symbol": "source_repair_beam_weapon_draw_state_result.beam_target",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.draw(Unit,WeaponMount)",
+      "java_expr": "            RepairTurret.drawBeam(wx, wy, unit.rotation + mount.rotation, shootY, unit.id, mount.target == null || controllable ? null : (Sized)mount.target, unit.team, heal.strength,",
+      "rule": "Target passed to drawBeam, null when absent or controllable.",
+      "tests": [
+        "test_c08_repair_beam_weapon_draw_registration",
+        "test_all_c08_repair_beam_weapon_draw_input_evidence_is_exact",
+        "test_repair_beam_weapon_draw_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_draw"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponDrawProof"
+    },
+    "source_repair_beam_weapon_draw_state_result.beam_width_value": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_draw_state",
+      "godot_symbol": "source_repair_beam_weapon_draw_state_result.beam_width_value",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.draw(Unit,WeaponMount)",
+      "java_expr": "            pulseStroke, pulseRadius, beamWidth + Mathf.absin(widthSinScl, widthSinMag), heal.lastEnd, heal.offset, laserColor, laserTopColor,",
+      "rule": "beamWidth + absin(widthSinScl,widthSinMag) float32; null before computed.",
+      "tests": [
+        "test_c08_repair_beam_weapon_draw_registration",
+        "test_all_c08_repair_beam_weapon_draw_input_evidence_is_exact",
+        "test_repair_beam_weapon_draw_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_draw"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponDrawProof"
+    },
+    "source_repair_beam_weapon_draw_state_result.z_restored": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_draw_state",
+      "godot_symbol": "source_repair_beam_weapon_draw_state_result.z_restored",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.draw(Unit,WeaponMount)",
+      "java_expr": "            Draw.z(z);",
+      "rule": "True only when Draw.z(z) ran.",
+      "tests": [
+        "test_c08_repair_beam_weapon_draw_registration",
+        "test_all_c08_repair_beam_weapon_draw_input_evidence_is_exact",
+        "test_repair_beam_weapon_draw_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_draw"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponDrawProof"
+    },
+    "source_repair_beam_weapon_draw_state_result.thrown_error": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_draw_state",
+      "godot_symbol": "source_repair_beam_weapon_draw_state_result.thrown_error",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.draw(Unit,WeaponMount)",
+      "java_expr": "    public void draw(Unit unit, WeaponMount mount){",
+      "rule": "SuperThrow/ClassCastException/NullPointerException/BeamThrow, else null.",
+      "tests": [
+        "test_c08_repair_beam_weapon_draw_registration",
+        "test_all_c08_repair_beam_weapon_draw_input_evidence_is_exact",
+        "test_repair_beam_weapon_draw_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_draw"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponDrawProof"
+    },
+    "source_repair_beam_weapon_draw_state_result.thrown_stage": {
+      "status": "source-backed",
+      "godot_owner": "SourceWeaponsCoreState.source_repair_beam_weapon_draw_state",
+      "godot_symbol": "source_repair_beam_weapon_draw_state_result.thrown_stage",
+      "java_source": "core/src/mindustry/type/weapons/RepairBeamWeapon.java",
+      "java_method": "RepairBeamWeapon.draw(Unit,WeaponMount)",
+      "java_expr": "    public void draw(Unit unit, WeaponMount mount){",
+      "rule": "super_draw/mount_cast/unit_can_shoot/mount_rotation/target_cast/draw_beam, else null.",
+      "tests": [
+        "test_c08_repair_beam_weapon_draw_registration",
+        "test_all_c08_repair_beam_weapon_draw_input_evidence_is_exact",
+        "test_repair_beam_weapon_draw_state",
+        "test_reference_graph_and_actual_c08_repair_beam_weapon_draw"
+      ],
+      "runtime_proof": "/root/C08RepairBeamWeaponDrawProof"
     }
   },
   "version": 1
