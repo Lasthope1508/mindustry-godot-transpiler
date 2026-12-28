@@ -397145,6 +397145,438 @@
         "test_reference_graph_and_actual_c08_ui_show_info_text"
       ],
       "runtime_proof": "/root/C08UIShowInfoTextProof"
+    },
+    "source_ui_show_small_state_input.title_text": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_small_state",
+      "godot_symbol": "source_ui_show_small_state_input.title_text",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showSmall(String, String)",
+      "java_expr": "    public void showSmall(String titleText, String text){",
+      "rule": "Title String or null; null throws IllegalArgumentException in the Dialog constructor before any op, a leading at-sign or dollar resolves through the bundle with raw fallback.",
+      "tests": [
+        "test_c08_ui_show_small_registration",
+        "test_all_c08_ui_show_small_input_evidence_is_exact",
+        "test_ui_show_small_state",
+        "test_reference_graph_and_actual_c08_ui_show_small"
+      ],
+      "runtime_proof": "/root/C08UIShowSmallProof"
+    },
+    "source_ui_show_small_state_input.text": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_small_state",
+      "godot_symbol": "source_ui_show_small_state_input.text",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showSmall(String, String)",
+      "java_expr": "            cont.margin(10).add(text);",
+      "rule": "Text String or null; null shows an empty label without throwing, a leading at-sign or dollar resolves through the bundle with raw fallback.",
+      "tests": [
+        "test_c08_ui_show_small_registration",
+        "test_all_c08_ui_show_small_input_evidence_is_exact",
+        "test_ui_show_small_state",
+        "test_reference_graph_and_actual_c08_ui_show_small"
+      ],
+      "runtime_proof": "/root/C08UIShowSmallProof"
+    },
+    "source_ui_show_small_state_input.bundle_texts": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_small_state",
+      "godot_symbol": "source_ui_show_small_state_input.bundle_texts",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showSmall(String, String)",
+      "java_expr": "            cont.margin(10).add(text);",
+      "rule": "Bundle texts by key for the title, text and ok button labels; missing keys fall back to the raw text.",
+      "tests": [
+        "test_c08_ui_show_small_registration",
+        "test_all_c08_ui_show_small_input_evidence_is_exact",
+        "test_ui_show_small_state",
+        "test_reference_graph_and_actual_c08_ui_show_small"
+      ],
+      "runtime_proof": "/root/C08UIShowSmallProof"
+    },
+    "source_ui_show_small_state_input.event": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_small_state",
+      "godot_symbol": "source_ui_show_small_state_input.event",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showSmall(String, String)",
+      "java_expr": "    public void showSmall(String titleText, String text){",
+      "rule": "Descriptor event after show: none, ok hides synchronously, back posts the hide before the empty callback, enter does nothing.",
+      "tests": [
+        "test_c08_ui_show_small_registration",
+        "test_all_c08_ui_show_small_input_evidence_is_exact",
+        "test_ui_show_small_state",
+        "test_reference_graph_and_actual_c08_ui_show_small"
+      ],
+      "runtime_proof": "/root/C08UIShowSmallProof"
+    },
+    "source_ui_show_small_state_input.show_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_small_state",
+      "godot_symbol": "source_ui_show_small_state_input.show_throws",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showSmall(String, String)",
+      "java_expr": "    public void showSmall(String titleText, String text){",
+      "rule": "Whether the final show callee throws after the whole initializer ran; the dialog stays unshown.",
+      "tests": [
+        "test_c08_ui_show_small_registration",
+        "test_all_c08_ui_show_small_input_evidence_is_exact",
+        "test_ui_show_small_state",
+        "test_reference_graph_and_actual_c08_ui_show_small"
+      ],
+      "runtime_proof": "/root/C08UIShowSmallProof"
+    },
+    "source_ui_show_small_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_small_state",
+      "godot_symbol": "source_ui_show_small_state_result.ops",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showSmall(String, String)",
+      "java_expr": "    public void showSmall(String titleText, String text){",
+      "rule": "Ordered descriptor ops: dialog create, margin 10 add text, title table row, title table accent image, ok button, closeOnBack, show, then the event leg; empty when the title is null.",
+      "tests": [
+        "test_c08_ui_show_small_registration",
+        "test_all_c08_ui_show_small_input_evidence_is_exact",
+        "test_ui_show_small_state",
+        "test_reference_graph_and_actual_c08_ui_show_small"
+      ],
+      "runtime_proof": "/root/C08UIShowSmallProof"
+    },
+    "source_ui_show_small_state_result.dialog": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_small_state",
+      "godot_symbol": "source_ui_show_small_state_result.dialog",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showSmall(String, String)",
+      "java_expr": "    public void showSmall(String titleText, String text){",
+      "rule": "Dialog descriptor with the given title, margin 10 natural-size label, accent title image height 3 growX pad 2, ok button 110 by 50 pad 4, no fill-parent.",
+      "tests": [
+        "test_c08_ui_show_small_registration",
+        "test_all_c08_ui_show_small_input_evidence_is_exact",
+        "test_ui_show_small_state",
+        "test_reference_graph_and_actual_c08_ui_show_small"
+      ],
+      "runtime_proof": "/root/C08UIShowSmallProof"
+    },
+    "source_ui_show_small_state_result.title": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_small_state",
+      "godot_symbol": "source_ui_show_small_state_result.title",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showSmall(String, String)",
+      "java_expr": "    public void showSmall(String titleText, String text){",
+      "rule": "Dialog title as given, null included.",
+      "tests": [
+        "test_c08_ui_show_small_registration",
+        "test_all_c08_ui_show_small_input_evidence_is_exact",
+        "test_ui_show_small_state",
+        "test_reference_graph_and_actual_c08_ui_show_small"
+      ],
+      "runtime_proof": "/root/C08UIShowSmallProof"
+    },
+    "source_ui_show_small_state_result.title_display": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_small_state",
+      "godot_symbol": "source_ui_show_small_state_result.title_display",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showSmall(String, String)",
+      "java_expr": "    public void showSmall(String titleText, String text){",
+      "rule": "Resolved title display: at-sign or dollar bundle resolved with raw fallback, otherwise verbatim; empty when the title is null.",
+      "tests": [
+        "test_c08_ui_show_small_registration",
+        "test_all_c08_ui_show_small_input_evidence_is_exact",
+        "test_ui_show_small_state",
+        "test_reference_graph_and_actual_c08_ui_show_small"
+      ],
+      "runtime_proof": "/root/C08UIShowSmallProof"
+    },
+    "source_ui_show_small_state_result.text_display": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_small_state",
+      "godot_symbol": "source_ui_show_small_state_result.text_display",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showSmall(String, String)",
+      "java_expr": "            cont.margin(10).add(text);",
+      "rule": "Text label display: null empty, at-sign or dollar bundle resolved with raw fallback, otherwise verbatim.",
+      "tests": [
+        "test_c08_ui_show_small_registration",
+        "test_all_c08_ui_show_small_input_evidence_is_exact",
+        "test_ui_show_small_state",
+        "test_reference_graph_and_actual_c08_ui_show_small"
+      ],
+      "runtime_proof": "/root/C08UIShowSmallProof"
+    },
+    "source_ui_show_small_state_result.ok_display": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_small_state",
+      "godot_symbol": "source_ui_show_small_state_result.ok_display",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showSmall(String, String)",
+      "java_expr": "    public void showSmall(String titleText, String text){",
+      "rule": "Ok button label display resolved from the bundle with raw fallback; empty when the title is null.",
+      "tests": [
+        "test_c08_ui_show_small_registration",
+        "test_all_c08_ui_show_small_input_evidence_is_exact",
+        "test_ui_show_small_state",
+        "test_reference_graph_and_actual_c08_ui_show_small"
+      ],
+      "runtime_proof": "/root/C08UIShowSmallProof"
+    },
+    "source_ui_show_small_state_result.cont_margin": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_small_state",
+      "godot_symbol": "source_ui_show_small_state_result.cont_margin",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showSmall(String, String)",
+      "java_expr": "            cont.margin(10).add(text);",
+      "rule": "Content margin, 10.",
+      "tests": [
+        "test_c08_ui_show_small_registration",
+        "test_all_c08_ui_show_small_input_evidence_is_exact",
+        "test_ui_show_small_state",
+        "test_reference_graph_and_actual_c08_ui_show_small"
+      ],
+      "runtime_proof": "/root/C08UIShowSmallProof"
+    },
+    "source_ui_show_small_state_result.title_image_color": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_small_state",
+      "godot_symbol": "source_ui_show_small_state_result.title_image_color",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showSmall(String, String)",
+      "java_expr": "            titleTable.image().color(Pal.accent).height(3f).growX().pad(2f);",
+      "rule": "Title table image color, Pal.accent ffd37f.",
+      "tests": [
+        "test_c08_ui_show_small_registration",
+        "test_all_c08_ui_show_small_input_evidence_is_exact",
+        "test_ui_show_small_state",
+        "test_reference_graph_and_actual_c08_ui_show_small"
+      ],
+      "runtime_proof": "/root/C08UIShowSmallProof"
+    },
+    "source_ui_show_small_state_result.title_image_height": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_small_state",
+      "godot_symbol": "source_ui_show_small_state_result.title_image_height",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showSmall(String, String)",
+      "java_expr": "            titleTable.image().color(Pal.accent).height(3f).growX().pad(2f);",
+      "rule": "Title table image height, 3.",
+      "tests": [
+        "test_c08_ui_show_small_registration",
+        "test_all_c08_ui_show_small_input_evidence_is_exact",
+        "test_ui_show_small_state",
+        "test_reference_graph_and_actual_c08_ui_show_small"
+      ],
+      "runtime_proof": "/root/C08UIShowSmallProof"
+    },
+    "source_ui_show_small_state_result.title_image_grow_x": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_small_state",
+      "godot_symbol": "source_ui_show_small_state_result.title_image_grow_x",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showSmall(String, String)",
+      "java_expr": "            titleTable.image().color(Pal.accent).height(3f).growX().pad(2f);",
+      "rule": "Title table image grows in x, true.",
+      "tests": [
+        "test_c08_ui_show_small_registration",
+        "test_all_c08_ui_show_small_input_evidence_is_exact",
+        "test_ui_show_small_state",
+        "test_reference_graph_and_actual_c08_ui_show_small"
+      ],
+      "runtime_proof": "/root/C08UIShowSmallProof"
+    },
+    "source_ui_show_small_state_result.title_image_pad": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_small_state",
+      "godot_symbol": "source_ui_show_small_state_result.title_image_pad",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showSmall(String, String)",
+      "java_expr": "            titleTable.image().color(Pal.accent).height(3f).growX().pad(2f);",
+      "rule": "Title table image pad, 2.",
+      "tests": [
+        "test_c08_ui_show_small_registration",
+        "test_all_c08_ui_show_small_input_evidence_is_exact",
+        "test_ui_show_small_state",
+        "test_reference_graph_and_actual_c08_ui_show_small"
+      ],
+      "runtime_proof": "/root/C08UIShowSmallProof"
+    },
+    "source_ui_show_small_state_result.ok_size": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_small_state",
+      "godot_symbol": "source_ui_show_small_state_result.ok_size",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showSmall(String, String)",
+      "java_expr": "    public void showSmall(String titleText, String text){",
+      "rule": "Ok button size, 110 by 50.",
+      "tests": [
+        "test_c08_ui_show_small_registration",
+        "test_all_c08_ui_show_small_input_evidence_is_exact",
+        "test_ui_show_small_state",
+        "test_reference_graph_and_actual_c08_ui_show_small"
+      ],
+      "runtime_proof": "/root/C08UIShowSmallProof"
+    },
+    "source_ui_show_small_state_result.ok_pad": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_small_state",
+      "godot_symbol": "source_ui_show_small_state_result.ok_pad",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showSmall(String, String)",
+      "java_expr": "    public void showSmall(String titleText, String text){",
+      "rule": "Ok button pad, 4.",
+      "tests": [
+        "test_c08_ui_show_small_registration",
+        "test_all_c08_ui_show_small_input_evidence_is_exact",
+        "test_ui_show_small_state",
+        "test_reference_graph_and_actual_c08_ui_show_small"
+      ],
+      "runtime_proof": "/root/C08UIShowSmallProof"
+    },
+    "source_ui_show_small_state_result.shown": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_small_state",
+      "godot_symbol": "source_ui_show_small_state_result.shown",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showSmall(String, String)",
+      "java_expr": "    public void showSmall(String titleText, String text){",
+      "rule": "True once show completes; false when the title is null or show throws.",
+      "tests": [
+        "test_c08_ui_show_small_registration",
+        "test_all_c08_ui_show_small_input_evidence_is_exact",
+        "test_ui_show_small_state",
+        "test_reference_graph_and_actual_c08_ui_show_small"
+      ],
+      "runtime_proof": "/root/C08UIShowSmallProof"
+    },
+    "source_ui_show_small_state_result.hidden": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_small_state",
+      "godot_symbol": "source_ui_show_small_state_result.hidden",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showSmall(String, String)",
+      "java_expr": "    public void showSmall(String titleText, String text){",
+      "rule": "True only when the ok event hides synchronously.",
+      "tests": [
+        "test_c08_ui_show_small_registration",
+        "test_all_c08_ui_show_small_input_evidence_is_exact",
+        "test_ui_show_small_state",
+        "test_reference_graph_and_actual_c08_ui_show_small"
+      ],
+      "runtime_proof": "/root/C08UIShowSmallProof"
+    },
+    "source_ui_show_small_state_result.hide_posted": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_small_state",
+      "godot_symbol": "source_ui_show_small_state_result.hide_posted",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showSmall(String, String)",
+      "java_expr": "    public void showSmall(String titleText, String text){",
+      "rule": "True only when the back event posts the hide before the empty callback.",
+      "tests": [
+        "test_c08_ui_show_small_registration",
+        "test_all_c08_ui_show_small_input_evidence_is_exact",
+        "test_ui_show_small_state",
+        "test_reference_graph_and_actual_c08_ui_show_small"
+      ],
+      "runtime_proof": "/root/C08UIShowSmallProof"
+    },
+    "source_ui_show_small_state_result.enter_closes": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_small_state",
+      "godot_symbol": "source_ui_show_small_state_result.enter_closes",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showSmall(String, String)",
+      "java_expr": "    public void showSmall(String titleText, String text){",
+      "rule": "Always false: this body registers no enter key handler.",
+      "tests": [
+        "test_c08_ui_show_small_registration",
+        "test_all_c08_ui_show_small_input_evidence_is_exact",
+        "test_ui_show_small_state",
+        "test_reference_graph_and_actual_c08_ui_show_small"
+      ],
+      "runtime_proof": "/root/C08UIShowSmallProof"
+    },
+    "source_ui_show_small_state_result.hidden_listener_registered": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_small_state",
+      "godot_symbol": "source_ui_show_small_state_result.hidden_listener_registered",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showSmall(String, String)",
+      "java_expr": "    public void showSmall(String titleText, String text){",
+      "rule": "Always false: this body registers no hidden listener.",
+      "tests": [
+        "test_c08_ui_show_small_registration",
+        "test_all_c08_ui_show_small_input_evidence_is_exact",
+        "test_ui_show_small_state",
+        "test_reference_graph_and_actual_c08_ui_show_small"
+      ],
+      "runtime_proof": "/root/C08UIShowSmallProof"
+    },
+    "source_ui_show_small_state_result.fill_parent": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_small_state",
+      "godot_symbol": "source_ui_show_small_state_result.fill_parent",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showSmall(String, String)",
+      "java_expr": "    public void showSmall(String titleText, String text){",
+      "rule": "Always false: this body never sets fill-parent.",
+      "tests": [
+        "test_c08_ui_show_small_registration",
+        "test_all_c08_ui_show_small_input_evidence_is_exact",
+        "test_ui_show_small_state",
+        "test_reference_graph_and_actual_c08_ui_show_small"
+      ],
+      "runtime_proof": "/root/C08UIShowSmallProof"
+    },
+    "source_ui_show_small_state_result.bundle_lookups": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_small_state",
+      "godot_symbol": "source_ui_show_small_state_result.bundle_lookups",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showSmall(String, String)",
+      "java_expr": "            cont.margin(10).add(text);",
+      "rule": "Bundle keys looked up in order: the title key when prefixed, the text key when prefixed, then ok; empty when the title is null.",
+      "tests": [
+        "test_c08_ui_show_small_registration",
+        "test_all_c08_ui_show_small_input_evidence_is_exact",
+        "test_ui_show_small_state",
+        "test_reference_graph_and_actual_c08_ui_show_small"
+      ],
+      "runtime_proof": "/root/C08UIShowSmallProof"
+    },
+    "source_ui_show_small_state_result.thrown_error": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_small_state",
+      "godot_symbol": "source_ui_show_small_state_result.thrown_error",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showSmall(String, String)",
+      "java_expr": "    public void showSmall(String titleText, String text){",
+      "rule": "illegal_argument for a null title, callee_throw when show throws, else null.",
+      "tests": [
+        "test_c08_ui_show_small_registration",
+        "test_all_c08_ui_show_small_input_evidence_is_exact",
+        "test_ui_show_small_state",
+        "test_reference_graph_and_actual_c08_ui_show_small"
+      ],
+      "runtime_proof": "/root/C08UIShowSmallProof"
+    },
+    "source_ui_show_small_state_result.thrown_stage": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_small_state",
+      "godot_symbol": "source_ui_show_small_state_result.thrown_stage",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showSmall(String, String)",
+      "java_expr": "    public void showSmall(String titleText, String text){",
+      "rule": "dialog_create for a null title, show for the throwing show, else null.",
+      "tests": [
+        "test_c08_ui_show_small_registration",
+        "test_all_c08_ui_show_small_input_evidence_is_exact",
+        "test_ui_show_small_state",
+        "test_reference_graph_and_actual_c08_ui_show_small"
+      ],
+      "runtime_proof": "/root/C08UIShowSmallProof"
     }
   },
   "version": 1

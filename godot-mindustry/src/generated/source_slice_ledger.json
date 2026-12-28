@@ -170878,6 +170878,61 @@
         "Arc callee facts pinned: the Dialog constructor throws IllegalArgumentException for a null title before the initializer runs; Label.setText resolves a leading at-sign or dollar through bundle.get(key, raw) with the raw text as fallback and treats null as empty, for the title label, the text label and the ok button label alike; Cell.left() sets the cell alignment to Align.left (1 << 3 = 8), distinct from the label setAlignment(Align.left, Align.left) on both axes; Dialog.closeOnBack() delegates to closeOnBack with an empty callback, posting hide on escape or back before the callback runs, asymmetric with the synchronous ok hide. There is no row, no accent image, no fill-parent, no enter keyDown and no hidden listener in this body.",
         "FREE-check at HEAD 716d25c8: java_method exact/prefix/bare 0-hit, declaration and two characteristic body literals 0-hit in exact_exprs, shared dialog lines deferred to N2930 and N2824 without re-claim, registry stem and GD symbol 0-hit, planned files absent, N2933 free in ledger/GOAL/registry/git log, ledger 2396 / registry 25253 before slice. Canonical-only (core/ source, no /type/), mirror contracts untouched at 135."
       ]
+    },
+    "N2934": {
+      "status": "done",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_class": "mindustry.core.UI",
+      "java_method": "UI.showSmall(String, String)",
+      "godot_owner": "SourceUIState.source_ui_show_small_state",
+      "exact_exprs": [
+        "    public void showSmall(String titleText, String text){",
+        "            cont.margin(10).add(text);",
+        "            titleTable.row();",
+        "            titleTable.image().color(Pal.accent).height(3f).growX().pad(2f);"
+      ],
+      "source_symbols": [
+        "source_ui_show_small_state_input.title_text",
+        "source_ui_show_small_state_input.text",
+        "source_ui_show_small_state_input.bundle_texts",
+        "source_ui_show_small_state_input.event",
+        "source_ui_show_small_state_input.show_throws",
+        "source_ui_show_small_state_result.ops",
+        "source_ui_show_small_state_result.dialog",
+        "source_ui_show_small_state_result.title",
+        "source_ui_show_small_state_result.title_display",
+        "source_ui_show_small_state_result.text_display",
+        "source_ui_show_small_state_result.ok_display",
+        "source_ui_show_small_state_result.cont_margin",
+        "source_ui_show_small_state_result.title_image_color",
+        "source_ui_show_small_state_result.title_image_height",
+        "source_ui_show_small_state_result.title_image_grow_x",
+        "source_ui_show_small_state_result.title_image_pad",
+        "source_ui_show_small_state_result.ok_size",
+        "source_ui_show_small_state_result.ok_pad",
+        "source_ui_show_small_state_result.shown",
+        "source_ui_show_small_state_result.hidden",
+        "source_ui_show_small_state_result.hide_posted",
+        "source_ui_show_small_state_result.enter_closes",
+        "source_ui_show_small_state_result.hidden_listener_registered",
+        "source_ui_show_small_state_result.fill_parent",
+        "source_ui_show_small_state_result.bundle_lookups",
+        "source_ui_show_small_state_result.thrown_error",
+        "source_ui_show_small_state_result.thrown_stage"
+      ],
+      "tests": [
+        "test_c08_ui_show_small_registration",
+        "test_all_c08_ui_show_small_input_evidence_is_exact",
+        "test_ui_show_small_state",
+        "test_reference_graph_and_actual_c08_ui_show_small"
+      ],
+      "runtime_proof": "/root/C08UIShowSmallProof",
+      "deferred_exprs": [
+        "UI.showSmall(String, String) Windows Godot proof -- debt in GOAL.md section 5: the N2934 proof runs headless on Linux here and waits for a Windows Godot run.",
+        "Presentation-descriptor frame (main-thread confirmed precedent): the Dialog initializer is an ordered ops descriptor and label bundle resolution is a callee result. The eight-space Dialog title open line is owned by N2933, the ok buttons line by N2930 and the closeOnBack and show lines by N2824, all deferred without re-claim; this slice claims the declaration, the margin 10 natural-size text line and the two title table lines. The function sits between show_info_text (546) and has_announcement (616) by Java order, leaving the parked showConfirm delegate gap at 564 and 568.",
+        "Arc callee facts pinned: the Dialog constructor throws IllegalArgumentException for a null title before the initializer runs and builds titleTable holding the title label, so titleTable.row() then the accent image land under the title; Pal.accent is ffd37f; Label.setText resolves a leading at-sign or dollar through bundle.get(key, raw) with the raw text as fallback and treats null as empty, for the title label, the text label and the ok button label alike; Dialog.closeOnBack() delegates to closeOnBack with an empty callback, posting hide on escape or back before the callback runs, asymmetric with the synchronous ok hide. There is no width, wrap, alignment, enter keyDown, hidden listener or setFillParent in this body.",
+        "FREE-check at HEAD a6af2316: java_method exact/prefix/bare 0-hit, declaration and three characteristic body literals 0-hit in exact_exprs, shared dialog lines deferred to N2933, N2930 and N2824 without re-claim, registry stem and GD symbol 0-hit, planned files absent, N2934 free in ledger/GOAL/registry/git log, ledger 2397 / registry 25281 before slice. Canonical-only (core/ source, no /type/), mirror contracts untouched at 135."
+      ]
     }
   },
   "version": 1

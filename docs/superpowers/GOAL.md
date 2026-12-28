@@ -1157,6 +1157,7 @@ nhãn slot — số thật cấp lúc spawn từ allocations.json.
 - [ ] N2931 `C08UIShowExceptionTextProof` — Linux GREEN 2026-12-28 (8 key). First commit: cdaef995.
 - [ ] N2932 `C08UIShowTextAlignProof` — Linux GREEN 2026-12-28 (8 key). First commit: 15e5cc78.
 - [ ] N2933 `C08UIShowInfoTextProof` — Linux GREEN 2026-12-28 (8 key). First commit: 1ebbd102.
+- [ ] N2934 `C08UIShowSmallProof` — Linux GREEN 2026-12-28 (8 key). First commit: 784a012b.
 - [ ] N2898 `C08NetHandleClientReceivedProof` + `C08NetHandleServerReceivedProof` — Linux GREEN 2026-12-23 (8 key each). First commit: fa72769e.
 - [ ] N2897 `C08NetConnectProof` + `C08NetCloseServerProof` + `C08NetDisconnectProof` + `C08NetSendProof` + `C08NetSendExceptProof` — Linux GREEN 2026-12-23 (8 key each). First commit: abc5df94.
 - [ ] N2886 `C08BlocksLoadProof` — Linux GREEN 2026-12-22 (8 key). First commit: c382eaad.

@@ -172204,6 +172204,72 @@
       ],
       "runtime_proof": "/root/C08UIShowInfoTextProof",
       "rule": "Source-backed UI.showInfoText(String, String) state."
+    },
+    "SourceUIState.source_ui_show_small_state": {
+      "status": "active",
+      "source_slice": "N2934",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "source_method": "UI.showSmall(String, String)",
+      "params": [
+        {
+          "name": "title_text",
+          "type": "Variant",
+          "schema": "source_ui_show_small_state_input.title_text"
+        },
+        {
+          "name": "text",
+          "type": "Variant",
+          "schema": "source_ui_show_small_state_input.text"
+        },
+        {
+          "name": "bundle_texts",
+          "type": "Dictionary",
+          "schema": "source_ui_show_small_state_input.bundle_texts"
+        },
+        {
+          "name": "event",
+          "type": "String",
+          "schema": "source_ui_show_small_state_input.event"
+        },
+        {
+          "name": "show_throws",
+          "type": "bool",
+          "schema": "source_ui_show_small_state_input.show_throws"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "dialog",
+        "title",
+        "title_display",
+        "text_display",
+        "ok_display",
+        "cont_margin",
+        "title_image_color",
+        "title_image_height",
+        "title_image_grow_x",
+        "title_image_pad",
+        "ok_size",
+        "ok_pad",
+        "shown",
+        "hidden",
+        "hide_posted",
+        "enter_closes",
+        "hidden_listener_registered",
+        "fill_parent",
+        "bundle_lookups",
+        "thrown_error",
+        "thrown_stage"
+      ],
+      "tests": [
+        "test_c08_ui_show_small_registration",
+        "test_all_c08_ui_show_small_input_evidence_is_exact",
+        "test_ui_show_small_state",
+        "test_reference_graph_and_actual_c08_ui_show_small"
+      ],
+      "runtime_proof": "/root/C08UIShowSmallProof",
+      "rule": "Source-backed UI.showSmall(String, String) state."
     }
   },
   "policy": {
