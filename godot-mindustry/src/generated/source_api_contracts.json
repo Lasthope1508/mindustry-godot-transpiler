@@ -172837,6 +172837,106 @@
       ],
       "runtime_proof": "/root/C08UIShowFollowUpMenuProof",
       "rule": "Source-backed UI.showFollowUpMenu(int, String, String, String[][], Intc) state."
+    },
+    "SourceUIState.source_ui_resize_state": {
+      "status": "active",
+      "source_slice": "N2941",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "source_method": "UI.resize(int, int)",
+      "params": [
+        {
+          "name": "scene_present",
+          "type": "bool",
+          "schema": "source_ui_resize_state_input.scene_present"
+        },
+        {
+          "name": "width",
+          "type": "int",
+          "schema": "source_ui_resize_state_input.width"
+        },
+        {
+          "name": "height",
+          "type": "int",
+          "schema": "source_ui_resize_state_input.height"
+        },
+        {
+          "name": "insets",
+          "type": "Variant",
+          "schema": "source_ui_resize_state_input.insets"
+        },
+        {
+          "name": "insets_throws",
+          "type": "bool",
+          "schema": "source_ui_resize_state_input.insets_throws"
+        },
+        {
+          "name": "edge_padding",
+          "type": "int",
+          "schema": "source_ui_resize_state_input.edge_padding"
+        },
+        {
+          "name": "scl_factor",
+          "type": "float",
+          "schema": "source_ui_resize_state_input.scl_factor"
+        },
+        {
+          "name": "settings_throws",
+          "type": "bool",
+          "schema": "source_ui_resize_state_input.settings_throws"
+        },
+        {
+          "name": "graphics_width",
+          "type": "int",
+          "schema": "source_ui_resize_state_input.graphics_width"
+        },
+        {
+          "name": "graphics_height",
+          "type": "int",
+          "schema": "source_ui_resize_state_input.graphics_height"
+        },
+        {
+          "name": "margins",
+          "type": "Dictionary",
+          "schema": "source_ui_resize_state_input.margins"
+        },
+        {
+          "name": "scene_resize_throws",
+          "type": "bool",
+          "schema": "source_ui_resize_state_input.scene_resize_throws"
+        },
+        {
+          "name": "event_listener_throws",
+          "type": "bool",
+          "schema": "source_ui_resize_state_input.event_listener_throws"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "scene_present",
+        "width",
+        "height",
+        "returned_early",
+        "update_margins_called",
+        "margins",
+        "custom_padding",
+        "portrait",
+        "scene_resize_called",
+        "resize_width",
+        "resize_height",
+        "event_fired",
+        "event_type",
+        "thrown_error",
+        "thrown_stage"
+      ],
+      "tests": [
+        "test_c08_ui_resize_registration",
+        "test_all_c08_ui_resize_input_evidence_is_exact",
+        "test_ui_resize_state",
+        "test_reference_graph_and_actual_c08_ui_resize"
+      ],
+      "runtime_proof": "/root/C08UIResizeProof",
+      "rule": "Source-backed UI.resize(int, int) state."
     }
   },
   "policy": {

@@ -400985,6 +400985,470 @@
         "test_reference_graph_and_actual_c08_ui_show_follow_up_menu"
       ],
       "runtime_proof": "/root/C08UIShowFollowUpMenuProof"
+    },
+    "source_ui_resize_state_input.scene_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_resize_state",
+      "godot_symbol": "source_ui_resize_state_input.scene_present",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.resize(int, int)",
+      "java_expr": "        if(Core.scene == null) return;",
+      "rule": "Whether Core.scene is non-null; false returns at once with no callee, resize or event.",
+      "tests": [
+        "test_c08_ui_resize_registration",
+        "test_all_c08_ui_resize_input_evidence_is_exact",
+        "test_ui_resize_state",
+        "test_reference_graph_and_actual_c08_ui_resize"
+      ],
+      "runtime_proof": "/root/C08UIResizeProof"
+    },
+    "source_ui_resize_state_input.width": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_resize_state",
+      "godot_symbol": "source_ui_resize_state_input.width",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.resize(int, int)",
+      "java_expr": "    public void resize(int width, int height){",
+      "rule": "Resize width forwarded verbatim to the scene, negative, zero and extremes included.",
+      "tests": [
+        "test_c08_ui_resize_registration",
+        "test_all_c08_ui_resize_input_evidence_is_exact",
+        "test_ui_resize_state",
+        "test_reference_graph_and_actual_c08_ui_resize"
+      ],
+      "runtime_proof": "/root/C08UIResizeProof"
+    },
+    "source_ui_resize_state_input.height": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_resize_state",
+      "godot_symbol": "source_ui_resize_state_input.height",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.resize(int, int)",
+      "java_expr": "    public void resize(int width, int height){",
+      "rule": "Resize height forwarded verbatim to the scene, negative, zero and extremes included.",
+      "tests": [
+        "test_c08_ui_resize_registration",
+        "test_all_c08_ui_resize_input_evidence_is_exact",
+        "test_ui_resize_state",
+        "test_reference_graph_and_actual_c08_ui_resize"
+      ],
+      "runtime_proof": "/root/C08UIResizeProof"
+    },
+    "source_ui_resize_state_input.insets": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_resize_state",
+      "godot_symbol": "source_ui_resize_state_input.insets",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.resize(int, int)",
+      "java_expr": "        int[] insets = Core.graphics.getSafeInsets();",
+      "rule": "Safe insets array for the updateMargins callee, or null; null and short arrays throw inside the callee.",
+      "tests": [
+        "test_c08_ui_resize_registration",
+        "test_all_c08_ui_resize_input_evidence_is_exact",
+        "test_ui_resize_state",
+        "test_reference_graph_and_actual_c08_ui_resize"
+      ],
+      "runtime_proof": "/root/C08UIResizeProof"
+    },
+    "source_ui_resize_state_input.insets_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_resize_state",
+      "godot_symbol": "source_ui_resize_state_input.insets_throws",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.resize(int, int)",
+      "java_expr": "        int[] insets = Core.graphics.getSafeInsets();",
+      "rule": "Whether getSafeInsets throws inside the callee.",
+      "tests": [
+        "test_c08_ui_resize_registration",
+        "test_all_c08_ui_resize_input_evidence_is_exact",
+        "test_ui_resize_state",
+        "test_reference_graph_and_actual_c08_ui_resize"
+      ],
+      "runtime_proof": "/root/C08UIResizeProof"
+    },
+    "source_ui_resize_state_input.edge_padding": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_resize_state",
+      "godot_symbol": "source_ui_resize_state_input.edge_padding",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.resize(int, int)",
+      "java_expr": "        int customPadding = (int)Scl.scl(Core.settings.getInt(\"uiEdgePadding\", 0));",
+      "rule": "uiEdgePadding setting value read inside the callee.",
+      "tests": [
+        "test_c08_ui_resize_registration",
+        "test_all_c08_ui_resize_input_evidence_is_exact",
+        "test_ui_resize_state",
+        "test_reference_graph_and_actual_c08_ui_resize"
+      ],
+      "runtime_proof": "/root/C08UIResizeProof"
+    },
+    "source_ui_resize_state_input.scl_factor": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_resize_state",
+      "godot_symbol": "source_ui_resize_state_input.scl_factor",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.resize(int, int)",
+      "java_expr": "        int customPadding = (int)Scl.scl(Core.settings.getInt(\"uiEdgePadding\", 0));",
+      "rule": "Scl factor applied to the edge padding inside the callee.",
+      "tests": [
+        "test_c08_ui_resize_registration",
+        "test_all_c08_ui_resize_input_evidence_is_exact",
+        "test_ui_resize_state",
+        "test_reference_graph_and_actual_c08_ui_resize"
+      ],
+      "runtime_proof": "/root/C08UIResizeProof"
+    },
+    "source_ui_resize_state_input.settings_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_resize_state",
+      "godot_symbol": "source_ui_resize_state_input.settings_throws",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.resize(int, int)",
+      "java_expr": "        int customPadding = (int)Scl.scl(Core.settings.getInt(\"uiEdgePadding\", 0));",
+      "rule": "Whether the settings read throws inside the callee.",
+      "tests": [
+        "test_c08_ui_resize_registration",
+        "test_all_c08_ui_resize_input_evidence_is_exact",
+        "test_ui_resize_state",
+        "test_reference_graph_and_actual_c08_ui_resize"
+      ],
+      "runtime_proof": "/root/C08UIResizeProof"
+    },
+    "source_ui_resize_state_input.graphics_width": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_resize_state",
+      "godot_symbol": "source_ui_resize_state_input.graphics_width",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.resize(int, int)",
+      "java_expr": "        if(Core.graphics.getHeight() > Core.graphics.getWidth()){",
+      "rule": "Graphics width the callee compares for portrait; distinct from the resize width.",
+      "tests": [
+        "test_c08_ui_resize_registration",
+        "test_all_c08_ui_resize_input_evidence_is_exact",
+        "test_ui_resize_state",
+        "test_reference_graph_and_actual_c08_ui_resize"
+      ],
+      "runtime_proof": "/root/C08UIResizeProof"
+    },
+    "source_ui_resize_state_input.graphics_height": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_resize_state",
+      "godot_symbol": "source_ui_resize_state_input.graphics_height",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.resize(int, int)",
+      "java_expr": "        if(Core.graphics.getHeight() > Core.graphics.getWidth()){",
+      "rule": "Graphics height the callee compares for portrait; distinct from the resize height.",
+      "tests": [
+        "test_c08_ui_resize_registration",
+        "test_all_c08_ui_resize_input_evidence_is_exact",
+        "test_ui_resize_state",
+        "test_reference_graph_and_actual_c08_ui_resize"
+      ],
+      "runtime_proof": "/root/C08UIResizeProof"
+    },
+    "source_ui_resize_state_input.margins": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_resize_state",
+      "godot_symbol": "source_ui_resize_state_input.margins",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.resize(int, int)",
+      "java_expr": "        Core.scene.marginLeft = insets[0];",
+      "rule": "Scene margins before the callee overwrites them; returned untouched on the null-scene leg, input not mutated.",
+      "tests": [
+        "test_c08_ui_resize_registration",
+        "test_all_c08_ui_resize_input_evidence_is_exact",
+        "test_ui_resize_state",
+        "test_reference_graph_and_actual_c08_ui_resize"
+      ],
+      "runtime_proof": "/root/C08UIResizeProof"
+    },
+    "source_ui_resize_state_input.scene_resize_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_resize_state",
+      "godot_symbol": "source_ui_resize_state_input.scene_resize_throws",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.resize(int, int)",
+      "java_expr": "        Core.scene.resize(width, height);",
+      "rule": "Whether Core.scene.resize throws, skipping the event.",
+      "tests": [
+        "test_c08_ui_resize_registration",
+        "test_all_c08_ui_resize_input_evidence_is_exact",
+        "test_ui_resize_state",
+        "test_reference_graph_and_actual_c08_ui_resize"
+      ],
+      "runtime_proof": "/root/C08UIResizeProof"
+    },
+    "source_ui_resize_state_input.event_listener_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_resize_state",
+      "godot_symbol": "source_ui_resize_state_input.event_listener_throws",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.resize(int, int)",
+      "java_expr": "        Events.fire(new ResizeEvent());",
+      "rule": "Whether a ResizeEvent listener throws during the fire, after the fire started.",
+      "tests": [
+        "test_c08_ui_resize_registration",
+        "test_all_c08_ui_resize_input_evidence_is_exact",
+        "test_ui_resize_state",
+        "test_reference_graph_and_actual_c08_ui_resize"
+      ],
+      "runtime_proof": "/root/C08UIResizeProof"
+    },
+    "source_ui_resize_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_resize_state",
+      "godot_symbol": "source_ui_resize_state_result.ops",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.resize(int, int)",
+      "java_expr": "    public void resize(int width, int height){",
+      "rule": "Ordered descriptor ops: scene_null_check, then the callee ops, then scene_resize, then events_fire.",
+      "tests": [
+        "test_c08_ui_resize_registration",
+        "test_all_c08_ui_resize_input_evidence_is_exact",
+        "test_ui_resize_state",
+        "test_reference_graph_and_actual_c08_ui_resize"
+      ],
+      "runtime_proof": "/root/C08UIResizeProof"
+    },
+    "source_ui_resize_state_result.scene_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_resize_state",
+      "godot_symbol": "source_ui_resize_state_result.scene_present",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.resize(int, int)",
+      "java_expr": "        if(Core.scene == null) return;",
+      "rule": "Scene presence as given.",
+      "tests": [
+        "test_c08_ui_resize_registration",
+        "test_all_c08_ui_resize_input_evidence_is_exact",
+        "test_ui_resize_state",
+        "test_reference_graph_and_actual_c08_ui_resize"
+      ],
+      "runtime_proof": "/root/C08UIResizeProof"
+    },
+    "source_ui_resize_state_result.width": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_resize_state",
+      "godot_symbol": "source_ui_resize_state_result.width",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.resize(int, int)",
+      "java_expr": "    public void resize(int width, int height){",
+      "rule": "Resize width as given.",
+      "tests": [
+        "test_c08_ui_resize_registration",
+        "test_all_c08_ui_resize_input_evidence_is_exact",
+        "test_ui_resize_state",
+        "test_reference_graph_and_actual_c08_ui_resize"
+      ],
+      "runtime_proof": "/root/C08UIResizeProof"
+    },
+    "source_ui_resize_state_result.height": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_resize_state",
+      "godot_symbol": "source_ui_resize_state_result.height",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.resize(int, int)",
+      "java_expr": "    public void resize(int width, int height){",
+      "rule": "Resize height as given.",
+      "tests": [
+        "test_c08_ui_resize_registration",
+        "test_all_c08_ui_resize_input_evidence_is_exact",
+        "test_ui_resize_state",
+        "test_reference_graph_and_actual_c08_ui_resize"
+      ],
+      "runtime_proof": "/root/C08UIResizeProof"
+    },
+    "source_ui_resize_state_result.returned_early": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_resize_state",
+      "godot_symbol": "source_ui_resize_state_result.returned_early",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.resize(int, int)",
+      "java_expr": "        if(Core.scene == null) return;",
+      "rule": "True only on the null-scene early return.",
+      "tests": [
+        "test_c08_ui_resize_registration",
+        "test_all_c08_ui_resize_input_evidence_is_exact",
+        "test_ui_resize_state",
+        "test_reference_graph_and_actual_c08_ui_resize"
+      ],
+      "runtime_proof": "/root/C08UIResizeProof"
+    },
+    "source_ui_resize_state_result.update_margins_called": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_resize_state",
+      "godot_symbol": "source_ui_resize_state_result.update_margins_called",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.resize(int, int)",
+      "java_expr": "        updateMargins();",
+      "rule": "True once updateMargins is entered; false on the null-scene leg.",
+      "tests": [
+        "test_c08_ui_resize_registration",
+        "test_all_c08_ui_resize_input_evidence_is_exact",
+        "test_ui_resize_state",
+        "test_reference_graph_and_actual_c08_ui_resize"
+      ],
+      "runtime_proof": "/root/C08UIResizeProof"
+    },
+    "source_ui_resize_state_result.margins": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_resize_state",
+      "godot_symbol": "source_ui_resize_state_result.margins",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.resize(int, int)",
+      "java_expr": "        Core.scene.marginLeft = insets[0];",
+      "rule": "Resulting margins: callee result, partial on callee throw, input copy on the null-scene leg.",
+      "tests": [
+        "test_c08_ui_resize_registration",
+        "test_all_c08_ui_resize_input_evidence_is_exact",
+        "test_ui_resize_state",
+        "test_reference_graph_and_actual_c08_ui_resize"
+      ],
+      "runtime_proof": "/root/C08UIResizeProof"
+    },
+    "source_ui_resize_state_result.custom_padding": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_resize_state",
+      "godot_symbol": "source_ui_resize_state_result.custom_padding",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.resize(int, int)",
+      "java_expr": "        int customPadding = (int)Scl.scl(Core.settings.getInt(\"uiEdgePadding\", 0));",
+      "rule": "Callee custom padding, or null when the callee never computed it.",
+      "tests": [
+        "test_c08_ui_resize_registration",
+        "test_all_c08_ui_resize_input_evidence_is_exact",
+        "test_ui_resize_state",
+        "test_reference_graph_and_actual_c08_ui_resize"
+      ],
+      "runtime_proof": "/root/C08UIResizeProof"
+    },
+    "source_ui_resize_state_result.portrait": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_resize_state",
+      "godot_symbol": "source_ui_resize_state_result.portrait",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.resize(int, int)",
+      "java_expr": "        if(Core.graphics.getHeight() > Core.graphics.getWidth()){",
+      "rule": "Callee portrait flag, or null when the callee threw before comparing.",
+      "tests": [
+        "test_c08_ui_resize_registration",
+        "test_all_c08_ui_resize_input_evidence_is_exact",
+        "test_ui_resize_state",
+        "test_reference_graph_and_actual_c08_ui_resize"
+      ],
+      "runtime_proof": "/root/C08UIResizeProof"
+    },
+    "source_ui_resize_state_result.scene_resize_called": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_resize_state",
+      "godot_symbol": "source_ui_resize_state_result.scene_resize_called",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.resize(int, int)",
+      "java_expr": "        Core.scene.resize(width, height);",
+      "rule": "True once Core.scene.resize is entered, throwing leg included.",
+      "tests": [
+        "test_c08_ui_resize_registration",
+        "test_all_c08_ui_resize_input_evidence_is_exact",
+        "test_ui_resize_state",
+        "test_reference_graph_and_actual_c08_ui_resize"
+      ],
+      "runtime_proof": "/root/C08UIResizeProof"
+    },
+    "source_ui_resize_state_result.resize_width": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_resize_state",
+      "godot_symbol": "source_ui_resize_state_result.resize_width",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.resize(int, int)",
+      "java_expr": "        Core.scene.resize(width, height);",
+      "rule": "Width passed to the scene resize, or null when it never ran.",
+      "tests": [
+        "test_c08_ui_resize_registration",
+        "test_all_c08_ui_resize_input_evidence_is_exact",
+        "test_ui_resize_state",
+        "test_reference_graph_and_actual_c08_ui_resize"
+      ],
+      "runtime_proof": "/root/C08UIResizeProof"
+    },
+    "source_ui_resize_state_result.resize_height": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_resize_state",
+      "godot_symbol": "source_ui_resize_state_result.resize_height",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.resize(int, int)",
+      "java_expr": "        Core.scene.resize(width, height);",
+      "rule": "Height passed to the scene resize, or null when it never ran.",
+      "tests": [
+        "test_c08_ui_resize_registration",
+        "test_all_c08_ui_resize_input_evidence_is_exact",
+        "test_ui_resize_state",
+        "test_reference_graph_and_actual_c08_ui_resize"
+      ],
+      "runtime_proof": "/root/C08UIResizeProof"
+    },
+    "source_ui_resize_state_result.event_fired": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_resize_state",
+      "godot_symbol": "source_ui_resize_state_result.event_fired",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.resize(int, int)",
+      "java_expr": "        Events.fire(new ResizeEvent());",
+      "rule": "True once Events.fire is entered, throwing listener included; false when skipped.",
+      "tests": [
+        "test_c08_ui_resize_registration",
+        "test_all_c08_ui_resize_input_evidence_is_exact",
+        "test_ui_resize_state",
+        "test_reference_graph_and_actual_c08_ui_resize"
+      ],
+      "runtime_proof": "/root/C08UIResizeProof"
+    },
+    "source_ui_resize_state_result.event_type": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_resize_state",
+      "godot_symbol": "source_ui_resize_state_result.event_type",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.resize(int, int)",
+      "java_expr": "        Events.fire(new ResizeEvent());",
+      "rule": "ResizeEvent once fired, else null.",
+      "tests": [
+        "test_c08_ui_resize_registration",
+        "test_all_c08_ui_resize_input_evidence_is_exact",
+        "test_ui_resize_state",
+        "test_reference_graph_and_actual_c08_ui_resize"
+      ],
+      "runtime_proof": "/root/C08UIResizeProof"
+    },
+    "source_ui_resize_state_result.thrown_error": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_resize_state",
+      "godot_symbol": "source_ui_resize_state_result.thrown_error",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.resize(int, int)",
+      "java_expr": "    public void resize(int width, int height){",
+      "rule": "Callee throw kinds from updateMargins, callee_throw for a throwing scene resize or listener, else null.",
+      "tests": [
+        "test_c08_ui_resize_registration",
+        "test_all_c08_ui_resize_input_evidence_is_exact",
+        "test_ui_resize_state",
+        "test_reference_graph_and_actual_c08_ui_resize"
+      ],
+      "runtime_proof": "/root/C08UIResizeProof"
+    },
+    "source_ui_resize_state_result.thrown_stage": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_resize_state",
+      "godot_symbol": "source_ui_resize_state_result.thrown_stage",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.resize(int, int)",
+      "java_expr": "    public void resize(int width, int height){",
+      "rule": "get_safe_insets, settings_get_int or insets_index from the callee, scene_resize, events_fire, else null.",
+      "tests": [
+        "test_c08_ui_resize_registration",
+        "test_all_c08_ui_resize_input_evidence_is_exact",
+        "test_ui_resize_state",
+        "test_reference_graph_and_actual_c08_ui_resize"
+      ],
+      "runtime_proof": "/root/C08UIResizeProof"
     }
   },
   "version": 1

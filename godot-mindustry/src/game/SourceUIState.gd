@@ -97,6 +97,51 @@ static func source_ui_update_margins_state(insets: Variant, insets_throws: bool,
 		ops.append(["margin_add", key, custom_padding])
 	return result
 
+# UI.resize(int, int) (N2941, UI.java:268-276):
+# descriptor over scene and event ops. A null
+# scene returns at once: the margins callee,
+# the scene resize and the event never run,
+# whatever the other inputs say. Otherwise
+# the margins callee runs first and its throw
+# stops the rest with partial margins kept,
+# then the scene resize takes width and
+# height verbatim, then a fresh resize event
+# fires; a throwing resize skips the event,
+# a throwing listener still counts as fired.
+# Between updateMargins (250) and getIcon
+# (278) in Java order.
+static func source_ui_resize_state(scene_present: bool, width: int, height: int, insets: Variant, insets_throws: bool, edge_padding: int, scl_factor: float, settings_throws: bool, graphics_width: int, graphics_height: int, margins: Dictionary, scene_resize_throws: bool, event_listener_throws: bool) -> Dictionary:
+	var ops: Array = [["scene_null_check"]]
+	var result := {"ops": ops, "scene_present": scene_present, "width": width, "height": height, "returned_early": false, "update_margins_called": false, "margins": margins.duplicate(), "custom_padding": null, "portrait": null, "scene_resize_called": false, "resize_width": null, "resize_height": null, "event_fired": false, "event_type": null, "thrown_error": null, "thrown_stage": null}
+	if not scene_present:
+		result["returned_early"] = true
+		return result
+	result["update_margins_called"] = true
+	var callee := source_ui_update_margins_state(insets, insets_throws, edge_padding, scl_factor, settings_throws, graphics_width, graphics_height, margins)
+	ops.append_array(callee["ops"])
+	result["margins"] = callee["margins"]
+	result["custom_padding"] = callee["custom_padding"]
+	result["portrait"] = callee["portrait"]
+	if callee["thrown_error"] != null:
+		result["thrown_error"] = callee["thrown_error"]
+		result["thrown_stage"] = callee["thrown_stage"]
+		return result
+	ops.append(["scene_resize", width, height])
+	result["scene_resize_called"] = true
+	result["resize_width"] = width
+	result["resize_height"] = height
+	if scene_resize_throws:
+		result["thrown_error"] = "callee_throw"
+		result["thrown_stage"] = "scene_resize"
+		return result
+	ops.append(["events_fire", "ResizeEvent"])
+	result["event_fired"] = true
+	result["event_type"] = "ResizeEvent"
+	if event_listener_throws:
+		result["thrown_error"] = "callee_throw"
+		result["thrown_stage"] = "events_fire"
+	return result
+
 # UI.getIcon(String) (N2613, UI.java:278-279):
 #     public TextureRegionDrawable getIcon(String name){
 #         if(Icon.icons.containsKey(name)) return Icon.icons.get(name);

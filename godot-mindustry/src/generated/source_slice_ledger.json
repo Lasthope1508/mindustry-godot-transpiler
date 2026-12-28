@@ -171354,6 +171354,64 @@
         "Arc callee facts pinned: Dialog.closeOnBack(Runnable) registers a keyDown listener that on escape or back posts this::hide to Core.app before running the callback synchronously; here that callback removes menuId from followUpMenus before callback.get(-1), so the entry is gone even when the callback is null or throws. Dialog.show(Scene, Action) with a null action adds no show action and does not center, unlike show() which delegates with the default show action and centers; Dialog.hide(Action) with a null action removes immediately instead of sequencing a hide action. Construction is entirely the N2938 callee and runs before closeOnBack registration and before followUpMenus.remove(menuId), so construction throws leave the map untouched. The button listener runs callback.get(option) before reading state.isGame(), hiding only when not in game.",
         "FREE-check at HEAD 4b685ff9: java_method exact, prefix and bare 0-hit, declaration and 11 characteristic body literals 0-hit in exact_exprs, shared lines deferred to N2939 and earlier slices without re-claim, registry stem and GD symbol 0-hit, planned files absent, N2940 free in ledger/GOAL/registry/git log, ledger 2403 / registry 25485 before slice. Canonical-only (core/ source, no /type/), mirror contracts untouched at 135."
       ]
+    },
+    "N2941": {
+      "status": "done",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_class": "mindustry.core.UI",
+      "java_method": "UI.resize(int, int)",
+      "godot_owner": "SourceUIState.source_ui_resize_state",
+      "exact_exprs": [
+        "    public void resize(int width, int height){",
+        "        if(Core.scene == null) return;",
+        "        updateMargins();",
+        "        Core.scene.resize(width, height);",
+        "        Events.fire(new ResizeEvent());"
+      ],
+      "source_symbols": [
+        "source_ui_resize_state_input.scene_present",
+        "source_ui_resize_state_input.width",
+        "source_ui_resize_state_input.height",
+        "source_ui_resize_state_input.insets",
+        "source_ui_resize_state_input.insets_throws",
+        "source_ui_resize_state_input.edge_padding",
+        "source_ui_resize_state_input.scl_factor",
+        "source_ui_resize_state_input.settings_throws",
+        "source_ui_resize_state_input.graphics_width",
+        "source_ui_resize_state_input.graphics_height",
+        "source_ui_resize_state_input.margins",
+        "source_ui_resize_state_input.scene_resize_throws",
+        "source_ui_resize_state_input.event_listener_throws",
+        "source_ui_resize_state_result.ops",
+        "source_ui_resize_state_result.scene_present",
+        "source_ui_resize_state_result.width",
+        "source_ui_resize_state_result.height",
+        "source_ui_resize_state_result.returned_early",
+        "source_ui_resize_state_result.update_margins_called",
+        "source_ui_resize_state_result.margins",
+        "source_ui_resize_state_result.custom_padding",
+        "source_ui_resize_state_result.portrait",
+        "source_ui_resize_state_result.scene_resize_called",
+        "source_ui_resize_state_result.resize_width",
+        "source_ui_resize_state_result.resize_height",
+        "source_ui_resize_state_result.event_fired",
+        "source_ui_resize_state_result.event_type",
+        "source_ui_resize_state_result.thrown_error",
+        "source_ui_resize_state_result.thrown_stage"
+      ],
+      "tests": [
+        "test_c08_ui_resize_registration",
+        "test_all_c08_ui_resize_input_evidence_is_exact",
+        "test_ui_resize_state",
+        "test_reference_graph_and_actual_c08_ui_resize"
+      ],
+      "runtime_proof": "/root/C08UIResizeProof",
+      "deferred_exprs": [
+        "UI.resize(int, int) Windows Godot proof -- debt in GOAL.md section 5: the N2941 proof runs headless on Linux here and waits for a Windows Godot run.",
+        "Descriptor scene/event frame (main-thread confirmed precedent): scene presence, the scene resize and the ResizeEvent fire are descriptor ops; updateMargins is the real GD callee owned by N2913 called directly, so margins, custom padding, portrait and callee throws are callee results. This slice claims the declaration at this four-space site and the four characteristic body literals; the eight-space declaration literal owned by N2737 (World.Context.resize) is a different site, the Override line is owned by N2723 and the generic closing brace by earlier slices, all deferred without re-claim. The function sits between update_margins (250) and get_icon (278) by Java order. Draft deviation: the draft expected the declaration deferred to N2737, but that owner holds the eight-space literal, so the four-space declaration here was 0-hit and is claimed exact.",
+        "Arc callee facts pinned: Scene.resize(int, int) delegates to viewport.update(width, height, true) with both ints verbatim and no clamping, so negative, zero and extreme sizes pass through. Events.fire(T) fires by the event class and runs listeners in registration order with no catch, so a throwing listener propagates and cuts later listeners; the event here is a fresh ResizeEvent, an empty EventType class with no fields. The null-scene guard runs before updateMargins, so a null scene also skips the safe-insets and settings reads inside the callee.",
+        "FREE-check at HEAD 3c1bb15d: java_method exact, prefix and bare 0-hit, declaration and four characteristic body literals 0-hit in exact_exprs, shared lines deferred to N2723, N2737 and earlier slices without re-claim, registry stem and GD symbol 0-hit, planned files absent, N2941 free in ledger/GOAL/registry/git log, ledger 2404 / registry 25521 before slice. Canonical-only (core/ source, no /type/), mirror contracts untouched at 135."
+      ]
     }
   },
   "version": 1

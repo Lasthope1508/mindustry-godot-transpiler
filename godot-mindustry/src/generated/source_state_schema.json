@@ -429319,6 +429319,314 @@
       },
       "runtime_proof": "/root/C08UIShowFollowUpMenuProof",
       "rule": "Source-backed UI.showFollowUpMenu(int, String, String, String[][], Intc) state."
+    },
+    "source_ui_resize_state_input": {
+      "status": "active",
+      "owner": "SourceUIState.source_ui_resize_state",
+      "source_slice": "N2941",
+      "keys": {
+        "scene_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        if(Core.scene == null) return;",
+          "rule": "Whether Core.scene is non-null; false returns at once with no callee, resize or event.",
+          "used_by": [
+            "SourceUIState.source_ui_resize_state"
+          ]
+        },
+        "width": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "    public void resize(int width, int height){",
+          "rule": "Resize width forwarded verbatim to the scene, negative, zero and extremes included.",
+          "used_by": [
+            "SourceUIState.source_ui_resize_state"
+          ]
+        },
+        "height": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "    public void resize(int width, int height){",
+          "rule": "Resize height forwarded verbatim to the scene, negative, zero and extremes included.",
+          "used_by": [
+            "SourceUIState.source_ui_resize_state"
+          ]
+        },
+        "insets": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        int[] insets = Core.graphics.getSafeInsets();",
+          "rule": "Safe insets array for the updateMargins callee, or null; null and short arrays throw inside the callee.",
+          "used_by": [
+            "SourceUIState.source_ui_resize_state"
+          ]
+        },
+        "insets_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        int[] insets = Core.graphics.getSafeInsets();",
+          "rule": "Whether getSafeInsets throws inside the callee.",
+          "used_by": [
+            "SourceUIState.source_ui_resize_state"
+          ]
+        },
+        "edge_padding": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        int customPadding = (int)Scl.scl(Core.settings.getInt(\"uiEdgePadding\", 0));",
+          "rule": "uiEdgePadding setting value read inside the callee.",
+          "used_by": [
+            "SourceUIState.source_ui_resize_state"
+          ]
+        },
+        "scl_factor": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        int customPadding = (int)Scl.scl(Core.settings.getInt(\"uiEdgePadding\", 0));",
+          "rule": "Scl factor applied to the edge padding inside the callee.",
+          "used_by": [
+            "SourceUIState.source_ui_resize_state"
+          ]
+        },
+        "settings_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        int customPadding = (int)Scl.scl(Core.settings.getInt(\"uiEdgePadding\", 0));",
+          "rule": "Whether the settings read throws inside the callee.",
+          "used_by": [
+            "SourceUIState.source_ui_resize_state"
+          ]
+        },
+        "graphics_width": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        if(Core.graphics.getHeight() > Core.graphics.getWidth()){",
+          "rule": "Graphics width the callee compares for portrait; distinct from the resize width.",
+          "used_by": [
+            "SourceUIState.source_ui_resize_state"
+          ]
+        },
+        "graphics_height": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        if(Core.graphics.getHeight() > Core.graphics.getWidth()){",
+          "rule": "Graphics height the callee compares for portrait; distinct from the resize height.",
+          "used_by": [
+            "SourceUIState.source_ui_resize_state"
+          ]
+        },
+        "margins": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        Core.scene.marginLeft = insets[0];",
+          "rule": "Scene margins before the callee overwrites them; returned untouched on the null-scene leg, input not mutated.",
+          "used_by": [
+            "SourceUIState.source_ui_resize_state"
+          ]
+        },
+        "scene_resize_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        Core.scene.resize(width, height);",
+          "rule": "Whether Core.scene.resize throws, skipping the event.",
+          "used_by": [
+            "SourceUIState.source_ui_resize_state"
+          ]
+        },
+        "event_listener_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        Events.fire(new ResizeEvent());",
+          "rule": "Whether a ResizeEvent listener throws during the fire, after the fire started.",
+          "used_by": [
+            "SourceUIState.source_ui_resize_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UIResizeProof",
+      "rule": "Source-backed UI.resize(int, int) state."
+    },
+    "source_ui_resize_state_result": {
+      "status": "active",
+      "owner": "SourceUIState.source_ui_resize_state",
+      "source_slice": "N2941",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "    public void resize(int width, int height){",
+          "rule": "Ordered descriptor ops: scene_null_check, then the callee ops, then scene_resize, then events_fire.",
+          "used_by": [
+            "SourceUIState.source_ui_resize_state"
+          ]
+        },
+        "scene_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        if(Core.scene == null) return;",
+          "rule": "Scene presence as given.",
+          "used_by": [
+            "SourceUIState.source_ui_resize_state"
+          ]
+        },
+        "width": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "    public void resize(int width, int height){",
+          "rule": "Resize width as given.",
+          "used_by": [
+            "SourceUIState.source_ui_resize_state"
+          ]
+        },
+        "height": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "    public void resize(int width, int height){",
+          "rule": "Resize height as given.",
+          "used_by": [
+            "SourceUIState.source_ui_resize_state"
+          ]
+        },
+        "returned_early": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        if(Core.scene == null) return;",
+          "rule": "True only on the null-scene early return.",
+          "used_by": [
+            "SourceUIState.source_ui_resize_state"
+          ]
+        },
+        "update_margins_called": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        updateMargins();",
+          "rule": "True once updateMargins is entered; false on the null-scene leg.",
+          "used_by": [
+            "SourceUIState.source_ui_resize_state"
+          ]
+        },
+        "margins": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        Core.scene.marginLeft = insets[0];",
+          "rule": "Resulting margins: callee result, partial on callee throw, input copy on the null-scene leg.",
+          "used_by": [
+            "SourceUIState.source_ui_resize_state"
+          ]
+        },
+        "custom_padding": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        int customPadding = (int)Scl.scl(Core.settings.getInt(\"uiEdgePadding\", 0));",
+          "rule": "Callee custom padding, or null when the callee never computed it.",
+          "used_by": [
+            "SourceUIState.source_ui_resize_state"
+          ]
+        },
+        "portrait": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        if(Core.graphics.getHeight() > Core.graphics.getWidth()){",
+          "rule": "Callee portrait flag, or null when the callee threw before comparing.",
+          "used_by": [
+            "SourceUIState.source_ui_resize_state"
+          ]
+        },
+        "scene_resize_called": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        Core.scene.resize(width, height);",
+          "rule": "True once Core.scene.resize is entered, throwing leg included.",
+          "used_by": [
+            "SourceUIState.source_ui_resize_state"
+          ]
+        },
+        "resize_width": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        Core.scene.resize(width, height);",
+          "rule": "Width passed to the scene resize, or null when it never ran.",
+          "used_by": [
+            "SourceUIState.source_ui_resize_state"
+          ]
+        },
+        "resize_height": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        Core.scene.resize(width, height);",
+          "rule": "Height passed to the scene resize, or null when it never ran.",
+          "used_by": [
+            "SourceUIState.source_ui_resize_state"
+          ]
+        },
+        "event_fired": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        Events.fire(new ResizeEvent());",
+          "rule": "True once Events.fire is entered, throwing listener included; false when skipped.",
+          "used_by": [
+            "SourceUIState.source_ui_resize_state"
+          ]
+        },
+        "event_type": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        Events.fire(new ResizeEvent());",
+          "rule": "ResizeEvent once fired, else null.",
+          "used_by": [
+            "SourceUIState.source_ui_resize_state"
+          ]
+        },
+        "thrown_error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "    public void resize(int width, int height){",
+          "rule": "Callee throw kinds from updateMargins, callee_throw for a throwing scene resize or listener, else null.",
+          "used_by": [
+            "SourceUIState.source_ui_resize_state"
+          ]
+        },
+        "thrown_stage": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "    public void resize(int width, int height){",
+          "rule": "get_safe_insets, settings_get_int or insets_index from the callee, scene_resize, events_fire, else null.",
+          "used_by": [
+            "SourceUIState.source_ui_resize_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UIResizeProof",
+      "rule": "Source-backed UI.resize(int, int) state."
     }
   },
   "version": 1
