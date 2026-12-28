@@ -398217,6 +398217,662 @@
         "test_reference_graph_and_actual_c08_ui_show_confirm"
       ],
       "runtime_proof": "/root/C08UIShowConfirmProof"
+    },
+    "source_ui_show_custom_confirm_state_input.title": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_custom_confirm_state",
+      "godot_symbol": "source_ui_show_custom_confirm_state_input.title",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showCustomConfirm(String, String, String, String, Runnable, Runnable)",
+      "java_expr": "    public void showCustomConfirm(String title, String text, String yes, String no, Runnable confirmed, Runnable denied){",
+      "rule": "Title String or null; null throws IllegalArgumentException in the Dialog super constructor before any op, a leading at-sign or dollar resolves through the bundle with raw fallback.",
+      "tests": [
+        "test_c08_ui_show_custom_confirm_registration",
+        "test_all_c08_ui_show_custom_confirm_input_evidence_is_exact",
+        "test_ui_show_custom_confirm_state",
+        "test_reference_graph_and_actual_c08_ui_show_custom_confirm"
+      ],
+      "runtime_proof": "/root/C08UIShowCustomConfirmProof"
+    },
+    "source_ui_show_custom_confirm_state_input.text": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_custom_confirm_state",
+      "godot_symbol": "source_ui_show_custom_confirm_state_input.text",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showCustomConfirm(String, String, String, String, Runnable, Runnable)",
+      "java_expr": "        dialog.cont.add(text).width(mobile ? 400f : 500f).wrap().pad(4f).get().setAlignment(Align.center, Align.center);",
+      "rule": "Text String or null; null shows an empty label without throwing, a leading at-sign or dollar resolves through the bundle with raw fallback.",
+      "tests": [
+        "test_c08_ui_show_custom_confirm_registration",
+        "test_all_c08_ui_show_custom_confirm_input_evidence_is_exact",
+        "test_ui_show_custom_confirm_state",
+        "test_reference_graph_and_actual_c08_ui_show_custom_confirm"
+      ],
+      "runtime_proof": "/root/C08UIShowCustomConfirmProof"
+    },
+    "source_ui_show_custom_confirm_state_input.yes": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_custom_confirm_state",
+      "godot_symbol": "source_ui_show_custom_confirm_state_input.yes",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showCustomConfirm(String, String, String, String, Runnable, Runnable)",
+      "java_expr": "        dialog.buttons.button(yes, () -> {",
+      "rule": "Yes button label String or null; null shows an empty button label without throwing at build time, a leading at-sign or dollar resolves through the bundle with raw fallback.",
+      "tests": [
+        "test_c08_ui_show_custom_confirm_registration",
+        "test_all_c08_ui_show_custom_confirm_input_evidence_is_exact",
+        "test_ui_show_custom_confirm_state",
+        "test_reference_graph_and_actual_c08_ui_show_custom_confirm"
+      ],
+      "runtime_proof": "/root/C08UIShowCustomConfirmProof"
+    },
+    "source_ui_show_custom_confirm_state_input.no": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_custom_confirm_state",
+      "godot_symbol": "source_ui_show_custom_confirm_state_input.no",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showCustomConfirm(String, String, String, String, Runnable, Runnable)",
+      "java_expr": "        dialog.buttons.button(no, () -> {",
+      "rule": "No button label String or null; null shows an empty button label without throwing at build time, a leading at-sign or dollar resolves through the bundle with raw fallback.",
+      "tests": [
+        "test_c08_ui_show_custom_confirm_registration",
+        "test_all_c08_ui_show_custom_confirm_input_evidence_is_exact",
+        "test_ui_show_custom_confirm_state",
+        "test_reference_graph_and_actual_c08_ui_show_custom_confirm"
+      ],
+      "runtime_proof": "/root/C08UIShowCustomConfirmProof"
+    },
+    "source_ui_show_custom_confirm_state_input.bundle_texts": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_custom_confirm_state",
+      "godot_symbol": "source_ui_show_custom_confirm_state_input.bundle_texts",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showCustomConfirm(String, String, String, String, Runnable, Runnable)",
+      "java_expr": "        dialog.cont.add(text).width(mobile ? 400f : 500f).wrap().pad(4f).get().setAlignment(Align.center, Align.center);",
+      "rule": "Bundle texts by key for the title, text, no and yes labels; missing keys fall back to the raw text.",
+      "tests": [
+        "test_c08_ui_show_custom_confirm_registration",
+        "test_all_c08_ui_show_custom_confirm_input_evidence_is_exact",
+        "test_ui_show_custom_confirm_state",
+        "test_reference_graph_and_actual_c08_ui_show_custom_confirm"
+      ],
+      "runtime_proof": "/root/C08UIShowCustomConfirmProof"
+    },
+    "source_ui_show_custom_confirm_state_input.mobile": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_custom_confirm_state",
+      "godot_symbol": "source_ui_show_custom_confirm_state_input.mobile",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showCustomConfirm(String, String, String, String, Runnable, Runnable)",
+      "java_expr": "        dialog.cont.add(text).width(mobile ? 400f : 500f).wrap().pad(4f).get().setAlignment(Align.center, Align.center);",
+      "rule": "Vars.mobile flag selecting the text width, 400 when true and 500 otherwise.",
+      "tests": [
+        "test_c08_ui_show_custom_confirm_registration",
+        "test_all_c08_ui_show_custom_confirm_input_evidence_is_exact",
+        "test_ui_show_custom_confirm_state",
+        "test_reference_graph_and_actual_c08_ui_show_custom_confirm"
+      ],
+      "runtime_proof": "/root/C08UIShowCustomConfirmProof"
+    },
+    "source_ui_show_custom_confirm_state_input.confirmed_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_custom_confirm_state",
+      "godot_symbol": "source_ui_show_custom_confirm_state_input.confirmed_present",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showCustomConfirm(String, String, String, String, Runnable, Runnable)",
+      "java_expr": "            confirmed.run();",
+      "rule": "Whether the confirmed Runnable is non-null; null throws after the dialog already hid.",
+      "tests": [
+        "test_c08_ui_show_custom_confirm_registration",
+        "test_all_c08_ui_show_custom_confirm_input_evidence_is_exact",
+        "test_ui_show_custom_confirm_state",
+        "test_reference_graph_and_actual_c08_ui_show_custom_confirm"
+      ],
+      "runtime_proof": "/root/C08UIShowCustomConfirmProof"
+    },
+    "source_ui_show_custom_confirm_state_input.confirmed_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_custom_confirm_state",
+      "godot_symbol": "source_ui_show_custom_confirm_state_input.confirmed_throws",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showCustomConfirm(String, String, String, String, Runnable, Runnable)",
+      "java_expr": "            confirmed.run();",
+      "rule": "Whether confirmed.run() throws; the dialog already hid before it ran.",
+      "tests": [
+        "test_c08_ui_show_custom_confirm_registration",
+        "test_all_c08_ui_show_custom_confirm_input_evidence_is_exact",
+        "test_ui_show_custom_confirm_state",
+        "test_reference_graph_and_actual_c08_ui_show_custom_confirm"
+      ],
+      "runtime_proof": "/root/C08UIShowCustomConfirmProof"
+    },
+    "source_ui_show_custom_confirm_state_input.denied_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_custom_confirm_state",
+      "godot_symbol": "source_ui_show_custom_confirm_state_input.denied_present",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showCustomConfirm(String, String, String, String, Runnable, Runnable)",
+      "java_expr": "            denied.run();",
+      "rule": "Whether the denied Runnable is non-null; null throws after the dialog already hid.",
+      "tests": [
+        "test_c08_ui_show_custom_confirm_registration",
+        "test_all_c08_ui_show_custom_confirm_input_evidence_is_exact",
+        "test_ui_show_custom_confirm_state",
+        "test_reference_graph_and_actual_c08_ui_show_custom_confirm"
+      ],
+      "runtime_proof": "/root/C08UIShowCustomConfirmProof"
+    },
+    "source_ui_show_custom_confirm_state_input.denied_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_custom_confirm_state",
+      "godot_symbol": "source_ui_show_custom_confirm_state_input.denied_throws",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showCustomConfirm(String, String, String, String, Runnable, Runnable)",
+      "java_expr": "            denied.run();",
+      "rule": "Whether denied.run() throws; the dialog already hid before it ran.",
+      "tests": [
+        "test_c08_ui_show_custom_confirm_registration",
+        "test_all_c08_ui_show_custom_confirm_input_evidence_is_exact",
+        "test_ui_show_custom_confirm_state",
+        "test_reference_graph_and_actual_c08_ui_show_custom_confirm"
+      ],
+      "runtime_proof": "/root/C08UIShowCustomConfirmProof"
+    },
+    "source_ui_show_custom_confirm_state_input.event": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_custom_confirm_state",
+      "godot_symbol": "source_ui_show_custom_confirm_state_input.event",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showCustomConfirm(String, String, String, String, Runnable, Runnable)",
+      "java_expr": "    public void showCustomConfirm(String title, String text, String yes, String no, Runnable confirmed, Runnable denied){",
+      "rule": "Descriptor event after show: none or enter do nothing, yes hides then runs confirmed, no hides then runs denied, escape or back hide synchronously.",
+      "tests": [
+        "test_c08_ui_show_custom_confirm_registration",
+        "test_all_c08_ui_show_custom_confirm_input_evidence_is_exact",
+        "test_ui_show_custom_confirm_state",
+        "test_reference_graph_and_actual_c08_ui_show_custom_confirm"
+      ],
+      "runtime_proof": "/root/C08UIShowCustomConfirmProof"
+    },
+    "source_ui_show_custom_confirm_state_input.show_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_custom_confirm_state",
+      "godot_symbol": "source_ui_show_custom_confirm_state_input.show_throws",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showCustomConfirm(String, String, String, String, Runnable, Runnable)",
+      "java_expr": "        dialog.show();",
+      "rule": "Whether the final show callee throws after the whole initializer ran; the dialog stays unshown.",
+      "tests": [
+        "test_c08_ui_show_custom_confirm_registration",
+        "test_all_c08_ui_show_custom_confirm_input_evidence_is_exact",
+        "test_ui_show_custom_confirm_state",
+        "test_reference_graph_and_actual_c08_ui_show_custom_confirm"
+      ],
+      "runtime_proof": "/root/C08UIShowCustomConfirmProof"
+    },
+    "source_ui_show_custom_confirm_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_custom_confirm_state",
+      "godot_symbol": "source_ui_show_custom_confirm_state_result.ops",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showCustomConfirm(String, String, String, String, Runnable, Runnable)",
+      "java_expr": "    public void showCustomConfirm(String title, String text, String yes, String no, Runnable confirmed, Runnable denied){",
+      "rule": "Ordered descriptor ops: base dialog create, constructor fill-parent, title alignment, title row and image, hidden and shown listeners, content text, alignment, button defaults, fill-parent false, no button then yes button, escape and back key handlers, show, then the event leg; empty when the title is null.",
+      "tests": [
+        "test_c08_ui_show_custom_confirm_registration",
+        "test_all_c08_ui_show_custom_confirm_input_evidence_is_exact",
+        "test_ui_show_custom_confirm_state",
+        "test_reference_graph_and_actual_c08_ui_show_custom_confirm"
+      ],
+      "runtime_proof": "/root/C08UIShowCustomConfirmProof"
+    },
+    "source_ui_show_custom_confirm_state_result.dialog": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_custom_confirm_state",
+      "godot_symbol": "source_ui_show_custom_confirm_state_result.dialog",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showCustomConfirm(String, String, String, String, Runnable, Runnable)",
+      "java_expr": "        BaseDialog dialog = new BaseDialog(title);",
+      "rule": "Dialog descriptor with the given title, yes and no labels, mobile-selected text width, centered label, button defaults 200 by 54 pad 2, fill-parent false after the constructor true, accent title image, shouldPause false.",
+      "tests": [
+        "test_c08_ui_show_custom_confirm_registration",
+        "test_all_c08_ui_show_custom_confirm_input_evidence_is_exact",
+        "test_ui_show_custom_confirm_state",
+        "test_reference_graph_and_actual_c08_ui_show_custom_confirm"
+      ],
+      "runtime_proof": "/root/C08UIShowCustomConfirmProof"
+    },
+    "source_ui_show_custom_confirm_state_result.title": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_custom_confirm_state",
+      "godot_symbol": "source_ui_show_custom_confirm_state_result.title",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showCustomConfirm(String, String, String, String, Runnable, Runnable)",
+      "java_expr": "    public void showCustomConfirm(String title, String text, String yes, String no, Runnable confirmed, Runnable denied){",
+      "rule": "Dialog title as given, null included.",
+      "tests": [
+        "test_c08_ui_show_custom_confirm_registration",
+        "test_all_c08_ui_show_custom_confirm_input_evidence_is_exact",
+        "test_ui_show_custom_confirm_state",
+        "test_reference_graph_and_actual_c08_ui_show_custom_confirm"
+      ],
+      "runtime_proof": "/root/C08UIShowCustomConfirmProof"
+    },
+    "source_ui_show_custom_confirm_state_result.title_display": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_custom_confirm_state",
+      "godot_symbol": "source_ui_show_custom_confirm_state_result.title_display",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showCustomConfirm(String, String, String, String, Runnable, Runnable)",
+      "java_expr": "        BaseDialog dialog = new BaseDialog(title);",
+      "rule": "Resolved title display: at-sign or dollar bundle resolved with raw fallback, otherwise verbatim; empty when the title is null.",
+      "tests": [
+        "test_c08_ui_show_custom_confirm_registration",
+        "test_all_c08_ui_show_custom_confirm_input_evidence_is_exact",
+        "test_ui_show_custom_confirm_state",
+        "test_reference_graph_and_actual_c08_ui_show_custom_confirm"
+      ],
+      "runtime_proof": "/root/C08UIShowCustomConfirmProof"
+    },
+    "source_ui_show_custom_confirm_state_result.text_display": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_custom_confirm_state",
+      "godot_symbol": "source_ui_show_custom_confirm_state_result.text_display",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showCustomConfirm(String, String, String, String, Runnable, Runnable)",
+      "java_expr": "        dialog.cont.add(text).width(mobile ? 400f : 500f).wrap().pad(4f).get().setAlignment(Align.center, Align.center);",
+      "rule": "Text label display: null empty, at-sign or dollar bundle resolved with raw fallback, otherwise verbatim.",
+      "tests": [
+        "test_c08_ui_show_custom_confirm_registration",
+        "test_all_c08_ui_show_custom_confirm_input_evidence_is_exact",
+        "test_ui_show_custom_confirm_state",
+        "test_reference_graph_and_actual_c08_ui_show_custom_confirm"
+      ],
+      "runtime_proof": "/root/C08UIShowCustomConfirmProof"
+    },
+    "source_ui_show_custom_confirm_state_result.yes_display": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_custom_confirm_state",
+      "godot_symbol": "source_ui_show_custom_confirm_state_result.yes_display",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showCustomConfirm(String, String, String, String, Runnable, Runnable)",
+      "java_expr": "        dialog.buttons.button(yes, () -> {",
+      "rule": "Yes button label display: null empty, at-sign or dollar bundle resolved with raw fallback, otherwise verbatim; empty when the title is null.",
+      "tests": [
+        "test_c08_ui_show_custom_confirm_registration",
+        "test_all_c08_ui_show_custom_confirm_input_evidence_is_exact",
+        "test_ui_show_custom_confirm_state",
+        "test_reference_graph_and_actual_c08_ui_show_custom_confirm"
+      ],
+      "runtime_proof": "/root/C08UIShowCustomConfirmProof"
+    },
+    "source_ui_show_custom_confirm_state_result.no_display": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_custom_confirm_state",
+      "godot_symbol": "source_ui_show_custom_confirm_state_result.no_display",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showCustomConfirm(String, String, String, String, Runnable, Runnable)",
+      "java_expr": "        dialog.buttons.button(no, () -> {",
+      "rule": "No button label display: null empty, at-sign or dollar bundle resolved with raw fallback, otherwise verbatim; empty when the title is null.",
+      "tests": [
+        "test_c08_ui_show_custom_confirm_registration",
+        "test_all_c08_ui_show_custom_confirm_input_evidence_is_exact",
+        "test_ui_show_custom_confirm_state",
+        "test_reference_graph_and_actual_c08_ui_show_custom_confirm"
+      ],
+      "runtime_proof": "/root/C08UIShowCustomConfirmProof"
+    },
+    "source_ui_show_custom_confirm_state_result.cont_width": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_custom_confirm_state",
+      "godot_symbol": "source_ui_show_custom_confirm_state_result.cont_width",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showCustomConfirm(String, String, String, String, Runnable, Runnable)",
+      "java_expr": "        dialog.cont.add(text).width(mobile ? 400f : 500f).wrap().pad(4f).get().setAlignment(Align.center, Align.center);",
+      "rule": "Text label width, 400 on mobile and 500 otherwise.",
+      "tests": [
+        "test_c08_ui_show_custom_confirm_registration",
+        "test_all_c08_ui_show_custom_confirm_input_evidence_is_exact",
+        "test_ui_show_custom_confirm_state",
+        "test_reference_graph_and_actual_c08_ui_show_custom_confirm"
+      ],
+      "runtime_proof": "/root/C08UIShowCustomConfirmProof"
+    },
+    "source_ui_show_custom_confirm_state_result.label_align": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_custom_confirm_state",
+      "godot_symbol": "source_ui_show_custom_confirm_state_result.label_align",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showCustomConfirm(String, String, String, String, Runnable, Runnable)",
+      "java_expr": "        dialog.cont.add(text).width(mobile ? 400f : 500f).wrap().pad(4f).get().setAlignment(Align.center, Align.center);",
+      "rule": "Text label alignment, Align.center value 1.",
+      "tests": [
+        "test_c08_ui_show_custom_confirm_registration",
+        "test_all_c08_ui_show_custom_confirm_input_evidence_is_exact",
+        "test_ui_show_custom_confirm_state",
+        "test_reference_graph_and_actual_c08_ui_show_custom_confirm"
+      ],
+      "runtime_proof": "/root/C08UIShowCustomConfirmProof"
+    },
+    "source_ui_show_custom_confirm_state_result.line_align": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_custom_confirm_state",
+      "godot_symbol": "source_ui_show_custom_confirm_state_result.line_align",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showCustomConfirm(String, String, String, String, Runnable, Runnable)",
+      "java_expr": "        dialog.cont.add(text).width(mobile ? 400f : 500f).wrap().pad(4f).get().setAlignment(Align.center, Align.center);",
+      "rule": "Text line alignment, Align.center value 1.",
+      "tests": [
+        "test_c08_ui_show_custom_confirm_registration",
+        "test_all_c08_ui_show_custom_confirm_input_evidence_is_exact",
+        "test_ui_show_custom_confirm_state",
+        "test_reference_graph_and_actual_c08_ui_show_custom_confirm"
+      ],
+      "runtime_proof": "/root/C08UIShowCustomConfirmProof"
+    },
+    "source_ui_show_custom_confirm_state_result.buttons_default_size": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_custom_confirm_state",
+      "godot_symbol": "source_ui_show_custom_confirm_state_result.buttons_default_size",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showCustomConfirm(String, String, String, String, Runnable, Runnable)",
+      "java_expr": "        dialog.buttons.defaults().size(200f, 54f).pad(2f);",
+      "rule": "Button default size, 200 by 54.",
+      "tests": [
+        "test_c08_ui_show_custom_confirm_registration",
+        "test_all_c08_ui_show_custom_confirm_input_evidence_is_exact",
+        "test_ui_show_custom_confirm_state",
+        "test_reference_graph_and_actual_c08_ui_show_custom_confirm"
+      ],
+      "runtime_proof": "/root/C08UIShowCustomConfirmProof"
+    },
+    "source_ui_show_custom_confirm_state_result.buttons_default_pad": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_custom_confirm_state",
+      "godot_symbol": "source_ui_show_custom_confirm_state_result.buttons_default_pad",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showCustomConfirm(String, String, String, String, Runnable, Runnable)",
+      "java_expr": "        dialog.buttons.defaults().size(200f, 54f).pad(2f);",
+      "rule": "Button default pad, 2.",
+      "tests": [
+        "test_c08_ui_show_custom_confirm_registration",
+        "test_all_c08_ui_show_custom_confirm_input_evidence_is_exact",
+        "test_ui_show_custom_confirm_state",
+        "test_reference_graph_and_actual_c08_ui_show_custom_confirm"
+      ],
+      "runtime_proof": "/root/C08UIShowCustomConfirmProof"
+    },
+    "source_ui_show_custom_confirm_state_result.fill_parent": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_custom_confirm_state",
+      "godot_symbol": "source_ui_show_custom_confirm_state_result.fill_parent",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showCustomConfirm(String, String, String, String, Runnable, Runnable)",
+      "java_expr": "        dialog.setFillParent(false);",
+      "rule": "Final fill-parent, false, overwriting the BaseDialog constructor true.",
+      "tests": [
+        "test_c08_ui_show_custom_confirm_registration",
+        "test_all_c08_ui_show_custom_confirm_input_evidence_is_exact",
+        "test_ui_show_custom_confirm_state",
+        "test_reference_graph_and_actual_c08_ui_show_custom_confirm"
+      ],
+      "runtime_proof": "/root/C08UIShowCustomConfirmProof"
+    },
+    "source_ui_show_custom_confirm_state_result.fill_parent_ctor": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_custom_confirm_state",
+      "godot_symbol": "source_ui_show_custom_confirm_state_result.fill_parent_ctor",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showCustomConfirm(String, String, String, String, Runnable, Runnable)",
+      "java_expr": "        BaseDialog dialog = new BaseDialog(title);",
+      "rule": "Fill-parent set by the BaseDialog constructor, true.",
+      "tests": [
+        "test_c08_ui_show_custom_confirm_registration",
+        "test_all_c08_ui_show_custom_confirm_input_evidence_is_exact",
+        "test_ui_show_custom_confirm_state",
+        "test_reference_graph_and_actual_c08_ui_show_custom_confirm"
+      ],
+      "runtime_proof": "/root/C08UIShowCustomConfirmProof"
+    },
+    "source_ui_show_custom_confirm_state_result.title_align": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_custom_confirm_state",
+      "godot_symbol": "source_ui_show_custom_confirm_state_result.title_align",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showCustomConfirm(String, String, String, String, Runnable, Runnable)",
+      "java_expr": "        BaseDialog dialog = new BaseDialog(title);",
+      "rule": "Title alignment set by the BaseDialog constructor, Align.center value 1.",
+      "tests": [
+        "test_c08_ui_show_custom_confirm_registration",
+        "test_all_c08_ui_show_custom_confirm_input_evidence_is_exact",
+        "test_ui_show_custom_confirm_state",
+        "test_reference_graph_and_actual_c08_ui_show_custom_confirm"
+      ],
+      "runtime_proof": "/root/C08UIShowCustomConfirmProof"
+    },
+    "source_ui_show_custom_confirm_state_result.title_image_color": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_custom_confirm_state",
+      "godot_symbol": "source_ui_show_custom_confirm_state_result.title_image_color",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showCustomConfirm(String, String, String, String, Runnable, Runnable)",
+      "java_expr": "        BaseDialog dialog = new BaseDialog(title);",
+      "rule": "Title image color, Pal.accent ffd37f.",
+      "tests": [
+        "test_c08_ui_show_custom_confirm_registration",
+        "test_all_c08_ui_show_custom_confirm_input_evidence_is_exact",
+        "test_ui_show_custom_confirm_state",
+        "test_reference_graph_and_actual_c08_ui_show_custom_confirm"
+      ],
+      "runtime_proof": "/root/C08UIShowCustomConfirmProof"
+    },
+    "source_ui_show_custom_confirm_state_result.title_image_height": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_custom_confirm_state",
+      "godot_symbol": "source_ui_show_custom_confirm_state_result.title_image_height",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showCustomConfirm(String, String, String, String, Runnable, Runnable)",
+      "java_expr": "        BaseDialog dialog = new BaseDialog(title);",
+      "rule": "Title image height, 3.",
+      "tests": [
+        "test_c08_ui_show_custom_confirm_registration",
+        "test_all_c08_ui_show_custom_confirm_input_evidence_is_exact",
+        "test_ui_show_custom_confirm_state",
+        "test_reference_graph_and_actual_c08_ui_show_custom_confirm"
+      ],
+      "runtime_proof": "/root/C08UIShowCustomConfirmProof"
+    },
+    "source_ui_show_custom_confirm_state_result.title_image_pad": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_custom_confirm_state",
+      "godot_symbol": "source_ui_show_custom_confirm_state_result.title_image_pad",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showCustomConfirm(String, String, String, String, Runnable, Runnable)",
+      "java_expr": "        BaseDialog dialog = new BaseDialog(title);",
+      "rule": "Title image pad, 4.",
+      "tests": [
+        "test_c08_ui_show_custom_confirm_registration",
+        "test_all_c08_ui_show_custom_confirm_input_evidence_is_exact",
+        "test_ui_show_custom_confirm_state",
+        "test_reference_graph_and_actual_c08_ui_show_custom_confirm"
+      ],
+      "runtime_proof": "/root/C08UIShowCustomConfirmProof"
+    },
+    "source_ui_show_custom_confirm_state_result.should_pause": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_custom_confirm_state",
+      "godot_symbol": "source_ui_show_custom_confirm_state_result.should_pause",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showCustomConfirm(String, String, String, String, Runnable, Runnable)",
+      "java_expr": "        BaseDialog dialog = new BaseDialog(title);",
+      "rule": "BaseDialog shouldPause default, false.",
+      "tests": [
+        "test_c08_ui_show_custom_confirm_registration",
+        "test_all_c08_ui_show_custom_confirm_input_evidence_is_exact",
+        "test_ui_show_custom_confirm_state",
+        "test_reference_graph_and_actual_c08_ui_show_custom_confirm"
+      ],
+      "runtime_proof": "/root/C08UIShowCustomConfirmProof"
+    },
+    "source_ui_show_custom_confirm_state_result.hidden_listener_registered": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_custom_confirm_state",
+      "godot_symbol": "source_ui_show_custom_confirm_state_result.hidden_listener_registered",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showCustomConfirm(String, String, String, String, Runnable, Runnable)",
+      "java_expr": "        BaseDialog dialog = new BaseDialog(title);",
+      "rule": "True once the BaseDialog constructor registers the hidden listener; false when the title is null.",
+      "tests": [
+        "test_c08_ui_show_custom_confirm_registration",
+        "test_all_c08_ui_show_custom_confirm_input_evidence_is_exact",
+        "test_ui_show_custom_confirm_state",
+        "test_reference_graph_and_actual_c08_ui_show_custom_confirm"
+      ],
+      "runtime_proof": "/root/C08UIShowCustomConfirmProof"
+    },
+    "source_ui_show_custom_confirm_state_result.shown_listener_registered": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_custom_confirm_state",
+      "godot_symbol": "source_ui_show_custom_confirm_state_result.shown_listener_registered",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showCustomConfirm(String, String, String, String, Runnable, Runnable)",
+      "java_expr": "        BaseDialog dialog = new BaseDialog(title);",
+      "rule": "True once the BaseDialog constructor registers the shown listener; false when the title is null.",
+      "tests": [
+        "test_c08_ui_show_custom_confirm_registration",
+        "test_all_c08_ui_show_custom_confirm_input_evidence_is_exact",
+        "test_ui_show_custom_confirm_state",
+        "test_reference_graph_and_actual_c08_ui_show_custom_confirm"
+      ],
+      "runtime_proof": "/root/C08UIShowCustomConfirmProof"
+    },
+    "source_ui_show_custom_confirm_state_result.shown": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_custom_confirm_state",
+      "godot_symbol": "source_ui_show_custom_confirm_state_result.shown",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showCustomConfirm(String, String, String, String, Runnable, Runnable)",
+      "java_expr": "        dialog.show();",
+      "rule": "True once show completes; false when the title is null or show throws.",
+      "tests": [
+        "test_c08_ui_show_custom_confirm_registration",
+        "test_all_c08_ui_show_custom_confirm_input_evidence_is_exact",
+        "test_ui_show_custom_confirm_state",
+        "test_reference_graph_and_actual_c08_ui_show_custom_confirm"
+      ],
+      "runtime_proof": "/root/C08UIShowCustomConfirmProof"
+    },
+    "source_ui_show_custom_confirm_state_result.hidden": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_custom_confirm_state",
+      "godot_symbol": "source_ui_show_custom_confirm_state_result.hidden",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showCustomConfirm(String, String, String, String, Runnable, Runnable)",
+      "java_expr": "            dialog.hide();",
+      "rule": "True when an event hides the dialog synchronously.",
+      "tests": [
+        "test_c08_ui_show_custom_confirm_registration",
+        "test_all_c08_ui_show_custom_confirm_input_evidence_is_exact",
+        "test_ui_show_custom_confirm_state",
+        "test_reference_graph_and_actual_c08_ui_show_custom_confirm"
+      ],
+      "runtime_proof": "/root/C08UIShowCustomConfirmProof"
+    },
+    "source_ui_show_custom_confirm_state_result.hide_posted": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_custom_confirm_state",
+      "godot_symbol": "source_ui_show_custom_confirm_state_result.hide_posted",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showCustomConfirm(String, String, String, String, Runnable, Runnable)",
+      "java_expr": "        dialog.keyDown(KeyCode.escape, dialog::hide);",
+      "rule": "Always false: escape and back hide synchronously through keyDown, never posted.",
+      "tests": [
+        "test_c08_ui_show_custom_confirm_registration",
+        "test_all_c08_ui_show_custom_confirm_input_evidence_is_exact",
+        "test_ui_show_custom_confirm_state",
+        "test_reference_graph_and_actual_c08_ui_show_custom_confirm"
+      ],
+      "runtime_proof": "/root/C08UIShowCustomConfirmProof"
+    },
+    "source_ui_show_custom_confirm_state_result.confirmed_run": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_custom_confirm_state",
+      "godot_symbol": "source_ui_show_custom_confirm_state_result.confirmed_run",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showCustomConfirm(String, String, String, String, Runnable, Runnable)",
+      "java_expr": "            confirmed.run();",
+      "rule": "True when the confirmed runnable ran after the hide on the yes button.",
+      "tests": [
+        "test_c08_ui_show_custom_confirm_registration",
+        "test_all_c08_ui_show_custom_confirm_input_evidence_is_exact",
+        "test_ui_show_custom_confirm_state",
+        "test_reference_graph_and_actual_c08_ui_show_custom_confirm"
+      ],
+      "runtime_proof": "/root/C08UIShowCustomConfirmProof"
+    },
+    "source_ui_show_custom_confirm_state_result.denied_run": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_custom_confirm_state",
+      "godot_symbol": "source_ui_show_custom_confirm_state_result.denied_run",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showCustomConfirm(String, String, String, String, Runnable, Runnable)",
+      "java_expr": "            denied.run();",
+      "rule": "True when the denied runnable ran after the hide on the no button.",
+      "tests": [
+        "test_c08_ui_show_custom_confirm_registration",
+        "test_all_c08_ui_show_custom_confirm_input_evidence_is_exact",
+        "test_ui_show_custom_confirm_state",
+        "test_reference_graph_and_actual_c08_ui_show_custom_confirm"
+      ],
+      "runtime_proof": "/root/C08UIShowCustomConfirmProof"
+    },
+    "source_ui_show_custom_confirm_state_result.bundle_lookups": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_custom_confirm_state",
+      "godot_symbol": "source_ui_show_custom_confirm_state_result.bundle_lookups",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showCustomConfirm(String, String, String, String, Runnable, Runnable)",
+      "java_expr": "        dialog.cont.add(text).width(mobile ? 400f : 500f).wrap().pad(4f).get().setAlignment(Align.center, Align.center);",
+      "rule": "Bundle keys looked up in order: the title key when prefixed, the text key when prefixed, then the no key when prefixed, then the yes key when prefixed; empty when the title is null.",
+      "tests": [
+        "test_c08_ui_show_custom_confirm_registration",
+        "test_all_c08_ui_show_custom_confirm_input_evidence_is_exact",
+        "test_ui_show_custom_confirm_state",
+        "test_reference_graph_and_actual_c08_ui_show_custom_confirm"
+      ],
+      "runtime_proof": "/root/C08UIShowCustomConfirmProof"
+    },
+    "source_ui_show_custom_confirm_state_result.thrown_error": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_custom_confirm_state",
+      "godot_symbol": "source_ui_show_custom_confirm_state_result.thrown_error",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showCustomConfirm(String, String, String, String, Runnable, Runnable)",
+      "java_expr": "    public void showCustomConfirm(String title, String text, String yes, String no, Runnable confirmed, Runnable denied){",
+      "rule": "illegal_argument for a null title, null_pointer for a null confirmed or denied after the hide, callee_throw for a throwing show, confirmed or denied, else null.",
+      "tests": [
+        "test_c08_ui_show_custom_confirm_registration",
+        "test_all_c08_ui_show_custom_confirm_input_evidence_is_exact",
+        "test_ui_show_custom_confirm_state",
+        "test_reference_graph_and_actual_c08_ui_show_custom_confirm"
+      ],
+      "runtime_proof": "/root/C08UIShowCustomConfirmProof"
+    },
+    "source_ui_show_custom_confirm_state_result.thrown_stage": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_custom_confirm_state",
+      "godot_symbol": "source_ui_show_custom_confirm_state_result.thrown_stage",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showCustomConfirm(String, String, String, String, Runnable, Runnable)",
+      "java_expr": "    public void showCustomConfirm(String title, String text, String yes, String no, Runnable confirmed, Runnable denied){",
+      "rule": "dialog_create, show, confirmed_run or denied_run, else null.",
+      "tests": [
+        "test_c08_ui_show_custom_confirm_registration",
+        "test_all_c08_ui_show_custom_confirm_input_evidence_is_exact",
+        "test_ui_show_custom_confirm_state",
+        "test_reference_graph_and_actual_c08_ui_show_custom_confirm"
+      ],
+      "runtime_proof": "/root/C08UIShowCustomConfirmProof"
     }
   },
   "version": 1

@@ -1208,6 +1208,104 @@ static func source_ui_show_confirm_state(title: Variant, text: Variant, bundle_t
 	return result
 
 
+static func source_ui_show_custom_confirm_state(title: Variant, text: Variant, yes: Variant, no: Variant, bundle_texts: Dictionary, mobile: bool, confirmed_present: bool, confirmed_throws: bool, denied_present: bool, denied_throws: bool, event: String, show_throws: bool) -> Dictionary:
+	var ops: Array = []
+	var bundle_lookups: Array = []
+	var cont_width: float = 400.0 if mobile else 500.0
+	var dialog := {"title": title, "title_display": "", "text": text, "text_display": "", "yes": yes, "yes_display": "", "no": no, "no_display": "", "cont_width": cont_width, "label_align": 1, "line_align": 1, "buttons_default_size": [200, 54], "buttons_default_pad": 2, "fill_parent": false, "fill_parent_ctor": true, "title_align": 1, "title_image_color": "ffd37f", "title_image_height": 3.0, "title_image_pad": 4.0, "should_pause": false, "shown": false}
+	var result := {"ops": ops, "dialog": dialog, "title": title, "title_display": "", "text_display": "", "yes_display": "", "no_display": "", "cont_width": cont_width, "label_align": 1, "line_align": 1, "buttons_default_size": [200, 54], "buttons_default_pad": 2, "fill_parent": false, "fill_parent_ctor": true, "title_align": 1, "title_image_color": "ffd37f", "title_image_height": 3.0, "title_image_pad": 4.0, "should_pause": false, "hidden_listener_registered": true, "shown_listener_registered": true, "shown": false, "hidden": false, "hide_posted": false, "confirmed_run": false, "denied_run": false, "bundle_lookups": bundle_lookups, "thrown_error": null, "thrown_stage": null}
+	if title == null:
+		result["thrown_error"] = "illegal_argument"
+		result["thrown_stage"] = "dialog_create"
+		result["hidden_listener_registered"] = false
+		result["shown_listener_registered"] = false
+		return result
+	var title_display: String = title
+	if title_display.length() > 0 and (title_display.begins_with("@") or title_display.begins_with("$")):
+		var title_key: String = title_display.substr(1)
+		bundle_lookups.append(title_key)
+		title_display = bundle_texts.get(title_key, title)
+	var display: String = ""
+	if text != null:
+		display = text
+		if display.length() > 0 and (display.begins_with("@") or display.begins_with("$")):
+			var key: String = display.substr(1)
+			bundle_lookups.append(key)
+			display = bundle_texts.get(key, text)
+	var no_display: String = ""
+	if no != null:
+		no_display = no
+		if no_display.length() > 0 and (no_display.begins_with("@") or no_display.begins_with("$")):
+			var no_key: String = no_display.substr(1)
+			bundle_lookups.append(no_key)
+			no_display = bundle_texts.get(no_key, no)
+	var yes_display: String = ""
+	if yes != null:
+		yes_display = yes
+		if yes_display.length() > 0 and (yes_display.begins_with("@") or yes_display.begins_with("$")):
+			var yes_key: String = yes_display.substr(1)
+			bundle_lookups.append(yes_key)
+			yes_display = bundle_texts.get(yes_key, yes)
+	dialog["title_display"] = title_display
+	dialog["text_display"] = display
+	dialog["yes_display"] = yes_display
+	dialog["no_display"] = no_display
+	result["title_display"] = title_display
+	result["text_display"] = display
+	result["yes_display"] = yes_display
+	result["no_display"] = no_display
+	ops.append(["base_dialog_create", title, title_display])
+	ops.append(["set_fill_parent", true])
+	ops.append(["title_set_alignment", 1])
+	ops.append(["title_table_row"])
+	ops.append(["title_image", "whiteui", "ffd37f", true, 3.0, 4.0])
+	ops.append(["hidden_listener"])
+	ops.append(["shown_listener"])
+	ops.append(["cont_add_text", cont_width, text, display, true, 4.0])
+	ops.append(["set_alignment", 1, 1])
+	ops.append(["buttons_defaults", 200, 54, 2])
+	ops.append(["set_fill_parent", false])
+	ops.append(["buttons_button", no, no_display, "hide_then_denied"])
+	ops.append(["buttons_button", yes, yes_display, "hide_then_confirmed"])
+	ops.append(["key_down", "escape", "hide"])
+	ops.append(["key_down", "back", "hide"])
+	ops.append(["show"])
+	if show_throws:
+		result["thrown_error"] = "callee_throw"
+		result["thrown_stage"] = "show"
+		return result
+	result["shown"] = true
+	dialog["shown"] = true
+	if event == "yes":
+		ops.append(["hide"])
+		result["hidden"] = true
+		if not confirmed_present:
+			result["thrown_error"] = "null_pointer"
+			result["thrown_stage"] = "confirmed_run"
+			return result
+		ops.append(["confirmed_run"])
+		result["confirmed_run"] = true
+		if confirmed_throws:
+			result["thrown_error"] = "callee_throw"
+			result["thrown_stage"] = "confirmed_run"
+	elif event == "no":
+		ops.append(["hide"])
+		result["hidden"] = true
+		if not denied_present:
+			result["thrown_error"] = "null_pointer"
+			result["thrown_stage"] = "denied_run"
+			return result
+		ops.append(["denied_run"])
+		result["denied_run"] = true
+		if denied_throws:
+			result["thrown_error"] = "callee_throw"
+			result["thrown_stage"] = "denied_run"
+	elif event == "escape" or event == "back":
+		ops.append(["hide"])
+		result["hidden"] = true
+	return result
+
+
 # UI.hasAnnouncement() (N2628, UI.java:616-617):
 #     public boolean hasAnnouncement(){
 #         return lastAnnouncement != null && lastAnnouncement.parent != null;

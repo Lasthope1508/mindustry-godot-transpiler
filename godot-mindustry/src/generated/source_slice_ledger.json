@@ -171013,6 +171013,75 @@
         "Arc and BaseDialog callee facts pinned: the Dialog super constructor throws IllegalArgumentException for a null title before any op; the BaseDialog constructor sets fill-parent true, centers the title with Align.center value 1, adds a whiteui accent title image growing in x at height 3 pad 4, and registers hidden and shown listeners with shouldPause false, and the body overwrites fill-parent false; Pal.accent is ffd37f; Label.setText resolves a leading at-sign or dollar through bundle.get(key, raw) with the raw text as fallback and treats null as empty, for the title, text, cancel and ok labels alike; Element.keyDown registers a synchronous key handler, so escape and back hide synchronously with no post, unlike closeOnBack, and enter hides before the confirmed runnable runs, as does the ok button; Element.update registers the update lambda only when hide is non-null. The text width is 400 on mobile and 500 otherwise, wrapped, pad 4, centered on both axes, and the button defaults are 200 by 54 pad 2.",
         "FREE-check at HEAD a045edd7: java_method exact, prefix and bare 0-hit including the parked delegate overloads, which are not shorthand credit, declaration and sixteen characteristic body literals 0-hit in exact_exprs, generic lines deferred to their owners without re-claim, registry stem and GD symbol 0-hit, planned files absent, N2935 free in ledger/GOAL/registry/git log, ledger 2398 / registry 25308 before slice. Canonical-only (core/ source, no /type/), mirror contracts untouched at 135. Deviation from draft: the draft expected the setFillParent and show lines deferred to earlier owners, but the eight-space literals at this site are 0-hit in exact_exprs, so they are claimed exact here."
       ]
+    },
+    "N2936": {
+      "status": "done",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_class": "mindustry.core.UI",
+      "java_method": "UI.showCustomConfirm(String, String, String, String, Runnable, Runnable)",
+      "godot_owner": "SourceUIState.source_ui_show_custom_confirm_state",
+      "exact_exprs": [
+        "    public void showCustomConfirm(String title, String text, String yes, String no, Runnable confirmed, Runnable denied){",
+        "        dialog.buttons.button(no, () -> {",
+        "            denied.run();",
+        "        dialog.buttons.button(yes, () -> {"
+      ],
+      "source_symbols": [
+        "source_ui_show_custom_confirm_state_input.title",
+        "source_ui_show_custom_confirm_state_input.text",
+        "source_ui_show_custom_confirm_state_input.yes",
+        "source_ui_show_custom_confirm_state_input.no",
+        "source_ui_show_custom_confirm_state_input.bundle_texts",
+        "source_ui_show_custom_confirm_state_input.mobile",
+        "source_ui_show_custom_confirm_state_input.confirmed_present",
+        "source_ui_show_custom_confirm_state_input.confirmed_throws",
+        "source_ui_show_custom_confirm_state_input.denied_present",
+        "source_ui_show_custom_confirm_state_input.denied_throws",
+        "source_ui_show_custom_confirm_state_input.event",
+        "source_ui_show_custom_confirm_state_input.show_throws",
+        "source_ui_show_custom_confirm_state_result.ops",
+        "source_ui_show_custom_confirm_state_result.dialog",
+        "source_ui_show_custom_confirm_state_result.title",
+        "source_ui_show_custom_confirm_state_result.title_display",
+        "source_ui_show_custom_confirm_state_result.text_display",
+        "source_ui_show_custom_confirm_state_result.yes_display",
+        "source_ui_show_custom_confirm_state_result.no_display",
+        "source_ui_show_custom_confirm_state_result.cont_width",
+        "source_ui_show_custom_confirm_state_result.label_align",
+        "source_ui_show_custom_confirm_state_result.line_align",
+        "source_ui_show_custom_confirm_state_result.buttons_default_size",
+        "source_ui_show_custom_confirm_state_result.buttons_default_pad",
+        "source_ui_show_custom_confirm_state_result.fill_parent",
+        "source_ui_show_custom_confirm_state_result.fill_parent_ctor",
+        "source_ui_show_custom_confirm_state_result.title_align",
+        "source_ui_show_custom_confirm_state_result.title_image_color",
+        "source_ui_show_custom_confirm_state_result.title_image_height",
+        "source_ui_show_custom_confirm_state_result.title_image_pad",
+        "source_ui_show_custom_confirm_state_result.should_pause",
+        "source_ui_show_custom_confirm_state_result.hidden_listener_registered",
+        "source_ui_show_custom_confirm_state_result.shown_listener_registered",
+        "source_ui_show_custom_confirm_state_result.shown",
+        "source_ui_show_custom_confirm_state_result.hidden",
+        "source_ui_show_custom_confirm_state_result.hide_posted",
+        "source_ui_show_custom_confirm_state_result.confirmed_run",
+        "source_ui_show_custom_confirm_state_result.denied_run",
+        "source_ui_show_custom_confirm_state_result.bundle_lookups",
+        "source_ui_show_custom_confirm_state_result.thrown_error",
+        "source_ui_show_custom_confirm_state_result.thrown_stage"
+      ],
+      "tests": [
+        "test_c08_ui_show_custom_confirm_registration",
+        "test_all_c08_ui_show_custom_confirm_input_evidence_is_exact",
+        "test_ui_show_custom_confirm_state",
+        "test_reference_graph_and_actual_c08_ui_show_custom_confirm"
+      ],
+      "runtime_proof": "/root/C08UIShowCustomConfirmProof",
+      "deferred_exprs": [
+        "UI.showCustomConfirm(String, String, String, String, Runnable, Runnable) Windows Godot proof -- debt in GOAL.md section 5: the N2936 proof runs headless on Linux here and waits for a Windows Godot run.",
+        "Presentation-descriptor frame (main-thread confirmed precedent): the BaseDialog construction and body are an ordered ops descriptor, label bundle resolution is a callee result, and the two Runnables are callee results. This slice claims the declaration, the no-button, denied-run and yes-button lines; the shared BaseDialog create, content, defaults, fill-parent, hide, confirmed-run, escape, back and show lines are owned by N2935 and the generic closing line by earlier slices, all deferred without re-claim. The function sits between show_confirm (572) and has_announcement (616) by Java order.",
+        "Arc and BaseDialog callee facts pinned: the Dialog super constructor throws IllegalArgumentException for a null title before any op; the BaseDialog constructor sets fill-parent true, centers the title with Align.center value 1, adds a whiteui accent title image growing in x at height 3 pad 4, and registers hidden and shown listeners with shouldPause false, and the body overwrites fill-parent false; Pal.accent is ffd37f; Label.setText resolves a leading at-sign or dollar through bundle.get(key, raw) with the raw text as fallback and treats null as empty, for the title, text, yes and no labels alike; Element.keyDown registers a synchronous key handler, so escape and back hide synchronously with no post, unlike closeOnBack, and there is no enter handler, no icon and no update lambda here; the no button is added before the yes button and each hides before its callback runs. The text width is 400 on mobile and 500 otherwise, wrapped, pad 4, centered on both axes, and the button defaults are 200 by 54 pad 2.",
+        "FREE-check at HEAD 342d810d: java_method exact, prefix and bare 0-hit, declaration and three characteristic body literals 0-hit in exact_exprs, shared lines deferred to N2935 without re-claim, registry stem and GD symbol 0-hit, planned files absent, N2936 free in ledger/GOAL/registry/git log, ledger 2399 / registry 25348 before slice. Canonical-only (core/ source, no /type/), mirror contracts untouched at 135. No deviation from draft."
+      ]
     }
   },
   "version": 1
