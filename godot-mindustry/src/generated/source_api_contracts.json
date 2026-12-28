@@ -173674,6 +173674,348 @@
       ],
       "runtime_proof": "/root/C08RendererTakeMapScreenshotProof",
       "rule": "Source-backed Renderer.takeMapScreenshot() state."
+    },
+    "SourceGameHeadlessState.source_control_update_state": {
+      "status": "active",
+      "source_slice": "N2947",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "source_method": "Control.update()",
+      "params": [
+        {
+          "name": "assets_present",
+          "type": "bool",
+          "schema": "source_control_update_state_input.assets_present"
+        },
+        {
+          "name": "saves_update_throws",
+          "type": "bool",
+          "schema": "source_control_update_state_input.saves_update_throws"
+        },
+        {
+          "name": "assets_update_throw_kind",
+          "type": "String",
+          "schema": "source_control_update_state_input.assets_update_throw_kind"
+        },
+        {
+          "name": "input_update_state_throws",
+          "type": "bool",
+          "schema": "source_control_update_state_input.input_update_state_throws"
+        },
+        {
+          "name": "sound_update_throws",
+          "type": "bool",
+          "schema": "source_control_update_state_input.sound_update_throws"
+        },
+        {
+          "name": "key_fullscreen",
+          "type": "bool",
+          "schema": "source_control_update_state_input.key_fullscreen"
+        },
+        {
+          "name": "settings_fullscreen",
+          "type": "bool",
+          "schema": "source_control_update_state_input.settings_fullscreen"
+        },
+        {
+          "name": "settings_get_fullscreen_throws",
+          "type": "bool",
+          "schema": "source_control_update_state_input.settings_get_fullscreen_throws"
+        },
+        {
+          "name": "set_fullscreen_throws",
+          "type": "bool",
+          "schema": "source_control_update_state_input.set_fullscreen_throws"
+        },
+        {
+          "name": "settings_put_fullscreen_throws",
+          "type": "bool",
+          "schema": "source_control_update_state_input.settings_put_fullscreen_throws"
+        },
+        {
+          "name": "player_x",
+          "type": "float",
+          "schema": "source_control_update_state_input.player_x"
+        },
+        {
+          "name": "player_y",
+          "type": "float",
+          "schema": "source_control_update_state_input.player_y"
+        },
+        {
+          "name": "player_set_throws",
+          "type": "bool",
+          "schema": "source_control_update_state_input.player_set_throws"
+        },
+        {
+          "name": "player_dead",
+          "type": "bool",
+          "schema": "source_control_update_state_input.player_dead"
+        },
+        {
+          "name": "player_unit_present",
+          "type": "bool",
+          "schema": "source_control_update_state_input.player_unit_present"
+        },
+        {
+          "name": "unit_kill_throws",
+          "type": "bool",
+          "schema": "source_control_update_state_input.unit_kill_throws"
+        },
+        {
+          "name": "camera_x",
+          "type": "float",
+          "schema": "source_control_update_state_input.camera_x"
+        },
+        {
+          "name": "camera_y",
+          "type": "float",
+          "schema": "source_control_update_state_input.camera_y"
+        },
+        {
+          "name": "unit_width",
+          "type": "float",
+          "schema": "source_control_update_state_input.unit_width"
+        },
+        {
+          "name": "unit_height",
+          "type": "float",
+          "schema": "source_control_update_state_input.unit_height"
+        },
+        {
+          "name": "unit_width_throws",
+          "type": "bool",
+          "schema": "source_control_update_state_input.unit_width_throws"
+        },
+        {
+          "name": "unit_height_throws",
+          "type": "bool",
+          "schema": "source_control_update_state_input.unit_height_throws"
+        },
+        {
+          "name": "state_name",
+          "type": "String",
+          "schema": "source_control_update_state_input.state_name"
+        },
+        {
+          "name": "input_update_throws",
+          "type": "bool",
+          "schema": "source_control_update_state_input.input_update_throws"
+        },
+        {
+          "name": "input_update_select_throws",
+          "type": "bool",
+          "schema": "source_control_update_state_input.input_update_select_throws"
+        },
+        {
+          "name": "indicators_update_throws",
+          "type": "bool",
+          "schema": "source_control_update_state_input.indicators_update_throws"
+        },
+        {
+          "name": "timer_get",
+          "type": "bool",
+          "schema": "source_control_update_state_input.timer_get"
+        },
+        {
+          "name": "timer_get_throws",
+          "type": "bool",
+          "schema": "source_control_update_state_input.timer_get_throws"
+        },
+        {
+          "name": "update_rpc_throws",
+          "type": "bool",
+          "schema": "source_control_update_state_input.update_rpc_throws"
+        },
+        {
+          "name": "core_present",
+          "type": "bool",
+          "schema": "source_control_update_state_input.core_present"
+        },
+        {
+          "name": "core_lookup_throws",
+          "type": "bool",
+          "schema": "source_control_update_state_input.core_lookup_throws"
+        },
+        {
+          "name": "net_client",
+          "type": "bool",
+          "schema": "source_control_update_state_input.net_client"
+        },
+        {
+          "name": "is_campaign",
+          "type": "bool",
+          "schema": "source_control_update_state_input.is_campaign"
+        },
+        {
+          "name": "core_items",
+          "type": "Array",
+          "schema": "source_control_update_state_input.core_items"
+        },
+        {
+          "name": "core_items_each_throw_index",
+          "type": "int",
+          "schema": "source_control_update_state_input.core_items_each_throw_index"
+        },
+        {
+          "name": "background_paused",
+          "type": "bool",
+          "schema": "source_control_update_state_input.background_paused"
+        },
+        {
+          "name": "settings_backgroundpause",
+          "type": "bool",
+          "schema": "source_control_update_state_input.settings_backgroundpause"
+        },
+        {
+          "name": "settings_get_backgroundpause_throws",
+          "type": "bool",
+          "schema": "source_control_update_state_input.settings_get_backgroundpause_throws"
+        },
+        {
+          "name": "net_active",
+          "type": "bool",
+          "schema": "source_control_update_state_input.net_active"
+        },
+        {
+          "name": "pause_disabled",
+          "type": "bool",
+          "schema": "source_control_update_state_input.pause_disabled"
+        },
+        {
+          "name": "renderer_cutscene",
+          "type": "bool",
+          "schema": "source_control_update_state_input.renderer_cutscene"
+        },
+        {
+          "name": "key_pause",
+          "type": "bool",
+          "schema": "source_control_update_state_input.key_pause"
+        },
+        {
+          "name": "after_game_over",
+          "type": "bool",
+          "schema": "source_control_update_state_input.after_game_over"
+        },
+        {
+          "name": "scene_has_dialog",
+          "type": "bool",
+          "schema": "source_control_update_state_input.scene_has_dialog"
+        },
+        {
+          "name": "scene_has_keyboard",
+          "type": "bool",
+          "schema": "source_control_update_state_input.scene_has_keyboard"
+        },
+        {
+          "name": "restart_shown",
+          "type": "bool",
+          "schema": "source_control_update_state_input.restart_shown"
+        },
+        {
+          "name": "show_pause_disabled_throws",
+          "type": "bool",
+          "schema": "source_control_update_state_input.show_pause_disabled_throws"
+        },
+        {
+          "name": "state_set_throws",
+          "type": "bool",
+          "schema": "source_control_update_state_input.state_set_throws"
+        },
+        {
+          "name": "key_menu",
+          "type": "bool",
+          "schema": "source_control_update_state_input.key_menu"
+        },
+        {
+          "name": "minimap_shown",
+          "type": "bool",
+          "schema": "source_control_update_state_input.minimap_shown"
+        },
+        {
+          "name": "chat_shown",
+          "type": "bool",
+          "schema": "source_control_update_state_input.chat_shown"
+        },
+        {
+          "name": "chat_hide_throws",
+          "type": "bool",
+          "schema": "source_control_update_state_input.chat_hide_throws"
+        },
+        {
+          "name": "paused_shown",
+          "type": "bool",
+          "schema": "source_control_update_state_input.paused_shown"
+        },
+        {
+          "name": "paused_show_throws",
+          "type": "bool",
+          "schema": "source_control_update_state_input.paused_show_throws"
+        },
+        {
+          "name": "mobile",
+          "type": "bool",
+          "schema": "source_control_update_state_input.mobile"
+        },
+        {
+          "name": "key_screenshot",
+          "type": "bool",
+          "schema": "source_control_update_state_input.key_screenshot"
+        },
+        {
+          "name": "scene_has_field",
+          "type": "bool",
+          "schema": "source_control_update_state_input.scene_has_field"
+        },
+        {
+          "name": "take_screenshot_throws",
+          "type": "bool",
+          "schema": "source_control_update_state_input.take_screenshot_throws"
+        },
+        {
+          "name": "time_update_throws",
+          "type": "bool",
+          "schema": "source_control_update_state_input.time_update_throws"
+        },
+        {
+          "name": "root_children",
+          "type": "Array",
+          "schema": "source_control_update_state_input.root_children"
+        },
+        {
+          "name": "key_back",
+          "type": "bool",
+          "schema": "source_control_update_state_input.key_back"
+        },
+        {
+          "name": "platform_hide_throws",
+          "type": "bool",
+          "schema": "source_control_update_state_input.platform_hide_throws"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "evaluated",
+        "returned_early",
+        "assets_exception_ignored",
+        "settings_fullscreen",
+        "player_x",
+        "player_y",
+        "camera_x",
+        "camera_y",
+        "state_name",
+        "unlocked",
+        "thrown_error",
+        "thrown_stage"
+      ],
+      "tests": [
+        "test_c08_control_update_registration",
+        "test_all_c08_control_update_input_evidence_is_exact",
+        "test_control_update_state",
+        "test_reference_graph_and_actual_c08_control_update"
+      ],
+      "runtime_proof": "/root/C08ControlUpdateProof",
+      "rule": "Source-backed Control.update() state."
     }
   },
   "policy": {

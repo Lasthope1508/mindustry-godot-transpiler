@@ -431777,6 +431777,774 @@
       },
       "runtime_proof": "/root/C08RendererTakeMapScreenshotProof",
       "rule": "Source-backed Renderer.takeMapScreenshot() state."
+    },
+    "source_control_update_state_input": {
+      "status": "active",
+      "owner": "SourceGameHeadlessState.source_control_update_state",
+      "source_slice": "N2947",
+      "keys": {
+        "assets_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "        if(assets == null) return;",
+          "rule": "False models assets null, absolute early return.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_update_state"
+          ]
+        },
+        "saves_update_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "        saves.update();",
+          "rule": "Whether saves update throws.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_update_state"
+          ]
+        },
+        "assets_update_throw_kind": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "            assets.update();",
+          "rule": "none, exception (ignored) or error (propagates).",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_update_state"
+          ]
+        },
+        "input_update_state_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "        input.updateState();",
+          "rule": "Whether input updateState throws.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_update_state"
+          ]
+        },
+        "sound_update_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "        sound.update();",
+          "rule": "Whether sound update throws.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_update_state"
+          ]
+        },
+        "key_fullscreen": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "        if(Core.input.keyTap(Binding.fullscreen)){",
+          "rule": "Fullscreen key tapped.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_update_state"
+          ]
+        },
+        "settings_fullscreen": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "            boolean full = settings.getBool(\"fullscreen\");",
+          "rule": "Stored fullscreen setting.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_update_state"
+          ]
+        },
+        "settings_get_fullscreen_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "            boolean full = settings.getBool(\"fullscreen\");",
+          "rule": "Whether reading fullscreen setting throws.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_update_state"
+          ]
+        },
+        "set_fullscreen_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "            graphics.setFullscreen(!full);",
+          "rule": "Whether graphics setFullscreen throws.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_update_state"
+          ]
+        },
+        "settings_put_fullscreen_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "            settings.put(\"fullscreen\", !full);",
+          "rule": "Whether storing fullscreen throws.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_update_state"
+          ]
+        },
+        "player_x": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "        if(Float.isNaN(Vars.player.x) || Float.isNaN(Vars.player.y)){",
+          "rule": "Player x, NaN triggers reset.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_update_state"
+          ]
+        },
+        "player_y": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "        if(Float.isNaN(Vars.player.x) || Float.isNaN(Vars.player.y)){",
+          "rule": "Player y, read only when x is not NaN.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_update_state"
+          ]
+        },
+        "player_set_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "            player.set(0, 0);",
+          "rule": "Whether player set throws.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_update_state"
+          ]
+        },
+        "player_dead": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "            if(!player.dead()) player.unit().kill();",
+          "rule": "Dead player skips unit kill.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_update_state"
+          ]
+        },
+        "player_unit_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "            if(!player.dead()) player.unit().kill();",
+          "rule": "False models unit null exploding at kill.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_update_state"
+          ]
+        },
+        "unit_kill_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "            if(!player.dead()) player.unit().kill();",
+          "rule": "Whether unit kill throws.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_update_state"
+          ]
+        },
+        "camera_x": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "        if(Float.isNaN(camera.position.x)) camera.position.x = world.unitWidth()/2f;",
+          "rule": "Camera x, NaN resets to half unit width.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_update_state"
+          ]
+        },
+        "camera_y": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "        if(Float.isNaN(camera.position.y)) camera.position.y = world.unitHeight()/2f;",
+          "rule": "Camera y, NaN resets to half unit height.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_update_state"
+          ]
+        },
+        "unit_width": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "        if(Float.isNaN(camera.position.x)) camera.position.x = world.unitWidth()/2f;",
+          "rule": "World unit width.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_update_state"
+          ]
+        },
+        "unit_height": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "        if(Float.isNaN(camera.position.y)) camera.position.y = world.unitHeight()/2f;",
+          "rule": "World unit height.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_update_state"
+          ]
+        },
+        "unit_width_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "        if(Float.isNaN(camera.position.x)) camera.position.x = world.unitWidth()/2f;",
+          "rule": "Whether unitWidth throws.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_update_state"
+          ]
+        },
+        "unit_height_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "        if(Float.isNaN(camera.position.y)) camera.position.y = world.unitHeight()/2f;",
+          "rule": "Whether unitHeight throws.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_update_state"
+          ]
+        },
+        "state_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "            if(!state.isPaused()){",
+          "rule": "menu, playing or paused; isGame is not menu.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_update_state"
+          ]
+        },
+        "input_update_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "            input.update();",
+          "rule": "Whether input update throws.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_update_state"
+          ]
+        },
+        "input_update_select_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "            input.updateSelectQuadtree();",
+          "rule": "Whether select quadtree update throws.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_update_state"
+          ]
+        },
+        "indicators_update_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "                indicators.update();",
+          "rule": "Whether indicators update throws.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_update_state"
+          ]
+        },
+        "timer_get": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "            if(timer.get(0, 60 * 5)){",
+          "rule": "Whether the rpc timer fires.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_update_state"
+          ]
+        },
+        "timer_get_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "            if(timer.get(0, 60 * 5)){",
+          "rule": "Whether timer get throws.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_update_state"
+          ]
+        },
+        "update_rpc_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "                platform.updateRPC();",
+          "rule": "Whether updateRPC throws.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_update_state"
+          ]
+        },
+        "core_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "            var core = state.rules.defaultTeam.core();",
+          "rule": "Whether the default team core exists.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_update_state"
+          ]
+        },
+        "core_lookup_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "            var core = state.rules.defaultTeam.core();",
+          "rule": "Whether core lookup throws.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_update_state"
+          ]
+        },
+        "net_client": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "            if(!net.client() && core != null && state.isCampaign()){",
+          "rule": "Whether this is a net client.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_update_state"
+          ]
+        },
+        "is_campaign": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "            if(!net.client() && core != null && state.isCampaign()){",
+          "rule": "Whether campaign sector present.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_update_state"
+          ]
+        },
+        "core_items": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "                core.items.each((i, a) -> i.unlock());",
+          "rule": "Core item names unlocked in order.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_update_state"
+          ]
+        },
+        "core_items_each_throw_index": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "                core.items.each((i, a) -> i.unlock());",
+          "rule": "Index whose unlock throws, minus one for none.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_update_state"
+          ]
+        },
+        "background_paused": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "            if(backgroundPaused && settings.getBool(\"backgroundpause\") && !net.active() && !state.rules.pauseDisabled){",
+          "rule": "Background paused flag.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_update_state"
+          ]
+        },
+        "settings_backgroundpause": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "            if(backgroundPaused && settings.getBool(\"backgroundpause\") && !net.active() && !state.rules.pauseDisabled){",
+          "rule": "Stored backgroundpause setting.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_update_state"
+          ]
+        },
+        "settings_get_backgroundpause_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "            if(backgroundPaused && settings.getBool(\"backgroundpause\") && !net.active() && !state.rules.pauseDisabled){",
+          "rule": "Whether reading backgroundpause throws.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_update_state"
+          ]
+        },
+        "net_active": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "            if(backgroundPaused && settings.getBool(\"backgroundpause\") && !net.active() && !state.rules.pauseDisabled){",
+          "rule": "Whether net is active.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_update_state"
+          ]
+        },
+        "pause_disabled": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "            if(backgroundPaused && settings.getBool(\"backgroundpause\") && !net.active() && !state.rules.pauseDisabled){",
+          "rule": "Whether rules disable pausing.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_update_state"
+          ]
+        },
+        "renderer_cutscene": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "            if(state.isPaused() && renderer.isCutscene()){",
+          "rule": "Whether renderer is in cutscene.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_update_state"
+          ]
+        },
+        "key_pause": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "            if(!net.client() && Core.input.keyTap(Binding.pause) && !(state.isCampaign() && state.afterGameOver) && !renderer.isCutscene() && !scene.hasDialog() && !scene.hasKeyboard() && !ui.restart.isShown() && (state.is(State.paused) || state.is(State.playing))){",
+          "rule": "Pause key tapped.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_update_state"
+          ]
+        },
+        "after_game_over": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "            if(!net.client() && Core.input.keyTap(Binding.pause) && !(state.isCampaign() && state.afterGameOver) && !renderer.isCutscene() && !scene.hasDialog() && !scene.hasKeyboard() && !ui.restart.isShown() && (state.is(State.paused) || state.is(State.playing))){",
+          "rule": "Campaign after game over flag.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_update_state"
+          ]
+        },
+        "scene_has_dialog": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "            if(!net.client() && Core.input.keyTap(Binding.pause) && !(state.isCampaign() && state.afterGameOver) && !renderer.isCutscene() && !scene.hasDialog() && !scene.hasKeyboard() && !ui.restart.isShown() && (state.is(State.paused) || state.is(State.playing))){",
+          "rule": "Whether scene has a dialog.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_update_state"
+          ]
+        },
+        "scene_has_keyboard": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "            if(!net.client() && Core.input.keyTap(Binding.pause) && !(state.isCampaign() && state.afterGameOver) && !renderer.isCutscene() && !scene.hasDialog() && !scene.hasKeyboard() && !ui.restart.isShown() && (state.is(State.paused) || state.is(State.playing))){",
+          "rule": "Whether scene has keyboard focus field.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_update_state"
+          ]
+        },
+        "restart_shown": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "            if(!net.client() && Core.input.keyTap(Binding.pause) && !(state.isCampaign() && state.afterGameOver) && !renderer.isCutscene() && !scene.hasDialog() && !scene.hasKeyboard() && !ui.restart.isShown() && (state.is(State.paused) || state.is(State.playing))){",
+          "rule": "Whether restart dialog shown.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_update_state"
+          ]
+        },
+        "show_pause_disabled_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "                    ui.hudfrag.showPauseDisabled();",
+          "rule": "Whether showPauseDisabled throws.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_update_state"
+          ]
+        },
+        "state_set_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "                state.set(State.paused);",
+          "rule": "Whether state set throws.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_update_state"
+          ]
+        },
+        "key_menu": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "            if(Core.input.keyTap(Binding.menu) && !ui.restart.isShown() && !ui.minimapfrag.shown()){",
+          "rule": "Menu key tapped.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_update_state"
+          ]
+        },
+        "minimap_shown": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "            if(Core.input.keyTap(Binding.menu) && !ui.restart.isShown() && !ui.minimapfrag.shown()){",
+          "rule": "Whether minimap shown.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_update_state"
+          ]
+        },
+        "chat_shown": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "                if(ui.chatfrag.shown()){",
+          "rule": "Whether chat shown.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_update_state"
+          ]
+        },
+        "chat_hide_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "                    ui.chatfrag.hide();",
+          "rule": "Whether chat hide throws.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_update_state"
+          ]
+        },
+        "paused_shown": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "                }else if(!ui.paused.isShown() && !scene.hasDialog()){",
+          "rule": "Whether paused dialog shown.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_update_state"
+          ]
+        },
+        "paused_show_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "                    ui.paused.show();",
+          "rule": "Whether paused show throws.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_update_state"
+          ]
+        },
+        "mobile": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "            if(!mobile && Core.input.keyTap(Binding.screenshot) && !scene.hasField() && !scene.hasKeyboard()){",
+          "rule": "Mobile blocks screenshot key.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_update_state"
+          ]
+        },
+        "key_screenshot": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "            if(!mobile && Core.input.keyTap(Binding.screenshot) && !scene.hasField() && !scene.hasKeyboard()){",
+          "rule": "Screenshot key tapped.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_update_state"
+          ]
+        },
+        "scene_has_field": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "            if(!mobile && Core.input.keyTap(Binding.screenshot) && !scene.hasField() && !scene.hasKeyboard()){",
+          "rule": "Whether scene has a text field focused.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_update_state"
+          ]
+        },
+        "take_screenshot_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "                renderer.takeMapScreenshot();",
+          "rule": "Whether screenshot callee throws.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_update_state"
+          ]
+        },
+        "time_update_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "                Time.update();",
+          "rule": "Whether Time update throws in menu.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_update_state"
+          ]
+        },
+        "root_children": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "            if(!scene.hasDialog() && !scene.root.getChildren().isEmpty() && !(scene.root.getChildren().peek() instanceof Dialog) && Core.input.keyTap(KeyCode.back)){",
+          "rule": "Root child tokens, dialog or element, peek is last.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_update_state"
+          ]
+        },
+        "key_back": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "            if(!scene.hasDialog() && !scene.root.getChildren().isEmpty() && !(scene.root.getChildren().peek() instanceof Dialog) && Core.input.keyTap(KeyCode.back)){",
+          "rule": "Back key tapped.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_update_state"
+          ]
+        },
+        "platform_hide_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "                platform.hide();",
+          "rule": "Whether platform hide throws.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_update_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ControlUpdateProof",
+      "rule": "Source-backed Control.update() state."
+    },
+    "source_control_update_state_result": {
+      "status": "active",
+      "owner": "SourceGameHeadlessState.source_control_update_state",
+      "source_slice": "N2947",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "        if(assets == null) return;",
+          "rule": "Ordered descriptor ops.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_update_state"
+          ]
+        },
+        "evaluated": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "        if(assets == null) return;",
+          "rule": "Short-circuit reads in evaluation order.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_update_state"
+          ]
+        },
+        "returned_early": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "        if(assets == null) return;",
+          "rule": "True when assets null returned.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_update_state"
+          ]
+        },
+        "assets_exception_ignored": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "        }catch(Exception ignored){",
+          "rule": "True when assets Exception was swallowed.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_update_state"
+          ]
+        },
+        "settings_fullscreen": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "            settings.put(\"fullscreen\", !full);",
+          "rule": "Fullscreen setting after toggle.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_update_state"
+          ]
+        },
+        "player_x": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "            player.set(0, 0);",
+          "rule": "Player x after NaN reset.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_update_state"
+          ]
+        },
+        "player_y": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "            player.set(0, 0);",
+          "rule": "Player y after NaN reset.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_update_state"
+          ]
+        },
+        "camera_x": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "        if(Float.isNaN(camera.position.x)) camera.position.x = world.unitWidth()/2f;",
+          "rule": "Camera x after NaN reset.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_update_state"
+          ]
+        },
+        "camera_y": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "        if(Float.isNaN(camera.position.y)) camera.position.y = world.unitHeight()/2f;",
+          "rule": "Camera y after NaN reset.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_update_state"
+          ]
+        },
+        "state_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "                state.set(State.paused);",
+          "rule": "State name after update.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_update_state"
+          ]
+        },
+        "unlocked": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "                core.items.each((i, a) -> i.unlock());",
+          "rule": "Items unlocked before any throw.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_update_state"
+          ]
+        },
+        "thrown_error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "        if(assets == null) return;",
+          "rule": "Propagating throw name, else null.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_update_state"
+          ]
+        },
+        "thrown_stage": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "        if(assets == null) return;",
+          "rule": "Propagating throw stage, else null.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_update_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ControlUpdateProof",
+      "rule": "Source-backed Control.update() state."
     }
   },
   "version": 1

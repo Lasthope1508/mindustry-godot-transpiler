@@ -404745,6 +404745,1206 @@
         "test_reference_graph_and_actual_c08_renderer_take_map_screenshot"
       ],
       "runtime_proof": "/root/C08RendererTakeMapScreenshotProof"
+    },
+    "source_control_update_state_input.assets_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_update_state",
+      "godot_symbol": "source_control_update_state_input.assets_present",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.update()",
+      "java_expr": "        if(assets == null) return;",
+      "rule": "False models assets null, absolute early return.",
+      "tests": [
+        "test_c08_control_update_registration",
+        "test_all_c08_control_update_input_evidence_is_exact",
+        "test_control_update_state",
+        "test_reference_graph_and_actual_c08_control_update"
+      ],
+      "runtime_proof": "/root/C08ControlUpdateProof"
+    },
+    "source_control_update_state_input.saves_update_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_update_state",
+      "godot_symbol": "source_control_update_state_input.saves_update_throws",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.update()",
+      "java_expr": "        saves.update();",
+      "rule": "Whether saves update throws.",
+      "tests": [
+        "test_c08_control_update_registration",
+        "test_all_c08_control_update_input_evidence_is_exact",
+        "test_control_update_state",
+        "test_reference_graph_and_actual_c08_control_update"
+      ],
+      "runtime_proof": "/root/C08ControlUpdateProof"
+    },
+    "source_control_update_state_input.assets_update_throw_kind": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_update_state",
+      "godot_symbol": "source_control_update_state_input.assets_update_throw_kind",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.update()",
+      "java_expr": "            assets.update();",
+      "rule": "none, exception (ignored) or error (propagates).",
+      "tests": [
+        "test_c08_control_update_registration",
+        "test_all_c08_control_update_input_evidence_is_exact",
+        "test_control_update_state",
+        "test_reference_graph_and_actual_c08_control_update"
+      ],
+      "runtime_proof": "/root/C08ControlUpdateProof"
+    },
+    "source_control_update_state_input.input_update_state_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_update_state",
+      "godot_symbol": "source_control_update_state_input.input_update_state_throws",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.update()",
+      "java_expr": "        input.updateState();",
+      "rule": "Whether input updateState throws.",
+      "tests": [
+        "test_c08_control_update_registration",
+        "test_all_c08_control_update_input_evidence_is_exact",
+        "test_control_update_state",
+        "test_reference_graph_and_actual_c08_control_update"
+      ],
+      "runtime_proof": "/root/C08ControlUpdateProof"
+    },
+    "source_control_update_state_input.sound_update_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_update_state",
+      "godot_symbol": "source_control_update_state_input.sound_update_throws",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.update()",
+      "java_expr": "        sound.update();",
+      "rule": "Whether sound update throws.",
+      "tests": [
+        "test_c08_control_update_registration",
+        "test_all_c08_control_update_input_evidence_is_exact",
+        "test_control_update_state",
+        "test_reference_graph_and_actual_c08_control_update"
+      ],
+      "runtime_proof": "/root/C08ControlUpdateProof"
+    },
+    "source_control_update_state_input.key_fullscreen": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_update_state",
+      "godot_symbol": "source_control_update_state_input.key_fullscreen",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.update()",
+      "java_expr": "        if(Core.input.keyTap(Binding.fullscreen)){",
+      "rule": "Fullscreen key tapped.",
+      "tests": [
+        "test_c08_control_update_registration",
+        "test_all_c08_control_update_input_evidence_is_exact",
+        "test_control_update_state",
+        "test_reference_graph_and_actual_c08_control_update"
+      ],
+      "runtime_proof": "/root/C08ControlUpdateProof"
+    },
+    "source_control_update_state_input.settings_fullscreen": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_update_state",
+      "godot_symbol": "source_control_update_state_input.settings_fullscreen",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.update()",
+      "java_expr": "            boolean full = settings.getBool(\"fullscreen\");",
+      "rule": "Stored fullscreen setting.",
+      "tests": [
+        "test_c08_control_update_registration",
+        "test_all_c08_control_update_input_evidence_is_exact",
+        "test_control_update_state",
+        "test_reference_graph_and_actual_c08_control_update"
+      ],
+      "runtime_proof": "/root/C08ControlUpdateProof"
+    },
+    "source_control_update_state_input.settings_get_fullscreen_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_update_state",
+      "godot_symbol": "source_control_update_state_input.settings_get_fullscreen_throws",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.update()",
+      "java_expr": "            boolean full = settings.getBool(\"fullscreen\");",
+      "rule": "Whether reading fullscreen setting throws.",
+      "tests": [
+        "test_c08_control_update_registration",
+        "test_all_c08_control_update_input_evidence_is_exact",
+        "test_control_update_state",
+        "test_reference_graph_and_actual_c08_control_update"
+      ],
+      "runtime_proof": "/root/C08ControlUpdateProof"
+    },
+    "source_control_update_state_input.set_fullscreen_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_update_state",
+      "godot_symbol": "source_control_update_state_input.set_fullscreen_throws",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.update()",
+      "java_expr": "            graphics.setFullscreen(!full);",
+      "rule": "Whether graphics setFullscreen throws.",
+      "tests": [
+        "test_c08_control_update_registration",
+        "test_all_c08_control_update_input_evidence_is_exact",
+        "test_control_update_state",
+        "test_reference_graph_and_actual_c08_control_update"
+      ],
+      "runtime_proof": "/root/C08ControlUpdateProof"
+    },
+    "source_control_update_state_input.settings_put_fullscreen_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_update_state",
+      "godot_symbol": "source_control_update_state_input.settings_put_fullscreen_throws",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.update()",
+      "java_expr": "            settings.put(\"fullscreen\", !full);",
+      "rule": "Whether storing fullscreen throws.",
+      "tests": [
+        "test_c08_control_update_registration",
+        "test_all_c08_control_update_input_evidence_is_exact",
+        "test_control_update_state",
+        "test_reference_graph_and_actual_c08_control_update"
+      ],
+      "runtime_proof": "/root/C08ControlUpdateProof"
+    },
+    "source_control_update_state_input.player_x": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_update_state",
+      "godot_symbol": "source_control_update_state_input.player_x",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.update()",
+      "java_expr": "        if(Float.isNaN(Vars.player.x) || Float.isNaN(Vars.player.y)){",
+      "rule": "Player x, NaN triggers reset.",
+      "tests": [
+        "test_c08_control_update_registration",
+        "test_all_c08_control_update_input_evidence_is_exact",
+        "test_control_update_state",
+        "test_reference_graph_and_actual_c08_control_update"
+      ],
+      "runtime_proof": "/root/C08ControlUpdateProof"
+    },
+    "source_control_update_state_input.player_y": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_update_state",
+      "godot_symbol": "source_control_update_state_input.player_y",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.update()",
+      "java_expr": "        if(Float.isNaN(Vars.player.x) || Float.isNaN(Vars.player.y)){",
+      "rule": "Player y, read only when x is not NaN.",
+      "tests": [
+        "test_c08_control_update_registration",
+        "test_all_c08_control_update_input_evidence_is_exact",
+        "test_control_update_state",
+        "test_reference_graph_and_actual_c08_control_update"
+      ],
+      "runtime_proof": "/root/C08ControlUpdateProof"
+    },
+    "source_control_update_state_input.player_set_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_update_state",
+      "godot_symbol": "source_control_update_state_input.player_set_throws",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.update()",
+      "java_expr": "            player.set(0, 0);",
+      "rule": "Whether player set throws.",
+      "tests": [
+        "test_c08_control_update_registration",
+        "test_all_c08_control_update_input_evidence_is_exact",
+        "test_control_update_state",
+        "test_reference_graph_and_actual_c08_control_update"
+      ],
+      "runtime_proof": "/root/C08ControlUpdateProof"
+    },
+    "source_control_update_state_input.player_dead": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_update_state",
+      "godot_symbol": "source_control_update_state_input.player_dead",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.update()",
+      "java_expr": "            if(!player.dead()) player.unit().kill();",
+      "rule": "Dead player skips unit kill.",
+      "tests": [
+        "test_c08_control_update_registration",
+        "test_all_c08_control_update_input_evidence_is_exact",
+        "test_control_update_state",
+        "test_reference_graph_and_actual_c08_control_update"
+      ],
+      "runtime_proof": "/root/C08ControlUpdateProof"
+    },
+    "source_control_update_state_input.player_unit_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_update_state",
+      "godot_symbol": "source_control_update_state_input.player_unit_present",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.update()",
+      "java_expr": "            if(!player.dead()) player.unit().kill();",
+      "rule": "False models unit null exploding at kill.",
+      "tests": [
+        "test_c08_control_update_registration",
+        "test_all_c08_control_update_input_evidence_is_exact",
+        "test_control_update_state",
+        "test_reference_graph_and_actual_c08_control_update"
+      ],
+      "runtime_proof": "/root/C08ControlUpdateProof"
+    },
+    "source_control_update_state_input.unit_kill_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_update_state",
+      "godot_symbol": "source_control_update_state_input.unit_kill_throws",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.update()",
+      "java_expr": "            if(!player.dead()) player.unit().kill();",
+      "rule": "Whether unit kill throws.",
+      "tests": [
+        "test_c08_control_update_registration",
+        "test_all_c08_control_update_input_evidence_is_exact",
+        "test_control_update_state",
+        "test_reference_graph_and_actual_c08_control_update"
+      ],
+      "runtime_proof": "/root/C08ControlUpdateProof"
+    },
+    "source_control_update_state_input.camera_x": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_update_state",
+      "godot_symbol": "source_control_update_state_input.camera_x",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.update()",
+      "java_expr": "        if(Float.isNaN(camera.position.x)) camera.position.x = world.unitWidth()/2f;",
+      "rule": "Camera x, NaN resets to half unit width.",
+      "tests": [
+        "test_c08_control_update_registration",
+        "test_all_c08_control_update_input_evidence_is_exact",
+        "test_control_update_state",
+        "test_reference_graph_and_actual_c08_control_update"
+      ],
+      "runtime_proof": "/root/C08ControlUpdateProof"
+    },
+    "source_control_update_state_input.camera_y": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_update_state",
+      "godot_symbol": "source_control_update_state_input.camera_y",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.update()",
+      "java_expr": "        if(Float.isNaN(camera.position.y)) camera.position.y = world.unitHeight()/2f;",
+      "rule": "Camera y, NaN resets to half unit height.",
+      "tests": [
+        "test_c08_control_update_registration",
+        "test_all_c08_control_update_input_evidence_is_exact",
+        "test_control_update_state",
+        "test_reference_graph_and_actual_c08_control_update"
+      ],
+      "runtime_proof": "/root/C08ControlUpdateProof"
+    },
+    "source_control_update_state_input.unit_width": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_update_state",
+      "godot_symbol": "source_control_update_state_input.unit_width",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.update()",
+      "java_expr": "        if(Float.isNaN(camera.position.x)) camera.position.x = world.unitWidth()/2f;",
+      "rule": "World unit width.",
+      "tests": [
+        "test_c08_control_update_registration",
+        "test_all_c08_control_update_input_evidence_is_exact",
+        "test_control_update_state",
+        "test_reference_graph_and_actual_c08_control_update"
+      ],
+      "runtime_proof": "/root/C08ControlUpdateProof"
+    },
+    "source_control_update_state_input.unit_height": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_update_state",
+      "godot_symbol": "source_control_update_state_input.unit_height",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.update()",
+      "java_expr": "        if(Float.isNaN(camera.position.y)) camera.position.y = world.unitHeight()/2f;",
+      "rule": "World unit height.",
+      "tests": [
+        "test_c08_control_update_registration",
+        "test_all_c08_control_update_input_evidence_is_exact",
+        "test_control_update_state",
+        "test_reference_graph_and_actual_c08_control_update"
+      ],
+      "runtime_proof": "/root/C08ControlUpdateProof"
+    },
+    "source_control_update_state_input.unit_width_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_update_state",
+      "godot_symbol": "source_control_update_state_input.unit_width_throws",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.update()",
+      "java_expr": "        if(Float.isNaN(camera.position.x)) camera.position.x = world.unitWidth()/2f;",
+      "rule": "Whether unitWidth throws.",
+      "tests": [
+        "test_c08_control_update_registration",
+        "test_all_c08_control_update_input_evidence_is_exact",
+        "test_control_update_state",
+        "test_reference_graph_and_actual_c08_control_update"
+      ],
+      "runtime_proof": "/root/C08ControlUpdateProof"
+    },
+    "source_control_update_state_input.unit_height_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_update_state",
+      "godot_symbol": "source_control_update_state_input.unit_height_throws",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.update()",
+      "java_expr": "        if(Float.isNaN(camera.position.y)) camera.position.y = world.unitHeight()/2f;",
+      "rule": "Whether unitHeight throws.",
+      "tests": [
+        "test_c08_control_update_registration",
+        "test_all_c08_control_update_input_evidence_is_exact",
+        "test_control_update_state",
+        "test_reference_graph_and_actual_c08_control_update"
+      ],
+      "runtime_proof": "/root/C08ControlUpdateProof"
+    },
+    "source_control_update_state_input.state_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_update_state",
+      "godot_symbol": "source_control_update_state_input.state_name",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.update()",
+      "java_expr": "            if(!state.isPaused()){",
+      "rule": "menu, playing or paused; isGame is not menu.",
+      "tests": [
+        "test_c08_control_update_registration",
+        "test_all_c08_control_update_input_evidence_is_exact",
+        "test_control_update_state",
+        "test_reference_graph_and_actual_c08_control_update"
+      ],
+      "runtime_proof": "/root/C08ControlUpdateProof"
+    },
+    "source_control_update_state_input.input_update_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_update_state",
+      "godot_symbol": "source_control_update_state_input.input_update_throws",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.update()",
+      "java_expr": "            input.update();",
+      "rule": "Whether input update throws.",
+      "tests": [
+        "test_c08_control_update_registration",
+        "test_all_c08_control_update_input_evidence_is_exact",
+        "test_control_update_state",
+        "test_reference_graph_and_actual_c08_control_update"
+      ],
+      "runtime_proof": "/root/C08ControlUpdateProof"
+    },
+    "source_control_update_state_input.input_update_select_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_update_state",
+      "godot_symbol": "source_control_update_state_input.input_update_select_throws",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.update()",
+      "java_expr": "            input.updateSelectQuadtree();",
+      "rule": "Whether select quadtree update throws.",
+      "tests": [
+        "test_c08_control_update_registration",
+        "test_all_c08_control_update_input_evidence_is_exact",
+        "test_control_update_state",
+        "test_reference_graph_and_actual_c08_control_update"
+      ],
+      "runtime_proof": "/root/C08ControlUpdateProof"
+    },
+    "source_control_update_state_input.indicators_update_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_update_state",
+      "godot_symbol": "source_control_update_state_input.indicators_update_throws",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.update()",
+      "java_expr": "                indicators.update();",
+      "rule": "Whether indicators update throws.",
+      "tests": [
+        "test_c08_control_update_registration",
+        "test_all_c08_control_update_input_evidence_is_exact",
+        "test_control_update_state",
+        "test_reference_graph_and_actual_c08_control_update"
+      ],
+      "runtime_proof": "/root/C08ControlUpdateProof"
+    },
+    "source_control_update_state_input.timer_get": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_update_state",
+      "godot_symbol": "source_control_update_state_input.timer_get",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.update()",
+      "java_expr": "            if(timer.get(0, 60 * 5)){",
+      "rule": "Whether the rpc timer fires.",
+      "tests": [
+        "test_c08_control_update_registration",
+        "test_all_c08_control_update_input_evidence_is_exact",
+        "test_control_update_state",
+        "test_reference_graph_and_actual_c08_control_update"
+      ],
+      "runtime_proof": "/root/C08ControlUpdateProof"
+    },
+    "source_control_update_state_input.timer_get_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_update_state",
+      "godot_symbol": "source_control_update_state_input.timer_get_throws",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.update()",
+      "java_expr": "            if(timer.get(0, 60 * 5)){",
+      "rule": "Whether timer get throws.",
+      "tests": [
+        "test_c08_control_update_registration",
+        "test_all_c08_control_update_input_evidence_is_exact",
+        "test_control_update_state",
+        "test_reference_graph_and_actual_c08_control_update"
+      ],
+      "runtime_proof": "/root/C08ControlUpdateProof"
+    },
+    "source_control_update_state_input.update_rpc_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_update_state",
+      "godot_symbol": "source_control_update_state_input.update_rpc_throws",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.update()",
+      "java_expr": "                platform.updateRPC();",
+      "rule": "Whether updateRPC throws.",
+      "tests": [
+        "test_c08_control_update_registration",
+        "test_all_c08_control_update_input_evidence_is_exact",
+        "test_control_update_state",
+        "test_reference_graph_and_actual_c08_control_update"
+      ],
+      "runtime_proof": "/root/C08ControlUpdateProof"
+    },
+    "source_control_update_state_input.core_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_update_state",
+      "godot_symbol": "source_control_update_state_input.core_present",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.update()",
+      "java_expr": "            var core = state.rules.defaultTeam.core();",
+      "rule": "Whether the default team core exists.",
+      "tests": [
+        "test_c08_control_update_registration",
+        "test_all_c08_control_update_input_evidence_is_exact",
+        "test_control_update_state",
+        "test_reference_graph_and_actual_c08_control_update"
+      ],
+      "runtime_proof": "/root/C08ControlUpdateProof"
+    },
+    "source_control_update_state_input.core_lookup_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_update_state",
+      "godot_symbol": "source_control_update_state_input.core_lookup_throws",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.update()",
+      "java_expr": "            var core = state.rules.defaultTeam.core();",
+      "rule": "Whether core lookup throws.",
+      "tests": [
+        "test_c08_control_update_registration",
+        "test_all_c08_control_update_input_evidence_is_exact",
+        "test_control_update_state",
+        "test_reference_graph_and_actual_c08_control_update"
+      ],
+      "runtime_proof": "/root/C08ControlUpdateProof"
+    },
+    "source_control_update_state_input.net_client": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_update_state",
+      "godot_symbol": "source_control_update_state_input.net_client",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.update()",
+      "java_expr": "            if(!net.client() && core != null && state.isCampaign()){",
+      "rule": "Whether this is a net client.",
+      "tests": [
+        "test_c08_control_update_registration",
+        "test_all_c08_control_update_input_evidence_is_exact",
+        "test_control_update_state",
+        "test_reference_graph_and_actual_c08_control_update"
+      ],
+      "runtime_proof": "/root/C08ControlUpdateProof"
+    },
+    "source_control_update_state_input.is_campaign": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_update_state",
+      "godot_symbol": "source_control_update_state_input.is_campaign",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.update()",
+      "java_expr": "            if(!net.client() && core != null && state.isCampaign()){",
+      "rule": "Whether campaign sector present.",
+      "tests": [
+        "test_c08_control_update_registration",
+        "test_all_c08_control_update_input_evidence_is_exact",
+        "test_control_update_state",
+        "test_reference_graph_and_actual_c08_control_update"
+      ],
+      "runtime_proof": "/root/C08ControlUpdateProof"
+    },
+    "source_control_update_state_input.core_items": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_update_state",
+      "godot_symbol": "source_control_update_state_input.core_items",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.update()",
+      "java_expr": "                core.items.each((i, a) -> i.unlock());",
+      "rule": "Core item names unlocked in order.",
+      "tests": [
+        "test_c08_control_update_registration",
+        "test_all_c08_control_update_input_evidence_is_exact",
+        "test_control_update_state",
+        "test_reference_graph_and_actual_c08_control_update"
+      ],
+      "runtime_proof": "/root/C08ControlUpdateProof"
+    },
+    "source_control_update_state_input.core_items_each_throw_index": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_update_state",
+      "godot_symbol": "source_control_update_state_input.core_items_each_throw_index",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.update()",
+      "java_expr": "                core.items.each((i, a) -> i.unlock());",
+      "rule": "Index whose unlock throws, minus one for none.",
+      "tests": [
+        "test_c08_control_update_registration",
+        "test_all_c08_control_update_input_evidence_is_exact",
+        "test_control_update_state",
+        "test_reference_graph_and_actual_c08_control_update"
+      ],
+      "runtime_proof": "/root/C08ControlUpdateProof"
+    },
+    "source_control_update_state_input.background_paused": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_update_state",
+      "godot_symbol": "source_control_update_state_input.background_paused",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.update()",
+      "java_expr": "            if(backgroundPaused && settings.getBool(\"backgroundpause\") && !net.active() && !state.rules.pauseDisabled){",
+      "rule": "Background paused flag.",
+      "tests": [
+        "test_c08_control_update_registration",
+        "test_all_c08_control_update_input_evidence_is_exact",
+        "test_control_update_state",
+        "test_reference_graph_and_actual_c08_control_update"
+      ],
+      "runtime_proof": "/root/C08ControlUpdateProof"
+    },
+    "source_control_update_state_input.settings_backgroundpause": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_update_state",
+      "godot_symbol": "source_control_update_state_input.settings_backgroundpause",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.update()",
+      "java_expr": "            if(backgroundPaused && settings.getBool(\"backgroundpause\") && !net.active() && !state.rules.pauseDisabled){",
+      "rule": "Stored backgroundpause setting.",
+      "tests": [
+        "test_c08_control_update_registration",
+        "test_all_c08_control_update_input_evidence_is_exact",
+        "test_control_update_state",
+        "test_reference_graph_and_actual_c08_control_update"
+      ],
+      "runtime_proof": "/root/C08ControlUpdateProof"
+    },
+    "source_control_update_state_input.settings_get_backgroundpause_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_update_state",
+      "godot_symbol": "source_control_update_state_input.settings_get_backgroundpause_throws",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.update()",
+      "java_expr": "            if(backgroundPaused && settings.getBool(\"backgroundpause\") && !net.active() && !state.rules.pauseDisabled){",
+      "rule": "Whether reading backgroundpause throws.",
+      "tests": [
+        "test_c08_control_update_registration",
+        "test_all_c08_control_update_input_evidence_is_exact",
+        "test_control_update_state",
+        "test_reference_graph_and_actual_c08_control_update"
+      ],
+      "runtime_proof": "/root/C08ControlUpdateProof"
+    },
+    "source_control_update_state_input.net_active": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_update_state",
+      "godot_symbol": "source_control_update_state_input.net_active",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.update()",
+      "java_expr": "            if(backgroundPaused && settings.getBool(\"backgroundpause\") && !net.active() && !state.rules.pauseDisabled){",
+      "rule": "Whether net is active.",
+      "tests": [
+        "test_c08_control_update_registration",
+        "test_all_c08_control_update_input_evidence_is_exact",
+        "test_control_update_state",
+        "test_reference_graph_and_actual_c08_control_update"
+      ],
+      "runtime_proof": "/root/C08ControlUpdateProof"
+    },
+    "source_control_update_state_input.pause_disabled": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_update_state",
+      "godot_symbol": "source_control_update_state_input.pause_disabled",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.update()",
+      "java_expr": "            if(backgroundPaused && settings.getBool(\"backgroundpause\") && !net.active() && !state.rules.pauseDisabled){",
+      "rule": "Whether rules disable pausing.",
+      "tests": [
+        "test_c08_control_update_registration",
+        "test_all_c08_control_update_input_evidence_is_exact",
+        "test_control_update_state",
+        "test_reference_graph_and_actual_c08_control_update"
+      ],
+      "runtime_proof": "/root/C08ControlUpdateProof"
+    },
+    "source_control_update_state_input.renderer_cutscene": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_update_state",
+      "godot_symbol": "source_control_update_state_input.renderer_cutscene",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.update()",
+      "java_expr": "            if(state.isPaused() && renderer.isCutscene()){",
+      "rule": "Whether renderer is in cutscene.",
+      "tests": [
+        "test_c08_control_update_registration",
+        "test_all_c08_control_update_input_evidence_is_exact",
+        "test_control_update_state",
+        "test_reference_graph_and_actual_c08_control_update"
+      ],
+      "runtime_proof": "/root/C08ControlUpdateProof"
+    },
+    "source_control_update_state_input.key_pause": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_update_state",
+      "godot_symbol": "source_control_update_state_input.key_pause",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.update()",
+      "java_expr": "            if(!net.client() && Core.input.keyTap(Binding.pause) && !(state.isCampaign() && state.afterGameOver) && !renderer.isCutscene() && !scene.hasDialog() && !scene.hasKeyboard() && !ui.restart.isShown() && (state.is(State.paused) || state.is(State.playing))){",
+      "rule": "Pause key tapped.",
+      "tests": [
+        "test_c08_control_update_registration",
+        "test_all_c08_control_update_input_evidence_is_exact",
+        "test_control_update_state",
+        "test_reference_graph_and_actual_c08_control_update"
+      ],
+      "runtime_proof": "/root/C08ControlUpdateProof"
+    },
+    "source_control_update_state_input.after_game_over": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_update_state",
+      "godot_symbol": "source_control_update_state_input.after_game_over",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.update()",
+      "java_expr": "            if(!net.client() && Core.input.keyTap(Binding.pause) && !(state.isCampaign() && state.afterGameOver) && !renderer.isCutscene() && !scene.hasDialog() && !scene.hasKeyboard() && !ui.restart.isShown() && (state.is(State.paused) || state.is(State.playing))){",
+      "rule": "Campaign after game over flag.",
+      "tests": [
+        "test_c08_control_update_registration",
+        "test_all_c08_control_update_input_evidence_is_exact",
+        "test_control_update_state",
+        "test_reference_graph_and_actual_c08_control_update"
+      ],
+      "runtime_proof": "/root/C08ControlUpdateProof"
+    },
+    "source_control_update_state_input.scene_has_dialog": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_update_state",
+      "godot_symbol": "source_control_update_state_input.scene_has_dialog",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.update()",
+      "java_expr": "            if(!net.client() && Core.input.keyTap(Binding.pause) && !(state.isCampaign() && state.afterGameOver) && !renderer.isCutscene() && !scene.hasDialog() && !scene.hasKeyboard() && !ui.restart.isShown() && (state.is(State.paused) || state.is(State.playing))){",
+      "rule": "Whether scene has a dialog.",
+      "tests": [
+        "test_c08_control_update_registration",
+        "test_all_c08_control_update_input_evidence_is_exact",
+        "test_control_update_state",
+        "test_reference_graph_and_actual_c08_control_update"
+      ],
+      "runtime_proof": "/root/C08ControlUpdateProof"
+    },
+    "source_control_update_state_input.scene_has_keyboard": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_update_state",
+      "godot_symbol": "source_control_update_state_input.scene_has_keyboard",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.update()",
+      "java_expr": "            if(!net.client() && Core.input.keyTap(Binding.pause) && !(state.isCampaign() && state.afterGameOver) && !renderer.isCutscene() && !scene.hasDialog() && !scene.hasKeyboard() && !ui.restart.isShown() && (state.is(State.paused) || state.is(State.playing))){",
+      "rule": "Whether scene has keyboard focus field.",
+      "tests": [
+        "test_c08_control_update_registration",
+        "test_all_c08_control_update_input_evidence_is_exact",
+        "test_control_update_state",
+        "test_reference_graph_and_actual_c08_control_update"
+      ],
+      "runtime_proof": "/root/C08ControlUpdateProof"
+    },
+    "source_control_update_state_input.restart_shown": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_update_state",
+      "godot_symbol": "source_control_update_state_input.restart_shown",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.update()",
+      "java_expr": "            if(!net.client() && Core.input.keyTap(Binding.pause) && !(state.isCampaign() && state.afterGameOver) && !renderer.isCutscene() && !scene.hasDialog() && !scene.hasKeyboard() && !ui.restart.isShown() && (state.is(State.paused) || state.is(State.playing))){",
+      "rule": "Whether restart dialog shown.",
+      "tests": [
+        "test_c08_control_update_registration",
+        "test_all_c08_control_update_input_evidence_is_exact",
+        "test_control_update_state",
+        "test_reference_graph_and_actual_c08_control_update"
+      ],
+      "runtime_proof": "/root/C08ControlUpdateProof"
+    },
+    "source_control_update_state_input.show_pause_disabled_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_update_state",
+      "godot_symbol": "source_control_update_state_input.show_pause_disabled_throws",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.update()",
+      "java_expr": "                    ui.hudfrag.showPauseDisabled();",
+      "rule": "Whether showPauseDisabled throws.",
+      "tests": [
+        "test_c08_control_update_registration",
+        "test_all_c08_control_update_input_evidence_is_exact",
+        "test_control_update_state",
+        "test_reference_graph_and_actual_c08_control_update"
+      ],
+      "runtime_proof": "/root/C08ControlUpdateProof"
+    },
+    "source_control_update_state_input.state_set_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_update_state",
+      "godot_symbol": "source_control_update_state_input.state_set_throws",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.update()",
+      "java_expr": "                state.set(State.paused);",
+      "rule": "Whether state set throws.",
+      "tests": [
+        "test_c08_control_update_registration",
+        "test_all_c08_control_update_input_evidence_is_exact",
+        "test_control_update_state",
+        "test_reference_graph_and_actual_c08_control_update"
+      ],
+      "runtime_proof": "/root/C08ControlUpdateProof"
+    },
+    "source_control_update_state_input.key_menu": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_update_state",
+      "godot_symbol": "source_control_update_state_input.key_menu",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.update()",
+      "java_expr": "            if(Core.input.keyTap(Binding.menu) && !ui.restart.isShown() && !ui.minimapfrag.shown()){",
+      "rule": "Menu key tapped.",
+      "tests": [
+        "test_c08_control_update_registration",
+        "test_all_c08_control_update_input_evidence_is_exact",
+        "test_control_update_state",
+        "test_reference_graph_and_actual_c08_control_update"
+      ],
+      "runtime_proof": "/root/C08ControlUpdateProof"
+    },
+    "source_control_update_state_input.minimap_shown": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_update_state",
+      "godot_symbol": "source_control_update_state_input.minimap_shown",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.update()",
+      "java_expr": "            if(Core.input.keyTap(Binding.menu) && !ui.restart.isShown() && !ui.minimapfrag.shown()){",
+      "rule": "Whether minimap shown.",
+      "tests": [
+        "test_c08_control_update_registration",
+        "test_all_c08_control_update_input_evidence_is_exact",
+        "test_control_update_state",
+        "test_reference_graph_and_actual_c08_control_update"
+      ],
+      "runtime_proof": "/root/C08ControlUpdateProof"
+    },
+    "source_control_update_state_input.chat_shown": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_update_state",
+      "godot_symbol": "source_control_update_state_input.chat_shown",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.update()",
+      "java_expr": "                if(ui.chatfrag.shown()){",
+      "rule": "Whether chat shown.",
+      "tests": [
+        "test_c08_control_update_registration",
+        "test_all_c08_control_update_input_evidence_is_exact",
+        "test_control_update_state",
+        "test_reference_graph_and_actual_c08_control_update"
+      ],
+      "runtime_proof": "/root/C08ControlUpdateProof"
+    },
+    "source_control_update_state_input.chat_hide_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_update_state",
+      "godot_symbol": "source_control_update_state_input.chat_hide_throws",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.update()",
+      "java_expr": "                    ui.chatfrag.hide();",
+      "rule": "Whether chat hide throws.",
+      "tests": [
+        "test_c08_control_update_registration",
+        "test_all_c08_control_update_input_evidence_is_exact",
+        "test_control_update_state",
+        "test_reference_graph_and_actual_c08_control_update"
+      ],
+      "runtime_proof": "/root/C08ControlUpdateProof"
+    },
+    "source_control_update_state_input.paused_shown": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_update_state",
+      "godot_symbol": "source_control_update_state_input.paused_shown",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.update()",
+      "java_expr": "                }else if(!ui.paused.isShown() && !scene.hasDialog()){",
+      "rule": "Whether paused dialog shown.",
+      "tests": [
+        "test_c08_control_update_registration",
+        "test_all_c08_control_update_input_evidence_is_exact",
+        "test_control_update_state",
+        "test_reference_graph_and_actual_c08_control_update"
+      ],
+      "runtime_proof": "/root/C08ControlUpdateProof"
+    },
+    "source_control_update_state_input.paused_show_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_update_state",
+      "godot_symbol": "source_control_update_state_input.paused_show_throws",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.update()",
+      "java_expr": "                    ui.paused.show();",
+      "rule": "Whether paused show throws.",
+      "tests": [
+        "test_c08_control_update_registration",
+        "test_all_c08_control_update_input_evidence_is_exact",
+        "test_control_update_state",
+        "test_reference_graph_and_actual_c08_control_update"
+      ],
+      "runtime_proof": "/root/C08ControlUpdateProof"
+    },
+    "source_control_update_state_input.mobile": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_update_state",
+      "godot_symbol": "source_control_update_state_input.mobile",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.update()",
+      "java_expr": "            if(!mobile && Core.input.keyTap(Binding.screenshot) && !scene.hasField() && !scene.hasKeyboard()){",
+      "rule": "Mobile blocks screenshot key.",
+      "tests": [
+        "test_c08_control_update_registration",
+        "test_all_c08_control_update_input_evidence_is_exact",
+        "test_control_update_state",
+        "test_reference_graph_and_actual_c08_control_update"
+      ],
+      "runtime_proof": "/root/C08ControlUpdateProof"
+    },
+    "source_control_update_state_input.key_screenshot": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_update_state",
+      "godot_symbol": "source_control_update_state_input.key_screenshot",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.update()",
+      "java_expr": "            if(!mobile && Core.input.keyTap(Binding.screenshot) && !scene.hasField() && !scene.hasKeyboard()){",
+      "rule": "Screenshot key tapped.",
+      "tests": [
+        "test_c08_control_update_registration",
+        "test_all_c08_control_update_input_evidence_is_exact",
+        "test_control_update_state",
+        "test_reference_graph_and_actual_c08_control_update"
+      ],
+      "runtime_proof": "/root/C08ControlUpdateProof"
+    },
+    "source_control_update_state_input.scene_has_field": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_update_state",
+      "godot_symbol": "source_control_update_state_input.scene_has_field",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.update()",
+      "java_expr": "            if(!mobile && Core.input.keyTap(Binding.screenshot) && !scene.hasField() && !scene.hasKeyboard()){",
+      "rule": "Whether scene has a text field focused.",
+      "tests": [
+        "test_c08_control_update_registration",
+        "test_all_c08_control_update_input_evidence_is_exact",
+        "test_control_update_state",
+        "test_reference_graph_and_actual_c08_control_update"
+      ],
+      "runtime_proof": "/root/C08ControlUpdateProof"
+    },
+    "source_control_update_state_input.take_screenshot_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_update_state",
+      "godot_symbol": "source_control_update_state_input.take_screenshot_throws",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.update()",
+      "java_expr": "                renderer.takeMapScreenshot();",
+      "rule": "Whether screenshot callee throws.",
+      "tests": [
+        "test_c08_control_update_registration",
+        "test_all_c08_control_update_input_evidence_is_exact",
+        "test_control_update_state",
+        "test_reference_graph_and_actual_c08_control_update"
+      ],
+      "runtime_proof": "/root/C08ControlUpdateProof"
+    },
+    "source_control_update_state_input.time_update_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_update_state",
+      "godot_symbol": "source_control_update_state_input.time_update_throws",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.update()",
+      "java_expr": "                Time.update();",
+      "rule": "Whether Time update throws in menu.",
+      "tests": [
+        "test_c08_control_update_registration",
+        "test_all_c08_control_update_input_evidence_is_exact",
+        "test_control_update_state",
+        "test_reference_graph_and_actual_c08_control_update"
+      ],
+      "runtime_proof": "/root/C08ControlUpdateProof"
+    },
+    "source_control_update_state_input.root_children": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_update_state",
+      "godot_symbol": "source_control_update_state_input.root_children",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.update()",
+      "java_expr": "            if(!scene.hasDialog() && !scene.root.getChildren().isEmpty() && !(scene.root.getChildren().peek() instanceof Dialog) && Core.input.keyTap(KeyCode.back)){",
+      "rule": "Root child tokens, dialog or element, peek is last.",
+      "tests": [
+        "test_c08_control_update_registration",
+        "test_all_c08_control_update_input_evidence_is_exact",
+        "test_control_update_state",
+        "test_reference_graph_and_actual_c08_control_update"
+      ],
+      "runtime_proof": "/root/C08ControlUpdateProof"
+    },
+    "source_control_update_state_input.key_back": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_update_state",
+      "godot_symbol": "source_control_update_state_input.key_back",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.update()",
+      "java_expr": "            if(!scene.hasDialog() && !scene.root.getChildren().isEmpty() && !(scene.root.getChildren().peek() instanceof Dialog) && Core.input.keyTap(KeyCode.back)){",
+      "rule": "Back key tapped.",
+      "tests": [
+        "test_c08_control_update_registration",
+        "test_all_c08_control_update_input_evidence_is_exact",
+        "test_control_update_state",
+        "test_reference_graph_and_actual_c08_control_update"
+      ],
+      "runtime_proof": "/root/C08ControlUpdateProof"
+    },
+    "source_control_update_state_input.platform_hide_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_update_state",
+      "godot_symbol": "source_control_update_state_input.platform_hide_throws",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.update()",
+      "java_expr": "                platform.hide();",
+      "rule": "Whether platform hide throws.",
+      "tests": [
+        "test_c08_control_update_registration",
+        "test_all_c08_control_update_input_evidence_is_exact",
+        "test_control_update_state",
+        "test_reference_graph_and_actual_c08_control_update"
+      ],
+      "runtime_proof": "/root/C08ControlUpdateProof"
+    },
+    "source_control_update_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_update_state",
+      "godot_symbol": "source_control_update_state_result.ops",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.update()",
+      "java_expr": "        if(assets == null) return;",
+      "rule": "Ordered descriptor ops.",
+      "tests": [
+        "test_c08_control_update_registration",
+        "test_all_c08_control_update_input_evidence_is_exact",
+        "test_control_update_state",
+        "test_reference_graph_and_actual_c08_control_update"
+      ],
+      "runtime_proof": "/root/C08ControlUpdateProof"
+    },
+    "source_control_update_state_result.evaluated": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_update_state",
+      "godot_symbol": "source_control_update_state_result.evaluated",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.update()",
+      "java_expr": "        if(assets == null) return;",
+      "rule": "Short-circuit reads in evaluation order.",
+      "tests": [
+        "test_c08_control_update_registration",
+        "test_all_c08_control_update_input_evidence_is_exact",
+        "test_control_update_state",
+        "test_reference_graph_and_actual_c08_control_update"
+      ],
+      "runtime_proof": "/root/C08ControlUpdateProof"
+    },
+    "source_control_update_state_result.returned_early": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_update_state",
+      "godot_symbol": "source_control_update_state_result.returned_early",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.update()",
+      "java_expr": "        if(assets == null) return;",
+      "rule": "True when assets null returned.",
+      "tests": [
+        "test_c08_control_update_registration",
+        "test_all_c08_control_update_input_evidence_is_exact",
+        "test_control_update_state",
+        "test_reference_graph_and_actual_c08_control_update"
+      ],
+      "runtime_proof": "/root/C08ControlUpdateProof"
+    },
+    "source_control_update_state_result.assets_exception_ignored": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_update_state",
+      "godot_symbol": "source_control_update_state_result.assets_exception_ignored",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.update()",
+      "java_expr": "        }catch(Exception ignored){",
+      "rule": "True when assets Exception was swallowed.",
+      "tests": [
+        "test_c08_control_update_registration",
+        "test_all_c08_control_update_input_evidence_is_exact",
+        "test_control_update_state",
+        "test_reference_graph_and_actual_c08_control_update"
+      ],
+      "runtime_proof": "/root/C08ControlUpdateProof"
+    },
+    "source_control_update_state_result.settings_fullscreen": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_update_state",
+      "godot_symbol": "source_control_update_state_result.settings_fullscreen",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.update()",
+      "java_expr": "            settings.put(\"fullscreen\", !full);",
+      "rule": "Fullscreen setting after toggle.",
+      "tests": [
+        "test_c08_control_update_registration",
+        "test_all_c08_control_update_input_evidence_is_exact",
+        "test_control_update_state",
+        "test_reference_graph_and_actual_c08_control_update"
+      ],
+      "runtime_proof": "/root/C08ControlUpdateProof"
+    },
+    "source_control_update_state_result.player_x": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_update_state",
+      "godot_symbol": "source_control_update_state_result.player_x",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.update()",
+      "java_expr": "            player.set(0, 0);",
+      "rule": "Player x after NaN reset.",
+      "tests": [
+        "test_c08_control_update_registration",
+        "test_all_c08_control_update_input_evidence_is_exact",
+        "test_control_update_state",
+        "test_reference_graph_and_actual_c08_control_update"
+      ],
+      "runtime_proof": "/root/C08ControlUpdateProof"
+    },
+    "source_control_update_state_result.player_y": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_update_state",
+      "godot_symbol": "source_control_update_state_result.player_y",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.update()",
+      "java_expr": "            player.set(0, 0);",
+      "rule": "Player y after NaN reset.",
+      "tests": [
+        "test_c08_control_update_registration",
+        "test_all_c08_control_update_input_evidence_is_exact",
+        "test_control_update_state",
+        "test_reference_graph_and_actual_c08_control_update"
+      ],
+      "runtime_proof": "/root/C08ControlUpdateProof"
+    },
+    "source_control_update_state_result.camera_x": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_update_state",
+      "godot_symbol": "source_control_update_state_result.camera_x",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.update()",
+      "java_expr": "        if(Float.isNaN(camera.position.x)) camera.position.x = world.unitWidth()/2f;",
+      "rule": "Camera x after NaN reset.",
+      "tests": [
+        "test_c08_control_update_registration",
+        "test_all_c08_control_update_input_evidence_is_exact",
+        "test_control_update_state",
+        "test_reference_graph_and_actual_c08_control_update"
+      ],
+      "runtime_proof": "/root/C08ControlUpdateProof"
+    },
+    "source_control_update_state_result.camera_y": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_update_state",
+      "godot_symbol": "source_control_update_state_result.camera_y",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.update()",
+      "java_expr": "        if(Float.isNaN(camera.position.y)) camera.position.y = world.unitHeight()/2f;",
+      "rule": "Camera y after NaN reset.",
+      "tests": [
+        "test_c08_control_update_registration",
+        "test_all_c08_control_update_input_evidence_is_exact",
+        "test_control_update_state",
+        "test_reference_graph_and_actual_c08_control_update"
+      ],
+      "runtime_proof": "/root/C08ControlUpdateProof"
+    },
+    "source_control_update_state_result.state_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_update_state",
+      "godot_symbol": "source_control_update_state_result.state_name",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.update()",
+      "java_expr": "                state.set(State.paused);",
+      "rule": "State name after update.",
+      "tests": [
+        "test_c08_control_update_registration",
+        "test_all_c08_control_update_input_evidence_is_exact",
+        "test_control_update_state",
+        "test_reference_graph_and_actual_c08_control_update"
+      ],
+      "runtime_proof": "/root/C08ControlUpdateProof"
+    },
+    "source_control_update_state_result.unlocked": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_update_state",
+      "godot_symbol": "source_control_update_state_result.unlocked",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.update()",
+      "java_expr": "                core.items.each((i, a) -> i.unlock());",
+      "rule": "Items unlocked before any throw.",
+      "tests": [
+        "test_c08_control_update_registration",
+        "test_all_c08_control_update_input_evidence_is_exact",
+        "test_control_update_state",
+        "test_reference_graph_and_actual_c08_control_update"
+      ],
+      "runtime_proof": "/root/C08ControlUpdateProof"
+    },
+    "source_control_update_state_result.thrown_error": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_update_state",
+      "godot_symbol": "source_control_update_state_result.thrown_error",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.update()",
+      "java_expr": "        if(assets == null) return;",
+      "rule": "Propagating throw name, else null.",
+      "tests": [
+        "test_c08_control_update_registration",
+        "test_all_c08_control_update_input_evidence_is_exact",
+        "test_control_update_state",
+        "test_reference_graph_and_actual_c08_control_update"
+      ],
+      "runtime_proof": "/root/C08ControlUpdateProof"
+    },
+    "source_control_update_state_result.thrown_stage": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_update_state",
+      "godot_symbol": "source_control_update_state_result.thrown_stage",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.update()",
+      "java_expr": "        if(assets == null) return;",
+      "rule": "Propagating throw stage, else null.",
+      "tests": [
+        "test_c08_control_update_registration",
+        "test_all_c08_control_update_input_evidence_is_exact",
+        "test_control_update_state",
+        "test_reference_graph_and_actual_c08_control_update"
+      ],
+      "runtime_proof": "/root/C08ControlUpdateProof"
     }
   },
   "version": 1

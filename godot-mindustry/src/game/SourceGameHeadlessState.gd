@@ -473,3 +473,295 @@ static func source_control_init_state(uiscale_changed: bool, delta: float) -> Di
 	dialog_ops.append(["dialog_show"])
 	ops.append(["post", ["post", dialog_ops]])
 	return {"ops": ops, "dialog_shown": true, "countdown_after": countdown_after, "label_seconds": label_seconds, "exit_ops": exit_ops, "ok_ops": ok_ops}
+
+# Control.update() (Control.java:668-762, N2947):
+# descriptor frame -- assets null returns
+# before anything; saves then assets update
+# with Exception swallowed but Error escaping;
+# input state, sound, fullscreen toggle reading
+# the setting before graphics then storing;
+# NaN player reset with y read only when x is
+# clean, unit kill unless dead; NaN camera
+# axes reset independently. Game branch: input,
+# quadtree, indicators unless paused, rpc timer
+# 0/300, core unlock short-circuit, background
+# re-pause, cutscene unpause, pause key chain
+# short-circuit in Java order, after game over
+# forcing paused after the key, menu key chat
+# or paused dialog, screenshot unless mobile.
+# Menu branch: time unless paused, back chain
+# hiding the platform. Every stage throw cuts
+# the rest; no outer try finally. After init
+# (631), Java order, last Control method.
+static func source_control_update_state(assets_present: bool, saves_update_throws: bool, assets_update_throw_kind: String, input_update_state_throws: bool, sound_update_throws: bool, key_fullscreen: bool, settings_fullscreen: bool, settings_get_fullscreen_throws: bool, set_fullscreen_throws: bool, settings_put_fullscreen_throws: bool, player_x: float, player_y: float, player_set_throws: bool, player_dead: bool, player_unit_present: bool, unit_kill_throws: bool, camera_x: float, camera_y: float, unit_width: float, unit_height: float, unit_width_throws: bool, unit_height_throws: bool, state_name: String, input_update_throws: bool, input_update_select_throws: bool, indicators_update_throws: bool, timer_get: bool, timer_get_throws: bool, update_rpc_throws: bool, core_present: bool, core_lookup_throws: bool, net_client: bool, is_campaign: bool, core_items: Array, core_items_each_throw_index: int, background_paused: bool, settings_backgroundpause: bool, settings_get_backgroundpause_throws: bool, net_active: bool, pause_disabled: bool, renderer_cutscene: bool, key_pause: bool, after_game_over: bool, scene_has_dialog: bool, scene_has_keyboard: bool, restart_shown: bool, show_pause_disabled_throws: bool, state_set_throws: bool, key_menu: bool, minimap_shown: bool, chat_shown: bool, chat_hide_throws: bool, paused_shown: bool, paused_show_throws: bool, mobile: bool, key_screenshot: bool, scene_has_field: bool, take_screenshot_throws: bool, time_update_throws: bool, root_children: Array, key_back: bool, platform_hide_throws: bool) -> Dictionary:
+	var ops: Array = []
+	var evaluated: Array = []
+	var result := {"ops": ops, "evaluated": evaluated, "returned_early": false, "assets_exception_ignored": false, "settings_fullscreen": settings_fullscreen, "player_x": player_x, "player_y": player_y, "camera_x": camera_x, "camera_y": camera_y, "state_name": state_name, "unlocked": [], "thrown_error": null, "thrown_stage": null}
+	if not assets_present:
+		result["returned_early"] = true
+		return result
+	var stage: Variant = null
+	ops.append(["saves_update"])
+	if saves_update_throws:
+		stage = "saves_update"
+	if stage == null:
+		ops.append(["assets_update"])
+		if assets_update_throw_kind == "exception":
+			result["assets_exception_ignored"] = true
+		elif assets_update_throw_kind == "error":
+			stage = "assets_update"
+	if stage == null:
+		ops.append(["input_update_state"])
+		if input_update_state_throws:
+			stage = "input_update_state"
+	if stage == null:
+		ops.append(["sound_update"])
+		if sound_update_throws:
+			stage = "sound_update"
+	if stage == null and key_fullscreen:
+		evaluated.append("fullscreen_setting_read")
+		if settings_get_fullscreen_throws:
+			stage = "settings_get_fullscreen"
+		else:
+			ops.append(["set_fullscreen", not settings_fullscreen])
+			if set_fullscreen_throws:
+				stage = "set_fullscreen"
+			else:
+				ops.append(["settings_put_fullscreen", not settings_fullscreen])
+				if settings_put_fullscreen_throws:
+					stage = "settings_put_fullscreen"
+				else:
+					result["settings_fullscreen"] = not settings_fullscreen
+	if stage == null:
+		var nan_player := is_nan(player_x)
+		if not nan_player:
+			evaluated.append("player_y_read")
+			nan_player = is_nan(player_y)
+		if nan_player:
+			ops.append(["player_set", 0.0, 0.0])
+			if player_set_throws:
+				stage = "player_set"
+			else:
+				result["player_x"] = 0.0
+				result["player_y"] = 0.0
+				if not player_dead:
+					if not player_unit_present:
+						stage = "player_unit"
+					else:
+						ops.append(["unit_kill"])
+						if unit_kill_throws:
+							stage = "unit_kill"
+	if stage == null and is_nan(camera_x):
+		if unit_width_throws:
+			stage = "unit_width"
+		else:
+			result["camera_x"] = unit_width / 2.0
+	if stage == null and is_nan(camera_y):
+		if unit_height_throws:
+			stage = "unit_height"
+		else:
+			result["camera_y"] = unit_height / 2.0
+	if stage == null and state_name != "menu":
+		ops.append(["input_update"])
+		if input_update_throws:
+			stage = "input_update"
+		if stage == null:
+			ops.append(["input_update_select_quadtree"])
+			if input_update_select_throws:
+				stage = "input_update_select_quadtree"
+		if stage == null and result["state_name"] != "paused":
+			ops.append(["indicators_update"])
+			if indicators_update_throws:
+				stage = "indicators_update"
+		if stage == null:
+			ops.append(["timer_get", 0, 300])
+			if timer_get_throws:
+				stage = "timer_get"
+			elif timer_get:
+				ops.append(["update_rpc"])
+				if update_rpc_throws:
+					stage = "update_rpc"
+		if stage == null:
+			ops.append(["core_lookup"])
+			if core_lookup_throws:
+				stage = "core_lookup"
+		if stage == null:
+			evaluated.append("unlock_net_client")
+			var unlock := not net_client
+			if unlock:
+				evaluated.append("unlock_core_present")
+				unlock = core_present
+			if unlock:
+				evaluated.append("unlock_is_campaign")
+				unlock = is_campaign
+			if unlock:
+				for i in core_items.size():
+					if i == core_items_each_throw_index:
+						stage = "core_items_each"
+						break
+					ops.append(["unlock", core_items[i]])
+					result["unlocked"].append(core_items[i])
+		if stage == null:
+			var repause := background_paused
+			evaluated.append("background_paused_read")
+			if repause:
+				evaluated.append("backgroundpause_setting_read")
+				if settings_get_backgroundpause_throws:
+					stage = "settings_get_backgroundpause"
+					repause = false
+				else:
+					repause = settings_backgroundpause
+			if stage == null and repause:
+				evaluated.append("background_net_active")
+				repause = not net_active
+			if stage == null and repause:
+				evaluated.append("background_pause_disabled")
+				repause = not pause_disabled
+			if stage == null and repause:
+				ops.append(["state_set", "paused"])
+				if state_set_throws:
+					stage = "state_set"
+				else:
+					result["state_name"] = "paused"
+		if stage == null and result["state_name"] == "paused":
+			evaluated.append("cutscene_read")
+			if renderer_cutscene:
+				ops.append(["state_set", "playing"])
+				if state_set_throws:
+					stage = "state_set"
+				else:
+					result["state_name"] = "playing"
+		if stage == null:
+			evaluated.append("pause_net_client")
+			var pause_key := not net_client
+			if pause_key:
+				evaluated.append("pause_key")
+				pause_key = key_pause
+			if pause_key:
+				evaluated.append("pause_is_campaign")
+				var over := is_campaign
+				if over:
+					evaluated.append("pause_after_game_over")
+					over = after_game_over
+				pause_key = not over
+			if pause_key:
+				evaluated.append("pause_cutscene")
+				pause_key = not renderer_cutscene
+			if pause_key:
+				evaluated.append("pause_has_dialog")
+				pause_key = not scene_has_dialog
+			if pause_key:
+				evaluated.append("pause_has_keyboard")
+				pause_key = not scene_has_keyboard
+			if pause_key:
+				evaluated.append("pause_restart_shown")
+				pause_key = not restart_shown
+			if pause_key:
+				evaluated.append("pause_state_paused")
+				var in_state: bool = result["state_name"] == "paused"
+				if not in_state:
+					evaluated.append("pause_state_playing")
+					in_state = result["state_name"] == "playing"
+				pause_key = in_state
+			if pause_key:
+				if pause_disabled:
+					ops.append(["show_pause_disabled"])
+					if show_pause_disabled_throws:
+						stage = "show_pause_disabled"
+				else:
+					var target := "playing" if result["state_name"] == "paused" else "paused"
+					ops.append(["state_set", target])
+					if state_set_throws:
+						stage = "state_set"
+					else:
+						result["state_name"] = target
+		if stage == null:
+			evaluated.append("over_is_campaign")
+			var force_pause := is_campaign
+			if force_pause:
+				evaluated.append("over_after_game_over")
+				force_pause = after_game_over
+			if force_pause:
+				ops.append(["state_set", "paused"])
+				if state_set_throws:
+					stage = "state_set"
+				else:
+					result["state_name"] = "paused"
+		if stage == null:
+			evaluated.append("menu_key")
+			var menu_key := key_menu
+			if menu_key:
+				evaluated.append("menu_restart_shown")
+				menu_key = not restart_shown
+			if menu_key:
+				evaluated.append("menu_minimap_shown")
+				menu_key = not minimap_shown
+			if menu_key:
+				evaluated.append("menu_chat_shown")
+				if chat_shown:
+					ops.append(["chat_hide"])
+					if chat_hide_throws:
+						stage = "chat_hide"
+				else:
+					evaluated.append("menu_paused_shown")
+					var show_paused := not paused_shown
+					if show_paused:
+						evaluated.append("menu_has_dialog")
+						show_paused = not scene_has_dialog
+					if show_paused:
+						ops.append(["paused_show"])
+						if paused_show_throws:
+							stage = "paused_show"
+						else:
+							evaluated.append("menu_net_active")
+							var menu_pause := not net_active
+							if menu_pause:
+								evaluated.append("menu_pause_disabled")
+								menu_pause = not pause_disabled
+							if menu_pause:
+								ops.append(["state_set", "paused"])
+								if state_set_throws:
+									stage = "state_set"
+								else:
+									result["state_name"] = "paused"
+		if stage == null:
+			evaluated.append("screenshot_mobile")
+			var shot := not mobile
+			if shot:
+				evaluated.append("screenshot_key")
+				shot = key_screenshot
+			if shot:
+				evaluated.append("screenshot_has_field")
+				shot = not scene_has_field
+			if shot:
+				evaluated.append("screenshot_has_keyboard")
+				shot = not scene_has_keyboard
+			if shot:
+				ops.append(["take_map_screenshot"])
+				if take_screenshot_throws:
+					stage = "take_map_screenshot"
+	elif stage == null:
+		if state_name != "paused":
+			ops.append(["time_update"])
+			if time_update_throws:
+				stage = "time_update"
+		if stage == null:
+			evaluated.append("back_has_dialog")
+			var back := not scene_has_dialog
+			if back:
+				evaluated.append("back_root_empty")
+				back = not root_children.is_empty()
+			if back:
+				evaluated.append("back_peek_dialog")
+				back = root_children[root_children.size() - 1] != "dialog"
+			if back:
+				evaluated.append("back_key")
+				back = key_back
+			if back:
+				ops.append(["platform_hide"])
+				if platform_hide_throws:
+					stage = "platform_hide"
+	if stage != null:
+		result["thrown_error"] = str(stage) + "_throw"
+		result["thrown_stage"] = stage
+	return result
