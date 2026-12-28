@@ -172137,6 +172137,73 @@
       ],
       "runtime_proof": "/root/C08UIShowTextAlignProof",
       "rule": "Source-backed UI.showText(String, String, int) state."
+    },
+    "SourceUIState.source_ui_show_info_text_state": {
+      "status": "active",
+      "source_slice": "N2933",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "source_method": "UI.showInfoText(String, String)",
+      "params": [
+        {
+          "name": "title_text",
+          "type": "Variant",
+          "schema": "source_ui_show_info_text_state_input.title_text"
+        },
+        {
+          "name": "text",
+          "type": "Variant",
+          "schema": "source_ui_show_info_text_state_input.text"
+        },
+        {
+          "name": "bundle_texts",
+          "type": "Dictionary",
+          "schema": "source_ui_show_info_text_state_input.bundle_texts"
+        },
+        {
+          "name": "event",
+          "type": "String",
+          "schema": "source_ui_show_info_text_state_input.event"
+        },
+        {
+          "name": "show_throws",
+          "type": "bool",
+          "schema": "source_ui_show_info_text_state_input.show_throws"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "dialog",
+        "title",
+        "title_display",
+        "text_display",
+        "ok_display",
+        "cont_margin",
+        "label_width",
+        "wrap",
+        "cell_align",
+        "label_align",
+        "line_align",
+        "ok_size",
+        "ok_pad",
+        "shown",
+        "hidden",
+        "hide_posted",
+        "enter_closes",
+        "hidden_listener_registered",
+        "fill_parent",
+        "bundle_lookups",
+        "thrown_error",
+        "thrown_stage"
+      ],
+      "tests": [
+        "test_c08_ui_show_info_text_registration",
+        "test_all_c08_ui_show_info_text_input_evidence_is_exact",
+        "test_ui_show_info_text_state",
+        "test_reference_graph_and_actual_c08_ui_show_info_text"
+      ],
+      "runtime_proof": "/root/C08UIShowInfoTextProof",
+      "rule": "Source-backed UI.showInfoText(String, String) state."
     }
   },
   "policy": {

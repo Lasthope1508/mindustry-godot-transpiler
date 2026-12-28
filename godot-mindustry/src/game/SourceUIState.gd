@@ -951,6 +951,78 @@ static func source_ui_show_text_align_state(title_text: Variant, text: Variant, 
 	return result
 
 
+# UI.showInfoText(String, String)
+# (N2933, UI.java:546-552): presentation
+# descriptor. The title is a real dialog
+# title, so a null title throws in the
+# Dialog constructor before any initializer
+# op, while an at-sign or dollar title
+# resolves through the bundle with the raw
+# text as fallback. The single content line
+# sets margin 15, then the width 400 wrapped
+# text label in a left-aligned cell with
+# fixed left alignment on both label axes,
+# unlike the align parameter of showText
+# and with no row or accent image. A null
+# text reads as empty and a prefixed text
+# resolves with raw fallback, as does the
+# ok button label at 110 by 50 pad 4, which
+# hides synchronously; back posts the hide
+# before the empty callback, and there is
+# no enter handler, hidden listener or
+# fill-parent. Between showText (534) and
+# hasAnnouncement (616) in Java order.
+static func source_ui_show_info_text_state(title_text: Variant, text: Variant, bundle_texts: Dictionary, event: String, show_throws: bool) -> Dictionary:
+	var ops: Array = []
+	var bundle_lookups: Array = []
+	var dialog := {"title": title_text, "title_display": "", "text": text, "text_display": "", "cont_margin": 15, "label_width": 400.0, "wrap": true, "cell_align": 8, "label_align": 8, "line_align": 8, "ok_text": "@ok", "ok_display": "", "ok_size": [110, 50], "ok_pad": 4, "fill_parent": false, "shown": false}
+	var result := {"ops": ops, "dialog": dialog, "title": title_text, "title_display": "", "text_display": "", "ok_display": "", "cont_margin": 15, "label_width": 400.0, "wrap": true, "cell_align": 8, "label_align": 8, "line_align": 8, "ok_size": [110, 50], "ok_pad": 4, "shown": false, "hidden": false, "hide_posted": false, "enter_closes": false, "hidden_listener_registered": false, "fill_parent": false, "bundle_lookups": bundle_lookups, "thrown_error": null, "thrown_stage": null}
+	if title_text == null:
+		result["thrown_error"] = "illegal_argument"
+		result["thrown_stage"] = "dialog_create"
+		return result
+	var title_display: String = title_text
+	if title_display.length() > 0 and (title_display.begins_with("@") or title_display.begins_with("$")):
+		var title_key: String = title_display.substr(1)
+		bundle_lookups.append(title_key)
+		title_display = bundle_texts.get(title_key, title_text)
+	var display: String = ""
+	if text != null:
+		display = text
+		if display.length() > 0 and (display.begins_with("@") or display.begins_with("$")):
+			var key: String = display.substr(1)
+			bundle_lookups.append(key)
+			display = bundle_texts.get(key, text)
+	bundle_lookups.append("ok")
+	var ok_display: String = bundle_texts.get("ok", "@ok")
+	dialog["title_display"] = title_display
+	dialog["text_display"] = display
+	dialog["ok_display"] = ok_display
+	result["title_display"] = title_display
+	result["text_display"] = display
+	result["ok_display"] = ok_display
+	ops.append(["dialog_create", title_text, title_display])
+	ops.append(["cont_margin_add_text", 15, text, display, 400.0, true, 8])
+	ops.append(["set_alignment", 8, 8])
+	ops.append(["buttons_button", "@ok", ok_display, "hide", 110, 50, 4])
+	ops.append(["close_on_back"])
+	ops.append(["show"])
+	if show_throws:
+		result["thrown_error"] = "callee_throw"
+		result["thrown_stage"] = "show"
+		return result
+	result["shown"] = true
+	dialog["shown"] = true
+	if event == "ok":
+		ops.append(["hide"])
+		result["hidden"] = true
+	elif event == "back":
+		ops.append(["post_hide"])
+		result["hide_posted"] = true
+		ops.append(["close_callback_empty"])
+	return result
+
+
 # UI.hasAnnouncement() (N2628, UI.java:616-617):
 #     public boolean hasAnnouncement(){
 #         return lastAnnouncement != null && lastAnnouncement.parent != null;
