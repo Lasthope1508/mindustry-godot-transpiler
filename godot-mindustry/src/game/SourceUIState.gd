@@ -20,6 +20,120 @@ static func source_ui_load_colors_state(colors: Dictionary, accent: Color, stat:
 	result["negstat"] = negative_stat
 	return {"colors": result, "ops": [["colors_put", "accent"], ["colors_put", "unlaunched"], ["colors_put", "highlight"], ["colors_put", "stat"], ["colors_put", "negstat"]]}
 
+# UI.loadSync() (N2943, UI.java:112-149):
+# descriptor. Font markup flags run outline
+# then default, the default font drops texture
+# ownership, every loaded font switches to
+# integer positions, a fresh scene is assigned
+# and registered as input processor before
+# the margins callee runs, then the texture,
+# icon, style and content-icon loads run in
+# exact order. Dialog show and hide actions,
+# tooltip settings with a mobile offset that
+# accumulates on a repeat run, the settings
+# error handler and the click sound register
+# as lambdas, and four cursors are created in
+# order, each asking the cursor scale again.
+# A throw at any stage keeps the earlier ops
+# and skips the rest; registered lambdas can
+# still fire afterwards. Between loadColors
+# (98) and getDependencies (152) in Java
+# order.
+static func source_ui_load_sync_state(mobile: bool, font_count: int, outline_throws: bool, def_throws: bool, get_all_fonts_throws: bool, add_processor_throws: bool, insets: Variant, insets_throws: bool, edge_padding: int, scl_factor: float, settings_throws: bool, graphics_width: int, graphics_height: int, margins: Dictionary, load_throws_stage: Variant, tooltips_throws: bool, initial_offset_y: float, cursor_throws_at: Variant, invoke_text_provider: bool, tooltip_text: Variant, invoke_error_handler: bool, invoke_clicked: bool) -> Dictionary:
+	var ops: Array = []
+	var result := {"ops": ops, "mobile": mobile, "outline_markup_enabled": false, "def_markup_enabled": false, "def_owns_texture": null, "fonts_integer_positions": 0, "scene_assigned": false, "processor_added": false, "update_margins_called": false, "margins": margins.duplicate(), "custom_padding": null, "portrait": null, "loads_completed": [], "show_action": null, "hide_action": null, "tooltips_animations": null, "text_provider_registered": false, "offset_y": initial_offset_y, "error_handler_registered": false, "clicked_registered": false, "cursors": {}, "thrown_error": null, "thrown_stage": null, "callee_thrown_stage": null}
+	ops.append(["fonts_outline_markup", true])
+	if outline_throws:
+		result["thrown_error"] = "callee_throw"
+		result["thrown_stage"] = "fonts_outline"
+		return _ui_load_sync_events(result, invoke_text_provider, tooltip_text, invoke_error_handler, invoke_clicked)
+	result["outline_markup_enabled"] = true
+	ops.append(["fonts_def_markup", true])
+	if def_throws:
+		result["thrown_error"] = "callee_throw"
+		result["thrown_stage"] = "fonts_def"
+		return _ui_load_sync_events(result, invoke_text_provider, tooltip_text, invoke_error_handler, invoke_clicked)
+	result["def_markup_enabled"] = true
+	ops.append(["fonts_def_owns_texture", false])
+	result["def_owns_texture"] = false
+	ops.append(["assets_get_all_fonts", "Font"])
+	if get_all_fonts_throws:
+		result["thrown_error"] = "callee_throw"
+		result["thrown_stage"] = "assets_get_all_fonts"
+		return _ui_load_sync_events(result, invoke_text_provider, tooltip_text, invoke_error_handler, invoke_clicked)
+	ops.append(["fonts_set_use_integer_positions", true, font_count])
+	result["fonts_integer_positions"] = font_count
+	ops.append(["scene_create_assign"])
+	result["scene_assigned"] = true
+	ops.append(["input_add_processor", "scene"])
+	if add_processor_throws:
+		result["thrown_error"] = "callee_throw"
+		result["thrown_stage"] = "input_add_processor"
+		return _ui_load_sync_events(result, invoke_text_provider, tooltip_text, invoke_error_handler, invoke_clicked)
+	result["processor_added"] = true
+	ops.append(["update_margins"])
+	result["update_margins_called"] = true
+	var callee := source_ui_update_margins_state(insets, insets_throws, edge_padding, scl_factor, settings_throws, graphics_width, graphics_height, margins)
+	result["margins"] = callee["margins"]
+	result["custom_padding"] = callee["custom_padding"]
+	result["portrait"] = callee["portrait"]
+	if callee["thrown_error"] != null:
+		result["thrown_error"] = callee["thrown_error"]
+		result["thrown_stage"] = "update_margins"
+		result["callee_thrown_stage"] = callee["thrown_stage"]
+		return _ui_load_sync_events(result, invoke_text_provider, tooltip_text, invoke_error_handler, invoke_clicked)
+	for load_name in ["tex_load", "icon_load", "styles_load", "tex_load_styles", "fonts_load_content_icons"]:
+		ops.append([load_name])
+		if load_throws_stage == load_name:
+			result["thrown_error"] = "callee_throw"
+			result["thrown_stage"] = load_name
+			return _ui_load_sync_events(result, invoke_text_provider, tooltip_text, invoke_error_handler, invoke_clicked)
+		result["loads_completed"].append(load_name)
+	var show_action: Array = ["sequence", [["alpha", 0.0], ["fade_in", 0.1]]]
+	ops.append(["dialog_set_show_action", show_action])
+	result["show_action"] = show_action
+	var hide_action: Array = ["sequence", [["fade_out", 0.1]]]
+	ops.append(["dialog_set_hide_action", hide_action])
+	result["hide_action"] = hide_action
+	ops.append(["tooltips_animations", false])
+	if tooltips_throws:
+		result["thrown_error"] = "callee_throw"
+		result["thrown_stage"] = "tooltips"
+		return _ui_load_sync_events(result, invoke_text_provider, tooltip_text, invoke_error_handler, invoke_clicked)
+	result["tooltips_animations"] = false
+	ops.append(["tooltips_text_provider_register"])
+	result["text_provider_registered"] = true
+	if mobile:
+		var added: float = PackedFloat32Array([60.0 * scl_factor])[0]
+		result["offset_y"] = PackedFloat32Array([initial_offset_y + added])[0]
+		ops.append(["tooltips_offset_y_add", added, result["offset_y"]])
+	ops.append(["settings_set_error_handler"])
+	result["error_handler_registered"] = true
+	ops.append(["click_listener_clicked_register"])
+	result["clicked_registered"] = true
+	for cursor_name in ["drill", "unload", "target", "repair"]:
+		ops.append(["fonts_cursor_scale", 1])
+		ops.append(["graphics_new_cursor", cursor_name, 1])
+		if cursor_throws_at == cursor_name:
+			result["thrown_error"] = "callee_throw"
+			result["thrown_stage"] = "graphics_new_cursor_" + cursor_name
+			return _ui_load_sync_events(result, invoke_text_provider, tooltip_text, invoke_error_handler, invoke_clicked)
+		result["cursors"][cursor_name] = 1
+	return _ui_load_sync_events(result, invoke_text_provider, tooltip_text, invoke_error_handler, invoke_clicked)
+
+
+static func _ui_load_sync_events(result: Dictionary, invoke_text_provider: bool, tooltip_text: Variant, invoke_error_handler: bool, invoke_clicked: bool) -> Dictionary:
+	var ops: Array = result["ops"]
+	if invoke_text_provider and result["text_provider_registered"]:
+		ops.append(["tooltip_create", tooltip_text, "black8", 4.0])
+	if invoke_error_handler and result["error_handler_registered"]:
+		ops.append(["log_err"])
+		ops.append(["app_post_show_error_message", "Failed to access local storage.\nSettings will not be saved."])
+	if invoke_clicked and result["clicked_registered"]:
+		ops.append(["sounds_ui_button_play"])
+	return result
+
+
 # UI.getDependencies() (N2628, UI.java:152-153):
 #     public Seq<AssetDescriptor> getDependencies(){
 #         return Seq.with(new AssetDescriptor<>(Control.class), new AssetDescriptor<>("outline", Font.class), new AssetDescriptor<>("default", Font.class), new AssetDescriptor<>(Mods.class));

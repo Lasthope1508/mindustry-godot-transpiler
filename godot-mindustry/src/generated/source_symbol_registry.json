@@ -401945,6 +401945,742 @@
         "test_reference_graph_and_actual_c08_ui_update"
       ],
       "runtime_proof": "/root/C08UIUpdateProof"
+    },
+    "source_ui_load_sync_state_input.mobile": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_load_sync_state",
+      "godot_symbol": "source_ui_load_sync_state_input.mobile",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.loadSync()",
+      "java_expr": "        if(mobile){",
+      "rule": "The mobile flag; only mobile grows the tooltip offset.",
+      "tests": [
+        "test_c08_ui_load_sync_registration",
+        "test_all_c08_ui_load_sync_input_evidence_is_exact",
+        "test_ui_load_sync_state",
+        "test_reference_graph_and_actual_c08_ui_load_sync"
+      ],
+      "runtime_proof": "/root/C08UILoadSyncProof"
+    },
+    "source_ui_load_sync_state_input.font_count": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_load_sync_state",
+      "godot_symbol": "source_ui_load_sync_state_input.font_count",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.loadSync()",
+      "java_expr": "        Core.assets.getAll(Font.class, new Seq<>()).each(font -> font.setUseIntegerPositions(true));",
+      "rule": "How many loaded fonts getAll returns for integer positions.",
+      "tests": [
+        "test_c08_ui_load_sync_registration",
+        "test_all_c08_ui_load_sync_input_evidence_is_exact",
+        "test_ui_load_sync_state",
+        "test_reference_graph_and_actual_c08_ui_load_sync"
+      ],
+      "runtime_proof": "/root/C08UILoadSyncProof"
+    },
+    "source_ui_load_sync_state_input.outline_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_load_sync_state",
+      "godot_symbol": "source_ui_load_sync_state_input.outline_throws",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.loadSync()",
+      "java_expr": "        Fonts.outline.getData().markupEnabled = true;",
+      "rule": "Whether the outline markup assignment throws first.",
+      "tests": [
+        "test_c08_ui_load_sync_registration",
+        "test_all_c08_ui_load_sync_input_evidence_is_exact",
+        "test_ui_load_sync_state",
+        "test_reference_graph_and_actual_c08_ui_load_sync"
+      ],
+      "runtime_proof": "/root/C08UILoadSyncProof"
+    },
+    "source_ui_load_sync_state_input.def_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_load_sync_state",
+      "godot_symbol": "source_ui_load_sync_state_input.def_throws",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.loadSync()",
+      "java_expr": "        Fonts.def.getData().markupEnabled = true;",
+      "rule": "Whether the default markup assignment throws after outline.",
+      "tests": [
+        "test_c08_ui_load_sync_registration",
+        "test_all_c08_ui_load_sync_input_evidence_is_exact",
+        "test_ui_load_sync_state",
+        "test_reference_graph_and_actual_c08_ui_load_sync"
+      ],
+      "runtime_proof": "/root/C08UILoadSyncProof"
+    },
+    "source_ui_load_sync_state_input.get_all_fonts_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_load_sync_state",
+      "godot_symbol": "source_ui_load_sync_state_input.get_all_fonts_throws",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.loadSync()",
+      "java_expr": "        Core.assets.getAll(Font.class, new Seq<>()).each(font -> font.setUseIntegerPositions(true));",
+      "rule": "Whether getAll throws before any font is switched.",
+      "tests": [
+        "test_c08_ui_load_sync_registration",
+        "test_all_c08_ui_load_sync_input_evidence_is_exact",
+        "test_ui_load_sync_state",
+        "test_reference_graph_and_actual_c08_ui_load_sync"
+      ],
+      "runtime_proof": "/root/C08UILoadSyncProof"
+    },
+    "source_ui_load_sync_state_input.add_processor_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_load_sync_state",
+      "godot_symbol": "source_ui_load_sync_state_input.add_processor_throws",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.loadSync()",
+      "java_expr": "        Core.input.addProcessor(Core.scene);",
+      "rule": "Whether addProcessor throws after the scene is assigned.",
+      "tests": [
+        "test_c08_ui_load_sync_registration",
+        "test_all_c08_ui_load_sync_input_evidence_is_exact",
+        "test_ui_load_sync_state",
+        "test_reference_graph_and_actual_c08_ui_load_sync"
+      ],
+      "runtime_proof": "/root/C08UILoadSyncProof"
+    },
+    "source_ui_load_sync_state_input.insets": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_load_sync_state",
+      "godot_symbol": "source_ui_load_sync_state_input.insets",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.loadSync()",
+      "java_expr": "        updateMargins();",
+      "rule": "Safe insets handed to the margins callee, or null.",
+      "tests": [
+        "test_c08_ui_load_sync_registration",
+        "test_all_c08_ui_load_sync_input_evidence_is_exact",
+        "test_ui_load_sync_state",
+        "test_reference_graph_and_actual_c08_ui_load_sync"
+      ],
+      "runtime_proof": "/root/C08UILoadSyncProof"
+    },
+    "source_ui_load_sync_state_input.insets_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_load_sync_state",
+      "godot_symbol": "source_ui_load_sync_state_input.insets_throws",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.loadSync()",
+      "java_expr": "        updateMargins();",
+      "rule": "Whether reading safe insets throws in the callee.",
+      "tests": [
+        "test_c08_ui_load_sync_registration",
+        "test_all_c08_ui_load_sync_input_evidence_is_exact",
+        "test_ui_load_sync_state",
+        "test_reference_graph_and_actual_c08_ui_load_sync"
+      ],
+      "runtime_proof": "/root/C08UILoadSyncProof"
+    },
+    "source_ui_load_sync_state_input.edge_padding": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_load_sync_state",
+      "godot_symbol": "source_ui_load_sync_state_input.edge_padding",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.loadSync()",
+      "java_expr": "        updateMargins();",
+      "rule": "The uiEdgePadding setting handed to the callee.",
+      "tests": [
+        "test_c08_ui_load_sync_registration",
+        "test_all_c08_ui_load_sync_input_evidence_is_exact",
+        "test_ui_load_sync_state",
+        "test_reference_graph_and_actual_c08_ui_load_sync"
+      ],
+      "runtime_proof": "/root/C08UILoadSyncProof"
+    },
+    "source_ui_load_sync_state_input.scl_factor": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_load_sync_state",
+      "godot_symbol": "source_ui_load_sync_state_input.scl_factor",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.loadSync()",
+      "java_expr": "            Tooltips.getInstance().offsetY += Scl.scl(60f);",
+      "rule": "The Scl scale factor for padding and the mobile offset.",
+      "tests": [
+        "test_c08_ui_load_sync_registration",
+        "test_all_c08_ui_load_sync_input_evidence_is_exact",
+        "test_ui_load_sync_state",
+        "test_reference_graph_and_actual_c08_ui_load_sync"
+      ],
+      "runtime_proof": "/root/C08UILoadSyncProof"
+    },
+    "source_ui_load_sync_state_input.settings_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_load_sync_state",
+      "godot_symbol": "source_ui_load_sync_state_input.settings_throws",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.loadSync()",
+      "java_expr": "        updateMargins();",
+      "rule": "Whether the padding setting read throws in the callee.",
+      "tests": [
+        "test_c08_ui_load_sync_registration",
+        "test_all_c08_ui_load_sync_input_evidence_is_exact",
+        "test_ui_load_sync_state",
+        "test_reference_graph_and_actual_c08_ui_load_sync"
+      ],
+      "runtime_proof": "/root/C08UILoadSyncProof"
+    },
+    "source_ui_load_sync_state_input.graphics_width": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_load_sync_state",
+      "godot_symbol": "source_ui_load_sync_state_input.graphics_width",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.loadSync()",
+      "java_expr": "        updateMargins();",
+      "rule": "Graphics width handed to the margins callee.",
+      "tests": [
+        "test_c08_ui_load_sync_registration",
+        "test_all_c08_ui_load_sync_input_evidence_is_exact",
+        "test_ui_load_sync_state",
+        "test_reference_graph_and_actual_c08_ui_load_sync"
+      ],
+      "runtime_proof": "/root/C08UILoadSyncProof"
+    },
+    "source_ui_load_sync_state_input.graphics_height": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_load_sync_state",
+      "godot_symbol": "source_ui_load_sync_state_input.graphics_height",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.loadSync()",
+      "java_expr": "        updateMargins();",
+      "rule": "Graphics height handed to the margins callee.",
+      "tests": [
+        "test_c08_ui_load_sync_registration",
+        "test_all_c08_ui_load_sync_input_evidence_is_exact",
+        "test_ui_load_sync_state",
+        "test_reference_graph_and_actual_c08_ui_load_sync"
+      ],
+      "runtime_proof": "/root/C08UILoadSyncProof"
+    },
+    "source_ui_load_sync_state_input.margins": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_load_sync_state",
+      "godot_symbol": "source_ui_load_sync_state_input.margins",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.loadSync()",
+      "java_expr": "        updateMargins();",
+      "rule": "Scene margins before the callee overwrites them.",
+      "tests": [
+        "test_c08_ui_load_sync_registration",
+        "test_all_c08_ui_load_sync_input_evidence_is_exact",
+        "test_ui_load_sync_state",
+        "test_reference_graph_and_actual_c08_ui_load_sync"
+      ],
+      "runtime_proof": "/root/C08UILoadSyncProof"
+    },
+    "source_ui_load_sync_state_input.load_throws_stage": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_load_sync_state",
+      "godot_symbol": "source_ui_load_sync_state_input.load_throws_stage",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.loadSync()",
+      "java_expr": "        Tex.load();",
+      "rule": "Which of the five loads throws, or null for none.",
+      "tests": [
+        "test_c08_ui_load_sync_registration",
+        "test_all_c08_ui_load_sync_input_evidence_is_exact",
+        "test_ui_load_sync_state",
+        "test_reference_graph_and_actual_c08_ui_load_sync"
+      ],
+      "runtime_proof": "/root/C08UILoadSyncProof"
+    },
+    "source_ui_load_sync_state_input.tooltips_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_load_sync_state",
+      "godot_symbol": "source_ui_load_sync_state_input.tooltips_throws",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.loadSync()",
+      "java_expr": "        Tooltips.getInstance().animations = false;",
+      "rule": "Whether the tooltip animations assignment throws.",
+      "tests": [
+        "test_c08_ui_load_sync_registration",
+        "test_all_c08_ui_load_sync_input_evidence_is_exact",
+        "test_ui_load_sync_state",
+        "test_reference_graph_and_actual_c08_ui_load_sync"
+      ],
+      "runtime_proof": "/root/C08UILoadSyncProof"
+    },
+    "source_ui_load_sync_state_input.initial_offset_y": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_load_sync_state",
+      "godot_symbol": "source_ui_load_sync_state_input.initial_offset_y",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.loadSync()",
+      "java_expr": "            Tooltips.getInstance().offsetY += Scl.scl(60f);",
+      "rule": "Tooltip offsetY before the mobile addition.",
+      "tests": [
+        "test_c08_ui_load_sync_registration",
+        "test_all_c08_ui_load_sync_input_evidence_is_exact",
+        "test_ui_load_sync_state",
+        "test_reference_graph_and_actual_c08_ui_load_sync"
+      ],
+      "runtime_proof": "/root/C08UILoadSyncProof"
+    },
+    "source_ui_load_sync_state_input.cursor_throws_at": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_load_sync_state",
+      "godot_symbol": "source_ui_load_sync_state_input.cursor_throws_at",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.loadSync()",
+      "java_expr": "        drillCursor = Core.graphics.newCursor(\"drill\", Fonts.cursorScale());",
+      "rule": "Which cursor creation throws, or null for none.",
+      "tests": [
+        "test_c08_ui_load_sync_registration",
+        "test_all_c08_ui_load_sync_input_evidence_is_exact",
+        "test_ui_load_sync_state",
+        "test_reference_graph_and_actual_c08_ui_load_sync"
+      ],
+      "runtime_proof": "/root/C08UILoadSyncProof"
+    },
+    "source_ui_load_sync_state_input.invoke_text_provider": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_load_sync_state",
+      "godot_symbol": "source_ui_load_sync_state_input.invoke_text_provider",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.loadSync()",
+      "java_expr": "        Tooltips.getInstance().textProvider = text -> new Tooltip(t -> t.background(Styles.black8).margin(4f).add(text));",
+      "rule": "Whether the registered text provider fires afterwards.",
+      "tests": [
+        "test_c08_ui_load_sync_registration",
+        "test_all_c08_ui_load_sync_input_evidence_is_exact",
+        "test_ui_load_sync_state",
+        "test_reference_graph_and_actual_c08_ui_load_sync"
+      ],
+      "runtime_proof": "/root/C08UILoadSyncProof"
+    },
+    "source_ui_load_sync_state_input.tooltip_text": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_load_sync_state",
+      "godot_symbol": "source_ui_load_sync_state_input.tooltip_text",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.loadSync()",
+      "java_expr": "        Tooltips.getInstance().textProvider = text -> new Tooltip(t -> t.background(Styles.black8).margin(4f).add(text));",
+      "rule": "Text handed to the provider when it fires.",
+      "tests": [
+        "test_c08_ui_load_sync_registration",
+        "test_all_c08_ui_load_sync_input_evidence_is_exact",
+        "test_ui_load_sync_state",
+        "test_reference_graph_and_actual_c08_ui_load_sync"
+      ],
+      "runtime_proof": "/root/C08UILoadSyncProof"
+    },
+    "source_ui_load_sync_state_input.invoke_error_handler": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_load_sync_state",
+      "godot_symbol": "source_ui_load_sync_state_input.invoke_error_handler",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.loadSync()",
+      "java_expr": "        Core.settings.setErrorHandler(e -> {",
+      "rule": "Whether the registered error handler fires afterwards.",
+      "tests": [
+        "test_c08_ui_load_sync_registration",
+        "test_all_c08_ui_load_sync_input_evidence_is_exact",
+        "test_ui_load_sync_state",
+        "test_reference_graph_and_actual_c08_ui_load_sync"
+      ],
+      "runtime_proof": "/root/C08UILoadSyncProof"
+    },
+    "source_ui_load_sync_state_input.invoke_clicked": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_load_sync_state",
+      "godot_symbol": "source_ui_load_sync_state_input.invoke_clicked",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.loadSync()",
+      "java_expr": "        ClickListener.clicked = () -> Sounds.uiButton.play();",
+      "rule": "Whether the registered click lambda fires afterwards.",
+      "tests": [
+        "test_c08_ui_load_sync_registration",
+        "test_all_c08_ui_load_sync_input_evidence_is_exact",
+        "test_ui_load_sync_state",
+        "test_reference_graph_and_actual_c08_ui_load_sync"
+      ],
+      "runtime_proof": "/root/C08UILoadSyncProof"
+    },
+    "source_ui_load_sync_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_load_sync_state",
+      "godot_symbol": "source_ui_load_sync_state_result.ops",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.loadSync()",
+      "java_expr": "    public void loadSync(){",
+      "rule": "Ordered descriptor ops from font markup through cursors and lambda events.",
+      "tests": [
+        "test_c08_ui_load_sync_registration",
+        "test_all_c08_ui_load_sync_input_evidence_is_exact",
+        "test_ui_load_sync_state",
+        "test_reference_graph_and_actual_c08_ui_load_sync"
+      ],
+      "runtime_proof": "/root/C08UILoadSyncProof"
+    },
+    "source_ui_load_sync_state_result.mobile": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_load_sync_state",
+      "godot_symbol": "source_ui_load_sync_state_result.mobile",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.loadSync()",
+      "java_expr": "        if(mobile){",
+      "rule": "The mobile flag as given.",
+      "tests": [
+        "test_c08_ui_load_sync_registration",
+        "test_all_c08_ui_load_sync_input_evidence_is_exact",
+        "test_ui_load_sync_state",
+        "test_reference_graph_and_actual_c08_ui_load_sync"
+      ],
+      "runtime_proof": "/root/C08UILoadSyncProof"
+    },
+    "source_ui_load_sync_state_result.outline_markup_enabled": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_load_sync_state",
+      "godot_symbol": "source_ui_load_sync_state_result.outline_markup_enabled",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.loadSync()",
+      "java_expr": "        Fonts.outline.getData().markupEnabled = true;",
+      "rule": "True once outline markup is set.",
+      "tests": [
+        "test_c08_ui_load_sync_registration",
+        "test_all_c08_ui_load_sync_input_evidence_is_exact",
+        "test_ui_load_sync_state",
+        "test_reference_graph_and_actual_c08_ui_load_sync"
+      ],
+      "runtime_proof": "/root/C08UILoadSyncProof"
+    },
+    "source_ui_load_sync_state_result.def_markup_enabled": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_load_sync_state",
+      "godot_symbol": "source_ui_load_sync_state_result.def_markup_enabled",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.loadSync()",
+      "java_expr": "        Fonts.def.getData().markupEnabled = true;",
+      "rule": "True once default markup is set.",
+      "tests": [
+        "test_c08_ui_load_sync_registration",
+        "test_all_c08_ui_load_sync_input_evidence_is_exact",
+        "test_ui_load_sync_state",
+        "test_reference_graph_and_actual_c08_ui_load_sync"
+      ],
+      "runtime_proof": "/root/C08UILoadSyncProof"
+    },
+    "source_ui_load_sync_state_result.def_owns_texture": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_load_sync_state",
+      "godot_symbol": "source_ui_load_sync_state_result.def_owns_texture",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.loadSync()",
+      "java_expr": "        Fonts.def.setOwnsTexture(false);",
+      "rule": "False once ownership drops, else null.",
+      "tests": [
+        "test_c08_ui_load_sync_registration",
+        "test_all_c08_ui_load_sync_input_evidence_is_exact",
+        "test_ui_load_sync_state",
+        "test_reference_graph_and_actual_c08_ui_load_sync"
+      ],
+      "runtime_proof": "/root/C08UILoadSyncProof"
+    },
+    "source_ui_load_sync_state_result.fonts_integer_positions": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_load_sync_state",
+      "godot_symbol": "source_ui_load_sync_state_result.fonts_integer_positions",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.loadSync()",
+      "java_expr": "        Core.assets.getAll(Font.class, new Seq<>()).each(font -> font.setUseIntegerPositions(true));",
+      "rule": "Fonts switched to integer positions.",
+      "tests": [
+        "test_c08_ui_load_sync_registration",
+        "test_all_c08_ui_load_sync_input_evidence_is_exact",
+        "test_ui_load_sync_state",
+        "test_reference_graph_and_actual_c08_ui_load_sync"
+      ],
+      "runtime_proof": "/root/C08UILoadSyncProof"
+    },
+    "source_ui_load_sync_state_result.scene_assigned": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_load_sync_state",
+      "godot_symbol": "source_ui_load_sync_state_result.scene_assigned",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.loadSync()",
+      "java_expr": "        Core.scene = new Scene();",
+      "rule": "True once the fresh scene is assigned.",
+      "tests": [
+        "test_c08_ui_load_sync_registration",
+        "test_all_c08_ui_load_sync_input_evidence_is_exact",
+        "test_ui_load_sync_state",
+        "test_reference_graph_and_actual_c08_ui_load_sync"
+      ],
+      "runtime_proof": "/root/C08UILoadSyncProof"
+    },
+    "source_ui_load_sync_state_result.processor_added": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_load_sync_state",
+      "godot_symbol": "source_ui_load_sync_state_result.processor_added",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.loadSync()",
+      "java_expr": "        Core.input.addProcessor(Core.scene);",
+      "rule": "True once the scene is added as processor.",
+      "tests": [
+        "test_c08_ui_load_sync_registration",
+        "test_all_c08_ui_load_sync_input_evidence_is_exact",
+        "test_ui_load_sync_state",
+        "test_reference_graph_and_actual_c08_ui_load_sync"
+      ],
+      "runtime_proof": "/root/C08UILoadSyncProof"
+    },
+    "source_ui_load_sync_state_result.update_margins_called": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_load_sync_state",
+      "godot_symbol": "source_ui_load_sync_state_result.update_margins_called",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.loadSync()",
+      "java_expr": "        updateMargins();",
+      "rule": "True once the margins callee is entered.",
+      "tests": [
+        "test_c08_ui_load_sync_registration",
+        "test_all_c08_ui_load_sync_input_evidence_is_exact",
+        "test_ui_load_sync_state",
+        "test_reference_graph_and_actual_c08_ui_load_sync"
+      ],
+      "runtime_proof": "/root/C08UILoadSyncProof"
+    },
+    "source_ui_load_sync_state_result.margins": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_load_sync_state",
+      "godot_symbol": "source_ui_load_sync_state_result.margins",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.loadSync()",
+      "java_expr": "        updateMargins();",
+      "rule": "Margins after the callee, partial on its throw.",
+      "tests": [
+        "test_c08_ui_load_sync_registration",
+        "test_all_c08_ui_load_sync_input_evidence_is_exact",
+        "test_ui_load_sync_state",
+        "test_reference_graph_and_actual_c08_ui_load_sync"
+      ],
+      "runtime_proof": "/root/C08UILoadSyncProof"
+    },
+    "source_ui_load_sync_state_result.custom_padding": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_load_sync_state",
+      "godot_symbol": "source_ui_load_sync_state_result.custom_padding",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.loadSync()",
+      "java_expr": "        updateMargins();",
+      "rule": "Callee custom padding, or null before it computes.",
+      "tests": [
+        "test_c08_ui_load_sync_registration",
+        "test_all_c08_ui_load_sync_input_evidence_is_exact",
+        "test_ui_load_sync_state",
+        "test_reference_graph_and_actual_c08_ui_load_sync"
+      ],
+      "runtime_proof": "/root/C08UILoadSyncProof"
+    },
+    "source_ui_load_sync_state_result.portrait": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_load_sync_state",
+      "godot_symbol": "source_ui_load_sync_state_result.portrait",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.loadSync()",
+      "java_expr": "        updateMargins();",
+      "rule": "Callee portrait flag, or null before it computes.",
+      "tests": [
+        "test_c08_ui_load_sync_registration",
+        "test_all_c08_ui_load_sync_input_evidence_is_exact",
+        "test_ui_load_sync_state",
+        "test_reference_graph_and_actual_c08_ui_load_sync"
+      ],
+      "runtime_proof": "/root/C08UILoadSyncProof"
+    },
+    "source_ui_load_sync_state_result.loads_completed": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_load_sync_state",
+      "godot_symbol": "source_ui_load_sync_state_result.loads_completed",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.loadSync()",
+      "java_expr": "        Tex.load();",
+      "rule": "Loads that completed, in Java order.",
+      "tests": [
+        "test_c08_ui_load_sync_registration",
+        "test_all_c08_ui_load_sync_input_evidence_is_exact",
+        "test_ui_load_sync_state",
+        "test_reference_graph_and_actual_c08_ui_load_sync"
+      ],
+      "runtime_proof": "/root/C08UILoadSyncProof"
+    },
+    "source_ui_load_sync_state_result.show_action": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_load_sync_state",
+      "godot_symbol": "source_ui_load_sync_state_result.show_action",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.loadSync()",
+      "java_expr": "        Dialog.setShowAction(() -> sequence(alpha(0f), fadeIn(0.1f)));",
+      "rule": "Dialog show action descriptor, or null before registration.",
+      "tests": [
+        "test_c08_ui_load_sync_registration",
+        "test_all_c08_ui_load_sync_input_evidence_is_exact",
+        "test_ui_load_sync_state",
+        "test_reference_graph_and_actual_c08_ui_load_sync"
+      ],
+      "runtime_proof": "/root/C08UILoadSyncProof"
+    },
+    "source_ui_load_sync_state_result.hide_action": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_load_sync_state",
+      "godot_symbol": "source_ui_load_sync_state_result.hide_action",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.loadSync()",
+      "java_expr": "        Dialog.setHideAction(() -> sequence(fadeOut(0.1f)));",
+      "rule": "Dialog hide action descriptor, or null before registration.",
+      "tests": [
+        "test_c08_ui_load_sync_registration",
+        "test_all_c08_ui_load_sync_input_evidence_is_exact",
+        "test_ui_load_sync_state",
+        "test_reference_graph_and_actual_c08_ui_load_sync"
+      ],
+      "runtime_proof": "/root/C08UILoadSyncProof"
+    },
+    "source_ui_load_sync_state_result.tooltips_animations": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_load_sync_state",
+      "godot_symbol": "source_ui_load_sync_state_result.tooltips_animations",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.loadSync()",
+      "java_expr": "        Tooltips.getInstance().animations = false;",
+      "rule": "False once assigned, else null.",
+      "tests": [
+        "test_c08_ui_load_sync_registration",
+        "test_all_c08_ui_load_sync_input_evidence_is_exact",
+        "test_ui_load_sync_state",
+        "test_reference_graph_and_actual_c08_ui_load_sync"
+      ],
+      "runtime_proof": "/root/C08UILoadSyncProof"
+    },
+    "source_ui_load_sync_state_result.text_provider_registered": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_load_sync_state",
+      "godot_symbol": "source_ui_load_sync_state_result.text_provider_registered",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.loadSync()",
+      "java_expr": "        Tooltips.getInstance().textProvider = text -> new Tooltip(t -> t.background(Styles.black8).margin(4f).add(text));",
+      "rule": "True once the text provider is replaced.",
+      "tests": [
+        "test_c08_ui_load_sync_registration",
+        "test_all_c08_ui_load_sync_input_evidence_is_exact",
+        "test_ui_load_sync_state",
+        "test_reference_graph_and_actual_c08_ui_load_sync"
+      ],
+      "runtime_proof": "/root/C08UILoadSyncProof"
+    },
+    "source_ui_load_sync_state_result.offset_y": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_load_sync_state",
+      "godot_symbol": "source_ui_load_sync_state_result.offset_y",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.loadSync()",
+      "java_expr": "            Tooltips.getInstance().offsetY += Scl.scl(60f);",
+      "rule": "Tooltip offsetY after the mobile addition.",
+      "tests": [
+        "test_c08_ui_load_sync_registration",
+        "test_all_c08_ui_load_sync_input_evidence_is_exact",
+        "test_ui_load_sync_state",
+        "test_reference_graph_and_actual_c08_ui_load_sync"
+      ],
+      "runtime_proof": "/root/C08UILoadSyncProof"
+    },
+    "source_ui_load_sync_state_result.error_handler_registered": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_load_sync_state",
+      "godot_symbol": "source_ui_load_sync_state_result.error_handler_registered",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.loadSync()",
+      "java_expr": "        Core.settings.setErrorHandler(e -> {",
+      "rule": "True once the settings error handler is stored.",
+      "tests": [
+        "test_c08_ui_load_sync_registration",
+        "test_all_c08_ui_load_sync_input_evidence_is_exact",
+        "test_ui_load_sync_state",
+        "test_reference_graph_and_actual_c08_ui_load_sync"
+      ],
+      "runtime_proof": "/root/C08UILoadSyncProof"
+    },
+    "source_ui_load_sync_state_result.clicked_registered": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_load_sync_state",
+      "godot_symbol": "source_ui_load_sync_state_result.clicked_registered",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.loadSync()",
+      "java_expr": "        ClickListener.clicked = () -> Sounds.uiButton.play();",
+      "rule": "True once the click lambda is stored.",
+      "tests": [
+        "test_c08_ui_load_sync_registration",
+        "test_all_c08_ui_load_sync_input_evidence_is_exact",
+        "test_ui_load_sync_state",
+        "test_reference_graph_and_actual_c08_ui_load_sync"
+      ],
+      "runtime_proof": "/root/C08UILoadSyncProof"
+    },
+    "source_ui_load_sync_state_result.cursors": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_load_sync_state",
+      "godot_symbol": "source_ui_load_sync_state_result.cursors",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.loadSync()",
+      "java_expr": "        drillCursor = Core.graphics.newCursor(\"drill\", Fonts.cursorScale());",
+      "rule": "Created cursors by name with their scale.",
+      "tests": [
+        "test_c08_ui_load_sync_registration",
+        "test_all_c08_ui_load_sync_input_evidence_is_exact",
+        "test_ui_load_sync_state",
+        "test_reference_graph_and_actual_c08_ui_load_sync"
+      ],
+      "runtime_proof": "/root/C08UILoadSyncProof"
+    },
+    "source_ui_load_sync_state_result.thrown_error": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_load_sync_state",
+      "godot_symbol": "source_ui_load_sync_state_result.thrown_error",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.loadSync()",
+      "java_expr": "    public void loadSync(){",
+      "rule": "callee_throw or the callee error kind, else null.",
+      "tests": [
+        "test_c08_ui_load_sync_registration",
+        "test_all_c08_ui_load_sync_input_evidence_is_exact",
+        "test_ui_load_sync_state",
+        "test_reference_graph_and_actual_c08_ui_load_sync"
+      ],
+      "runtime_proof": "/root/C08UILoadSyncProof"
+    },
+    "source_ui_load_sync_state_result.thrown_stage": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_load_sync_state",
+      "godot_symbol": "source_ui_load_sync_state_result.thrown_stage",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.loadSync()",
+      "java_expr": "    public void loadSync(){",
+      "rule": "Stage that threw, else null.",
+      "tests": [
+        "test_c08_ui_load_sync_registration",
+        "test_all_c08_ui_load_sync_input_evidence_is_exact",
+        "test_ui_load_sync_state",
+        "test_reference_graph_and_actual_c08_ui_load_sync"
+      ],
+      "runtime_proof": "/root/C08UILoadSyncProof"
+    },
+    "source_ui_load_sync_state_result.callee_thrown_stage": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_load_sync_state",
+      "godot_symbol": "source_ui_load_sync_state_result.callee_thrown_stage",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.loadSync()",
+      "java_expr": "        updateMargins();",
+      "rule": "Margins callee stage when it threw, else null.",
+      "tests": [
+        "test_c08_ui_load_sync_registration",
+        "test_all_c08_ui_load_sync_input_evidence_is_exact",
+        "test_ui_load_sync_state",
+        "test_reference_graph_and_actual_c08_ui_load_sync"
+      ],
+      "runtime_proof": "/root/C08UILoadSyncProof"
     }
   },
   "version": 1

@@ -173031,6 +173031,159 @@
       ],
       "runtime_proof": "/root/C08UIUpdateProof",
       "rule": "Source-backed UI.update() state."
+    },
+    "SourceUIState.source_ui_load_sync_state": {
+      "status": "active",
+      "source_slice": "N2943",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "source_method": "UI.loadSync()",
+      "params": [
+        {
+          "name": "mobile",
+          "type": "bool",
+          "schema": "source_ui_load_sync_state_input.mobile"
+        },
+        {
+          "name": "font_count",
+          "type": "int",
+          "schema": "source_ui_load_sync_state_input.font_count"
+        },
+        {
+          "name": "outline_throws",
+          "type": "bool",
+          "schema": "source_ui_load_sync_state_input.outline_throws"
+        },
+        {
+          "name": "def_throws",
+          "type": "bool",
+          "schema": "source_ui_load_sync_state_input.def_throws"
+        },
+        {
+          "name": "get_all_fonts_throws",
+          "type": "bool",
+          "schema": "source_ui_load_sync_state_input.get_all_fonts_throws"
+        },
+        {
+          "name": "add_processor_throws",
+          "type": "bool",
+          "schema": "source_ui_load_sync_state_input.add_processor_throws"
+        },
+        {
+          "name": "insets",
+          "type": "Variant",
+          "schema": "source_ui_load_sync_state_input.insets"
+        },
+        {
+          "name": "insets_throws",
+          "type": "bool",
+          "schema": "source_ui_load_sync_state_input.insets_throws"
+        },
+        {
+          "name": "edge_padding",
+          "type": "int",
+          "schema": "source_ui_load_sync_state_input.edge_padding"
+        },
+        {
+          "name": "scl_factor",
+          "type": "float",
+          "schema": "source_ui_load_sync_state_input.scl_factor"
+        },
+        {
+          "name": "settings_throws",
+          "type": "bool",
+          "schema": "source_ui_load_sync_state_input.settings_throws"
+        },
+        {
+          "name": "graphics_width",
+          "type": "int",
+          "schema": "source_ui_load_sync_state_input.graphics_width"
+        },
+        {
+          "name": "graphics_height",
+          "type": "int",
+          "schema": "source_ui_load_sync_state_input.graphics_height"
+        },
+        {
+          "name": "margins",
+          "type": "Dictionary",
+          "schema": "source_ui_load_sync_state_input.margins"
+        },
+        {
+          "name": "load_throws_stage",
+          "type": "Variant",
+          "schema": "source_ui_load_sync_state_input.load_throws_stage"
+        },
+        {
+          "name": "tooltips_throws",
+          "type": "bool",
+          "schema": "source_ui_load_sync_state_input.tooltips_throws"
+        },
+        {
+          "name": "initial_offset_y",
+          "type": "float",
+          "schema": "source_ui_load_sync_state_input.initial_offset_y"
+        },
+        {
+          "name": "cursor_throws_at",
+          "type": "Variant",
+          "schema": "source_ui_load_sync_state_input.cursor_throws_at"
+        },
+        {
+          "name": "invoke_text_provider",
+          "type": "bool",
+          "schema": "source_ui_load_sync_state_input.invoke_text_provider"
+        },
+        {
+          "name": "tooltip_text",
+          "type": "Variant",
+          "schema": "source_ui_load_sync_state_input.tooltip_text"
+        },
+        {
+          "name": "invoke_error_handler",
+          "type": "bool",
+          "schema": "source_ui_load_sync_state_input.invoke_error_handler"
+        },
+        {
+          "name": "invoke_clicked",
+          "type": "bool",
+          "schema": "source_ui_load_sync_state_input.invoke_clicked"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "mobile",
+        "outline_markup_enabled",
+        "def_markup_enabled",
+        "def_owns_texture",
+        "fonts_integer_positions",
+        "scene_assigned",
+        "processor_added",
+        "update_margins_called",
+        "margins",
+        "custom_padding",
+        "portrait",
+        "loads_completed",
+        "show_action",
+        "hide_action",
+        "tooltips_animations",
+        "text_provider_registered",
+        "offset_y",
+        "error_handler_registered",
+        "clicked_registered",
+        "cursors",
+        "thrown_error",
+        "thrown_stage",
+        "callee_thrown_stage"
+      ],
+      "tests": [
+        "test_c08_ui_load_sync_registration",
+        "test_all_c08_ui_load_sync_input_evidence_is_exact",
+        "test_ui_load_sync_state",
+        "test_reference_graph_and_actual_c08_ui_load_sync"
+      ],
+      "runtime_proof": "/root/C08UILoadSyncProof",
+      "rule": "Source-backed UI.loadSync() state."
     }
   },
   "policy": {

@@ -429955,6 +429955,484 @@
       },
       "runtime_proof": "/root/C08UIUpdateProof",
       "rule": "Source-backed UI.update() state."
+    },
+    "source_ui_load_sync_state_input": {
+      "status": "active",
+      "owner": "SourceUIState.source_ui_load_sync_state",
+      "source_slice": "N2943",
+      "keys": {
+        "mobile": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        if(mobile){",
+          "rule": "The mobile flag; only mobile grows the tooltip offset.",
+          "used_by": [
+            "SourceUIState.source_ui_load_sync_state"
+          ]
+        },
+        "font_count": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        Core.assets.getAll(Font.class, new Seq<>()).each(font -> font.setUseIntegerPositions(true));",
+          "rule": "How many loaded fonts getAll returns for integer positions.",
+          "used_by": [
+            "SourceUIState.source_ui_load_sync_state"
+          ]
+        },
+        "outline_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        Fonts.outline.getData().markupEnabled = true;",
+          "rule": "Whether the outline markup assignment throws first.",
+          "used_by": [
+            "SourceUIState.source_ui_load_sync_state"
+          ]
+        },
+        "def_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        Fonts.def.getData().markupEnabled = true;",
+          "rule": "Whether the default markup assignment throws after outline.",
+          "used_by": [
+            "SourceUIState.source_ui_load_sync_state"
+          ]
+        },
+        "get_all_fonts_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        Core.assets.getAll(Font.class, new Seq<>()).each(font -> font.setUseIntegerPositions(true));",
+          "rule": "Whether getAll throws before any font is switched.",
+          "used_by": [
+            "SourceUIState.source_ui_load_sync_state"
+          ]
+        },
+        "add_processor_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        Core.input.addProcessor(Core.scene);",
+          "rule": "Whether addProcessor throws after the scene is assigned.",
+          "used_by": [
+            "SourceUIState.source_ui_load_sync_state"
+          ]
+        },
+        "insets": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        updateMargins();",
+          "rule": "Safe insets handed to the margins callee, or null.",
+          "used_by": [
+            "SourceUIState.source_ui_load_sync_state"
+          ]
+        },
+        "insets_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        updateMargins();",
+          "rule": "Whether reading safe insets throws in the callee.",
+          "used_by": [
+            "SourceUIState.source_ui_load_sync_state"
+          ]
+        },
+        "edge_padding": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        updateMargins();",
+          "rule": "The uiEdgePadding setting handed to the callee.",
+          "used_by": [
+            "SourceUIState.source_ui_load_sync_state"
+          ]
+        },
+        "scl_factor": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "            Tooltips.getInstance().offsetY += Scl.scl(60f);",
+          "rule": "The Scl scale factor for padding and the mobile offset.",
+          "used_by": [
+            "SourceUIState.source_ui_load_sync_state"
+          ]
+        },
+        "settings_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        updateMargins();",
+          "rule": "Whether the padding setting read throws in the callee.",
+          "used_by": [
+            "SourceUIState.source_ui_load_sync_state"
+          ]
+        },
+        "graphics_width": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        updateMargins();",
+          "rule": "Graphics width handed to the margins callee.",
+          "used_by": [
+            "SourceUIState.source_ui_load_sync_state"
+          ]
+        },
+        "graphics_height": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        updateMargins();",
+          "rule": "Graphics height handed to the margins callee.",
+          "used_by": [
+            "SourceUIState.source_ui_load_sync_state"
+          ]
+        },
+        "margins": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        updateMargins();",
+          "rule": "Scene margins before the callee overwrites them.",
+          "used_by": [
+            "SourceUIState.source_ui_load_sync_state"
+          ]
+        },
+        "load_throws_stage": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        Tex.load();",
+          "rule": "Which of the five loads throws, or null for none.",
+          "used_by": [
+            "SourceUIState.source_ui_load_sync_state"
+          ]
+        },
+        "tooltips_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        Tooltips.getInstance().animations = false;",
+          "rule": "Whether the tooltip animations assignment throws.",
+          "used_by": [
+            "SourceUIState.source_ui_load_sync_state"
+          ]
+        },
+        "initial_offset_y": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "            Tooltips.getInstance().offsetY += Scl.scl(60f);",
+          "rule": "Tooltip offsetY before the mobile addition.",
+          "used_by": [
+            "SourceUIState.source_ui_load_sync_state"
+          ]
+        },
+        "cursor_throws_at": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        drillCursor = Core.graphics.newCursor(\"drill\", Fonts.cursorScale());",
+          "rule": "Which cursor creation throws, or null for none.",
+          "used_by": [
+            "SourceUIState.source_ui_load_sync_state"
+          ]
+        },
+        "invoke_text_provider": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        Tooltips.getInstance().textProvider = text -> new Tooltip(t -> t.background(Styles.black8).margin(4f).add(text));",
+          "rule": "Whether the registered text provider fires afterwards.",
+          "used_by": [
+            "SourceUIState.source_ui_load_sync_state"
+          ]
+        },
+        "tooltip_text": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        Tooltips.getInstance().textProvider = text -> new Tooltip(t -> t.background(Styles.black8).margin(4f).add(text));",
+          "rule": "Text handed to the provider when it fires.",
+          "used_by": [
+            "SourceUIState.source_ui_load_sync_state"
+          ]
+        },
+        "invoke_error_handler": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        Core.settings.setErrorHandler(e -> {",
+          "rule": "Whether the registered error handler fires afterwards.",
+          "used_by": [
+            "SourceUIState.source_ui_load_sync_state"
+          ]
+        },
+        "invoke_clicked": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        ClickListener.clicked = () -> Sounds.uiButton.play();",
+          "rule": "Whether the registered click lambda fires afterwards.",
+          "used_by": [
+            "SourceUIState.source_ui_load_sync_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UILoadSyncProof",
+      "rule": "Source-backed UI.loadSync() state."
+    },
+    "source_ui_load_sync_state_result": {
+      "status": "active",
+      "owner": "SourceUIState.source_ui_load_sync_state",
+      "source_slice": "N2943",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "    public void loadSync(){",
+          "rule": "Ordered descriptor ops from font markup through cursors and lambda events.",
+          "used_by": [
+            "SourceUIState.source_ui_load_sync_state"
+          ]
+        },
+        "mobile": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        if(mobile){",
+          "rule": "The mobile flag as given.",
+          "used_by": [
+            "SourceUIState.source_ui_load_sync_state"
+          ]
+        },
+        "outline_markup_enabled": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        Fonts.outline.getData().markupEnabled = true;",
+          "rule": "True once outline markup is set.",
+          "used_by": [
+            "SourceUIState.source_ui_load_sync_state"
+          ]
+        },
+        "def_markup_enabled": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        Fonts.def.getData().markupEnabled = true;",
+          "rule": "True once default markup is set.",
+          "used_by": [
+            "SourceUIState.source_ui_load_sync_state"
+          ]
+        },
+        "def_owns_texture": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        Fonts.def.setOwnsTexture(false);",
+          "rule": "False once ownership drops, else null.",
+          "used_by": [
+            "SourceUIState.source_ui_load_sync_state"
+          ]
+        },
+        "fonts_integer_positions": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        Core.assets.getAll(Font.class, new Seq<>()).each(font -> font.setUseIntegerPositions(true));",
+          "rule": "Fonts switched to integer positions.",
+          "used_by": [
+            "SourceUIState.source_ui_load_sync_state"
+          ]
+        },
+        "scene_assigned": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        Core.scene = new Scene();",
+          "rule": "True once the fresh scene is assigned.",
+          "used_by": [
+            "SourceUIState.source_ui_load_sync_state"
+          ]
+        },
+        "processor_added": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        Core.input.addProcessor(Core.scene);",
+          "rule": "True once the scene is added as processor.",
+          "used_by": [
+            "SourceUIState.source_ui_load_sync_state"
+          ]
+        },
+        "update_margins_called": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        updateMargins();",
+          "rule": "True once the margins callee is entered.",
+          "used_by": [
+            "SourceUIState.source_ui_load_sync_state"
+          ]
+        },
+        "margins": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        updateMargins();",
+          "rule": "Margins after the callee, partial on its throw.",
+          "used_by": [
+            "SourceUIState.source_ui_load_sync_state"
+          ]
+        },
+        "custom_padding": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        updateMargins();",
+          "rule": "Callee custom padding, or null before it computes.",
+          "used_by": [
+            "SourceUIState.source_ui_load_sync_state"
+          ]
+        },
+        "portrait": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        updateMargins();",
+          "rule": "Callee portrait flag, or null before it computes.",
+          "used_by": [
+            "SourceUIState.source_ui_load_sync_state"
+          ]
+        },
+        "loads_completed": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        Tex.load();",
+          "rule": "Loads that completed, in Java order.",
+          "used_by": [
+            "SourceUIState.source_ui_load_sync_state"
+          ]
+        },
+        "show_action": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        Dialog.setShowAction(() -> sequence(alpha(0f), fadeIn(0.1f)));",
+          "rule": "Dialog show action descriptor, or null before registration.",
+          "used_by": [
+            "SourceUIState.source_ui_load_sync_state"
+          ]
+        },
+        "hide_action": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        Dialog.setHideAction(() -> sequence(fadeOut(0.1f)));",
+          "rule": "Dialog hide action descriptor, or null before registration.",
+          "used_by": [
+            "SourceUIState.source_ui_load_sync_state"
+          ]
+        },
+        "tooltips_animations": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        Tooltips.getInstance().animations = false;",
+          "rule": "False once assigned, else null.",
+          "used_by": [
+            "SourceUIState.source_ui_load_sync_state"
+          ]
+        },
+        "text_provider_registered": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        Tooltips.getInstance().textProvider = text -> new Tooltip(t -> t.background(Styles.black8).margin(4f).add(text));",
+          "rule": "True once the text provider is replaced.",
+          "used_by": [
+            "SourceUIState.source_ui_load_sync_state"
+          ]
+        },
+        "offset_y": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "            Tooltips.getInstance().offsetY += Scl.scl(60f);",
+          "rule": "Tooltip offsetY after the mobile addition.",
+          "used_by": [
+            "SourceUIState.source_ui_load_sync_state"
+          ]
+        },
+        "error_handler_registered": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        Core.settings.setErrorHandler(e -> {",
+          "rule": "True once the settings error handler is stored.",
+          "used_by": [
+            "SourceUIState.source_ui_load_sync_state"
+          ]
+        },
+        "clicked_registered": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        ClickListener.clicked = () -> Sounds.uiButton.play();",
+          "rule": "True once the click lambda is stored.",
+          "used_by": [
+            "SourceUIState.source_ui_load_sync_state"
+          ]
+        },
+        "cursors": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        drillCursor = Core.graphics.newCursor(\"drill\", Fonts.cursorScale());",
+          "rule": "Created cursors by name with their scale.",
+          "used_by": [
+            "SourceUIState.source_ui_load_sync_state"
+          ]
+        },
+        "thrown_error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "    public void loadSync(){",
+          "rule": "callee_throw or the callee error kind, else null.",
+          "used_by": [
+            "SourceUIState.source_ui_load_sync_state"
+          ]
+        },
+        "thrown_stage": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "    public void loadSync(){",
+          "rule": "Stage that threw, else null.",
+          "used_by": [
+            "SourceUIState.source_ui_load_sync_state"
+          ]
+        },
+        "callee_thrown_stage": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        updateMargins();",
+          "rule": "Margins callee stage when it threw, else null.",
+          "used_by": [
+            "SourceUIState.source_ui_load_sync_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UILoadSyncProof",
+      "rule": "Source-backed UI.loadSync() state."
     }
   },
   "version": 1
