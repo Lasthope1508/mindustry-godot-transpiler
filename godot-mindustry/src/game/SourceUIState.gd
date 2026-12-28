@@ -1471,6 +1471,109 @@ static func source_ui_show_ok_text_state(title: Variant, text: Variant, bundle_t
 	return result
 
 
+static func source_ui_new_menu_dialog_state(title: Variant, message: Variant, options: Variant, bundle_texts: Dictionary, listener_present: bool, listener_throws: bool, event_option: int) -> Dictionary:
+	var ops: Array = []
+	var bundle_lookups: Array = []
+	var buttons: Array = []
+	var rows: Array = []
+	var dialog := {"title": title, "title_display": "", "message": message, "message_display": "", "fill_parent": true, "title_table_width": 400.0, "image_width": 400.0, "image_pad": 2, "image_colspan": 2, "image_height": 4.0, "image_color": "ffd37f", "image_bottom": true, "pane_added": false, "pane_grow_x": false, "buttons": buttons, "shown": false}
+	var result := {"ops": ops, "dialog": dialog, "title": title, "title_display": "", "message": message, "message_display": "", "message_width": 400.0, "label_align": 1, "line_align": 1, "fill_parent": true, "title_table_width": 400.0, "image_width": 400.0, "image_pad": 2, "image_colspan": 2, "image_height": 4.0, "image_color": "ffd37f", "image_bottom": true, "pane_added": false, "pane_grow_x": false, "buttons": buttons, "rows": rows, "option_count": 0, "bundle_lookups": bundle_lookups, "shown": false, "returned": false, "listener_called": false, "listener_option": null, "thrown_error": null, "thrown_stage": null}
+	if title == null:
+		result["thrown_error"] = "illegal_argument"
+		result["thrown_stage"] = "dialog_create"
+		return result
+	var title_display: String = title
+	if title_display.length() > 0 and (title_display.begins_with("@") or title_display.begins_with("$")):
+		var title_key: String = title_display.substr(1)
+		bundle_lookups.append(title_key)
+		title_display = bundle_texts.get(title_key, title)
+	var message_display: String = ""
+	if message != null:
+		message_display = message
+		if message_display.length() > 0 and (message_display.begins_with("@") or message_display.begins_with("$")):
+			var message_key: String = message_display.substr(1)
+			bundle_lookups.append(message_key)
+			message_display = bundle_texts.get(message_key, message)
+	dialog["title_display"] = title_display
+	dialog["message_display"] = message_display
+	result["title_display"] = title_display
+	result["message_display"] = message_display
+	ops.append(["dialog_create", title, title_display])
+	ops.append(["set_fill_parent", true])
+	ops.append(["remove_child_title_table"])
+	ops.append(["cont_add_title_table", 400.0])
+	ops.append(["cont_row"])
+	ops.append(["cont_image", 400.0, 2, 2, 4.0, "ffd37f", true])
+	ops.append(["cont_row"])
+	ops.append(["pane_consumer_begin"])
+	ops.append(["pane_add_message", 400.0, message, message_display, true])
+	ops.append(["set_alignment", 1, 1])
+	ops.append(["pane_row"])
+	if options == null:
+		result["thrown_error"] = "null_pointer"
+		result["thrown_stage"] = "options_for_each"
+		return result
+	var option: int = 0
+	for row_index in range(options.size()):
+		var options_row: Variant = options[row_index]
+		if options_row == null:
+			result["option_count"] = option
+			result["thrown_error"] = "null_pointer"
+			result["thrown_stage"] = "options_row_length"
+			return result
+		if options_row.size() == 0:
+			rows.append({"row": row_index, "length": 0, "full_width": null, "width": null, "last_width": null, "button_count": 0})
+			ops.append(["row_skip_empty", row_index])
+			continue
+		var length: int = options_row.size()
+		var full_width: int = 400 - (length - 1) * 8
+		var width: int = int(float(full_width) / float(length))
+		var last_width: int = full_width - width * (length - 1)
+		var row_buttons: int = 0
+		ops.append(["button_row_create", row_index])
+		for i in range(length):
+			if options_row[i] == null:
+				ops.append(["cell_skip_null", row_index, i])
+				continue
+			var option_name: String = options_row[i]
+			var display: String = option_name
+			if display.length() > 0 and (display.begins_with("@") or display.begins_with("$")):
+				var key: String = display.substr(1)
+				bundle_lookups.append(key)
+				display = bundle_texts.get(key, option_name)
+			var button_width: int = last_width if i == length - 1 else width
+			buttons.append({"option": option, "row": row_index, "col": i, "text": option_name, "display": display, "width": button_width, "height": 50, "pad": 4})
+			ops.append(["button", option, row_index, i, option_name, display, button_width, 50, 4])
+			row_buttons += 1
+			option += 1
+		rows.append({"row": row_index, "length": length, "full_width": full_width, "width": width, "last_width": last_width, "button_count": row_buttons})
+	result["option_count"] = option
+	ops.append(["cont_pane_add"])
+	result["pane_added"] = true
+	dialog["pane_added"] = true
+	ops.append(["pane_grow_x"])
+	result["pane_grow_x"] = true
+	dialog["pane_grow_x"] = true
+	result["returned"] = true
+	if event_option >= 0:
+		var found: bool = false
+		for button in buttons:
+			if button["option"] == event_option:
+				found = true
+		if found:
+			if not listener_present:
+				result["thrown_error"] = "null_pointer"
+				result["thrown_stage"] = "listener_get"
+				return result
+			ops.append(["listener_get", event_option, "dialog"])
+			result["listener_called"] = true
+			result["listener_option"] = event_option
+			if listener_throws:
+				result["thrown_error"] = "callee_throw"
+				result["thrown_stage"] = "listener_get"
+	return result
+
+
 # UI.hideFollowUpMenu(int) (N2913,
 # UI.java:727-730): descriptor over the
 # follow-up menu map. An absent id is an

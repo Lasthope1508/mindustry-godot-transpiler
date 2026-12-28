@@ -399417,6 +399417,582 @@
         "test_reference_graph_and_actual_c08_ui_show_ok_text"
       ],
       "runtime_proof": "/root/C08UIShowOkTextProof"
+    },
+    "source_ui_new_menu_dialog_state_input.title": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_new_menu_dialog_state",
+      "godot_symbol": "source_ui_new_menu_dialog_state_input.title",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.newMenuDialog(String, String, String[][], Cons2<Integer, Dialog>)",
+      "java_expr": "    public Dialog newMenuDialog(String title, String message, String[][] options, Cons2<Integer, Dialog> buttonListener){",
+      "rule": "Title String or null; null throws IllegalArgumentException in the Dialog super constructor before any op, a leading at-sign or dollar resolves through the bundle with raw fallback.",
+      "tests": [
+        "test_c08_ui_new_menu_dialog_registration",
+        "test_all_c08_ui_new_menu_dialog_input_evidence_is_exact",
+        "test_ui_new_menu_dialog_state",
+        "test_reference_graph_and_actual_c08_ui_new_menu_dialog"
+      ],
+      "runtime_proof": "/root/C08UINewMenuDialogProof"
+    },
+    "source_ui_new_menu_dialog_state_input.message": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_new_menu_dialog_state",
+      "godot_symbol": "source_ui_new_menu_dialog_state_input.message",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.newMenuDialog(String, String, String[][], Cons2<Integer, Dialog>)",
+      "java_expr": "                table.add(message).width(400f).wrap().get().setAlignment(Align.center);",
+      "rule": "Message String or null; null shows an empty label without throwing, a leading at-sign or dollar resolves through the bundle with raw fallback.",
+      "tests": [
+        "test_c08_ui_new_menu_dialog_registration",
+        "test_all_c08_ui_new_menu_dialog_input_evidence_is_exact",
+        "test_ui_new_menu_dialog_state",
+        "test_reference_graph_and_actual_c08_ui_new_menu_dialog"
+      ],
+      "runtime_proof": "/root/C08UINewMenuDialogProof"
+    },
+    "source_ui_new_menu_dialog_state_input.options": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_new_menu_dialog_state",
+      "godot_symbol": "source_ui_new_menu_dialog_state_input.options",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.newMenuDialog(String, String, String[][], Cons2<Integer, Dialog>)",
+      "java_expr": "                for(var optionsRow : options){",
+      "rule": "Options rows or null; null throws at the for-each after the message is built, a null row throws at its length read, an empty row is skipped, a null cell is skipped without taking an option number.",
+      "tests": [
+        "test_c08_ui_new_menu_dialog_registration",
+        "test_all_c08_ui_new_menu_dialog_input_evidence_is_exact",
+        "test_ui_new_menu_dialog_state",
+        "test_reference_graph_and_actual_c08_ui_new_menu_dialog"
+      ],
+      "runtime_proof": "/root/C08UINewMenuDialogProof"
+    },
+    "source_ui_new_menu_dialog_state_input.bundle_texts": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_new_menu_dialog_state",
+      "godot_symbol": "source_ui_new_menu_dialog_state_input.bundle_texts",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.newMenuDialog(String, String, String[][], Cons2<Integer, Dialog>)",
+      "java_expr": "                table.add(message).width(400f).wrap().get().setAlignment(Align.center);",
+      "rule": "Bundle texts by key for the title, message and button labels; missing keys fall back to the raw text.",
+      "tests": [
+        "test_c08_ui_new_menu_dialog_registration",
+        "test_all_c08_ui_new_menu_dialog_input_evidence_is_exact",
+        "test_ui_new_menu_dialog_state",
+        "test_reference_graph_and_actual_c08_ui_new_menu_dialog"
+      ],
+      "runtime_proof": "/root/C08UINewMenuDialogProof"
+    },
+    "source_ui_new_menu_dialog_state_input.listener_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_new_menu_dialog_state",
+      "godot_symbol": "source_ui_new_menu_dialog_state_input.listener_present",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.newMenuDialog(String, String, String[][], Cons2<Integer, Dialog>)",
+      "java_expr": "                        buttonRow.button(optionName, () -> buttonListener.get(finalOption, this))",
+      "rule": "Whether the Cons2 button listener is non-null; null throws only when a button event fires, after construction.",
+      "tests": [
+        "test_c08_ui_new_menu_dialog_registration",
+        "test_all_c08_ui_new_menu_dialog_input_evidence_is_exact",
+        "test_ui_new_menu_dialog_state",
+        "test_reference_graph_and_actual_c08_ui_new_menu_dialog"
+      ],
+      "runtime_proof": "/root/C08UINewMenuDialogProof"
+    },
+    "source_ui_new_menu_dialog_state_input.listener_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_new_menu_dialog_state",
+      "godot_symbol": "source_ui_new_menu_dialog_state_input.listener_throws",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.newMenuDialog(String, String, String[][], Cons2<Integer, Dialog>)",
+      "java_expr": "                        buttonRow.button(optionName, () -> buttonListener.get(finalOption, this))",
+      "rule": "Whether the button listener throws when a button event fires.",
+      "tests": [
+        "test_c08_ui_new_menu_dialog_registration",
+        "test_all_c08_ui_new_menu_dialog_input_evidence_is_exact",
+        "test_ui_new_menu_dialog_state",
+        "test_reference_graph_and_actual_c08_ui_new_menu_dialog"
+      ],
+      "runtime_proof": "/root/C08UINewMenuDialogProof"
+    },
+    "source_ui_new_menu_dialog_state_input.event_option": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_new_menu_dialog_state",
+      "godot_symbol": "source_ui_new_menu_dialog_state_input.event_option",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.newMenuDialog(String, String, String[][], Cons2<Integer, Dialog>)",
+      "java_expr": "                        int finalOption = option;",
+      "rule": "Descriptor button event: the option number clicked, or negative for no event; the listener receives that option and this dialog.",
+      "tests": [
+        "test_c08_ui_new_menu_dialog_registration",
+        "test_all_c08_ui_new_menu_dialog_input_evidence_is_exact",
+        "test_ui_new_menu_dialog_state",
+        "test_reference_graph_and_actual_c08_ui_new_menu_dialog"
+      ],
+      "runtime_proof": "/root/C08UINewMenuDialogProof"
+    },
+    "source_ui_new_menu_dialog_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_new_menu_dialog_state",
+      "godot_symbol": "source_ui_new_menu_dialog_state_result.ops",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.newMenuDialog(String, String, String[][], Cons2<Integer, Dialog>)",
+      "java_expr": "    public Dialog newMenuDialog(String title, String message, String[][] options, Cons2<Integer, Dialog> buttonListener){",
+      "rule": "Ordered descriptor ops: dialog create, fill-parent, title table remove and cont add, rows, accent image, pane consumer with message and button rows, pane add and growX, then the button event leg; empty when the title is null, and no show op ever.",
+      "tests": [
+        "test_c08_ui_new_menu_dialog_registration",
+        "test_all_c08_ui_new_menu_dialog_input_evidence_is_exact",
+        "test_ui_new_menu_dialog_state",
+        "test_reference_graph_and_actual_c08_ui_new_menu_dialog"
+      ],
+      "runtime_proof": "/root/C08UINewMenuDialogProof"
+    },
+    "source_ui_new_menu_dialog_state_result.dialog": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_new_menu_dialog_state",
+      "godot_symbol": "source_ui_new_menu_dialog_state_result.dialog",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.newMenuDialog(String, String, String[][], Cons2<Integer, Dialog>)",
+      "java_expr": "        return new Dialog(title){{",
+      "rule": "Returned dialog descriptor with title, message, fill-parent true, title table width 400, accent image, pane state, buttons and shown false; unshown because the method never calls show.",
+      "tests": [
+        "test_c08_ui_new_menu_dialog_registration",
+        "test_all_c08_ui_new_menu_dialog_input_evidence_is_exact",
+        "test_ui_new_menu_dialog_state",
+        "test_reference_graph_and_actual_c08_ui_new_menu_dialog"
+      ],
+      "runtime_proof": "/root/C08UINewMenuDialogProof"
+    },
+    "source_ui_new_menu_dialog_state_result.title": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_new_menu_dialog_state",
+      "godot_symbol": "source_ui_new_menu_dialog_state_result.title",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.newMenuDialog(String, String, String[][], Cons2<Integer, Dialog>)",
+      "java_expr": "    public Dialog newMenuDialog(String title, String message, String[][] options, Cons2<Integer, Dialog> buttonListener){",
+      "rule": "Dialog title as given, null included.",
+      "tests": [
+        "test_c08_ui_new_menu_dialog_registration",
+        "test_all_c08_ui_new_menu_dialog_input_evidence_is_exact",
+        "test_ui_new_menu_dialog_state",
+        "test_reference_graph_and_actual_c08_ui_new_menu_dialog"
+      ],
+      "runtime_proof": "/root/C08UINewMenuDialogProof"
+    },
+    "source_ui_new_menu_dialog_state_result.title_display": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_new_menu_dialog_state",
+      "godot_symbol": "source_ui_new_menu_dialog_state_result.title_display",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.newMenuDialog(String, String, String[][], Cons2<Integer, Dialog>)",
+      "java_expr": "        return new Dialog(title){{",
+      "rule": "Resolved title display: at-sign or dollar bundle resolved with raw fallback, otherwise verbatim; empty when the title is null.",
+      "tests": [
+        "test_c08_ui_new_menu_dialog_registration",
+        "test_all_c08_ui_new_menu_dialog_input_evidence_is_exact",
+        "test_ui_new_menu_dialog_state",
+        "test_reference_graph_and_actual_c08_ui_new_menu_dialog"
+      ],
+      "runtime_proof": "/root/C08UINewMenuDialogProof"
+    },
+    "source_ui_new_menu_dialog_state_result.message": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_new_menu_dialog_state",
+      "godot_symbol": "source_ui_new_menu_dialog_state_result.message",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.newMenuDialog(String, String, String[][], Cons2<Integer, Dialog>)",
+      "java_expr": "                table.add(message).width(400f).wrap().get().setAlignment(Align.center);",
+      "rule": "Message as given, null included.",
+      "tests": [
+        "test_c08_ui_new_menu_dialog_registration",
+        "test_all_c08_ui_new_menu_dialog_input_evidence_is_exact",
+        "test_ui_new_menu_dialog_state",
+        "test_reference_graph_and_actual_c08_ui_new_menu_dialog"
+      ],
+      "runtime_proof": "/root/C08UINewMenuDialogProof"
+    },
+    "source_ui_new_menu_dialog_state_result.message_display": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_new_menu_dialog_state",
+      "godot_symbol": "source_ui_new_menu_dialog_state_result.message_display",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.newMenuDialog(String, String, String[][], Cons2<Integer, Dialog>)",
+      "java_expr": "                table.add(message).width(400f).wrap().get().setAlignment(Align.center);",
+      "rule": "Message label display: null empty, at-sign or dollar bundle resolved with raw fallback, otherwise verbatim.",
+      "tests": [
+        "test_c08_ui_new_menu_dialog_registration",
+        "test_all_c08_ui_new_menu_dialog_input_evidence_is_exact",
+        "test_ui_new_menu_dialog_state",
+        "test_reference_graph_and_actual_c08_ui_new_menu_dialog"
+      ],
+      "runtime_proof": "/root/C08UINewMenuDialogProof"
+    },
+    "source_ui_new_menu_dialog_state_result.message_width": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_new_menu_dialog_state",
+      "godot_symbol": "source_ui_new_menu_dialog_state_result.message_width",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.newMenuDialog(String, String, String[][], Cons2<Integer, Dialog>)",
+      "java_expr": "                table.add(message).width(400f).wrap().get().setAlignment(Align.center);",
+      "rule": "Message label width, 400.",
+      "tests": [
+        "test_c08_ui_new_menu_dialog_registration",
+        "test_all_c08_ui_new_menu_dialog_input_evidence_is_exact",
+        "test_ui_new_menu_dialog_state",
+        "test_reference_graph_and_actual_c08_ui_new_menu_dialog"
+      ],
+      "runtime_proof": "/root/C08UINewMenuDialogProof"
+    },
+    "source_ui_new_menu_dialog_state_result.label_align": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_new_menu_dialog_state",
+      "godot_symbol": "source_ui_new_menu_dialog_state_result.label_align",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.newMenuDialog(String, String, String[][], Cons2<Integer, Dialog>)",
+      "java_expr": "                table.add(message).width(400f).wrap().get().setAlignment(Align.center);",
+      "rule": "Message label alignment, Align.center value 1.",
+      "tests": [
+        "test_c08_ui_new_menu_dialog_registration",
+        "test_all_c08_ui_new_menu_dialog_input_evidence_is_exact",
+        "test_ui_new_menu_dialog_state",
+        "test_reference_graph_and_actual_c08_ui_new_menu_dialog"
+      ],
+      "runtime_proof": "/root/C08UINewMenuDialogProof"
+    },
+    "source_ui_new_menu_dialog_state_result.line_align": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_new_menu_dialog_state",
+      "godot_symbol": "source_ui_new_menu_dialog_state_result.line_align",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.newMenuDialog(String, String, String[][], Cons2<Integer, Dialog>)",
+      "java_expr": "                table.add(message).width(400f).wrap().get().setAlignment(Align.center);",
+      "rule": "Message line alignment, Align.center value 1, the one-argument setAlignment forwarding to both axes.",
+      "tests": [
+        "test_c08_ui_new_menu_dialog_registration",
+        "test_all_c08_ui_new_menu_dialog_input_evidence_is_exact",
+        "test_ui_new_menu_dialog_state",
+        "test_reference_graph_and_actual_c08_ui_new_menu_dialog"
+      ],
+      "runtime_proof": "/root/C08UINewMenuDialogProof"
+    },
+    "source_ui_new_menu_dialog_state_result.fill_parent": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_new_menu_dialog_state",
+      "godot_symbol": "source_ui_new_menu_dialog_state_result.fill_parent",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.newMenuDialog(String, String, String[][], Cons2<Integer, Dialog>)",
+      "java_expr": "            setFillParent(true);",
+      "rule": "Fill-parent set true by the initializer and never overwritten.",
+      "tests": [
+        "test_c08_ui_new_menu_dialog_registration",
+        "test_all_c08_ui_new_menu_dialog_input_evidence_is_exact",
+        "test_ui_new_menu_dialog_state",
+        "test_reference_graph_and_actual_c08_ui_new_menu_dialog"
+      ],
+      "runtime_proof": "/root/C08UINewMenuDialogProof"
+    },
+    "source_ui_new_menu_dialog_state_result.title_table_width": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_new_menu_dialog_state",
+      "godot_symbol": "source_ui_new_menu_dialog_state_result.title_table_width",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.newMenuDialog(String, String, String[][], Cons2<Integer, Dialog>)",
+      "java_expr": "            cont.add(titleTable).width(400f);",
+      "rule": "Width of the title table re-added into cont, 400.",
+      "tests": [
+        "test_c08_ui_new_menu_dialog_registration",
+        "test_all_c08_ui_new_menu_dialog_input_evidence_is_exact",
+        "test_ui_new_menu_dialog_state",
+        "test_reference_graph_and_actual_c08_ui_new_menu_dialog"
+      ],
+      "runtime_proof": "/root/C08UINewMenuDialogProof"
+    },
+    "source_ui_new_menu_dialog_state_result.image_width": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_new_menu_dialog_state",
+      "godot_symbol": "source_ui_new_menu_dialog_state_result.image_width",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.newMenuDialog(String, String, String[][], Cons2<Integer, Dialog>)",
+      "java_expr": "            cont.image().width(400f).pad(2).colspan(2).height(4f).color(Pal.accent).bottom();",
+      "rule": "Accent image width, 400.",
+      "tests": [
+        "test_c08_ui_new_menu_dialog_registration",
+        "test_all_c08_ui_new_menu_dialog_input_evidence_is_exact",
+        "test_ui_new_menu_dialog_state",
+        "test_reference_graph_and_actual_c08_ui_new_menu_dialog"
+      ],
+      "runtime_proof": "/root/C08UINewMenuDialogProof"
+    },
+    "source_ui_new_menu_dialog_state_result.image_pad": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_new_menu_dialog_state",
+      "godot_symbol": "source_ui_new_menu_dialog_state_result.image_pad",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.newMenuDialog(String, String, String[][], Cons2<Integer, Dialog>)",
+      "java_expr": "            cont.image().width(400f).pad(2).colspan(2).height(4f).color(Pal.accent).bottom();",
+      "rule": "Accent image pad, 2.",
+      "tests": [
+        "test_c08_ui_new_menu_dialog_registration",
+        "test_all_c08_ui_new_menu_dialog_input_evidence_is_exact",
+        "test_ui_new_menu_dialog_state",
+        "test_reference_graph_and_actual_c08_ui_new_menu_dialog"
+      ],
+      "runtime_proof": "/root/C08UINewMenuDialogProof"
+    },
+    "source_ui_new_menu_dialog_state_result.image_colspan": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_new_menu_dialog_state",
+      "godot_symbol": "source_ui_new_menu_dialog_state_result.image_colspan",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.newMenuDialog(String, String, String[][], Cons2<Integer, Dialog>)",
+      "java_expr": "            cont.image().width(400f).pad(2).colspan(2).height(4f).color(Pal.accent).bottom();",
+      "rule": "Accent image colspan, 2.",
+      "tests": [
+        "test_c08_ui_new_menu_dialog_registration",
+        "test_all_c08_ui_new_menu_dialog_input_evidence_is_exact",
+        "test_ui_new_menu_dialog_state",
+        "test_reference_graph_and_actual_c08_ui_new_menu_dialog"
+      ],
+      "runtime_proof": "/root/C08UINewMenuDialogProof"
+    },
+    "source_ui_new_menu_dialog_state_result.image_height": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_new_menu_dialog_state",
+      "godot_symbol": "source_ui_new_menu_dialog_state_result.image_height",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.newMenuDialog(String, String, String[][], Cons2<Integer, Dialog>)",
+      "java_expr": "            cont.image().width(400f).pad(2).colspan(2).height(4f).color(Pal.accent).bottom();",
+      "rule": "Accent image height, 4.",
+      "tests": [
+        "test_c08_ui_new_menu_dialog_registration",
+        "test_all_c08_ui_new_menu_dialog_input_evidence_is_exact",
+        "test_ui_new_menu_dialog_state",
+        "test_reference_graph_and_actual_c08_ui_new_menu_dialog"
+      ],
+      "runtime_proof": "/root/C08UINewMenuDialogProof"
+    },
+    "source_ui_new_menu_dialog_state_result.image_color": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_new_menu_dialog_state",
+      "godot_symbol": "source_ui_new_menu_dialog_state_result.image_color",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.newMenuDialog(String, String, String[][], Cons2<Integer, Dialog>)",
+      "java_expr": "            cont.image().width(400f).pad(2).colspan(2).height(4f).color(Pal.accent).bottom();",
+      "rule": "Accent image color, Pal.accent ffd37f.",
+      "tests": [
+        "test_c08_ui_new_menu_dialog_registration",
+        "test_all_c08_ui_new_menu_dialog_input_evidence_is_exact",
+        "test_ui_new_menu_dialog_state",
+        "test_reference_graph_and_actual_c08_ui_new_menu_dialog"
+      ],
+      "runtime_proof": "/root/C08UINewMenuDialogProof"
+    },
+    "source_ui_new_menu_dialog_state_result.image_bottom": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_new_menu_dialog_state",
+      "godot_symbol": "source_ui_new_menu_dialog_state_result.image_bottom",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.newMenuDialog(String, String, String[][], Cons2<Integer, Dialog>)",
+      "java_expr": "            cont.image().width(400f).pad(2).colspan(2).height(4f).color(Pal.accent).bottom();",
+      "rule": "Accent image bottom alignment, true.",
+      "tests": [
+        "test_c08_ui_new_menu_dialog_registration",
+        "test_all_c08_ui_new_menu_dialog_input_evidence_is_exact",
+        "test_ui_new_menu_dialog_state",
+        "test_reference_graph_and_actual_c08_ui_new_menu_dialog"
+      ],
+      "runtime_proof": "/root/C08UINewMenuDialogProof"
+    },
+    "source_ui_new_menu_dialog_state_result.pane_added": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_new_menu_dialog_state",
+      "godot_symbol": "source_ui_new_menu_dialog_state_result.pane_added",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.newMenuDialog(String, String, String[][], Cons2<Integer, Dialog>)",
+      "java_expr": "            cont.pane(table -> {",
+      "rule": "True once the pane consumer completes and the ScrollPane is added; false when options or a row is null.",
+      "tests": [
+        "test_c08_ui_new_menu_dialog_registration",
+        "test_all_c08_ui_new_menu_dialog_input_evidence_is_exact",
+        "test_ui_new_menu_dialog_state",
+        "test_reference_graph_and_actual_c08_ui_new_menu_dialog"
+      ],
+      "runtime_proof": "/root/C08UINewMenuDialogProof"
+    },
+    "source_ui_new_menu_dialog_state_result.pane_grow_x": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_new_menu_dialog_state",
+      "godot_symbol": "source_ui_new_menu_dialog_state_result.pane_grow_x",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.newMenuDialog(String, String, String[][], Cons2<Integer, Dialog>)",
+      "java_expr": "            }).growX();",
+      "rule": "True once growX runs on the pane cell after the consumer; false on the null options or null row legs.",
+      "tests": [
+        "test_c08_ui_new_menu_dialog_registration",
+        "test_all_c08_ui_new_menu_dialog_input_evidence_is_exact",
+        "test_ui_new_menu_dialog_state",
+        "test_reference_graph_and_actual_c08_ui_new_menu_dialog"
+      ],
+      "runtime_proof": "/root/C08UINewMenuDialogProof"
+    },
+    "source_ui_new_menu_dialog_state_result.buttons": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_new_menu_dialog_state",
+      "godot_symbol": "source_ui_new_menu_dialog_state_result.buttons",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.newMenuDialog(String, String, String[][], Cons2<Integer, Dialog>)",
+      "java_expr": "                        buttonRow.button(optionName, () -> buttonListener.get(finalOption, this))",
+      "rule": "Button descriptors in traversal order with option number counting only non-null cells, row, column, raw text, resolved display, width, height 50 and pad 4.",
+      "tests": [
+        "test_c08_ui_new_menu_dialog_registration",
+        "test_all_c08_ui_new_menu_dialog_input_evidence_is_exact",
+        "test_ui_new_menu_dialog_state",
+        "test_reference_graph_and_actual_c08_ui_new_menu_dialog"
+      ],
+      "runtime_proof": "/root/C08UINewMenuDialogProof"
+    },
+    "source_ui_new_menu_dialog_state_result.rows": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_new_menu_dialog_state",
+      "godot_symbol": "source_ui_new_menu_dialog_state_result.rows",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.newMenuDialog(String, String, String[][], Cons2<Integer, Dialog>)",
+      "java_expr": "                    Table buttonRow = table.row().table().get().row();",
+      "rule": "Per-row descriptors with length, fullWidth, width, lastWidth and button count; an empty row records null widths and no button row.",
+      "tests": [
+        "test_c08_ui_new_menu_dialog_registration",
+        "test_all_c08_ui_new_menu_dialog_input_evidence_is_exact",
+        "test_ui_new_menu_dialog_state",
+        "test_reference_graph_and_actual_c08_ui_new_menu_dialog"
+      ],
+      "runtime_proof": "/root/C08UINewMenuDialogProof"
+    },
+    "source_ui_new_menu_dialog_state_result.option_count": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_new_menu_dialog_state",
+      "godot_symbol": "source_ui_new_menu_dialog_state_result.option_count",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.newMenuDialog(String, String, String[][], Cons2<Integer, Dialog>)",
+      "java_expr": "                int option = 0;",
+      "rule": "Total options numbered, counting only non-null cells across all rows built before any throw.",
+      "tests": [
+        "test_c08_ui_new_menu_dialog_registration",
+        "test_all_c08_ui_new_menu_dialog_input_evidence_is_exact",
+        "test_ui_new_menu_dialog_state",
+        "test_reference_graph_and_actual_c08_ui_new_menu_dialog"
+      ],
+      "runtime_proof": "/root/C08UINewMenuDialogProof"
+    },
+    "source_ui_new_menu_dialog_state_result.bundle_lookups": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_new_menu_dialog_state",
+      "godot_symbol": "source_ui_new_menu_dialog_state_result.bundle_lookups",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.newMenuDialog(String, String, String[][], Cons2<Integer, Dialog>)",
+      "java_expr": "                table.add(message).width(400f).wrap().get().setAlignment(Align.center);",
+      "rule": "Bundle keys looked up in order: the title key when prefixed, the message key when prefixed, then each built button key when prefixed; empty when the title is null.",
+      "tests": [
+        "test_c08_ui_new_menu_dialog_registration",
+        "test_all_c08_ui_new_menu_dialog_input_evidence_is_exact",
+        "test_ui_new_menu_dialog_state",
+        "test_reference_graph_and_actual_c08_ui_new_menu_dialog"
+      ],
+      "runtime_proof": "/root/C08UINewMenuDialogProof"
+    },
+    "source_ui_new_menu_dialog_state_result.shown": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_new_menu_dialog_state",
+      "godot_symbol": "source_ui_new_menu_dialog_state_result.shown",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.newMenuDialog(String, String, String[][], Cons2<Integer, Dialog>)",
+      "java_expr": "    public Dialog newMenuDialog(String title, String message, String[][] options, Cons2<Integer, Dialog> buttonListener){",
+      "rule": "Always false: the method builds and returns the dialog without calling show.",
+      "tests": [
+        "test_c08_ui_new_menu_dialog_registration",
+        "test_all_c08_ui_new_menu_dialog_input_evidence_is_exact",
+        "test_ui_new_menu_dialog_state",
+        "test_reference_graph_and_actual_c08_ui_new_menu_dialog"
+      ],
+      "runtime_proof": "/root/C08UINewMenuDialogProof"
+    },
+    "source_ui_new_menu_dialog_state_result.returned": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_new_menu_dialog_state",
+      "godot_symbol": "source_ui_new_menu_dialog_state_result.returned",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.newMenuDialog(String, String, String[][], Cons2<Integer, Dialog>)",
+      "java_expr": "        return new Dialog(title){{",
+      "rule": "True when the dialog is returned; false when the title, options or a row is null.",
+      "tests": [
+        "test_c08_ui_new_menu_dialog_registration",
+        "test_all_c08_ui_new_menu_dialog_input_evidence_is_exact",
+        "test_ui_new_menu_dialog_state",
+        "test_reference_graph_and_actual_c08_ui_new_menu_dialog"
+      ],
+      "runtime_proof": "/root/C08UINewMenuDialogProof"
+    },
+    "source_ui_new_menu_dialog_state_result.listener_called": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_new_menu_dialog_state",
+      "godot_symbol": "source_ui_new_menu_dialog_state_result.listener_called",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.newMenuDialog(String, String, String[][], Cons2<Integer, Dialog>)",
+      "java_expr": "                        buttonRow.button(optionName, () -> buttonListener.get(finalOption, this))",
+      "rule": "True when a button event called the listener with the option and this dialog.",
+      "tests": [
+        "test_c08_ui_new_menu_dialog_registration",
+        "test_all_c08_ui_new_menu_dialog_input_evidence_is_exact",
+        "test_ui_new_menu_dialog_state",
+        "test_reference_graph_and_actual_c08_ui_new_menu_dialog"
+      ],
+      "runtime_proof": "/root/C08UINewMenuDialogProof"
+    },
+    "source_ui_new_menu_dialog_state_result.listener_option": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_new_menu_dialog_state",
+      "godot_symbol": "source_ui_new_menu_dialog_state_result.listener_option",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.newMenuDialog(String, String, String[][], Cons2<Integer, Dialog>)",
+      "java_expr": "                        int finalOption = option;",
+      "rule": "Option passed to the listener on a button event, else null.",
+      "tests": [
+        "test_c08_ui_new_menu_dialog_registration",
+        "test_all_c08_ui_new_menu_dialog_input_evidence_is_exact",
+        "test_ui_new_menu_dialog_state",
+        "test_reference_graph_and_actual_c08_ui_new_menu_dialog"
+      ],
+      "runtime_proof": "/root/C08UINewMenuDialogProof"
+    },
+    "source_ui_new_menu_dialog_state_result.thrown_error": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_new_menu_dialog_state",
+      "godot_symbol": "source_ui_new_menu_dialog_state_result.thrown_error",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.newMenuDialog(String, String, String[][], Cons2<Integer, Dialog>)",
+      "java_expr": "    public Dialog newMenuDialog(String title, String message, String[][] options, Cons2<Integer, Dialog> buttonListener){",
+      "rule": "illegal_argument for a null title, null_pointer for null options, a null row or a null listener on event, callee_throw for a throwing listener, else null.",
+      "tests": [
+        "test_c08_ui_new_menu_dialog_registration",
+        "test_all_c08_ui_new_menu_dialog_input_evidence_is_exact",
+        "test_ui_new_menu_dialog_state",
+        "test_reference_graph_and_actual_c08_ui_new_menu_dialog"
+      ],
+      "runtime_proof": "/root/C08UINewMenuDialogProof"
+    },
+    "source_ui_new_menu_dialog_state_result.thrown_stage": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_new_menu_dialog_state",
+      "godot_symbol": "source_ui_new_menu_dialog_state_result.thrown_stage",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.newMenuDialog(String, String, String[][], Cons2<Integer, Dialog>)",
+      "java_expr": "    public Dialog newMenuDialog(String title, String message, String[][] options, Cons2<Integer, Dialog> buttonListener){",
+      "rule": "dialog_create, options_for_each, options_row_length or listener_get, else null.",
+      "tests": [
+        "test_c08_ui_new_menu_dialog_registration",
+        "test_all_c08_ui_new_menu_dialog_input_evidence_is_exact",
+        "test_ui_new_menu_dialog_state",
+        "test_reference_graph_and_actual_c08_ui_new_menu_dialog"
+      ],
+      "runtime_proof": "/root/C08UINewMenuDialogProof"
     }
   },
   "version": 1
