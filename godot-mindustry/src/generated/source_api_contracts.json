@@ -174961,6 +174961,88 @@
       ],
       "runtime_proof": "/root/C08StatusEffectDrawProof; /root/C08UnitTypeDrawTrailProof; /root/C08UnitTypeDrawCellProof; /root/C08UnitTypeDrawLightProof",
       "rule": "Source-backed StatusEffect.draw(Unit); UnitType.drawTrail(Unit); UnitType.drawCell(Unit); UnitType.drawLight(Unit) state."
+    },
+    "SourceContentRegistryRuntimeState.source_planet_draw_atmosphere_state": {
+      "status": "active",
+      "source_slice": "N2951",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "source_method": "Planet.drawAtmosphere(Mesh,Camera3D)",
+      "params": [
+        {
+          "name": "atmosphere",
+          "type": "Variant",
+          "schema": "source_planet_draw_atmosphere_state_input.atmosphere"
+        },
+        {
+          "name": "cam",
+          "type": "Variant",
+          "schema": "source_planet_draw_atmosphere_state_input.cam"
+        },
+        {
+          "name": "planet",
+          "type": "Variant",
+          "schema": "source_planet_draw_atmosphere_state_input.planet"
+        },
+        {
+          "name": "shader_present",
+          "type": "bool",
+          "schema": "source_planet_draw_atmosphere_state_input.shader_present"
+        },
+        {
+          "name": "prior_shader_camera",
+          "type": "Variant",
+          "schema": "source_planet_draw_atmosphere_state_input.prior_shader_camera"
+        },
+        {
+          "name": "prior_shader_planet",
+          "type": "Variant",
+          "schema": "source_planet_draw_atmosphere_state_input.prior_shader_planet"
+        },
+        {
+          "name": "prior_depth_mask",
+          "type": "bool",
+          "schema": "source_planet_draw_atmosphere_state_input.prior_depth_mask"
+        },
+        {
+          "name": "prior_blending",
+          "type": "String",
+          "schema": "source_planet_draw_atmosphere_state_input.prior_blending"
+        },
+        {
+          "name": "bind_throws",
+          "type": "bool",
+          "schema": "source_planet_draw_atmosphere_state_input.bind_throws"
+        },
+        {
+          "name": "apply_throws",
+          "type": "bool",
+          "schema": "source_planet_draw_atmosphere_state_input.apply_throws"
+        },
+        {
+          "name": "render_throws",
+          "type": "bool",
+          "schema": "source_planet_draw_atmosphere_state_input.render_throws"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "depth_mask",
+        "blending",
+        "shader_camera",
+        "shader_planet",
+        "render_called",
+        "thrown_error",
+        "thrown_stage"
+      ],
+      "tests": [
+        "test_c08_planet_draw_atmosphere_registration",
+        "test_all_c08_planet_draw_atmosphere_input_evidence_is_exact",
+        "test_planet_draw_atmosphere_state",
+        "test_reference_graph_and_actual_c08_planet_draw_atmosphere"
+      ],
+      "runtime_proof": "/root/C08PlanetDrawAtmosphereProof",
+      "rule": "Source-backed Planet.drawAtmosphere(Mesh,Camera3D) state."
     }
   },
   "policy": {

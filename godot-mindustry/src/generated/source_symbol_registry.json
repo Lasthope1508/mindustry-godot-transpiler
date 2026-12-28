@@ -408665,6 +408665,310 @@
         "test_reference_graph_and_actual_c08_unit_type_draw_light"
       ],
       "runtime_proof": "/root/C08UnitTypeDrawLightProof"
+    },
+    "source_planet_draw_atmosphere_state_input.atmosphere": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_draw_atmosphere_state",
+      "godot_symbol": "source_planet_draw_atmosphere_state_input.atmosphere",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.drawAtmosphere(Mesh,Camera3D)",
+      "java_expr": "    public void drawAtmosphere(Mesh atmosphere, Camera3D cam){",
+      "rule": "The atmosphere mesh token, or null; null explodes at render.",
+      "tests": [
+        "test_c08_planet_draw_atmosphere_registration",
+        "test_all_c08_planet_draw_atmosphere_input_evidence_is_exact",
+        "test_planet_draw_atmosphere_state",
+        "test_reference_graph_and_actual_c08_planet_draw_atmosphere"
+      ],
+      "runtime_proof": "/root/C08PlanetDrawAtmosphereProof"
+    },
+    "source_planet_draw_atmosphere_state_input.cam": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_draw_atmosphere_state",
+      "godot_symbol": "source_planet_draw_atmosphere_state_input.cam",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.drawAtmosphere(Mesh,Camera3D)",
+      "java_expr": "        Shaders.atmosphere.camera = cam;",
+      "rule": "Camera assigned to the shared shader untouched, null included.",
+      "tests": [
+        "test_c08_planet_draw_atmosphere_registration",
+        "test_all_c08_planet_draw_atmosphere_input_evidence_is_exact",
+        "test_planet_draw_atmosphere_state",
+        "test_reference_graph_and_actual_c08_planet_draw_atmosphere"
+      ],
+      "runtime_proof": "/root/C08PlanetDrawAtmosphereProof"
+    },
+    "source_planet_draw_atmosphere_state_input.planet": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_draw_atmosphere_state",
+      "godot_symbol": "source_planet_draw_atmosphere_state_input.planet",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.drawAtmosphere(Mesh,Camera3D)",
+      "java_expr": "        Shaders.atmosphere.planet = this;",
+      "rule": "This planet token assigned to the shared shader.",
+      "tests": [
+        "test_c08_planet_draw_atmosphere_registration",
+        "test_all_c08_planet_draw_atmosphere_input_evidence_is_exact",
+        "test_planet_draw_atmosphere_state",
+        "test_reference_graph_and_actual_c08_planet_draw_atmosphere"
+      ],
+      "runtime_proof": "/root/C08PlanetDrawAtmosphereProof"
+    },
+    "source_planet_draw_atmosphere_state_input.shader_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_draw_atmosphere_state",
+      "godot_symbol": "source_planet_draw_atmosphere_state_input.shader_present",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.drawAtmosphere(Mesh,Camera3D)",
+      "java_expr": "        Shaders.atmosphere.camera = cam;",
+      "rule": "Whether Shaders.atmosphere was created by Shaders.load.",
+      "tests": [
+        "test_c08_planet_draw_atmosphere_registration",
+        "test_all_c08_planet_draw_atmosphere_input_evidence_is_exact",
+        "test_planet_draw_atmosphere_state",
+        "test_reference_graph_and_actual_c08_planet_draw_atmosphere"
+      ],
+      "runtime_proof": "/root/C08PlanetDrawAtmosphereProof"
+    },
+    "source_planet_draw_atmosphere_state_input.prior_shader_camera": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_draw_atmosphere_state",
+      "godot_symbol": "source_planet_draw_atmosphere_state_input.prior_shader_camera",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.drawAtmosphere(Mesh,Camera3D)",
+      "java_expr": "        Shaders.atmosphere.camera = cam;",
+      "rule": "Shared shader camera before the frame.",
+      "tests": [
+        "test_c08_planet_draw_atmosphere_registration",
+        "test_all_c08_planet_draw_atmosphere_input_evidence_is_exact",
+        "test_planet_draw_atmosphere_state",
+        "test_reference_graph_and_actual_c08_planet_draw_atmosphere"
+      ],
+      "runtime_proof": "/root/C08PlanetDrawAtmosphereProof"
+    },
+    "source_planet_draw_atmosphere_state_input.prior_shader_planet": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_draw_atmosphere_state",
+      "godot_symbol": "source_planet_draw_atmosphere_state_input.prior_shader_planet",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.drawAtmosphere(Mesh,Camera3D)",
+      "java_expr": "        Shaders.atmosphere.planet = this;",
+      "rule": "Shared shader planet before the frame.",
+      "tests": [
+        "test_c08_planet_draw_atmosphere_registration",
+        "test_all_c08_planet_draw_atmosphere_input_evidence_is_exact",
+        "test_planet_draw_atmosphere_state",
+        "test_reference_graph_and_actual_c08_planet_draw_atmosphere"
+      ],
+      "runtime_proof": "/root/C08PlanetDrawAtmosphereProof"
+    },
+    "source_planet_draw_atmosphere_state_input.prior_depth_mask": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_draw_atmosphere_state",
+      "godot_symbol": "source_planet_draw_atmosphere_state_input.prior_depth_mask",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.drawAtmosphere(Mesh,Camera3D)",
+      "java_expr": "        Gl.depthMask(false);",
+      "rule": "Depth mask before the frame; overwritten first.",
+      "tests": [
+        "test_c08_planet_draw_atmosphere_registration",
+        "test_all_c08_planet_draw_atmosphere_input_evidence_is_exact",
+        "test_planet_draw_atmosphere_state",
+        "test_reference_graph_and_actual_c08_planet_draw_atmosphere"
+      ],
+      "runtime_proof": "/root/C08PlanetDrawAtmosphereProof"
+    },
+    "source_planet_draw_atmosphere_state_input.prior_blending": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_draw_atmosphere_state",
+      "godot_symbol": "source_planet_draw_atmosphere_state_input.prior_blending",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.drawAtmosphere(Mesh,Camera3D)",
+      "java_expr": "        Blending.additive.apply();",
+      "rule": "Blending mode before the frame; overwritten second.",
+      "tests": [
+        "test_c08_planet_draw_atmosphere_registration",
+        "test_all_c08_planet_draw_atmosphere_input_evidence_is_exact",
+        "test_planet_draw_atmosphere_state",
+        "test_reference_graph_and_actual_c08_planet_draw_atmosphere"
+      ],
+      "runtime_proof": "/root/C08PlanetDrawAtmosphereProof"
+    },
+    "source_planet_draw_atmosphere_state_input.bind_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_draw_atmosphere_state",
+      "godot_symbol": "source_planet_draw_atmosphere_state_input.bind_throws",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.drawAtmosphere(Mesh,Camera3D)",
+      "java_expr": "        Shaders.atmosphere.bind();",
+      "rule": "True when the shader bind itself throws.",
+      "tests": [
+        "test_c08_planet_draw_atmosphere_registration",
+        "test_all_c08_planet_draw_atmosphere_input_evidence_is_exact",
+        "test_planet_draw_atmosphere_state",
+        "test_reference_graph_and_actual_c08_planet_draw_atmosphere"
+      ],
+      "runtime_proof": "/root/C08PlanetDrawAtmosphereProof"
+    },
+    "source_planet_draw_atmosphere_state_input.apply_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_draw_atmosphere_state",
+      "godot_symbol": "source_planet_draw_atmosphere_state_input.apply_throws",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.drawAtmosphere(Mesh,Camera3D)",
+      "java_expr": "        Shaders.atmosphere.apply();",
+      "rule": "True when the shader apply itself throws.",
+      "tests": [
+        "test_c08_planet_draw_atmosphere_registration",
+        "test_all_c08_planet_draw_atmosphere_input_evidence_is_exact",
+        "test_planet_draw_atmosphere_state",
+        "test_reference_graph_and_actual_c08_planet_draw_atmosphere"
+      ],
+      "runtime_proof": "/root/C08PlanetDrawAtmosphereProof"
+    },
+    "source_planet_draw_atmosphere_state_input.render_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_draw_atmosphere_state",
+      "godot_symbol": "source_planet_draw_atmosphere_state_input.render_throws",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.drawAtmosphere(Mesh,Camera3D)",
+      "java_expr": "        atmosphere.render(Shaders.atmosphere, Gl.triangles);",
+      "rule": "True when the mesh render itself throws.",
+      "tests": [
+        "test_c08_planet_draw_atmosphere_registration",
+        "test_all_c08_planet_draw_atmosphere_input_evidence_is_exact",
+        "test_planet_draw_atmosphere_state",
+        "test_reference_graph_and_actual_c08_planet_draw_atmosphere"
+      ],
+      "runtime_proof": "/root/C08PlanetDrawAtmosphereProof"
+    },
+    "source_planet_draw_atmosphere_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_draw_atmosphere_state",
+      "godot_symbol": "source_planet_draw_atmosphere_state_result.ops",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.drawAtmosphere(Mesh,Camera3D)",
+      "java_expr": "        Gl.depthMask(false);",
+      "rule": "Ordered GL and shader ops for the frame.",
+      "tests": [
+        "test_c08_planet_draw_atmosphere_registration",
+        "test_all_c08_planet_draw_atmosphere_input_evidence_is_exact",
+        "test_planet_draw_atmosphere_state",
+        "test_reference_graph_and_actual_c08_planet_draw_atmosphere"
+      ],
+      "runtime_proof": "/root/C08PlanetDrawAtmosphereProof"
+    },
+    "source_planet_draw_atmosphere_state_result.depth_mask": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_draw_atmosphere_state",
+      "godot_symbol": "source_planet_draw_atmosphere_state_result.depth_mask",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.drawAtmosphere(Mesh,Camera3D)",
+      "java_expr": "        Gl.depthMask(true);",
+      "rule": "Depth mask after the frame; false when thrown.",
+      "tests": [
+        "test_c08_planet_draw_atmosphere_registration",
+        "test_all_c08_planet_draw_atmosphere_input_evidence_is_exact",
+        "test_planet_draw_atmosphere_state",
+        "test_reference_graph_and_actual_c08_planet_draw_atmosphere"
+      ],
+      "runtime_proof": "/root/C08PlanetDrawAtmosphereProof"
+    },
+    "source_planet_draw_atmosphere_state_result.blending": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_draw_atmosphere_state",
+      "godot_symbol": "source_planet_draw_atmosphere_state_result.blending",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.drawAtmosphere(Mesh,Camera3D)",
+      "java_expr": "        Blending.normal.apply();",
+      "rule": "Blending mode after the frame; additive when thrown.",
+      "tests": [
+        "test_c08_planet_draw_atmosphere_registration",
+        "test_all_c08_planet_draw_atmosphere_input_evidence_is_exact",
+        "test_planet_draw_atmosphere_state",
+        "test_reference_graph_and_actual_c08_planet_draw_atmosphere"
+      ],
+      "runtime_proof": "/root/C08PlanetDrawAtmosphereProof"
+    },
+    "source_planet_draw_atmosphere_state_result.shader_camera": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_draw_atmosphere_state",
+      "godot_symbol": "source_planet_draw_atmosphere_state_result.shader_camera",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.drawAtmosphere(Mesh,Camera3D)",
+      "java_expr": "        Shaders.atmosphere.camera = cam;",
+      "rule": "Shared shader camera after the frame.",
+      "tests": [
+        "test_c08_planet_draw_atmosphere_registration",
+        "test_all_c08_planet_draw_atmosphere_input_evidence_is_exact",
+        "test_planet_draw_atmosphere_state",
+        "test_reference_graph_and_actual_c08_planet_draw_atmosphere"
+      ],
+      "runtime_proof": "/root/C08PlanetDrawAtmosphereProof"
+    },
+    "source_planet_draw_atmosphere_state_result.shader_planet": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_draw_atmosphere_state",
+      "godot_symbol": "source_planet_draw_atmosphere_state_result.shader_planet",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.drawAtmosphere(Mesh,Camera3D)",
+      "java_expr": "        Shaders.atmosphere.planet = this;",
+      "rule": "Shared shader planet after the frame.",
+      "tests": [
+        "test_c08_planet_draw_atmosphere_registration",
+        "test_all_c08_planet_draw_atmosphere_input_evidence_is_exact",
+        "test_planet_draw_atmosphere_state",
+        "test_reference_graph_and_actual_c08_planet_draw_atmosphere"
+      ],
+      "runtime_proof": "/root/C08PlanetDrawAtmosphereProof"
+    },
+    "source_planet_draw_atmosphere_state_result.render_called": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_draw_atmosphere_state",
+      "godot_symbol": "source_planet_draw_atmosphere_state_result.render_called",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.drawAtmosphere(Mesh,Camera3D)",
+      "java_expr": "        atmosphere.render(Shaders.atmosphere, Gl.triangles);",
+      "rule": "True when the mesh render was reached.",
+      "tests": [
+        "test_c08_planet_draw_atmosphere_registration",
+        "test_all_c08_planet_draw_atmosphere_input_evidence_is_exact",
+        "test_planet_draw_atmosphere_state",
+        "test_reference_graph_and_actual_c08_planet_draw_atmosphere"
+      ],
+      "runtime_proof": "/root/C08PlanetDrawAtmosphereProof"
+    },
+    "source_planet_draw_atmosphere_state_result.thrown_error": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_draw_atmosphere_state",
+      "godot_symbol": "source_planet_draw_atmosphere_state_result.thrown_error",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.drawAtmosphere(Mesh,Camera3D)",
+      "java_expr": "        Gl.depthMask(false);",
+      "rule": "NullPointerException or callee throw token, else null.",
+      "tests": [
+        "test_c08_planet_draw_atmosphere_registration",
+        "test_all_c08_planet_draw_atmosphere_input_evidence_is_exact",
+        "test_planet_draw_atmosphere_state",
+        "test_reference_graph_and_actual_c08_planet_draw_atmosphere"
+      ],
+      "runtime_proof": "/root/C08PlanetDrawAtmosphereProof"
+    },
+    "source_planet_draw_atmosphere_state_result.thrown_stage": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_draw_atmosphere_state",
+      "godot_symbol": "source_planet_draw_atmosphere_state_result.thrown_stage",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.drawAtmosphere(Mesh,Camera3D)",
+      "java_expr": "        Gl.depthMask(false);",
+      "rule": "shader_camera_assign, shader_bind, shader_apply or atmosphere_render when thrown, else null.",
+      "tests": [
+        "test_c08_planet_draw_atmosphere_registration",
+        "test_all_c08_planet_draw_atmosphere_input_evidence_is_exact",
+        "test_planet_draw_atmosphere_state",
+        "test_reference_graph_and_actual_c08_planet_draw_atmosphere"
+      ],
+      "runtime_proof": "/root/C08PlanetDrawAtmosphereProof"
     }
   },
   "version": 1

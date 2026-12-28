@@ -3409,6 +3409,49 @@ static func source_planet_draw_state(mesh: Variant, params: Variant, projection:
 		return {"ops": ops, "render_called": true, "thrown_error": "RenderThrow", "thrown_stage": "mesh_render"}
 	return {"ops": ops, "render_called": true, "thrown_error": null, "thrown_stage": null}
 
+# Planet.drawAtmosphere(Mesh, Camera3D) (N2951,
+# Planet.java:537-553): ops-descriptor GL state
+# frame, pure-draw precedent N2923/N2924. Depth
+# writes off and additive blending go on first,
+# then the shared atmosphere shader takes the cam
+# and this planet, binds, applies, and the mesh
+# renders with the triangles primitive (arc value
+# 4). Normal blending and depth writes restore
+# last with no try-finally: a throw at the shader
+# assignment, bind, apply or render leaves depth
+# mask false and blending additive. A null shader
+# explodes at the camera assignment after the GL
+# change; a null cam is assigned untouched and
+# only explodes inside apply; a null mesh
+# explodes at render. After draw (533) and
+# before drawClouds (555) in Java order.
+static func source_planet_draw_atmosphere_state(atmosphere: Variant, cam: Variant, planet: Variant, shader_present: bool, prior_shader_camera: Variant, prior_shader_planet: Variant, prior_depth_mask: bool, prior_blending: String, bind_throws: bool, apply_throws: bool, render_throws: bool) -> Dictionary:
+	var ops: Array = [["depth_mask", false], ["blending", "additive"]]
+	var shader_camera: Variant = prior_shader_camera
+	var shader_planet: Variant = prior_shader_planet
+	if not shader_present:
+		return {"ops": ops, "depth_mask": false, "blending": "additive", "shader_camera": shader_camera, "shader_planet": shader_planet, "render_called": false, "thrown_error": "NullPointerException", "thrown_stage": "shader_camera_assign"}
+	shader_camera = cam
+	ops.append(["shader_camera", cam])
+	shader_planet = planet
+	ops.append(["shader_planet", planet])
+	ops.append(["shader_bind"])
+	if bind_throws:
+		return {"ops": ops, "depth_mask": false, "blending": "additive", "shader_camera": shader_camera, "shader_planet": shader_planet, "render_called": false, "thrown_error": "BindThrow", "thrown_stage": "shader_bind"}
+	ops.append(["shader_apply"])
+	if cam == null:
+		return {"ops": ops, "depth_mask": false, "blending": "additive", "shader_camera": shader_camera, "shader_planet": shader_planet, "render_called": false, "thrown_error": "NullPointerException", "thrown_stage": "shader_apply"}
+	if apply_throws:
+		return {"ops": ops, "depth_mask": false, "blending": "additive", "shader_camera": shader_camera, "shader_planet": shader_planet, "render_called": false, "thrown_error": "ApplyThrow", "thrown_stage": "shader_apply"}
+	if atmosphere == null:
+		return {"ops": ops, "depth_mask": false, "blending": "additive", "shader_camera": shader_camera, "shader_planet": shader_planet, "render_called": false, "thrown_error": "NullPointerException", "thrown_stage": "atmosphere_render"}
+	ops.append(["atmosphere_render", "atmosphere_shader", 4])
+	if render_throws:
+		return {"ops": ops, "depth_mask": false, "blending": "additive", "shader_camera": shader_camera, "shader_planet": shader_planet, "render_called": true, "thrown_error": "RenderThrow", "thrown_stage": "atmosphere_render"}
+	ops.append(["blending", "normal"])
+	ops.append(["depth_mask", true])
+	return {"ops": ops, "depth_mask": true, "blending": "normal", "shader_camera": shader_camera, "shader_planet": shader_planet, "render_called": true, "thrown_error": null, "thrown_stage": null}
+
 # Planet.drawClouds(PlanetParams, Mat3D, Mat3D)
 # (N2924, Planet.java:555-559): presentation
 # descriptor; the cloud mesh render is an op

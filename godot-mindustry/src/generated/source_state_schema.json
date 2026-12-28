@@ -434353,6 +434353,214 @@
       },
       "runtime_proof": "/root/C08UnitTypeDrawLightProof",
       "rule": "Source-backed UnitType.drawLight(Unit) state."
+    },
+    "source_planet_draw_atmosphere_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_planet_draw_atmosphere_state",
+      "source_slice": "N2951",
+      "keys": {
+        "atmosphere": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "    public void drawAtmosphere(Mesh atmosphere, Camera3D cam){",
+          "rule": "The atmosphere mesh token, or null; null explodes at render.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_draw_atmosphere_state"
+          ]
+        },
+        "cam": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        Shaders.atmosphere.camera = cam;",
+          "rule": "Camera assigned to the shared shader untouched, null included.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_draw_atmosphere_state"
+          ]
+        },
+        "planet": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        Shaders.atmosphere.planet = this;",
+          "rule": "This planet token assigned to the shared shader.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_draw_atmosphere_state"
+          ]
+        },
+        "shader_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        Shaders.atmosphere.camera = cam;",
+          "rule": "Whether Shaders.atmosphere was created by Shaders.load.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_draw_atmosphere_state"
+          ]
+        },
+        "prior_shader_camera": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        Shaders.atmosphere.camera = cam;",
+          "rule": "Shared shader camera before the frame.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_draw_atmosphere_state"
+          ]
+        },
+        "prior_shader_planet": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        Shaders.atmosphere.planet = this;",
+          "rule": "Shared shader planet before the frame.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_draw_atmosphere_state"
+          ]
+        },
+        "prior_depth_mask": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        Gl.depthMask(false);",
+          "rule": "Depth mask before the frame; overwritten first.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_draw_atmosphere_state"
+          ]
+        },
+        "prior_blending": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        Blending.additive.apply();",
+          "rule": "Blending mode before the frame; overwritten second.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_draw_atmosphere_state"
+          ]
+        },
+        "bind_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        Shaders.atmosphere.bind();",
+          "rule": "True when the shader bind itself throws.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_draw_atmosphere_state"
+          ]
+        },
+        "apply_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        Shaders.atmosphere.apply();",
+          "rule": "True when the shader apply itself throws.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_draw_atmosphere_state"
+          ]
+        },
+        "render_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        atmosphere.render(Shaders.atmosphere, Gl.triangles);",
+          "rule": "True when the mesh render itself throws.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_draw_atmosphere_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PlanetDrawAtmosphereProof",
+      "rule": "Source-backed Planet.drawAtmosphere(Mesh,Camera3D) state."
+    },
+    "source_planet_draw_atmosphere_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_planet_draw_atmosphere_state",
+      "source_slice": "N2951",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        Gl.depthMask(false);",
+          "rule": "Ordered GL and shader ops for the frame.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_draw_atmosphere_state"
+          ]
+        },
+        "depth_mask": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        Gl.depthMask(true);",
+          "rule": "Depth mask after the frame; false when thrown.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_draw_atmosphere_state"
+          ]
+        },
+        "blending": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        Blending.normal.apply();",
+          "rule": "Blending mode after the frame; additive when thrown.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_draw_atmosphere_state"
+          ]
+        },
+        "shader_camera": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        Shaders.atmosphere.camera = cam;",
+          "rule": "Shared shader camera after the frame.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_draw_atmosphere_state"
+          ]
+        },
+        "shader_planet": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        Shaders.atmosphere.planet = this;",
+          "rule": "Shared shader planet after the frame.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_draw_atmosphere_state"
+          ]
+        },
+        "render_called": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        atmosphere.render(Shaders.atmosphere, Gl.triangles);",
+          "rule": "True when the mesh render was reached.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_draw_atmosphere_state"
+          ]
+        },
+        "thrown_error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        Gl.depthMask(false);",
+          "rule": "NullPointerException or callee throw token, else null.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_draw_atmosphere_state"
+          ]
+        },
+        "thrown_stage": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        Gl.depthMask(false);",
+          "rule": "shader_camera_assign, shader_bind, shader_apply or atmosphere_render when thrown, else null.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_draw_atmosphere_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PlanetDrawAtmosphereProof",
+      "rule": "Source-backed Planet.drawAtmosphere(Mesh,Camera3D) state."
     }
   },
   "version": 1

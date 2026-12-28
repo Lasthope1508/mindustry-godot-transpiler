@@ -5378,6 +5378,41 @@
       ],
       "runtime_proof": "/root/C08StatusEffectDrawProof; /root/C08UnitTypeDrawTrailProof; /root/C08UnitTypeDrawCellProof; /root/C08UnitTypeDrawLightProof"
     },
+    "N2951": {
+      "canonical_ledger": "source_slice_ledger.N2951",
+      "status": "done",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.drawAtmosphere(Mesh,Camera3D)",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_draw_atmosphere_state",
+      "source_symbols": [
+        "source_planet_draw_atmosphere_state_input.atmosphere",
+        "source_planet_draw_atmosphere_state_input.cam",
+        "source_planet_draw_atmosphere_state_input.planet",
+        "source_planet_draw_atmosphere_state_input.shader_present",
+        "source_planet_draw_atmosphere_state_input.prior_shader_camera",
+        "source_planet_draw_atmosphere_state_input.prior_shader_planet",
+        "source_planet_draw_atmosphere_state_input.prior_depth_mask",
+        "source_planet_draw_atmosphere_state_input.prior_blending",
+        "source_planet_draw_atmosphere_state_input.bind_throws",
+        "source_planet_draw_atmosphere_state_input.apply_throws",
+        "source_planet_draw_atmosphere_state_input.render_throws",
+        "source_planet_draw_atmosphere_state_result.ops",
+        "source_planet_draw_atmosphere_state_result.depth_mask",
+        "source_planet_draw_atmosphere_state_result.blending",
+        "source_planet_draw_atmosphere_state_result.shader_camera",
+        "source_planet_draw_atmosphere_state_result.shader_planet",
+        "source_planet_draw_atmosphere_state_result.render_called",
+        "source_planet_draw_atmosphere_state_result.thrown_error",
+        "source_planet_draw_atmosphere_state_result.thrown_stage"
+      ],
+      "tests": [
+        "test_c08_planet_draw_atmosphere_registration",
+        "test_all_c08_planet_draw_atmosphere_input_evidence_is_exact",
+        "test_planet_draw_atmosphere_state",
+        "test_reference_graph_and_actual_c08_planet_draw_atmosphere"
+      ],
+      "runtime_proof": "/root/C08PlanetDrawAtmosphereProof"
+    },
     "N779": {
       "canonical_ledger": "source_slice_ledger.N779",
       "status": "done",

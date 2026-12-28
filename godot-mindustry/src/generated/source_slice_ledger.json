@@ -172411,6 +172411,61 @@
         "UnitType.drawLight(Unit) Windows Godot proof -- debt in GOAL.md section 5: the N2950 proof runs headless on Linux here and waits for a Windows Godot run.",
         "Semantics: lightRadius > 0 strict guard read before the unit: radius 0/negative/NaN is an absolute no-op even for a null unit; inside, Drawf.light(x, y, lightRadius, lightColor, lightOpacity) verbatim."
       ]
+    },
+    "N2951": {
+      "status": "done",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_class": "mindustry.type.Planet",
+      "java_method": "Planet.drawAtmosphere(Mesh,Camera3D)",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_draw_atmosphere_state",
+      "exact_exprs": [
+        "    public void drawAtmosphere(Mesh atmosphere, Camera3D cam){",
+        "        //atmosphere does not contribute to depth buffer",
+        "        Gl.depthMask(false);",
+        "        Blending.additive.apply();",
+        "        Shaders.atmosphere.camera = cam;",
+        "        Shaders.atmosphere.planet = this;",
+        "        Shaders.atmosphere.bind();",
+        "        Shaders.atmosphere.apply();",
+        "        atmosphere.render(Shaders.atmosphere, Gl.triangles);",
+        "        Blending.normal.apply();",
+        "        Gl.depthMask(true);"
+      ],
+      "source_symbols": [
+        "source_planet_draw_atmosphere_state_input.atmosphere",
+        "source_planet_draw_atmosphere_state_input.cam",
+        "source_planet_draw_atmosphere_state_input.planet",
+        "source_planet_draw_atmosphere_state_input.shader_present",
+        "source_planet_draw_atmosphere_state_input.prior_shader_camera",
+        "source_planet_draw_atmosphere_state_input.prior_shader_planet",
+        "source_planet_draw_atmosphere_state_input.prior_depth_mask",
+        "source_planet_draw_atmosphere_state_input.prior_blending",
+        "source_planet_draw_atmosphere_state_input.bind_throws",
+        "source_planet_draw_atmosphere_state_input.apply_throws",
+        "source_planet_draw_atmosphere_state_input.render_throws",
+        "source_planet_draw_atmosphere_state_result.ops",
+        "source_planet_draw_atmosphere_state_result.depth_mask",
+        "source_planet_draw_atmosphere_state_result.blending",
+        "source_planet_draw_atmosphere_state_result.shader_camera",
+        "source_planet_draw_atmosphere_state_result.shader_planet",
+        "source_planet_draw_atmosphere_state_result.render_called",
+        "source_planet_draw_atmosphere_state_result.thrown_error",
+        "source_planet_draw_atmosphere_state_result.thrown_stage"
+      ],
+      "tests": [
+        "test_c08_planet_draw_atmosphere_registration",
+        "test_all_c08_planet_draw_atmosphere_input_evidence_is_exact",
+        "test_planet_draw_atmosphere_state",
+        "test_reference_graph_and_actual_c08_planet_draw_atmosphere"
+      ],
+      "runtime_proof": "/root/C08PlanetDrawAtmosphereProof",
+      "deferred_exprs": [
+        "Planet.drawAtmosphere(Mesh,Camera3D) Windows Godot proof -- debt in GOAL.md section 5: the N2951 proof runs headless on Linux here and waits for a Windows Godot run.",
+        "Ops-descriptor GL state frame, pure-draw precedent MirrorFilter.draw N2923 / Planet.drawClouds N2924, confirmed once at N2948 numbering, no new frame; owned generic lines not re-claimed: closing brace lines.",
+        "Semantics: Gl.depthMask(false) then Blending.additive.apply() first, shared shader camera/planet assignment, bind, apply, atmosphere.render(shader, Gl.triangles=4), then Blending.normal.apply() and Gl.depthMask(true) last with no try-finally: any throw leaves depth mask false and blending additive. Null shader explodes at the camera assignment after the GL change; null cam is assigned untouched and explodes inside apply() reading camera.position; null atmosphere explodes at render.",
+        "MIRROR: java_source contains /type/, single-owner bundle; register rebuilds type_slices and type_api_contracts shards (slices before contracts) and the mirror key is verified at JSON level.",
+        "FREE-check at HEAD 2e67c5fc: java_method exact/prefix/bare 0-hit, declaration and ten characteristic body literals 0-hit in exact_exprs, owned generic closing line deferred without re-claim, registry stem and GD symbol 0-hit, planned files absent, N2951 free in ledger/GOAL/registry/git log, ledger 2414 / registry 26001 before slice."
+      ]
     }
   },
   "version": 1
