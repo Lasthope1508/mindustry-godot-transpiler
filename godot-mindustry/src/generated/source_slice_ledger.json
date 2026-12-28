@@ -171412,6 +171412,72 @@
         "Arc callee facts pinned: Scene.resize(int, int) delegates to viewport.update(width, height, true) with both ints verbatim and no clamping, so negative, zero and extreme sizes pass through. Events.fire(T) fires by the event class and runs listeners in registration order with no catch, so a throwing listener propagates and cuts later listeners; the event here is a fresh ResizeEvent, an empty EventType class with no fields. The null-scene guard runs before updateMargins, so a null scene also skips the safe-insets and settings reads inside the callee.",
         "FREE-check at HEAD 3c1bb15d: java_method exact, prefix and bare 0-hit, declaration and four characteristic body literals 0-hit in exact_exprs, shared lines deferred to N2723, N2737 and earlier slices without re-claim, registry stem and GD symbol 0-hit, planned files absent, N2941 free in ledger/GOAL/registry/git log, ledger 2404 / registry 25521 before slice. Canonical-only (core/ source, no /type/), mirror contracts untouched at 135."
       ]
+    },
+    "N2942": {
+      "status": "done",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_class": "mindustry.core.UI",
+      "java_method": "UI.update()",
+      "godot_owner": "SourceUIState.source_ui_update_state",
+      "exact_exprs": [
+        "        if(disableUI || Core.scene == null) return;",
+        "        PerfCounter.ui.begin();",
+        "        Events.fire(Trigger.uiDrawBegin);",
+        "        Core.scene.act();",
+        "        Core.scene.draw();",
+        "        if(Core.input.keyTap(KeyCode.mouseLeft) && Core.scene.hasField()){",
+        "            Element e = Core.scene.getHoverElement();",
+        "            if(!(e instanceof TextField)){",
+        "                Core.scene.setKeyboardFocus(null);",
+        "        Events.fire(Trigger.uiDrawEnd);",
+        "        PerfCounter.ui.end();"
+      ],
+      "source_symbols": [
+        "source_ui_update_state_input.disable_ui",
+        "source_ui_update_state_input.scene_present",
+        "source_ui_update_state_input.ui_draw_begin_throws",
+        "source_ui_update_state_input.scene_act_throws",
+        "source_ui_update_state_input.scene_draw_throws",
+        "source_ui_update_state_input.key_tap",
+        "source_ui_update_state_input.has_field",
+        "source_ui_update_state_input.hover_kind",
+        "source_ui_update_state_input.get_hover_throws",
+        "source_ui_update_state_input.set_keyboard_focus_throws",
+        "source_ui_update_state_input.ui_draw_end_throws",
+        "source_ui_update_state_result.ops",
+        "source_ui_update_state_result.disable_ui",
+        "source_ui_update_state_result.scene_present",
+        "source_ui_update_state_result.scene_read",
+        "source_ui_update_state_result.returned_early",
+        "source_ui_update_state_result.perf_began",
+        "source_ui_update_state_result.ui_draw_begin_fired",
+        "source_ui_update_state_result.scene_act_called",
+        "source_ui_update_state_result.scene_draw_called",
+        "source_ui_update_state_result.key_tap_read",
+        "source_ui_update_state_result.key_tap",
+        "source_ui_update_state_result.has_field_read",
+        "source_ui_update_state_result.has_field",
+        "source_ui_update_state_result.hover_read",
+        "source_ui_update_state_result.hover_kind",
+        "source_ui_update_state_result.keyboard_focus_cleared",
+        "source_ui_update_state_result.ui_draw_end_fired",
+        "source_ui_update_state_result.perf_ended",
+        "source_ui_update_state_result.thrown_error",
+        "source_ui_update_state_result.thrown_stage"
+      ],
+      "tests": [
+        "test_c08_ui_update_registration",
+        "test_all_c08_ui_update_input_evidence_is_exact",
+        "test_ui_update_state",
+        "test_reference_graph_and_actual_c08_ui_update"
+      ],
+      "runtime_proof": "/root/C08UIUpdateProof",
+      "deferred_exprs": [
+        "UI.update() Windows Godot proof -- debt in GOAL.md section 5: the N2942 proof runs headless on Linux here and waits for a Windows Godot run.",
+        "Descriptor scene/input/event frame (main-thread confirmed precedent): disableUI, scene presence, the ui perf counter, both trigger fires, scene act/draw, the mouse-left tap, the field check, the hover element and the focus clear are descriptor ops. This slice claims the eleven characteristic body literals; the Override line is owned by N2723, the declaration literal by earlier update slices and the generic closing brace by earlier slices, all deferred without re-claim. The function sits between get_dependencies (152) and update_margins (250) by Java order, leaving the init gap at 180.",
+        "Arc callee facts pinned: Scene.hasField() is getKeyboardFocus() instanceof TextField, getHoverElement() returns the nullable mouseOverElement, and a null hover is not a TextField so the focus clear still runs. Events.fire on a Trigger enum runs listeners in registration order with no catch, so a throwing listener propagates after the fire started. PerfCounter.ui.begin() only sets began and the begin time, and end() is a no-op when not began, but neither sits in a finally here, so any throw between them leaves the counter unended. Input.keyTap(KeyCode.mouseLeft) reads the tapped state, and the && short-circuit keeps hasField unread when there is no tap.",
+        "FREE-check at HEAD 4153782c: java_method exact, prefix and bare 0-hit, eleven characteristic body literals 0-hit in exact_exprs, shared lines deferred to N2723 and earlier slices without re-claim, registry stem and GD symbol 0-hit, planned files absent, N2942 free in ledger/GOAL/registry/git log, ledger 2405 / registry 25550 before slice. Canonical-only (core/ source, no /type/), mirror contracts untouched at 135."
+      ]
     }
   },
   "version": 1

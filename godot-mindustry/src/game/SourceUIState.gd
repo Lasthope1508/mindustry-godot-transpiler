@@ -34,6 +34,85 @@ static func source_ui_load_colors_state(colors: Dictionary, accent: Color, stat:
 static func source_ui_get_dependencies_state() -> Dictionary:
 	return {"dependencies": ["Control", "outline:Font", "default:Font", "Mods"]}
 
+# UI.update() (N2942, UI.java:157-177):
+# descriptor. The guard short-circuits: a
+# disabled UI returns before the scene is even
+# read, and a null scene returns before any
+# counter, event or draw op. Otherwise the ui
+# perf counter begins, the draw-begin trigger
+# fires, the scene acts then draws, and only
+# a mouse-left tap while a field holds focus
+# reads the hover element, clearing keyboard
+# focus unless the hover is a text field (a
+# null hover clears too). The draw-end trigger
+# and the counter end run last, with no
+# finally: any throw before them skips both.
+# Between getDependencies (152) and
+# updateMargins (250) in Java order, leaving
+# the init gap at 180.
+static func source_ui_update_state(disable_ui: bool, scene_present: bool, ui_draw_begin_throws: bool, scene_act_throws: bool, scene_draw_throws: bool, key_tap: bool, has_field: bool, hover_kind: Variant, get_hover_throws: bool, set_keyboard_focus_throws: bool, ui_draw_end_throws: bool) -> Dictionary:
+	var ops: Array = [["disable_ui_check", disable_ui]]
+	var result := {"ops": ops, "disable_ui": disable_ui, "scene_present": scene_present, "scene_read": false, "returned_early": false, "perf_began": false, "ui_draw_begin_fired": false, "scene_act_called": false, "scene_draw_called": false, "key_tap_read": false, "key_tap": null, "has_field_read": false, "has_field": null, "hover_read": false, "hover_kind": null, "keyboard_focus_cleared": false, "ui_draw_end_fired": false, "perf_ended": false, "thrown_error": null, "thrown_stage": null}
+	if disable_ui:
+		result["returned_early"] = true
+		return result
+	result["scene_read"] = true
+	ops.append(["scene_null_check", scene_present])
+	if not scene_present:
+		result["returned_early"] = true
+		return result
+	ops.append(["perf_counter_ui_begin"])
+	result["perf_began"] = true
+	ops.append(["events_fire", "uiDrawBegin"])
+	result["ui_draw_begin_fired"] = true
+	if ui_draw_begin_throws:
+		result["thrown_error"] = "callee_throw"
+		result["thrown_stage"] = "events_fire_ui_draw_begin"
+		return result
+	ops.append(["scene_act"])
+	result["scene_act_called"] = true
+	if scene_act_throws:
+		result["thrown_error"] = "callee_throw"
+		result["thrown_stage"] = "scene_act"
+		return result
+	ops.append(["scene_draw"])
+	result["scene_draw_called"] = true
+	if scene_draw_throws:
+		result["thrown_error"] = "callee_throw"
+		result["thrown_stage"] = "scene_draw"
+		return result
+	ops.append(["key_tap", "mouseLeft", key_tap])
+	result["key_tap_read"] = true
+	result["key_tap"] = key_tap
+	if key_tap:
+		ops.append(["scene_has_field", has_field])
+		result["has_field_read"] = true
+		result["has_field"] = has_field
+		if has_field:
+			ops.append(["scene_get_hover_element"])
+			result["hover_read"] = true
+			if get_hover_throws:
+				result["thrown_error"] = "callee_throw"
+				result["thrown_stage"] = "scene_get_hover_element"
+				return result
+			result["hover_kind"] = hover_kind
+			if hover_kind != "text_field":
+				ops.append(["scene_set_keyboard_focus", null])
+				if set_keyboard_focus_throws:
+					result["thrown_error"] = "callee_throw"
+					result["thrown_stage"] = "scene_set_keyboard_focus"
+					return result
+				result["keyboard_focus_cleared"] = true
+	ops.append(["events_fire", "uiDrawEnd"])
+	result["ui_draw_end_fired"] = true
+	if ui_draw_end_throws:
+		result["thrown_error"] = "callee_throw"
+		result["thrown_stage"] = "events_fire_ui_draw_end"
+		return result
+	ops.append(["perf_counter_ui_end"])
+	result["perf_ended"] = true
+	return result
+
 # UI.updateMargins() (N2913, UI.java:250-266):
 # descriptor. Safe insets are read first, then
 # the edge padding setting scaled and cast to

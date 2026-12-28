@@ -401449,6 +401449,502 @@
         "test_reference_graph_and_actual_c08_ui_resize"
       ],
       "runtime_proof": "/root/C08UIResizeProof"
+    },
+    "source_ui_update_state_input.disable_ui": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_update_state",
+      "godot_symbol": "source_ui_update_state_input.disable_ui",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.update()",
+      "java_expr": "        if(disableUI || Core.scene == null) return;",
+      "rule": "The disableUI flag; true returns before the scene is read.",
+      "tests": [
+        "test_c08_ui_update_registration",
+        "test_all_c08_ui_update_input_evidence_is_exact",
+        "test_ui_update_state",
+        "test_reference_graph_and_actual_c08_ui_update"
+      ],
+      "runtime_proof": "/root/C08UIUpdateProof"
+    },
+    "source_ui_update_state_input.scene_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_update_state",
+      "godot_symbol": "source_ui_update_state_input.scene_present",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.update()",
+      "java_expr": "        if(disableUI || Core.scene == null) return;",
+      "rule": "Whether Core.scene is non-null; read only when disableUI is false, null returns early.",
+      "tests": [
+        "test_c08_ui_update_registration",
+        "test_all_c08_ui_update_input_evidence_is_exact",
+        "test_ui_update_state",
+        "test_reference_graph_and_actual_c08_ui_update"
+      ],
+      "runtime_proof": "/root/C08UIUpdateProof"
+    },
+    "source_ui_update_state_input.ui_draw_begin_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_update_state",
+      "godot_symbol": "source_ui_update_state_input.ui_draw_begin_throws",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.update()",
+      "java_expr": "        Events.fire(Trigger.uiDrawBegin);",
+      "rule": "Whether a uiDrawBegin listener throws during the fire.",
+      "tests": [
+        "test_c08_ui_update_registration",
+        "test_all_c08_ui_update_input_evidence_is_exact",
+        "test_ui_update_state",
+        "test_reference_graph_and_actual_c08_ui_update"
+      ],
+      "runtime_proof": "/root/C08UIUpdateProof"
+    },
+    "source_ui_update_state_input.scene_act_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_update_state",
+      "godot_symbol": "source_ui_update_state_input.scene_act_throws",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.update()",
+      "java_expr": "        Core.scene.act();",
+      "rule": "Whether Core.scene.act throws, skipping draw and everything after.",
+      "tests": [
+        "test_c08_ui_update_registration",
+        "test_all_c08_ui_update_input_evidence_is_exact",
+        "test_ui_update_state",
+        "test_reference_graph_and_actual_c08_ui_update"
+      ],
+      "runtime_proof": "/root/C08UIUpdateProof"
+    },
+    "source_ui_update_state_input.scene_draw_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_update_state",
+      "godot_symbol": "source_ui_update_state_input.scene_draw_throws",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.update()",
+      "java_expr": "        Core.scene.draw();",
+      "rule": "Whether Core.scene.draw throws, skipping the tap check and the end ops.",
+      "tests": [
+        "test_c08_ui_update_registration",
+        "test_all_c08_ui_update_input_evidence_is_exact",
+        "test_ui_update_state",
+        "test_reference_graph_and_actual_c08_ui_update"
+      ],
+      "runtime_proof": "/root/C08UIUpdateProof"
+    },
+    "source_ui_update_state_input.key_tap": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_update_state",
+      "godot_symbol": "source_ui_update_state_input.key_tap",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.update()",
+      "java_expr": "        if(Core.input.keyTap(KeyCode.mouseLeft) && Core.scene.hasField()){",
+      "rule": "Whether mouseLeft was tapped this frame; false short-circuits hasField.",
+      "tests": [
+        "test_c08_ui_update_registration",
+        "test_all_c08_ui_update_input_evidence_is_exact",
+        "test_ui_update_state",
+        "test_reference_graph_and_actual_c08_ui_update"
+      ],
+      "runtime_proof": "/root/C08UIUpdateProof"
+    },
+    "source_ui_update_state_input.has_field": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_update_state",
+      "godot_symbol": "source_ui_update_state_input.has_field",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.update()",
+      "java_expr": "        if(Core.input.keyTap(KeyCode.mouseLeft) && Core.scene.hasField()){",
+      "rule": "Whether a TextField holds keyboard focus; read only on a tap.",
+      "tests": [
+        "test_c08_ui_update_registration",
+        "test_all_c08_ui_update_input_evidence_is_exact",
+        "test_ui_update_state",
+        "test_reference_graph_and_actual_c08_ui_update"
+      ],
+      "runtime_proof": "/root/C08UIUpdateProof"
+    },
+    "source_ui_update_state_input.hover_kind": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_update_state",
+      "godot_symbol": "source_ui_update_state_input.hover_kind",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.update()",
+      "java_expr": "            Element e = Core.scene.getHoverElement();",
+      "rule": "Hover element kind: text_field, element, or null for no hover; null still clears focus.",
+      "tests": [
+        "test_c08_ui_update_registration",
+        "test_all_c08_ui_update_input_evidence_is_exact",
+        "test_ui_update_state",
+        "test_reference_graph_and_actual_c08_ui_update"
+      ],
+      "runtime_proof": "/root/C08UIUpdateProof"
+    },
+    "source_ui_update_state_input.get_hover_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_update_state",
+      "godot_symbol": "source_ui_update_state_input.get_hover_throws",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.update()",
+      "java_expr": "            Element e = Core.scene.getHoverElement();",
+      "rule": "Whether getHoverElement throws.",
+      "tests": [
+        "test_c08_ui_update_registration",
+        "test_all_c08_ui_update_input_evidence_is_exact",
+        "test_ui_update_state",
+        "test_reference_graph_and_actual_c08_ui_update"
+      ],
+      "runtime_proof": "/root/C08UIUpdateProof"
+    },
+    "source_ui_update_state_input.set_keyboard_focus_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_update_state",
+      "godot_symbol": "source_ui_update_state_input.set_keyboard_focus_throws",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.update()",
+      "java_expr": "                Core.scene.setKeyboardFocus(null);",
+      "rule": "Whether setKeyboardFocus(null) throws.",
+      "tests": [
+        "test_c08_ui_update_registration",
+        "test_all_c08_ui_update_input_evidence_is_exact",
+        "test_ui_update_state",
+        "test_reference_graph_and_actual_c08_ui_update"
+      ],
+      "runtime_proof": "/root/C08UIUpdateProof"
+    },
+    "source_ui_update_state_input.ui_draw_end_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_update_state",
+      "godot_symbol": "source_ui_update_state_input.ui_draw_end_throws",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.update()",
+      "java_expr": "        Events.fire(Trigger.uiDrawEnd);",
+      "rule": "Whether a uiDrawEnd listener throws, skipping the counter end.",
+      "tests": [
+        "test_c08_ui_update_registration",
+        "test_all_c08_ui_update_input_evidence_is_exact",
+        "test_ui_update_state",
+        "test_reference_graph_and_actual_c08_ui_update"
+      ],
+      "runtime_proof": "/root/C08UIUpdateProof"
+    },
+    "source_ui_update_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_update_state",
+      "godot_symbol": "source_ui_update_state_result.ops",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.update()",
+      "java_expr": "    public void update(){",
+      "rule": "Ordered descriptor ops from the guard through the counter end.",
+      "tests": [
+        "test_c08_ui_update_registration",
+        "test_all_c08_ui_update_input_evidence_is_exact",
+        "test_ui_update_state",
+        "test_reference_graph_and_actual_c08_ui_update"
+      ],
+      "runtime_proof": "/root/C08UIUpdateProof"
+    },
+    "source_ui_update_state_result.disable_ui": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_update_state",
+      "godot_symbol": "source_ui_update_state_result.disable_ui",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.update()",
+      "java_expr": "        if(disableUI || Core.scene == null) return;",
+      "rule": "The disableUI flag as given.",
+      "tests": [
+        "test_c08_ui_update_registration",
+        "test_all_c08_ui_update_input_evidence_is_exact",
+        "test_ui_update_state",
+        "test_reference_graph_and_actual_c08_ui_update"
+      ],
+      "runtime_proof": "/root/C08UIUpdateProof"
+    },
+    "source_ui_update_state_result.scene_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_update_state",
+      "godot_symbol": "source_ui_update_state_result.scene_present",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.update()",
+      "java_expr": "        if(disableUI || Core.scene == null) return;",
+      "rule": "Scene presence as given, even when never read.",
+      "tests": [
+        "test_c08_ui_update_registration",
+        "test_all_c08_ui_update_input_evidence_is_exact",
+        "test_ui_update_state",
+        "test_reference_graph_and_actual_c08_ui_update"
+      ],
+      "runtime_proof": "/root/C08UIUpdateProof"
+    },
+    "source_ui_update_state_result.scene_read": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_update_state",
+      "godot_symbol": "source_ui_update_state_result.scene_read",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.update()",
+      "java_expr": "        if(disableUI || Core.scene == null) return;",
+      "rule": "True only when disableUI is false and the scene null check ran.",
+      "tests": [
+        "test_c08_ui_update_registration",
+        "test_all_c08_ui_update_input_evidence_is_exact",
+        "test_ui_update_state",
+        "test_reference_graph_and_actual_c08_ui_update"
+      ],
+      "runtime_proof": "/root/C08UIUpdateProof"
+    },
+    "source_ui_update_state_result.returned_early": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_update_state",
+      "godot_symbol": "source_ui_update_state_result.returned_early",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.update()",
+      "java_expr": "        if(disableUI || Core.scene == null) return;",
+      "rule": "True on the disableUI or null-scene early return.",
+      "tests": [
+        "test_c08_ui_update_registration",
+        "test_all_c08_ui_update_input_evidence_is_exact",
+        "test_ui_update_state",
+        "test_reference_graph_and_actual_c08_ui_update"
+      ],
+      "runtime_proof": "/root/C08UIUpdateProof"
+    },
+    "source_ui_update_state_result.perf_began": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_update_state",
+      "godot_symbol": "source_ui_update_state_result.perf_began",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.update()",
+      "java_expr": "        PerfCounter.ui.begin();",
+      "rule": "True once PerfCounter.ui.begin ran.",
+      "tests": [
+        "test_c08_ui_update_registration",
+        "test_all_c08_ui_update_input_evidence_is_exact",
+        "test_ui_update_state",
+        "test_reference_graph_and_actual_c08_ui_update"
+      ],
+      "runtime_proof": "/root/C08UIUpdateProof"
+    },
+    "source_ui_update_state_result.ui_draw_begin_fired": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_update_state",
+      "godot_symbol": "source_ui_update_state_result.ui_draw_begin_fired",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.update()",
+      "java_expr": "        Events.fire(Trigger.uiDrawBegin);",
+      "rule": "True once the uiDrawBegin fire is entered, throwing listener included.",
+      "tests": [
+        "test_c08_ui_update_registration",
+        "test_all_c08_ui_update_input_evidence_is_exact",
+        "test_ui_update_state",
+        "test_reference_graph_and_actual_c08_ui_update"
+      ],
+      "runtime_proof": "/root/C08UIUpdateProof"
+    },
+    "source_ui_update_state_result.scene_act_called": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_update_state",
+      "godot_symbol": "source_ui_update_state_result.scene_act_called",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.update()",
+      "java_expr": "        Core.scene.act();",
+      "rule": "True once scene act is entered, throwing leg included.",
+      "tests": [
+        "test_c08_ui_update_registration",
+        "test_all_c08_ui_update_input_evidence_is_exact",
+        "test_ui_update_state",
+        "test_reference_graph_and_actual_c08_ui_update"
+      ],
+      "runtime_proof": "/root/C08UIUpdateProof"
+    },
+    "source_ui_update_state_result.scene_draw_called": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_update_state",
+      "godot_symbol": "source_ui_update_state_result.scene_draw_called",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.update()",
+      "java_expr": "        Core.scene.draw();",
+      "rule": "True once scene draw is entered, throwing leg included.",
+      "tests": [
+        "test_c08_ui_update_registration",
+        "test_all_c08_ui_update_input_evidence_is_exact",
+        "test_ui_update_state",
+        "test_reference_graph_and_actual_c08_ui_update"
+      ],
+      "runtime_proof": "/root/C08UIUpdateProof"
+    },
+    "source_ui_update_state_result.key_tap_read": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_update_state",
+      "godot_symbol": "source_ui_update_state_result.key_tap_read",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.update()",
+      "java_expr": "        if(Core.input.keyTap(KeyCode.mouseLeft) && Core.scene.hasField()){",
+      "rule": "True once the mouse-left tap check ran.",
+      "tests": [
+        "test_c08_ui_update_registration",
+        "test_all_c08_ui_update_input_evidence_is_exact",
+        "test_ui_update_state",
+        "test_reference_graph_and_actual_c08_ui_update"
+      ],
+      "runtime_proof": "/root/C08UIUpdateProof"
+    },
+    "source_ui_update_state_result.key_tap": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_update_state",
+      "godot_symbol": "source_ui_update_state_result.key_tap",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.update()",
+      "java_expr": "        if(Core.input.keyTap(KeyCode.mouseLeft) && Core.scene.hasField()){",
+      "rule": "Tap result, or null when never read.",
+      "tests": [
+        "test_c08_ui_update_registration",
+        "test_all_c08_ui_update_input_evidence_is_exact",
+        "test_ui_update_state",
+        "test_reference_graph_and_actual_c08_ui_update"
+      ],
+      "runtime_proof": "/root/C08UIUpdateProof"
+    },
+    "source_ui_update_state_result.has_field_read": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_update_state",
+      "godot_symbol": "source_ui_update_state_result.has_field_read",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.update()",
+      "java_expr": "        if(Core.input.keyTap(KeyCode.mouseLeft) && Core.scene.hasField()){",
+      "rule": "True only when a tap made hasField run.",
+      "tests": [
+        "test_c08_ui_update_registration",
+        "test_all_c08_ui_update_input_evidence_is_exact",
+        "test_ui_update_state",
+        "test_reference_graph_and_actual_c08_ui_update"
+      ],
+      "runtime_proof": "/root/C08UIUpdateProof"
+    },
+    "source_ui_update_state_result.has_field": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_update_state",
+      "godot_symbol": "source_ui_update_state_result.has_field",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.update()",
+      "java_expr": "        if(Core.input.keyTap(KeyCode.mouseLeft) && Core.scene.hasField()){",
+      "rule": "Field result, or null when short-circuited.",
+      "tests": [
+        "test_c08_ui_update_registration",
+        "test_all_c08_ui_update_input_evidence_is_exact",
+        "test_ui_update_state",
+        "test_reference_graph_and_actual_c08_ui_update"
+      ],
+      "runtime_proof": "/root/C08UIUpdateProof"
+    },
+    "source_ui_update_state_result.hover_read": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_update_state",
+      "godot_symbol": "source_ui_update_state_result.hover_read",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.update()",
+      "java_expr": "            Element e = Core.scene.getHoverElement();",
+      "rule": "True only when tap and field made the hover read run.",
+      "tests": [
+        "test_c08_ui_update_registration",
+        "test_all_c08_ui_update_input_evidence_is_exact",
+        "test_ui_update_state",
+        "test_reference_graph_and_actual_c08_ui_update"
+      ],
+      "runtime_proof": "/root/C08UIUpdateProof"
+    },
+    "source_ui_update_state_result.hover_kind": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_update_state",
+      "godot_symbol": "source_ui_update_state_result.hover_kind",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.update()",
+      "java_expr": "            if(!(e instanceof TextField)){",
+      "rule": "Hover kind as given once read, else null.",
+      "tests": [
+        "test_c08_ui_update_registration",
+        "test_all_c08_ui_update_input_evidence_is_exact",
+        "test_ui_update_state",
+        "test_reference_graph_and_actual_c08_ui_update"
+      ],
+      "runtime_proof": "/root/C08UIUpdateProof"
+    },
+    "source_ui_update_state_result.keyboard_focus_cleared": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_update_state",
+      "godot_symbol": "source_ui_update_state_result.keyboard_focus_cleared",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.update()",
+      "java_expr": "                Core.scene.setKeyboardFocus(null);",
+      "rule": "True only after setKeyboardFocus(null) completes.",
+      "tests": [
+        "test_c08_ui_update_registration",
+        "test_all_c08_ui_update_input_evidence_is_exact",
+        "test_ui_update_state",
+        "test_reference_graph_and_actual_c08_ui_update"
+      ],
+      "runtime_proof": "/root/C08UIUpdateProof"
+    },
+    "source_ui_update_state_result.ui_draw_end_fired": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_update_state",
+      "godot_symbol": "source_ui_update_state_result.ui_draw_end_fired",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.update()",
+      "java_expr": "        Events.fire(Trigger.uiDrawEnd);",
+      "rule": "True once the uiDrawEnd fire is entered, throwing listener included.",
+      "tests": [
+        "test_c08_ui_update_registration",
+        "test_all_c08_ui_update_input_evidence_is_exact",
+        "test_ui_update_state",
+        "test_reference_graph_and_actual_c08_ui_update"
+      ],
+      "runtime_proof": "/root/C08UIUpdateProof"
+    },
+    "source_ui_update_state_result.perf_ended": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_update_state",
+      "godot_symbol": "source_ui_update_state_result.perf_ended",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.update()",
+      "java_expr": "        PerfCounter.ui.end();",
+      "rule": "True only when PerfCounter.ui.end ran; any earlier throw leaves it false.",
+      "tests": [
+        "test_c08_ui_update_registration",
+        "test_all_c08_ui_update_input_evidence_is_exact",
+        "test_ui_update_state",
+        "test_reference_graph_and_actual_c08_ui_update"
+      ],
+      "runtime_proof": "/root/C08UIUpdateProof"
+    },
+    "source_ui_update_state_result.thrown_error": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_update_state",
+      "godot_symbol": "source_ui_update_state_result.thrown_error",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.update()",
+      "java_expr": "    public void update(){",
+      "rule": "callee_throw for a throwing op, else null.",
+      "tests": [
+        "test_c08_ui_update_registration",
+        "test_all_c08_ui_update_input_evidence_is_exact",
+        "test_ui_update_state",
+        "test_reference_graph_and_actual_c08_ui_update"
+      ],
+      "runtime_proof": "/root/C08UIUpdateProof"
+    },
+    "source_ui_update_state_result.thrown_stage": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_update_state",
+      "godot_symbol": "source_ui_update_state_result.thrown_stage",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.update()",
+      "java_expr": "    public void update(){",
+      "rule": "events_fire_ui_draw_begin, scene_act, scene_draw, scene_get_hover_element, scene_set_keyboard_focus or events_fire_ui_draw_end, else null.",
+      "tests": [
+        "test_c08_ui_update_registration",
+        "test_all_c08_ui_update_input_evidence_is_exact",
+        "test_ui_update_state",
+        "test_reference_graph_and_actual_c08_ui_update"
+      ],
+      "runtime_proof": "/root/C08UIUpdateProof"
     }
   },
   "version": 1

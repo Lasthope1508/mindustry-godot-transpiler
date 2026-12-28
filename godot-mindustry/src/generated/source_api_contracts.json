@@ -172937,6 +172937,100 @@
       ],
       "runtime_proof": "/root/C08UIResizeProof",
       "rule": "Source-backed UI.resize(int, int) state."
+    },
+    "SourceUIState.source_ui_update_state": {
+      "status": "active",
+      "source_slice": "N2942",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "source_method": "UI.update()",
+      "params": [
+        {
+          "name": "disable_ui",
+          "type": "bool",
+          "schema": "source_ui_update_state_input.disable_ui"
+        },
+        {
+          "name": "scene_present",
+          "type": "bool",
+          "schema": "source_ui_update_state_input.scene_present"
+        },
+        {
+          "name": "ui_draw_begin_throws",
+          "type": "bool",
+          "schema": "source_ui_update_state_input.ui_draw_begin_throws"
+        },
+        {
+          "name": "scene_act_throws",
+          "type": "bool",
+          "schema": "source_ui_update_state_input.scene_act_throws"
+        },
+        {
+          "name": "scene_draw_throws",
+          "type": "bool",
+          "schema": "source_ui_update_state_input.scene_draw_throws"
+        },
+        {
+          "name": "key_tap",
+          "type": "bool",
+          "schema": "source_ui_update_state_input.key_tap"
+        },
+        {
+          "name": "has_field",
+          "type": "bool",
+          "schema": "source_ui_update_state_input.has_field"
+        },
+        {
+          "name": "hover_kind",
+          "type": "Variant",
+          "schema": "source_ui_update_state_input.hover_kind"
+        },
+        {
+          "name": "get_hover_throws",
+          "type": "bool",
+          "schema": "source_ui_update_state_input.get_hover_throws"
+        },
+        {
+          "name": "set_keyboard_focus_throws",
+          "type": "bool",
+          "schema": "source_ui_update_state_input.set_keyboard_focus_throws"
+        },
+        {
+          "name": "ui_draw_end_throws",
+          "type": "bool",
+          "schema": "source_ui_update_state_input.ui_draw_end_throws"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "disable_ui",
+        "scene_present",
+        "scene_read",
+        "returned_early",
+        "perf_began",
+        "ui_draw_begin_fired",
+        "scene_act_called",
+        "scene_draw_called",
+        "key_tap_read",
+        "key_tap",
+        "has_field_read",
+        "has_field",
+        "hover_read",
+        "hover_kind",
+        "keyboard_focus_cleared",
+        "ui_draw_end_fired",
+        "perf_ended",
+        "thrown_error",
+        "thrown_stage"
+      ],
+      "tests": [
+        "test_c08_ui_update_registration",
+        "test_all_c08_ui_update_input_evidence_is_exact",
+        "test_ui_update_state",
+        "test_reference_graph_and_actual_c08_ui_update"
+      ],
+      "runtime_proof": "/root/C08UIUpdateProof",
+      "rule": "Source-backed UI.update() state."
     }
   },
   "policy": {

@@ -429627,6 +429627,334 @@
       },
       "runtime_proof": "/root/C08UIResizeProof",
       "rule": "Source-backed UI.resize(int, int) state."
+    },
+    "source_ui_update_state_input": {
+      "status": "active",
+      "owner": "SourceUIState.source_ui_update_state",
+      "source_slice": "N2942",
+      "keys": {
+        "disable_ui": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        if(disableUI || Core.scene == null) return;",
+          "rule": "The disableUI flag; true returns before the scene is read.",
+          "used_by": [
+            "SourceUIState.source_ui_update_state"
+          ]
+        },
+        "scene_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        if(disableUI || Core.scene == null) return;",
+          "rule": "Whether Core.scene is non-null; read only when disableUI is false, null returns early.",
+          "used_by": [
+            "SourceUIState.source_ui_update_state"
+          ]
+        },
+        "ui_draw_begin_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        Events.fire(Trigger.uiDrawBegin);",
+          "rule": "Whether a uiDrawBegin listener throws during the fire.",
+          "used_by": [
+            "SourceUIState.source_ui_update_state"
+          ]
+        },
+        "scene_act_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        Core.scene.act();",
+          "rule": "Whether Core.scene.act throws, skipping draw and everything after.",
+          "used_by": [
+            "SourceUIState.source_ui_update_state"
+          ]
+        },
+        "scene_draw_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        Core.scene.draw();",
+          "rule": "Whether Core.scene.draw throws, skipping the tap check and the end ops.",
+          "used_by": [
+            "SourceUIState.source_ui_update_state"
+          ]
+        },
+        "key_tap": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        if(Core.input.keyTap(KeyCode.mouseLeft) && Core.scene.hasField()){",
+          "rule": "Whether mouseLeft was tapped this frame; false short-circuits hasField.",
+          "used_by": [
+            "SourceUIState.source_ui_update_state"
+          ]
+        },
+        "has_field": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        if(Core.input.keyTap(KeyCode.mouseLeft) && Core.scene.hasField()){",
+          "rule": "Whether a TextField holds keyboard focus; read only on a tap.",
+          "used_by": [
+            "SourceUIState.source_ui_update_state"
+          ]
+        },
+        "hover_kind": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "            Element e = Core.scene.getHoverElement();",
+          "rule": "Hover element kind: text_field, element, or null for no hover; null still clears focus.",
+          "used_by": [
+            "SourceUIState.source_ui_update_state"
+          ]
+        },
+        "get_hover_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "            Element e = Core.scene.getHoverElement();",
+          "rule": "Whether getHoverElement throws.",
+          "used_by": [
+            "SourceUIState.source_ui_update_state"
+          ]
+        },
+        "set_keyboard_focus_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "                Core.scene.setKeyboardFocus(null);",
+          "rule": "Whether setKeyboardFocus(null) throws.",
+          "used_by": [
+            "SourceUIState.source_ui_update_state"
+          ]
+        },
+        "ui_draw_end_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        Events.fire(Trigger.uiDrawEnd);",
+          "rule": "Whether a uiDrawEnd listener throws, skipping the counter end.",
+          "used_by": [
+            "SourceUIState.source_ui_update_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UIUpdateProof",
+      "rule": "Source-backed UI.update() state."
+    },
+    "source_ui_update_state_result": {
+      "status": "active",
+      "owner": "SourceUIState.source_ui_update_state",
+      "source_slice": "N2942",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "    public void update(){",
+          "rule": "Ordered descriptor ops from the guard through the counter end.",
+          "used_by": [
+            "SourceUIState.source_ui_update_state"
+          ]
+        },
+        "disable_ui": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        if(disableUI || Core.scene == null) return;",
+          "rule": "The disableUI flag as given.",
+          "used_by": [
+            "SourceUIState.source_ui_update_state"
+          ]
+        },
+        "scene_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        if(disableUI || Core.scene == null) return;",
+          "rule": "Scene presence as given, even when never read.",
+          "used_by": [
+            "SourceUIState.source_ui_update_state"
+          ]
+        },
+        "scene_read": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        if(disableUI || Core.scene == null) return;",
+          "rule": "True only when disableUI is false and the scene null check ran.",
+          "used_by": [
+            "SourceUIState.source_ui_update_state"
+          ]
+        },
+        "returned_early": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        if(disableUI || Core.scene == null) return;",
+          "rule": "True on the disableUI or null-scene early return.",
+          "used_by": [
+            "SourceUIState.source_ui_update_state"
+          ]
+        },
+        "perf_began": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        PerfCounter.ui.begin();",
+          "rule": "True once PerfCounter.ui.begin ran.",
+          "used_by": [
+            "SourceUIState.source_ui_update_state"
+          ]
+        },
+        "ui_draw_begin_fired": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        Events.fire(Trigger.uiDrawBegin);",
+          "rule": "True once the uiDrawBegin fire is entered, throwing listener included.",
+          "used_by": [
+            "SourceUIState.source_ui_update_state"
+          ]
+        },
+        "scene_act_called": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        Core.scene.act();",
+          "rule": "True once scene act is entered, throwing leg included.",
+          "used_by": [
+            "SourceUIState.source_ui_update_state"
+          ]
+        },
+        "scene_draw_called": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        Core.scene.draw();",
+          "rule": "True once scene draw is entered, throwing leg included.",
+          "used_by": [
+            "SourceUIState.source_ui_update_state"
+          ]
+        },
+        "key_tap_read": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        if(Core.input.keyTap(KeyCode.mouseLeft) && Core.scene.hasField()){",
+          "rule": "True once the mouse-left tap check ran.",
+          "used_by": [
+            "SourceUIState.source_ui_update_state"
+          ]
+        },
+        "key_tap": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        if(Core.input.keyTap(KeyCode.mouseLeft) && Core.scene.hasField()){",
+          "rule": "Tap result, or null when never read.",
+          "used_by": [
+            "SourceUIState.source_ui_update_state"
+          ]
+        },
+        "has_field_read": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        if(Core.input.keyTap(KeyCode.mouseLeft) && Core.scene.hasField()){",
+          "rule": "True only when a tap made hasField run.",
+          "used_by": [
+            "SourceUIState.source_ui_update_state"
+          ]
+        },
+        "has_field": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        if(Core.input.keyTap(KeyCode.mouseLeft) && Core.scene.hasField()){",
+          "rule": "Field result, or null when short-circuited.",
+          "used_by": [
+            "SourceUIState.source_ui_update_state"
+          ]
+        },
+        "hover_read": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "            Element e = Core.scene.getHoverElement();",
+          "rule": "True only when tap and field made the hover read run.",
+          "used_by": [
+            "SourceUIState.source_ui_update_state"
+          ]
+        },
+        "hover_kind": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "            if(!(e instanceof TextField)){",
+          "rule": "Hover kind as given once read, else null.",
+          "used_by": [
+            "SourceUIState.source_ui_update_state"
+          ]
+        },
+        "keyboard_focus_cleared": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "                Core.scene.setKeyboardFocus(null);",
+          "rule": "True only after setKeyboardFocus(null) completes.",
+          "used_by": [
+            "SourceUIState.source_ui_update_state"
+          ]
+        },
+        "ui_draw_end_fired": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        Events.fire(Trigger.uiDrawEnd);",
+          "rule": "True once the uiDrawEnd fire is entered, throwing listener included.",
+          "used_by": [
+            "SourceUIState.source_ui_update_state"
+          ]
+        },
+        "perf_ended": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        PerfCounter.ui.end();",
+          "rule": "True only when PerfCounter.ui.end ran; any earlier throw leaves it false.",
+          "used_by": [
+            "SourceUIState.source_ui_update_state"
+          ]
+        },
+        "thrown_error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "    public void update(){",
+          "rule": "callee_throw for a throwing op, else null.",
+          "used_by": [
+            "SourceUIState.source_ui_update_state"
+          ]
+        },
+        "thrown_stage": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "    public void update(){",
+          "rule": "events_fire_ui_draw_begin, scene_act, scene_draw, scene_get_hover_element, scene_set_keyboard_focus or events_fire_ui_draw_end, else null.",
+          "used_by": [
+            "SourceUIState.source_ui_update_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UIUpdateProof",
+      "rule": "Source-backed UI.update() state."
     }
   },
   "version": 1
