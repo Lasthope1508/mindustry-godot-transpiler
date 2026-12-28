@@ -408969,6 +408969,694 @@
         "test_reference_graph_and_actual_c08_planet_draw_atmosphere"
       ],
       "runtime_proof": "/root/C08PlanetDrawAtmosphereProof"
+    },
+    "source_liquid_draw_puddle_state_input.puddle_null": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_liquid_draw_puddle_state",
+      "godot_symbol": "source_liquid_draw_puddle_state_input.puddle_null",
+      "java_source": "core/src/mindustry/type/Liquid.java",
+      "java_method": "Liquid.drawPuddle(Puddle)",
+      "java_expr": "    public void drawPuddle(Puddle puddle){",
+      "rule": "True when puddle is null; explodes at the amount read.",
+      "tests": [
+        "test_c08_liquid_draw_puddle_registration",
+        "test_all_c08_liquid_draw_puddle_input_evidence_is_exact",
+        "test_liquid_draw_puddle_state",
+        "test_reference_graph_and_actual_c08_liquid_draw_puddle"
+      ],
+      "runtime_proof": "/root/C08LiquidDrawPuddleProof"
+    },
+    "source_liquid_draw_puddle_state_input.amount": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_liquid_draw_puddle_state",
+      "godot_symbol": "source_liquid_draw_puddle_state_input.amount",
+      "java_source": "core/src/mindustry/type/Liquid.java",
+      "java_method": "Liquid.drawPuddle(Puddle)",
+      "java_expr": "        float amount = puddle.amount, x = puddle.x, y = puddle.y;",
+      "rule": "Puddle amount feeding f = clamp(amount / (70 / 1.5)).",
+      "tests": [
+        "test_c08_liquid_draw_puddle_registration",
+        "test_all_c08_liquid_draw_puddle_input_evidence_is_exact",
+        "test_liquid_draw_puddle_state",
+        "test_reference_graph_and_actual_c08_liquid_draw_puddle"
+      ],
+      "runtime_proof": "/root/C08LiquidDrawPuddleProof"
+    },
+    "source_liquid_draw_puddle_state_input.x": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_liquid_draw_puddle_state",
+      "godot_symbol": "source_liquid_draw_puddle_state_input.x",
+      "java_source": "core/src/mindustry/type/Liquid.java",
+      "java_method": "Liquid.drawPuddle(Puddle)",
+      "java_expr": "        float amount = puddle.amount, x = puddle.x, y = puddle.y;",
+      "rule": "Puddle x center.",
+      "tests": [
+        "test_c08_liquid_draw_puddle_registration",
+        "test_all_c08_liquid_draw_puddle_input_evidence_is_exact",
+        "test_liquid_draw_puddle_state",
+        "test_reference_graph_and_actual_c08_liquid_draw_puddle"
+      ],
+      "runtime_proof": "/root/C08LiquidDrawPuddleProof"
+    },
+    "source_liquid_draw_puddle_state_input.y": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_liquid_draw_puddle_state",
+      "godot_symbol": "source_liquid_draw_puddle_state_input.y",
+      "java_source": "core/src/mindustry/type/Liquid.java",
+      "java_method": "Liquid.drawPuddle(Puddle)",
+      "java_expr": "        float amount = puddle.amount, x = puddle.x, y = puddle.y;",
+      "rule": "Puddle y center.",
+      "tests": [
+        "test_c08_liquid_draw_puddle_registration",
+        "test_all_c08_liquid_draw_puddle_input_evidence_is_exact",
+        "test_liquid_draw_puddle_state",
+        "test_reference_graph_and_actual_c08_liquid_draw_puddle"
+      ],
+      "runtime_proof": "/root/C08LiquidDrawPuddleProof"
+    },
+    "source_liquid_draw_puddle_state_input.content_id": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_liquid_draw_puddle_state",
+      "godot_symbol": "source_liquid_draw_puddle_state_input.content_id",
+      "java_source": "core/src/mindustry/type/Liquid.java",
+      "java_method": "Liquid.drawPuddle(Puddle)",
+      "java_expr": "        rand.setSeed(id);",
+      "rule": "Liquid content id: sin phase id*532/id*53 and the rand seed.",
+      "tests": [
+        "test_c08_liquid_draw_puddle_registration",
+        "test_all_c08_liquid_draw_puddle_input_evidence_is_exact",
+        "test_liquid_draw_puddle_state",
+        "test_reference_graph_and_actual_c08_liquid_draw_puddle"
+      ],
+      "runtime_proof": "/root/C08LiquidDrawPuddleProof"
+    },
+    "source_liquid_draw_puddle_state_input.color": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_liquid_draw_puddle_state",
+      "godot_symbol": "source_liquid_draw_puddle_state_input.color",
+      "java_source": "core/src/mindustry/type/Liquid.java",
+      "java_method": "Liquid.drawPuddle(Puddle)",
+      "java_expr": "        Draw.color(Tmp.c1.set(color).shiftValue(-0.05f));",
+      "rule": "Base liquid color shifted by HSV value -0.05; alpha feeds light opacity.",
+      "tests": [
+        "test_c08_liquid_draw_puddle_registration",
+        "test_all_c08_liquid_draw_puddle_input_evidence_is_exact",
+        "test_liquid_draw_puddle_state",
+        "test_reference_graph_and_actual_c08_liquid_draw_puddle"
+      ],
+      "runtime_proof": "/root/C08LiquidDrawPuddleProof"
+    },
+    "source_liquid_draw_puddle_state_input.light_color": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_liquid_draw_puddle_state",
+      "godot_symbol": "source_liquid_draw_puddle_state_input.light_color",
+      "java_source": "core/src/mindustry/type/Liquid.java",
+      "java_method": "Liquid.drawPuddle(Puddle)",
+      "java_expr": "        if(lightColor.a > 0.001f && f > 0){",
+      "rule": "Light color; alpha gate > 0.001f strict.",
+      "tests": [
+        "test_c08_liquid_draw_puddle_registration",
+        "test_all_c08_liquid_draw_puddle_input_evidence_is_exact",
+        "test_liquid_draw_puddle_state",
+        "test_reference_graph_and_actual_c08_liquid_draw_puddle"
+      ],
+      "runtime_proof": "/root/C08LiquidDrawPuddleProof"
+    },
+    "source_liquid_draw_puddle_state_input.tile_null": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_liquid_draw_puddle_state",
+      "godot_symbol": "source_liquid_draw_puddle_state_input.tile_null",
+      "java_source": "core/src/mindustry/type/Liquid.java",
+      "java_method": "Liquid.drawPuddle(Puddle)",
+      "java_expr": "        float smag = puddle.tile.floor().isLiquid ? 0.8f : 0f, sscl = 25f;",
+      "rule": "True when puddle.tile is null; explodes at floor() after f.",
+      "tests": [
+        "test_c08_liquid_draw_puddle_registration",
+        "test_all_c08_liquid_draw_puddle_input_evidence_is_exact",
+        "test_liquid_draw_puddle_state",
+        "test_reference_graph_and_actual_c08_liquid_draw_puddle"
+      ],
+      "runtime_proof": "/root/C08LiquidDrawPuddleProof"
+    },
+    "source_liquid_draw_puddle_state_input.floor_null": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_liquid_draw_puddle_state",
+      "godot_symbol": "source_liquid_draw_puddle_state_input.floor_null",
+      "java_source": "core/src/mindustry/type/Liquid.java",
+      "java_method": "Liquid.drawPuddle(Puddle)",
+      "java_expr": "        float smag = puddle.tile.floor().isLiquid ? 0.8f : 0f, sscl = 25f;",
+      "rule": "True when tile.floor() is null; explodes at isLiquid.",
+      "tests": [
+        "test_c08_liquid_draw_puddle_registration",
+        "test_all_c08_liquid_draw_puddle_input_evidence_is_exact",
+        "test_liquid_draw_puddle_state",
+        "test_reference_graph_and_actual_c08_liquid_draw_puddle"
+      ],
+      "runtime_proof": "/root/C08LiquidDrawPuddleProof"
+    },
+    "source_liquid_draw_puddle_state_input.floor_is_liquid": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_liquid_draw_puddle_state",
+      "godot_symbol": "source_liquid_draw_puddle_state_input.floor_is_liquid",
+      "java_source": "core/src/mindustry/type/Liquid.java",
+      "java_method": "Liquid.drawPuddle(Puddle)",
+      "java_expr": "        float smag = puddle.tile.floor().isLiquid ? 0.8f : 0f, sscl = 25f;",
+      "rule": "True gives smag 0.8, false gives 0.",
+      "tests": [
+        "test_c08_liquid_draw_puddle_registration",
+        "test_all_c08_liquid_draw_puddle_input_evidence_is_exact",
+        "test_liquid_draw_puddle_state",
+        "test_reference_graph_and_actual_c08_liquid_draw_puddle"
+      ],
+      "runtime_proof": "/root/C08LiquidDrawPuddleProof"
+    },
+    "source_liquid_draw_puddle_state_input.time": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_liquid_draw_puddle_state",
+      "godot_symbol": "source_liquid_draw_puddle_state_input.time",
+      "java_source": "core/src/mindustry/type/Liquid.java",
+      "java_method": "Liquid.drawPuddle(Puddle)",
+      "java_expr": "        Fill.circle(x + Mathf.sin(Time.time + id * 532, sscl, smag), y + Mathf.sin(Time.time + id * 53, sscl, smag), f * 8f);",
+      "rule": "Time.time for the sin offsets.",
+      "tests": [
+        "test_c08_liquid_draw_puddle_registration",
+        "test_all_c08_liquid_draw_puddle_input_evidence_is_exact",
+        "test_liquid_draw_puddle_state",
+        "test_reference_graph_and_actual_c08_liquid_draw_puddle"
+      ],
+      "runtime_proof": "/root/C08LiquidDrawPuddleProof"
+    },
+    "source_liquid_draw_puddle_state_input.throw_at": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_liquid_draw_puddle_state",
+      "godot_symbol": "source_liquid_draw_puddle_state_input.throw_at",
+      "java_source": "core/src/mindustry/type/Liquid.java",
+      "java_method": "Liquid.drawPuddle(Puddle)",
+      "java_expr": "        Draw.color(Tmp.c1.set(color).shiftValue(-0.05f));",
+      "rule": "Descriptor stage that throws after its op: draw_color/fill_circle/loop_circle/draw_color_reset/light, empty for none.",
+      "tests": [
+        "test_c08_liquid_draw_puddle_registration",
+        "test_all_c08_liquid_draw_puddle_input_evidence_is_exact",
+        "test_liquid_draw_puddle_state",
+        "test_reference_graph_and_actual_c08_liquid_draw_puddle"
+      ],
+      "runtime_proof": "/root/C08LiquidDrawPuddleProof"
+    },
+    "source_liquid_draw_puddle_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_liquid_draw_puddle_state",
+      "godot_symbol": "source_liquid_draw_puddle_state_result.ops",
+      "java_source": "core/src/mindustry/type/Liquid.java",
+      "java_method": "Liquid.drawPuddle(Puddle)",
+      "java_expr": "        Fill.circle(x + Mathf.sin(Time.time + id * 532, sscl, smag), y + Mathf.sin(Time.time + id * 53, sscl, smag), f * 8f);",
+      "rule": "draw_color, main fill_circle, three loop fill_circles, draw_color_reset, optional light, in Java order.",
+      "tests": [
+        "test_c08_liquid_draw_puddle_registration",
+        "test_all_c08_liquid_draw_puddle_input_evidence_is_exact",
+        "test_liquid_draw_puddle_state",
+        "test_reference_graph_and_actual_c08_liquid_draw_puddle"
+      ],
+      "runtime_proof": "/root/C08LiquidDrawPuddleProof"
+    },
+    "source_liquid_draw_puddle_state_result.f": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_liquid_draw_puddle_state",
+      "godot_symbol": "source_liquid_draw_puddle_state_result.f",
+      "java_source": "core/src/mindustry/type/Liquid.java",
+      "java_method": "Liquid.drawPuddle(Puddle)",
+      "java_expr": "        float f = Mathf.clamp(amount / (maxLiquid / 1.5f));",
+      "rule": "Clamped fill fraction; null only when the puddle itself is null.",
+      "tests": [
+        "test_c08_liquid_draw_puddle_registration",
+        "test_all_c08_liquid_draw_puddle_input_evidence_is_exact",
+        "test_liquid_draw_puddle_state",
+        "test_reference_graph_and_actual_c08_liquid_draw_puddle"
+      ],
+      "runtime_proof": "/root/C08LiquidDrawPuddleProof"
+    },
+    "source_liquid_draw_puddle_state_result.smag": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_liquid_draw_puddle_state",
+      "godot_symbol": "source_liquid_draw_puddle_state_result.smag",
+      "java_source": "core/src/mindustry/type/Liquid.java",
+      "java_method": "Liquid.drawPuddle(Puddle)",
+      "java_expr": "        float smag = puddle.tile.floor().isLiquid ? 0.8f : 0f, sscl = 25f;",
+      "rule": "0.8 on a liquid floor else 0; null when thrown before the floor read.",
+      "tests": [
+        "test_c08_liquid_draw_puddle_registration",
+        "test_all_c08_liquid_draw_puddle_input_evidence_is_exact",
+        "test_liquid_draw_puddle_state",
+        "test_reference_graph_and_actual_c08_liquid_draw_puddle"
+      ],
+      "runtime_proof": "/root/C08LiquidDrawPuddleProof"
+    },
+    "source_liquid_draw_puddle_state_result.light_drawn": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_liquid_draw_puddle_state",
+      "godot_symbol": "source_liquid_draw_puddle_state_result.light_drawn",
+      "java_source": "core/src/mindustry/type/Liquid.java",
+      "java_method": "Liquid.drawPuddle(Puddle)",
+      "java_expr": "            Drawf.light(x, y, 30f * f, lightColor, color.a * f * 0.8f);",
+      "rule": "True only when the light gate passed and the light op ran.",
+      "tests": [
+        "test_c08_liquid_draw_puddle_registration",
+        "test_all_c08_liquid_draw_puddle_input_evidence_is_exact",
+        "test_liquid_draw_puddle_state",
+        "test_reference_graph_and_actual_c08_liquid_draw_puddle"
+      ],
+      "runtime_proof": "/root/C08LiquidDrawPuddleProof"
+    },
+    "source_liquid_draw_puddle_state_result.thrown_error": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_liquid_draw_puddle_state",
+      "godot_symbol": "source_liquid_draw_puddle_state_result.thrown_error",
+      "java_source": "core/src/mindustry/type/Liquid.java",
+      "java_method": "Liquid.drawPuddle(Puddle)",
+      "java_expr": "    public void drawPuddle(Puddle puddle){",
+      "rule": "NullPointerException or stage throw token, else null.",
+      "tests": [
+        "test_c08_liquid_draw_puddle_registration",
+        "test_all_c08_liquid_draw_puddle_input_evidence_is_exact",
+        "test_liquid_draw_puddle_state",
+        "test_reference_graph_and_actual_c08_liquid_draw_puddle"
+      ],
+      "runtime_proof": "/root/C08LiquidDrawPuddleProof"
+    },
+    "source_liquid_draw_puddle_state_result.thrown_stage": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_liquid_draw_puddle_state",
+      "godot_symbol": "source_liquid_draw_puddle_state_result.thrown_stage",
+      "java_source": "core/src/mindustry/type/Liquid.java",
+      "java_method": "Liquid.drawPuddle(Puddle)",
+      "java_expr": "    public void drawPuddle(Puddle puddle){",
+      "rule": "puddle_amount/tile_floor/floor_is_liquid or the throw_at stage, else null.",
+      "tests": [
+        "test_c08_liquid_draw_puddle_registration",
+        "test_all_c08_liquid_draw_puddle_input_evidence_is_exact",
+        "test_liquid_draw_puddle_state",
+        "test_reference_graph_and_actual_c08_liquid_draw_puddle"
+      ],
+      "runtime_proof": "/root/C08LiquidDrawPuddleProof"
+    },
+    "source_cell_liquid_draw_puddle_state_input.puddle_null": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_cell_liquid_draw_puddle_state",
+      "godot_symbol": "source_cell_liquid_draw_puddle_state_input.puddle_null",
+      "java_source": "core/src/mindustry/type/CellLiquid.java",
+      "java_method": "CellLiquid.drawPuddle(Puddle)",
+      "java_expr": "        super.drawPuddle(puddle);",
+      "rule": "True when puddle is null; explodes inside super.",
+      "tests": [
+        "test_c08_cell_liquid_draw_puddle_registration",
+        "test_all_c08_cell_liquid_draw_puddle_input_evidence_is_exact",
+        "test_cell_liquid_draw_puddle_state",
+        "test_reference_graph_and_actual_c08_cell_liquid_draw_puddle"
+      ],
+      "runtime_proof": "/root/C08CellLiquidDrawPuddleProof"
+    },
+    "source_cell_liquid_draw_puddle_state_input.amount": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_cell_liquid_draw_puddle_state",
+      "godot_symbol": "source_cell_liquid_draw_puddle_state_input.amount",
+      "java_source": "core/src/mindustry/type/CellLiquid.java",
+      "java_method": "CellLiquid.drawPuddle(Puddle)",
+      "java_expr": "        super.drawPuddle(puddle);",
+      "rule": "Puddle amount, read by super and recomputed here for f.",
+      "tests": [
+        "test_c08_cell_liquid_draw_puddle_registration",
+        "test_all_c08_cell_liquid_draw_puddle_input_evidence_is_exact",
+        "test_cell_liquid_draw_puddle_state",
+        "test_reference_graph_and_actual_c08_cell_liquid_draw_puddle"
+      ],
+      "runtime_proof": "/root/C08CellLiquidDrawPuddleProof"
+    },
+    "source_cell_liquid_draw_puddle_state_input.x": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_cell_liquid_draw_puddle_state",
+      "godot_symbol": "source_cell_liquid_draw_puddle_state_input.x",
+      "java_source": "core/src/mindustry/type/CellLiquid.java",
+      "java_method": "CellLiquid.drawPuddle(Puddle)",
+      "java_expr": "        super.drawPuddle(puddle);",
+      "rule": "Puddle x center.",
+      "tests": [
+        "test_c08_cell_liquid_draw_puddle_registration",
+        "test_all_c08_cell_liquid_draw_puddle_input_evidence_is_exact",
+        "test_cell_liquid_draw_puddle_state",
+        "test_reference_graph_and_actual_c08_cell_liquid_draw_puddle"
+      ],
+      "runtime_proof": "/root/C08CellLiquidDrawPuddleProof"
+    },
+    "source_cell_liquid_draw_puddle_state_input.y": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_cell_liquid_draw_puddle_state",
+      "godot_symbol": "source_cell_liquid_draw_puddle_state_input.y",
+      "java_source": "core/src/mindustry/type/CellLiquid.java",
+      "java_method": "CellLiquid.drawPuddle(Puddle)",
+      "java_expr": "        super.drawPuddle(puddle);",
+      "rule": "Puddle y center.",
+      "tests": [
+        "test_c08_cell_liquid_draw_puddle_registration",
+        "test_all_c08_cell_liquid_draw_puddle_input_evidence_is_exact",
+        "test_cell_liquid_draw_puddle_state",
+        "test_reference_graph_and_actual_c08_cell_liquid_draw_puddle"
+      ],
+      "runtime_proof": "/root/C08CellLiquidDrawPuddleProof"
+    },
+    "source_cell_liquid_draw_puddle_state_input.puddle_id": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_cell_liquid_draw_puddle_state",
+      "godot_symbol": "source_cell_liquid_draw_puddle_state_input.puddle_id",
+      "java_source": "core/src/mindustry/type/CellLiquid.java",
+      "java_method": "CellLiquid.drawPuddle(Puddle)",
+      "java_expr": "        int id = puddle.id;",
+      "rule": "Puddle id: rand seed, (id % 100) z offset, ((i + id) % 60) absin phase.",
+      "tests": [
+        "test_c08_cell_liquid_draw_puddle_registration",
+        "test_all_c08_cell_liquid_draw_puddle_input_evidence_is_exact",
+        "test_cell_liquid_draw_puddle_state",
+        "test_reference_graph_and_actual_c08_cell_liquid_draw_puddle"
+      ],
+      "runtime_proof": "/root/C08CellLiquidDrawPuddleProof"
+    },
+    "source_cell_liquid_draw_puddle_state_input.content_id": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_cell_liquid_draw_puddle_state",
+      "godot_symbol": "source_cell_liquid_draw_puddle_state_input.content_id",
+      "java_source": "core/src/mindustry/type/CellLiquid.java",
+      "java_method": "CellLiquid.drawPuddle(Puddle)",
+      "java_expr": "        super.drawPuddle(puddle);",
+      "rule": "Liquid content id forwarded to the super leg seed/sin phase.",
+      "tests": [
+        "test_c08_cell_liquid_draw_puddle_registration",
+        "test_all_c08_cell_liquid_draw_puddle_input_evidence_is_exact",
+        "test_cell_liquid_draw_puddle_state",
+        "test_reference_graph_and_actual_c08_cell_liquid_draw_puddle"
+      ],
+      "runtime_proof": "/root/C08CellLiquidDrawPuddleProof"
+    },
+    "source_cell_liquid_draw_puddle_state_input.color": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_cell_liquid_draw_puddle_state",
+      "godot_symbol": "source_cell_liquid_draw_puddle_state_input.color",
+      "java_source": "core/src/mindustry/type/CellLiquid.java",
+      "java_method": "CellLiquid.drawPuddle(Puddle)",
+      "java_expr": "        super.drawPuddle(puddle);",
+      "rule": "Base liquid color forwarded to super.",
+      "tests": [
+        "test_c08_cell_liquid_draw_puddle_registration",
+        "test_all_c08_cell_liquid_draw_puddle_input_evidence_is_exact",
+        "test_cell_liquid_draw_puddle_state",
+        "test_reference_graph_and_actual_c08_cell_liquid_draw_puddle"
+      ],
+      "runtime_proof": "/root/C08CellLiquidDrawPuddleProof"
+    },
+    "source_cell_liquid_draw_puddle_state_input.light_color": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_cell_liquid_draw_puddle_state",
+      "godot_symbol": "source_cell_liquid_draw_puddle_state_input.light_color",
+      "java_source": "core/src/mindustry/type/CellLiquid.java",
+      "java_method": "CellLiquid.drawPuddle(Puddle)",
+      "java_expr": "        super.drawPuddle(puddle);",
+      "rule": "Light color forwarded to super.",
+      "tests": [
+        "test_c08_cell_liquid_draw_puddle_registration",
+        "test_all_c08_cell_liquid_draw_puddle_input_evidence_is_exact",
+        "test_cell_liquid_draw_puddle_state",
+        "test_reference_graph_and_actual_c08_cell_liquid_draw_puddle"
+      ],
+      "runtime_proof": "/root/C08CellLiquidDrawPuddleProof"
+    },
+    "source_cell_liquid_draw_puddle_state_input.tile_null": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_cell_liquid_draw_puddle_state",
+      "godot_symbol": "source_cell_liquid_draw_puddle_state_input.tile_null",
+      "java_source": "core/src/mindustry/type/CellLiquid.java",
+      "java_method": "CellLiquid.drawPuddle(Puddle)",
+      "java_expr": "        float baseLayer = puddle.tile != null && puddle.tile.block().solid || puddle.tile.build != null ? Layer.blockOver : Layer.debris - 0.5f;",
+      "rule": "True when puddle.tile is null; super explodes first at tile_floor.",
+      "tests": [
+        "test_c08_cell_liquid_draw_puddle_registration",
+        "test_all_c08_cell_liquid_draw_puddle_input_evidence_is_exact",
+        "test_cell_liquid_draw_puddle_state",
+        "test_reference_graph_and_actual_c08_cell_liquid_draw_puddle"
+      ],
+      "runtime_proof": "/root/C08CellLiquidDrawPuddleProof"
+    },
+    "source_cell_liquid_draw_puddle_state_input.floor_null": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_cell_liquid_draw_puddle_state",
+      "godot_symbol": "source_cell_liquid_draw_puddle_state_input.floor_null",
+      "java_source": "core/src/mindustry/type/CellLiquid.java",
+      "java_method": "CellLiquid.drawPuddle(Puddle)",
+      "java_expr": "        super.drawPuddle(puddle);",
+      "rule": "True when tile.floor() is null; explodes inside super.",
+      "tests": [
+        "test_c08_cell_liquid_draw_puddle_registration",
+        "test_all_c08_cell_liquid_draw_puddle_input_evidence_is_exact",
+        "test_cell_liquid_draw_puddle_state",
+        "test_reference_graph_and_actual_c08_cell_liquid_draw_puddle"
+      ],
+      "runtime_proof": "/root/C08CellLiquidDrawPuddleProof"
+    },
+    "source_cell_liquid_draw_puddle_state_input.floor_is_liquid": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_cell_liquid_draw_puddle_state",
+      "godot_symbol": "source_cell_liquid_draw_puddle_state_input.floor_is_liquid",
+      "java_source": "core/src/mindustry/type/CellLiquid.java",
+      "java_method": "CellLiquid.drawPuddle(Puddle)",
+      "java_expr": "        super.drawPuddle(puddle);",
+      "rule": "True gives smag 0.8 in both legs.",
+      "tests": [
+        "test_c08_cell_liquid_draw_puddle_registration",
+        "test_all_c08_cell_liquid_draw_puddle_input_evidence_is_exact",
+        "test_cell_liquid_draw_puddle_state",
+        "test_reference_graph_and_actual_c08_cell_liquid_draw_puddle"
+      ],
+      "runtime_proof": "/root/C08CellLiquidDrawPuddleProof"
+    },
+    "source_cell_liquid_draw_puddle_state_input.block_null": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_cell_liquid_draw_puddle_state",
+      "godot_symbol": "source_cell_liquid_draw_puddle_state_input.block_null",
+      "java_source": "core/src/mindustry/type/CellLiquid.java",
+      "java_method": "CellLiquid.drawPuddle(Puddle)",
+      "java_expr": "        float baseLayer = puddle.tile != null && puddle.tile.block().solid || puddle.tile.build != null ? Layer.blockOver : Layer.debris - 0.5f;",
+      "rule": "True when tile.block() is null; explodes at the solid read.",
+      "tests": [
+        "test_c08_cell_liquid_draw_puddle_registration",
+        "test_all_c08_cell_liquid_draw_puddle_input_evidence_is_exact",
+        "test_cell_liquid_draw_puddle_state",
+        "test_reference_graph_and_actual_c08_cell_liquid_draw_puddle"
+      ],
+      "runtime_proof": "/root/C08CellLiquidDrawPuddleProof"
+    },
+    "source_cell_liquid_draw_puddle_state_input.block_solid": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_cell_liquid_draw_puddle_state",
+      "godot_symbol": "source_cell_liquid_draw_puddle_state_input.block_solid",
+      "java_source": "core/src/mindustry/type/CellLiquid.java",
+      "java_method": "CellLiquid.drawPuddle(Puddle)",
+      "java_expr": "        float baseLayer = puddle.tile != null && puddle.tile.block().solid || puddle.tile.build != null ? Layer.blockOver : Layer.debris - 0.5f;",
+      "rule": "True selects Layer.blockOver 35.",
+      "tests": [
+        "test_c08_cell_liquid_draw_puddle_registration",
+        "test_all_c08_cell_liquid_draw_puddle_input_evidence_is_exact",
+        "test_cell_liquid_draw_puddle_state",
+        "test_reference_graph_and_actual_c08_cell_liquid_draw_puddle"
+      ],
+      "runtime_proof": "/root/C08CellLiquidDrawPuddleProof"
+    },
+    "source_cell_liquid_draw_puddle_state_input.build_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_cell_liquid_draw_puddle_state",
+      "godot_symbol": "source_cell_liquid_draw_puddle_state_input.build_present",
+      "java_source": "core/src/mindustry/type/CellLiquid.java",
+      "java_method": "CellLiquid.drawPuddle(Puddle)",
+      "java_expr": "        float baseLayer = puddle.tile != null && puddle.tile.block().solid || puddle.tile.build != null ? Layer.blockOver : Layer.debris - 0.5f;",
+      "rule": "True selects Layer.blockOver 35 even when not solid.",
+      "tests": [
+        "test_c08_cell_liquid_draw_puddle_registration",
+        "test_all_c08_cell_liquid_draw_puddle_input_evidence_is_exact",
+        "test_cell_liquid_draw_puddle_state",
+        "test_reference_graph_and_actual_c08_cell_liquid_draw_puddle"
+      ],
+      "runtime_proof": "/root/C08CellLiquidDrawPuddleProof"
+    },
+    "source_cell_liquid_draw_puddle_state_input.cells": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_cell_liquid_draw_puddle_state",
+      "godot_symbol": "source_cell_liquid_draw_puddle_state_input.cells",
+      "java_source": "core/src/mindustry/type/CellLiquid.java",
+      "java_method": "CellLiquid.drawPuddle(Puddle)",
+      "java_expr": "        for(int i = 0; i < cells; i++){",
+      "rule": "Cell loop count, 6 default; <= 0 skips the loop.",
+      "tests": [
+        "test_c08_cell_liquid_draw_puddle_registration",
+        "test_all_c08_cell_liquid_draw_puddle_input_evidence_is_exact",
+        "test_cell_liquid_draw_puddle_state",
+        "test_reference_graph_and_actual_c08_cell_liquid_draw_puddle"
+      ],
+      "runtime_proof": "/root/C08CellLiquidDrawPuddleProof"
+    },
+    "source_cell_liquid_draw_puddle_state_input.color_from": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_cell_liquid_draw_puddle_state",
+      "godot_symbol": "source_cell_liquid_draw_puddle_state_input.color_from",
+      "java_source": "core/src/mindustry/type/CellLiquid.java",
+      "java_method": "CellLiquid.drawPuddle(Puddle)",
+      "java_expr": "            Draw.color(colorFrom, colorTo, rand.random(1f));",
+      "rule": "Lerp start color per cell.",
+      "tests": [
+        "test_c08_cell_liquid_draw_puddle_registration",
+        "test_all_c08_cell_liquid_draw_puddle_input_evidence_is_exact",
+        "test_cell_liquid_draw_puddle_state",
+        "test_reference_graph_and_actual_c08_cell_liquid_draw_puddle"
+      ],
+      "runtime_proof": "/root/C08CellLiquidDrawPuddleProof"
+    },
+    "source_cell_liquid_draw_puddle_state_input.color_to": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_cell_liquid_draw_puddle_state",
+      "godot_symbol": "source_cell_liquid_draw_puddle_state_input.color_to",
+      "java_source": "core/src/mindustry/type/CellLiquid.java",
+      "java_method": "CellLiquid.drawPuddle(Puddle)",
+      "java_expr": "            Draw.color(colorFrom, colorTo, rand.random(1f));",
+      "rule": "Lerp end color per cell.",
+      "tests": [
+        "test_c08_cell_liquid_draw_puddle_registration",
+        "test_all_c08_cell_liquid_draw_puddle_input_evidence_is_exact",
+        "test_cell_liquid_draw_puddle_state",
+        "test_reference_graph_and_actual_c08_cell_liquid_draw_puddle"
+      ],
+      "runtime_proof": "/root/C08CellLiquidDrawPuddleProof"
+    },
+    "source_cell_liquid_draw_puddle_state_input.time": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_cell_liquid_draw_puddle_state",
+      "godot_symbol": "source_cell_liquid_draw_puddle_state_input.time",
+      "java_source": "core/src/mindustry/type/CellLiquid.java",
+      "java_method": "CellLiquid.drawPuddle(Puddle)",
+      "java_expr": "            f * 3.8f * rand.random(0.35f, 1f) * Mathf.absin(Time.time + ((i + id) % 60) * 54, 75f * rand.random(1f, 2f), 1f));",
+      "rule": "Time.time for sin/absin phases.",
+      "tests": [
+        "test_c08_cell_liquid_draw_puddle_registration",
+        "test_all_c08_cell_liquid_draw_puddle_input_evidence_is_exact",
+        "test_cell_liquid_draw_puddle_state",
+        "test_reference_graph_and_actual_c08_cell_liquid_draw_puddle"
+      ],
+      "runtime_proof": "/root/C08CellLiquidDrawPuddleProof"
+    },
+    "source_cell_liquid_draw_puddle_state_input.throw_at": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_cell_liquid_draw_puddle_state",
+      "godot_symbol": "source_cell_liquid_draw_puddle_state_input.throw_at",
+      "java_source": "core/src/mindustry/type/CellLiquid.java",
+      "java_method": "CellLiquid.drawPuddle(Puddle)",
+      "java_expr": "        super.drawPuddle(puddle);",
+      "rule": "Descriptor stage that throws after its op; super stages plus draw_z/cell_draw_color/cell_fill_circle/cell_draw_color_reset.",
+      "tests": [
+        "test_c08_cell_liquid_draw_puddle_registration",
+        "test_all_c08_cell_liquid_draw_puddle_input_evidence_is_exact",
+        "test_cell_liquid_draw_puddle_state",
+        "test_reference_graph_and_actual_c08_cell_liquid_draw_puddle"
+      ],
+      "runtime_proof": "/root/C08CellLiquidDrawPuddleProof"
+    },
+    "source_cell_liquid_draw_puddle_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_cell_liquid_draw_puddle_state",
+      "godot_symbol": "source_cell_liquid_draw_puddle_state_result.ops",
+      "java_source": "core/src/mindustry/type/CellLiquid.java",
+      "java_method": "CellLiquid.drawPuddle(Puddle)",
+      "java_expr": "            Draw.z(baseLayer + i/1000f + (id % 100) / 10000f);",
+      "rule": "Super ops, then per cell draw_z/draw_color/fill_circle, final draw_color_reset.",
+      "tests": [
+        "test_c08_cell_liquid_draw_puddle_registration",
+        "test_all_c08_cell_liquid_draw_puddle_input_evidence_is_exact",
+        "test_cell_liquid_draw_puddle_state",
+        "test_reference_graph_and_actual_c08_cell_liquid_draw_puddle"
+      ],
+      "runtime_proof": "/root/C08CellLiquidDrawPuddleProof"
+    },
+    "source_cell_liquid_draw_puddle_state_result.base_layer": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_cell_liquid_draw_puddle_state",
+      "godot_symbol": "source_cell_liquid_draw_puddle_state_result.base_layer",
+      "java_source": "core/src/mindustry/type/CellLiquid.java",
+      "java_method": "CellLiquid.drawPuddle(Puddle)",
+      "java_expr": "        float baseLayer = puddle.tile != null && puddle.tile.block().solid || puddle.tile.build != null ? Layer.blockOver : Layer.debris - 0.5f;",
+      "rule": "35.0 blockOver or 19.5 debris-0.5; null when super or the block read threw.",
+      "tests": [
+        "test_c08_cell_liquid_draw_puddle_registration",
+        "test_all_c08_cell_liquid_draw_puddle_input_evidence_is_exact",
+        "test_cell_liquid_draw_puddle_state",
+        "test_reference_graph_and_actual_c08_cell_liquid_draw_puddle"
+      ],
+      "runtime_proof": "/root/C08CellLiquidDrawPuddleProof"
+    },
+    "source_cell_liquid_draw_puddle_state_result.f": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_cell_liquid_draw_puddle_state",
+      "godot_symbol": "source_cell_liquid_draw_puddle_state_result.f",
+      "java_source": "core/src/mindustry/type/CellLiquid.java",
+      "java_method": "CellLiquid.drawPuddle(Puddle)",
+      "java_expr": "        float length = Math.max(f, 0.3f) * 9f;",
+      "rule": "Clamped fill fraction recomputed after super.",
+      "tests": [
+        "test_c08_cell_liquid_draw_puddle_registration",
+        "test_all_c08_cell_liquid_draw_puddle_input_evidence_is_exact",
+        "test_cell_liquid_draw_puddle_state",
+        "test_reference_graph_and_actual_c08_cell_liquid_draw_puddle"
+      ],
+      "runtime_proof": "/root/C08CellLiquidDrawPuddleProof"
+    },
+    "source_cell_liquid_draw_puddle_state_result.smag": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_cell_liquid_draw_puddle_state",
+      "godot_symbol": "source_cell_liquid_draw_puddle_state_result.smag",
+      "java_source": "core/src/mindustry/type/CellLiquid.java",
+      "java_method": "CellLiquid.drawPuddle(Puddle)",
+      "java_expr": "        super.drawPuddle(puddle);",
+      "rule": "0.8 on a liquid floor else 0.",
+      "tests": [
+        "test_c08_cell_liquid_draw_puddle_registration",
+        "test_all_c08_cell_liquid_draw_puddle_input_evidence_is_exact",
+        "test_cell_liquid_draw_puddle_state",
+        "test_reference_graph_and_actual_c08_cell_liquid_draw_puddle"
+      ],
+      "runtime_proof": "/root/C08CellLiquidDrawPuddleProof"
+    },
+    "source_cell_liquid_draw_puddle_state_result.thrown_error": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_cell_liquid_draw_puddle_state",
+      "godot_symbol": "source_cell_liquid_draw_puddle_state_result.thrown_error",
+      "java_source": "core/src/mindustry/type/CellLiquid.java",
+      "java_method": "CellLiquid.drawPuddle(Puddle)",
+      "java_expr": "        super.drawPuddle(puddle);",
+      "rule": "NullPointerException or stage throw token, else null.",
+      "tests": [
+        "test_c08_cell_liquid_draw_puddle_registration",
+        "test_all_c08_cell_liquid_draw_puddle_input_evidence_is_exact",
+        "test_cell_liquid_draw_puddle_state",
+        "test_reference_graph_and_actual_c08_cell_liquid_draw_puddle"
+      ],
+      "runtime_proof": "/root/C08CellLiquidDrawPuddleProof"
+    },
+    "source_cell_liquid_draw_puddle_state_result.thrown_stage": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_cell_liquid_draw_puddle_state",
+      "godot_symbol": "source_cell_liquid_draw_puddle_state_result.thrown_stage",
+      "java_source": "core/src/mindustry/type/CellLiquid.java",
+      "java_method": "CellLiquid.drawPuddle(Puddle)",
+      "java_expr": "        super.drawPuddle(puddle);",
+      "rule": "Super stage, block_solid, or the throw_at stage, else null.",
+      "tests": [
+        "test_c08_cell_liquid_draw_puddle_registration",
+        "test_all_c08_cell_liquid_draw_puddle_input_evidence_is_exact",
+        "test_cell_liquid_draw_puddle_state",
+        "test_reference_graph_and_actual_c08_cell_liquid_draw_puddle"
+      ],
+      "runtime_proof": "/root/C08CellLiquidDrawPuddleProof"
     }
   },
   "version": 1

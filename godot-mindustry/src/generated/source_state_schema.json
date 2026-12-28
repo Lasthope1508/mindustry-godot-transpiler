@@ -434561,6 +434561,472 @@
       },
       "runtime_proof": "/root/C08PlanetDrawAtmosphereProof",
       "rule": "Source-backed Planet.drawAtmosphere(Mesh,Camera3D) state."
+    },
+    "source_liquid_draw_puddle_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_liquid_draw_puddle_state",
+      "source_slice": "N2952",
+      "keys": {
+        "puddle_null": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Liquid.java",
+          "java_expr": "    public void drawPuddle(Puddle puddle){",
+          "rule": "True when puddle is null; explodes at the amount read.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_liquid_draw_puddle_state"
+          ]
+        },
+        "amount": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Liquid.java",
+          "java_expr": "        float amount = puddle.amount, x = puddle.x, y = puddle.y;",
+          "rule": "Puddle amount feeding f = clamp(amount / (70 / 1.5)).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_liquid_draw_puddle_state"
+          ]
+        },
+        "x": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Liquid.java",
+          "java_expr": "        float amount = puddle.amount, x = puddle.x, y = puddle.y;",
+          "rule": "Puddle x center.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_liquid_draw_puddle_state"
+          ]
+        },
+        "y": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Liquid.java",
+          "java_expr": "        float amount = puddle.amount, x = puddle.x, y = puddle.y;",
+          "rule": "Puddle y center.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_liquid_draw_puddle_state"
+          ]
+        },
+        "content_id": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Liquid.java",
+          "java_expr": "        rand.setSeed(id);",
+          "rule": "Liquid content id: sin phase id*532/id*53 and the rand seed.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_liquid_draw_puddle_state"
+          ]
+        },
+        "color": {
+          "type": "Color",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Liquid.java",
+          "java_expr": "        Draw.color(Tmp.c1.set(color).shiftValue(-0.05f));",
+          "rule": "Base liquid color shifted by HSV value -0.05; alpha feeds light opacity.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_liquid_draw_puddle_state"
+          ]
+        },
+        "light_color": {
+          "type": "Color",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Liquid.java",
+          "java_expr": "        if(lightColor.a > 0.001f && f > 0){",
+          "rule": "Light color; alpha gate > 0.001f strict.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_liquid_draw_puddle_state"
+          ]
+        },
+        "tile_null": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Liquid.java",
+          "java_expr": "        float smag = puddle.tile.floor().isLiquid ? 0.8f : 0f, sscl = 25f;",
+          "rule": "True when puddle.tile is null; explodes at floor() after f.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_liquid_draw_puddle_state"
+          ]
+        },
+        "floor_null": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Liquid.java",
+          "java_expr": "        float smag = puddle.tile.floor().isLiquid ? 0.8f : 0f, sscl = 25f;",
+          "rule": "True when tile.floor() is null; explodes at isLiquid.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_liquid_draw_puddle_state"
+          ]
+        },
+        "floor_is_liquid": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Liquid.java",
+          "java_expr": "        float smag = puddle.tile.floor().isLiquid ? 0.8f : 0f, sscl = 25f;",
+          "rule": "True gives smag 0.8, false gives 0.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_liquid_draw_puddle_state"
+          ]
+        },
+        "time": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Liquid.java",
+          "java_expr": "        Fill.circle(x + Mathf.sin(Time.time + id * 532, sscl, smag), y + Mathf.sin(Time.time + id * 53, sscl, smag), f * 8f);",
+          "rule": "Time.time for the sin offsets.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_liquid_draw_puddle_state"
+          ]
+        },
+        "throw_at": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Liquid.java",
+          "java_expr": "        Draw.color(Tmp.c1.set(color).shiftValue(-0.05f));",
+          "rule": "Descriptor stage that throws after its op: draw_color/fill_circle/loop_circle/draw_color_reset/light, empty for none.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_liquid_draw_puddle_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08LiquidDrawPuddleProof",
+      "rule": "Source-backed Liquid.drawPuddle(Puddle) state."
+    },
+    "source_liquid_draw_puddle_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_liquid_draw_puddle_state",
+      "source_slice": "N2952",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Liquid.java",
+          "java_expr": "        Fill.circle(x + Mathf.sin(Time.time + id * 532, sscl, smag), y + Mathf.sin(Time.time + id * 53, sscl, smag), f * 8f);",
+          "rule": "draw_color, main fill_circle, three loop fill_circles, draw_color_reset, optional light, in Java order.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_liquid_draw_puddle_state"
+          ]
+        },
+        "f": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Liquid.java",
+          "java_expr": "        float f = Mathf.clamp(amount / (maxLiquid / 1.5f));",
+          "rule": "Clamped fill fraction; null only when the puddle itself is null.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_liquid_draw_puddle_state"
+          ]
+        },
+        "smag": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Liquid.java",
+          "java_expr": "        float smag = puddle.tile.floor().isLiquid ? 0.8f : 0f, sscl = 25f;",
+          "rule": "0.8 on a liquid floor else 0; null when thrown before the floor read.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_liquid_draw_puddle_state"
+          ]
+        },
+        "light_drawn": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Liquid.java",
+          "java_expr": "            Drawf.light(x, y, 30f * f, lightColor, color.a * f * 0.8f);",
+          "rule": "True only when the light gate passed and the light op ran.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_liquid_draw_puddle_state"
+          ]
+        },
+        "thrown_error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Liquid.java",
+          "java_expr": "    public void drawPuddle(Puddle puddle){",
+          "rule": "NullPointerException or stage throw token, else null.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_liquid_draw_puddle_state"
+          ]
+        },
+        "thrown_stage": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Liquid.java",
+          "java_expr": "    public void drawPuddle(Puddle puddle){",
+          "rule": "puddle_amount/tile_floor/floor_is_liquid or the throw_at stage, else null.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_liquid_draw_puddle_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08LiquidDrawPuddleProof",
+      "rule": "Source-backed Liquid.drawPuddle(Puddle) state."
+    },
+    "source_cell_liquid_draw_puddle_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_cell_liquid_draw_puddle_state",
+      "source_slice": "N2952",
+      "keys": {
+        "puddle_null": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/CellLiquid.java",
+          "java_expr": "        super.drawPuddle(puddle);",
+          "rule": "True when puddle is null; explodes inside super.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_cell_liquid_draw_puddle_state"
+          ]
+        },
+        "amount": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/CellLiquid.java",
+          "java_expr": "        super.drawPuddle(puddle);",
+          "rule": "Puddle amount, read by super and recomputed here for f.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_cell_liquid_draw_puddle_state"
+          ]
+        },
+        "x": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/CellLiquid.java",
+          "java_expr": "        super.drawPuddle(puddle);",
+          "rule": "Puddle x center.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_cell_liquid_draw_puddle_state"
+          ]
+        },
+        "y": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/CellLiquid.java",
+          "java_expr": "        super.drawPuddle(puddle);",
+          "rule": "Puddle y center.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_cell_liquid_draw_puddle_state"
+          ]
+        },
+        "puddle_id": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/CellLiquid.java",
+          "java_expr": "        int id = puddle.id;",
+          "rule": "Puddle id: rand seed, (id % 100) z offset, ((i + id) % 60) absin phase.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_cell_liquid_draw_puddle_state"
+          ]
+        },
+        "content_id": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/CellLiquid.java",
+          "java_expr": "        super.drawPuddle(puddle);",
+          "rule": "Liquid content id forwarded to the super leg seed/sin phase.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_cell_liquid_draw_puddle_state"
+          ]
+        },
+        "color": {
+          "type": "Color",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/CellLiquid.java",
+          "java_expr": "        super.drawPuddle(puddle);",
+          "rule": "Base liquid color forwarded to super.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_cell_liquid_draw_puddle_state"
+          ]
+        },
+        "light_color": {
+          "type": "Color",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/CellLiquid.java",
+          "java_expr": "        super.drawPuddle(puddle);",
+          "rule": "Light color forwarded to super.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_cell_liquid_draw_puddle_state"
+          ]
+        },
+        "tile_null": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/CellLiquid.java",
+          "java_expr": "        float baseLayer = puddle.tile != null && puddle.tile.block().solid || puddle.tile.build != null ? Layer.blockOver : Layer.debris - 0.5f;",
+          "rule": "True when puddle.tile is null; super explodes first at tile_floor.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_cell_liquid_draw_puddle_state"
+          ]
+        },
+        "floor_null": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/CellLiquid.java",
+          "java_expr": "        super.drawPuddle(puddle);",
+          "rule": "True when tile.floor() is null; explodes inside super.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_cell_liquid_draw_puddle_state"
+          ]
+        },
+        "floor_is_liquid": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/CellLiquid.java",
+          "java_expr": "        super.drawPuddle(puddle);",
+          "rule": "True gives smag 0.8 in both legs.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_cell_liquid_draw_puddle_state"
+          ]
+        },
+        "block_null": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/CellLiquid.java",
+          "java_expr": "        float baseLayer = puddle.tile != null && puddle.tile.block().solid || puddle.tile.build != null ? Layer.blockOver : Layer.debris - 0.5f;",
+          "rule": "True when tile.block() is null; explodes at the solid read.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_cell_liquid_draw_puddle_state"
+          ]
+        },
+        "block_solid": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/CellLiquid.java",
+          "java_expr": "        float baseLayer = puddle.tile != null && puddle.tile.block().solid || puddle.tile.build != null ? Layer.blockOver : Layer.debris - 0.5f;",
+          "rule": "True selects Layer.blockOver 35.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_cell_liquid_draw_puddle_state"
+          ]
+        },
+        "build_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/CellLiquid.java",
+          "java_expr": "        float baseLayer = puddle.tile != null && puddle.tile.block().solid || puddle.tile.build != null ? Layer.blockOver : Layer.debris - 0.5f;",
+          "rule": "True selects Layer.blockOver 35 even when not solid.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_cell_liquid_draw_puddle_state"
+          ]
+        },
+        "cells": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/CellLiquid.java",
+          "java_expr": "        for(int i = 0; i < cells; i++){",
+          "rule": "Cell loop count, 6 default; <= 0 skips the loop.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_cell_liquid_draw_puddle_state"
+          ]
+        },
+        "color_from": {
+          "type": "Color",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/CellLiquid.java",
+          "java_expr": "            Draw.color(colorFrom, colorTo, rand.random(1f));",
+          "rule": "Lerp start color per cell.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_cell_liquid_draw_puddle_state"
+          ]
+        },
+        "color_to": {
+          "type": "Color",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/CellLiquid.java",
+          "java_expr": "            Draw.color(colorFrom, colorTo, rand.random(1f));",
+          "rule": "Lerp end color per cell.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_cell_liquid_draw_puddle_state"
+          ]
+        },
+        "time": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/CellLiquid.java",
+          "java_expr": "            f * 3.8f * rand.random(0.35f, 1f) * Mathf.absin(Time.time + ((i + id) % 60) * 54, 75f * rand.random(1f, 2f), 1f));",
+          "rule": "Time.time for sin/absin phases.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_cell_liquid_draw_puddle_state"
+          ]
+        },
+        "throw_at": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/CellLiquid.java",
+          "java_expr": "        super.drawPuddle(puddle);",
+          "rule": "Descriptor stage that throws after its op; super stages plus draw_z/cell_draw_color/cell_fill_circle/cell_draw_color_reset.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_cell_liquid_draw_puddle_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08CellLiquidDrawPuddleProof",
+      "rule": "Source-backed CellLiquid.drawPuddle(Puddle) state."
+    },
+    "source_cell_liquid_draw_puddle_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_cell_liquid_draw_puddle_state",
+      "source_slice": "N2952",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/CellLiquid.java",
+          "java_expr": "            Draw.z(baseLayer + i/1000f + (id % 100) / 10000f);",
+          "rule": "Super ops, then per cell draw_z/draw_color/fill_circle, final draw_color_reset.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_cell_liquid_draw_puddle_state"
+          ]
+        },
+        "base_layer": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/CellLiquid.java",
+          "java_expr": "        float baseLayer = puddle.tile != null && puddle.tile.block().solid || puddle.tile.build != null ? Layer.blockOver : Layer.debris - 0.5f;",
+          "rule": "35.0 blockOver or 19.5 debris-0.5; null when super or the block read threw.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_cell_liquid_draw_puddle_state"
+          ]
+        },
+        "f": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/CellLiquid.java",
+          "java_expr": "        float length = Math.max(f, 0.3f) * 9f;",
+          "rule": "Clamped fill fraction recomputed after super.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_cell_liquid_draw_puddle_state"
+          ]
+        },
+        "smag": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/CellLiquid.java",
+          "java_expr": "        super.drawPuddle(puddle);",
+          "rule": "0.8 on a liquid floor else 0.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_cell_liquid_draw_puddle_state"
+          ]
+        },
+        "thrown_error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/CellLiquid.java",
+          "java_expr": "        super.drawPuddle(puddle);",
+          "rule": "NullPointerException or stage throw token, else null.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_cell_liquid_draw_puddle_state"
+          ]
+        },
+        "thrown_stage": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/CellLiquid.java",
+          "java_expr": "        super.drawPuddle(puddle);",
+          "rule": "Super stage, block_solid, or the throw_at stage, else null.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_cell_liquid_draw_puddle_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08CellLiquidDrawPuddleProof",
+      "rule": "Source-backed CellLiquid.drawPuddle(Puddle) state."
     }
   },
   "version": 1

@@ -175043,6 +175043,397 @@
       ],
       "runtime_proof": "/root/C08PlanetDrawAtmosphereProof",
       "rule": "Source-backed Planet.drawAtmosphere(Mesh,Camera3D) state."
+    },
+    "SourceContentRegistryRuntimeState.source_liquid_draw_puddle_state": {
+      "status": "active",
+      "source_slice": "N2952",
+      "java_source": "core/src/mindustry/type/Liquid.java",
+      "source_method": "Liquid.drawPuddle(Puddle)",
+      "params": [
+        {
+          "name": "puddle_null",
+          "type": "bool",
+          "schema": "source_liquid_draw_puddle_state_input.puddle_null"
+        },
+        {
+          "name": "amount",
+          "type": "float",
+          "schema": "source_liquid_draw_puddle_state_input.amount"
+        },
+        {
+          "name": "x",
+          "type": "float",
+          "schema": "source_liquid_draw_puddle_state_input.x"
+        },
+        {
+          "name": "y",
+          "type": "float",
+          "schema": "source_liquid_draw_puddle_state_input.y"
+        },
+        {
+          "name": "content_id",
+          "type": "int",
+          "schema": "source_liquid_draw_puddle_state_input.content_id"
+        },
+        {
+          "name": "color",
+          "type": "Color",
+          "schema": "source_liquid_draw_puddle_state_input.color"
+        },
+        {
+          "name": "light_color",
+          "type": "Color",
+          "schema": "source_liquid_draw_puddle_state_input.light_color"
+        },
+        {
+          "name": "tile_null",
+          "type": "bool",
+          "schema": "source_liquid_draw_puddle_state_input.tile_null"
+        },
+        {
+          "name": "floor_null",
+          "type": "bool",
+          "schema": "source_liquid_draw_puddle_state_input.floor_null"
+        },
+        {
+          "name": "floor_is_liquid",
+          "type": "bool",
+          "schema": "source_liquid_draw_puddle_state_input.floor_is_liquid"
+        },
+        {
+          "name": "time",
+          "type": "float",
+          "schema": "source_liquid_draw_puddle_state_input.time"
+        },
+        {
+          "name": "throw_at",
+          "type": "String",
+          "schema": "source_liquid_draw_puddle_state_input.throw_at"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "f",
+        "smag",
+        "light_drawn",
+        "thrown_error",
+        "thrown_stage"
+      ],
+      "tests": [
+        "test_c08_liquid_draw_puddle_registration",
+        "test_all_c08_liquid_draw_puddle_input_evidence_is_exact",
+        "test_liquid_draw_puddle_state",
+        "test_reference_graph_and_actual_c08_liquid_draw_puddle"
+      ],
+      "runtime_proof": "/root/C08LiquidDrawPuddleProof",
+      "rule": "Source-backed Liquid.drawPuddle(Puddle) state."
+    },
+    "SourceContentRegistryRuntimeState.source_cell_liquid_draw_puddle_state": {
+      "status": "active",
+      "source_slice": "N2952",
+      "java_source": "core/src/mindustry/type/CellLiquid.java",
+      "source_method": "CellLiquid.drawPuddle(Puddle)",
+      "params": [
+        {
+          "name": "puddle_null",
+          "type": "bool",
+          "schema": "source_cell_liquid_draw_puddle_state_input.puddle_null"
+        },
+        {
+          "name": "amount",
+          "type": "float",
+          "schema": "source_cell_liquid_draw_puddle_state_input.amount"
+        },
+        {
+          "name": "x",
+          "type": "float",
+          "schema": "source_cell_liquid_draw_puddle_state_input.x"
+        },
+        {
+          "name": "y",
+          "type": "float",
+          "schema": "source_cell_liquid_draw_puddle_state_input.y"
+        },
+        {
+          "name": "puddle_id",
+          "type": "int",
+          "schema": "source_cell_liquid_draw_puddle_state_input.puddle_id"
+        },
+        {
+          "name": "content_id",
+          "type": "int",
+          "schema": "source_cell_liquid_draw_puddle_state_input.content_id"
+        },
+        {
+          "name": "color",
+          "type": "Color",
+          "schema": "source_cell_liquid_draw_puddle_state_input.color"
+        },
+        {
+          "name": "light_color",
+          "type": "Color",
+          "schema": "source_cell_liquid_draw_puddle_state_input.light_color"
+        },
+        {
+          "name": "tile_null",
+          "type": "bool",
+          "schema": "source_cell_liquid_draw_puddle_state_input.tile_null"
+        },
+        {
+          "name": "floor_null",
+          "type": "bool",
+          "schema": "source_cell_liquid_draw_puddle_state_input.floor_null"
+        },
+        {
+          "name": "floor_is_liquid",
+          "type": "bool",
+          "schema": "source_cell_liquid_draw_puddle_state_input.floor_is_liquid"
+        },
+        {
+          "name": "block_null",
+          "type": "bool",
+          "schema": "source_cell_liquid_draw_puddle_state_input.block_null"
+        },
+        {
+          "name": "block_solid",
+          "type": "bool",
+          "schema": "source_cell_liquid_draw_puddle_state_input.block_solid"
+        },
+        {
+          "name": "build_present",
+          "type": "bool",
+          "schema": "source_cell_liquid_draw_puddle_state_input.build_present"
+        },
+        {
+          "name": "cells",
+          "type": "int",
+          "schema": "source_cell_liquid_draw_puddle_state_input.cells"
+        },
+        {
+          "name": "color_from",
+          "type": "Color",
+          "schema": "source_cell_liquid_draw_puddle_state_input.color_from"
+        },
+        {
+          "name": "color_to",
+          "type": "Color",
+          "schema": "source_cell_liquid_draw_puddle_state_input.color_to"
+        },
+        {
+          "name": "time",
+          "type": "float",
+          "schema": "source_cell_liquid_draw_puddle_state_input.time"
+        },
+        {
+          "name": "throw_at",
+          "type": "String",
+          "schema": "source_cell_liquid_draw_puddle_state_input.throw_at"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "base_layer",
+        "f",
+        "smag",
+        "thrown_error",
+        "thrown_stage"
+      ],
+      "tests": [
+        "test_c08_cell_liquid_draw_puddle_registration",
+        "test_all_c08_cell_liquid_draw_puddle_input_evidence_is_exact",
+        "test_cell_liquid_draw_puddle_state",
+        "test_reference_graph_and_actual_c08_cell_liquid_draw_puddle"
+      ],
+      "runtime_proof": "/root/C08CellLiquidDrawPuddleProof",
+      "rule": "Source-backed CellLiquid.drawPuddle(Puddle) state."
+    },
+    "SourceContentRegistryRuntimeState.source_liquid_draw_puddle_state; SourceContentRegistryRuntimeState.source_cell_liquid_draw_puddle_state": {
+      "status": "active",
+      "source_slice": "N2952",
+      "java_source": "core/src/mindustry/type/Liquid.java; core/src/mindustry/type/CellLiquid.java",
+      "source_method": "Liquid.drawPuddle(Puddle); CellLiquid.drawPuddle(Puddle)",
+      "params": [
+        {
+          "name": "puddle_null",
+          "type": "bool",
+          "schema": "source_liquid_draw_puddle_state_input.puddle_null"
+        },
+        {
+          "name": "amount",
+          "type": "float",
+          "schema": "source_liquid_draw_puddle_state_input.amount"
+        },
+        {
+          "name": "x",
+          "type": "float",
+          "schema": "source_liquid_draw_puddle_state_input.x"
+        },
+        {
+          "name": "y",
+          "type": "float",
+          "schema": "source_liquid_draw_puddle_state_input.y"
+        },
+        {
+          "name": "content_id",
+          "type": "int",
+          "schema": "source_liquid_draw_puddle_state_input.content_id"
+        },
+        {
+          "name": "color",
+          "type": "Color",
+          "schema": "source_liquid_draw_puddle_state_input.color"
+        },
+        {
+          "name": "light_color",
+          "type": "Color",
+          "schema": "source_liquid_draw_puddle_state_input.light_color"
+        },
+        {
+          "name": "tile_null",
+          "type": "bool",
+          "schema": "source_liquid_draw_puddle_state_input.tile_null"
+        },
+        {
+          "name": "floor_null",
+          "type": "bool",
+          "schema": "source_liquid_draw_puddle_state_input.floor_null"
+        },
+        {
+          "name": "floor_is_liquid",
+          "type": "bool",
+          "schema": "source_liquid_draw_puddle_state_input.floor_is_liquid"
+        },
+        {
+          "name": "time",
+          "type": "float",
+          "schema": "source_liquid_draw_puddle_state_input.time"
+        },
+        {
+          "name": "throw_at",
+          "type": "String",
+          "schema": "source_liquid_draw_puddle_state_input.throw_at"
+        },
+        {
+          "name": "puddle_null",
+          "type": "bool",
+          "schema": "source_cell_liquid_draw_puddle_state_input.puddle_null"
+        },
+        {
+          "name": "amount",
+          "type": "float",
+          "schema": "source_cell_liquid_draw_puddle_state_input.amount"
+        },
+        {
+          "name": "x",
+          "type": "float",
+          "schema": "source_cell_liquid_draw_puddle_state_input.x"
+        },
+        {
+          "name": "y",
+          "type": "float",
+          "schema": "source_cell_liquid_draw_puddle_state_input.y"
+        },
+        {
+          "name": "puddle_id",
+          "type": "int",
+          "schema": "source_cell_liquid_draw_puddle_state_input.puddle_id"
+        },
+        {
+          "name": "content_id",
+          "type": "int",
+          "schema": "source_cell_liquid_draw_puddle_state_input.content_id"
+        },
+        {
+          "name": "color",
+          "type": "Color",
+          "schema": "source_cell_liquid_draw_puddle_state_input.color"
+        },
+        {
+          "name": "light_color",
+          "type": "Color",
+          "schema": "source_cell_liquid_draw_puddle_state_input.light_color"
+        },
+        {
+          "name": "tile_null",
+          "type": "bool",
+          "schema": "source_cell_liquid_draw_puddle_state_input.tile_null"
+        },
+        {
+          "name": "floor_null",
+          "type": "bool",
+          "schema": "source_cell_liquid_draw_puddle_state_input.floor_null"
+        },
+        {
+          "name": "floor_is_liquid",
+          "type": "bool",
+          "schema": "source_cell_liquid_draw_puddle_state_input.floor_is_liquid"
+        },
+        {
+          "name": "block_null",
+          "type": "bool",
+          "schema": "source_cell_liquid_draw_puddle_state_input.block_null"
+        },
+        {
+          "name": "block_solid",
+          "type": "bool",
+          "schema": "source_cell_liquid_draw_puddle_state_input.block_solid"
+        },
+        {
+          "name": "build_present",
+          "type": "bool",
+          "schema": "source_cell_liquid_draw_puddle_state_input.build_present"
+        },
+        {
+          "name": "cells",
+          "type": "int",
+          "schema": "source_cell_liquid_draw_puddle_state_input.cells"
+        },
+        {
+          "name": "color_from",
+          "type": "Color",
+          "schema": "source_cell_liquid_draw_puddle_state_input.color_from"
+        },
+        {
+          "name": "color_to",
+          "type": "Color",
+          "schema": "source_cell_liquid_draw_puddle_state_input.color_to"
+        },
+        {
+          "name": "time",
+          "type": "float",
+          "schema": "source_cell_liquid_draw_puddle_state_input.time"
+        },
+        {
+          "name": "throw_at",
+          "type": "String",
+          "schema": "source_cell_liquid_draw_puddle_state_input.throw_at"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "f",
+        "smag",
+        "light_drawn",
+        "thrown_error",
+        "thrown_stage",
+        "base_layer"
+      ],
+      "tests": [
+        "test_c08_liquid_draw_puddle_registration",
+        "test_all_c08_liquid_draw_puddle_input_evidence_is_exact",
+        "test_liquid_draw_puddle_state",
+        "test_reference_graph_and_actual_c08_liquid_draw_puddle",
+        "test_c08_cell_liquid_draw_puddle_registration",
+        "test_all_c08_cell_liquid_draw_puddle_input_evidence_is_exact",
+        "test_cell_liquid_draw_puddle_state",
+        "test_reference_graph_and_actual_c08_cell_liquid_draw_puddle"
+      ],
+      "runtime_proof": "/root/C08LiquidDrawPuddleProof; /root/C08CellLiquidDrawPuddleProof",
+      "canonical_contract": "source_api_contracts.SourceContentRegistryRuntimeState.source_liquid_draw_puddle_state; SourceContentRegistryRuntimeState.source_cell_liquid_draw_puddle_state",
+      "rule": "Source-backed Liquid.drawPuddle(Puddle); CellLiquid.drawPuddle(Puddle) state."
     }
   },
   "policy": {

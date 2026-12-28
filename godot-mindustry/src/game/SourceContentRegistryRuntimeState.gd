@@ -4658,6 +4658,157 @@ static func source_liquid_can_extinguish_state(flammability: float, temperature:
 static func source_liquid_bar_color_state(bar_color_present: bool, bar_color: Color, color: Color) -> Dictionary:
 	return {"bar_color": bar_color if bar_color_present else color}
 
+
+# Liquid.drawPuddle / CellLiquid.drawPuddle helpers
+# (N2952): arc Rand xorshift128+ with murmurHash3
+# setSeed (Rand.java), table sin via SourceMathState,
+# arc Color shiftValue/lerp HSV legs. File-local so
+# this family file does not depend on another
+# family's helpers.
+static func _liquid_puddle_f32(value: float) -> float:
+	return PackedFloat32Array([value])[0]
+
+static func _liquid_puddle_murmur(value: int) -> int:
+	var h: int = value
+	h = h ^ ((h >> 33) & 0x7FFFFFFF)
+	h = h * -49064778989728563
+	h = h ^ ((h >> 33) & 0x7FFFFFFF)
+	h = h * -4265267296055464877
+	h = h ^ ((h >> 33) & 0x7FFFFFFF)
+	return h
+
+static func _liquid_puddle_rand_seed(seed: int) -> Dictionary:
+	var seed0: int = _liquid_puddle_murmur(-9223372036854775808 if seed == 0 else seed)
+	return {"seed0": seed0, "seed1": _liquid_puddle_murmur(seed0)}
+
+static func _liquid_puddle_rand_next_float(state: Dictionary) -> float:
+	var s1: int = int(state.get("seed0", 0))
+	var s0: int = int(state.get("seed1", 0))
+	state["seed0"] = s0
+	s1 = s1 ^ (s1 << 23)
+	var next_seed1: int = s1 ^ s0 ^ ((s1 >> 17) & 0x7FFFFFFFFFFF) ^ ((s0 >> 26) & 0x3FFFFFFFFF)
+	state["seed1"] = next_seed1
+	var out: int = next_seed1 + s0
+	return float((out >> 40) & 0xFFFFFF) * (1.0 / 16777216.0)
+
+static func _liquid_puddle_rand_random(state: Dictionary, max_value: float) -> float:
+	return _liquid_puddle_f32(_liquid_puddle_rand_next_float(state) * max_value)
+
+static func _liquid_puddle_rand_random_range(state: Dictionary, min_value: float, max_value: float) -> float:
+	return _liquid_puddle_f32(min_value + (max_value - min_value) * _liquid_puddle_rand_next_float(state))
+
+static func _liquid_puddle_sin_scaled(in_value: float, scl: float, mag: float) -> float:
+	return _liquid_puddle_f32(SourceMathState.source_arc_mathf_sin_scaled(in_value, scl, mag))
+
+static func _liquid_puddle_absin(in_value: float, scl: float, mag: float) -> float:
+	return _liquid_puddle_f32((_liquid_puddle_sin_scaled(in_value, scl * 2.0, mag) + mag) / 2.0)
+
+static func _liquid_puddle_trns(angle_degrees: float, amount: float) -> Array:
+	var radians: float = _liquid_puddle_f32(angle_degrees * 0.017453292519943295)
+	var cos_value: float = SourceMathState.source_arc_mathf_cos_lookup(radians)
+	var sin_value: float = SourceMathState.source_arc_mathf_sin_lookup(radians)
+	return [_liquid_puddle_f32(amount * cos_value), _liquid_puddle_f32(amount * sin_value)]
+
+static func _liquid_puddle_clamp_color(c: Color) -> Color:
+	return Color(clampf(c.r, 0.0, 1.0), clampf(c.g, 0.0, 1.0), clampf(c.b, 0.0, 1.0), clampf(c.a, 0.0, 1.0))
+
+static func _liquid_puddle_shift_value(c: Color, amount: float) -> Color:
+	var max_c: float = maxf(maxf(c.r, c.g), c.b)
+	var min_c: float = minf(minf(c.r, c.g), c.b)
+	var range_c: float = max_c - min_c
+	var h: float = 0.0
+	if range_c == 0.0:
+		h = 0.0
+	elif max_c == c.r:
+		h = fmod(60.0 * (c.g - c.b) / range_c + 360.0, 360.0)
+	elif max_c == c.g:
+		h = 60.0 * (c.b - c.r) / range_c + 120.0
+	else:
+		h = 60.0 * (c.r - c.g) / range_c + 240.0
+	var s: float = 1.0 - min_c / max_c if max_c > 0.0 else 0.0
+	var v: float = max_c + amount
+	var x: float = fmod(h / 60.0 + 6.0, 6.0)
+	var i: int = int(x)
+	var f: float = x - float(i)
+	var p: float = v * (1.0 - s)
+	var q: float = v * (1.0 - s * f)
+	var t: float = v * (1.0 - s * (1.0 - f))
+	var out := Color(v, t, p, c.a)
+	match i:
+		1:
+			out = Color(q, v, p, c.a)
+		2:
+			out = Color(p, v, t, c.a)
+		3:
+			out = Color(p, q, v, c.a)
+		4:
+			out = Color(t, p, v, c.a)
+		5:
+			out = Color(v, p, q, c.a)
+	return _liquid_puddle_clamp_color(out)
+
+static func _liquid_puddle_lerp_color(a: Color, b: Color, s: float) -> Color:
+	return _liquid_puddle_clamp_color(Color(a.r + s * (b.r - a.r), a.g + s * (b.g - a.g), a.b + s * (b.b - a.b), a.a + s * (b.a - a.a)))
+
+# Liquid.drawPuddle(Puddle) (N2952, Liquid.java:124-149):
+# ops-descriptor pure-draw frame (precedent
+# N2923/N2924). f = clamp(amount / (maxLiquid / 1.5))
+# with maxLiquid 70; smag 0.8 on a liquid floor else
+# 0; the shifted color, main circle radius f*8, three
+# seeded satellite circles radius f*5 (rand.setSeed
+# on the CONTENT id, angle draw before length draw
+# each iteration), color reset, then light only when
+# lightColor.a > 0.001 strict and f > 0. A null
+# puddle explodes at the amount read; a null tile or
+# floor explodes after f is computed, before any op.
+# throw_at names the descriptor stage that throws
+# after its op is recorded; later ops never run and
+# the color reset is skipped on a mid throw.
+static func source_liquid_draw_puddle_state(puddle_null: bool, amount: float, x: float, y: float, content_id: int, color: Color, light_color: Color, tile_null: bool, floor_null: bool, floor_is_liquid: bool, time: float, throw_at: String) -> Dictionary:
+	var ops: Array = []
+	if puddle_null:
+		return {"ops": ops, "f": null, "smag": null, "light_drawn": false, "thrown_error": "NullPointerException", "thrown_stage": "puddle_amount"}
+	var f: float = _liquid_puddle_f32(amount / _liquid_puddle_f32(70.0 / 1.5))
+	if not is_nan(f):
+		f = clampf(f, 0.0, 1.0)
+	if tile_null:
+		return {"ops": ops, "f": f, "smag": null, "light_drawn": false, "thrown_error": "NullPointerException", "thrown_stage": "tile_floor"}
+	if floor_null:
+		return {"ops": ops, "f": f, "smag": null, "light_drawn": false, "thrown_error": "NullPointerException", "thrown_stage": "floor_is_liquid"}
+	var smag: float = 0.8 if floor_is_liquid else 0.0
+	var sscl: float = 25.0
+	ops.append(["draw_color", _liquid_puddle_shift_value(color, -0.05)])
+	if throw_at == "draw_color":
+		return {"ops": ops, "f": f, "smag": smag, "light_drawn": false, "thrown_error": "DrawColorThrow", "thrown_stage": "draw_color"}
+	var main_cx: float = _liquid_puddle_f32(x + _liquid_puddle_sin_scaled(_liquid_puddle_f32(time + float(content_id * 532)), sscl, smag))
+	var main_cy: float = _liquid_puddle_f32(y + _liquid_puddle_sin_scaled(_liquid_puddle_f32(time + float(content_id * 53)), sscl, smag))
+	ops.append(["fill_circle", main_cx, main_cy, _liquid_puddle_f32(f * 8.0)])
+	if throw_at == "fill_circle":
+		return {"ops": ops, "f": f, "smag": smag, "light_drawn": false, "thrown_error": "FillCircleThrow", "thrown_stage": "fill_circle"}
+	var length: float = _liquid_puddle_f32(f * 6.0)
+	var rand_state: Dictionary = _liquid_puddle_rand_seed(content_id)
+	for i in range(3):
+		var angle: float = _liquid_puddle_rand_random(rand_state, 360.0)
+		var dist: float = _liquid_puddle_rand_random(rand_state, length)
+		var offset: Array = _liquid_puddle_trns(angle, dist)
+		var vx: float = _liquid_puddle_f32(x + float(offset[0]))
+		var vy: float = _liquid_puddle_f32(y + float(offset[1]))
+		var cx: float = _liquid_puddle_f32(vx + _liquid_puddle_sin_scaled(_liquid_puddle_f32(time + float(i * 532)), sscl, smag))
+		var cy: float = _liquid_puddle_f32(vy + _liquid_puddle_sin_scaled(_liquid_puddle_f32(time + float(i * 53)), sscl, smag))
+		ops.append(["fill_circle", cx, cy, _liquid_puddle_f32(f * 5.0)])
+		if throw_at == "loop_circle":
+			return {"ops": ops, "f": f, "smag": smag, "light_drawn": false, "thrown_error": "FillCircleThrow", "thrown_stage": "loop_circle"}
+	ops.append(["draw_color_reset"])
+	if throw_at == "draw_color_reset":
+		return {"ops": ops, "f": f, "smag": smag, "light_drawn": false, "thrown_error": "DrawColorThrow", "thrown_stage": "draw_color_reset"}
+	var light_drawn: bool = false
+	if light_color.a > _liquid_puddle_f32(0.001) and f > 0.0:
+		ops.append(["light", x, y, _liquid_puddle_f32(30.0 * f), light_color, _liquid_puddle_f32(_liquid_puddle_f32(color.a * f) * 0.8)])
+		light_drawn = true
+		if throw_at == "light":
+			return {"ops": ops, "f": f, "smag": smag, "light_drawn": light_drawn, "thrown_error": "DrawfLightThrow", "thrown_stage": "light"}
+	return {"ops": ops, "f": f, "smag": smag, "light_drawn": light_drawn, "thrown_error": null, "thrown_stage": null}
+
 # Liquid.react(Liquid, float, Tile, float, float)
 # (N2685, Liquid.java:157-159):
 #     public float react(Liquid other, float amount, Tile tile, float x, float y){
@@ -4772,6 +4923,68 @@ static func _cell_liquid_max(a: float, b: float) -> float:
 # amounts; a mismatch returns positive 0f.
 static func source_cell_liquid_react_state(other_name: String, spread_target_name: Variant, amount: float, tile_present: bool, x: float, y: float) -> Dictionary:
 	return {"react": amount if other_name == spread_target_name else 0.0}
+
+# CellLiquid.drawPuddle(Puddle) (N2952,
+# CellLiquid.java:104-128): ops-descriptor pure-draw
+# frame; super.drawPuddle runs first as the Liquid
+# leg above (callee-result: its ops lead, its throw
+# cuts everything here, so a null tile explodes in
+# super at tile_floor and the baseLayer precedence
+# leg never sees a null tile). baseLayer is
+# Layer.blockOver 35 when the block is solid or a
+# build is present, else Layer.debris 20 - 0.5; a
+# null block explodes at the solid read only when
+# reached. The local id is the PUDDLE id (shadowing
+# the content id super seeded with): rand.setSeed(id)
+# reseeds, each cell draws z = baseLayer + i/1000f
+# (float division) + (id % 100)/10000f with the Java
+# remainder sign, color lerp draw, then radius draws
+# rand(0.35,1) before the absin scale rand(1,2).
+# Draw.color() reset at the end; Draw.z is never
+# reset. cells <= 0 skips the loop but the reset
+# still runs.
+static func source_cell_liquid_draw_puddle_state(puddle_null: bool, amount: float, x: float, y: float, puddle_id: int, content_id: int, color: Color, light_color: Color, tile_null: bool, floor_null: bool, floor_is_liquid: bool, block_null: bool, block_solid: bool, build_present: bool, cells: int, color_from: Color, color_to: Color, time: float, throw_at: String) -> Dictionary:
+	var super_result: Dictionary = source_liquid_draw_puddle_state(puddle_null, amount, x, y, content_id, color, light_color, tile_null, floor_null, floor_is_liquid, time, throw_at)
+	var ops: Array = super_result.get("ops", [])
+	if super_result.get("thrown_error") != null:
+		return {"ops": ops, "base_layer": null, "f": super_result.get("f"), "smag": super_result.get("smag"), "thrown_error": super_result.get("thrown_error"), "thrown_stage": super_result.get("thrown_stage")}
+	if block_null:
+		return {"ops": ops, "base_layer": null, "f": super_result.get("f"), "smag": super_result.get("smag"), "thrown_error": "NullPointerException", "thrown_stage": "block_solid"}
+	var base_layer: float = 35.0 if (block_solid or build_present) else 19.5
+	var f: float = _liquid_puddle_f32(amount / _liquid_puddle_f32(70.0 / 1.5))
+	if not is_nan(f):
+		f = clampf(f, 0.0, 1.0)
+	var smag: float = 0.8 if floor_is_liquid else 0.0
+	var sscl: float = 25.0
+	var length: float = _liquid_puddle_f32(maxf(f, 0.3) * 9.0)
+	var rand_state: Dictionary = _liquid_puddle_rand_seed(puddle_id)
+	for i in range(maxi(cells, 0)):
+		var z: float = _liquid_puddle_f32(_liquid_puddle_f32(base_layer + float(i) / 1000.0) + float(puddle_id % 100) / 10000.0)
+		ops.append(["draw_z", z])
+		if throw_at == "draw_z":
+			return {"ops": ops, "base_layer": base_layer, "f": f, "smag": smag, "thrown_error": "DrawZThrow", "thrown_stage": "draw_z"}
+		var angle: float = _liquid_puddle_rand_random(rand_state, 360.0)
+		var dist: float = _liquid_puddle_rand_random(rand_state, length)
+		var offset: Array = _liquid_puddle_trns(angle, dist)
+		var vx: float = _liquid_puddle_f32(x + float(offset[0]))
+		var vy: float = _liquid_puddle_f32(y + float(offset[1]))
+		var mix: float = _liquid_puddle_rand_random(rand_state, 1.0)
+		ops.append(["draw_color", _liquid_puddle_lerp_color(color_from, color_to, mix)])
+		if throw_at == "cell_draw_color":
+			return {"ops": ops, "base_layer": base_layer, "f": f, "smag": smag, "thrown_error": "DrawColorThrow", "thrown_stage": "cell_draw_color"}
+		var radius_rand: float = _liquid_puddle_rand_random_range(rand_state, 0.35, 1.0)
+		var absin_scl: float = _liquid_puddle_f32(75.0 * _liquid_puddle_rand_random_range(rand_state, 1.0, 2.0))
+		var absin_in: float = _liquid_puddle_f32(time + float(((i + puddle_id) % 60) * 54))
+		var radius: float = _liquid_puddle_f32(_liquid_puddle_f32(_liquid_puddle_f32(f * 3.8) * radius_rand) * _liquid_puddle_absin(absin_in, absin_scl, 1.0))
+		var cx: float = _liquid_puddle_f32(vx + _liquid_puddle_sin_scaled(_liquid_puddle_f32(time + float(i * 532)), sscl, smag))
+		var cy: float = _liquid_puddle_f32(vy + _liquid_puddle_sin_scaled(_liquid_puddle_f32(time + float(i * 53)), sscl, smag))
+		ops.append(["fill_circle", cx, cy, radius])
+		if throw_at == "cell_fill_circle":
+			return {"ops": ops, "base_layer": base_layer, "f": f, "smag": smag, "thrown_error": "FillCircleThrow", "thrown_stage": "cell_fill_circle"}
+	ops.append(["draw_color_reset"])
+	if throw_at == "cell_draw_color_reset":
+		return {"ops": ops, "base_layer": base_layer, "f": f, "smag": smag, "thrown_error": "DrawColorThrow", "thrown_stage": "cell_draw_color_reset"}
+	return {"ops": ops, "base_layer": base_layer, "f": f, "smag": smag, "thrown_error": null, "thrown_stage": null}
 
 # Item.setStats() (N2686, Item.java:106-111):
 #     public void setStats(){

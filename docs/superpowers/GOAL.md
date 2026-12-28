@@ -1175,6 +1175,7 @@ nhãn slot — số thật cấp lúc spawn từ allocations.json.
 - [ ] N2949 `C08RendererDrawBackgroundProof` — Linux GREEN 2026-12-29 (8 key). First commit: c319b7dc.
 - [ ] N2950 `C08StatusEffectDrawProof` + `C08UnitTypeDrawTrailProof` + `C08UnitTypeDrawCellProof` + `C08UnitTypeDrawLightProof` — Linux GREEN 2026-12-29 (8 key each). First commit: ba435ef4.
 - [ ] N2951 `C08PlanetDrawAtmosphereProof` — Linux GREEN 2026-12-29 (8 key). First commit: 016a138e.
+- [ ] N2952 `C08LiquidDrawPuddleProof` + `C08CellLiquidDrawPuddleProof` — Linux GREEN 2026-12-29 (8 key each). First commit: 6a8e906b.
 - [ ] N2898 `C08NetHandleClientReceivedProof` + `C08NetHandleServerReceivedProof` — Linux GREEN 2026-12-23 (8 key each). First commit: fa72769e.
 - [ ] N2897 `C08NetConnectProof` + `C08NetCloseServerProof` + `C08NetDisconnectProof` + `C08NetSendProof` + `C08NetSendExceptProof` — Linux GREEN 2026-12-23 (8 key each). First commit: abc5df94.
 - [ ] N2886 `C08BlocksLoadProof` — Linux GREEN 2026-12-22 (8 key). First commit: c382eaad.
