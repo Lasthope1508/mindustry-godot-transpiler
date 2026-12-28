@@ -400409,6 +400409,582 @@
         "test_reference_graph_and_actual_c08_ui_show_menu"
       ],
       "runtime_proof": "/root/C08UIShowMenuProof"
+    },
+    "source_ui_show_follow_up_menu_state_input.menu_id": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_follow_up_menu_state",
+      "godot_symbol": "source_ui_show_follow_up_menu_state_input.menu_id",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showFollowUpMenu(int, String, String, String[][], Intc)",
+      "java_expr": "    public void showFollowUpMenu(int menuId, String title, String message, String[][] options, Intc callback) {",
+      "rule": "Follow-up menu id key; negative and zero ids are ordinary IntMap keys.",
+      "tests": [
+        "test_c08_ui_show_follow_up_menu_registration",
+        "test_all_c08_ui_show_follow_up_menu_input_evidence_is_exact",
+        "test_ui_show_follow_up_menu_state",
+        "test_reference_graph_and_actual_c08_ui_show_follow_up_menu"
+      ],
+      "runtime_proof": "/root/C08UIShowFollowUpMenuProof"
+    },
+    "source_ui_show_follow_up_menu_state_input.title": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_follow_up_menu_state",
+      "godot_symbol": "source_ui_show_follow_up_menu_state_input.title",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showFollowUpMenu(int, String, String, String[][], Intc)",
+      "java_expr": "    public void showFollowUpMenu(int menuId, String title, String message, String[][] options, Intc callback) {",
+      "rule": "Title String or null; null throws IllegalArgumentException inside the newMenuDialog callee before closeOnBack or old removal, map untouched.",
+      "tests": [
+        "test_c08_ui_show_follow_up_menu_registration",
+        "test_all_c08_ui_show_follow_up_menu_input_evidence_is_exact",
+        "test_ui_show_follow_up_menu_state",
+        "test_reference_graph_and_actual_c08_ui_show_follow_up_menu"
+      ],
+      "runtime_proof": "/root/C08UIShowFollowUpMenuProof"
+    },
+    "source_ui_show_follow_up_menu_state_input.message": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_follow_up_menu_state",
+      "godot_symbol": "source_ui_show_follow_up_menu_state_input.message",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showFollowUpMenu(int, String, String, String[][], Intc)",
+      "java_expr": "        Dialog dialog = newMenuDialog(title, message, options, (option, myself) -> {",
+      "rule": "Message String or null forwarded to the callee; null shows an empty label without throwing.",
+      "tests": [
+        "test_c08_ui_show_follow_up_menu_registration",
+        "test_all_c08_ui_show_follow_up_menu_input_evidence_is_exact",
+        "test_ui_show_follow_up_menu_state",
+        "test_reference_graph_and_actual_c08_ui_show_follow_up_menu"
+      ],
+      "runtime_proof": "/root/C08UIShowFollowUpMenuProof"
+    },
+    "source_ui_show_follow_up_menu_state_input.options": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_follow_up_menu_state",
+      "godot_symbol": "source_ui_show_follow_up_menu_state_input.options",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showFollowUpMenu(int, String, String, String[][], Intc)",
+      "java_expr": "        Dialog dialog = newMenuDialog(title, message, options, (option, myself) -> {",
+      "rule": "Options rows or null forwarded to the callee; null or a null row throws inside the callee before closeOnBack or old removal.",
+      "tests": [
+        "test_c08_ui_show_follow_up_menu_registration",
+        "test_all_c08_ui_show_follow_up_menu_input_evidence_is_exact",
+        "test_ui_show_follow_up_menu_state",
+        "test_reference_graph_and_actual_c08_ui_show_follow_up_menu"
+      ],
+      "runtime_proof": "/root/C08UIShowFollowUpMenuProof"
+    },
+    "source_ui_show_follow_up_menu_state_input.bundle_texts": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_follow_up_menu_state",
+      "godot_symbol": "source_ui_show_follow_up_menu_state_input.bundle_texts",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showFollowUpMenu(int, String, String, String[][], Intc)",
+      "java_expr": "        Dialog dialog = newMenuDialog(title, message, options, (option, myself) -> {",
+      "rule": "Bundle texts by key for the callee title, message and button labels; missing keys fall back to the raw text.",
+      "tests": [
+        "test_c08_ui_show_follow_up_menu_registration",
+        "test_all_c08_ui_show_follow_up_menu_input_evidence_is_exact",
+        "test_ui_show_follow_up_menu_state",
+        "test_reference_graph_and_actual_c08_ui_show_follow_up_menu"
+      ],
+      "runtime_proof": "/root/C08UIShowFollowUpMenuProof"
+    },
+    "source_ui_show_follow_up_menu_state_input.follow_up_menus": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_follow_up_menu_state",
+      "godot_symbol": "source_ui_show_follow_up_menu_state_input.follow_up_menus",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showFollowUpMenu(int, String, String, String[][], Intc)",
+      "java_expr": "        Dialog oldDialog = followUpMenus.remove(menuId);",
+      "rule": "followUpMenus map state by menu id; values are dialog tokens or null, the input map is not mutated.",
+      "tests": [
+        "test_c08_ui_show_follow_up_menu_registration",
+        "test_all_c08_ui_show_follow_up_menu_input_evidence_is_exact",
+        "test_ui_show_follow_up_menu_state",
+        "test_reference_graph_and_actual_c08_ui_show_follow_up_menu"
+      ],
+      "runtime_proof": "/root/C08UIShowFollowUpMenuProof"
+    },
+    "source_ui_show_follow_up_menu_state_input.callback_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_follow_up_menu_state",
+      "godot_symbol": "source_ui_show_follow_up_menu_state_input.callback_present",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showFollowUpMenu(int, String, String, String[][], Intc)",
+      "java_expr": "            callback.get(option);",
+      "rule": "Whether the Intc callback is non-null; null throws only on a button, escape or back event.",
+      "tests": [
+        "test_c08_ui_show_follow_up_menu_registration",
+        "test_all_c08_ui_show_follow_up_menu_input_evidence_is_exact",
+        "test_ui_show_follow_up_menu_state",
+        "test_reference_graph_and_actual_c08_ui_show_follow_up_menu"
+      ],
+      "runtime_proof": "/root/C08UIShowFollowUpMenuProof"
+    },
+    "source_ui_show_follow_up_menu_state_input.callback_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_follow_up_menu_state",
+      "godot_symbol": "source_ui_show_follow_up_menu_state_input.callback_throws",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showFollowUpMenu(int, String, String, String[][], Intc)",
+      "java_expr": "            callback.get(option);",
+      "rule": "Whether the callback throws when an event fires it.",
+      "tests": [
+        "test_c08_ui_show_follow_up_menu_registration",
+        "test_all_c08_ui_show_follow_up_menu_input_evidence_is_exact",
+        "test_ui_show_follow_up_menu_state",
+        "test_reference_graph_and_actual_c08_ui_show_follow_up_menu"
+      ],
+      "runtime_proof": "/root/C08UIShowFollowUpMenuProof"
+    },
+    "source_ui_show_follow_up_menu_state_input.state_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_follow_up_menu_state",
+      "godot_symbol": "source_ui_show_follow_up_menu_state_input.state_present",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showFollowUpMenu(int, String, String, String[][], Intc)",
+      "java_expr": "            if(!state.isGame()){",
+      "rule": "Whether state is non-null; read only on a button event after the callback returns.",
+      "tests": [
+        "test_c08_ui_show_follow_up_menu_registration",
+        "test_all_c08_ui_show_follow_up_menu_input_evidence_is_exact",
+        "test_ui_show_follow_up_menu_state",
+        "test_reference_graph_and_actual_c08_ui_show_follow_up_menu"
+      ],
+      "runtime_proof": "/root/C08UIShowFollowUpMenuProof"
+    },
+    "source_ui_show_follow_up_menu_state_input.is_game": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_follow_up_menu_state",
+      "godot_symbol": "source_ui_show_follow_up_menu_state_input.is_game",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showFollowUpMenu(int, String, String, String[][], Intc)",
+      "java_expr": "            if(!state.isGame()){",
+      "rule": "state.isGame() result; the button hide runs only when false.",
+      "tests": [
+        "test_c08_ui_show_follow_up_menu_registration",
+        "test_all_c08_ui_show_follow_up_menu_input_evidence_is_exact",
+        "test_ui_show_follow_up_menu_state",
+        "test_reference_graph_and_actual_c08_ui_show_follow_up_menu"
+      ],
+      "runtime_proof": "/root/C08UIShowFollowUpMenuProof"
+    },
+    "source_ui_show_follow_up_menu_state_input.event": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_follow_up_menu_state",
+      "godot_symbol": "source_ui_show_follow_up_menu_state_input.event",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showFollowUpMenu(int, String, String, String[][], Intc)",
+      "java_expr": "        dialog.closeOnBack(() -> {",
+      "rule": "Descriptor event: none, button, escape, back or enter; escape and back run the closeOnBack listener, enter is a no-op.",
+      "tests": [
+        "test_c08_ui_show_follow_up_menu_registration",
+        "test_all_c08_ui_show_follow_up_menu_input_evidence_is_exact",
+        "test_ui_show_follow_up_menu_state",
+        "test_reference_graph_and_actual_c08_ui_show_follow_up_menu"
+      ],
+      "runtime_proof": "/root/C08UIShowFollowUpMenuProof"
+    },
+    "source_ui_show_follow_up_menu_state_input.event_option": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_follow_up_menu_state",
+      "godot_symbol": "source_ui_show_follow_up_menu_state_input.event_option",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showFollowUpMenu(int, String, String, String[][], Intc)",
+      "java_expr": "            callback.get(option);",
+      "rule": "Option number for a button event; a nonexistent option is a no-op.",
+      "tests": [
+        "test_c08_ui_show_follow_up_menu_registration",
+        "test_all_c08_ui_show_follow_up_menu_input_evidence_is_exact",
+        "test_ui_show_follow_up_menu_state",
+        "test_reference_graph_and_actual_c08_ui_show_follow_up_menu"
+      ],
+      "runtime_proof": "/root/C08UIShowFollowUpMenuProof"
+    },
+    "source_ui_show_follow_up_menu_state_input.show_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_follow_up_menu_state",
+      "godot_symbol": "source_ui_show_follow_up_menu_state_input.show_throws",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showFollowUpMenu(int, String, String, String[][], Intc)",
+      "java_expr": "            dialog.show(Core.scene, null);",
+      "rule": "Whether the show call throws after old removal, leaving the put unrun.",
+      "tests": [
+        "test_c08_ui_show_follow_up_menu_registration",
+        "test_all_c08_ui_show_follow_up_menu_input_evidence_is_exact",
+        "test_ui_show_follow_up_menu_state",
+        "test_reference_graph_and_actual_c08_ui_show_follow_up_menu"
+      ],
+      "runtime_proof": "/root/C08UIShowFollowUpMenuProof"
+    },
+    "source_ui_show_follow_up_menu_state_input.old_hide_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_follow_up_menu_state",
+      "godot_symbol": "source_ui_show_follow_up_menu_state_input.old_hide_throws",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showFollowUpMenu(int, String, String, String[][], Intc)",
+      "java_expr": "            oldDialog.hide(null);",
+      "rule": "Whether oldDialog.hide(null) throws after the new dialog shows, leaving the put unrun.",
+      "tests": [
+        "test_c08_ui_show_follow_up_menu_registration",
+        "test_all_c08_ui_show_follow_up_menu_input_evidence_is_exact",
+        "test_ui_show_follow_up_menu_state",
+        "test_reference_graph_and_actual_c08_ui_show_follow_up_menu"
+      ],
+      "runtime_proof": "/root/C08UIShowFollowUpMenuProof"
+    },
+    "source_ui_show_follow_up_menu_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_follow_up_menu_state",
+      "godot_symbol": "source_ui_show_follow_up_menu_state_result.ops",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showFollowUpMenu(int, String, String, String[][], Intc)",
+      "java_expr": "    public void showFollowUpMenu(int menuId, String title, String message, String[][] options, Intc callback) {",
+      "rule": "Ordered descriptor ops: callee construction, close_on_back_registered, remove_old, show_scene_null then old_hide_null or plain show, put, then the event leg.",
+      "tests": [
+        "test_c08_ui_show_follow_up_menu_registration",
+        "test_all_c08_ui_show_follow_up_menu_input_evidence_is_exact",
+        "test_ui_show_follow_up_menu_state",
+        "test_reference_graph_and_actual_c08_ui_show_follow_up_menu"
+      ],
+      "runtime_proof": "/root/C08UIShowFollowUpMenuProof"
+    },
+    "source_ui_show_follow_up_menu_state_result.dialog": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_follow_up_menu_state",
+      "godot_symbol": "source_ui_show_follow_up_menu_state_result.dialog",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showFollowUpMenu(int, String, String, String[][], Intc)",
+      "java_expr": "        Dialog dialog = newMenuDialog(title, message, options, (option, myself) -> {",
+      "rule": "Callee dialog descriptor with shown updated by show and the button hide leg.",
+      "tests": [
+        "test_c08_ui_show_follow_up_menu_registration",
+        "test_all_c08_ui_show_follow_up_menu_input_evidence_is_exact",
+        "test_ui_show_follow_up_menu_state",
+        "test_reference_graph_and_actual_c08_ui_show_follow_up_menu"
+      ],
+      "runtime_proof": "/root/C08UIShowFollowUpMenuProof"
+    },
+    "source_ui_show_follow_up_menu_state_result.title": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_follow_up_menu_state",
+      "godot_symbol": "source_ui_show_follow_up_menu_state_result.title",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showFollowUpMenu(int, String, String, String[][], Intc)",
+      "java_expr": "    public void showFollowUpMenu(int menuId, String title, String message, String[][] options, Intc callback) {",
+      "rule": "Title as given, null included.",
+      "tests": [
+        "test_c08_ui_show_follow_up_menu_registration",
+        "test_all_c08_ui_show_follow_up_menu_input_evidence_is_exact",
+        "test_ui_show_follow_up_menu_state",
+        "test_reference_graph_and_actual_c08_ui_show_follow_up_menu"
+      ],
+      "runtime_proof": "/root/C08UIShowFollowUpMenuProof"
+    },
+    "source_ui_show_follow_up_menu_state_result.title_display": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_follow_up_menu_state",
+      "godot_symbol": "source_ui_show_follow_up_menu_state_result.title_display",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showFollowUpMenu(int, String, String, String[][], Intc)",
+      "java_expr": "        Dialog dialog = newMenuDialog(title, message, options, (option, myself) -> {",
+      "rule": "Resolved title display from the callee; empty when the title is null.",
+      "tests": [
+        "test_c08_ui_show_follow_up_menu_registration",
+        "test_all_c08_ui_show_follow_up_menu_input_evidence_is_exact",
+        "test_ui_show_follow_up_menu_state",
+        "test_reference_graph_and_actual_c08_ui_show_follow_up_menu"
+      ],
+      "runtime_proof": "/root/C08UIShowFollowUpMenuProof"
+    },
+    "source_ui_show_follow_up_menu_state_result.message": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_follow_up_menu_state",
+      "godot_symbol": "source_ui_show_follow_up_menu_state_result.message",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showFollowUpMenu(int, String, String, String[][], Intc)",
+      "java_expr": "        Dialog dialog = newMenuDialog(title, message, options, (option, myself) -> {",
+      "rule": "Message as given, null included.",
+      "tests": [
+        "test_c08_ui_show_follow_up_menu_registration",
+        "test_all_c08_ui_show_follow_up_menu_input_evidence_is_exact",
+        "test_ui_show_follow_up_menu_state",
+        "test_reference_graph_and_actual_c08_ui_show_follow_up_menu"
+      ],
+      "runtime_proof": "/root/C08UIShowFollowUpMenuProof"
+    },
+    "source_ui_show_follow_up_menu_state_result.message_display": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_follow_up_menu_state",
+      "godot_symbol": "source_ui_show_follow_up_menu_state_result.message_display",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showFollowUpMenu(int, String, String, String[][], Intc)",
+      "java_expr": "        Dialog dialog = newMenuDialog(title, message, options, (option, myself) -> {",
+      "rule": "Message label display from the callee; null empty, bundle resolved with raw fallback.",
+      "tests": [
+        "test_c08_ui_show_follow_up_menu_registration",
+        "test_all_c08_ui_show_follow_up_menu_input_evidence_is_exact",
+        "test_ui_show_follow_up_menu_state",
+        "test_reference_graph_and_actual_c08_ui_show_follow_up_menu"
+      ],
+      "runtime_proof": "/root/C08UIShowFollowUpMenuProof"
+    },
+    "source_ui_show_follow_up_menu_state_result.buttons": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_follow_up_menu_state",
+      "godot_symbol": "source_ui_show_follow_up_menu_state_result.buttons",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showFollowUpMenu(int, String, String, String[][], Intc)",
+      "java_expr": "        Dialog dialog = newMenuDialog(title, message, options, (option, myself) -> {",
+      "rule": "Button descriptors from the callee in traversal order, option numbering counting only non-null cells.",
+      "tests": [
+        "test_c08_ui_show_follow_up_menu_registration",
+        "test_all_c08_ui_show_follow_up_menu_input_evidence_is_exact",
+        "test_ui_show_follow_up_menu_state",
+        "test_reference_graph_and_actual_c08_ui_show_follow_up_menu"
+      ],
+      "runtime_proof": "/root/C08UIShowFollowUpMenuProof"
+    },
+    "source_ui_show_follow_up_menu_state_result.option_count": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_follow_up_menu_state",
+      "godot_symbol": "source_ui_show_follow_up_menu_state_result.option_count",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showFollowUpMenu(int, String, String, String[][], Intc)",
+      "java_expr": "        Dialog dialog = newMenuDialog(title, message, options, (option, myself) -> {",
+      "rule": "Total options numbered by the callee before any throw.",
+      "tests": [
+        "test_c08_ui_show_follow_up_menu_registration",
+        "test_all_c08_ui_show_follow_up_menu_input_evidence_is_exact",
+        "test_ui_show_follow_up_menu_state",
+        "test_reference_graph_and_actual_c08_ui_show_follow_up_menu"
+      ],
+      "runtime_proof": "/root/C08UIShowFollowUpMenuProof"
+    },
+    "source_ui_show_follow_up_menu_state_result.bundle_lookups": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_follow_up_menu_state",
+      "godot_symbol": "source_ui_show_follow_up_menu_state_result.bundle_lookups",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showFollowUpMenu(int, String, String, String[][], Intc)",
+      "java_expr": "        Dialog dialog = newMenuDialog(title, message, options, (option, myself) -> {",
+      "rule": "Bundle keys looked up by the callee in order; empty when the title is null.",
+      "tests": [
+        "test_c08_ui_show_follow_up_menu_registration",
+        "test_all_c08_ui_show_follow_up_menu_input_evidence_is_exact",
+        "test_ui_show_follow_up_menu_state",
+        "test_reference_graph_and_actual_c08_ui_show_follow_up_menu"
+      ],
+      "runtime_proof": "/root/C08UIShowFollowUpMenuProof"
+    },
+    "source_ui_show_follow_up_menu_state_result.menus": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_follow_up_menu_state",
+      "godot_symbol": "source_ui_show_follow_up_menu_state_result.menus",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showFollowUpMenu(int, String, String, String[][], Intc)",
+      "java_expr": "        followUpMenus.put(menuId, dialog);",
+      "rule": "Resulting followUpMenus map copy after remove, put and any escape or back removal; untouched on construction throw.",
+      "tests": [
+        "test_c08_ui_show_follow_up_menu_registration",
+        "test_all_c08_ui_show_follow_up_menu_input_evidence_is_exact",
+        "test_ui_show_follow_up_menu_state",
+        "test_reference_graph_and_actual_c08_ui_show_follow_up_menu"
+      ],
+      "runtime_proof": "/root/C08UIShowFollowUpMenuProof"
+    },
+    "source_ui_show_follow_up_menu_state_result.menu_id": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_follow_up_menu_state",
+      "godot_symbol": "source_ui_show_follow_up_menu_state_result.menu_id",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showFollowUpMenu(int, String, String, String[][], Intc)",
+      "java_expr": "    public void showFollowUpMenu(int menuId, String title, String message, String[][] options, Intc callback) {",
+      "rule": "Menu id as given.",
+      "tests": [
+        "test_c08_ui_show_follow_up_menu_registration",
+        "test_all_c08_ui_show_follow_up_menu_input_evidence_is_exact",
+        "test_ui_show_follow_up_menu_state",
+        "test_reference_graph_and_actual_c08_ui_show_follow_up_menu"
+      ],
+      "runtime_proof": "/root/C08UIShowFollowUpMenuProof"
+    },
+    "source_ui_show_follow_up_menu_state_result.old_dialog": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_follow_up_menu_state",
+      "godot_symbol": "source_ui_show_follow_up_menu_state_result.old_dialog",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showFollowUpMenu(int, String, String, String[][], Intc)",
+      "java_expr": "        Dialog oldDialog = followUpMenus.remove(menuId);",
+      "rule": "Removed old dialog token, or null when absent or stored null.",
+      "tests": [
+        "test_c08_ui_show_follow_up_menu_registration",
+        "test_all_c08_ui_show_follow_up_menu_input_evidence_is_exact",
+        "test_ui_show_follow_up_menu_state",
+        "test_reference_graph_and_actual_c08_ui_show_follow_up_menu"
+      ],
+      "runtime_proof": "/root/C08UIShowFollowUpMenuProof"
+    },
+    "source_ui_show_follow_up_menu_state_result.old_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_follow_up_menu_state",
+      "godot_symbol": "source_ui_show_follow_up_menu_state_result.old_present",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showFollowUpMenu(int, String, String, String[][], Intc)",
+      "java_expr": "        Dialog oldDialog = followUpMenus.remove(menuId);",
+      "rule": "True when the id was present before removal, including a stored null value.",
+      "tests": [
+        "test_c08_ui_show_follow_up_menu_registration",
+        "test_all_c08_ui_show_follow_up_menu_input_evidence_is_exact",
+        "test_ui_show_follow_up_menu_state",
+        "test_reference_graph_and_actual_c08_ui_show_follow_up_menu"
+      ],
+      "runtime_proof": "/root/C08UIShowFollowUpMenuProof"
+    },
+    "source_ui_show_follow_up_menu_state_result.close_on_back_registered": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_follow_up_menu_state",
+      "godot_symbol": "source_ui_show_follow_up_menu_state_result.close_on_back_registered",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showFollowUpMenu(int, String, String, String[][], Intc)",
+      "java_expr": "        dialog.closeOnBack(() -> {",
+      "rule": "True once closeOnBack is registered after successful construction; false when the callee throws.",
+      "tests": [
+        "test_c08_ui_show_follow_up_menu_registration",
+        "test_all_c08_ui_show_follow_up_menu_input_evidence_is_exact",
+        "test_ui_show_follow_up_menu_state",
+        "test_reference_graph_and_actual_c08_ui_show_follow_up_menu"
+      ],
+      "runtime_proof": "/root/C08UIShowFollowUpMenuProof"
+    },
+    "source_ui_show_follow_up_menu_state_result.shown": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_follow_up_menu_state",
+      "godot_symbol": "source_ui_show_follow_up_menu_state_result.shown",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showFollowUpMenu(int, String, String, String[][], Intc)",
+      "java_expr": "            dialog.show();",
+      "rule": "True after show succeeds and until a not-in-game button event hides; still true after escape or back because the hide is only posted.",
+      "tests": [
+        "test_c08_ui_show_follow_up_menu_registration",
+        "test_all_c08_ui_show_follow_up_menu_input_evidence_is_exact",
+        "test_ui_show_follow_up_menu_state",
+        "test_reference_graph_and_actual_c08_ui_show_follow_up_menu"
+      ],
+      "runtime_proof": "/root/C08UIShowFollowUpMenuProof"
+    },
+    "source_ui_show_follow_up_menu_state_result.hidden": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_follow_up_menu_state",
+      "godot_symbol": "source_ui_show_follow_up_menu_state_result.hidden",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showFollowUpMenu(int, String, String, String[][], Intc)",
+      "java_expr": "                myself.hide();",
+      "rule": "True only when a button event hides synchronously outside a game.",
+      "tests": [
+        "test_c08_ui_show_follow_up_menu_registration",
+        "test_all_c08_ui_show_follow_up_menu_input_evidence_is_exact",
+        "test_ui_show_follow_up_menu_state",
+        "test_reference_graph_and_actual_c08_ui_show_follow_up_menu"
+      ],
+      "runtime_proof": "/root/C08UIShowFollowUpMenuProof"
+    },
+    "source_ui_show_follow_up_menu_state_result.hide_posted": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_follow_up_menu_state",
+      "godot_symbol": "source_ui_show_follow_up_menu_state_result.hide_posted",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showFollowUpMenu(int, String, String, String[][], Intc)",
+      "java_expr": "        dialog.closeOnBack(() -> {",
+      "rule": "True when escape or back posted the hide before removing the entry and running callback.get(-1).",
+      "tests": [
+        "test_c08_ui_show_follow_up_menu_registration",
+        "test_all_c08_ui_show_follow_up_menu_input_evidence_is_exact",
+        "test_ui_show_follow_up_menu_state",
+        "test_reference_graph_and_actual_c08_ui_show_follow_up_menu"
+      ],
+      "runtime_proof": "/root/C08UIShowFollowUpMenuProof"
+    },
+    "source_ui_show_follow_up_menu_state_result.callback_called": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_follow_up_menu_state",
+      "godot_symbol": "source_ui_show_follow_up_menu_state_result.callback_called",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showFollowUpMenu(int, String, String, String[][], Intc)",
+      "java_expr": "            callback.get(option);",
+      "rule": "True when an event called the callback, with the option on a button event or -1 on escape or back.",
+      "tests": [
+        "test_c08_ui_show_follow_up_menu_registration",
+        "test_all_c08_ui_show_follow_up_menu_input_evidence_is_exact",
+        "test_ui_show_follow_up_menu_state",
+        "test_reference_graph_and_actual_c08_ui_show_follow_up_menu"
+      ],
+      "runtime_proof": "/root/C08UIShowFollowUpMenuProof"
+    },
+    "source_ui_show_follow_up_menu_state_result.callback_option": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_follow_up_menu_state",
+      "godot_symbol": "source_ui_show_follow_up_menu_state_result.callback_option",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showFollowUpMenu(int, String, String, String[][], Intc)",
+      "java_expr": "            callback.get(-1);",
+      "rule": "Option passed to the callback, -1 for escape or back, else null.",
+      "tests": [
+        "test_c08_ui_show_follow_up_menu_registration",
+        "test_all_c08_ui_show_follow_up_menu_input_evidence_is_exact",
+        "test_ui_show_follow_up_menu_state",
+        "test_reference_graph_and_actual_c08_ui_show_follow_up_menu"
+      ],
+      "runtime_proof": "/root/C08UIShowFollowUpMenuProof"
+    },
+    "source_ui_show_follow_up_menu_state_result.put_done": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_follow_up_menu_state",
+      "godot_symbol": "source_ui_show_follow_up_menu_state_result.put_done",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showFollowUpMenu(int, String, String, String[][], Intc)",
+      "java_expr": "        followUpMenus.put(menuId, dialog);",
+      "rule": "True once followUpMenus.put(menuId, dialog) ran; false on construction, show or old hide throw.",
+      "tests": [
+        "test_c08_ui_show_follow_up_menu_registration",
+        "test_all_c08_ui_show_follow_up_menu_input_evidence_is_exact",
+        "test_ui_show_follow_up_menu_state",
+        "test_reference_graph_and_actual_c08_ui_show_follow_up_menu"
+      ],
+      "runtime_proof": "/root/C08UIShowFollowUpMenuProof"
+    },
+    "source_ui_show_follow_up_menu_state_result.thrown_error": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_follow_up_menu_state",
+      "godot_symbol": "source_ui_show_follow_up_menu_state_result.thrown_error",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showFollowUpMenu(int, String, String, String[][], Intc)",
+      "java_expr": "    public void showFollowUpMenu(int menuId, String title, String message, String[][] options, Intc callback) {",
+      "rule": "illegal_argument or null_pointer from the callee, null_pointer for a null callback or state on event, callee_throw for a throwing callback, show or old hide, else null.",
+      "tests": [
+        "test_c08_ui_show_follow_up_menu_registration",
+        "test_all_c08_ui_show_follow_up_menu_input_evidence_is_exact",
+        "test_ui_show_follow_up_menu_state",
+        "test_reference_graph_and_actual_c08_ui_show_follow_up_menu"
+      ],
+      "runtime_proof": "/root/C08UIShowFollowUpMenuProof"
+    },
+    "source_ui_show_follow_up_menu_state_result.thrown_stage": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_show_follow_up_menu_state",
+      "godot_symbol": "source_ui_show_follow_up_menu_state_result.thrown_stage",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.showFollowUpMenu(int, String, String, String[][], Intc)",
+      "java_expr": "    public void showFollowUpMenu(int menuId, String title, String message, String[][] options, Intc callback) {",
+      "rule": "dialog_create, options_for_each or options_row_length from the callee, show, old_hide, callback_get or state_is_game, else null.",
+      "tests": [
+        "test_c08_ui_show_follow_up_menu_registration",
+        "test_all_c08_ui_show_follow_up_menu_input_evidence_is_exact",
+        "test_ui_show_follow_up_menu_state",
+        "test_reference_graph_and_actual_c08_ui_show_follow_up_menu"
+      ],
+      "runtime_proof": "/root/C08UIShowFollowUpMenuProof"
     }
   },
   "version": 1

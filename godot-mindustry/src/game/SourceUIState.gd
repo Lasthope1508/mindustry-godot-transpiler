@@ -1627,6 +1627,89 @@ static func source_ui_show_menu_state(title: Variant, message: Variant, options:
 	return result
 
 
+static func source_ui_show_follow_up_menu_state(menu_id: int, title: Variant, message: Variant, options: Variant, bundle_texts: Dictionary, follow_up_menus: Dictionary, callback_present: bool, callback_throws: bool, state_present: bool, is_game: bool, event: String, event_option: int, show_throws: bool, old_hide_throws: bool) -> Dictionary:
+	var built := source_ui_new_menu_dialog_state(title, message, options, bundle_texts, true, false, -1)
+	var ops: Array = built["ops"]
+	var dialog: Dictionary = built["dialog"]
+	var menus: Dictionary = follow_up_menus.duplicate()
+	var result := {"ops": ops, "dialog": dialog, "title": title, "title_display": built["title_display"], "message": message, "message_display": built["message_display"], "buttons": built["buttons"], "option_count": built["option_count"], "bundle_lookups": built["bundle_lookups"], "menus": menus, "menu_id": menu_id, "old_dialog": null, "old_present": false, "close_on_back_registered": false, "shown": false, "hidden": false, "hide_posted": false, "callback_called": false, "callback_option": null, "put_done": false, "thrown_error": built["thrown_error"], "thrown_stage": built["thrown_stage"]}
+	if built["thrown_error"] != null:
+		return result
+	ops.append(["close_on_back_registered"])
+	result["close_on_back_registered"] = true
+	result["old_present"] = follow_up_menus.has(menu_id)
+	var old_dialog: Variant = follow_up_menus.get(menu_id)
+	result["old_dialog"] = old_dialog
+	menus.erase(menu_id)
+	ops.append(["remove_old", menu_id, old_dialog])
+	if old_dialog != null:
+		ops.append(["show_scene_null"])
+		if show_throws:
+			result["thrown_error"] = "callee_throw"
+			result["thrown_stage"] = "show"
+			return result
+		result["shown"] = true
+		dialog["shown"] = true
+		ops.append(["old_hide_null", old_dialog])
+		if old_hide_throws:
+			result["thrown_error"] = "callee_throw"
+			result["thrown_stage"] = "old_hide"
+			return result
+	else:
+		ops.append(["show"])
+		if show_throws:
+			result["thrown_error"] = "callee_throw"
+			result["thrown_stage"] = "show"
+			return result
+		result["shown"] = true
+		dialog["shown"] = true
+	menus[menu_id] = dialog
+	ops.append(["put", menu_id])
+	result["put_done"] = true
+	if event == "button":
+		var found: bool = false
+		for button in built["buttons"]:
+			if button["option"] == event_option:
+				found = true
+		if found:
+			if not callback_present:
+				result["thrown_error"] = "null_pointer"
+				result["thrown_stage"] = "callback_get"
+				return result
+			ops.append(["callback_get", event_option])
+			result["callback_called"] = true
+			result["callback_option"] = event_option
+			if callback_throws:
+				result["thrown_error"] = "callee_throw"
+				result["thrown_stage"] = "callback_get"
+				return result
+			if not state_present:
+				result["thrown_error"] = "null_pointer"
+				result["thrown_stage"] = "state_is_game"
+				return result
+			if not is_game:
+				ops.append(["hide"])
+				result["hidden"] = true
+				result["shown"] = false
+				dialog["shown"] = false
+	elif event == "escape" or event == "back":
+		ops.append(["post_hide"])
+		result["hide_posted"] = true
+		menus.erase(menu_id)
+		ops.append(["remove", menu_id])
+		if not callback_present:
+			result["thrown_error"] = "null_pointer"
+			result["thrown_stage"] = "callback_get"
+			return result
+		ops.append(["callback_get", -1])
+		result["callback_called"] = true
+		result["callback_option"] = -1
+		if callback_throws:
+			result["thrown_error"] = "callee_throw"
+			result["thrown_stage"] = "callback_get"
+	return result
+
+
 # UI.hideFollowUpMenu(int) (N2913,
 # UI.java:727-730): descriptor over the
 # follow-up menu map. An absent id is an

@@ -172726,6 +172726,117 @@
       ],
       "runtime_proof": "/root/C08UIShowMenuProof",
       "rule": "Source-backed UI.showMenu(String, String, String[][], Intc) state."
+    },
+    "SourceUIState.source_ui_show_follow_up_menu_state": {
+      "status": "active",
+      "source_slice": "N2940",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "source_method": "UI.showFollowUpMenu(int, String, String, String[][], Intc)",
+      "params": [
+        {
+          "name": "menu_id",
+          "type": "int",
+          "schema": "source_ui_show_follow_up_menu_state_input.menu_id"
+        },
+        {
+          "name": "title",
+          "type": "Variant",
+          "schema": "source_ui_show_follow_up_menu_state_input.title"
+        },
+        {
+          "name": "message",
+          "type": "Variant",
+          "schema": "source_ui_show_follow_up_menu_state_input.message"
+        },
+        {
+          "name": "options",
+          "type": "Variant",
+          "schema": "source_ui_show_follow_up_menu_state_input.options"
+        },
+        {
+          "name": "bundle_texts",
+          "type": "Dictionary",
+          "schema": "source_ui_show_follow_up_menu_state_input.bundle_texts"
+        },
+        {
+          "name": "follow_up_menus",
+          "type": "Dictionary",
+          "schema": "source_ui_show_follow_up_menu_state_input.follow_up_menus"
+        },
+        {
+          "name": "callback_present",
+          "type": "bool",
+          "schema": "source_ui_show_follow_up_menu_state_input.callback_present"
+        },
+        {
+          "name": "callback_throws",
+          "type": "bool",
+          "schema": "source_ui_show_follow_up_menu_state_input.callback_throws"
+        },
+        {
+          "name": "state_present",
+          "type": "bool",
+          "schema": "source_ui_show_follow_up_menu_state_input.state_present"
+        },
+        {
+          "name": "is_game",
+          "type": "bool",
+          "schema": "source_ui_show_follow_up_menu_state_input.is_game"
+        },
+        {
+          "name": "event",
+          "type": "String",
+          "schema": "source_ui_show_follow_up_menu_state_input.event"
+        },
+        {
+          "name": "event_option",
+          "type": "int",
+          "schema": "source_ui_show_follow_up_menu_state_input.event_option"
+        },
+        {
+          "name": "show_throws",
+          "type": "bool",
+          "schema": "source_ui_show_follow_up_menu_state_input.show_throws"
+        },
+        {
+          "name": "old_hide_throws",
+          "type": "bool",
+          "schema": "source_ui_show_follow_up_menu_state_input.old_hide_throws"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "dialog",
+        "title",
+        "title_display",
+        "message",
+        "message_display",
+        "buttons",
+        "option_count",
+        "bundle_lookups",
+        "menus",
+        "menu_id",
+        "old_dialog",
+        "old_present",
+        "close_on_back_registered",
+        "shown",
+        "hidden",
+        "hide_posted",
+        "callback_called",
+        "callback_option",
+        "put_done",
+        "thrown_error",
+        "thrown_stage"
+      ],
+      "tests": [
+        "test_c08_ui_show_follow_up_menu_registration",
+        "test_all_c08_ui_show_follow_up_menu_input_evidence_is_exact",
+        "test_ui_show_follow_up_menu_state",
+        "test_reference_graph_and_actual_c08_ui_show_follow_up_menu"
+      ],
+      "runtime_proof": "/root/C08UIShowFollowUpMenuProof",
+      "rule": "Source-backed UI.showFollowUpMenu(int, String, String, String[][], Intc) state."
     }
   },
   "policy": {

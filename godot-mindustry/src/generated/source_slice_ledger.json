@@ -171282,6 +171282,78 @@
         "Arc callee facts pinned: Dialog.closeOnBack(Runnable) registers a keyDown listener that on escape or back posts this::hide to Core.app before running the callback synchronously, so callback.get(-1) runs after the hide is posted but before it executes; other keys do nothing. Dialog.hide() is a no-op when not shown and otherwise hides with the default hide action; Dialog.show() shows on Core.scene. The button listener lambda runs callback.get(option) before myself.hide(), the reverse of the confirm family hide-before-callback order, so a null or throwing callback leaves the dialog shown. Construction is entirely the N2938 callee: a null title throws IllegalArgumentException before any op, null options throws at the for-each and a null row at its length read, all before closeOnBack registration and show in this method.",
         "FREE-check at HEAD c90e7ec4: java_method exact, prefix and bare 0-hit, declaration and 4 characteristic body literals 0-hit in exact_exprs, shared lines deferred to earlier slices and N2935 without re-claim, registry stem and GD symbol 0-hit, planned files absent, N2939 free in ledger/GOAL/registry/git log, ledger 2402 / registry 25459 before slice. Canonical-only (core/ source, no /type/), mirror contracts untouched at 135."
       ]
+    },
+    "N2940": {
+      "status": "done",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_class": "mindustry.core.UI",
+      "java_method": "UI.showFollowUpMenu(int, String, String, String[][], Intc)",
+      "godot_owner": "SourceUIState.source_ui_show_follow_up_menu_state",
+      "exact_exprs": [
+        "    public void showFollowUpMenu(int menuId, String title, String message, String[][] options, Intc callback) {",
+        "            if(!state.isGame()){",
+        "                myself.hide();",
+        "        dialog.closeOnBack(() -> {",
+        "            followUpMenus.remove(menuId);",
+        "            callback.get(-1);",
+        "        Dialog oldDialog = followUpMenus.remove(menuId);",
+        "        if(oldDialog != null){",
+        "            dialog.show(Core.scene, null);",
+        "            oldDialog.hide(null);",
+        "            dialog.show();",
+        "        followUpMenus.put(menuId, dialog);"
+      ],
+      "source_symbols": [
+        "source_ui_show_follow_up_menu_state_input.menu_id",
+        "source_ui_show_follow_up_menu_state_input.title",
+        "source_ui_show_follow_up_menu_state_input.message",
+        "source_ui_show_follow_up_menu_state_input.options",
+        "source_ui_show_follow_up_menu_state_input.bundle_texts",
+        "source_ui_show_follow_up_menu_state_input.follow_up_menus",
+        "source_ui_show_follow_up_menu_state_input.callback_present",
+        "source_ui_show_follow_up_menu_state_input.callback_throws",
+        "source_ui_show_follow_up_menu_state_input.state_present",
+        "source_ui_show_follow_up_menu_state_input.is_game",
+        "source_ui_show_follow_up_menu_state_input.event",
+        "source_ui_show_follow_up_menu_state_input.event_option",
+        "source_ui_show_follow_up_menu_state_input.show_throws",
+        "source_ui_show_follow_up_menu_state_input.old_hide_throws",
+        "source_ui_show_follow_up_menu_state_result.ops",
+        "source_ui_show_follow_up_menu_state_result.dialog",
+        "source_ui_show_follow_up_menu_state_result.title",
+        "source_ui_show_follow_up_menu_state_result.title_display",
+        "source_ui_show_follow_up_menu_state_result.message",
+        "source_ui_show_follow_up_menu_state_result.message_display",
+        "source_ui_show_follow_up_menu_state_result.buttons",
+        "source_ui_show_follow_up_menu_state_result.option_count",
+        "source_ui_show_follow_up_menu_state_result.bundle_lookups",
+        "source_ui_show_follow_up_menu_state_result.menus",
+        "source_ui_show_follow_up_menu_state_result.menu_id",
+        "source_ui_show_follow_up_menu_state_result.old_dialog",
+        "source_ui_show_follow_up_menu_state_result.old_present",
+        "source_ui_show_follow_up_menu_state_result.close_on_back_registered",
+        "source_ui_show_follow_up_menu_state_result.shown",
+        "source_ui_show_follow_up_menu_state_result.hidden",
+        "source_ui_show_follow_up_menu_state_result.hide_posted",
+        "source_ui_show_follow_up_menu_state_result.callback_called",
+        "source_ui_show_follow_up_menu_state_result.callback_option",
+        "source_ui_show_follow_up_menu_state_result.put_done",
+        "source_ui_show_follow_up_menu_state_result.thrown_error",
+        "source_ui_show_follow_up_menu_state_result.thrown_stage"
+      ],
+      "tests": [
+        "test_c08_ui_show_follow_up_menu_registration",
+        "test_all_c08_ui_show_follow_up_menu_input_evidence_is_exact",
+        "test_ui_show_follow_up_menu_state",
+        "test_reference_graph_and_actual_c08_ui_show_follow_up_menu"
+      ],
+      "runtime_proof": "/root/C08UIShowFollowUpMenuProof",
+      "deferred_exprs": [
+        "UI.showFollowUpMenu(int, String, String, String[][], Intc) Windows Godot proof -- debt in GOAL.md section 5: the N2940 proof runs headless on Linux here and waits for a Windows Godot run.",
+        "Presentation-descriptor callee-result frame (main-thread confirmed precedent): the dialog descriptor, buttons, option count and bundle lookups are the newMenuDialog callee result owned by N2938, followUpMenus is map state modeled like hideFollowUpMenu N2913 without mutating the input map, and the Intc callback is a callee result. This slice claims the declaration and 11 characteristic body literals; the build line and callback.get(option) line are owned by N2939 and generic closing lines by earlier slices, all deferred without re-claim. The function sits between show_menu (694) and hide_follow_up_menu (727) by Java order.",
+        "Arc callee facts pinned: Dialog.closeOnBack(Runnable) registers a keyDown listener that on escape or back posts this::hide to Core.app before running the callback synchronously; here that callback removes menuId from followUpMenus before callback.get(-1), so the entry is gone even when the callback is null or throws. Dialog.show(Scene, Action) with a null action adds no show action and does not center, unlike show() which delegates with the default show action and centers; Dialog.hide(Action) with a null action removes immediately instead of sequencing a hide action. Construction is entirely the N2938 callee and runs before closeOnBack registration and before followUpMenus.remove(menuId), so construction throws leave the map untouched. The button listener runs callback.get(option) before reading state.isGame(), hiding only when not in game.",
+        "FREE-check at HEAD 4b685ff9: java_method exact, prefix and bare 0-hit, declaration and 11 characteristic body literals 0-hit in exact_exprs, shared lines deferred to N2939 and earlier slices without re-claim, registry stem and GD symbol 0-hit, planned files absent, N2940 free in ledger/GOAL/registry/git log, ledger 2403 / registry 25485 before slice. Canonical-only (core/ source, no /type/), mirror contracts untouched at 135."
+      ]
     }
   },
   "version": 1
