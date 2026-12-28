@@ -407033,6 +407033,886 @@
         "test_reference_graph_and_actual_c08_renderer_update"
       ],
       "runtime_proof": "/root/C08RendererUpdateProof"
+    },
+    "source_renderer_draw_background_state_input.background_texture": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_draw_background_state",
+      "godot_symbol": "source_renderer_draw_background_state_input.background_texture",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.drawBackground()",
+      "java_expr": "        if(state.rules.backgroundTexture != null && (state.rules.planetBackground == null || !state.rules.planetBackground.drawSkybox)){",
+      "rule": "Background texture path, else null.",
+      "tests": [
+        "test_c08_renderer_draw_background_registration",
+        "test_all_c08_renderer_draw_background_input_evidence_is_exact",
+        "test_renderer_draw_background_state",
+        "test_reference_graph_and_actual_c08_renderer_draw_background"
+      ],
+      "runtime_proof": "/root/C08RendererDrawBackgroundProof"
+    },
+    "source_renderer_draw_background_state_input.planet_background_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_draw_background_state",
+      "godot_symbol": "source_renderer_draw_background_state_input.planet_background_present",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.drawBackground()",
+      "java_expr": "        if(state.rules.planetBackground != null){",
+      "rule": "Whether planet background params are set.",
+      "tests": [
+        "test_c08_renderer_draw_background_registration",
+        "test_all_c08_renderer_draw_background_input_evidence_is_exact",
+        "test_renderer_draw_background_state",
+        "test_reference_graph_and_actual_c08_renderer_draw_background"
+      ],
+      "runtime_proof": "/root/C08RendererDrawBackgroundProof"
+    },
+    "source_renderer_draw_background_state_input.draw_skybox": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_draw_background_state",
+      "godot_symbol": "source_renderer_draw_background_state_input.draw_skybox",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.drawBackground()",
+      "java_expr": "        if(state.rules.backgroundTexture != null && (state.rules.planetBackground == null || !state.rules.planetBackground.drawSkybox)){",
+      "rule": "Whether the planet background draws a skybox.",
+      "tests": [
+        "test_c08_renderer_draw_background_registration",
+        "test_all_c08_renderer_draw_background_input_evidence_is_exact",
+        "test_renderer_draw_background_state",
+        "test_reference_graph_and_actual_c08_renderer_draw_background"
+      ],
+      "runtime_proof": "/root/C08RendererDrawBackgroundProof"
+    },
+    "source_renderer_draw_background_state_input.assets_loaded": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_draw_background_state",
+      "godot_symbol": "source_renderer_draw_background_state_input.assets_loaded",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.drawBackground()",
+      "java_expr": "            if(!assets.isLoaded(state.rules.backgroundTexture, Texture.class)){",
+      "rule": "Whether the texture asset is already loaded.",
+      "tests": [
+        "test_c08_renderer_draw_background_registration",
+        "test_all_c08_renderer_draw_background_input_evidence_is_exact",
+        "test_renderer_draw_background_state",
+        "test_reference_graph_and_actual_c08_renderer_draw_background"
+      ],
+      "runtime_proof": "/root/C08RendererDrawBackgroundProof"
+    },
+    "source_renderer_draw_background_state_input.is_loaded_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_draw_background_state",
+      "godot_symbol": "source_renderer_draw_background_state_input.is_loaded_throws",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.drawBackground()",
+      "java_expr": "            if(!assets.isLoaded(state.rules.backgroundTexture, Texture.class)){",
+      "rule": "Whether the loaded check throws.",
+      "tests": [
+        "test_c08_renderer_draw_background_registration",
+        "test_all_c08_renderer_draw_background_input_evidence_is_exact",
+        "test_renderer_draw_background_state",
+        "test_reference_graph_and_actual_c08_renderer_draw_background"
+      ],
+      "runtime_proof": "/root/C08RendererDrawBackgroundProof"
+    },
+    "source_renderer_draw_background_state_input.resolve_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_draw_background_state",
+      "godot_symbol": "source_renderer_draw_background_state_input.resolve_throws",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.drawBackground()",
+      "java_expr": "                var file = assets.getFileHandleResolver().resolve(state.rules.backgroundTexture);",
+      "rule": "Whether resolving the file throws.",
+      "tests": [
+        "test_c08_renderer_draw_background_registration",
+        "test_all_c08_renderer_draw_background_input_evidence_is_exact",
+        "test_renderer_draw_background_state",
+        "test_reference_graph_and_actual_c08_renderer_draw_background"
+      ],
+      "runtime_proof": "/root/C08RendererDrawBackgroundProof"
+    },
+    "source_renderer_draw_background_state_input.file_exists": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_draw_background_state",
+      "godot_symbol": "source_renderer_draw_background_state_input.file_exists",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.drawBackground()",
+      "java_expr": "                if(!file.exists() || !file.extEquals(\"png\")){",
+      "rule": "Whether the resolved file exists.",
+      "tests": [
+        "test_c08_renderer_draw_background_registration",
+        "test_all_c08_renderer_draw_background_input_evidence_is_exact",
+        "test_renderer_draw_background_state",
+        "test_reference_graph_and_actual_c08_renderer_draw_background"
+      ],
+      "runtime_proof": "/root/C08RendererDrawBackgroundProof"
+    },
+    "source_renderer_draw_background_state_input.file_exists_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_draw_background_state",
+      "godot_symbol": "source_renderer_draw_background_state_input.file_exists_throws",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.drawBackground()",
+      "java_expr": "                if(!file.exists() || !file.extEquals(\"png\")){",
+      "rule": "Whether the existence check throws.",
+      "tests": [
+        "test_c08_renderer_draw_background_registration",
+        "test_all_c08_renderer_draw_background_input_evidence_is_exact",
+        "test_renderer_draw_background_state",
+        "test_reference_graph_and_actual_c08_renderer_draw_background"
+      ],
+      "runtime_proof": "/root/C08RendererDrawBackgroundProof"
+    },
+    "source_renderer_draw_background_state_input.file_ext": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_draw_background_state",
+      "godot_symbol": "source_renderer_draw_background_state_input.file_ext",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.drawBackground()",
+      "java_expr": "                if(!file.exists() || !file.extEquals(\"png\")){",
+      "rule": "Resolved file extension without the dot.",
+      "tests": [
+        "test_c08_renderer_draw_background_registration",
+        "test_all_c08_renderer_draw_background_input_evidence_is_exact",
+        "test_renderer_draw_background_state",
+        "test_reference_graph_and_actual_c08_renderer_draw_background"
+      ],
+      "runtime_proof": "/root/C08RendererDrawBackgroundProof"
+    },
+    "source_renderer_draw_background_state_input.file_ext_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_draw_background_state",
+      "godot_symbol": "source_renderer_draw_background_state_input.file_ext_throws",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.drawBackground()",
+      "java_expr": "                if(!file.exists() || !file.extEquals(\"png\")){",
+      "rule": "Whether the extension check throws.",
+      "tests": [
+        "test_c08_renderer_draw_background_registration",
+        "test_all_c08_renderer_draw_background_input_evidence_is_exact",
+        "test_renderer_draw_background_state",
+        "test_reference_graph_and_actual_c08_renderer_draw_background"
+      ],
+      "runtime_proof": "/root/C08RendererDrawBackgroundProof"
+    },
+    "source_renderer_draw_background_state_input.assets_load_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_draw_background_state",
+      "godot_symbol": "source_renderer_draw_background_state_input.assets_load_throws",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.drawBackground()",
+      "java_expr": "                var desc = assets.load(state.rules.backgroundTexture, Texture.class, new TextureParameter(){{",
+      "rule": "Whether queueing the texture load throws.",
+      "tests": [
+        "test_c08_renderer_draw_background_registration",
+        "test_all_c08_renderer_draw_background_input_evidence_is_exact",
+        "test_renderer_draw_background_state",
+        "test_reference_graph_and_actual_c08_renderer_draw_background"
+      ],
+      "runtime_proof": "/root/C08RendererDrawBackgroundProof"
+    },
+    "source_renderer_draw_background_state_input.finish_loading_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_draw_background_state",
+      "godot_symbol": "source_renderer_draw_background_state_input.finish_loading_throws",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.drawBackground()",
+      "java_expr": "                assets.finishLoadingAsset(desc);",
+      "rule": "Whether finishing the load throws.",
+      "tests": [
+        "test_c08_renderer_draw_background_registration",
+        "test_all_c08_renderer_draw_background_input_evidence_is_exact",
+        "test_renderer_draw_background_state",
+        "test_reference_graph_and_actual_c08_renderer_draw_background"
+      ],
+      "runtime_proof": "/root/C08RendererDrawBackgroundProof"
+    },
+    "source_renderer_draw_background_state_input.assets_get_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_draw_background_state",
+      "godot_symbol": "source_renderer_draw_background_state_input.assets_get_throws",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.drawBackground()",
+      "java_expr": "            Texture tex = assets.get(state.rules.backgroundTexture, Texture.class);",
+      "rule": "Whether fetching the texture throws.",
+      "tests": [
+        "test_c08_renderer_draw_background_registration",
+        "test_all_c08_renderer_draw_background_input_evidence_is_exact",
+        "test_renderer_draw_background_state",
+        "test_reference_graph_and_actual_c08_renderer_draw_background"
+      ],
+      "runtime_proof": "/root/C08RendererDrawBackgroundProof"
+    },
+    "source_renderer_draw_background_state_input.texture_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_draw_background_state",
+      "godot_symbol": "source_renderer_draw_background_state_input.texture_present",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.drawBackground()",
+      "java_expr": "            Tmp.tr1.set(tex);",
+      "rule": "Whether the fetched texture is non-null.",
+      "tests": [
+        "test_c08_renderer_draw_background_registration",
+        "test_all_c08_renderer_draw_background_input_evidence_is_exact",
+        "test_renderer_draw_background_state",
+        "test_reference_graph_and_actual_c08_renderer_draw_background"
+      ],
+      "runtime_proof": "/root/C08RendererDrawBackgroundProof"
+    },
+    "source_renderer_draw_background_state_input.texture_width": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_draw_background_state",
+      "godot_symbol": "source_renderer_draw_background_state_input.texture_width",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.drawBackground()",
+      "java_expr": "            Tmp.tr1.set(tex);",
+      "rule": "Fetched texture width.",
+      "tests": [
+        "test_c08_renderer_draw_background_registration",
+        "test_all_c08_renderer_draw_background_input_evidence_is_exact",
+        "test_renderer_draw_background_state",
+        "test_reference_graph_and_actual_c08_renderer_draw_background"
+      ],
+      "runtime_proof": "/root/C08RendererDrawBackgroundProof"
+    },
+    "source_renderer_draw_background_state_input.texture_height": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_draw_background_state",
+      "godot_symbol": "source_renderer_draw_background_state_input.texture_height",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.drawBackground()",
+      "java_expr": "            Tmp.tr1.set(tex);",
+      "rule": "Fetched texture height.",
+      "tests": [
+        "test_c08_renderer_draw_background_registration",
+        "test_all_c08_renderer_draw_background_input_evidence_is_exact",
+        "test_renderer_draw_background_state",
+        "test_reference_graph_and_actual_c08_renderer_draw_background"
+      ],
+      "runtime_proof": "/root/C08RendererDrawBackgroundProof"
+    },
+    "source_renderer_draw_background_state_input.prior_tr1": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_draw_background_state",
+      "godot_symbol": "source_renderer_draw_background_state_input.prior_tr1",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.drawBackground()",
+      "java_expr": "            Tmp.tr1.set(tex);",
+      "rule": "Shared texture region before the frame.",
+      "tests": [
+        "test_c08_renderer_draw_background_registration",
+        "test_all_c08_renderer_draw_background_input_evidence_is_exact",
+        "test_renderer_draw_background_state",
+        "test_reference_graph_and_actual_c08_renderer_draw_background"
+      ],
+      "runtime_proof": "/root/C08RendererDrawBackgroundProof"
+    },
+    "source_renderer_draw_background_state_input.camera_width": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_draw_background_state",
+      "godot_symbol": "source_renderer_draw_background_state_input.camera_width",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.drawBackground()",
+      "java_expr": "            float ratio = camera.width / camera.height;",
+      "rule": "Camera width.",
+      "tests": [
+        "test_c08_renderer_draw_background_registration",
+        "test_all_c08_renderer_draw_background_input_evidence_is_exact",
+        "test_renderer_draw_background_state",
+        "test_reference_graph_and_actual_c08_renderer_draw_background"
+      ],
+      "runtime_proof": "/root/C08RendererDrawBackgroundProof"
+    },
+    "source_renderer_draw_background_state_input.camera_height": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_draw_background_state",
+      "godot_symbol": "source_renderer_draw_background_state_input.camera_height",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.drawBackground()",
+      "java_expr": "            float ratio = camera.width / camera.height;",
+      "rule": "Camera height.",
+      "tests": [
+        "test_c08_renderer_draw_background_registration",
+        "test_all_c08_renderer_draw_background_input_evidence_is_exact",
+        "test_renderer_draw_background_state",
+        "test_reference_graph_and_actual_c08_renderer_draw_background"
+      ],
+      "runtime_proof": "/root/C08RendererDrawBackgroundProof"
+    },
+    "source_renderer_draw_background_state_input.camera_position_x": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_draw_background_state",
+      "godot_symbol": "source_renderer_draw_background_state_input.camera_position_x",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.drawBackground()",
+      "java_expr": "                sx = (camera.position.x) / state.rules.backgroundSpeed;",
+      "rule": "Camera x position.",
+      "tests": [
+        "test_c08_renderer_draw_background_registration",
+        "test_all_c08_renderer_draw_background_input_evidence_is_exact",
+        "test_renderer_draw_background_state",
+        "test_reference_graph_and_actual_c08_renderer_draw_background"
+      ],
+      "runtime_proof": "/root/C08RendererDrawBackgroundProof"
+    },
+    "source_renderer_draw_background_state_input.camera_position_y": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_draw_background_state",
+      "godot_symbol": "source_renderer_draw_background_state_input.camera_position_y",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.drawBackground()",
+      "java_expr": "                sy = (camera.position.y) / state.rules.backgroundSpeed;",
+      "rule": "Camera y position.",
+      "tests": [
+        "test_c08_renderer_draw_background_registration",
+        "test_all_c08_renderer_draw_background_input_evidence_is_exact",
+        "test_renderer_draw_background_state",
+        "test_reference_graph_and_actual_c08_renderer_draw_background"
+      ],
+      "runtime_proof": "/root/C08RendererDrawBackgroundProof"
+    },
+    "source_renderer_draw_background_state_input.background_scl": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_draw_background_state",
+      "godot_symbol": "source_renderer_draw_background_state_input.background_scl",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.drawBackground()",
+      "java_expr": "            float size = state.rules.backgroundScl;",
+      "rule": "Background texture scale.",
+      "tests": [
+        "test_c08_renderer_draw_background_registration",
+        "test_all_c08_renderer_draw_background_input_evidence_is_exact",
+        "test_renderer_draw_background_state",
+        "test_reference_graph_and_actual_c08_renderer_draw_background"
+      ],
+      "runtime_proof": "/root/C08RendererDrawBackgroundProof"
+    },
+    "source_renderer_draw_background_state_input.background_speed": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_draw_background_state",
+      "godot_symbol": "source_renderer_draw_background_state_input.background_speed",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.drawBackground()",
+      "java_expr": "            if(!Mathf.zero(state.rules.backgroundSpeed)){",
+      "rule": "Background scroll speed divisor.",
+      "tests": [
+        "test_c08_renderer_draw_background_registration",
+        "test_all_c08_renderer_draw_background_input_evidence_is_exact",
+        "test_renderer_draw_background_state",
+        "test_reference_graph_and_actual_c08_renderer_draw_background"
+      ],
+      "runtime_proof": "/root/C08RendererDrawBackgroundProof"
+    },
+    "source_renderer_draw_background_state_input.background_offset_x": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_draw_background_state",
+      "godot_symbol": "source_renderer_draw_background_state_input.background_offset_x",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.drawBackground()",
+      "java_expr": "            Tmp.tr1.scroll(sx + state.rules.backgroundOffsetX, -sy + state.rules.backgroundOffsetY);",
+      "rule": "Background x offset.",
+      "tests": [
+        "test_c08_renderer_draw_background_registration",
+        "test_all_c08_renderer_draw_background_input_evidence_is_exact",
+        "test_renderer_draw_background_state",
+        "test_reference_graph_and_actual_c08_renderer_draw_background"
+      ],
+      "runtime_proof": "/root/C08RendererDrawBackgroundProof"
+    },
+    "source_renderer_draw_background_state_input.background_offset_y": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_draw_background_state",
+      "godot_symbol": "source_renderer_draw_background_state_input.background_offset_y",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.drawBackground()",
+      "java_expr": "            Tmp.tr1.scroll(sx + state.rules.backgroundOffsetX, -sy + state.rules.backgroundOffsetY);",
+      "rule": "Background y offset.",
+      "tests": [
+        "test_c08_renderer_draw_background_registration",
+        "test_all_c08_renderer_draw_background_input_evidence_is_exact",
+        "test_renderer_draw_background_state",
+        "test_reference_graph_and_actual_c08_renderer_draw_background"
+      ],
+      "runtime_proof": "/root/C08RendererDrawBackgroundProof"
+    },
+    "source_renderer_draw_background_state_input.rect_texture_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_draw_background_state",
+      "godot_symbol": "source_renderer_draw_background_state_input.rect_texture_throws",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.drawBackground()",
+      "java_expr": "            Draw.rect(Tmp.tr1, camera.position.x, camera.position.y, camera.width, camera.height);",
+      "rule": "Whether drawing the texture rect throws.",
+      "tests": [
+        "test_c08_renderer_draw_background_registration",
+        "test_all_c08_renderer_draw_background_input_evidence_is_exact",
+        "test_renderer_draw_background_state",
+        "test_reference_graph_and_actual_c08_renderer_draw_background"
+      ],
+      "runtime_proof": "/root/C08RendererDrawBackgroundProof"
+    },
+    "source_renderer_draw_background_state_input.graphics_width": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_draw_background_state",
+      "godot_symbol": "source_renderer_draw_background_state_input.graphics_width",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.drawBackground()",
+      "java_expr": "            int size = Math.max(graphics.getWidth(), graphics.getHeight());",
+      "rule": "Graphics width in pixels.",
+      "tests": [
+        "test_c08_renderer_draw_background_registration",
+        "test_all_c08_renderer_draw_background_input_evidence_is_exact",
+        "test_renderer_draw_background_state",
+        "test_reference_graph_and_actual_c08_renderer_draw_background"
+      ],
+      "runtime_proof": "/root/C08RendererDrawBackgroundProof"
+    },
+    "source_renderer_draw_background_state_input.graphics_height": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_draw_background_state",
+      "godot_symbol": "source_renderer_draw_background_state_input.graphics_height",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.drawBackground()",
+      "java_expr": "            int size = Math.max(graphics.getWidth(), graphics.getHeight());",
+      "rule": "Graphics height in pixels.",
+      "tests": [
+        "test_c08_renderer_draw_background_registration",
+        "test_all_c08_renderer_draw_background_input_evidence_is_exact",
+        "test_renderer_draw_background_state",
+        "test_reference_graph_and_actual_c08_renderer_draw_background"
+      ],
+      "runtime_proof": "/root/C08RendererDrawBackgroundProof"
+    },
+    "source_renderer_draw_background_state_input.background_buffer_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_draw_background_state",
+      "godot_symbol": "source_renderer_draw_background_state_input.background_buffer_present",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.drawBackground()",
+      "java_expr": "            if(backgroundBuffer == null){",
+      "rule": "Whether the background buffer exists.",
+      "tests": [
+        "test_c08_renderer_draw_background_registration",
+        "test_all_c08_renderer_draw_background_input_evidence_is_exact",
+        "test_renderer_draw_background_state",
+        "test_reference_graph_and_actual_c08_renderer_draw_background"
+      ],
+      "runtime_proof": "/root/C08RendererDrawBackgroundProof"
+    },
+    "source_renderer_draw_background_state_input.prior_buffer_width": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_draw_background_state",
+      "godot_symbol": "source_renderer_draw_background_state_input.prior_buffer_width",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.drawBackground()",
+      "java_expr": "            if(resized || backgroundBuffer.resizeCheck(size, size)){",
+      "rule": "Background buffer width before the frame.",
+      "tests": [
+        "test_c08_renderer_draw_background_registration",
+        "test_all_c08_renderer_draw_background_input_evidence_is_exact",
+        "test_renderer_draw_background_state",
+        "test_reference_graph_and_actual_c08_renderer_draw_background"
+      ],
+      "runtime_proof": "/root/C08RendererDrawBackgroundProof"
+    },
+    "source_renderer_draw_background_state_input.prior_buffer_height": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_draw_background_state",
+      "godot_symbol": "source_renderer_draw_background_state_input.prior_buffer_height",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.drawBackground()",
+      "java_expr": "            if(resized || backgroundBuffer.resizeCheck(size, size)){",
+      "rule": "Background buffer height before the frame.",
+      "tests": [
+        "test_c08_renderer_draw_background_registration",
+        "test_all_c08_renderer_draw_background_input_evidence_is_exact",
+        "test_renderer_draw_background_state",
+        "test_reference_graph_and_actual_c08_renderer_draw_background"
+      ],
+      "runtime_proof": "/root/C08RendererDrawBackgroundProof"
+    },
+    "source_renderer_draw_background_state_input.frame_buffer_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_draw_background_state",
+      "godot_symbol": "source_renderer_draw_background_state_input.frame_buffer_throws",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.drawBackground()",
+      "java_expr": "                backgroundBuffer = new FrameBuffer(size, size);",
+      "rule": "Whether creating the frame buffer throws.",
+      "tests": [
+        "test_c08_renderer_draw_background_registration",
+        "test_all_c08_renderer_draw_background_input_evidence_is_exact",
+        "test_renderer_draw_background_state",
+        "test_reference_graph_and_actual_c08_renderer_draw_background"
+      ],
+      "runtime_proof": "/root/C08RendererDrawBackgroundProof"
+    },
+    "source_renderer_draw_background_state_input.resize_check_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_draw_background_state",
+      "godot_symbol": "source_renderer_draw_background_state_input.resize_check_throws",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.drawBackground()",
+      "java_expr": "            if(resized || backgroundBuffer.resizeCheck(size, size)){",
+      "rule": "Whether the resize check throws.",
+      "tests": [
+        "test_c08_renderer_draw_background_registration",
+        "test_all_c08_renderer_draw_background_input_evidence_is_exact",
+        "test_renderer_draw_background_state",
+        "test_reference_graph_and_actual_c08_renderer_draw_background"
+      ],
+      "runtime_proof": "/root/C08RendererDrawBackgroundProof"
+    },
+    "source_renderer_draw_background_state_input.buffer_begin_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_draw_background_state",
+      "godot_symbol": "source_renderer_draw_background_state_input.buffer_begin_throws",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.drawBackground()",
+      "java_expr": "                backgroundBuffer.begin(Color.clear);",
+      "rule": "Whether beginning the buffer throws.",
+      "tests": [
+        "test_c08_renderer_draw_background_registration",
+        "test_all_c08_renderer_draw_background_input_evidence_is_exact",
+        "test_renderer_draw_background_state",
+        "test_reference_graph_and_actual_c08_renderer_draw_background"
+      ],
+      "runtime_proof": "/root/C08RendererDrawBackgroundProof"
+    },
+    "source_renderer_draw_background_state_input.prior_params": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_draw_background_state",
+      "godot_symbol": "source_renderer_draw_background_state_input.prior_params",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.drawBackground()",
+      "java_expr": "                var params = state.rules.planetBackground;",
+      "rule": "Planet params before the frame.",
+      "tests": [
+        "test_c08_renderer_draw_background_registration",
+        "test_all_c08_renderer_draw_background_input_evidence_is_exact",
+        "test_renderer_draw_background_state",
+        "test_reference_graph_and_actual_c08_renderer_draw_background"
+      ],
+      "runtime_proof": "/root/C08RendererDrawBackgroundProof"
+    },
+    "source_renderer_draw_background_state_input.planets_render_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_draw_background_state",
+      "godot_symbol": "source_renderer_draw_background_state_input.planets_render_throws",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.drawBackground()",
+      "java_expr": "                planets.render(params);",
+      "rule": "Whether rendering the planet throws.",
+      "tests": [
+        "test_c08_renderer_draw_background_registration",
+        "test_all_c08_renderer_draw_background_input_evidence_is_exact",
+        "test_renderer_draw_background_state",
+        "test_reference_graph_and_actual_c08_renderer_draw_background"
+      ],
+      "runtime_proof": "/root/C08RendererDrawBackgroundProof"
+    },
+    "source_renderer_draw_background_state_input.buffer_end_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_draw_background_state",
+      "godot_symbol": "source_renderer_draw_background_state_input.buffer_end_throws",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.drawBackground()",
+      "java_expr": "                backgroundBuffer.end();",
+      "rule": "Whether ending the buffer throws.",
+      "tests": [
+        "test_c08_renderer_draw_background_registration",
+        "test_all_c08_renderer_draw_background_input_evidence_is_exact",
+        "test_renderer_draw_background_state",
+        "test_reference_graph_and_actual_c08_renderer_draw_background"
+      ],
+      "runtime_proof": "/root/C08RendererDrawBackgroundProof"
+    },
+    "source_renderer_draw_background_state_input.buffer_texture_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_draw_background_state",
+      "godot_symbol": "source_renderer_draw_background_state_input.buffer_texture_present",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.drawBackground()",
+      "java_expr": "            Draw.rect(Draw.wrap(backgroundBuffer.getTexture()), camera.position.x, camera.position.y, drawSize, -drawSize);",
+      "rule": "Whether the buffer texture is non-null.",
+      "tests": [
+        "test_c08_renderer_draw_background_registration",
+        "test_all_c08_renderer_draw_background_input_evidence_is_exact",
+        "test_renderer_draw_background_state",
+        "test_reference_graph_and_actual_c08_renderer_draw_background"
+      ],
+      "runtime_proof": "/root/C08RendererDrawBackgroundProof"
+    },
+    "source_renderer_draw_background_state_input.rect_planet_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_draw_background_state",
+      "godot_symbol": "source_renderer_draw_background_state_input.rect_planet_throws",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.drawBackground()",
+      "java_expr": "            Draw.rect(Draw.wrap(backgroundBuffer.getTexture()), camera.position.x, camera.position.y, drawSize, -drawSize);",
+      "rule": "Whether drawing the planet rect throws.",
+      "tests": [
+        "test_c08_renderer_draw_background_registration",
+        "test_all_c08_renderer_draw_background_input_evidence_is_exact",
+        "test_renderer_draw_background_state",
+        "test_reference_graph_and_actual_c08_renderer_draw_background"
+      ],
+      "runtime_proof": "/root/C08RendererDrawBackgroundProof"
+    },
+    "source_renderer_draw_background_state_input.custom_background_callback": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_draw_background_state",
+      "godot_symbol": "source_renderer_draw_background_state_input.custom_background_callback",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.drawBackground()",
+      "java_expr": "        if(state.rules.customBackgroundCallback != null && customBackgrounds.containsKey(state.rules.customBackgroundCallback)){",
+      "rule": "Custom background key, else null.",
+      "tests": [
+        "test_c08_renderer_draw_background_registration",
+        "test_all_c08_renderer_draw_background_input_evidence_is_exact",
+        "test_renderer_draw_background_state",
+        "test_reference_graph_and_actual_c08_renderer_draw_background"
+      ],
+      "runtime_proof": "/root/C08RendererDrawBackgroundProof"
+    },
+    "source_renderer_draw_background_state_input.custom_backgrounds": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_draw_background_state",
+      "godot_symbol": "source_renderer_draw_background_state_input.custom_backgrounds",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.drawBackground()",
+      "java_expr": "            customBackgrounds.get(state.rules.customBackgroundCallback).run();",
+      "rule": "Registered custom backgrounds by key.",
+      "tests": [
+        "test_c08_renderer_draw_background_registration",
+        "test_all_c08_renderer_draw_background_input_evidence_is_exact",
+        "test_renderer_draw_background_state",
+        "test_reference_graph_and_actual_c08_renderer_draw_background"
+      ],
+      "runtime_proof": "/root/C08RendererDrawBackgroundProof"
+    },
+    "source_renderer_draw_background_state_input.custom_run_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_draw_background_state",
+      "godot_symbol": "source_renderer_draw_background_state_input.custom_run_throws",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.drawBackground()",
+      "java_expr": "            customBackgrounds.get(state.rules.customBackgroundCallback).run();",
+      "rule": "Whether the custom background throws.",
+      "tests": [
+        "test_c08_renderer_draw_background_registration",
+        "test_all_c08_renderer_draw_background_input_evidence_is_exact",
+        "test_renderer_draw_background_state",
+        "test_reference_graph_and_actual_c08_renderer_draw_background"
+      ],
+      "runtime_proof": "/root/C08RendererDrawBackgroundProof"
+    },
+    "source_renderer_draw_background_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_draw_background_state",
+      "godot_symbol": "source_renderer_draw_background_state_result.ops",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.drawBackground()",
+      "java_expr": "    protected void drawBackground(){",
+      "rule": "Ordered descriptor ops for the frame.",
+      "tests": [
+        "test_c08_renderer_draw_background_registration",
+        "test_all_c08_renderer_draw_background_input_evidence_is_exact",
+        "test_renderer_draw_background_state",
+        "test_reference_graph_and_actual_c08_renderer_draw_background"
+      ],
+      "runtime_proof": "/root/C08RendererDrawBackgroundProof"
+    },
+    "source_renderer_draw_background_state_result.returned_early": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_draw_background_state",
+      "godot_symbol": "source_renderer_draw_background_state_result.returned_early",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.drawBackground()",
+      "java_expr": "                if(!file.exists() || !file.extEquals(\"png\")){",
+      "rule": "True when the invalid file returns early.",
+      "tests": [
+        "test_c08_renderer_draw_background_registration",
+        "test_all_c08_renderer_draw_background_input_evidence_is_exact",
+        "test_renderer_draw_background_state",
+        "test_reference_graph_and_actual_c08_renderer_draw_background"
+      ],
+      "runtime_proof": "/root/C08RendererDrawBackgroundProof"
+    },
+    "source_renderer_draw_background_state_result.tr1": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_draw_background_state",
+      "godot_symbol": "source_renderer_draw_background_state_result.tr1",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.drawBackground()",
+      "java_expr": "            Tmp.tr1.scroll(sx + state.rules.backgroundOffsetX, -sy + state.rules.backgroundOffsetY);",
+      "rule": "Shared texture region after the frame.",
+      "tests": [
+        "test_c08_renderer_draw_background_registration",
+        "test_all_c08_renderer_draw_background_input_evidence_is_exact",
+        "test_renderer_draw_background_state",
+        "test_reference_graph_and_actual_c08_renderer_draw_background"
+      ],
+      "runtime_proof": "/root/C08RendererDrawBackgroundProof"
+    },
+    "source_renderer_draw_background_state_result.ratio": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_draw_background_state",
+      "godot_symbol": "source_renderer_draw_background_state_result.ratio",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.drawBackground()",
+      "java_expr": "            float ratio = camera.width / camera.height;",
+      "rule": "Camera aspect ratio, else null.",
+      "tests": [
+        "test_c08_renderer_draw_background_registration",
+        "test_all_c08_renderer_draw_background_input_evidence_is_exact",
+        "test_renderer_draw_background_state",
+        "test_reference_graph_and_actual_c08_renderer_draw_background"
+      ],
+      "runtime_proof": "/root/C08RendererDrawBackgroundProof"
+    },
+    "source_renderer_draw_background_state_result.scroll_x": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_draw_background_state",
+      "godot_symbol": "source_renderer_draw_background_state_result.scroll_x",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.drawBackground()",
+      "java_expr": "            Tmp.tr1.scroll(sx + state.rules.backgroundOffsetX, -sy + state.rules.backgroundOffsetY);",
+      "rule": "Horizontal scroll amount, else null.",
+      "tests": [
+        "test_c08_renderer_draw_background_registration",
+        "test_all_c08_renderer_draw_background_input_evidence_is_exact",
+        "test_renderer_draw_background_state",
+        "test_reference_graph_and_actual_c08_renderer_draw_background"
+      ],
+      "runtime_proof": "/root/C08RendererDrawBackgroundProof"
+    },
+    "source_renderer_draw_background_state_result.scroll_y": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_draw_background_state",
+      "godot_symbol": "source_renderer_draw_background_state_result.scroll_y",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.drawBackground()",
+      "java_expr": "            Tmp.tr1.scroll(sx + state.rules.backgroundOffsetX, -sy + state.rules.backgroundOffsetY);",
+      "rule": "Vertical scroll amount, else null.",
+      "tests": [
+        "test_c08_renderer_draw_background_registration",
+        "test_all_c08_renderer_draw_background_input_evidence_is_exact",
+        "test_renderer_draw_background_state",
+        "test_reference_graph_and_actual_c08_renderer_draw_background"
+      ],
+      "runtime_proof": "/root/C08RendererDrawBackgroundProof"
+    },
+    "source_renderer_draw_background_state_result.background_buffer_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_draw_background_state",
+      "godot_symbol": "source_renderer_draw_background_state_result.background_buffer_present",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.drawBackground()",
+      "java_expr": "                backgroundBuffer = new FrameBuffer(size, size);",
+      "rule": "Whether the background buffer exists after.",
+      "tests": [
+        "test_c08_renderer_draw_background_registration",
+        "test_all_c08_renderer_draw_background_input_evidence_is_exact",
+        "test_renderer_draw_background_state",
+        "test_reference_graph_and_actual_c08_renderer_draw_background"
+      ],
+      "runtime_proof": "/root/C08RendererDrawBackgroundProof"
+    },
+    "source_renderer_draw_background_state_result.background_buffer_width": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_draw_background_state",
+      "godot_symbol": "source_renderer_draw_background_state_result.background_buffer_width",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.drawBackground()",
+      "java_expr": "            if(resized || backgroundBuffer.resizeCheck(size, size)){",
+      "rule": "Background buffer width after.",
+      "tests": [
+        "test_c08_renderer_draw_background_registration",
+        "test_all_c08_renderer_draw_background_input_evidence_is_exact",
+        "test_renderer_draw_background_state",
+        "test_reference_graph_and_actual_c08_renderer_draw_background"
+      ],
+      "runtime_proof": "/root/C08RendererDrawBackgroundProof"
+    },
+    "source_renderer_draw_background_state_result.background_buffer_height": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_draw_background_state",
+      "godot_symbol": "source_renderer_draw_background_state_result.background_buffer_height",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.drawBackground()",
+      "java_expr": "            if(resized || backgroundBuffer.resizeCheck(size, size)){",
+      "rule": "Background buffer height after.",
+      "tests": [
+        "test_c08_renderer_draw_background_registration",
+        "test_all_c08_renderer_draw_background_input_evidence_is_exact",
+        "test_renderer_draw_background_state",
+        "test_reference_graph_and_actual_c08_renderer_draw_background"
+      ],
+      "runtime_proof": "/root/C08RendererDrawBackgroundProof"
+    },
+    "source_renderer_draw_background_state_result.params": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_draw_background_state",
+      "godot_symbol": "source_renderer_draw_background_state_result.params",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.drawBackground()",
+      "java_expr": "                params.drawUi = false;",
+      "rule": "Planet params after the frame.",
+      "tests": [
+        "test_c08_renderer_draw_background_registration",
+        "test_all_c08_renderer_draw_background_input_evidence_is_exact",
+        "test_renderer_draw_background_state",
+        "test_reference_graph_and_actual_c08_renderer_draw_background"
+      ],
+      "runtime_proof": "/root/C08RendererDrawBackgroundProof"
+    },
+    "source_renderer_draw_background_state_result.draw_size": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_draw_background_state",
+      "godot_symbol": "source_renderer_draw_background_state_result.draw_size",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.drawBackground()",
+      "java_expr": "            float drawSize = Math.max(camera.width, camera.height);",
+      "rule": "Planet rect draw size, else null.",
+      "tests": [
+        "test_c08_renderer_draw_background_registration",
+        "test_all_c08_renderer_draw_background_input_evidence_is_exact",
+        "test_renderer_draw_background_state",
+        "test_reference_graph_and_actual_c08_renderer_draw_background"
+      ],
+      "runtime_proof": "/root/C08RendererDrawBackgroundProof"
+    },
+    "source_renderer_draw_background_state_result.custom_ran": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_draw_background_state",
+      "godot_symbol": "source_renderer_draw_background_state_result.custom_ran",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.drawBackground()",
+      "java_expr": "            customBackgrounds.get(state.rules.customBackgroundCallback).run();",
+      "rule": "True once the custom background ran.",
+      "tests": [
+        "test_c08_renderer_draw_background_registration",
+        "test_all_c08_renderer_draw_background_input_evidence_is_exact",
+        "test_renderer_draw_background_state",
+        "test_reference_graph_and_actual_c08_renderer_draw_background"
+      ],
+      "runtime_proof": "/root/C08RendererDrawBackgroundProof"
+    },
+    "source_renderer_draw_background_state_result.thrown_stage": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_draw_background_state",
+      "godot_symbol": "source_renderer_draw_background_state_result.thrown_stage",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.drawBackground()",
+      "java_expr": "    protected void drawBackground(){",
+      "rule": "Propagating throw stage, else null.",
+      "tests": [
+        "test_c08_renderer_draw_background_registration",
+        "test_all_c08_renderer_draw_background_input_evidence_is_exact",
+        "test_renderer_draw_background_state",
+        "test_reference_graph_and_actual_c08_renderer_draw_background"
+      ],
+      "runtime_proof": "/root/C08RendererDrawBackgroundProof"
     }
   },
   "version": 1

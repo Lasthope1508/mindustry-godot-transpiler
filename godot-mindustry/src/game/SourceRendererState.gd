@@ -539,6 +539,151 @@ static func source_renderer_toggle_bloom_state(enabled: bool, bloom_present: boo
 		return {"ops": [["bloom_dispose", bloom]], "bloom": null, "bloom_present": false}
 	return {"ops": [], "bloom": null, "bloom_present": false}
 
+# Renderer.drawBackground() (Renderer.java:432-506,
+# N2949): ops-descriptor texture/framebuffer frame
+# (pure-draw precedent N2923/N2924). Three legs run
+# in Java order texture, planet, custom, but an
+# invalid texture file returns early and cuts the
+# planet and custom legs. The texture leg is
+# skipped when no texture is set or a skybox planet
+# background covers it, the extension check is
+# case-insensitive and only read for an existing
+# file, and scroll wraps each axis by the Java
+# remainder only for a nonzero amount. The planet
+# leg creates the buffer once, resizeCheck is
+# short-circuited on creation, params mutate only
+# inside the render leg and a render throw skips
+# end. The custom leg short-circuits on a null key.
+static func source_renderer_draw_background_state(background_texture: Variant, planet_background_present: bool, draw_skybox: bool, assets_loaded: bool, is_loaded_throws: bool, resolve_throws: bool, file_exists: bool, file_exists_throws: bool, file_ext: String, file_ext_throws: bool, assets_load_throws: bool, finish_loading_throws: bool, assets_get_throws: bool, texture_present: bool, texture_width: int, texture_height: int, prior_tr1: Dictionary, camera_width: float, camera_height: float, camera_position_x: float, camera_position_y: float, background_scl: float, background_speed: float, background_offset_x: float, background_offset_y: float, rect_texture_throws: bool, graphics_width: int, graphics_height: int, background_buffer_present: bool, prior_buffer_width: int, prior_buffer_height: int, frame_buffer_throws: bool, resize_check_throws: bool, buffer_begin_throws: bool, prior_params: Dictionary, planets_render_throws: bool, buffer_end_throws: bool, buffer_texture_present: bool, rect_planet_throws: bool, custom_background_callback: Variant, custom_backgrounds: Dictionary, custom_run_throws: bool) -> Dictionary:
+	var ops: Array = []
+	var tr1: Dictionary = prior_tr1.duplicate()
+	var params: Dictionary = prior_params.duplicate()
+	var buffer_present: bool = background_buffer_present
+	var buffer_width: int = prior_buffer_width
+	var buffer_height: int = prior_buffer_height
+	var ratio: Variant = null
+	var scroll_x: Variant = null
+	var scroll_y: Variant = null
+	var draw_size: Variant = null
+	var holder: Dictionary = {"tr1": tr1, "ratio": ratio, "scroll_x": scroll_x, "scroll_y": scroll_y, "background_buffer_present": buffer_present, "background_buffer_width": buffer_width, "background_buffer_height": buffer_height, "params": params, "draw_size": draw_size}
+	var result := func(stage: Variant, early: bool, ran: bool) -> Dictionary:
+		return {"ops": ops, "returned_early": early, "tr1": holder["tr1"], "ratio": holder["ratio"], "scroll_x": holder["scroll_x"], "scroll_y": holder["scroll_y"], "background_buffer_present": holder["background_buffer_present"], "background_buffer_width": holder["background_buffer_width"], "background_buffer_height": holder["background_buffer_height"], "params": holder["params"], "draw_size": holder["draw_size"], "custom_ran": ran, "thrown_stage": stage}
+	if background_texture != null and (not planet_background_present or not draw_skybox):
+		ops.append(["assets_is_loaded", background_texture])
+		if is_loaded_throws:
+			return result.call("assets_is_loaded", false, false)
+		if not assets_loaded:
+			ops.append(["resolve_file", background_texture])
+			if resolve_throws:
+				return result.call("resolve_file", false, false)
+			ops.append(["file_exists"])
+			if file_exists_throws:
+				return result.call("file_exists", false, false)
+			if not file_exists:
+				return result.call(null, true, false)
+			ops.append(["file_ext_equals", "png", file_ext])
+			if file_ext_throws:
+				return result.call("file_ext_equals", false, false)
+			if file_ext.to_lower() != "png":
+				return result.call(null, true, false)
+			ops.append(["assets_load", background_texture, "mirrored_repeat", "linear"])
+			if assets_load_throws:
+				return result.call("assets_load", false, false)
+			ops.append(["finish_loading_asset", background_texture])
+			if finish_loading_throws:
+				return result.call("finish_loading_asset", false, false)
+		ops.append(["assets_get", background_texture])
+		if assets_get_throws:
+			return result.call("assets_get", false, false)
+		ops.append(["tr1_set", background_texture])
+		if not texture_present:
+			return result.call("tr1_set", false, false)
+		tr1 = {"texture": background_texture, "u": 0.0, "v": 0.0, "u2": 1.0, "v2": 1.0, "width": absi(texture_width), "height": absi(texture_height)}
+		ratio = _renderer_f32(camera_width / camera_height)
+		holder["tr1"] = tr1
+		holder["ratio"] = ratio
+		var size: float = _renderer_f32(background_scl)
+		tr1["u2"] = size
+		tr1["v2"] = _renderer_f32(size / ratio)
+		var sx: float = 0.0
+		var sy: float = 0.0
+		if absf(background_speed) > 0.000001:
+			sx = _renderer_f32(camera_position_x / background_speed)
+			sy = _renderer_f32(camera_position_y / background_speed)
+		scroll_x = _renderer_f32(sx + background_offset_x)
+		scroll_y = _renderer_f32(-sy + background_offset_y)
+		holder["scroll_x"] = scroll_x
+		holder["scroll_y"] = scroll_y
+		ops.append(["tr1_scroll", scroll_x, scroll_y])
+		if scroll_x != 0.0:
+			var region_width: float = _renderer_f32(_renderer_f32(tr1["u2"] - tr1["u"]) * float(texture_width))
+			tr1["u"] = _renderer_f32(fmod(_renderer_f32(tr1["u"] + scroll_x), 1.0))
+			tr1["u2"] = _renderer_f32(tr1["u"] + _renderer_f32(region_width / float(texture_width)))
+		if scroll_y != 0.0:
+			var region_height: float = _renderer_f32(_renderer_f32(tr1["v2"] - tr1["v"]) * float(texture_height))
+			tr1["v"] = _renderer_f32(fmod(_renderer_f32(tr1["v"] + scroll_y), 1.0))
+			tr1["v2"] = _renderer_f32(tr1["v"] + _renderer_f32(region_height / float(texture_height)))
+		ops.append(["draw_rect_texture", camera_position_x, camera_position_y, camera_width, camera_height])
+		if rect_texture_throws:
+			return result.call("draw_rect_texture", false, false)
+	if planet_background_present:
+		var size_i: int = maxi(graphics_width, graphics_height)
+		var resized: bool = false
+		if not buffer_present:
+			resized = true
+			ops.append(["frame_buffer_create", size_i, size_i])
+			if frame_buffer_throws:
+				return result.call("frame_buffer_create", false, false)
+			buffer_present = true
+			buffer_width = size_i
+			buffer_height = size_i
+			holder["background_buffer_present"] = buffer_present
+			holder["background_buffer_width"] = buffer_width
+			holder["background_buffer_height"] = buffer_height
+		var render_leg: bool = resized
+		if not resized:
+			ops.append(["resize_check", size_i, size_i])
+			if resize_check_throws:
+				return result.call("resize_check", false, false)
+			if buffer_width != size_i or buffer_height != size_i:
+				buffer_width = size_i
+				buffer_height = size_i
+				holder["background_buffer_width"] = buffer_width
+				holder["background_buffer_height"] = buffer_height
+				render_leg = true
+		if render_leg:
+			ops.append(["buffer_begin", "clear"])
+			if buffer_begin_throws:
+				return result.call("buffer_begin", false, false)
+			params["view_w"] = size_i
+			params["view_h"] = size_i
+			params["always_draw_atmosphere"] = true
+			params["draw_ui"] = false
+			ops.append(["planets_render", size_i])
+			if planets_render_throws:
+				return result.call("planets_render", false, false)
+			ops.append(["buffer_end"])
+			if buffer_end_throws:
+				return result.call("buffer_end", false, false)
+		draw_size = _renderer_math_max(camera_width, camera_height)
+		holder["draw_size"] = draw_size
+		ops.append(["draw_wrap"])
+		if not buffer_texture_present:
+			return result.call("draw_wrap", false, false)
+		ops.append(["draw_rect_planet", camera_position_x, camera_position_y, draw_size, -draw_size])
+		if rect_planet_throws:
+			return result.call("draw_rect_planet", false, false)
+	if custom_background_callback != null:
+		ops.append(["custom_contains_key", custom_background_callback])
+		if custom_backgrounds.has(custom_background_callback):
+			ops.append(["custom_run", custom_backgrounds[custom_background_callback]])
+			if custom_backgrounds[custom_background_callback] == null:
+				return result.call("custom_run", false, false)
+			if custom_run_throws:
+				return result.call("custom_run", false, true)
+			return result.call(null, false, true)
+	return result.call(null, false, false)
+
 # Renderer.scaleCamera(float) (Renderer.java:508-511, N2700):
 # Frame: pure float state; targetscale *= (amount / 4) + 1 in
 # float32, then the already-ported clampScale() below is

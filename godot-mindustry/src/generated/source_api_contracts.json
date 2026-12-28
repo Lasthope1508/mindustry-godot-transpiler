@@ -174295,6 +174295,248 @@
       ],
       "runtime_proof": "/root/C08RendererUpdateProof",
       "rule": "Source-backed Renderer.update() state."
+    },
+    "SourceRendererState.source_renderer_draw_background_state": {
+      "status": "active",
+      "source_slice": "N2949",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "source_method": "Renderer.drawBackground()",
+      "params": [
+        {
+          "name": "background_texture",
+          "type": "Variant",
+          "schema": "source_renderer_draw_background_state_input.background_texture"
+        },
+        {
+          "name": "planet_background_present",
+          "type": "bool",
+          "schema": "source_renderer_draw_background_state_input.planet_background_present"
+        },
+        {
+          "name": "draw_skybox",
+          "type": "bool",
+          "schema": "source_renderer_draw_background_state_input.draw_skybox"
+        },
+        {
+          "name": "assets_loaded",
+          "type": "bool",
+          "schema": "source_renderer_draw_background_state_input.assets_loaded"
+        },
+        {
+          "name": "is_loaded_throws",
+          "type": "bool",
+          "schema": "source_renderer_draw_background_state_input.is_loaded_throws"
+        },
+        {
+          "name": "resolve_throws",
+          "type": "bool",
+          "schema": "source_renderer_draw_background_state_input.resolve_throws"
+        },
+        {
+          "name": "file_exists",
+          "type": "bool",
+          "schema": "source_renderer_draw_background_state_input.file_exists"
+        },
+        {
+          "name": "file_exists_throws",
+          "type": "bool",
+          "schema": "source_renderer_draw_background_state_input.file_exists_throws"
+        },
+        {
+          "name": "file_ext",
+          "type": "String",
+          "schema": "source_renderer_draw_background_state_input.file_ext"
+        },
+        {
+          "name": "file_ext_throws",
+          "type": "bool",
+          "schema": "source_renderer_draw_background_state_input.file_ext_throws"
+        },
+        {
+          "name": "assets_load_throws",
+          "type": "bool",
+          "schema": "source_renderer_draw_background_state_input.assets_load_throws"
+        },
+        {
+          "name": "finish_loading_throws",
+          "type": "bool",
+          "schema": "source_renderer_draw_background_state_input.finish_loading_throws"
+        },
+        {
+          "name": "assets_get_throws",
+          "type": "bool",
+          "schema": "source_renderer_draw_background_state_input.assets_get_throws"
+        },
+        {
+          "name": "texture_present",
+          "type": "bool",
+          "schema": "source_renderer_draw_background_state_input.texture_present"
+        },
+        {
+          "name": "texture_width",
+          "type": "int",
+          "schema": "source_renderer_draw_background_state_input.texture_width"
+        },
+        {
+          "name": "texture_height",
+          "type": "int",
+          "schema": "source_renderer_draw_background_state_input.texture_height"
+        },
+        {
+          "name": "prior_tr1",
+          "type": "Dictionary",
+          "schema": "source_renderer_draw_background_state_input.prior_tr1"
+        },
+        {
+          "name": "camera_width",
+          "type": "float",
+          "schema": "source_renderer_draw_background_state_input.camera_width"
+        },
+        {
+          "name": "camera_height",
+          "type": "float",
+          "schema": "source_renderer_draw_background_state_input.camera_height"
+        },
+        {
+          "name": "camera_position_x",
+          "type": "float",
+          "schema": "source_renderer_draw_background_state_input.camera_position_x"
+        },
+        {
+          "name": "camera_position_y",
+          "type": "float",
+          "schema": "source_renderer_draw_background_state_input.camera_position_y"
+        },
+        {
+          "name": "background_scl",
+          "type": "float",
+          "schema": "source_renderer_draw_background_state_input.background_scl"
+        },
+        {
+          "name": "background_speed",
+          "type": "float",
+          "schema": "source_renderer_draw_background_state_input.background_speed"
+        },
+        {
+          "name": "background_offset_x",
+          "type": "float",
+          "schema": "source_renderer_draw_background_state_input.background_offset_x"
+        },
+        {
+          "name": "background_offset_y",
+          "type": "float",
+          "schema": "source_renderer_draw_background_state_input.background_offset_y"
+        },
+        {
+          "name": "rect_texture_throws",
+          "type": "bool",
+          "schema": "source_renderer_draw_background_state_input.rect_texture_throws"
+        },
+        {
+          "name": "graphics_width",
+          "type": "int",
+          "schema": "source_renderer_draw_background_state_input.graphics_width"
+        },
+        {
+          "name": "graphics_height",
+          "type": "int",
+          "schema": "source_renderer_draw_background_state_input.graphics_height"
+        },
+        {
+          "name": "background_buffer_present",
+          "type": "bool",
+          "schema": "source_renderer_draw_background_state_input.background_buffer_present"
+        },
+        {
+          "name": "prior_buffer_width",
+          "type": "int",
+          "schema": "source_renderer_draw_background_state_input.prior_buffer_width"
+        },
+        {
+          "name": "prior_buffer_height",
+          "type": "int",
+          "schema": "source_renderer_draw_background_state_input.prior_buffer_height"
+        },
+        {
+          "name": "frame_buffer_throws",
+          "type": "bool",
+          "schema": "source_renderer_draw_background_state_input.frame_buffer_throws"
+        },
+        {
+          "name": "resize_check_throws",
+          "type": "bool",
+          "schema": "source_renderer_draw_background_state_input.resize_check_throws"
+        },
+        {
+          "name": "buffer_begin_throws",
+          "type": "bool",
+          "schema": "source_renderer_draw_background_state_input.buffer_begin_throws"
+        },
+        {
+          "name": "prior_params",
+          "type": "Dictionary",
+          "schema": "source_renderer_draw_background_state_input.prior_params"
+        },
+        {
+          "name": "planets_render_throws",
+          "type": "bool",
+          "schema": "source_renderer_draw_background_state_input.planets_render_throws"
+        },
+        {
+          "name": "buffer_end_throws",
+          "type": "bool",
+          "schema": "source_renderer_draw_background_state_input.buffer_end_throws"
+        },
+        {
+          "name": "buffer_texture_present",
+          "type": "bool",
+          "schema": "source_renderer_draw_background_state_input.buffer_texture_present"
+        },
+        {
+          "name": "rect_planet_throws",
+          "type": "bool",
+          "schema": "source_renderer_draw_background_state_input.rect_planet_throws"
+        },
+        {
+          "name": "custom_background_callback",
+          "type": "Variant",
+          "schema": "source_renderer_draw_background_state_input.custom_background_callback"
+        },
+        {
+          "name": "custom_backgrounds",
+          "type": "Dictionary",
+          "schema": "source_renderer_draw_background_state_input.custom_backgrounds"
+        },
+        {
+          "name": "custom_run_throws",
+          "type": "bool",
+          "schema": "source_renderer_draw_background_state_input.custom_run_throws"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "returned_early",
+        "tr1",
+        "ratio",
+        "scroll_x",
+        "scroll_y",
+        "background_buffer_present",
+        "background_buffer_width",
+        "background_buffer_height",
+        "params",
+        "draw_size",
+        "custom_ran",
+        "thrown_stage"
+      ],
+      "tests": [
+        "test_c08_renderer_draw_background_registration",
+        "test_all_c08_renderer_draw_background_input_evidence_is_exact",
+        "test_renderer_draw_background_state",
+        "test_reference_graph_and_actual_c08_renderer_draw_background"
+      ],
+      "runtime_proof": "/root/C08RendererDrawBackgroundProof",
+      "rule": "Source-backed Renderer.drawBackground() state."
     }
   },
   "policy": {

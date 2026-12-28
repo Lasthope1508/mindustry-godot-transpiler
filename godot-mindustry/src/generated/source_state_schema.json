@@ -433243,6 +433243,574 @@
       },
       "runtime_proof": "/root/C08RendererUpdateProof",
       "rule": "Source-backed Renderer.update() state."
+    },
+    "source_renderer_draw_background_state_input": {
+      "status": "active",
+      "owner": "SourceRendererState.source_renderer_draw_background_state",
+      "source_slice": "N2949",
+      "keys": {
+        "background_texture": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        if(state.rules.backgroundTexture != null && (state.rules.planetBackground == null || !state.rules.planetBackground.drawSkybox)){",
+          "rule": "Background texture path, else null.",
+          "used_by": [
+            "SourceRendererState.source_renderer_draw_background_state"
+          ]
+        },
+        "planet_background_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        if(state.rules.planetBackground != null){",
+          "rule": "Whether planet background params are set.",
+          "used_by": [
+            "SourceRendererState.source_renderer_draw_background_state"
+          ]
+        },
+        "draw_skybox": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        if(state.rules.backgroundTexture != null && (state.rules.planetBackground == null || !state.rules.planetBackground.drawSkybox)){",
+          "rule": "Whether the planet background draws a skybox.",
+          "used_by": [
+            "SourceRendererState.source_renderer_draw_background_state"
+          ]
+        },
+        "assets_loaded": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "            if(!assets.isLoaded(state.rules.backgroundTexture, Texture.class)){",
+          "rule": "Whether the texture asset is already loaded.",
+          "used_by": [
+            "SourceRendererState.source_renderer_draw_background_state"
+          ]
+        },
+        "is_loaded_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "            if(!assets.isLoaded(state.rules.backgroundTexture, Texture.class)){",
+          "rule": "Whether the loaded check throws.",
+          "used_by": [
+            "SourceRendererState.source_renderer_draw_background_state"
+          ]
+        },
+        "resolve_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "                var file = assets.getFileHandleResolver().resolve(state.rules.backgroundTexture);",
+          "rule": "Whether resolving the file throws.",
+          "used_by": [
+            "SourceRendererState.source_renderer_draw_background_state"
+          ]
+        },
+        "file_exists": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "                if(!file.exists() || !file.extEquals(\"png\")){",
+          "rule": "Whether the resolved file exists.",
+          "used_by": [
+            "SourceRendererState.source_renderer_draw_background_state"
+          ]
+        },
+        "file_exists_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "                if(!file.exists() || !file.extEquals(\"png\")){",
+          "rule": "Whether the existence check throws.",
+          "used_by": [
+            "SourceRendererState.source_renderer_draw_background_state"
+          ]
+        },
+        "file_ext": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "                if(!file.exists() || !file.extEquals(\"png\")){",
+          "rule": "Resolved file extension without the dot.",
+          "used_by": [
+            "SourceRendererState.source_renderer_draw_background_state"
+          ]
+        },
+        "file_ext_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "                if(!file.exists() || !file.extEquals(\"png\")){",
+          "rule": "Whether the extension check throws.",
+          "used_by": [
+            "SourceRendererState.source_renderer_draw_background_state"
+          ]
+        },
+        "assets_load_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "                var desc = assets.load(state.rules.backgroundTexture, Texture.class, new TextureParameter(){{",
+          "rule": "Whether queueing the texture load throws.",
+          "used_by": [
+            "SourceRendererState.source_renderer_draw_background_state"
+          ]
+        },
+        "finish_loading_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "                assets.finishLoadingAsset(desc);",
+          "rule": "Whether finishing the load throws.",
+          "used_by": [
+            "SourceRendererState.source_renderer_draw_background_state"
+          ]
+        },
+        "assets_get_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "            Texture tex = assets.get(state.rules.backgroundTexture, Texture.class);",
+          "rule": "Whether fetching the texture throws.",
+          "used_by": [
+            "SourceRendererState.source_renderer_draw_background_state"
+          ]
+        },
+        "texture_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "            Tmp.tr1.set(tex);",
+          "rule": "Whether the fetched texture is non-null.",
+          "used_by": [
+            "SourceRendererState.source_renderer_draw_background_state"
+          ]
+        },
+        "texture_width": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "            Tmp.tr1.set(tex);",
+          "rule": "Fetched texture width.",
+          "used_by": [
+            "SourceRendererState.source_renderer_draw_background_state"
+          ]
+        },
+        "texture_height": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "            Tmp.tr1.set(tex);",
+          "rule": "Fetched texture height.",
+          "used_by": [
+            "SourceRendererState.source_renderer_draw_background_state"
+          ]
+        },
+        "prior_tr1": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "            Tmp.tr1.set(tex);",
+          "rule": "Shared texture region before the frame.",
+          "used_by": [
+            "SourceRendererState.source_renderer_draw_background_state"
+          ]
+        },
+        "camera_width": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "            float ratio = camera.width / camera.height;",
+          "rule": "Camera width.",
+          "used_by": [
+            "SourceRendererState.source_renderer_draw_background_state"
+          ]
+        },
+        "camera_height": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "            float ratio = camera.width / camera.height;",
+          "rule": "Camera height.",
+          "used_by": [
+            "SourceRendererState.source_renderer_draw_background_state"
+          ]
+        },
+        "camera_position_x": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "                sx = (camera.position.x) / state.rules.backgroundSpeed;",
+          "rule": "Camera x position.",
+          "used_by": [
+            "SourceRendererState.source_renderer_draw_background_state"
+          ]
+        },
+        "camera_position_y": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "                sy = (camera.position.y) / state.rules.backgroundSpeed;",
+          "rule": "Camera y position.",
+          "used_by": [
+            "SourceRendererState.source_renderer_draw_background_state"
+          ]
+        },
+        "background_scl": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "            float size = state.rules.backgroundScl;",
+          "rule": "Background texture scale.",
+          "used_by": [
+            "SourceRendererState.source_renderer_draw_background_state"
+          ]
+        },
+        "background_speed": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "            if(!Mathf.zero(state.rules.backgroundSpeed)){",
+          "rule": "Background scroll speed divisor.",
+          "used_by": [
+            "SourceRendererState.source_renderer_draw_background_state"
+          ]
+        },
+        "background_offset_x": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "            Tmp.tr1.scroll(sx + state.rules.backgroundOffsetX, -sy + state.rules.backgroundOffsetY);",
+          "rule": "Background x offset.",
+          "used_by": [
+            "SourceRendererState.source_renderer_draw_background_state"
+          ]
+        },
+        "background_offset_y": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "            Tmp.tr1.scroll(sx + state.rules.backgroundOffsetX, -sy + state.rules.backgroundOffsetY);",
+          "rule": "Background y offset.",
+          "used_by": [
+            "SourceRendererState.source_renderer_draw_background_state"
+          ]
+        },
+        "rect_texture_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "            Draw.rect(Tmp.tr1, camera.position.x, camera.position.y, camera.width, camera.height);",
+          "rule": "Whether drawing the texture rect throws.",
+          "used_by": [
+            "SourceRendererState.source_renderer_draw_background_state"
+          ]
+        },
+        "graphics_width": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "            int size = Math.max(graphics.getWidth(), graphics.getHeight());",
+          "rule": "Graphics width in pixels.",
+          "used_by": [
+            "SourceRendererState.source_renderer_draw_background_state"
+          ]
+        },
+        "graphics_height": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "            int size = Math.max(graphics.getWidth(), graphics.getHeight());",
+          "rule": "Graphics height in pixels.",
+          "used_by": [
+            "SourceRendererState.source_renderer_draw_background_state"
+          ]
+        },
+        "background_buffer_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "            if(backgroundBuffer == null){",
+          "rule": "Whether the background buffer exists.",
+          "used_by": [
+            "SourceRendererState.source_renderer_draw_background_state"
+          ]
+        },
+        "prior_buffer_width": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "            if(resized || backgroundBuffer.resizeCheck(size, size)){",
+          "rule": "Background buffer width before the frame.",
+          "used_by": [
+            "SourceRendererState.source_renderer_draw_background_state"
+          ]
+        },
+        "prior_buffer_height": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "            if(resized || backgroundBuffer.resizeCheck(size, size)){",
+          "rule": "Background buffer height before the frame.",
+          "used_by": [
+            "SourceRendererState.source_renderer_draw_background_state"
+          ]
+        },
+        "frame_buffer_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "                backgroundBuffer = new FrameBuffer(size, size);",
+          "rule": "Whether creating the frame buffer throws.",
+          "used_by": [
+            "SourceRendererState.source_renderer_draw_background_state"
+          ]
+        },
+        "resize_check_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "            if(resized || backgroundBuffer.resizeCheck(size, size)){",
+          "rule": "Whether the resize check throws.",
+          "used_by": [
+            "SourceRendererState.source_renderer_draw_background_state"
+          ]
+        },
+        "buffer_begin_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "                backgroundBuffer.begin(Color.clear);",
+          "rule": "Whether beginning the buffer throws.",
+          "used_by": [
+            "SourceRendererState.source_renderer_draw_background_state"
+          ]
+        },
+        "prior_params": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "                var params = state.rules.planetBackground;",
+          "rule": "Planet params before the frame.",
+          "used_by": [
+            "SourceRendererState.source_renderer_draw_background_state"
+          ]
+        },
+        "planets_render_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "                planets.render(params);",
+          "rule": "Whether rendering the planet throws.",
+          "used_by": [
+            "SourceRendererState.source_renderer_draw_background_state"
+          ]
+        },
+        "buffer_end_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "                backgroundBuffer.end();",
+          "rule": "Whether ending the buffer throws.",
+          "used_by": [
+            "SourceRendererState.source_renderer_draw_background_state"
+          ]
+        },
+        "buffer_texture_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "            Draw.rect(Draw.wrap(backgroundBuffer.getTexture()), camera.position.x, camera.position.y, drawSize, -drawSize);",
+          "rule": "Whether the buffer texture is non-null.",
+          "used_by": [
+            "SourceRendererState.source_renderer_draw_background_state"
+          ]
+        },
+        "rect_planet_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "            Draw.rect(Draw.wrap(backgroundBuffer.getTexture()), camera.position.x, camera.position.y, drawSize, -drawSize);",
+          "rule": "Whether drawing the planet rect throws.",
+          "used_by": [
+            "SourceRendererState.source_renderer_draw_background_state"
+          ]
+        },
+        "custom_background_callback": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        if(state.rules.customBackgroundCallback != null && customBackgrounds.containsKey(state.rules.customBackgroundCallback)){",
+          "rule": "Custom background key, else null.",
+          "used_by": [
+            "SourceRendererState.source_renderer_draw_background_state"
+          ]
+        },
+        "custom_backgrounds": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "            customBackgrounds.get(state.rules.customBackgroundCallback).run();",
+          "rule": "Registered custom backgrounds by key.",
+          "used_by": [
+            "SourceRendererState.source_renderer_draw_background_state"
+          ]
+        },
+        "custom_run_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "            customBackgrounds.get(state.rules.customBackgroundCallback).run();",
+          "rule": "Whether the custom background throws.",
+          "used_by": [
+            "SourceRendererState.source_renderer_draw_background_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08RendererDrawBackgroundProof",
+      "rule": "Source-backed Renderer.drawBackground() state."
+    },
+    "source_renderer_draw_background_state_result": {
+      "status": "active",
+      "owner": "SourceRendererState.source_renderer_draw_background_state",
+      "source_slice": "N2949",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "    protected void drawBackground(){",
+          "rule": "Ordered descriptor ops for the frame.",
+          "used_by": [
+            "SourceRendererState.source_renderer_draw_background_state"
+          ]
+        },
+        "returned_early": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "                if(!file.exists() || !file.extEquals(\"png\")){",
+          "rule": "True when the invalid file returns early.",
+          "used_by": [
+            "SourceRendererState.source_renderer_draw_background_state"
+          ]
+        },
+        "tr1": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "            Tmp.tr1.scroll(sx + state.rules.backgroundOffsetX, -sy + state.rules.backgroundOffsetY);",
+          "rule": "Shared texture region after the frame.",
+          "used_by": [
+            "SourceRendererState.source_renderer_draw_background_state"
+          ]
+        },
+        "ratio": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "            float ratio = camera.width / camera.height;",
+          "rule": "Camera aspect ratio, else null.",
+          "used_by": [
+            "SourceRendererState.source_renderer_draw_background_state"
+          ]
+        },
+        "scroll_x": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "            Tmp.tr1.scroll(sx + state.rules.backgroundOffsetX, -sy + state.rules.backgroundOffsetY);",
+          "rule": "Horizontal scroll amount, else null.",
+          "used_by": [
+            "SourceRendererState.source_renderer_draw_background_state"
+          ]
+        },
+        "scroll_y": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "            Tmp.tr1.scroll(sx + state.rules.backgroundOffsetX, -sy + state.rules.backgroundOffsetY);",
+          "rule": "Vertical scroll amount, else null.",
+          "used_by": [
+            "SourceRendererState.source_renderer_draw_background_state"
+          ]
+        },
+        "background_buffer_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "                backgroundBuffer = new FrameBuffer(size, size);",
+          "rule": "Whether the background buffer exists after.",
+          "used_by": [
+            "SourceRendererState.source_renderer_draw_background_state"
+          ]
+        },
+        "background_buffer_width": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "            if(resized || backgroundBuffer.resizeCheck(size, size)){",
+          "rule": "Background buffer width after.",
+          "used_by": [
+            "SourceRendererState.source_renderer_draw_background_state"
+          ]
+        },
+        "background_buffer_height": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "            if(resized || backgroundBuffer.resizeCheck(size, size)){",
+          "rule": "Background buffer height after.",
+          "used_by": [
+            "SourceRendererState.source_renderer_draw_background_state"
+          ]
+        },
+        "params": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "                params.drawUi = false;",
+          "rule": "Planet params after the frame.",
+          "used_by": [
+            "SourceRendererState.source_renderer_draw_background_state"
+          ]
+        },
+        "draw_size": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "            float drawSize = Math.max(camera.width, camera.height);",
+          "rule": "Planet rect draw size, else null.",
+          "used_by": [
+            "SourceRendererState.source_renderer_draw_background_state"
+          ]
+        },
+        "custom_ran": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "            customBackgrounds.get(state.rules.customBackgroundCallback).run();",
+          "rule": "True once the custom background ran.",
+          "used_by": [
+            "SourceRendererState.source_renderer_draw_background_state"
+          ]
+        },
+        "thrown_stage": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "    protected void drawBackground(){",
+          "rule": "Propagating throw stage, else null.",
+          "used_by": [
+            "SourceRendererState.source_renderer_draw_background_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08RendererDrawBackgroundProof",
+      "rule": "Source-backed Renderer.drawBackground() state."
     }
   },
   "version": 1
