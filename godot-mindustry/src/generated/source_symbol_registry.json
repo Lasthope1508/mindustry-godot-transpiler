@@ -405945,6 +405945,1094 @@
         "test_reference_graph_and_actual_c08_control_update"
       ],
       "runtime_proof": "/root/C08ControlUpdateProof"
+    },
+    "source_renderer_update_state_input.targetscale": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_update_state",
+      "godot_symbol": "source_renderer_update_state_input.targetscale",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.update()",
+      "java_expr": "        float baseTarget = targetscale;",
+      "rule": "Target camera scale field.",
+      "tests": [
+        "test_c08_renderer_update_registration",
+        "test_all_c08_renderer_update_input_evidence_is_exact",
+        "test_renderer_update_state",
+        "test_reference_graph_and_actual_c08_renderer_update"
+      ],
+      "runtime_proof": "/root/C08RendererUpdateProof"
+    },
+    "source_renderer_update_state_input.camerascale": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_update_state",
+      "godot_symbol": "source_renderer_update_state_input.camerascale",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.update()",
+      "java_expr": "        camerascale = Mathf.lerpDelta(camerascale, dest, 0.1f);",
+      "rule": "Current camera scale field.",
+      "tests": [
+        "test_c08_renderer_update_registration",
+        "test_all_c08_renderer_update_input_evidence_is_exact",
+        "test_renderer_update_state",
+        "test_reference_graph_and_actual_c08_renderer_update"
+      ],
+      "runtime_proof": "/root/C08RendererUpdateProof"
+    },
+    "source_renderer_update_state_input.logic_cutscene": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_update_state",
+      "godot_symbol": "source_renderer_update_state_input.logic_cutscene",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.update()",
+      "java_expr": "        if(control.input.logicCutscene){",
+      "rule": "Whether a logic cutscene drives zoom.",
+      "tests": [
+        "test_c08_renderer_update_registration",
+        "test_all_c08_renderer_update_input_evidence_is_exact",
+        "test_renderer_update_state",
+        "test_reference_graph_and_actual_c08_renderer_update"
+      ],
+      "runtime_proof": "/root/C08RendererUpdateProof"
+    },
+    "source_renderer_update_state_input.logic_cutscene_zoom": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_update_state",
+      "godot_symbol": "source_renderer_update_state_input.logic_cutscene_zoom",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.update()",
+      "java_expr": "            baseTarget = Mathf.lerp(minZoom, maxZoom, control.input.logicCutsceneZoom);",
+      "rule": "Cutscene zoom progress.",
+      "tests": [
+        "test_c08_renderer_update_registration",
+        "test_all_c08_renderer_update_input_evidence_is_exact",
+        "test_renderer_update_state",
+        "test_reference_graph_and_actual_c08_renderer_update"
+      ],
+      "runtime_proof": "/root/C08RendererUpdateProof"
+    },
+    "source_renderer_update_state_input.min_zoom": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_update_state",
+      "godot_symbol": "source_renderer_update_state_input.min_zoom",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.update()",
+      "java_expr": "            baseTarget = Mathf.lerp(minZoom, maxZoom, control.input.logicCutsceneZoom);",
+      "rule": "Cutscene minimum zoom.",
+      "tests": [
+        "test_c08_renderer_update_registration",
+        "test_all_c08_renderer_update_input_evidence_is_exact",
+        "test_renderer_update_state",
+        "test_reference_graph_and_actual_c08_renderer_update"
+      ],
+      "runtime_proof": "/root/C08RendererUpdateProof"
+    },
+    "source_renderer_update_state_input.max_zoom": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_update_state",
+      "godot_symbol": "source_renderer_update_state_input.max_zoom",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.update()",
+      "java_expr": "            baseTarget = Mathf.lerp(minZoom, maxZoom, control.input.logicCutsceneZoom);",
+      "rule": "Cutscene maximum zoom.",
+      "tests": [
+        "test_c08_renderer_update_registration",
+        "test_all_c08_renderer_update_input_evidence_is_exact",
+        "test_renderer_update_state",
+        "test_reference_graph_and_actual_c08_renderer_update"
+      ],
+      "runtime_proof": "/root/C08RendererUpdateProof"
+    },
+    "source_renderer_update_state_input.min_zoom_in_game": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_update_state",
+      "godot_symbol": "source_renderer_update_state_input.min_zoom_in_game",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.update()",
+      "java_expr": "        float dest = Mathf.clamp(Mathf.round(baseTarget, 0.5f), minScale(), maxScale());",
+      "rule": "Prior in-game minimum zoom read by minScale.",
+      "tests": [
+        "test_c08_renderer_update_registration",
+        "test_all_c08_renderer_update_input_evidence_is_exact",
+        "test_renderer_update_state",
+        "test_reference_graph_and_actual_c08_renderer_update"
+      ],
+      "runtime_proof": "/root/C08RendererUpdateProof"
+    },
+    "source_renderer_update_state_input.max_zoom_in_game": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_update_state",
+      "godot_symbol": "source_renderer_update_state_input.max_zoom_in_game",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.update()",
+      "java_expr": "        float dest = Mathf.clamp(Mathf.round(baseTarget, 0.5f), minScale(), maxScale());",
+      "rule": "Prior in-game maximum zoom read by maxScale.",
+      "tests": [
+        "test_c08_renderer_update_registration",
+        "test_all_c08_renderer_update_input_evidence_is_exact",
+        "test_renderer_update_state",
+        "test_reference_graph_and_actual_c08_renderer_update"
+      ],
+      "runtime_proof": "/root/C08RendererUpdateProof"
+    },
+    "source_renderer_update_state_input.scl": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_update_state",
+      "godot_symbol": "source_renderer_update_state_input.scl",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.update()",
+      "java_expr": "        float dest = Mathf.clamp(Mathf.round(baseTarget, 0.5f), minScale(), maxScale());",
+      "rule": "Arc Scl factor for minScale and maxScale.",
+      "tests": [
+        "test_c08_renderer_update_registration",
+        "test_all_c08_renderer_update_input_evidence_is_exact",
+        "test_renderer_update_state",
+        "test_reference_graph_and_actual_c08_renderer_update"
+      ],
+      "runtime_proof": "/root/C08RendererUpdateProof"
+    },
+    "source_renderer_update_state_input.debug_scale": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_update_state",
+      "godot_symbol": "source_renderer_update_state_input.debug_scale",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.update()",
+      "java_expr": "        float dest = Mathf.clamp(Mathf.round(baseTarget, 0.5f), minScale(), maxScale());",
+      "rule": "Arc Scl debug factor.",
+      "tests": [
+        "test_c08_renderer_update_registration",
+        "test_all_c08_renderer_update_input_evidence_is_exact",
+        "test_renderer_update_state",
+        "test_reference_graph_and_actual_c08_renderer_update"
+      ],
+      "runtime_proof": "/root/C08RendererUpdateProof"
+    },
+    "source_renderer_update_state_input.delta": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_update_state",
+      "godot_symbol": "source_renderer_update_state_input.delta",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.update()",
+      "java_expr": "            if(!state.isPaused()) landTime -= Time.delta;",
+      "rule": "Frame delta for lerpDelta and timers.",
+      "tests": [
+        "test_c08_renderer_update_registration",
+        "test_all_c08_renderer_update_input_evidence_is_exact",
+        "test_renderer_update_state",
+        "test_reference_graph_and_actual_c08_renderer_update"
+      ],
+      "runtime_proof": "/root/C08RendererUpdateProof"
+    },
+    "source_renderer_update_state_input.settings": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_update_state",
+      "godot_symbol": "source_renderer_update_state_input.settings",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.update()",
+      "java_expr": "        unitLaserOpacity = settings.getInt(\"unitlaseropacity\") / 100f;",
+      "rule": "Resolved settings values by key.",
+      "tests": [
+        "test_c08_renderer_update_registration",
+        "test_all_c08_renderer_update_input_evidence_is_exact",
+        "test_renderer_update_state",
+        "test_reference_graph_and_actual_c08_renderer_update"
+      ],
+      "runtime_proof": "/root/C08RendererUpdateProof"
+    },
+    "source_renderer_update_state_input.settings_throw_key": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_update_state",
+      "godot_symbol": "source_renderer_update_state_input.settings_throw_key",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.update()",
+      "java_expr": "        unitLaserOpacity = settings.getInt(\"unitlaseropacity\") / 100f;",
+      "rule": "Settings key whose read throws, empty for none.",
+      "tests": [
+        "test_c08_renderer_update_registration",
+        "test_all_c08_renderer_update_input_evidence_is_exact",
+        "test_renderer_update_state",
+        "test_reference_graph_and_actual_c08_renderer_update"
+      ],
+      "runtime_proof": "/root/C08RendererUpdateProof"
+    },
+    "source_renderer_update_state_input.prior_fields": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_update_state",
+      "godot_symbol": "source_renderer_update_state_input.prior_fields",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.update()",
+      "java_expr": "        unitLaserOpacity = settings.getInt(\"unitlaseropacity\") / 100f;",
+      "rule": "Static and instance fields before the settings reads.",
+      "tests": [
+        "test_c08_renderer_update_registration",
+        "test_all_c08_renderer_update_input_evidence_is_exact",
+        "test_renderer_update_state",
+        "test_reference_graph_and_actual_c08_renderer_update"
+      ],
+      "runtime_proof": "/root/C08RendererUpdateProof"
+    },
+    "source_renderer_update_state_input.launch_animator_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_update_state",
+      "godot_symbol": "source_renderer_update_state_input.launch_animator_present",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.update()",
+      "java_expr": "        if(launchAnimator == null) landTime = 0f;",
+      "rule": "Whether a launch animator is set.",
+      "tests": [
+        "test_c08_renderer_update_registration",
+        "test_all_c08_renderer_update_input_evidence_is_exact",
+        "test_renderer_update_state",
+        "test_reference_graph_and_actual_c08_renderer_update"
+      ],
+      "runtime_proof": "/root/C08RendererUpdateProof"
+    },
+    "source_renderer_update_state_input.land_time": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_update_state",
+      "godot_symbol": "source_renderer_update_state_input.land_time",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.update()",
+      "java_expr": "        if(landTime > 0){",
+      "rule": "Landing timer before the frame.",
+      "tests": [
+        "test_c08_renderer_update_registration",
+        "test_all_c08_renderer_update_input_evidence_is_exact",
+        "test_renderer_update_state",
+        "test_reference_graph_and_actual_c08_renderer_update"
+      ],
+      "runtime_proof": "/root/C08RendererUpdateProof"
+    },
+    "source_renderer_update_state_input.weather_alpha": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_update_state",
+      "godot_symbol": "source_renderer_update_state_input.weather_alpha",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.update()",
+      "java_expr": "            weatherAlpha = 0f;",
+      "rule": "Weather alpha before the frame.",
+      "tests": [
+        "test_c08_renderer_update_registration",
+        "test_all_c08_renderer_update_input_evidence_is_exact",
+        "test_renderer_update_state",
+        "test_reference_graph_and_actual_c08_renderer_update"
+      ],
+      "runtime_proof": "/root/C08RendererUpdateProof"
+    },
+    "source_renderer_update_state_input.paused": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_update_state",
+      "godot_symbol": "source_renderer_update_state_input.paused",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.update()",
+      "java_expr": "            if(!state.isPaused()) launchAnimator.updateLaunch();",
+      "rule": "Whether the game is paused.",
+      "tests": [
+        "test_c08_renderer_update_registration",
+        "test_all_c08_renderer_update_input_evidence_is_exact",
+        "test_renderer_update_state",
+        "test_reference_graph_and_actual_c08_renderer_update"
+      ],
+      "runtime_proof": "/root/C08RendererUpdateProof"
+    },
+    "source_renderer_update_state_input.zoom_launch": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_update_state",
+      "godot_symbol": "source_renderer_update_state_input.zoom_launch",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.update()",
+      "java_expr": "            camerascale = launchAnimator.zoomLaunch();",
+      "rule": "Zoom the animator reports.",
+      "tests": [
+        "test_c08_renderer_update_registration",
+        "test_all_c08_renderer_update_input_evidence_is_exact",
+        "test_renderer_update_state",
+        "test_reference_graph_and_actual_c08_renderer_update"
+      ],
+      "runtime_proof": "/root/C08RendererUpdateProof"
+    },
+    "source_renderer_update_state_input.update_launch_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_update_state",
+      "godot_symbol": "source_renderer_update_state_input.update_launch_throws",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.update()",
+      "java_expr": "            if(!state.isPaused()) launchAnimator.updateLaunch();",
+      "rule": "Whether updateLaunch throws.",
+      "tests": [
+        "test_c08_renderer_update_registration",
+        "test_all_c08_renderer_update_input_evidence_is_exact",
+        "test_renderer_update_state",
+        "test_reference_graph_and_actual_c08_renderer_update"
+      ],
+      "runtime_proof": "/root/C08RendererUpdateProof"
+    },
+    "source_renderer_update_state_input.zoom_launch_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_update_state",
+      "godot_symbol": "source_renderer_update_state_input.zoom_launch_throws",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.update()",
+      "java_expr": "            camerascale = launchAnimator.zoomLaunch();",
+      "rule": "Whether zoomLaunch throws.",
+      "tests": [
+        "test_c08_renderer_update_registration",
+        "test_all_c08_renderer_update_input_evidence_is_exact",
+        "test_renderer_update_state",
+        "test_reference_graph_and_actual_c08_renderer_update"
+      ],
+      "runtime_proof": "/root/C08RendererUpdateProof"
+    },
+    "source_renderer_update_state_input.end_launch_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_update_state",
+      "godot_symbol": "source_renderer_update_state_input.end_launch_throws",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.update()",
+      "java_expr": "            launchAnimator.endLaunch();",
+      "rule": "Whether endLaunch throws.",
+      "tests": [
+        "test_c08_renderer_update_registration",
+        "test_all_c08_renderer_update_input_evidence_is_exact",
+        "test_renderer_update_state",
+        "test_reference_graph_and_actual_c08_renderer_update"
+      ],
+      "runtime_proof": "/root/C08RendererUpdateProof"
+    },
+    "source_renderer_update_state_input.graphics_width": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_update_state",
+      "godot_symbol": "source_renderer_update_state_input.graphics_width",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.update()",
+      "java_expr": "        camera.width = graphics.getWidth() / camerascale;",
+      "rule": "Graphics width in pixels.",
+      "tests": [
+        "test_c08_renderer_update_registration",
+        "test_all_c08_renderer_update_input_evidence_is_exact",
+        "test_renderer_update_state",
+        "test_reference_graph_and_actual_c08_renderer_update"
+      ],
+      "runtime_proof": "/root/C08RendererUpdateProof"
+    },
+    "source_renderer_update_state_input.graphics_height": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_update_state",
+      "godot_symbol": "source_renderer_update_state_input.graphics_height",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.update()",
+      "java_expr": "        camera.height = graphics.getHeight() / camerascale;",
+      "rule": "Graphics height in pixels.",
+      "tests": [
+        "test_c08_renderer_update_registration",
+        "test_all_c08_renderer_update_input_evidence_is_exact",
+        "test_renderer_update_state",
+        "test_reference_graph_and_actual_c08_renderer_update"
+      ],
+      "runtime_proof": "/root/C08RendererUpdateProof"
+    },
+    "source_renderer_update_state_input.prior_camera_width": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_update_state",
+      "godot_symbol": "source_renderer_update_state_input.prior_camera_width",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.update()",
+      "java_expr": "        camera.width = graphics.getWidth() / camerascale;",
+      "rule": "Camera width before resize.",
+      "tests": [
+        "test_c08_renderer_update_registration",
+        "test_all_c08_renderer_update_input_evidence_is_exact",
+        "test_renderer_update_state",
+        "test_reference_graph_and_actual_c08_renderer_update"
+      ],
+      "runtime_proof": "/root/C08RendererUpdateProof"
+    },
+    "source_renderer_update_state_input.prior_camera_height": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_update_state",
+      "godot_symbol": "source_renderer_update_state_input.prior_camera_height",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.update()",
+      "java_expr": "        camera.height = graphics.getHeight() / camerascale;",
+      "rule": "Camera height before resize.",
+      "tests": [
+        "test_c08_renderer_update_registration",
+        "test_all_c08_renderer_update_input_evidence_is_exact",
+        "test_renderer_update_state",
+        "test_reference_graph_and_actual_c08_renderer_update"
+      ],
+      "runtime_proof": "/root/C08RendererUpdateProof"
+    },
+    "source_renderer_update_state_input.lod_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_update_state",
+      "godot_symbol": "source_renderer_update_state_input.lod_throws",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.update()",
+      "java_expr": "        Lod.update();",
+      "rule": "Whether Lod update throws.",
+      "tests": [
+        "test_c08_renderer_update_registration",
+        "test_all_c08_renderer_update_input_evidence_is_exact",
+        "test_renderer_update_state",
+        "test_reference_graph_and_actual_c08_renderer_update"
+      ],
+      "runtime_proof": "/root/C08RendererUpdateProof"
+    },
+    "source_renderer_update_state_input.is_menu": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_update_state",
+      "godot_symbol": "source_renderer_update_state_input.is_menu",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.update()",
+      "java_expr": "        if(state.isMenu()){",
+      "rule": "Whether the state is menu.",
+      "tests": [
+        "test_c08_renderer_update_registration",
+        "test_all_c08_renderer_update_input_evidence_is_exact",
+        "test_renderer_update_state",
+        "test_reference_graph_and_actual_c08_renderer_update"
+      ],
+      "runtime_proof": "/root/C08RendererUpdateProof"
+    },
+    "source_renderer_update_state_input.clear_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_update_state",
+      "godot_symbol": "source_renderer_update_state_input.clear_throws",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.update()",
+      "java_expr": "            graphics.clear(Color.black);",
+      "rule": "Whether clearing throws.",
+      "tests": [
+        "test_c08_renderer_update_registration",
+        "test_all_c08_renderer_update_input_evidence_is_exact",
+        "test_renderer_update_state",
+        "test_reference_graph_and_actual_c08_renderer_update"
+      ],
+      "runtime_proof": "/root/C08RendererUpdateProof"
+    },
+    "source_renderer_update_state_input.minimap_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_update_state",
+      "godot_symbol": "source_renderer_update_state_input.minimap_throws",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.update()",
+      "java_expr": "            minimap.update();",
+      "rule": "Whether minimap update throws.",
+      "tests": [
+        "test_c08_renderer_update_registration",
+        "test_all_c08_renderer_update_input_evidence_is_exact",
+        "test_renderer_update_state",
+        "test_reference_graph_and_actual_c08_renderer_update"
+      ],
+      "runtime_proof": "/root/C08RendererUpdateProof"
+    },
+    "source_renderer_update_state_input.shake_time": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_update_state",
+      "godot_symbol": "source_renderer_update_state_input.shake_time",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.update()",
+      "java_expr": "            if(shakeTime > 0){",
+      "rule": "Shake duration left.",
+      "tests": [
+        "test_c08_renderer_update_registration",
+        "test_all_c08_renderer_update_input_evidence_is_exact",
+        "test_renderer_update_state",
+        "test_reference_graph_and_actual_c08_renderer_update"
+      ],
+      "runtime_proof": "/root/C08RendererUpdateProof"
+    },
+    "source_renderer_update_state_input.shake_intensity": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_update_state",
+      "godot_symbol": "source_renderer_update_state_input.shake_intensity",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.update()",
+      "java_expr": "                float intensity = shakeIntensity * (settings.getInt(\"screenshake\", 4) / 4f) * 0.75f;",
+      "rule": "Shake intensity before the frame.",
+      "tests": [
+        "test_c08_renderer_update_registration",
+        "test_all_c08_renderer_update_input_evidence_is_exact",
+        "test_renderer_update_state",
+        "test_reference_graph_and_actual_c08_renderer_update"
+      ],
+      "runtime_proof": "/root/C08RendererUpdateProof"
+    },
+    "source_renderer_update_state_input.shake_reduction": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_update_state",
+      "godot_symbol": "source_renderer_update_state_input.shake_reduction",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.update()",
+      "java_expr": "                shakeIntensity -= shakeReduction * Time.delta;",
+      "rule": "Shake intensity reduction rate.",
+      "tests": [
+        "test_c08_renderer_update_registration",
+        "test_all_c08_renderer_update_input_evidence_is_exact",
+        "test_renderer_update_state",
+        "test_reference_graph_and_actual_c08_renderer_update"
+      ],
+      "runtime_proof": "/root/C08RendererUpdateProof"
+    },
+    "source_renderer_update_state_input.random_direction_x": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_update_state",
+      "godot_symbol": "source_renderer_update_state_input.random_direction_x",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.update()",
+      "java_expr": "                camShakeOffset.setToRandomDirection().scl(Mathf.random(intensity));",
+      "rule": "Random unit direction x component.",
+      "tests": [
+        "test_c08_renderer_update_registration",
+        "test_all_c08_renderer_update_input_evidence_is_exact",
+        "test_renderer_update_state",
+        "test_reference_graph_and_actual_c08_renderer_update"
+      ],
+      "runtime_proof": "/root/C08RendererUpdateProof"
+    },
+    "source_renderer_update_state_input.random_direction_y": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_update_state",
+      "godot_symbol": "source_renderer_update_state_input.random_direction_y",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.update()",
+      "java_expr": "                camShakeOffset.setToRandomDirection().scl(Mathf.random(intensity));",
+      "rule": "Random unit direction y component.",
+      "tests": [
+        "test_c08_renderer_update_registration",
+        "test_all_c08_renderer_update_input_evidence_is_exact",
+        "test_renderer_update_state",
+        "test_reference_graph_and_actual_c08_renderer_update"
+      ],
+      "runtime_proof": "/root/C08RendererUpdateProof"
+    },
+    "source_renderer_update_state_input.random_intensity": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_update_state",
+      "godot_symbol": "source_renderer_update_state_input.random_intensity",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.update()",
+      "java_expr": "                camShakeOffset.setToRandomDirection().scl(Mathf.random(intensity));",
+      "rule": "Random magnitude below the scaled intensity.",
+      "tests": [
+        "test_c08_renderer_update_registration",
+        "test_all_c08_renderer_update_input_evidence_is_exact",
+        "test_renderer_update_state",
+        "test_reference_graph_and_actual_c08_renderer_update"
+      ],
+      "runtime_proof": "/root/C08RendererUpdateProof"
+    },
+    "source_renderer_update_state_input.camera_position_x": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_update_state",
+      "godot_symbol": "source_renderer_update_state_input.camera_position_x",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.update()",
+      "java_expr": "                camera.position.add(camShakeOffset);",
+      "rule": "Camera x before shake.",
+      "tests": [
+        "test_c08_renderer_update_registration",
+        "test_all_c08_renderer_update_input_evidence_is_exact",
+        "test_renderer_update_state",
+        "test_reference_graph_and_actual_c08_renderer_update"
+      ],
+      "runtime_proof": "/root/C08RendererUpdateProof"
+    },
+    "source_renderer_update_state_input.camera_position_y": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_update_state",
+      "godot_symbol": "source_renderer_update_state_input.camera_position_y",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.update()",
+      "java_expr": "                camera.position.add(camShakeOffset);",
+      "rule": "Camera y before shake.",
+      "tests": [
+        "test_c08_renderer_update_registration",
+        "test_all_c08_renderer_update_input_evidence_is_exact",
+        "test_renderer_update_state",
+        "test_reference_graph_and_actual_c08_renderer_update"
+      ],
+      "runtime_proof": "/root/C08RendererUpdateProof"
+    },
+    "source_renderer_update_state_input.cam_shake_offset_x": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_update_state",
+      "godot_symbol": "source_renderer_update_state_input.cam_shake_offset_x",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.update()",
+      "java_expr": "                camShakeOffset.setZero();",
+      "rule": "Shake offset x before the frame.",
+      "tests": [
+        "test_c08_renderer_update_registration",
+        "test_all_c08_renderer_update_input_evidence_is_exact",
+        "test_renderer_update_state",
+        "test_reference_graph_and_actual_c08_renderer_update"
+      ],
+      "runtime_proof": "/root/C08RendererUpdateProof"
+    },
+    "source_renderer_update_state_input.cam_shake_offset_y": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_update_state",
+      "godot_symbol": "source_renderer_update_state_input.cam_shake_offset_y",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.update()",
+      "java_expr": "                camShakeOffset.setZero();",
+      "rule": "Shake offset y before the frame.",
+      "tests": [
+        "test_c08_renderer_update_registration",
+        "test_all_c08_renderer_update_input_evidence_is_exact",
+        "test_renderer_update_state",
+        "test_reference_graph_and_actual_c08_renderer_update"
+      ],
+      "runtime_proof": "/root/C08RendererUpdateProof"
+    },
+    "source_renderer_update_state_input.pixelate_draw_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_update_state",
+      "godot_symbol": "source_renderer_update_state_input.pixelate_draw_throws",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.update()",
+      "java_expr": "                pixelator.drawPixelate();",
+      "rule": "Whether pixelated draw throws.",
+      "tests": [
+        "test_c08_renderer_update_registration",
+        "test_all_c08_renderer_update_input_evidence_is_exact",
+        "test_renderer_update_state",
+        "test_reference_graph_and_actual_c08_renderer_update"
+      ],
+      "runtime_proof": "/root/C08RendererUpdateProof"
+    },
+    "source_renderer_update_state_input.draw_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_update_state",
+      "godot_symbol": "source_renderer_update_state_input.draw_throws",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.update()",
+      "java_expr": "            if(renderer.pixelate){",
+      "rule": "Whether the unported draw callee throws.",
+      "tests": [
+        "test_c08_renderer_update_registration",
+        "test_all_c08_renderer_update_input_evidence_is_exact",
+        "test_renderer_update_state",
+        "test_reference_graph_and_actual_c08_renderer_update"
+      ],
+      "runtime_proof": "/root/C08RendererUpdateProof"
+    },
+    "source_renderer_update_state_input.gl_errors": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_update_state",
+      "godot_symbol": "source_renderer_update_state_input.gl_errors",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.update()",
+      "java_expr": "        if(glErrors < maxGlErrors && graphics.getFrameId() % 10 == 0){",
+      "rule": "GL errors already logged.",
+      "tests": [
+        "test_c08_renderer_update_registration",
+        "test_all_c08_renderer_update_input_evidence_is_exact",
+        "test_renderer_update_state",
+        "test_reference_graph_and_actual_c08_renderer_update"
+      ],
+      "runtime_proof": "/root/C08RendererUpdateProof"
+    },
+    "source_renderer_update_state_input.frame_id": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_update_state",
+      "godot_symbol": "source_renderer_update_state_input.frame_id",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.update()",
+      "java_expr": "        if(glErrors < maxGlErrors && graphics.getFrameId() % 10 == 0){",
+      "rule": "Graphics frame id.",
+      "tests": [
+        "test_c08_renderer_update_registration",
+        "test_all_c08_renderer_update_input_evidence_is_exact",
+        "test_renderer_update_state",
+        "test_reference_graph_and_actual_c08_renderer_update"
+      ],
+      "runtime_proof": "/root/C08RendererUpdateProof"
+    },
+    "source_renderer_update_state_input.gl_error": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_update_state",
+      "godot_symbol": "source_renderer_update_state_input.gl_error",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.update()",
+      "java_expr": "            int error = Gl.getError();",
+      "rule": "GL error code the probe returns.",
+      "tests": [
+        "test_c08_renderer_update_registration",
+        "test_all_c08_renderer_update_input_evidence_is_exact",
+        "test_renderer_update_state",
+        "test_reference_graph_and_actual_c08_renderer_update"
+      ],
+      "runtime_proof": "/root/C08RendererUpdateProof"
+    },
+    "source_renderer_update_state_input.gl_get_error_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_update_state",
+      "godot_symbol": "source_renderer_update_state_input.gl_get_error_throws",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.update()",
+      "java_expr": "            int error = Gl.getError();",
+      "rule": "Whether the GL probe throws.",
+      "tests": [
+        "test_c08_renderer_update_registration",
+        "test_all_c08_renderer_update_input_evidence_is_exact",
+        "test_renderer_update_state",
+        "test_reference_graph_and_actual_c08_renderer_update"
+      ],
+      "runtime_proof": "/root/C08RendererUpdateProof"
+    },
+    "source_renderer_update_state_input.log_err_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_update_state",
+      "godot_symbol": "source_renderer_update_state_input.log_err_throws",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.update()",
+      "java_expr": "                Log.err(\"[GL] Error: @\", message);",
+      "rule": "Whether logging the GL error throws.",
+      "tests": [
+        "test_c08_renderer_update_registration",
+        "test_all_c08_renderer_update_input_evidence_is_exact",
+        "test_renderer_update_state",
+        "test_reference_graph_and_actual_c08_renderer_update"
+      ],
+      "runtime_proof": "/root/C08RendererUpdateProof"
+    },
+    "source_renderer_update_state_input.perf_begin_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_update_state",
+      "godot_symbol": "source_renderer_update_state_input.perf_begin_throws",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.update()",
+      "java_expr": "        PerfCounter.render.begin();",
+      "rule": "Whether beginning the counter throws.",
+      "tests": [
+        "test_c08_renderer_update_registration",
+        "test_all_c08_renderer_update_input_evidence_is_exact",
+        "test_renderer_update_state",
+        "test_reference_graph_and_actual_c08_renderer_update"
+      ],
+      "runtime_proof": "/root/C08RendererUpdateProof"
+    },
+    "source_renderer_update_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_update_state",
+      "godot_symbol": "source_renderer_update_state_result.ops",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.update()",
+      "java_expr": "        PerfCounter.render.begin();",
+      "rule": "Ordered descriptor ops for the frame.",
+      "tests": [
+        "test_c08_renderer_update_registration",
+        "test_all_c08_renderer_update_input_evidence_is_exact",
+        "test_renderer_update_state",
+        "test_reference_graph_and_actual_c08_renderer_update"
+      ],
+      "runtime_proof": "/root/C08RendererUpdateProof"
+    },
+    "source_renderer_update_state_result.base_target": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_update_state",
+      "godot_symbol": "source_renderer_update_state_result.base_target",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.update()",
+      "java_expr": "        float baseTarget = targetscale;",
+      "rule": "Base target scale after the cutscene leg.",
+      "tests": [
+        "test_c08_renderer_update_registration",
+        "test_all_c08_renderer_update_input_evidence_is_exact",
+        "test_renderer_update_state",
+        "test_reference_graph_and_actual_c08_renderer_update"
+      ],
+      "runtime_proof": "/root/C08RendererUpdateProof"
+    },
+    "source_renderer_update_state_result.dest": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_update_state",
+      "godot_symbol": "source_renderer_update_state_result.dest",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.update()",
+      "java_expr": "        float dest = Mathf.clamp(Mathf.round(baseTarget, 0.5f), minScale(), maxScale());",
+      "rule": "Destination scale after round and clamp.",
+      "tests": [
+        "test_c08_renderer_update_registration",
+        "test_all_c08_renderer_update_input_evidence_is_exact",
+        "test_renderer_update_state",
+        "test_reference_graph_and_actual_c08_renderer_update"
+      ],
+      "runtime_proof": "/root/C08RendererUpdateProof"
+    },
+    "source_renderer_update_state_result.camerascale": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_update_state",
+      "godot_symbol": "source_renderer_update_state_result.camerascale",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.update()",
+      "java_expr": "        camerascale = Mathf.lerpDelta(camerascale, dest, 0.1f);",
+      "rule": "Camera scale after the frame.",
+      "tests": [
+        "test_c08_renderer_update_registration",
+        "test_all_c08_renderer_update_input_evidence_is_exact",
+        "test_renderer_update_state",
+        "test_reference_graph_and_actual_c08_renderer_update"
+      ],
+      "runtime_proof": "/root/C08RendererUpdateProof"
+    },
+    "source_renderer_update_state_result.fields": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_update_state",
+      "godot_symbol": "source_renderer_update_state_result.fields",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.update()",
+      "java_expr": "        pixelate = settings.getBool(\"pixelate\");",
+      "rule": "Fields after the settings reads.",
+      "tests": [
+        "test_c08_renderer_update_registration",
+        "test_all_c08_renderer_update_input_evidence_is_exact",
+        "test_renderer_update_state",
+        "test_reference_graph_and_actual_c08_renderer_update"
+      ],
+      "runtime_proof": "/root/C08RendererUpdateProof"
+    },
+    "source_renderer_update_state_result.weather_alpha": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_update_state",
+      "godot_symbol": "source_renderer_update_state_result.weather_alpha",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.update()",
+      "java_expr": "            weatherAlpha = Mathf.lerpDelta(weatherAlpha, 1f, 0.08f);",
+      "rule": "Weather alpha after the frame.",
+      "tests": [
+        "test_c08_renderer_update_registration",
+        "test_all_c08_renderer_update_input_evidence_is_exact",
+        "test_renderer_update_state",
+        "test_reference_graph_and_actual_c08_renderer_update"
+      ],
+      "runtime_proof": "/root/C08RendererUpdateProof"
+    },
+    "source_renderer_update_state_result.land_time": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_update_state",
+      "godot_symbol": "source_renderer_update_state_result.land_time",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.update()",
+      "java_expr": "        if(launchAnimator == null) landTime = 0f;",
+      "rule": "Landing timer after the frame.",
+      "tests": [
+        "test_c08_renderer_update_registration",
+        "test_all_c08_renderer_update_input_evidence_is_exact",
+        "test_renderer_update_state",
+        "test_reference_graph_and_actual_c08_renderer_update"
+      ],
+      "runtime_proof": "/root/C08RendererUpdateProof"
+    },
+    "source_renderer_update_state_result.launch_animator_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_update_state",
+      "godot_symbol": "source_renderer_update_state_result.launch_animator_present",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.update()",
+      "java_expr": "            launchAnimator = null;",
+      "rule": "Whether the animator remains set.",
+      "tests": [
+        "test_c08_renderer_update_registration",
+        "test_all_c08_renderer_update_input_evidence_is_exact",
+        "test_renderer_update_state",
+        "test_reference_graph_and_actual_c08_renderer_update"
+      ],
+      "runtime_proof": "/root/C08RendererUpdateProof"
+    },
+    "source_renderer_update_state_result.camera_width": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_update_state",
+      "godot_symbol": "source_renderer_update_state_result.camera_width",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.update()",
+      "java_expr": "        camera.width = graphics.getWidth() / camerascale;",
+      "rule": "Camera width after resize.",
+      "tests": [
+        "test_c08_renderer_update_registration",
+        "test_all_c08_renderer_update_input_evidence_is_exact",
+        "test_renderer_update_state",
+        "test_reference_graph_and_actual_c08_renderer_update"
+      ],
+      "runtime_proof": "/root/C08RendererUpdateProof"
+    },
+    "source_renderer_update_state_result.camera_height": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_update_state",
+      "godot_symbol": "source_renderer_update_state_result.camera_height",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.update()",
+      "java_expr": "        camera.height = graphics.getHeight() / camerascale;",
+      "rule": "Camera height after resize.",
+      "tests": [
+        "test_c08_renderer_update_registration",
+        "test_all_c08_renderer_update_input_evidence_is_exact",
+        "test_renderer_update_state",
+        "test_reference_graph_and_actual_c08_renderer_update"
+      ],
+      "runtime_proof": "/root/C08RendererUpdateProof"
+    },
+    "source_renderer_update_state_result.camera_position_x": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_update_state",
+      "godot_symbol": "source_renderer_update_state_result.camera_position_x",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.update()",
+      "java_expr": "            camera.position.sub(camShakeOffset);",
+      "rule": "Camera x after shake handling.",
+      "tests": [
+        "test_c08_renderer_update_registration",
+        "test_all_c08_renderer_update_input_evidence_is_exact",
+        "test_renderer_update_state",
+        "test_reference_graph_and_actual_c08_renderer_update"
+      ],
+      "runtime_proof": "/root/C08RendererUpdateProof"
+    },
+    "source_renderer_update_state_result.camera_position_y": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_update_state",
+      "godot_symbol": "source_renderer_update_state_result.camera_position_y",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.update()",
+      "java_expr": "            camera.position.sub(camShakeOffset);",
+      "rule": "Camera y after shake handling.",
+      "tests": [
+        "test_c08_renderer_update_registration",
+        "test_all_c08_renderer_update_input_evidence_is_exact",
+        "test_renderer_update_state",
+        "test_reference_graph_and_actual_c08_renderer_update"
+      ],
+      "runtime_proof": "/root/C08RendererUpdateProof"
+    },
+    "source_renderer_update_state_result.cam_shake_offset_x": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_update_state",
+      "godot_symbol": "source_renderer_update_state_result.cam_shake_offset_x",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.update()",
+      "java_expr": "                camShakeOffset.setToRandomDirection().scl(Mathf.random(intensity));",
+      "rule": "Shake offset x after the frame.",
+      "tests": [
+        "test_c08_renderer_update_registration",
+        "test_all_c08_renderer_update_input_evidence_is_exact",
+        "test_renderer_update_state",
+        "test_reference_graph_and_actual_c08_renderer_update"
+      ],
+      "runtime_proof": "/root/C08RendererUpdateProof"
+    },
+    "source_renderer_update_state_result.cam_shake_offset_y": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_update_state",
+      "godot_symbol": "source_renderer_update_state_result.cam_shake_offset_y",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.update()",
+      "java_expr": "                camShakeOffset.setToRandomDirection().scl(Mathf.random(intensity));",
+      "rule": "Shake offset y after the frame.",
+      "tests": [
+        "test_c08_renderer_update_registration",
+        "test_all_c08_renderer_update_input_evidence_is_exact",
+        "test_renderer_update_state",
+        "test_reference_graph_and_actual_c08_renderer_update"
+      ],
+      "runtime_proof": "/root/C08RendererUpdateProof"
+    },
+    "source_renderer_update_state_result.shake_time": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_update_state",
+      "godot_symbol": "source_renderer_update_state_result.shake_time",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.update()",
+      "java_expr": "                shakeTime -= Time.delta;",
+      "rule": "Shake duration after the frame.",
+      "tests": [
+        "test_c08_renderer_update_registration",
+        "test_all_c08_renderer_update_input_evidence_is_exact",
+        "test_renderer_update_state",
+        "test_reference_graph_and_actual_c08_renderer_update"
+      ],
+      "runtime_proof": "/root/C08RendererUpdateProof"
+    },
+    "source_renderer_update_state_result.shake_intensity": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_update_state",
+      "godot_symbol": "source_renderer_update_state_result.shake_intensity",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.update()",
+      "java_expr": "                shakeIntensity = Mathf.clamp(shakeIntensity, 0f, 100f);",
+      "rule": "Shake intensity after the frame.",
+      "tests": [
+        "test_c08_renderer_update_registration",
+        "test_all_c08_renderer_update_input_evidence_is_exact",
+        "test_renderer_update_state",
+        "test_reference_graph_and_actual_c08_renderer_update"
+      ],
+      "runtime_proof": "/root/C08RendererUpdateProof"
+    },
+    "source_renderer_update_state_result.gl_errors": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_update_state",
+      "godot_symbol": "source_renderer_update_state_result.gl_errors",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.update()",
+      "java_expr": "                glErrors ++;",
+      "rule": "GL errors logged after the frame.",
+      "tests": [
+        "test_c08_renderer_update_registration",
+        "test_all_c08_renderer_update_input_evidence_is_exact",
+        "test_renderer_update_state",
+        "test_reference_graph_and_actual_c08_renderer_update"
+      ],
+      "runtime_proof": "/root/C08RendererUpdateProof"
+    },
+    "source_renderer_update_state_result.gl_message": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_update_state",
+      "godot_symbol": "source_renderer_update_state_result.gl_message",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.update()",
+      "java_expr": "                String message = switch(error){",
+      "rule": "GL error message, else null.",
+      "tests": [
+        "test_c08_renderer_update_registration",
+        "test_all_c08_renderer_update_input_evidence_is_exact",
+        "test_renderer_update_state",
+        "test_reference_graph_and_actual_c08_renderer_update"
+      ],
+      "runtime_proof": "/root/C08RendererUpdateProof"
+    },
+    "source_renderer_update_state_result.perf_ended": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_update_state",
+      "godot_symbol": "source_renderer_update_state_result.perf_ended",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.update()",
+      "java_expr": "        PerfCounter.render.end();",
+      "rule": "True once the counter ended.",
+      "tests": [
+        "test_c08_renderer_update_registration",
+        "test_all_c08_renderer_update_input_evidence_is_exact",
+        "test_renderer_update_state",
+        "test_reference_graph_and_actual_c08_renderer_update"
+      ],
+      "runtime_proof": "/root/C08RendererUpdateProof"
+    },
+    "source_renderer_update_state_result.thrown_stage": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_update_state",
+      "godot_symbol": "source_renderer_update_state_result.thrown_stage",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.update()",
+      "java_expr": "        PerfCounter.render.begin();",
+      "rule": "Propagating throw stage, else null.",
+      "tests": [
+        "test_c08_renderer_update_registration",
+        "test_all_c08_renderer_update_input_evidence_is_exact",
+        "test_renderer_update_state",
+        "test_reference_graph_and_actual_c08_renderer_update"
+      ],
+      "runtime_proof": "/root/C08RendererUpdateProof"
     }
   },
   "version": 1

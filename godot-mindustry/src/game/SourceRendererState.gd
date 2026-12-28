@@ -234,6 +234,210 @@ static func source_renderer_get_fluid_frames_state(fluid_frames_present: bool, f
 		return {"fluid_frames": loaded_fluid_frames, "ops": [["load_fluid_frames"]], "reloaded": true, "guard_evaluated": 2}
 	return {"fluid_frames": fluid_frames, "ops": [], "reloaded": false, "guard_evaluated": 2}
 
+# Renderer.update() (Renderer.java:152-249, N2948):
+# descriptor frame, pure-draw cluster frame confirmed
+# once by the main thread at numbering per the
+# ops-descriptor precedent of MirrorFilter.draw
+# (N2923), Planet.drawClouds and RainWeather (N2924);
+# no new frame. Settings, camera and event work are
+# descriptor ops in exact Java order; the unported
+# draw() callee is an op only, its body is not ported
+# here. PerfCounter.render begins first and ends
+# last with no try-finally, so any throw between
+# leaves the counter unended. The destination scale
+# rounds baseTarget toward zero in half steps, then
+# clamps through the ported minScale and maxScale
+# callees read with the prior in-game zoom fields,
+# before the twelve settings reads overwrite them.
+# A null launch animator zeroes landTime before the
+# branch, so the weather leg runs and endLaunch is
+# skipped; a present animator with landTime at or
+# below zero still ends, including the frame the
+# landing timer runs out. Menu clears black and
+# never touches minimap, shake or draw; game adds
+# the shake offset before draw and subtracts it
+# after, so a draw throw leaves the camera offset.
+# The GL error probe runs only under the error cap
+# on every tenth frame id.
+static func _renderer_update_clamp(value: float, low: float, high: float) -> float:
+	if is_nan(value) or is_nan(low) or is_nan(high):
+		return NAN
+	return maxf(minf(value, high), low)
+
+static func _renderer_update_lerp_delta(from_value: float, to_value: float, progress: float, delta: float) -> float:
+	var amount: float = _renderer_update_clamp(_renderer_f32(progress * delta), 0.0, 1.0)
+	return _renderer_f32(from_value + _renderer_f32(_renderer_f32(to_value - from_value) * amount))
+
+static func source_renderer_update_state(targetscale: float, camerascale: float, logic_cutscene: bool, logic_cutscene_zoom: float, min_zoom: float, max_zoom: float, min_zoom_in_game: float, max_zoom_in_game: float, scl: float, debug_scale: float, delta: float, settings: Dictionary, settings_throw_key: String, prior_fields: Dictionary, launch_animator_present: bool, land_time: float, weather_alpha: float, paused: bool, zoom_launch: float, update_launch_throws: bool, zoom_launch_throws: bool, end_launch_throws: bool, graphics_width: int, graphics_height: int, prior_camera_width: float, prior_camera_height: float, lod_throws: bool, is_menu: bool, clear_throws: bool, minimap_throws: bool, shake_time: float, shake_intensity: float, shake_reduction: float, random_direction_x: float, random_direction_y: float, random_intensity: float, camera_position_x: float, camera_position_y: float, cam_shake_offset_x: float, cam_shake_offset_y: float, pixelate_draw_throws: bool, draw_throws: bool, gl_errors: int, frame_id: int, gl_error: int, gl_get_error_throws: bool, log_err_throws: bool, perf_begin_throws: bool) -> Dictionary:
+	var ops: Array = []
+	var fields: Dictionary = prior_fields.duplicate()
+	var base_target: float = targetscale
+	var dest: float = 0.0
+	var scale_now: float = camerascale
+	var weather_now: float = weather_alpha
+	var land_now: float = land_time
+	var animator_now: bool = launch_animator_present
+	var cam_w: float = prior_camera_width
+	var cam_h: float = prior_camera_height
+	var pos_x: float = camera_position_x
+	var pos_y: float = camera_position_y
+	var off_x: float = cam_shake_offset_x
+	var off_y: float = cam_shake_offset_y
+	var shake_time_now: float = shake_time
+	var shake_intensity_now: float = shake_intensity
+	var gl_errors_now: int = gl_errors
+	var gl_message: Variant = null
+	var thrown_stage: Variant = null
+	ops.append(["perf_begin"])
+	if perf_begin_throws:
+		thrown_stage = "perf_begin"
+	else:
+		ops.append(["color_white_set", 1.0, 1.0, 1.0, 1.0])
+		if logic_cutscene:
+			base_target = _renderer_f32(min_zoom + _renderer_f32(_renderer_f32(max_zoom - min_zoom) * logic_cutscene_zoom))
+		var rounded: float = _renderer_f32(float(int(clampf(base_target / 0.5, -2147483648.0, 2147483647.0))) * 0.5)
+		var min_scale: float = source_renderer_min_scale_state(logic_cutscene, min_zoom, min_zoom_in_game, scl, debug_scale).get("min_scale")
+		var max_scale: float = source_renderer_max_scale_state(logic_cutscene, max_zoom, max_zoom_in_game, scl, debug_scale).get("max_scale")
+		dest = _renderer_update_clamp(rounded, min_scale, max_scale)
+		scale_now = _renderer_update_lerp_delta(scale_now, dest, 0.1, delta)
+		if absf(scale_now - dest) <= 0.001:
+			scale_now = dest
+		var setting_keys: Array = ["unitlaseropacity", "lasersopacity", "bridgeopacity", "animatedshields", "animatedwater", "blockstatus", "effects", "hidedisplays", "maxzoomingamemultiplier", "minzoomingamemultiplier", "drawlight", "showpings", "showotherbuildplans", "pixelate"]
+		for key in setting_keys:
+			ops.append(["settings_get", key])
+			if settings_throw_key == key:
+				thrown_stage = "settings_" + key
+				break
+			match key:
+				"unitlaseropacity":
+					fields["unit_laser_opacity"] = _renderer_f32(float(int(settings.get(key, 0))) / 100.0)
+				"lasersopacity":
+					fields["laser_opacity"] = _renderer_f32(float(int(settings.get(key, 0))) / 100.0)
+				"bridgeopacity":
+					fields["bridge_opacity"] = _renderer_f32(float(int(settings.get(key, 0))) / 100.0)
+				"animatedshields":
+					fields["animate_shields"] = settings.get(key, false) == true
+				"animatedwater":
+					fields["animate_water"] = settings.get(key, false) == true
+				"blockstatus":
+					fields["draw_status"] = settings.get(key, false) == true
+				"effects":
+					fields["enable_effects"] = settings.get(key, false) == true
+				"hidedisplays":
+					fields["draw_displays"] = not (settings.get(key, false) == true)
+				"maxzoomingamemultiplier":
+					fields["max_zoom_in_game"] = _renderer_f32(float(settings.get(key, 1.0)) * max_zoom)
+				"minzoomingamemultiplier":
+					fields["min_zoom_in_game"] = _renderer_f32(min_zoom / float(settings.get(key, 1.0)))
+				"drawlight":
+					fields["draw_light"] = settings.get(key, true) == true
+				"showpings":
+					fields["show_pings"] = settings.get(key, true) == true
+				"showotherbuildplans":
+					fields["show_other_build_plans"] = settings.get(key, true) == true
+				"pixelate":
+					fields["pixelate"] = settings.get(key, false) == true
+	if thrown_stage == null:
+		if not animator_now:
+			land_now = 0.0
+		if land_now > 0.0:
+			if not paused:
+				ops.append(["update_launch"])
+				if update_launch_throws:
+					thrown_stage = "update_launch"
+			if thrown_stage == null:
+				weather_now = 0.0
+				ops.append(["zoom_launch"])
+				if zoom_launch_throws:
+					thrown_stage = "zoom_launch"
+				else:
+					scale_now = zoom_launch
+					if not paused:
+						land_now = _renderer_f32(land_now - delta)
+		else:
+			weather_now = _renderer_update_lerp_delta(weather_now, 1.0, 0.08, delta)
+	if thrown_stage == null and animator_now and land_now <= 0.0:
+		ops.append(["end_launch"])
+		if end_launch_throws:
+			thrown_stage = "end_launch"
+		else:
+			animator_now = false
+	if thrown_stage == null:
+		cam_w = _renderer_f32(float(graphics_width) / scale_now)
+		cam_h = _renderer_f32(float(graphics_height) / scale_now)
+		ops.append(["lod_update"])
+		if lod_throws:
+			thrown_stage = "lod_update"
+	if thrown_stage == null:
+		if is_menu:
+			land_now = 0.0
+			ops.append(["clear_black"])
+			if clear_throws:
+				thrown_stage = "clear"
+		else:
+			ops.append(["minimap_update"])
+			if minimap_throws:
+				thrown_stage = "minimap_update"
+			else:
+				if shake_time_now > 0.0:
+					ops.append(["settings_get", "screenshake"])
+					if settings_throw_key == "screenshake":
+						thrown_stage = "settings_screenshake"
+					else:
+						var intensity: float = _renderer_f32(_renderer_f32(shake_intensity_now * _renderer_f32(float(int(settings.get("screenshake", 4))) / 4.0)) * 0.75)
+						off_x = _renderer_f32(random_direction_x * random_intensity)
+						off_y = _renderer_f32(random_direction_y * random_intensity)
+						ops.append(["shake_offset", intensity, off_x, off_y])
+						pos_x = _renderer_f32(pos_x + off_x)
+						pos_y = _renderer_f32(pos_y + off_y)
+						shake_intensity_now = _renderer_f32(shake_intensity_now - _renderer_f32(shake_reduction * delta))
+						shake_time_now = _renderer_f32(shake_time_now - delta)
+						shake_intensity_now = _renderer_update_clamp(shake_intensity_now, 0.0, 100.0)
+				else:
+					off_x = 0.0
+					off_y = 0.0
+					shake_intensity_now = 0.0
+				if thrown_stage == null:
+					if fields.get("pixelate") == true:
+						ops.append(["draw_pixelate"])
+						if pixelate_draw_throws:
+							thrown_stage = "draw_pixelate"
+					else:
+						ops.append(["draw"])
+						if draw_throws:
+							thrown_stage = "draw"
+					if thrown_stage == null:
+						pos_x = _renderer_f32(pos_x - off_x)
+						pos_y = _renderer_f32(pos_y - off_y)
+	if thrown_stage == null and gl_errors_now < 100 and frame_id % 10 == 0:
+		ops.append(["gl_get_error"])
+		if gl_get_error_throws:
+			thrown_stage = "gl_get_error"
+		elif gl_error != 0:
+			match gl_error:
+				1281:
+					gl_message = "invalid value"
+				1282:
+					gl_message = "invalid operation"
+				1286:
+					gl_message = "invalid framebuffer operation"
+				1280:
+					gl_message = "invalid enum"
+				1285:
+					gl_message = "out of memory"
+				_:
+					gl_message = "unknown error (" + str(gl_error) + ")"
+			ops.append(["log_err", "[GL] Error: @", gl_message])
+			if log_err_throws:
+				thrown_stage = "log_err"
+			else:
+				gl_errors_now += 1
+	var perf_ended: bool = false
+	if thrown_stage == null:
+		ops.append(["perf_end"])
+		perf_ended = true
+	return {"ops": ops, "base_target": base_target, "dest": dest, "camerascale": scale_now, "fields": fields, "weather_alpha": weather_now, "land_time": land_now, "launch_animator_present": animator_now, "camera_width": cam_w, "camera_height": cam_h, "camera_position_x": pos_x, "camera_position_y": pos_y, "cam_shake_offset_x": off_x, "cam_shake_offset_y": off_y, "shake_time": shake_time_now, "shake_intensity": shake_intensity_now, "gl_errors": gl_errors_now, "gl_message": gl_message, "perf_ended": perf_ended, "thrown_stage": thrown_stage}
+
 # Renderer.updateAllDarkness() (Renderer.java:251-254,
 # N2765): delegate descriptor -- blocks darkness first,
 # minimap second, Java order, no other work. Not C11

@@ -432545,6 +432545,704 @@
       },
       "runtime_proof": "/root/C08ControlUpdateProof",
       "rule": "Source-backed Control.update() state."
+    },
+    "source_renderer_update_state_input": {
+      "status": "active",
+      "owner": "SourceRendererState.source_renderer_update_state",
+      "source_slice": "N2948",
+      "keys": {
+        "targetscale": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        float baseTarget = targetscale;",
+          "rule": "Target camera scale field.",
+          "used_by": [
+            "SourceRendererState.source_renderer_update_state"
+          ]
+        },
+        "camerascale": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        camerascale = Mathf.lerpDelta(camerascale, dest, 0.1f);",
+          "rule": "Current camera scale field.",
+          "used_by": [
+            "SourceRendererState.source_renderer_update_state"
+          ]
+        },
+        "logic_cutscene": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        if(control.input.logicCutscene){",
+          "rule": "Whether a logic cutscene drives zoom.",
+          "used_by": [
+            "SourceRendererState.source_renderer_update_state"
+          ]
+        },
+        "logic_cutscene_zoom": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "            baseTarget = Mathf.lerp(minZoom, maxZoom, control.input.logicCutsceneZoom);",
+          "rule": "Cutscene zoom progress.",
+          "used_by": [
+            "SourceRendererState.source_renderer_update_state"
+          ]
+        },
+        "min_zoom": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "            baseTarget = Mathf.lerp(minZoom, maxZoom, control.input.logicCutsceneZoom);",
+          "rule": "Cutscene minimum zoom.",
+          "used_by": [
+            "SourceRendererState.source_renderer_update_state"
+          ]
+        },
+        "max_zoom": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "            baseTarget = Mathf.lerp(minZoom, maxZoom, control.input.logicCutsceneZoom);",
+          "rule": "Cutscene maximum zoom.",
+          "used_by": [
+            "SourceRendererState.source_renderer_update_state"
+          ]
+        },
+        "min_zoom_in_game": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        float dest = Mathf.clamp(Mathf.round(baseTarget, 0.5f), minScale(), maxScale());",
+          "rule": "Prior in-game minimum zoom read by minScale.",
+          "used_by": [
+            "SourceRendererState.source_renderer_update_state"
+          ]
+        },
+        "max_zoom_in_game": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        float dest = Mathf.clamp(Mathf.round(baseTarget, 0.5f), minScale(), maxScale());",
+          "rule": "Prior in-game maximum zoom read by maxScale.",
+          "used_by": [
+            "SourceRendererState.source_renderer_update_state"
+          ]
+        },
+        "scl": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        float dest = Mathf.clamp(Mathf.round(baseTarget, 0.5f), minScale(), maxScale());",
+          "rule": "Arc Scl factor for minScale and maxScale.",
+          "used_by": [
+            "SourceRendererState.source_renderer_update_state"
+          ]
+        },
+        "debug_scale": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        float dest = Mathf.clamp(Mathf.round(baseTarget, 0.5f), minScale(), maxScale());",
+          "rule": "Arc Scl debug factor.",
+          "used_by": [
+            "SourceRendererState.source_renderer_update_state"
+          ]
+        },
+        "delta": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "            if(!state.isPaused()) landTime -= Time.delta;",
+          "rule": "Frame delta for lerpDelta and timers.",
+          "used_by": [
+            "SourceRendererState.source_renderer_update_state"
+          ]
+        },
+        "settings": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        unitLaserOpacity = settings.getInt(\"unitlaseropacity\") / 100f;",
+          "rule": "Resolved settings values by key.",
+          "used_by": [
+            "SourceRendererState.source_renderer_update_state"
+          ]
+        },
+        "settings_throw_key": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        unitLaserOpacity = settings.getInt(\"unitlaseropacity\") / 100f;",
+          "rule": "Settings key whose read throws, empty for none.",
+          "used_by": [
+            "SourceRendererState.source_renderer_update_state"
+          ]
+        },
+        "prior_fields": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        unitLaserOpacity = settings.getInt(\"unitlaseropacity\") / 100f;",
+          "rule": "Static and instance fields before the settings reads.",
+          "used_by": [
+            "SourceRendererState.source_renderer_update_state"
+          ]
+        },
+        "launch_animator_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        if(launchAnimator == null) landTime = 0f;",
+          "rule": "Whether a launch animator is set.",
+          "used_by": [
+            "SourceRendererState.source_renderer_update_state"
+          ]
+        },
+        "land_time": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        if(landTime > 0){",
+          "rule": "Landing timer before the frame.",
+          "used_by": [
+            "SourceRendererState.source_renderer_update_state"
+          ]
+        },
+        "weather_alpha": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "            weatherAlpha = 0f;",
+          "rule": "Weather alpha before the frame.",
+          "used_by": [
+            "SourceRendererState.source_renderer_update_state"
+          ]
+        },
+        "paused": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "            if(!state.isPaused()) launchAnimator.updateLaunch();",
+          "rule": "Whether the game is paused.",
+          "used_by": [
+            "SourceRendererState.source_renderer_update_state"
+          ]
+        },
+        "zoom_launch": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "            camerascale = launchAnimator.zoomLaunch();",
+          "rule": "Zoom the animator reports.",
+          "used_by": [
+            "SourceRendererState.source_renderer_update_state"
+          ]
+        },
+        "update_launch_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "            if(!state.isPaused()) launchAnimator.updateLaunch();",
+          "rule": "Whether updateLaunch throws.",
+          "used_by": [
+            "SourceRendererState.source_renderer_update_state"
+          ]
+        },
+        "zoom_launch_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "            camerascale = launchAnimator.zoomLaunch();",
+          "rule": "Whether zoomLaunch throws.",
+          "used_by": [
+            "SourceRendererState.source_renderer_update_state"
+          ]
+        },
+        "end_launch_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "            launchAnimator.endLaunch();",
+          "rule": "Whether endLaunch throws.",
+          "used_by": [
+            "SourceRendererState.source_renderer_update_state"
+          ]
+        },
+        "graphics_width": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        camera.width = graphics.getWidth() / camerascale;",
+          "rule": "Graphics width in pixels.",
+          "used_by": [
+            "SourceRendererState.source_renderer_update_state"
+          ]
+        },
+        "graphics_height": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        camera.height = graphics.getHeight() / camerascale;",
+          "rule": "Graphics height in pixels.",
+          "used_by": [
+            "SourceRendererState.source_renderer_update_state"
+          ]
+        },
+        "prior_camera_width": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        camera.width = graphics.getWidth() / camerascale;",
+          "rule": "Camera width before resize.",
+          "used_by": [
+            "SourceRendererState.source_renderer_update_state"
+          ]
+        },
+        "prior_camera_height": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        camera.height = graphics.getHeight() / camerascale;",
+          "rule": "Camera height before resize.",
+          "used_by": [
+            "SourceRendererState.source_renderer_update_state"
+          ]
+        },
+        "lod_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        Lod.update();",
+          "rule": "Whether Lod update throws.",
+          "used_by": [
+            "SourceRendererState.source_renderer_update_state"
+          ]
+        },
+        "is_menu": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        if(state.isMenu()){",
+          "rule": "Whether the state is menu.",
+          "used_by": [
+            "SourceRendererState.source_renderer_update_state"
+          ]
+        },
+        "clear_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "            graphics.clear(Color.black);",
+          "rule": "Whether clearing throws.",
+          "used_by": [
+            "SourceRendererState.source_renderer_update_state"
+          ]
+        },
+        "minimap_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "            minimap.update();",
+          "rule": "Whether minimap update throws.",
+          "used_by": [
+            "SourceRendererState.source_renderer_update_state"
+          ]
+        },
+        "shake_time": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "            if(shakeTime > 0){",
+          "rule": "Shake duration left.",
+          "used_by": [
+            "SourceRendererState.source_renderer_update_state"
+          ]
+        },
+        "shake_intensity": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "                float intensity = shakeIntensity * (settings.getInt(\"screenshake\", 4) / 4f) * 0.75f;",
+          "rule": "Shake intensity before the frame.",
+          "used_by": [
+            "SourceRendererState.source_renderer_update_state"
+          ]
+        },
+        "shake_reduction": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "                shakeIntensity -= shakeReduction * Time.delta;",
+          "rule": "Shake intensity reduction rate.",
+          "used_by": [
+            "SourceRendererState.source_renderer_update_state"
+          ]
+        },
+        "random_direction_x": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "                camShakeOffset.setToRandomDirection().scl(Mathf.random(intensity));",
+          "rule": "Random unit direction x component.",
+          "used_by": [
+            "SourceRendererState.source_renderer_update_state"
+          ]
+        },
+        "random_direction_y": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "                camShakeOffset.setToRandomDirection().scl(Mathf.random(intensity));",
+          "rule": "Random unit direction y component.",
+          "used_by": [
+            "SourceRendererState.source_renderer_update_state"
+          ]
+        },
+        "random_intensity": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "                camShakeOffset.setToRandomDirection().scl(Mathf.random(intensity));",
+          "rule": "Random magnitude below the scaled intensity.",
+          "used_by": [
+            "SourceRendererState.source_renderer_update_state"
+          ]
+        },
+        "camera_position_x": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "                camera.position.add(camShakeOffset);",
+          "rule": "Camera x before shake.",
+          "used_by": [
+            "SourceRendererState.source_renderer_update_state"
+          ]
+        },
+        "camera_position_y": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "                camera.position.add(camShakeOffset);",
+          "rule": "Camera y before shake.",
+          "used_by": [
+            "SourceRendererState.source_renderer_update_state"
+          ]
+        },
+        "cam_shake_offset_x": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "                camShakeOffset.setZero();",
+          "rule": "Shake offset x before the frame.",
+          "used_by": [
+            "SourceRendererState.source_renderer_update_state"
+          ]
+        },
+        "cam_shake_offset_y": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "                camShakeOffset.setZero();",
+          "rule": "Shake offset y before the frame.",
+          "used_by": [
+            "SourceRendererState.source_renderer_update_state"
+          ]
+        },
+        "pixelate_draw_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "                pixelator.drawPixelate();",
+          "rule": "Whether pixelated draw throws.",
+          "used_by": [
+            "SourceRendererState.source_renderer_update_state"
+          ]
+        },
+        "draw_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "            if(renderer.pixelate){",
+          "rule": "Whether the unported draw callee throws.",
+          "used_by": [
+            "SourceRendererState.source_renderer_update_state"
+          ]
+        },
+        "gl_errors": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        if(glErrors < maxGlErrors && graphics.getFrameId() % 10 == 0){",
+          "rule": "GL errors already logged.",
+          "used_by": [
+            "SourceRendererState.source_renderer_update_state"
+          ]
+        },
+        "frame_id": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        if(glErrors < maxGlErrors && graphics.getFrameId() % 10 == 0){",
+          "rule": "Graphics frame id.",
+          "used_by": [
+            "SourceRendererState.source_renderer_update_state"
+          ]
+        },
+        "gl_error": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "            int error = Gl.getError();",
+          "rule": "GL error code the probe returns.",
+          "used_by": [
+            "SourceRendererState.source_renderer_update_state"
+          ]
+        },
+        "gl_get_error_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "            int error = Gl.getError();",
+          "rule": "Whether the GL probe throws.",
+          "used_by": [
+            "SourceRendererState.source_renderer_update_state"
+          ]
+        },
+        "log_err_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "                Log.err(\"[GL] Error: @\", message);",
+          "rule": "Whether logging the GL error throws.",
+          "used_by": [
+            "SourceRendererState.source_renderer_update_state"
+          ]
+        },
+        "perf_begin_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        PerfCounter.render.begin();",
+          "rule": "Whether beginning the counter throws.",
+          "used_by": [
+            "SourceRendererState.source_renderer_update_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08RendererUpdateProof",
+      "rule": "Source-backed Renderer.update() state."
+    },
+    "source_renderer_update_state_result": {
+      "status": "active",
+      "owner": "SourceRendererState.source_renderer_update_state",
+      "source_slice": "N2948",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        PerfCounter.render.begin();",
+          "rule": "Ordered descriptor ops for the frame.",
+          "used_by": [
+            "SourceRendererState.source_renderer_update_state"
+          ]
+        },
+        "base_target": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        float baseTarget = targetscale;",
+          "rule": "Base target scale after the cutscene leg.",
+          "used_by": [
+            "SourceRendererState.source_renderer_update_state"
+          ]
+        },
+        "dest": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        float dest = Mathf.clamp(Mathf.round(baseTarget, 0.5f), minScale(), maxScale());",
+          "rule": "Destination scale after round and clamp.",
+          "used_by": [
+            "SourceRendererState.source_renderer_update_state"
+          ]
+        },
+        "camerascale": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        camerascale = Mathf.lerpDelta(camerascale, dest, 0.1f);",
+          "rule": "Camera scale after the frame.",
+          "used_by": [
+            "SourceRendererState.source_renderer_update_state"
+          ]
+        },
+        "fields": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        pixelate = settings.getBool(\"pixelate\");",
+          "rule": "Fields after the settings reads.",
+          "used_by": [
+            "SourceRendererState.source_renderer_update_state"
+          ]
+        },
+        "weather_alpha": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "            weatherAlpha = Mathf.lerpDelta(weatherAlpha, 1f, 0.08f);",
+          "rule": "Weather alpha after the frame.",
+          "used_by": [
+            "SourceRendererState.source_renderer_update_state"
+          ]
+        },
+        "land_time": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        if(launchAnimator == null) landTime = 0f;",
+          "rule": "Landing timer after the frame.",
+          "used_by": [
+            "SourceRendererState.source_renderer_update_state"
+          ]
+        },
+        "launch_animator_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "            launchAnimator = null;",
+          "rule": "Whether the animator remains set.",
+          "used_by": [
+            "SourceRendererState.source_renderer_update_state"
+          ]
+        },
+        "camera_width": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        camera.width = graphics.getWidth() / camerascale;",
+          "rule": "Camera width after resize.",
+          "used_by": [
+            "SourceRendererState.source_renderer_update_state"
+          ]
+        },
+        "camera_height": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        camera.height = graphics.getHeight() / camerascale;",
+          "rule": "Camera height after resize.",
+          "used_by": [
+            "SourceRendererState.source_renderer_update_state"
+          ]
+        },
+        "camera_position_x": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "            camera.position.sub(camShakeOffset);",
+          "rule": "Camera x after shake handling.",
+          "used_by": [
+            "SourceRendererState.source_renderer_update_state"
+          ]
+        },
+        "camera_position_y": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "            camera.position.sub(camShakeOffset);",
+          "rule": "Camera y after shake handling.",
+          "used_by": [
+            "SourceRendererState.source_renderer_update_state"
+          ]
+        },
+        "cam_shake_offset_x": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "                camShakeOffset.setToRandomDirection().scl(Mathf.random(intensity));",
+          "rule": "Shake offset x after the frame.",
+          "used_by": [
+            "SourceRendererState.source_renderer_update_state"
+          ]
+        },
+        "cam_shake_offset_y": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "                camShakeOffset.setToRandomDirection().scl(Mathf.random(intensity));",
+          "rule": "Shake offset y after the frame.",
+          "used_by": [
+            "SourceRendererState.source_renderer_update_state"
+          ]
+        },
+        "shake_time": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "                shakeTime -= Time.delta;",
+          "rule": "Shake duration after the frame.",
+          "used_by": [
+            "SourceRendererState.source_renderer_update_state"
+          ]
+        },
+        "shake_intensity": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "                shakeIntensity = Mathf.clamp(shakeIntensity, 0f, 100f);",
+          "rule": "Shake intensity after the frame.",
+          "used_by": [
+            "SourceRendererState.source_renderer_update_state"
+          ]
+        },
+        "gl_errors": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "                glErrors ++;",
+          "rule": "GL errors logged after the frame.",
+          "used_by": [
+            "SourceRendererState.source_renderer_update_state"
+          ]
+        },
+        "gl_message": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "                String message = switch(error){",
+          "rule": "GL error message, else null.",
+          "used_by": [
+            "SourceRendererState.source_renderer_update_state"
+          ]
+        },
+        "perf_ended": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        PerfCounter.render.end();",
+          "rule": "True once the counter ended.",
+          "used_by": [
+            "SourceRendererState.source_renderer_update_state"
+          ]
+        },
+        "thrown_stage": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        PerfCounter.render.begin();",
+          "rule": "Propagating throw stage, else null.",
+          "used_by": [
+            "SourceRendererState.source_renderer_update_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08RendererUpdateProof",
+      "rule": "Source-backed Renderer.update() state."
     }
   },
   "version": 1

@@ -174016,6 +174016,285 @@
       ],
       "runtime_proof": "/root/C08ControlUpdateProof",
       "rule": "Source-backed Control.update() state."
+    },
+    "SourceRendererState.source_renderer_update_state": {
+      "status": "active",
+      "source_slice": "N2948",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "source_method": "Renderer.update()",
+      "params": [
+        {
+          "name": "targetscale",
+          "type": "float",
+          "schema": "source_renderer_update_state_input.targetscale"
+        },
+        {
+          "name": "camerascale",
+          "type": "float",
+          "schema": "source_renderer_update_state_input.camerascale"
+        },
+        {
+          "name": "logic_cutscene",
+          "type": "bool",
+          "schema": "source_renderer_update_state_input.logic_cutscene"
+        },
+        {
+          "name": "logic_cutscene_zoom",
+          "type": "float",
+          "schema": "source_renderer_update_state_input.logic_cutscene_zoom"
+        },
+        {
+          "name": "min_zoom",
+          "type": "float",
+          "schema": "source_renderer_update_state_input.min_zoom"
+        },
+        {
+          "name": "max_zoom",
+          "type": "float",
+          "schema": "source_renderer_update_state_input.max_zoom"
+        },
+        {
+          "name": "min_zoom_in_game",
+          "type": "float",
+          "schema": "source_renderer_update_state_input.min_zoom_in_game"
+        },
+        {
+          "name": "max_zoom_in_game",
+          "type": "float",
+          "schema": "source_renderer_update_state_input.max_zoom_in_game"
+        },
+        {
+          "name": "scl",
+          "type": "float",
+          "schema": "source_renderer_update_state_input.scl"
+        },
+        {
+          "name": "debug_scale",
+          "type": "float",
+          "schema": "source_renderer_update_state_input.debug_scale"
+        },
+        {
+          "name": "delta",
+          "type": "float",
+          "schema": "source_renderer_update_state_input.delta"
+        },
+        {
+          "name": "settings",
+          "type": "Dictionary",
+          "schema": "source_renderer_update_state_input.settings"
+        },
+        {
+          "name": "settings_throw_key",
+          "type": "String",
+          "schema": "source_renderer_update_state_input.settings_throw_key"
+        },
+        {
+          "name": "prior_fields",
+          "type": "Dictionary",
+          "schema": "source_renderer_update_state_input.prior_fields"
+        },
+        {
+          "name": "launch_animator_present",
+          "type": "bool",
+          "schema": "source_renderer_update_state_input.launch_animator_present"
+        },
+        {
+          "name": "land_time",
+          "type": "float",
+          "schema": "source_renderer_update_state_input.land_time"
+        },
+        {
+          "name": "weather_alpha",
+          "type": "float",
+          "schema": "source_renderer_update_state_input.weather_alpha"
+        },
+        {
+          "name": "paused",
+          "type": "bool",
+          "schema": "source_renderer_update_state_input.paused"
+        },
+        {
+          "name": "zoom_launch",
+          "type": "float",
+          "schema": "source_renderer_update_state_input.zoom_launch"
+        },
+        {
+          "name": "update_launch_throws",
+          "type": "bool",
+          "schema": "source_renderer_update_state_input.update_launch_throws"
+        },
+        {
+          "name": "zoom_launch_throws",
+          "type": "bool",
+          "schema": "source_renderer_update_state_input.zoom_launch_throws"
+        },
+        {
+          "name": "end_launch_throws",
+          "type": "bool",
+          "schema": "source_renderer_update_state_input.end_launch_throws"
+        },
+        {
+          "name": "graphics_width",
+          "type": "int",
+          "schema": "source_renderer_update_state_input.graphics_width"
+        },
+        {
+          "name": "graphics_height",
+          "type": "int",
+          "schema": "source_renderer_update_state_input.graphics_height"
+        },
+        {
+          "name": "prior_camera_width",
+          "type": "float",
+          "schema": "source_renderer_update_state_input.prior_camera_width"
+        },
+        {
+          "name": "prior_camera_height",
+          "type": "float",
+          "schema": "source_renderer_update_state_input.prior_camera_height"
+        },
+        {
+          "name": "lod_throws",
+          "type": "bool",
+          "schema": "source_renderer_update_state_input.lod_throws"
+        },
+        {
+          "name": "is_menu",
+          "type": "bool",
+          "schema": "source_renderer_update_state_input.is_menu"
+        },
+        {
+          "name": "clear_throws",
+          "type": "bool",
+          "schema": "source_renderer_update_state_input.clear_throws"
+        },
+        {
+          "name": "minimap_throws",
+          "type": "bool",
+          "schema": "source_renderer_update_state_input.minimap_throws"
+        },
+        {
+          "name": "shake_time",
+          "type": "float",
+          "schema": "source_renderer_update_state_input.shake_time"
+        },
+        {
+          "name": "shake_intensity",
+          "type": "float",
+          "schema": "source_renderer_update_state_input.shake_intensity"
+        },
+        {
+          "name": "shake_reduction",
+          "type": "float",
+          "schema": "source_renderer_update_state_input.shake_reduction"
+        },
+        {
+          "name": "random_direction_x",
+          "type": "float",
+          "schema": "source_renderer_update_state_input.random_direction_x"
+        },
+        {
+          "name": "random_direction_y",
+          "type": "float",
+          "schema": "source_renderer_update_state_input.random_direction_y"
+        },
+        {
+          "name": "random_intensity",
+          "type": "float",
+          "schema": "source_renderer_update_state_input.random_intensity"
+        },
+        {
+          "name": "camera_position_x",
+          "type": "float",
+          "schema": "source_renderer_update_state_input.camera_position_x"
+        },
+        {
+          "name": "camera_position_y",
+          "type": "float",
+          "schema": "source_renderer_update_state_input.camera_position_y"
+        },
+        {
+          "name": "cam_shake_offset_x",
+          "type": "float",
+          "schema": "source_renderer_update_state_input.cam_shake_offset_x"
+        },
+        {
+          "name": "cam_shake_offset_y",
+          "type": "float",
+          "schema": "source_renderer_update_state_input.cam_shake_offset_y"
+        },
+        {
+          "name": "pixelate_draw_throws",
+          "type": "bool",
+          "schema": "source_renderer_update_state_input.pixelate_draw_throws"
+        },
+        {
+          "name": "draw_throws",
+          "type": "bool",
+          "schema": "source_renderer_update_state_input.draw_throws"
+        },
+        {
+          "name": "gl_errors",
+          "type": "int",
+          "schema": "source_renderer_update_state_input.gl_errors"
+        },
+        {
+          "name": "frame_id",
+          "type": "int",
+          "schema": "source_renderer_update_state_input.frame_id"
+        },
+        {
+          "name": "gl_error",
+          "type": "int",
+          "schema": "source_renderer_update_state_input.gl_error"
+        },
+        {
+          "name": "gl_get_error_throws",
+          "type": "bool",
+          "schema": "source_renderer_update_state_input.gl_get_error_throws"
+        },
+        {
+          "name": "log_err_throws",
+          "type": "bool",
+          "schema": "source_renderer_update_state_input.log_err_throws"
+        },
+        {
+          "name": "perf_begin_throws",
+          "type": "bool",
+          "schema": "source_renderer_update_state_input.perf_begin_throws"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "base_target",
+        "dest",
+        "camerascale",
+        "fields",
+        "weather_alpha",
+        "land_time",
+        "launch_animator_present",
+        "camera_width",
+        "camera_height",
+        "camera_position_x",
+        "camera_position_y",
+        "cam_shake_offset_x",
+        "cam_shake_offset_y",
+        "shake_time",
+        "shake_intensity",
+        "gl_errors",
+        "gl_message",
+        "perf_ended",
+        "thrown_stage"
+      ],
+      "tests": [
+        "test_c08_renderer_update_registration",
+        "test_all_c08_renderer_update_input_evidence_is_exact",
+        "test_renderer_update_state",
+        "test_reference_graph_and_actual_c08_renderer_update"
+      ],
+      "runtime_proof": "/root/C08RendererUpdateProof",
+      "rule": "Source-backed Renderer.update() state."
     }
   },
   "policy": {
