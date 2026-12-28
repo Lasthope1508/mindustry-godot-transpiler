@@ -175605,6 +175605,417 @@
       ],
       "runtime_proof": "/root/C08RendererDrawProof",
       "rule": "Source-backed Renderer.draw() state."
+    },
+    "SourceContentRegistryRuntimeState.source_planet_draw_borders_state": {
+      "status": "active",
+      "source_slice": "N2954",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "source_method": "Planet.drawBorders(VertexBatch3D,Sector,Color,float)",
+      "params": [
+        {
+          "name": "batch_null",
+          "type": "bool",
+          "schema": "source_planet_draw_borders_state_input.batch_null"
+        },
+        {
+          "name": "sector_null",
+          "type": "bool",
+          "schema": "source_planet_draw_borders_state_input.sector_null"
+        },
+        {
+          "name": "tile_null",
+          "type": "bool",
+          "schema": "source_planet_draw_borders_state_input.tile_null"
+        },
+        {
+          "name": "corners_null",
+          "type": "bool",
+          "schema": "source_planet_draw_borders_state_input.corners_null"
+        },
+        {
+          "name": "corners",
+          "type": "Array",
+          "schema": "source_planet_draw_borders_state_input.corners"
+        },
+        {
+          "name": "base_null",
+          "type": "bool",
+          "schema": "source_planet_draw_borders_state_input.base_null"
+        },
+        {
+          "name": "base",
+          "type": "Color",
+          "schema": "source_planet_draw_borders_state_input.base"
+        },
+        {
+          "name": "alpha",
+          "type": "float",
+          "schema": "source_planet_draw_borders_state_input.alpha"
+        },
+        {
+          "name": "global_time",
+          "type": "float",
+          "schema": "source_planet_draw_borders_state_input.global_time"
+        },
+        {
+          "name": "radius",
+          "type": "float",
+          "schema": "source_planet_draw_borders_state_input.radius"
+        },
+        {
+          "name": "outline_rad",
+          "type": "float",
+          "schema": "source_planet_draw_borders_state_input.outline_rad"
+        },
+        {
+          "name": "prior_color",
+          "type": "Color",
+          "schema": "source_planet_draw_borders_state_input.prior_color"
+        },
+        {
+          "name": "prior_tmp31",
+          "type": "Vector3",
+          "schema": "source_planet_draw_borders_state_input.prior_tmp31"
+        },
+        {
+          "name": "prior_tmp32",
+          "type": "Vector3",
+          "schema": "source_planet_draw_borders_state_input.prior_tmp32"
+        },
+        {
+          "name": "prior_tmp33",
+          "type": "Vector3",
+          "schema": "source_planet_draw_borders_state_input.prior_tmp33"
+        },
+        {
+          "name": "throw_at",
+          "type": "String",
+          "schema": "source_planet_draw_borders_state_input.throw_at"
+        },
+        {
+          "name": "throw_call",
+          "type": "int",
+          "schema": "source_planet_draw_borders_state_input.throw_call"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "color",
+        "r1",
+        "r2",
+        "tmp31",
+        "tmp32",
+        "tmp33",
+        "thrown_error",
+        "thrown_stage"
+      ],
+      "tests": [
+        "test_c08_planet_draw_borders_registration",
+        "test_all_c08_planet_draw_borders_input_evidence_is_exact",
+        "test_planet_draw_borders_state",
+        "test_reference_graph_and_actual_c08_planet_draw_borders"
+      ],
+      "runtime_proof": "/root/C08PlanetDrawBordersProof",
+      "rule": "Source-backed Planet.drawBorders(VertexBatch3D,Sector,Color,float) state."
+    },
+    "SourceContentRegistryRuntimeState.source_planet_draw_selection_state": {
+      "status": "active",
+      "source_slice": "N2954",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "source_method": "Planet.drawSelection(VertexBatch3D,Sector,Color,float,float)",
+      "params": [
+        {
+          "name": "batch_null",
+          "type": "bool",
+          "schema": "source_planet_draw_selection_state_input.batch_null"
+        },
+        {
+          "name": "sector_null",
+          "type": "bool",
+          "schema": "source_planet_draw_selection_state_input.sector_null"
+        },
+        {
+          "name": "tile_null",
+          "type": "bool",
+          "schema": "source_planet_draw_selection_state_input.tile_null"
+        },
+        {
+          "name": "corners_null",
+          "type": "bool",
+          "schema": "source_planet_draw_selection_state_input.corners_null"
+        },
+        {
+          "name": "corners",
+          "type": "Array",
+          "schema": "source_planet_draw_selection_state_input.corners"
+        },
+        {
+          "name": "tile_v",
+          "type": "Variant",
+          "schema": "source_planet_draw_selection_state_input.tile_v"
+        },
+        {
+          "name": "color",
+          "type": "Variant",
+          "schema": "source_planet_draw_selection_state_input.color"
+        },
+        {
+          "name": "stroke",
+          "type": "float",
+          "schema": "source_planet_draw_selection_state_input.stroke"
+        },
+        {
+          "name": "length",
+          "type": "float",
+          "schema": "source_planet_draw_selection_state_input.length"
+        },
+        {
+          "name": "outline_rad",
+          "type": "float",
+          "schema": "source_planet_draw_selection_state_input.outline_rad"
+        },
+        {
+          "name": "radius",
+          "type": "float",
+          "schema": "source_planet_draw_selection_state_input.radius"
+        },
+        {
+          "name": "prior_tmp31",
+          "type": "Vector3",
+          "schema": "source_planet_draw_selection_state_input.prior_tmp31"
+        },
+        {
+          "name": "prior_tmp32",
+          "type": "Vector3",
+          "schema": "source_planet_draw_selection_state_input.prior_tmp32"
+        },
+        {
+          "name": "throw_at",
+          "type": "String",
+          "schema": "source_planet_draw_selection_state_input.throw_at"
+        },
+        {
+          "name": "throw_call",
+          "type": "int",
+          "schema": "source_planet_draw_selection_state_input.throw_call"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "arad",
+        "corners_after",
+        "tile_v_after",
+        "tmp31",
+        "tmp32",
+        "thrown_error",
+        "thrown_stage"
+      ],
+      "tests": [
+        "test_c08_planet_draw_selection_registration",
+        "test_all_c08_planet_draw_selection_input_evidence_is_exact",
+        "test_planet_draw_selection_state",
+        "test_reference_graph_and_actual_c08_planet_draw_selection"
+      ],
+      "runtime_proof": "/root/C08PlanetDrawSelectionProof",
+      "rule": "Source-backed Planet.drawSelection(VertexBatch3D,Sector,Color,float,float) state."
+    },
+    "SourceContentRegistryRuntimeState.source_planet_draw_borders_state; SourceContentRegistryRuntimeState.source_planet_draw_selection_state": {
+      "status": "active",
+      "source_slice": "N2954",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "source_method": "Planet.drawBorders(VertexBatch3D,Sector,Color,float); Planet.drawSelection(VertexBatch3D,Sector,Color,float,float)",
+      "params": [
+        {
+          "name": "batch_null",
+          "type": "bool",
+          "schema": "source_planet_draw_borders_state_input.batch_null"
+        },
+        {
+          "name": "sector_null",
+          "type": "bool",
+          "schema": "source_planet_draw_borders_state_input.sector_null"
+        },
+        {
+          "name": "tile_null",
+          "type": "bool",
+          "schema": "source_planet_draw_borders_state_input.tile_null"
+        },
+        {
+          "name": "corners_null",
+          "type": "bool",
+          "schema": "source_planet_draw_borders_state_input.corners_null"
+        },
+        {
+          "name": "corners",
+          "type": "Array",
+          "schema": "source_planet_draw_borders_state_input.corners"
+        },
+        {
+          "name": "base_null",
+          "type": "bool",
+          "schema": "source_planet_draw_borders_state_input.base_null"
+        },
+        {
+          "name": "base",
+          "type": "Color",
+          "schema": "source_planet_draw_borders_state_input.base"
+        },
+        {
+          "name": "alpha",
+          "type": "float",
+          "schema": "source_planet_draw_borders_state_input.alpha"
+        },
+        {
+          "name": "global_time",
+          "type": "float",
+          "schema": "source_planet_draw_borders_state_input.global_time"
+        },
+        {
+          "name": "radius",
+          "type": "float",
+          "schema": "source_planet_draw_borders_state_input.radius"
+        },
+        {
+          "name": "outline_rad",
+          "type": "float",
+          "schema": "source_planet_draw_borders_state_input.outline_rad"
+        },
+        {
+          "name": "prior_color",
+          "type": "Color",
+          "schema": "source_planet_draw_borders_state_input.prior_color"
+        },
+        {
+          "name": "prior_tmp31",
+          "type": "Vector3",
+          "schema": "source_planet_draw_borders_state_input.prior_tmp31"
+        },
+        {
+          "name": "prior_tmp32",
+          "type": "Vector3",
+          "schema": "source_planet_draw_borders_state_input.prior_tmp32"
+        },
+        {
+          "name": "prior_tmp33",
+          "type": "Vector3",
+          "schema": "source_planet_draw_borders_state_input.prior_tmp33"
+        },
+        {
+          "name": "throw_at",
+          "type": "String",
+          "schema": "source_planet_draw_borders_state_input.throw_at"
+        },
+        {
+          "name": "throw_call",
+          "type": "int",
+          "schema": "source_planet_draw_borders_state_input.throw_call"
+        },
+        {
+          "name": "batch_null",
+          "type": "bool",
+          "schema": "source_planet_draw_selection_state_input.batch_null"
+        },
+        {
+          "name": "sector_null",
+          "type": "bool",
+          "schema": "source_planet_draw_selection_state_input.sector_null"
+        },
+        {
+          "name": "tile_null",
+          "type": "bool",
+          "schema": "source_planet_draw_selection_state_input.tile_null"
+        },
+        {
+          "name": "corners_null",
+          "type": "bool",
+          "schema": "source_planet_draw_selection_state_input.corners_null"
+        },
+        {
+          "name": "corners",
+          "type": "Array",
+          "schema": "source_planet_draw_selection_state_input.corners"
+        },
+        {
+          "name": "tile_v",
+          "type": "Variant",
+          "schema": "source_planet_draw_selection_state_input.tile_v"
+        },
+        {
+          "name": "color",
+          "type": "Variant",
+          "schema": "source_planet_draw_selection_state_input.color"
+        },
+        {
+          "name": "stroke",
+          "type": "float",
+          "schema": "source_planet_draw_selection_state_input.stroke"
+        },
+        {
+          "name": "length",
+          "type": "float",
+          "schema": "source_planet_draw_selection_state_input.length"
+        },
+        {
+          "name": "outline_rad",
+          "type": "float",
+          "schema": "source_planet_draw_selection_state_input.outline_rad"
+        },
+        {
+          "name": "radius",
+          "type": "float",
+          "schema": "source_planet_draw_selection_state_input.radius"
+        },
+        {
+          "name": "prior_tmp31",
+          "type": "Vector3",
+          "schema": "source_planet_draw_selection_state_input.prior_tmp31"
+        },
+        {
+          "name": "prior_tmp32",
+          "type": "Vector3",
+          "schema": "source_planet_draw_selection_state_input.prior_tmp32"
+        },
+        {
+          "name": "throw_at",
+          "type": "String",
+          "schema": "source_planet_draw_selection_state_input.throw_at"
+        },
+        {
+          "name": "throw_call",
+          "type": "int",
+          "schema": "source_planet_draw_selection_state_input.throw_call"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "color",
+        "r1",
+        "r2",
+        "tmp31",
+        "tmp32",
+        "tmp33",
+        "thrown_error",
+        "thrown_stage",
+        "arad",
+        "corners_after",
+        "tile_v_after"
+      ],
+      "tests": [
+        "test_c08_planet_draw_borders_registration",
+        "test_all_c08_planet_draw_borders_input_evidence_is_exact",
+        "test_planet_draw_borders_state",
+        "test_reference_graph_and_actual_c08_planet_draw_borders",
+        "test_c08_planet_draw_selection_registration",
+        "test_all_c08_planet_draw_selection_input_evidence_is_exact",
+        "test_planet_draw_selection_state",
+        "test_reference_graph_and_actual_c08_planet_draw_selection"
+      ],
+      "runtime_proof": "/root/C08PlanetDrawBordersProof; /root/C08PlanetDrawSelectionProof",
+      "canonical_contract": "source_api_contracts.SourceContentRegistryRuntimeState.source_planet_draw_borders_state; SourceContentRegistryRuntimeState.source_planet_draw_selection_state",
+      "rule": "Source-backed Planet.drawBorders(VertexBatch3D,Sector,Color,float); Planet.drawSelection(VertexBatch3D,Sector,Color,float,float) state."
     }
   },
   "policy": {

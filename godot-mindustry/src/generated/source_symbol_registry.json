@@ -410297,6 +410297,790 @@
         "test_reference_graph_and_actual_c08_renderer_draw"
       ],
       "runtime_proof": "/root/C08RendererDrawProof"
+    },
+    "source_planet_draw_borders_state_input.batch_null": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_draw_borders_state",
+      "godot_symbol": "source_planet_draw_borders_state_input.batch_null",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.drawBorders(VertexBatch3D,Sector,Color,float)",
+      "java_expr": "    public void drawBorders(VertexBatch3D batch, Sector sector, Color base, float alpha){",
+      "rule": "True when batch is null; explodes at the first tri2 after tmp vectors computed.",
+      "tests": [
+        "test_c08_planet_draw_borders_registration",
+        "test_all_c08_planet_draw_borders_input_evidence_is_exact",
+        "test_planet_draw_borders_state",
+        "test_reference_graph_and_actual_c08_planet_draw_borders"
+      ],
+      "runtime_proof": "/root/C08PlanetDrawBordersProof"
+    },
+    "source_planet_draw_borders_state_input.sector_null": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_draw_borders_state",
+      "godot_symbol": "source_planet_draw_borders_state_input.sector_null",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.drawBorders(VertexBatch3D,Sector,Color,float)",
+      "java_expr": "        for(int i = 0; i < sector.tile.corners.length; i++){",
+      "rule": "True when sector is null; explodes after color and radii.",
+      "tests": [
+        "test_c08_planet_draw_borders_registration",
+        "test_all_c08_planet_draw_borders_input_evidence_is_exact",
+        "test_planet_draw_borders_state",
+        "test_reference_graph_and_actual_c08_planet_draw_borders"
+      ],
+      "runtime_proof": "/root/C08PlanetDrawBordersProof"
+    },
+    "source_planet_draw_borders_state_input.tile_null": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_draw_borders_state",
+      "godot_symbol": "source_planet_draw_borders_state_input.tile_null",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.drawBorders(VertexBatch3D,Sector,Color,float)",
+      "java_expr": "        for(int i = 0; i < sector.tile.corners.length; i++){",
+      "rule": "True when sector.tile is null; same stage as sector null.",
+      "tests": [
+        "test_c08_planet_draw_borders_registration",
+        "test_all_c08_planet_draw_borders_input_evidence_is_exact",
+        "test_planet_draw_borders_state",
+        "test_reference_graph_and_actual_c08_planet_draw_borders"
+      ],
+      "runtime_proof": "/root/C08PlanetDrawBordersProof"
+    },
+    "source_planet_draw_borders_state_input.corners_null": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_draw_borders_state",
+      "godot_symbol": "source_planet_draw_borders_state_input.corners_null",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.drawBorders(VertexBatch3D,Sector,Color,float)",
+      "java_expr": "        for(int i = 0; i < sector.tile.corners.length; i++){",
+      "rule": "True when corners array is null; explodes at length.",
+      "tests": [
+        "test_c08_planet_draw_borders_registration",
+        "test_all_c08_planet_draw_borders_input_evidence_is_exact",
+        "test_planet_draw_borders_state",
+        "test_reference_graph_and_actual_c08_planet_draw_borders"
+      ],
+      "runtime_proof": "/root/C08PlanetDrawBordersProof"
+    },
+    "source_planet_draw_borders_state_input.corners": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_draw_borders_state",
+      "godot_symbol": "source_planet_draw_borders_state_input.corners",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.drawBorders(VertexBatch3D,Sector,Color,float)",
+      "java_expr": "            Corner c = sector.tile.corners[i], next = sector.tile.corners[(i+1) % sector.tile.corners.length];",
+      "rule": "Corner vectors in order, null element for a null corner; wrap to next.",
+      "tests": [
+        "test_c08_planet_draw_borders_registration",
+        "test_all_c08_planet_draw_borders_input_evidence_is_exact",
+        "test_planet_draw_borders_state",
+        "test_reference_graph_and_actual_c08_planet_draw_borders"
+      ],
+      "runtime_proof": "/root/C08PlanetDrawBordersProof"
+    },
+    "source_planet_draw_borders_state_input.base_null": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_draw_borders_state",
+      "godot_symbol": "source_planet_draw_borders_state_input.base_null",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.drawBorders(VertexBatch3D,Sector,Color,float)",
+      "java_expr": "        Color color = Tmp.c1.set(base).a((base.a + 0.3f + Mathf.absin(Time.globalTime, 5f, 0.3f)) * alpha);",
+      "rule": "True when base is null; explodes at Tmp.c1.set before sector read.",
+      "tests": [
+        "test_c08_planet_draw_borders_registration",
+        "test_all_c08_planet_draw_borders_input_evidence_is_exact",
+        "test_planet_draw_borders_state",
+        "test_reference_graph_and_actual_c08_planet_draw_borders"
+      ],
+      "runtime_proof": "/root/C08PlanetDrawBordersProof"
+    },
+    "source_planet_draw_borders_state_input.base": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_draw_borders_state",
+      "godot_symbol": "source_planet_draw_borders_state_input.base",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.drawBorders(VertexBatch3D,Sector,Color,float)",
+      "java_expr": "        Color color = Tmp.c1.set(base).a((base.a + 0.3f + Mathf.absin(Time.globalTime, 5f, 0.3f)) * alpha);",
+      "rule": "Base color copied into Tmp.c1, alpha replaced unclamped.",
+      "tests": [
+        "test_c08_planet_draw_borders_registration",
+        "test_all_c08_planet_draw_borders_input_evidence_is_exact",
+        "test_planet_draw_borders_state",
+        "test_reference_graph_and_actual_c08_planet_draw_borders"
+      ],
+      "runtime_proof": "/root/C08PlanetDrawBordersProof"
+    },
+    "source_planet_draw_borders_state_input.alpha": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_draw_borders_state",
+      "godot_symbol": "source_planet_draw_borders_state_input.alpha",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.drawBorders(VertexBatch3D,Sector,Color,float)",
+      "java_expr": "        Color color = Tmp.c1.set(base).a((base.a + 0.3f + Mathf.absin(Time.globalTime, 5f, 0.3f)) * alpha);",
+      "rule": "Alpha multiplier, unclamped.",
+      "tests": [
+        "test_c08_planet_draw_borders_registration",
+        "test_all_c08_planet_draw_borders_input_evidence_is_exact",
+        "test_planet_draw_borders_state",
+        "test_reference_graph_and_actual_c08_planet_draw_borders"
+      ],
+      "runtime_proof": "/root/C08PlanetDrawBordersProof"
+    },
+    "source_planet_draw_borders_state_input.global_time": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_draw_borders_state",
+      "godot_symbol": "source_planet_draw_borders_state_input.global_time",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.drawBorders(VertexBatch3D,Sector,Color,float)",
+      "java_expr": "        Color color = Tmp.c1.set(base).a((base.a + 0.3f + Mathf.absin(Time.globalTime, 5f, 0.3f)) * alpha);",
+      "rule": "Time.globalTime for absin(globalTime, 5, 0.3).",
+      "tests": [
+        "test_c08_planet_draw_borders_registration",
+        "test_all_c08_planet_draw_borders_input_evidence_is_exact",
+        "test_planet_draw_borders_state",
+        "test_reference_graph_and_actual_c08_planet_draw_borders"
+      ],
+      "runtime_proof": "/root/C08PlanetDrawBordersProof"
+    },
+    "source_planet_draw_borders_state_input.radius": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_draw_borders_state",
+      "godot_symbol": "source_planet_draw_borders_state_input.radius",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.drawBorders(VertexBatch3D,Sector,Color,float)",
+      "java_expr": "        float r1 = radius;",
+      "rule": "Planet radius, r1.",
+      "tests": [
+        "test_c08_planet_draw_borders_registration",
+        "test_all_c08_planet_draw_borders_input_evidence_is_exact",
+        "test_planet_draw_borders_state",
+        "test_reference_graph_and_actual_c08_planet_draw_borders"
+      ],
+      "runtime_proof": "/root/C08PlanetDrawBordersProof"
+    },
+    "source_planet_draw_borders_state_input.outline_rad": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_draw_borders_state",
+      "godot_symbol": "source_planet_draw_borders_state_input.outline_rad",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.drawBorders(VertexBatch3D,Sector,Color,float)",
+      "java_expr": "        float r2 = outlineRad * radius + 0.001f;",
+      "rule": "Outline radius factor for r2.",
+      "tests": [
+        "test_c08_planet_draw_borders_registration",
+        "test_all_c08_planet_draw_borders_input_evidence_is_exact",
+        "test_planet_draw_borders_state",
+        "test_reference_graph_and_actual_c08_planet_draw_borders"
+      ],
+      "runtime_proof": "/root/C08PlanetDrawBordersProof"
+    },
+    "source_planet_draw_borders_state_input.prior_color": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_draw_borders_state",
+      "godot_symbol": "source_planet_draw_borders_state_input.prior_color",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.drawBorders(VertexBatch3D,Sector,Color,float)",
+      "java_expr": "        Color color = Tmp.c1.set(base).a((base.a + 0.3f + Mathf.absin(Time.globalTime, 5f, 0.3f)) * alpha);",
+      "rule": "Prior Tmp.c1 kept when base is null.",
+      "tests": [
+        "test_c08_planet_draw_borders_registration",
+        "test_all_c08_planet_draw_borders_input_evidence_is_exact",
+        "test_planet_draw_borders_state",
+        "test_reference_graph_and_actual_c08_planet_draw_borders"
+      ],
+      "runtime_proof": "/root/C08PlanetDrawBordersProof"
+    },
+    "source_planet_draw_borders_state_input.prior_tmp31": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_draw_borders_state",
+      "godot_symbol": "source_planet_draw_borders_state_input.prior_tmp31",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.drawBorders(VertexBatch3D,Sector,Color,float)",
+      "java_expr": "            Tmp.v31.set(c.v).setLength(r2);",
+      "rule": "Prior Tmp.v31 kept until first write.",
+      "tests": [
+        "test_c08_planet_draw_borders_registration",
+        "test_all_c08_planet_draw_borders_input_evidence_is_exact",
+        "test_planet_draw_borders_state",
+        "test_reference_graph_and_actual_c08_planet_draw_borders"
+      ],
+      "runtime_proof": "/root/C08PlanetDrawBordersProof"
+    },
+    "source_planet_draw_borders_state_input.prior_tmp32": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_draw_borders_state",
+      "godot_symbol": "source_planet_draw_borders_state_input.prior_tmp32",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.drawBorders(VertexBatch3D,Sector,Color,float)",
+      "java_expr": "            Tmp.v32.set(next.v).setLength(r2);",
+      "rule": "Prior Tmp.v32 kept until first write.",
+      "tests": [
+        "test_c08_planet_draw_borders_registration",
+        "test_all_c08_planet_draw_borders_input_evidence_is_exact",
+        "test_planet_draw_borders_state",
+        "test_reference_graph_and_actual_c08_planet_draw_borders"
+      ],
+      "runtime_proof": "/root/C08PlanetDrawBordersProof"
+    },
+    "source_planet_draw_borders_state_input.prior_tmp33": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_draw_borders_state",
+      "godot_symbol": "source_planet_draw_borders_state_input.prior_tmp33",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.drawBorders(VertexBatch3D,Sector,Color,float)",
+      "java_expr": "            Tmp.v33.set(c.v).setLength(r1);",
+      "rule": "Prior Tmp.v33 kept until first write.",
+      "tests": [
+        "test_c08_planet_draw_borders_registration",
+        "test_all_c08_planet_draw_borders_input_evidence_is_exact",
+        "test_planet_draw_borders_state",
+        "test_reference_graph_and_actual_c08_planet_draw_borders"
+      ],
+      "runtime_proof": "/root/C08PlanetDrawBordersProof"
+    },
+    "source_planet_draw_borders_state_input.throw_at": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_draw_borders_state",
+      "godot_symbol": "source_planet_draw_borders_state_input.throw_at",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.drawBorders(VertexBatch3D,Sector,Color,float)",
+      "java_expr": "            batch.tri2(Tmp.v31, Tmp.v32, Tmp.v33, color);",
+      "rule": "Descriptor stage tri2 throws after its op at throw_call, empty for none.",
+      "tests": [
+        "test_c08_planet_draw_borders_registration",
+        "test_all_c08_planet_draw_borders_input_evidence_is_exact",
+        "test_planet_draw_borders_state",
+        "test_reference_graph_and_actual_c08_planet_draw_borders"
+      ],
+      "runtime_proof": "/root/C08PlanetDrawBordersProof"
+    },
+    "source_planet_draw_borders_state_input.throw_call": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_draw_borders_state",
+      "godot_symbol": "source_planet_draw_borders_state_input.throw_call",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.drawBorders(VertexBatch3D,Sector,Color,float)",
+      "java_expr": "            batch.tri2(Tmp.v31, Tmp.v32, Tmp.v33, color);",
+      "rule": "Zero-based tri2 call index that throws, -1 for none.",
+      "tests": [
+        "test_c08_planet_draw_borders_registration",
+        "test_all_c08_planet_draw_borders_input_evidence_is_exact",
+        "test_planet_draw_borders_state",
+        "test_reference_graph_and_actual_c08_planet_draw_borders"
+      ],
+      "runtime_proof": "/root/C08PlanetDrawBordersProof"
+    },
+    "source_planet_draw_borders_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_draw_borders_state",
+      "godot_symbol": "source_planet_draw_borders_state_result.ops",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.drawBorders(VertexBatch3D,Sector,Color,float)",
+      "java_expr": "            batch.tri2(Tmp.v31, Tmp.v32, Tmp.v33, color);",
+      "rule": "Two tri2 ops per corner in Java vertex order with the computed color.",
+      "tests": [
+        "test_c08_planet_draw_borders_registration",
+        "test_all_c08_planet_draw_borders_input_evidence_is_exact",
+        "test_planet_draw_borders_state",
+        "test_reference_graph_and_actual_c08_planet_draw_borders"
+      ],
+      "runtime_proof": "/root/C08PlanetDrawBordersProof"
+    },
+    "source_planet_draw_borders_state_result.color": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_draw_borders_state",
+      "godot_symbol": "source_planet_draw_borders_state_result.color",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.drawBorders(VertexBatch3D,Sector,Color,float)",
+      "java_expr": "        Color color = Tmp.c1.set(base).a((base.a + 0.3f + Mathf.absin(Time.globalTime, 5f, 0.3f)) * alpha);",
+      "rule": "Tmp.c1 final: computed color, or prior when base null.",
+      "tests": [
+        "test_c08_planet_draw_borders_registration",
+        "test_all_c08_planet_draw_borders_input_evidence_is_exact",
+        "test_planet_draw_borders_state",
+        "test_reference_graph_and_actual_c08_planet_draw_borders"
+      ],
+      "runtime_proof": "/root/C08PlanetDrawBordersProof"
+    },
+    "source_planet_draw_borders_state_result.r1": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_draw_borders_state",
+      "godot_symbol": "source_planet_draw_borders_state_result.r1",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.drawBorders(VertexBatch3D,Sector,Color,float)",
+      "java_expr": "        float r1 = radius;",
+      "rule": "Radius; null when base null threw first.",
+      "tests": [
+        "test_c08_planet_draw_borders_registration",
+        "test_all_c08_planet_draw_borders_input_evidence_is_exact",
+        "test_planet_draw_borders_state",
+        "test_reference_graph_and_actual_c08_planet_draw_borders"
+      ],
+      "runtime_proof": "/root/C08PlanetDrawBordersProof"
+    },
+    "source_planet_draw_borders_state_result.r2": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_draw_borders_state",
+      "godot_symbol": "source_planet_draw_borders_state_result.r2",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.drawBorders(VertexBatch3D,Sector,Color,float)",
+      "java_expr": "        float r2 = outlineRad * radius + 0.001f;",
+      "rule": "outlineRad * radius + 0.001 float32; null when base null.",
+      "tests": [
+        "test_c08_planet_draw_borders_registration",
+        "test_all_c08_planet_draw_borders_input_evidence_is_exact",
+        "test_planet_draw_borders_state",
+        "test_reference_graph_and_actual_c08_planet_draw_borders"
+      ],
+      "runtime_proof": "/root/C08PlanetDrawBordersProof"
+    },
+    "source_planet_draw_borders_state_result.tmp31": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_draw_borders_state",
+      "godot_symbol": "source_planet_draw_borders_state_result.tmp31",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.drawBorders(VertexBatch3D,Sector,Color,float)",
+      "java_expr": "            Tmp.v31.set(next.v).setLength(r2);",
+      "rule": "Final Tmp.v31, partial on explosion.",
+      "tests": [
+        "test_c08_planet_draw_borders_registration",
+        "test_all_c08_planet_draw_borders_input_evidence_is_exact",
+        "test_planet_draw_borders_state",
+        "test_reference_graph_and_actual_c08_planet_draw_borders"
+      ],
+      "runtime_proof": "/root/C08PlanetDrawBordersProof"
+    },
+    "source_planet_draw_borders_state_result.tmp32": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_draw_borders_state",
+      "godot_symbol": "source_planet_draw_borders_state_result.tmp32",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.drawBorders(VertexBatch3D,Sector,Color,float)",
+      "java_expr": "            Tmp.v32.set(next.v).setLength(r1);",
+      "rule": "Final Tmp.v32, partial on explosion.",
+      "tests": [
+        "test_c08_planet_draw_borders_registration",
+        "test_all_c08_planet_draw_borders_input_evidence_is_exact",
+        "test_planet_draw_borders_state",
+        "test_reference_graph_and_actual_c08_planet_draw_borders"
+      ],
+      "runtime_proof": "/root/C08PlanetDrawBordersProof"
+    },
+    "source_planet_draw_borders_state_result.tmp33": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_draw_borders_state",
+      "godot_symbol": "source_planet_draw_borders_state_result.tmp33",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.drawBorders(VertexBatch3D,Sector,Color,float)",
+      "java_expr": "            Tmp.v33.set(c.v).setLength(r1);",
+      "rule": "Final Tmp.v33, partial on explosion.",
+      "tests": [
+        "test_c08_planet_draw_borders_registration",
+        "test_all_c08_planet_draw_borders_input_evidence_is_exact",
+        "test_planet_draw_borders_state",
+        "test_reference_graph_and_actual_c08_planet_draw_borders"
+      ],
+      "runtime_proof": "/root/C08PlanetDrawBordersProof"
+    },
+    "source_planet_draw_borders_state_result.thrown_error": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_draw_borders_state",
+      "godot_symbol": "source_planet_draw_borders_state_result.thrown_error",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.drawBorders(VertexBatch3D,Sector,Color,float)",
+      "java_expr": "    public void drawBorders(VertexBatch3D batch, Sector sector, Color base, float alpha){",
+      "rule": "NullPointerException or Tri2Throw, else null.",
+      "tests": [
+        "test_c08_planet_draw_borders_registration",
+        "test_all_c08_planet_draw_borders_input_evidence_is_exact",
+        "test_planet_draw_borders_state",
+        "test_reference_graph_and_actual_c08_planet_draw_borders"
+      ],
+      "runtime_proof": "/root/C08PlanetDrawBordersProof"
+    },
+    "source_planet_draw_borders_state_result.thrown_stage": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_draw_borders_state",
+      "godot_symbol": "source_planet_draw_borders_state_result.thrown_stage",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.drawBorders(VertexBatch3D,Sector,Color,float)",
+      "java_expr": "    public void drawBorders(VertexBatch3D batch, Sector sector, Color base, float alpha){",
+      "rule": "color_set/sector_tile/corners_length/corner_v/next_v/batch_tri2/tri2, else null.",
+      "tests": [
+        "test_c08_planet_draw_borders_registration",
+        "test_all_c08_planet_draw_borders_input_evidence_is_exact",
+        "test_planet_draw_borders_state",
+        "test_reference_graph_and_actual_c08_planet_draw_borders"
+      ],
+      "runtime_proof": "/root/C08PlanetDrawBordersProof"
+    },
+    "source_planet_draw_selection_state_input.batch_null": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_draw_selection_state",
+      "godot_symbol": "source_planet_draw_selection_state_input.batch_null",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.drawSelection(VertexBatch3D,Sector,Color,float,float)",
+      "java_expr": "    public void drawSelection(VertexBatch3D batch, Sector sector, Color color, float stroke, float length){",
+      "rule": "True when batch is null; explodes at first quad, vectors stay scaled.",
+      "tests": [
+        "test_c08_planet_draw_selection_registration",
+        "test_all_c08_planet_draw_selection_input_evidence_is_exact",
+        "test_planet_draw_selection_state",
+        "test_reference_graph_and_actual_c08_planet_draw_selection"
+      ],
+      "runtime_proof": "/root/C08PlanetDrawSelectionProof"
+    },
+    "source_planet_draw_selection_state_input.sector_null": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_draw_selection_state",
+      "godot_symbol": "source_planet_draw_selection_state_input.sector_null",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.drawSelection(VertexBatch3D,Sector,Color,float,float)",
+      "java_expr": "        for(int i = 0; i < sector.tile.corners.length; i++){",
+      "rule": "True when sector is null; explodes after arad.",
+      "tests": [
+        "test_c08_planet_draw_selection_registration",
+        "test_all_c08_planet_draw_selection_input_evidence_is_exact",
+        "test_planet_draw_selection_state",
+        "test_reference_graph_and_actual_c08_planet_draw_selection"
+      ],
+      "runtime_proof": "/root/C08PlanetDrawSelectionProof"
+    },
+    "source_planet_draw_selection_state_input.tile_null": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_draw_selection_state",
+      "godot_symbol": "source_planet_draw_selection_state_input.tile_null",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.drawSelection(VertexBatch3D,Sector,Color,float,float)",
+      "java_expr": "        for(int i = 0; i < sector.tile.corners.length; i++){",
+      "rule": "True when sector.tile is null; same stage as sector null.",
+      "tests": [
+        "test_c08_planet_draw_selection_registration",
+        "test_all_c08_planet_draw_selection_input_evidence_is_exact",
+        "test_planet_draw_selection_state",
+        "test_reference_graph_and_actual_c08_planet_draw_selection"
+      ],
+      "runtime_proof": "/root/C08PlanetDrawSelectionProof"
+    },
+    "source_planet_draw_selection_state_input.corners_null": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_draw_selection_state",
+      "godot_symbol": "source_planet_draw_selection_state_input.corners_null",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.drawSelection(VertexBatch3D,Sector,Color,float,float)",
+      "java_expr": "        for(int i = 0; i < sector.tile.corners.length; i++){",
+      "rule": "True when corners array is null; explodes at length.",
+      "tests": [
+        "test_c08_planet_draw_selection_registration",
+        "test_all_c08_planet_draw_selection_input_evidence_is_exact",
+        "test_planet_draw_selection_state",
+        "test_reference_graph_and_actual_c08_planet_draw_selection"
+      ],
+      "runtime_proof": "/root/C08PlanetDrawSelectionProof"
+    },
+    "source_planet_draw_selection_state_input.corners": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_draw_selection_state",
+      "godot_symbol": "source_planet_draw_selection_state_input.corners",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.drawSelection(VertexBatch3D,Sector,Color,float,float)",
+      "java_expr": "            Corner curr = sector.tile.corners[i];",
+      "rule": "Corner vectors mutated in place per index, null element for null corner/v.",
+      "tests": [
+        "test_c08_planet_draw_selection_registration",
+        "test_all_c08_planet_draw_selection_input_evidence_is_exact",
+        "test_planet_draw_selection_state",
+        "test_reference_graph_and_actual_c08_planet_draw_selection"
+      ],
+      "runtime_proof": "/root/C08PlanetDrawSelectionProof"
+    },
+    "source_planet_draw_selection_state_input.tile_v": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_draw_selection_state",
+      "godot_symbol": "source_planet_draw_selection_state_input.tile_v",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.drawSelection(VertexBatch3D,Sector,Color,float,float)",
+      "java_expr": "            sector.tile.v.scl(arad);",
+      "rule": "Tile vector scaled/restored in place, null explodes at tile scl after corners scaled.",
+      "tests": [
+        "test_c08_planet_draw_selection_registration",
+        "test_all_c08_planet_draw_selection_input_evidence_is_exact",
+        "test_planet_draw_selection_state",
+        "test_reference_graph_and_actual_c08_planet_draw_selection"
+      ],
+      "runtime_proof": "/root/C08PlanetDrawSelectionProof"
+    },
+    "source_planet_draw_selection_state_input.color": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_draw_selection_state",
+      "godot_symbol": "source_planet_draw_selection_state_input.color",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.drawSelection(VertexBatch3D,Sector,Color,float,float)",
+      "java_expr": "            batch.quad(curr.v, next.v, Tmp.v32, Tmp.v31, color);",
+      "rule": "Quad color forwarded verbatim, null included.",
+      "tests": [
+        "test_c08_planet_draw_selection_registration",
+        "test_all_c08_planet_draw_selection_input_evidence_is_exact",
+        "test_planet_draw_selection_state",
+        "test_reference_graph_and_actual_c08_planet_draw_selection"
+      ],
+      "runtime_proof": "/root/C08PlanetDrawSelectionProof"
+    },
+    "source_planet_draw_selection_state_input.stroke": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_draw_selection_state",
+      "godot_symbol": "source_planet_draw_selection_state_input.stroke",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.drawSelection(VertexBatch3D,Sector,Color,float,float)",
+      "java_expr": "            Tmp.v31.set(curr.v).sub(sector.tile.v).setLength(curr.v.dst(sector.tile.v) - stroke).add(sector.tile.v);",
+      "rule": "Inner point inset: setLength(dst - stroke).",
+      "tests": [
+        "test_c08_planet_draw_selection_registration",
+        "test_all_c08_planet_draw_selection_input_evidence_is_exact",
+        "test_planet_draw_selection_state",
+        "test_reference_graph_and_actual_c08_planet_draw_selection"
+      ],
+      "runtime_proof": "/root/C08PlanetDrawSelectionProof"
+    },
+    "source_planet_draw_selection_state_input.length": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_draw_selection_state",
+      "godot_symbol": "source_planet_draw_selection_state_input.length",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.drawSelection(VertexBatch3D,Sector,Color,float,float)",
+      "java_expr": "        float arad = (outlineRad + length) * radius;",
+      "rule": "Extra length in arad = (outlineRad + length) * radius.",
+      "tests": [
+        "test_c08_planet_draw_selection_registration",
+        "test_all_c08_planet_draw_selection_input_evidence_is_exact",
+        "test_planet_draw_selection_state",
+        "test_reference_graph_and_actual_c08_planet_draw_selection"
+      ],
+      "runtime_proof": "/root/C08PlanetDrawSelectionProof"
+    },
+    "source_planet_draw_selection_state_input.outline_rad": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_draw_selection_state",
+      "godot_symbol": "source_planet_draw_selection_state_input.outline_rad",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.drawSelection(VertexBatch3D,Sector,Color,float,float)",
+      "java_expr": "        float arad = (outlineRad + length) * radius;",
+      "rule": "Outline radius factor.",
+      "tests": [
+        "test_c08_planet_draw_selection_registration",
+        "test_all_c08_planet_draw_selection_input_evidence_is_exact",
+        "test_planet_draw_selection_state",
+        "test_reference_graph_and_actual_c08_planet_draw_selection"
+      ],
+      "runtime_proof": "/root/C08PlanetDrawSelectionProof"
+    },
+    "source_planet_draw_selection_state_input.radius": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_draw_selection_state",
+      "godot_symbol": "source_planet_draw_selection_state_input.radius",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.drawSelection(VertexBatch3D,Sector,Color,float,float)",
+      "java_expr": "        float arad = (outlineRad + length) * radius;",
+      "rule": "Planet radius.",
+      "tests": [
+        "test_c08_planet_draw_selection_registration",
+        "test_all_c08_planet_draw_selection_input_evidence_is_exact",
+        "test_planet_draw_selection_state",
+        "test_reference_graph_and_actual_c08_planet_draw_selection"
+      ],
+      "runtime_proof": "/root/C08PlanetDrawSelectionProof"
+    },
+    "source_planet_draw_selection_state_input.prior_tmp31": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_draw_selection_state",
+      "godot_symbol": "source_planet_draw_selection_state_input.prior_tmp31",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.drawSelection(VertexBatch3D,Sector,Color,float,float)",
+      "java_expr": "            Tmp.v31.set(curr.v).sub(sector.tile.v).setLength(curr.v.dst(sector.tile.v) - stroke).add(sector.tile.v);",
+      "rule": "Prior Tmp.v31 kept until first write.",
+      "tests": [
+        "test_c08_planet_draw_selection_registration",
+        "test_all_c08_planet_draw_selection_input_evidence_is_exact",
+        "test_planet_draw_selection_state",
+        "test_reference_graph_and_actual_c08_planet_draw_selection"
+      ],
+      "runtime_proof": "/root/C08PlanetDrawSelectionProof"
+    },
+    "source_planet_draw_selection_state_input.prior_tmp32": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_draw_selection_state",
+      "godot_symbol": "source_planet_draw_selection_state_input.prior_tmp32",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.drawSelection(VertexBatch3D,Sector,Color,float,float)",
+      "java_expr": "            Tmp.v32.set(next.v).sub(sector.tile.v).setLength(next.v.dst(sector.tile.v) - stroke).add(sector.tile.v);",
+      "rule": "Prior Tmp.v32 kept until first write.",
+      "tests": [
+        "test_c08_planet_draw_selection_registration",
+        "test_all_c08_planet_draw_selection_input_evidence_is_exact",
+        "test_planet_draw_selection_state",
+        "test_reference_graph_and_actual_c08_planet_draw_selection"
+      ],
+      "runtime_proof": "/root/C08PlanetDrawSelectionProof"
+    },
+    "source_planet_draw_selection_state_input.throw_at": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_draw_selection_state",
+      "godot_symbol": "source_planet_draw_selection_state_input.throw_at",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.drawSelection(VertexBatch3D,Sector,Color,float,float)",
+      "java_expr": "            batch.quad(curr.v, next.v, Tmp.v32, Tmp.v31, color);",
+      "rule": "Descriptor stage quad throws after its op at throw_call, empty for none.",
+      "tests": [
+        "test_c08_planet_draw_selection_registration",
+        "test_all_c08_planet_draw_selection_input_evidence_is_exact",
+        "test_planet_draw_selection_state",
+        "test_reference_graph_and_actual_c08_planet_draw_selection"
+      ],
+      "runtime_proof": "/root/C08PlanetDrawSelectionProof"
+    },
+    "source_planet_draw_selection_state_input.throw_call": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_draw_selection_state",
+      "godot_symbol": "source_planet_draw_selection_state_input.throw_call",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.drawSelection(VertexBatch3D,Sector,Color,float,float)",
+      "java_expr": "            batch.quad(curr.v, next.v, Tmp.v32, Tmp.v31, color);",
+      "rule": "Zero-based quad call index that throws, -1 for none.",
+      "tests": [
+        "test_c08_planet_draw_selection_registration",
+        "test_all_c08_planet_draw_selection_input_evidence_is_exact",
+        "test_planet_draw_selection_state",
+        "test_reference_graph_and_actual_c08_planet_draw_selection"
+      ],
+      "runtime_proof": "/root/C08PlanetDrawSelectionProof"
+    },
+    "source_planet_draw_selection_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_draw_selection_state",
+      "godot_symbol": "source_planet_draw_selection_state_result.ops",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.drawSelection(VertexBatch3D,Sector,Color,float,float)",
+      "java_expr": "            batch.quad(curr.v, next.v, Tmp.v32, Tmp.v31, color);",
+      "rule": "One quad op per corner: curr, next, inner next, inner curr, color.",
+      "tests": [
+        "test_c08_planet_draw_selection_registration",
+        "test_all_c08_planet_draw_selection_input_evidence_is_exact",
+        "test_planet_draw_selection_state",
+        "test_reference_graph_and_actual_c08_planet_draw_selection"
+      ],
+      "runtime_proof": "/root/C08PlanetDrawSelectionProof"
+    },
+    "source_planet_draw_selection_state_result.arad": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_draw_selection_state",
+      "godot_symbol": "source_planet_draw_selection_state_result.arad",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.drawSelection(VertexBatch3D,Sector,Color,float,float)",
+      "java_expr": "        float arad = (outlineRad + length) * radius;",
+      "rule": "(outlineRad + length) * radius float32, computed before sector read.",
+      "tests": [
+        "test_c08_planet_draw_selection_registration",
+        "test_all_c08_planet_draw_selection_input_evidence_is_exact",
+        "test_planet_draw_selection_state",
+        "test_reference_graph_and_actual_c08_planet_draw_selection"
+      ],
+      "runtime_proof": "/root/C08PlanetDrawSelectionProof"
+    },
+    "source_planet_draw_selection_state_result.corners_after": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_draw_selection_state",
+      "godot_symbol": "source_planet_draw_selection_state_result.corners_after",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.drawSelection(VertexBatch3D,Sector,Color,float,float)",
+      "java_expr": "            curr.v.scl(arad);",
+      "rule": "Corner vectors final: restored, scaled on throw, NaN when arad 0.",
+      "tests": [
+        "test_c08_planet_draw_selection_registration",
+        "test_all_c08_planet_draw_selection_input_evidence_is_exact",
+        "test_planet_draw_selection_state",
+        "test_reference_graph_and_actual_c08_planet_draw_selection"
+      ],
+      "runtime_proof": "/root/C08PlanetDrawSelectionProof"
+    },
+    "source_planet_draw_selection_state_result.tile_v_after": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_draw_selection_state",
+      "godot_symbol": "source_planet_draw_selection_state_result.tile_v_after",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.drawSelection(VertexBatch3D,Sector,Color,float,float)",
+      "java_expr": "            sector.tile.v.scl(1f / arad);",
+      "rule": "Tile vector final, restored first on success.",
+      "tests": [
+        "test_c08_planet_draw_selection_registration",
+        "test_all_c08_planet_draw_selection_input_evidence_is_exact",
+        "test_planet_draw_selection_state",
+        "test_reference_graph_and_actual_c08_planet_draw_selection"
+      ],
+      "runtime_proof": "/root/C08PlanetDrawSelectionProof"
+    },
+    "source_planet_draw_selection_state_result.tmp31": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_draw_selection_state",
+      "godot_symbol": "source_planet_draw_selection_state_result.tmp31",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.drawSelection(VertexBatch3D,Sector,Color,float,float)",
+      "java_expr": "            Tmp.v31.set(curr.v).sub(sector.tile.v).setLength(curr.v.dst(sector.tile.v) - stroke).add(sector.tile.v);",
+      "rule": "Final inner curr point.",
+      "tests": [
+        "test_c08_planet_draw_selection_registration",
+        "test_all_c08_planet_draw_selection_input_evidence_is_exact",
+        "test_planet_draw_selection_state",
+        "test_reference_graph_and_actual_c08_planet_draw_selection"
+      ],
+      "runtime_proof": "/root/C08PlanetDrawSelectionProof"
+    },
+    "source_planet_draw_selection_state_result.tmp32": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_draw_selection_state",
+      "godot_symbol": "source_planet_draw_selection_state_result.tmp32",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.drawSelection(VertexBatch3D,Sector,Color,float,float)",
+      "java_expr": "            Tmp.v32.set(next.v).sub(sector.tile.v).setLength(next.v.dst(sector.tile.v) - stroke).add(sector.tile.v);",
+      "rule": "Final inner next point.",
+      "tests": [
+        "test_c08_planet_draw_selection_registration",
+        "test_all_c08_planet_draw_selection_input_evidence_is_exact",
+        "test_planet_draw_selection_state",
+        "test_reference_graph_and_actual_c08_planet_draw_selection"
+      ],
+      "runtime_proof": "/root/C08PlanetDrawSelectionProof"
+    },
+    "source_planet_draw_selection_state_result.thrown_error": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_draw_selection_state",
+      "godot_symbol": "source_planet_draw_selection_state_result.thrown_error",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.drawSelection(VertexBatch3D,Sector,Color,float,float)",
+      "java_expr": "    public void drawSelection(VertexBatch3D batch, Sector sector, Color color, float stroke, float length){",
+      "rule": "NullPointerException or QuadThrow, else null.",
+      "tests": [
+        "test_c08_planet_draw_selection_registration",
+        "test_all_c08_planet_draw_selection_input_evidence_is_exact",
+        "test_planet_draw_selection_state",
+        "test_reference_graph_and_actual_c08_planet_draw_selection"
+      ],
+      "runtime_proof": "/root/C08PlanetDrawSelectionProof"
+    },
+    "source_planet_draw_selection_state_result.thrown_stage": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_draw_selection_state",
+      "godot_symbol": "source_planet_draw_selection_state_result.thrown_stage",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.drawSelection(VertexBatch3D,Sector,Color,float,float)",
+      "java_expr": "    public void drawSelection(VertexBatch3D batch, Sector sector, Color color, float stroke, float length){",
+      "rule": "sector_tile/corners_length/next_scl/curr_scl/tile_scl/batch_quad/quad, else null.",
+      "tests": [
+        "test_c08_planet_draw_selection_registration",
+        "test_all_c08_planet_draw_selection_input_evidence_is_exact",
+        "test_planet_draw_selection_state",
+        "test_reference_graph_and_actual_c08_planet_draw_selection"
+      ],
+      "runtime_proof": "/root/C08PlanetDrawSelectionProof"
     }
   },
   "version": 1

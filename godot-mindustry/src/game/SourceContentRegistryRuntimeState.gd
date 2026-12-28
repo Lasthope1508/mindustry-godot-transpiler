@@ -3469,6 +3469,64 @@ static func source_planet_draw_clouds_state(cloud_mesh: Variant, params: Variant
 		return {"ops": ops, "render_called": true, "thrown_error": "RenderThrow", "thrown_stage": "cloud_mesh_render"}
 	return {"ops": ops, "render_called": true, "thrown_error": null, "thrown_stage": null}
 
+# Planet.drawBorders(VertexBatch3D, Sector, Color,
+# float) (N2954, Planet.java:562-583):
+# ops-descriptor pure-draw frame, precedent
+# N2923/N2924. Tmp.c1 takes the base color with
+# alpha (base.a + 0.3 + absin(globalTime, 5, 0.3))
+# * alpha, never clamped; r1 is radius, r2 is
+# outlineRad * radius + 0.001. Each corner wraps
+# to the next and emits two tri2 ops through
+# Tmp.v31/v32/v33 in fixed vertex order. A null
+# base explodes at the color set before anything
+# else and leaves the prior Tmp color; a null
+# sector or tile explodes after the color and
+# radii; a null corner leaves the tmp vectors
+# partially written; a null batch explodes at
+# the first tri2 with the tmp vectors computed.
+# After drawClouds (555), before fill (586).
+static func source_planet_draw_borders_state(batch_null: bool, sector_null: bool, tile_null: bool, corners_null: bool, corners: Array, base_null: bool, base: Color, alpha: float, global_time: float, radius: float, outline_rad: float, prior_color: Color, prior_tmp31: Vector3, prior_tmp32: Vector3, prior_tmp33: Vector3, throw_at: String, throw_call: int) -> Dictionary:
+	var ops: Array = []
+	var tmp31: Vector3 = prior_tmp31
+	var tmp32: Vector3 = prior_tmp32
+	var tmp33: Vector3 = prior_tmp33
+	if base_null:
+		return {"ops": ops, "color": prior_color, "r1": null, "r2": null, "tmp31": tmp31, "tmp32": tmp32, "tmp33": tmp33, "thrown_error": "NullPointerException", "thrown_stage": "color_set"}
+	var absin_value: float = PackedFloat32Array([(SourceMathState.source_arc_mathf_sin_scaled(global_time, 10.0, 0.3) + 0.3) / 2.0])[0]
+	var color_alpha: float = PackedFloat32Array([PackedFloat32Array([PackedFloat32Array([base.a])[0] + 0.3 + absin_value])[0] * alpha])[0]
+	var color: Color = Color(base.r, base.g, base.b, color_alpha)
+	var r1: float = PackedFloat32Array([radius])[0]
+	var r2: float = PackedFloat32Array([PackedFloat32Array([outline_rad * radius])[0] + 0.001])[0]
+	if sector_null or tile_null:
+		return {"ops": ops, "color": color, "r1": r1, "r2": r2, "tmp31": tmp31, "tmp32": tmp32, "tmp33": tmp33, "thrown_error": "NullPointerException", "thrown_stage": "sector_tile"}
+	if corners_null:
+		return {"ops": ops, "color": color, "r1": r1, "r2": r2, "tmp31": tmp31, "tmp32": tmp32, "tmp33": tmp33, "thrown_error": "NullPointerException", "thrown_stage": "corners_length"}
+	var call_index: int = 0
+	for i in range(corners.size()):
+		var corner: Variant = corners[i]
+		var next_corner: Variant = corners[(i + 1) % corners.size()]
+		if corner == null:
+			return {"ops": ops, "color": color, "r1": r1, "r2": r2, "tmp31": tmp31, "tmp32": tmp32, "tmp33": tmp33, "thrown_error": "NullPointerException", "thrown_stage": "corner_v"}
+		tmp31 = _planet_set_length(corner, r2)
+		if next_corner == null:
+			return {"ops": ops, "color": color, "r1": r1, "r2": r2, "tmp31": tmp31, "tmp32": tmp32, "tmp33": tmp33, "thrown_error": "NullPointerException", "thrown_stage": "next_v"}
+		tmp32 = _planet_set_length(next_corner, r2)
+		tmp33 = _planet_set_length(corner, r1)
+		if batch_null:
+			return {"ops": ops, "color": color, "r1": r1, "r2": r2, "tmp31": tmp31, "tmp32": tmp32, "tmp33": tmp33, "thrown_error": "NullPointerException", "thrown_stage": "batch_tri2"}
+		ops.append(["tri2", tmp31, tmp32, tmp33, color])
+		if throw_at == "tri2" and throw_call == call_index:
+			return {"ops": ops, "color": color, "r1": r1, "r2": r2, "tmp31": tmp31, "tmp32": tmp32, "tmp33": tmp33, "thrown_error": "Tri2Throw", "thrown_stage": "tri2"}
+		call_index += 1
+		tmp31 = _planet_set_length(next_corner, r2)
+		tmp32 = _planet_set_length(next_corner, r1)
+		tmp33 = _planet_set_length(corner, r1)
+		ops.append(["tri2", tmp31, tmp32, tmp33, color])
+		if throw_at == "tri2" and throw_call == call_index:
+			return {"ops": ops, "color": color, "r1": r1, "r2": r2, "tmp31": tmp31, "tmp32": tmp32, "tmp33": tmp33, "thrown_error": "Tri2Throw", "thrown_stage": "tri2"}
+		call_index += 1
+	return {"ops": ops, "color": color, "r1": r1, "r2": r2, "tmp31": tmp31, "tmp32": tmp32, "tmp33": tmp33, "thrown_error": null, "thrown_stage": null}
+
 # Planet.fill/renderSectors/setPlane (N2827, Planet.java:586-712):
 # entity-descriptor frame; batch/shader/projector side
 # effects are descriptor ops in exact Java order, no live
@@ -3499,6 +3557,62 @@ static func source_planet_fill_state(outline_rad: float, radius: float, offset: 
 		ops.append(["tri", _planet_set_length(corner, rr), _planet_set_length(next_corner, rr), _planet_set_length(tile_v, rr), color])
 	return {"rr": rr, "ops": ops, "tri_count": ops.size()}
 
+
+# Planet.drawSelection(VertexBatch3D, Sector,
+# Color, float, float) (N2954, Planet.java:
+# 595-615): ops-descriptor pure-draw frame,
+# precedent N2923/N2924. arad is (outlineRad +
+# length) * radius. Each corner pair and the
+# tile vector are scaled IN PLACE by arad, the
+# inner points land at setLength(dst - stroke)
+# from the tile, one quad op runs, then tile,
+# next and curr restore by scl(1 / arad) in
+# that order. A quad throw or null batch leaves
+# every vector scaled; arad 0 scales to zero
+# then restores through infinity into NaN; a
+# stroke past the distance gives a negative
+# setLength that keeps direction at its
+# absolute length. After fill (586), before
+# renderSectors (618) in Java order.
+static func source_planet_draw_selection_state(batch_null: bool, sector_null: bool, tile_null: bool, corners_null: bool, corners: Array, tile_v: Variant, color: Variant, stroke: float, length: float, outline_rad: float, radius: float, prior_tmp31: Vector3, prior_tmp32: Vector3, throw_at: String, throw_call: int) -> Dictionary:
+	var ops: Array = []
+	var work: Array = corners.duplicate()
+	var tile_after: Variant = tile_v
+	var tmp31: Vector3 = prior_tmp31
+	var tmp32: Vector3 = prior_tmp32
+	var arad: float = PackedFloat32Array([PackedFloat32Array([outline_rad + length])[0] * radius])[0]
+	if sector_null or tile_null:
+		return {"ops": ops, "arad": arad, "corners_after": work, "tile_v_after": tile_after, "tmp31": tmp31, "tmp32": tmp32, "thrown_error": "NullPointerException", "thrown_stage": "sector_tile"}
+	if corners_null:
+		return {"ops": ops, "arad": arad, "corners_after": work, "tile_v_after": tile_after, "tmp31": tmp31, "tmp32": tmp32, "thrown_error": "NullPointerException", "thrown_stage": "corners_length"}
+	var call_index: int = 0
+	for i in range(work.size()):
+		var next_index: int = (i + 1) % work.size()
+		if work[next_index] == null:
+			return {"ops": ops, "arad": arad, "corners_after": work, "tile_v_after": tile_after, "tmp31": tmp31, "tmp32": tmp32, "thrown_error": "NullPointerException", "thrown_stage": "next_scl"}
+		work[next_index] = Vector3(work[next_index].x * arad, work[next_index].y * arad, work[next_index].z * arad)
+		if work[i] == null:
+			return {"ops": ops, "arad": arad, "corners_after": work, "tile_v_after": tile_after, "tmp31": tmp31, "tmp32": tmp32, "thrown_error": "NullPointerException", "thrown_stage": "curr_scl"}
+		work[i] = Vector3(work[i].x * arad, work[i].y * arad, work[i].z * arad)
+		if tile_after == null:
+			return {"ops": ops, "arad": arad, "corners_after": work, "tile_v_after": tile_after, "tmp31": tmp31, "tmp32": tmp32, "thrown_error": "NullPointerException", "thrown_stage": "tile_scl"}
+		tile_after = Vector3(tile_after.x * arad, tile_after.y * arad, tile_after.z * arad)
+		var curr_v: Vector3 = work[i]
+		var next_v: Vector3 = work[next_index]
+		var tile_vec: Vector3 = tile_after
+		tmp31 = _planet_set_length(curr_v - tile_vec, PackedFloat32Array([curr_v.distance_to(tile_vec) - stroke])[0]) + tile_vec
+		tmp32 = _planet_set_length(next_v - tile_vec, PackedFloat32Array([next_v.distance_to(tile_vec) - stroke])[0]) + tile_vec
+		if batch_null:
+			return {"ops": ops, "arad": arad, "corners_after": work, "tile_v_after": tile_after, "tmp31": tmp31, "tmp32": tmp32, "thrown_error": "NullPointerException", "thrown_stage": "batch_quad"}
+		ops.append(["quad", curr_v, next_v, tmp32, tmp31, color])
+		if throw_at == "quad" and throw_call == call_index:
+			return {"ops": ops, "arad": arad, "corners_after": work, "tile_v_after": tile_after, "tmp31": tmp31, "tmp32": tmp32, "thrown_error": "QuadThrow", "thrown_stage": "quad"}
+		call_index += 1
+		var inv: float = PackedFloat32Array([1.0 / arad])[0]
+		tile_after = Vector3(tile_after.x * inv, tile_after.y * inv, tile_after.z * inv)
+		work[next_index] = Vector3(work[next_index].x * inv, work[next_index].y * inv, work[next_index].z * inv)
+		work[i] = Vector3(work[i].x * inv, work[i].y * inv, work[i].z * inv)
+	return {"ops": ops, "arad": arad, "corners_after": work, "tile_v_after": tile_after, "tmp31": tmp31, "tmp32": tmp32, "thrown_error": null, "thrown_stage": null}
 
 static func source_planet_render_sectors_state(renderer_present: bool, outline_rad: float, radius: float, tile: Variant, position: Vector3, rotation: float, mouse: Vector3, cam_combined: Array, transform_val: Array) -> Dictionary:
 	var ops: Array = [["proj_mul_transform"]]

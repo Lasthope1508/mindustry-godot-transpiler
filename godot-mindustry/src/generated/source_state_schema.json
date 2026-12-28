@@ -435445,6 +435445,532 @@
       },
       "runtime_proof": "/root/C08RendererDrawProof",
       "rule": "Source-backed Renderer.draw() state."
+    },
+    "source_planet_draw_borders_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_planet_draw_borders_state",
+      "source_slice": "N2954",
+      "keys": {
+        "batch_null": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "    public void drawBorders(VertexBatch3D batch, Sector sector, Color base, float alpha){",
+          "rule": "True when batch is null; explodes at the first tri2 after tmp vectors computed.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_draw_borders_state"
+          ]
+        },
+        "sector_null": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        for(int i = 0; i < sector.tile.corners.length; i++){",
+          "rule": "True when sector is null; explodes after color and radii.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_draw_borders_state"
+          ]
+        },
+        "tile_null": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        for(int i = 0; i < sector.tile.corners.length; i++){",
+          "rule": "True when sector.tile is null; same stage as sector null.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_draw_borders_state"
+          ]
+        },
+        "corners_null": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        for(int i = 0; i < sector.tile.corners.length; i++){",
+          "rule": "True when corners array is null; explodes at length.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_draw_borders_state"
+          ]
+        },
+        "corners": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "            Corner c = sector.tile.corners[i], next = sector.tile.corners[(i+1) % sector.tile.corners.length];",
+          "rule": "Corner vectors in order, null element for a null corner; wrap to next.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_draw_borders_state"
+          ]
+        },
+        "base_null": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        Color color = Tmp.c1.set(base).a((base.a + 0.3f + Mathf.absin(Time.globalTime, 5f, 0.3f)) * alpha);",
+          "rule": "True when base is null; explodes at Tmp.c1.set before sector read.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_draw_borders_state"
+          ]
+        },
+        "base": {
+          "type": "Color",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        Color color = Tmp.c1.set(base).a((base.a + 0.3f + Mathf.absin(Time.globalTime, 5f, 0.3f)) * alpha);",
+          "rule": "Base color copied into Tmp.c1, alpha replaced unclamped.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_draw_borders_state"
+          ]
+        },
+        "alpha": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        Color color = Tmp.c1.set(base).a((base.a + 0.3f + Mathf.absin(Time.globalTime, 5f, 0.3f)) * alpha);",
+          "rule": "Alpha multiplier, unclamped.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_draw_borders_state"
+          ]
+        },
+        "global_time": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        Color color = Tmp.c1.set(base).a((base.a + 0.3f + Mathf.absin(Time.globalTime, 5f, 0.3f)) * alpha);",
+          "rule": "Time.globalTime for absin(globalTime, 5, 0.3).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_draw_borders_state"
+          ]
+        },
+        "radius": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        float r1 = radius;",
+          "rule": "Planet radius, r1.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_draw_borders_state"
+          ]
+        },
+        "outline_rad": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        float r2 = outlineRad * radius + 0.001f;",
+          "rule": "Outline radius factor for r2.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_draw_borders_state"
+          ]
+        },
+        "prior_color": {
+          "type": "Color",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        Color color = Tmp.c1.set(base).a((base.a + 0.3f + Mathf.absin(Time.globalTime, 5f, 0.3f)) * alpha);",
+          "rule": "Prior Tmp.c1 kept when base is null.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_draw_borders_state"
+          ]
+        },
+        "prior_tmp31": {
+          "type": "Vector3",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "            Tmp.v31.set(c.v).setLength(r2);",
+          "rule": "Prior Tmp.v31 kept until first write.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_draw_borders_state"
+          ]
+        },
+        "prior_tmp32": {
+          "type": "Vector3",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "            Tmp.v32.set(next.v).setLength(r2);",
+          "rule": "Prior Tmp.v32 kept until first write.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_draw_borders_state"
+          ]
+        },
+        "prior_tmp33": {
+          "type": "Vector3",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "            Tmp.v33.set(c.v).setLength(r1);",
+          "rule": "Prior Tmp.v33 kept until first write.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_draw_borders_state"
+          ]
+        },
+        "throw_at": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "            batch.tri2(Tmp.v31, Tmp.v32, Tmp.v33, color);",
+          "rule": "Descriptor stage tri2 throws after its op at throw_call, empty for none.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_draw_borders_state"
+          ]
+        },
+        "throw_call": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "            batch.tri2(Tmp.v31, Tmp.v32, Tmp.v33, color);",
+          "rule": "Zero-based tri2 call index that throws, -1 for none.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_draw_borders_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PlanetDrawBordersProof",
+      "rule": "Source-backed Planet.drawBorders(VertexBatch3D,Sector,Color,float) state."
+    },
+    "source_planet_draw_borders_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_planet_draw_borders_state",
+      "source_slice": "N2954",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "            batch.tri2(Tmp.v31, Tmp.v32, Tmp.v33, color);",
+          "rule": "Two tri2 ops per corner in Java vertex order with the computed color.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_draw_borders_state"
+          ]
+        },
+        "color": {
+          "type": "Color",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        Color color = Tmp.c1.set(base).a((base.a + 0.3f + Mathf.absin(Time.globalTime, 5f, 0.3f)) * alpha);",
+          "rule": "Tmp.c1 final: computed color, or prior when base null.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_draw_borders_state"
+          ]
+        },
+        "r1": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        float r1 = radius;",
+          "rule": "Radius; null when base null threw first.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_draw_borders_state"
+          ]
+        },
+        "r2": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        float r2 = outlineRad * radius + 0.001f;",
+          "rule": "outlineRad * radius + 0.001 float32; null when base null.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_draw_borders_state"
+          ]
+        },
+        "tmp31": {
+          "type": "Vector3",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "            Tmp.v31.set(next.v).setLength(r2);",
+          "rule": "Final Tmp.v31, partial on explosion.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_draw_borders_state"
+          ]
+        },
+        "tmp32": {
+          "type": "Vector3",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "            Tmp.v32.set(next.v).setLength(r1);",
+          "rule": "Final Tmp.v32, partial on explosion.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_draw_borders_state"
+          ]
+        },
+        "tmp33": {
+          "type": "Vector3",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "            Tmp.v33.set(c.v).setLength(r1);",
+          "rule": "Final Tmp.v33, partial on explosion.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_draw_borders_state"
+          ]
+        },
+        "thrown_error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "    public void drawBorders(VertexBatch3D batch, Sector sector, Color base, float alpha){",
+          "rule": "NullPointerException or Tri2Throw, else null.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_draw_borders_state"
+          ]
+        },
+        "thrown_stage": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "    public void drawBorders(VertexBatch3D batch, Sector sector, Color base, float alpha){",
+          "rule": "color_set/sector_tile/corners_length/corner_v/next_v/batch_tri2/tri2, else null.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_draw_borders_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PlanetDrawBordersProof",
+      "rule": "Source-backed Planet.drawBorders(VertexBatch3D,Sector,Color,float) state."
+    },
+    "source_planet_draw_selection_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_planet_draw_selection_state",
+      "source_slice": "N2954",
+      "keys": {
+        "batch_null": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "    public void drawSelection(VertexBatch3D batch, Sector sector, Color color, float stroke, float length){",
+          "rule": "True when batch is null; explodes at first quad, vectors stay scaled.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_draw_selection_state"
+          ]
+        },
+        "sector_null": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        for(int i = 0; i < sector.tile.corners.length; i++){",
+          "rule": "True when sector is null; explodes after arad.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_draw_selection_state"
+          ]
+        },
+        "tile_null": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        for(int i = 0; i < sector.tile.corners.length; i++){",
+          "rule": "True when sector.tile is null; same stage as sector null.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_draw_selection_state"
+          ]
+        },
+        "corners_null": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        for(int i = 0; i < sector.tile.corners.length; i++){",
+          "rule": "True when corners array is null; explodes at length.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_draw_selection_state"
+          ]
+        },
+        "corners": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "            Corner curr = sector.tile.corners[i];",
+          "rule": "Corner vectors mutated in place per index, null element for null corner/v.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_draw_selection_state"
+          ]
+        },
+        "tile_v": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "            sector.tile.v.scl(arad);",
+          "rule": "Tile vector scaled/restored in place, null explodes at tile scl after corners scaled.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_draw_selection_state"
+          ]
+        },
+        "color": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "            batch.quad(curr.v, next.v, Tmp.v32, Tmp.v31, color);",
+          "rule": "Quad color forwarded verbatim, null included.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_draw_selection_state"
+          ]
+        },
+        "stroke": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "            Tmp.v31.set(curr.v).sub(sector.tile.v).setLength(curr.v.dst(sector.tile.v) - stroke).add(sector.tile.v);",
+          "rule": "Inner point inset: setLength(dst - stroke).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_draw_selection_state"
+          ]
+        },
+        "length": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        float arad = (outlineRad + length) * radius;",
+          "rule": "Extra length in arad = (outlineRad + length) * radius.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_draw_selection_state"
+          ]
+        },
+        "outline_rad": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        float arad = (outlineRad + length) * radius;",
+          "rule": "Outline radius factor.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_draw_selection_state"
+          ]
+        },
+        "radius": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        float arad = (outlineRad + length) * radius;",
+          "rule": "Planet radius.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_draw_selection_state"
+          ]
+        },
+        "prior_tmp31": {
+          "type": "Vector3",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "            Tmp.v31.set(curr.v).sub(sector.tile.v).setLength(curr.v.dst(sector.tile.v) - stroke).add(sector.tile.v);",
+          "rule": "Prior Tmp.v31 kept until first write.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_draw_selection_state"
+          ]
+        },
+        "prior_tmp32": {
+          "type": "Vector3",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "            Tmp.v32.set(next.v).sub(sector.tile.v).setLength(next.v.dst(sector.tile.v) - stroke).add(sector.tile.v);",
+          "rule": "Prior Tmp.v32 kept until first write.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_draw_selection_state"
+          ]
+        },
+        "throw_at": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "            batch.quad(curr.v, next.v, Tmp.v32, Tmp.v31, color);",
+          "rule": "Descriptor stage quad throws after its op at throw_call, empty for none.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_draw_selection_state"
+          ]
+        },
+        "throw_call": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "            batch.quad(curr.v, next.v, Tmp.v32, Tmp.v31, color);",
+          "rule": "Zero-based quad call index that throws, -1 for none.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_draw_selection_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PlanetDrawSelectionProof",
+      "rule": "Source-backed Planet.drawSelection(VertexBatch3D,Sector,Color,float,float) state."
+    },
+    "source_planet_draw_selection_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_planet_draw_selection_state",
+      "source_slice": "N2954",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "            batch.quad(curr.v, next.v, Tmp.v32, Tmp.v31, color);",
+          "rule": "One quad op per corner: curr, next, inner next, inner curr, color.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_draw_selection_state"
+          ]
+        },
+        "arad": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        float arad = (outlineRad + length) * radius;",
+          "rule": "(outlineRad + length) * radius float32, computed before sector read.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_draw_selection_state"
+          ]
+        },
+        "corners_after": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "            curr.v.scl(arad);",
+          "rule": "Corner vectors final: restored, scaled on throw, NaN when arad 0.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_draw_selection_state"
+          ]
+        },
+        "tile_v_after": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "            sector.tile.v.scl(1f / arad);",
+          "rule": "Tile vector final, restored first on success.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_draw_selection_state"
+          ]
+        },
+        "tmp31": {
+          "type": "Vector3",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "            Tmp.v31.set(curr.v).sub(sector.tile.v).setLength(curr.v.dst(sector.tile.v) - stroke).add(sector.tile.v);",
+          "rule": "Final inner curr point.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_draw_selection_state"
+          ]
+        },
+        "tmp32": {
+          "type": "Vector3",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "            Tmp.v32.set(next.v).sub(sector.tile.v).setLength(next.v.dst(sector.tile.v) - stroke).add(sector.tile.v);",
+          "rule": "Final inner next point.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_draw_selection_state"
+          ]
+        },
+        "thrown_error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "    public void drawSelection(VertexBatch3D batch, Sector sector, Color color, float stroke, float length){",
+          "rule": "NullPointerException or QuadThrow, else null.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_draw_selection_state"
+          ]
+        },
+        "thrown_stage": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "    public void drawSelection(VertexBatch3D batch, Sector sector, Color color, float stroke, float length){",
+          "rule": "sector_tile/corners_length/next_scl/curr_scl/tile_scl/batch_quad/quad, else null.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_draw_selection_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PlanetDrawSelectionProof",
+      "rule": "Source-backed Planet.drawSelection(VertexBatch3D,Sector,Color,float,float) state."
     }
   },
   "version": 1
