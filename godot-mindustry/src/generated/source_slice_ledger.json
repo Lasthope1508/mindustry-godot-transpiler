@@ -171082,6 +171082,67 @@
         "Arc and BaseDialog callee facts pinned: the Dialog super constructor throws IllegalArgumentException for a null title before any op; the BaseDialog constructor sets fill-parent true, centers the title with Align.center value 1, adds a whiteui accent title image growing in x at height 3 pad 4, and registers hidden and shown listeners with shouldPause false, and the body overwrites fill-parent false; Pal.accent is ffd37f; Label.setText resolves a leading at-sign or dollar through bundle.get(key, raw) with the raw text as fallback and treats null as empty, for the title, text, yes and no labels alike; Element.keyDown registers a synchronous key handler, so escape and back hide synchronously with no post, unlike closeOnBack, and there is no enter handler, no icon and no update lambda here; the no button is added before the yes button and each hides before its callback runs. The text width is 400 on mobile and 500 otherwise, wrapped, pad 4, centered on both axes, and the button defaults are 200 by 54 pad 2.",
         "FREE-check at HEAD 342d810d: java_method exact, prefix and bare 0-hit, declaration and three characteristic body literals 0-hit in exact_exprs, shared lines deferred to N2935 without re-claim, registry stem and GD symbol 0-hit, planned files absent, N2936 free in ledger/GOAL/registry/git log, ledger 2399 / registry 25348 before slice. Canonical-only (core/ source, no /type/), mirror contracts untouched at 135. No deviation from draft."
       ]
+    },
+    "N2937": {
+      "status": "done",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_class": "mindustry.core.UI",
+      "java_method": "UI.showOkText(String, String, Runnable)",
+      "godot_owner": "SourceUIState.source_ui_show_ok_text_state",
+      "exact_exprs": [
+        "    public void showOkText(String title, String text, Runnable confirmed){",
+        "        dialog.cont.add(text).width(500f).wrap().pad(4f).get().setAlignment(Align.center, Align.center);",
+        "        dialog.buttons.button(\"@ok\", () -> {"
+      ],
+      "source_symbols": [
+        "source_ui_show_ok_text_state_input.title",
+        "source_ui_show_ok_text_state_input.text",
+        "source_ui_show_ok_text_state_input.bundle_texts",
+        "source_ui_show_ok_text_state_input.confirmed_present",
+        "source_ui_show_ok_text_state_input.confirmed_throws",
+        "source_ui_show_ok_text_state_input.event",
+        "source_ui_show_ok_text_state_input.show_throws",
+        "source_ui_show_ok_text_state_result.ops",
+        "source_ui_show_ok_text_state_result.dialog",
+        "source_ui_show_ok_text_state_result.title",
+        "source_ui_show_ok_text_state_result.title_display",
+        "source_ui_show_ok_text_state_result.text_display",
+        "source_ui_show_ok_text_state_result.ok_display",
+        "source_ui_show_ok_text_state_result.cont_width",
+        "source_ui_show_ok_text_state_result.label_align",
+        "source_ui_show_ok_text_state_result.line_align",
+        "source_ui_show_ok_text_state_result.buttons_default_size",
+        "source_ui_show_ok_text_state_result.buttons_default_pad",
+        "source_ui_show_ok_text_state_result.fill_parent",
+        "source_ui_show_ok_text_state_result.fill_parent_ctor",
+        "source_ui_show_ok_text_state_result.title_align",
+        "source_ui_show_ok_text_state_result.title_image_color",
+        "source_ui_show_ok_text_state_result.title_image_height",
+        "source_ui_show_ok_text_state_result.title_image_pad",
+        "source_ui_show_ok_text_state_result.should_pause",
+        "source_ui_show_ok_text_state_result.hidden_listener_registered",
+        "source_ui_show_ok_text_state_result.shown_listener_registered",
+        "source_ui_show_ok_text_state_result.shown",
+        "source_ui_show_ok_text_state_result.hidden",
+        "source_ui_show_ok_text_state_result.hide_posted",
+        "source_ui_show_ok_text_state_result.confirmed_run",
+        "source_ui_show_ok_text_state_result.bundle_lookups",
+        "source_ui_show_ok_text_state_result.thrown_error",
+        "source_ui_show_ok_text_state_result.thrown_stage"
+      ],
+      "tests": [
+        "test_c08_ui_show_ok_text_registration",
+        "test_all_c08_ui_show_ok_text_input_evidence_is_exact",
+        "test_ui_show_ok_text_state",
+        "test_reference_graph_and_actual_c08_ui_show_ok_text"
+      ],
+      "runtime_proof": "/root/C08UIShowOkTextProof",
+      "deferred_exprs": [
+        "UI.showOkText(String, String, Runnable) Windows Godot proof -- debt in GOAL.md section 5: the N2937 proof runs headless on Linux here and waits for a Windows Godot run.",
+        "Presentation-descriptor frame (main-thread confirmed precedent): the BaseDialog construction and body are an ordered ops descriptor, label bundle resolution is a callee result, and the Runnable is a callee result. This slice claims the declaration, the fixed-width content line and the ok-button line; the shared BaseDialog create, defaults, fill-parent, hide, confirmed-run and show lines are owned by N2935 and the generic closing line by earlier slices, all deferred without re-claim. The function sits between announce_duration (626) and hide_follow_up_menu (727) by Java order, not with the X1-X4 dialog cluster.",
+        "Arc and BaseDialog callee facts pinned: the Dialog super constructor throws IllegalArgumentException for a null title before any op; the BaseDialog constructor sets fill-parent true, centers the title with Align.center value 1, adds a whiteui accent title image growing in x at height 3 pad 4, and registers hidden and shown listeners with shouldPause false, and the body overwrites fill-parent false; Pal.accent is ffd37f; Label.setText resolves a leading at-sign or dollar through bundle.get(key, raw) with the raw text as fallback and treats null as empty, for the title, text and ok labels alike; there is no keyDown handler, no update lambda and no closeOnBack here, so enter, escape and back do nothing, and the single ok button has no icon and hides before confirmed runs. The text width is a fixed 500 with no mobile ternary, wrapped, pad 4, centered on both axes, and the button defaults are 200 by 54 pad 2.",
+        "FREE-check at HEAD 58a8223e: java_method exact, prefix and bare 0-hit, declaration and two characteristic body literals 0-hit in exact_exprs, shared lines deferred to N2935 without re-claim, registry stem and GD symbol 0-hit, planned files absent, N2937 free in ledger/GOAL/registry/git log, ledger 2400 / registry 25389 before slice. Canonical-only (core/ source, no /type/), mirror contracts untouched at 135. Deviation from draft: the ok-button line was expected deferred to N2838 but is 0-hit in exact_exprs at this site, so it is claimed exact here."
+      ]
     }
   },
   "version": 1

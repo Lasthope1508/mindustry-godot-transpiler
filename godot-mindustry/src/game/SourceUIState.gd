@@ -1406,6 +1406,71 @@ static func source_ui_announce_duration_state(text: Variant, duration: float, bu
 	return result
 
 
+static func source_ui_show_ok_text_state(title: Variant, text: Variant, bundle_texts: Dictionary, confirmed_present: bool, confirmed_throws: bool, event: String, show_throws: bool) -> Dictionary:
+	var ops: Array = []
+	var bundle_lookups: Array = []
+	var dialog := {"title": title, "title_display": "", "text": text, "text_display": "", "ok_display": "", "cont_width": 500.0, "label_align": 1, "line_align": 1, "buttons_default_size": [200, 54], "buttons_default_pad": 2, "fill_parent": false, "fill_parent_ctor": true, "title_align": 1, "title_image_color": "ffd37f", "title_image_height": 3.0, "title_image_pad": 4.0, "should_pause": false, "shown": false}
+	var result := {"ops": ops, "dialog": dialog, "title": title, "title_display": "", "text_display": "", "ok_display": "", "cont_width": 500.0, "label_align": 1, "line_align": 1, "buttons_default_size": [200, 54], "buttons_default_pad": 2, "fill_parent": false, "fill_parent_ctor": true, "title_align": 1, "title_image_color": "ffd37f", "title_image_height": 3.0, "title_image_pad": 4.0, "should_pause": false, "hidden_listener_registered": true, "shown_listener_registered": true, "shown": false, "hidden": false, "hide_posted": false, "confirmed_run": false, "bundle_lookups": bundle_lookups, "thrown_error": null, "thrown_stage": null}
+	if title == null:
+		result["thrown_error"] = "illegal_argument"
+		result["thrown_stage"] = "dialog_create"
+		result["hidden_listener_registered"] = false
+		result["shown_listener_registered"] = false
+		return result
+	var title_display: String = title
+	if title_display.length() > 0 and (title_display.begins_with("@") or title_display.begins_with("$")):
+		var title_key: String = title_display.substr(1)
+		bundle_lookups.append(title_key)
+		title_display = bundle_texts.get(title_key, title)
+	var display: String = ""
+	if text != null:
+		display = text
+		if display.length() > 0 and (display.begins_with("@") or display.begins_with("$")):
+			var key: String = display.substr(1)
+			bundle_lookups.append(key)
+			display = bundle_texts.get(key, text)
+	bundle_lookups.append("ok")
+	var ok_display: String = bundle_texts.get("ok", "@ok")
+	dialog["title_display"] = title_display
+	dialog["text_display"] = display
+	dialog["ok_display"] = ok_display
+	result["title_display"] = title_display
+	result["text_display"] = display
+	result["ok_display"] = ok_display
+	ops.append(["base_dialog_create", title, title_display])
+	ops.append(["set_fill_parent", true])
+	ops.append(["title_set_alignment", 1])
+	ops.append(["title_table_row"])
+	ops.append(["title_image", "whiteui", "ffd37f", true, 3.0, 4.0])
+	ops.append(["hidden_listener"])
+	ops.append(["shown_listener"])
+	ops.append(["cont_add_text", 500.0, text, display, true, 4.0])
+	ops.append(["set_alignment", 1, 1])
+	ops.append(["buttons_defaults", 200, 54, 2])
+	ops.append(["set_fill_parent", false])
+	ops.append(["buttons_button", "@ok", ok_display, "hide_then_confirmed"])
+	ops.append(["show"])
+	if show_throws:
+		result["thrown_error"] = "callee_throw"
+		result["thrown_stage"] = "show"
+		return result
+	result["shown"] = true
+	dialog["shown"] = true
+	if event == "ok":
+		ops.append(["hide"])
+		result["hidden"] = true
+		if not confirmed_present:
+			result["thrown_error"] = "null_pointer"
+			result["thrown_stage"] = "confirmed_run"
+			return result
+		ops.append(["confirmed_run"])
+		result["confirmed_run"] = true
+		if confirmed_throws:
+			result["thrown_error"] = "callee_throw"
+			result["thrown_stage"] = "confirmed_run"
+	return result
+
+
 # UI.hideFollowUpMenu(int) (N2913,
 # UI.java:727-730): descriptor over the
 # follow-up menu map. An absent id is an
