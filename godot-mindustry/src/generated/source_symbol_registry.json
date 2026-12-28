@@ -402681,6 +402681,454 @@
         "test_reference_graph_and_actual_c08_ui_load_sync"
       ],
       "runtime_proof": "/root/C08UILoadSyncProof"
+    },
+    "source_ui_init_state_input.bundle_values": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_init_state",
+      "godot_symbol": "source_ui_init_state_input.bundle_values",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.init()",
+      "java_expr": "        billions = Core.bundle.get(\"unit.billions\");",
+      "rule": "Bundle strings by key; a missing key keeps the question-mark form.",
+      "tests": [
+        "test_c08_ui_init_registration",
+        "test_all_c08_ui_init_input_evidence_is_exact",
+        "test_ui_init_state",
+        "test_reference_graph_and_actual_c08_ui_init"
+      ],
+      "runtime_proof": "/root/C08UIInitProof"
+    },
+    "source_ui_init_state_input.bundle_throws_at": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_init_state",
+      "godot_symbol": "source_ui_init_state_input.bundle_throws_at",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.init()",
+      "java_expr": "        billions = Core.bundle.get(\"unit.billions\");",
+      "rule": "Which bundle key get throws, or null for none.",
+      "tests": [
+        "test_c08_ui_init_registration",
+        "test_all_c08_ui_init_input_evidence_is_exact",
+        "test_ui_init_state",
+        "test_reference_graph_and_actual_c08_ui_init"
+      ],
+      "runtime_proof": "/root/C08UIInitProof"
+    },
+    "source_ui_init_state_input.construction_throws_at": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_init_state",
+      "godot_symbol": "source_ui_init_state_input.construction_throws_at",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.init()",
+      "java_expr": "        menuGroup = new WidgetGroup();",
+      "rule": "Which construction throws, or null for none.",
+      "tests": [
+        "test_c08_ui_init_registration",
+        "test_all_c08_ui_init_input_evidence_is_exact",
+        "test_ui_init_state",
+        "test_reference_graph_and_actual_c08_ui_init"
+      ],
+      "runtime_proof": "/root/C08UIInitProof"
+    },
+    "source_ui_init_state_input.prior_follow_up_menu_ids": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_init_state",
+      "godot_symbol": "source_ui_init_state_input.prior_follow_up_menu_ids",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.init()",
+      "java_expr": "        followUpMenus = new IntMap<>();",
+      "rule": "Follow-up menu ids in the map before replacement.",
+      "tests": [
+        "test_c08_ui_init_registration",
+        "test_all_c08_ui_init_input_evidence_is_exact",
+        "test_ui_init_state",
+        "test_reference_graph_and_actual_c08_ui_init"
+      ],
+      "runtime_proof": "/root/C08UIInitProof"
+    },
+    "source_ui_init_state_input.scene_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_init_state",
+      "godot_symbol": "source_ui_init_state_input.scene_present",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.init()",
+      "java_expr": "        Group group = Core.scene.root;",
+      "rule": "Whether the scene exists when its root is read.",
+      "tests": [
+        "test_c08_ui_init_registration",
+        "test_all_c08_ui_init_input_evidence_is_exact",
+        "test_ui_init_state",
+        "test_reference_graph_and_actual_c08_ui_init"
+      ],
+      "runtime_proof": "/root/C08UIInitProof"
+    },
+    "source_ui_init_state_input.group_config_throws_at": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_init_state",
+      "godot_symbol": "source_ui_init_state_input.group_config_throws_at",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.init()",
+      "java_expr": "        menuGroup.setFillParent(true);",
+      "rule": "Which group config step throws, or null for none.",
+      "tests": [
+        "test_c08_ui_init_registration",
+        "test_all_c08_ui_init_input_evidence_is_exact",
+        "test_ui_init_state",
+        "test_reference_graph_and_actual_c08_ui_init"
+      ],
+      "runtime_proof": "/root/C08UIInitProof"
+    },
+    "source_ui_init_state_input.scene_add_throws_at": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_init_state",
+      "godot_symbol": "source_ui_init_state_input.scene_add_throws_at",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.init()",
+      "java_expr": "        Core.scene.add(menuGroup);",
+      "rule": "Which scene add throws, or null for none.",
+      "tests": [
+        "test_c08_ui_init_registration",
+        "test_all_c08_ui_init_input_evidence_is_exact",
+        "test_ui_init_state",
+        "test_reference_graph_and_actual_c08_ui_init"
+      ],
+      "runtime_proof": "/root/C08UIInitProof"
+    },
+    "source_ui_init_state_input.build_throws_at": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_init_state",
+      "godot_symbol": "source_ui_init_state_input.build_throws_at",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.init()",
+      "java_expr": "        hudfrag.build(hudGroup);",
+      "rule": "Which fragment build throws, or null for none.",
+      "tests": [
+        "test_c08_ui_init_registration",
+        "test_all_c08_ui_init_input_evidence_is_exact",
+        "test_ui_init_state",
+        "test_reference_graph_and_actual_c08_ui_init"
+      ],
+      "runtime_proof": "/root/C08UIInitProof"
+    },
+    "source_ui_init_state_input.invoke_visible": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_init_state",
+      "godot_symbol": "source_ui_init_state_input.invoke_visible",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.init()",
+      "java_expr": "        menuGroup.visible(() -> state.isMenu());",
+      "rule": "Whether the registered visibility lambdas fire afterwards.",
+      "tests": [
+        "test_c08_ui_init_registration",
+        "test_all_c08_ui_init_input_evidence_is_exact",
+        "test_ui_init_state",
+        "test_reference_graph_and_actual_c08_ui_init"
+      ],
+      "runtime_proof": "/root/C08UIInitProof"
+    },
+    "source_ui_init_state_input.is_menu": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_init_state",
+      "godot_symbol": "source_ui_init_state_input.is_menu",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.init()",
+      "java_expr": "        menuGroup.visible(() -> state.isMenu());",
+      "rule": "State isMenu value for the menu visibility lambda.",
+      "tests": [
+        "test_c08_ui_init_registration",
+        "test_all_c08_ui_init_input_evidence_is_exact",
+        "test_ui_init_state",
+        "test_reference_graph_and_actual_c08_ui_init"
+      ],
+      "runtime_proof": "/root/C08UIInitProof"
+    },
+    "source_ui_init_state_input.is_game": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_init_state",
+      "godot_symbol": "source_ui_init_state_input.is_game",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.init()",
+      "java_expr": "        hudGroup.visible(() -> state.isGame());",
+      "rule": "State isGame value for the hud visibility lambda.",
+      "tests": [
+        "test_c08_ui_init_registration",
+        "test_all_c08_ui_init_input_evidence_is_exact",
+        "test_ui_init_state",
+        "test_reference_graph_and_actual_c08_ui_init"
+      ],
+      "runtime_proof": "/root/C08UIInitProof"
+    },
+    "source_ui_init_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_init_state",
+      "godot_symbol": "source_ui_init_state_result.ops",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.init()",
+      "java_expr": "    public void init(){",
+      "rule": "Ordered descriptor ops from bundle gets through builds and lambda events.",
+      "tests": [
+        "test_c08_ui_init_registration",
+        "test_all_c08_ui_init_input_evidence_is_exact",
+        "test_ui_init_state",
+        "test_reference_graph_and_actual_c08_ui_init"
+      ],
+      "runtime_proof": "/root/C08UIInitProof"
+    },
+    "source_ui_init_state_result.billions": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_init_state",
+      "godot_symbol": "source_ui_init_state_result.billions",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.init()",
+      "java_expr": "        billions = Core.bundle.get(\"unit.billions\");",
+      "rule": "Resolved billions string, or null before assignment.",
+      "tests": [
+        "test_c08_ui_init_registration",
+        "test_all_c08_ui_init_input_evidence_is_exact",
+        "test_ui_init_state",
+        "test_reference_graph_and_actual_c08_ui_init"
+      ],
+      "runtime_proof": "/root/C08UIInitProof"
+    },
+    "source_ui_init_state_result.millions": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_init_state",
+      "godot_symbol": "source_ui_init_state_result.millions",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.init()",
+      "java_expr": "        millions = Core.bundle.get(\"unit.millions\");",
+      "rule": "Resolved millions string, or null before assignment.",
+      "tests": [
+        "test_c08_ui_init_registration",
+        "test_all_c08_ui_init_input_evidence_is_exact",
+        "test_ui_init_state",
+        "test_reference_graph_and_actual_c08_ui_init"
+      ],
+      "runtime_proof": "/root/C08UIInitProof"
+    },
+    "source_ui_init_state_result.thousands": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_init_state",
+      "godot_symbol": "source_ui_init_state_result.thousands",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.init()",
+      "java_expr": "        thousands = Core.bundle.get(\"unit.thousands\");",
+      "rule": "Resolved thousands string, or null before assignment.",
+      "tests": [
+        "test_c08_ui_init_registration",
+        "test_all_c08_ui_init_input_evidence_is_exact",
+        "test_ui_init_state",
+        "test_reference_graph_and_actual_c08_ui_init"
+      ],
+      "runtime_proof": "/root/C08UIInitProof"
+    },
+    "source_ui_init_state_result.constructed": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_init_state",
+      "godot_symbol": "source_ui_init_state_result.constructed",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.init()",
+      "java_expr": "        menuGroup = new WidgetGroup();",
+      "rule": "Constructed field names in Java order.",
+      "tests": [
+        "test_c08_ui_init_registration",
+        "test_all_c08_ui_init_input_evidence_is_exact",
+        "test_ui_init_state",
+        "test_reference_graph_and_actual_c08_ui_init"
+      ],
+      "runtime_proof": "/root/C08UIInitProof"
+    },
+    "source_ui_init_state_result.follow_up_menus_overwritten": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_init_state",
+      "godot_symbol": "source_ui_init_state_result.follow_up_menus_overwritten",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.init()",
+      "java_expr": "        followUpMenus = new IntMap<>();",
+      "rule": "True once the fresh IntMap replaces the old map.",
+      "tests": [
+        "test_c08_ui_init_registration",
+        "test_all_c08_ui_init_input_evidence_is_exact",
+        "test_ui_init_state",
+        "test_reference_graph_and_actual_c08_ui_init"
+      ],
+      "runtime_proof": "/root/C08UIInitProof"
+    },
+    "source_ui_init_state_result.follow_up_menu_ids": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_init_state",
+      "godot_symbol": "source_ui_init_state_result.follow_up_menu_ids",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.init()",
+      "java_expr": "        followUpMenus = new IntMap<>();",
+      "rule": "Menu ids after replacement; prior ids kept on an earlier throw.",
+      "tests": [
+        "test_c08_ui_init_registration",
+        "test_all_c08_ui_init_input_evidence_is_exact",
+        "test_ui_init_state",
+        "test_reference_graph_and_actual_c08_ui_init"
+      ],
+      "runtime_proof": "/root/C08UIInitProof"
+    },
+    "source_ui_init_state_result.scene_root_read": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_init_state",
+      "godot_symbol": "source_ui_init_state_result.scene_root_read",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.init()",
+      "java_expr": "        Group group = Core.scene.root;",
+      "rule": "True once the scene root read is reached.",
+      "tests": [
+        "test_c08_ui_init_registration",
+        "test_all_c08_ui_init_input_evidence_is_exact",
+        "test_ui_init_state",
+        "test_reference_graph_and_actual_c08_ui_init"
+      ],
+      "runtime_proof": "/root/C08UIInitProof"
+    },
+    "source_ui_init_state_result.menu_group": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_init_state",
+      "godot_symbol": "source_ui_init_state_result.menu_group",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.init()",
+      "java_expr": "        menuGroup.setFillParent(true);",
+      "rule": "Menu group fill-parent, touchable and visibility lambda.",
+      "tests": [
+        "test_c08_ui_init_registration",
+        "test_all_c08_ui_init_input_evidence_is_exact",
+        "test_ui_init_state",
+        "test_reference_graph_and_actual_c08_ui_init"
+      ],
+      "runtime_proof": "/root/C08UIInitProof"
+    },
+    "source_ui_init_state_result.hud_group": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_init_state",
+      "godot_symbol": "source_ui_init_state_result.hud_group",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.init()",
+      "java_expr": "        hudGroup.setFillParent(true);",
+      "rule": "Hud group fill-parent, touchable and visibility lambda.",
+      "tests": [
+        "test_c08_ui_init_registration",
+        "test_all_c08_ui_init_input_evidence_is_exact",
+        "test_ui_init_state",
+        "test_reference_graph_and_actual_c08_ui_init"
+      ],
+      "runtime_proof": "/root/C08UIInitProof"
+    },
+    "source_ui_init_state_result.scene_added": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_init_state",
+      "godot_symbol": "source_ui_init_state_result.scene_added",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.init()",
+      "java_expr": "        Core.scene.add(menuGroup);",
+      "rule": "Groups added to the scene, menu before hud.",
+      "tests": [
+        "test_c08_ui_init_registration",
+        "test_all_c08_ui_init_input_evidence_is_exact",
+        "test_ui_init_state",
+        "test_reference_graph_and_actual_c08_ui_init"
+      ],
+      "runtime_proof": "/root/C08UIInitProof"
+    },
+    "source_ui_init_state_result.builds": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_init_state",
+      "godot_symbol": "source_ui_init_state_result.builds",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.init()",
+      "java_expr": "        hudfrag.build(hudGroup);",
+      "rule": "Completed fragment builds with their target group.",
+      "tests": [
+        "test_c08_ui_init_registration",
+        "test_all_c08_ui_init_input_evidence_is_exact",
+        "test_ui_init_state",
+        "test_reference_graph_and_actual_c08_ui_init"
+      ],
+      "runtime_proof": "/root/C08UIInitProof"
+    },
+    "source_ui_init_state_result.hints_built": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_init_state",
+      "godot_symbol": "source_ui_init_state_result.hints_built",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.init()",
+      "java_expr": "        hints = new HintsFragment();",
+      "rule": "Always false: hints constructs but never builds here.",
+      "tests": [
+        "test_c08_ui_init_registration",
+        "test_all_c08_ui_init_input_evidence_is_exact",
+        "test_ui_init_state",
+        "test_reference_graph_and_actual_c08_ui_init"
+      ],
+      "runtime_proof": "/root/C08UIInitProof"
+    },
+    "source_ui_init_state_result.menu_visible": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_init_state",
+      "godot_symbol": "source_ui_init_state_result.menu_visible",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.init()",
+      "java_expr": "        menuGroup.visible(() -> state.isMenu());",
+      "rule": "Menu lambda result when fired, else null.",
+      "tests": [
+        "test_c08_ui_init_registration",
+        "test_all_c08_ui_init_input_evidence_is_exact",
+        "test_ui_init_state",
+        "test_reference_graph_and_actual_c08_ui_init"
+      ],
+      "runtime_proof": "/root/C08UIInitProof"
+    },
+    "source_ui_init_state_result.hud_visible": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_init_state",
+      "godot_symbol": "source_ui_init_state_result.hud_visible",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.init()",
+      "java_expr": "        hudGroup.visible(() -> state.isGame());",
+      "rule": "Hud lambda result when fired, else null.",
+      "tests": [
+        "test_c08_ui_init_registration",
+        "test_all_c08_ui_init_input_evidence_is_exact",
+        "test_ui_init_state",
+        "test_reference_graph_and_actual_c08_ui_init"
+      ],
+      "runtime_proof": "/root/C08UIInitProof"
+    },
+    "source_ui_init_state_result.thrown_error": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_init_state",
+      "godot_symbol": "source_ui_init_state_result.thrown_error",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.init()",
+      "java_expr": "    public void init(){",
+      "rule": "callee_throw or NullPointerException, else null.",
+      "tests": [
+        "test_c08_ui_init_registration",
+        "test_all_c08_ui_init_input_evidence_is_exact",
+        "test_ui_init_state",
+        "test_reference_graph_and_actual_c08_ui_init"
+      ],
+      "runtime_proof": "/root/C08UIInitProof"
+    },
+    "source_ui_init_state_result.thrown_stage": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_init_state",
+      "godot_symbol": "source_ui_init_state_result.thrown_stage",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.init()",
+      "java_expr": "    public void init(){",
+      "rule": "Stage that threw, else null.",
+      "tests": [
+        "test_c08_ui_init_registration",
+        "test_all_c08_ui_init_input_evidence_is_exact",
+        "test_ui_init_state",
+        "test_reference_graph_and_actual_c08_ui_init"
+      ],
+      "runtime_proof": "/root/C08UIInitProof"
     }
   },
   "version": 1

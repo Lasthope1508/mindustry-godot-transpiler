@@ -173184,6 +173184,97 @@
       ],
       "runtime_proof": "/root/C08UILoadSyncProof",
       "rule": "Source-backed UI.loadSync() state."
+    },
+    "SourceUIState.source_ui_init_state": {
+      "status": "active",
+      "source_slice": "N2944",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "source_method": "UI.init()",
+      "params": [
+        {
+          "name": "bundle_values",
+          "type": "Dictionary",
+          "schema": "source_ui_init_state_input.bundle_values"
+        },
+        {
+          "name": "bundle_throws_at",
+          "type": "Variant",
+          "schema": "source_ui_init_state_input.bundle_throws_at"
+        },
+        {
+          "name": "construction_throws_at",
+          "type": "Variant",
+          "schema": "source_ui_init_state_input.construction_throws_at"
+        },
+        {
+          "name": "prior_follow_up_menu_ids",
+          "type": "Array",
+          "schema": "source_ui_init_state_input.prior_follow_up_menu_ids"
+        },
+        {
+          "name": "scene_present",
+          "type": "bool",
+          "schema": "source_ui_init_state_input.scene_present"
+        },
+        {
+          "name": "group_config_throws_at",
+          "type": "Variant",
+          "schema": "source_ui_init_state_input.group_config_throws_at"
+        },
+        {
+          "name": "scene_add_throws_at",
+          "type": "Variant",
+          "schema": "source_ui_init_state_input.scene_add_throws_at"
+        },
+        {
+          "name": "build_throws_at",
+          "type": "Variant",
+          "schema": "source_ui_init_state_input.build_throws_at"
+        },
+        {
+          "name": "invoke_visible",
+          "type": "bool",
+          "schema": "source_ui_init_state_input.invoke_visible"
+        },
+        {
+          "name": "is_menu",
+          "type": "bool",
+          "schema": "source_ui_init_state_input.is_menu"
+        },
+        {
+          "name": "is_game",
+          "type": "bool",
+          "schema": "source_ui_init_state_input.is_game"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "billions",
+        "millions",
+        "thousands",
+        "constructed",
+        "follow_up_menus_overwritten",
+        "follow_up_menu_ids",
+        "scene_root_read",
+        "menu_group",
+        "hud_group",
+        "scene_added",
+        "builds",
+        "hints_built",
+        "menu_visible",
+        "hud_visible",
+        "thrown_error",
+        "thrown_stage"
+      ],
+      "tests": [
+        "test_c08_ui_init_registration",
+        "test_all_c08_ui_init_input_evidence_is_exact",
+        "test_ui_init_state",
+        "test_reference_graph_and_actual_c08_ui_init"
+      ],
+      "runtime_proof": "/root/C08UIInitProof",
+      "rule": "Source-backed UI.init() state."
     }
   },
   "policy": {

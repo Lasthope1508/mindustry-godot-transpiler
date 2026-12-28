@@ -430433,6 +430433,304 @@
       },
       "runtime_proof": "/root/C08UILoadSyncProof",
       "rule": "Source-backed UI.loadSync() state."
+    },
+    "source_ui_init_state_input": {
+      "status": "active",
+      "owner": "SourceUIState.source_ui_init_state",
+      "source_slice": "N2944",
+      "keys": {
+        "bundle_values": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        billions = Core.bundle.get(\"unit.billions\");",
+          "rule": "Bundle strings by key; a missing key keeps the question-mark form.",
+          "used_by": [
+            "SourceUIState.source_ui_init_state"
+          ]
+        },
+        "bundle_throws_at": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        billions = Core.bundle.get(\"unit.billions\");",
+          "rule": "Which bundle key get throws, or null for none.",
+          "used_by": [
+            "SourceUIState.source_ui_init_state"
+          ]
+        },
+        "construction_throws_at": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        menuGroup = new WidgetGroup();",
+          "rule": "Which construction throws, or null for none.",
+          "used_by": [
+            "SourceUIState.source_ui_init_state"
+          ]
+        },
+        "prior_follow_up_menu_ids": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        followUpMenus = new IntMap<>();",
+          "rule": "Follow-up menu ids in the map before replacement.",
+          "used_by": [
+            "SourceUIState.source_ui_init_state"
+          ]
+        },
+        "scene_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        Group group = Core.scene.root;",
+          "rule": "Whether the scene exists when its root is read.",
+          "used_by": [
+            "SourceUIState.source_ui_init_state"
+          ]
+        },
+        "group_config_throws_at": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        menuGroup.setFillParent(true);",
+          "rule": "Which group config step throws, or null for none.",
+          "used_by": [
+            "SourceUIState.source_ui_init_state"
+          ]
+        },
+        "scene_add_throws_at": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        Core.scene.add(menuGroup);",
+          "rule": "Which scene add throws, or null for none.",
+          "used_by": [
+            "SourceUIState.source_ui_init_state"
+          ]
+        },
+        "build_throws_at": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        hudfrag.build(hudGroup);",
+          "rule": "Which fragment build throws, or null for none.",
+          "used_by": [
+            "SourceUIState.source_ui_init_state"
+          ]
+        },
+        "invoke_visible": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        menuGroup.visible(() -> state.isMenu());",
+          "rule": "Whether the registered visibility lambdas fire afterwards.",
+          "used_by": [
+            "SourceUIState.source_ui_init_state"
+          ]
+        },
+        "is_menu": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        menuGroup.visible(() -> state.isMenu());",
+          "rule": "State isMenu value for the menu visibility lambda.",
+          "used_by": [
+            "SourceUIState.source_ui_init_state"
+          ]
+        },
+        "is_game": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        hudGroup.visible(() -> state.isGame());",
+          "rule": "State isGame value for the hud visibility lambda.",
+          "used_by": [
+            "SourceUIState.source_ui_init_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UIInitProof",
+      "rule": "Source-backed UI.init() state."
+    },
+    "source_ui_init_state_result": {
+      "status": "active",
+      "owner": "SourceUIState.source_ui_init_state",
+      "source_slice": "N2944",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "    public void init(){",
+          "rule": "Ordered descriptor ops from bundle gets through builds and lambda events.",
+          "used_by": [
+            "SourceUIState.source_ui_init_state"
+          ]
+        },
+        "billions": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        billions = Core.bundle.get(\"unit.billions\");",
+          "rule": "Resolved billions string, or null before assignment.",
+          "used_by": [
+            "SourceUIState.source_ui_init_state"
+          ]
+        },
+        "millions": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        millions = Core.bundle.get(\"unit.millions\");",
+          "rule": "Resolved millions string, or null before assignment.",
+          "used_by": [
+            "SourceUIState.source_ui_init_state"
+          ]
+        },
+        "thousands": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        thousands = Core.bundle.get(\"unit.thousands\");",
+          "rule": "Resolved thousands string, or null before assignment.",
+          "used_by": [
+            "SourceUIState.source_ui_init_state"
+          ]
+        },
+        "constructed": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        menuGroup = new WidgetGroup();",
+          "rule": "Constructed field names in Java order.",
+          "used_by": [
+            "SourceUIState.source_ui_init_state"
+          ]
+        },
+        "follow_up_menus_overwritten": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        followUpMenus = new IntMap<>();",
+          "rule": "True once the fresh IntMap replaces the old map.",
+          "used_by": [
+            "SourceUIState.source_ui_init_state"
+          ]
+        },
+        "follow_up_menu_ids": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        followUpMenus = new IntMap<>();",
+          "rule": "Menu ids after replacement; prior ids kept on an earlier throw.",
+          "used_by": [
+            "SourceUIState.source_ui_init_state"
+          ]
+        },
+        "scene_root_read": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        Group group = Core.scene.root;",
+          "rule": "True once the scene root read is reached.",
+          "used_by": [
+            "SourceUIState.source_ui_init_state"
+          ]
+        },
+        "menu_group": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        menuGroup.setFillParent(true);",
+          "rule": "Menu group fill-parent, touchable and visibility lambda.",
+          "used_by": [
+            "SourceUIState.source_ui_init_state"
+          ]
+        },
+        "hud_group": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        hudGroup.setFillParent(true);",
+          "rule": "Hud group fill-parent, touchable and visibility lambda.",
+          "used_by": [
+            "SourceUIState.source_ui_init_state"
+          ]
+        },
+        "scene_added": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        Core.scene.add(menuGroup);",
+          "rule": "Groups added to the scene, menu before hud.",
+          "used_by": [
+            "SourceUIState.source_ui_init_state"
+          ]
+        },
+        "builds": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        hudfrag.build(hudGroup);",
+          "rule": "Completed fragment builds with their target group.",
+          "used_by": [
+            "SourceUIState.source_ui_init_state"
+          ]
+        },
+        "hints_built": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        hints = new HintsFragment();",
+          "rule": "Always false: hints constructs but never builds here.",
+          "used_by": [
+            "SourceUIState.source_ui_init_state"
+          ]
+        },
+        "menu_visible": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        menuGroup.visible(() -> state.isMenu());",
+          "rule": "Menu lambda result when fired, else null.",
+          "used_by": [
+            "SourceUIState.source_ui_init_state"
+          ]
+        },
+        "hud_visible": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        hudGroup.visible(() -> state.isGame());",
+          "rule": "Hud lambda result when fired, else null.",
+          "used_by": [
+            "SourceUIState.source_ui_init_state"
+          ]
+        },
+        "thrown_error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "    public void init(){",
+          "rule": "callee_throw or NullPointerException, else null.",
+          "used_by": [
+            "SourceUIState.source_ui_init_state"
+          ]
+        },
+        "thrown_stage": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "    public void init(){",
+          "rule": "Stage that threw, else null.",
+          "used_by": [
+            "SourceUIState.source_ui_init_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UIInitProof",
+      "rule": "Source-backed UI.init() state."
     }
   },
   "version": 1

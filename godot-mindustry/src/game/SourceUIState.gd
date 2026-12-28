@@ -227,6 +227,106 @@ static func source_ui_update_state(disable_ui: bool, scene_present: bool, ui_dra
 	result["perf_ended"] = true
 	return result
 
+# UI.init() (N2944, UI.java:180-247):
+# construction descriptor. The three bundle
+# unit strings resolve first, a missing key
+# keeping the arc question-mark form, then
+# the two groups, eight fragments, picker
+# and twenty-seven dialogs construct in
+# exact Java order and the follow-up menu
+# map is replaced, discarding the old ids.
+# Only then is the scene root read, so a
+# missing scene throws after every
+# construction. Both groups fill the parent,
+# take children-only touch and register a
+# visibility lambda, menu on isMenu and hud
+# on isGame; the scene adds menu before
+# hud. Builds run hud, menu, chat, minimap,
+# list and console into the hud group, then
+# loading and a fresh fade-in fragment into
+# the root; hints is constructed but never
+# built here. A throw at any stage keeps
+# the earlier ops and stops the later ones;
+# registered visibility lambdas can still
+# fire after a later throw, unregistered
+# ones never fire. Between update (157)
+# and updateMargins (250) in Java order.
+static func source_ui_init_state(bundle_values: Dictionary, bundle_throws_at: Variant, construction_throws_at: Variant, prior_follow_up_menu_ids: Array, scene_present: bool, group_config_throws_at: Variant, scene_add_throws_at: Variant, build_throws_at: Variant, invoke_visible: bool, is_menu: bool, is_game: bool) -> Dictionary:
+	var ops: Array = []
+	var constructed: Array = []
+	var result := {"ops": ops, "billions": null, "millions": null, "thousands": null, "constructed": constructed, "follow_up_menus_overwritten": false, "follow_up_menu_ids": prior_follow_up_menu_ids.duplicate(), "scene_root_read": false, "menu_group": {}, "hud_group": {}, "scene_added": [], "builds": [], "hints_built": false, "menu_visible": null, "hud_visible": null, "thrown_error": null, "thrown_stage": null}
+	for pair in [["billions", "unit.billions"], ["millions", "unit.millions"], ["thousands", "unit.thousands"]]:
+		var value: Variant = bundle_values.get(pair[1], "???" + pair[1] + "???")
+		ops.append(["bundle_get", pair[1], value])
+		if bundle_throws_at == pair[1]:
+			result["thrown_error"] = "callee_throw"
+			result["thrown_stage"] = "bundle_get_" + pair[1].replace(".", "_")
+			return result
+		result[pair[0]] = value
+	var constructions: Array = [["menuGroup", "WidgetGroup"], ["hudGroup", "WidgetGroup"], ["menufrag", "MenuFragment"], ["hudfrag", "HudFragment"], ["hints", "HintsFragment"], ["chatfrag", "ChatFragment"], ["minimapfrag", "MinimapFragment"], ["listfrag", "PlayerListFragment"], ["loadfrag", "LoadingFragment"], ["consolefrag", "ConsoleFragment"], ["picker", "ColorPicker"], ["effects", "EffectsDialog"], ["editor", "MapEditorDialog"], ["controls", "KeybindDialog"], ["restart", "GameOverDialog"], ["join", "JoinDialog"], ["discord", "DiscordDialog"], ["load", "LoadDialog"], ["custom", "CustomGameDialog"], ["language", "LanguageDialog"], ["database", "DatabaseDialog"], ["settings", "SettingsMenuDialog"], ["host", "HostDialog"], ["paused", "PausedDialog"], ["about", "AboutDialog"], ["bans", "BansDialog"], ["admins", "AdminsDialog"], ["traces", "TraceDialog"], ["maps", "EditorMapsDialog"], ["content", "ContentInfoDialog"], ["planet", "PlanetDialog"], ["research", "ResearchDialog"], ["mods", "ModsDialog"], ["schematics", "SchematicsDialog"], ["logic", "LogicDialog"], ["fullText", "FullTextDialog"], ["campaignComplete", "CampaignCompleteDialog"], ["campaignRules", "CampaignRulesDialog"], ["followUpMenus", "IntMap"]]
+	for pair in constructions:
+		ops.append(["construct", pair[0], pair[1]])
+		if construction_throws_at == pair[0]:
+			result["thrown_error"] = "callee_throw"
+			result["thrown_stage"] = "construct_" + pair[0]
+			return result
+		constructed.append(pair[0])
+		if pair[0] == "followUpMenus":
+			result["follow_up_menus_overwritten"] = true
+			result["follow_up_menu_ids"] = []
+	ops.append(["scene_root"])
+	result["scene_root_read"] = true
+	if not scene_present:
+		result["thrown_error"] = "NullPointerException"
+		result["thrown_stage"] = "scene_root"
+		return result
+	for pair in [["menuGroup", "menu_group", "isMenu"], ["hudGroup", "hud_group", "isGame"]]:
+		var group: Dictionary = result[pair[1]]
+		ops.append(["group_set_fill_parent", pair[0], true])
+		if group_config_throws_at == pair[0] + "_fill_parent":
+			result["thrown_error"] = "callee_throw"
+			result["thrown_stage"] = "group_config_" + pair[0] + "_fill_parent"
+			return _ui_init_finish(result, invoke_visible, is_menu, is_game)
+		group["fill_parent"] = true
+		ops.append(["group_touchable", pair[0], "childrenOnly"])
+		if group_config_throws_at == pair[0] + "_touchable":
+			result["thrown_error"] = "callee_throw"
+			result["thrown_stage"] = "group_config_" + pair[0] + "_touchable"
+			return _ui_init_finish(result, invoke_visible, is_menu, is_game)
+		group["touchable"] = "childrenOnly"
+		ops.append(["group_visible_register", pair[0], pair[2]])
+		if group_config_throws_at == pair[0] + "_visible":
+			result["thrown_error"] = "callee_throw"
+			result["thrown_stage"] = "group_config_" + pair[0] + "_visible"
+			return _ui_init_finish(result, invoke_visible, is_menu, is_game)
+		group["visible_lambda"] = pair[2]
+	for name in ["menuGroup", "hudGroup"]:
+		ops.append(["scene_add", name])
+		if scene_add_throws_at == name:
+			result["thrown_error"] = "callee_throw"
+			result["thrown_stage"] = "scene_add_" + name
+			return _ui_init_finish(result, invoke_visible, is_menu, is_game)
+		result["scene_added"].append(name)
+	for pair in [["hudfrag", "hudGroup"], ["menufrag", "menuGroup"], ["chatfrag", "hudGroup"], ["minimapfrag", "hudGroup"], ["listfrag", "hudGroup"], ["consolefrag", "hudGroup"], ["loadfrag", "root"], ["fadeIn", "root"]]:
+		ops.append(["build", pair[0], pair[1]])
+		if build_throws_at == pair[0]:
+			result["thrown_error"] = "callee_throw"
+			result["thrown_stage"] = "build_" + pair[0]
+			return _ui_init_finish(result, invoke_visible, is_menu, is_game)
+		result["builds"].append(pair)
+	return _ui_init_finish(result, invoke_visible, is_menu, is_game)
+
+
+static func _ui_init_finish(result: Dictionary, invoke_visible: bool, is_menu: bool, is_game: bool) -> Dictionary:
+	if invoke_visible:
+		if result["menu_group"].has("visible_lambda"):
+			result["ops"].append(["visible_menu_lambda", is_menu])
+			result["menu_visible"] = is_menu
+		if result["hud_group"].has("visible_lambda"):
+			result["ops"].append(["visible_hud_lambda", is_game])
+			result["hud_visible"] = is_game
+	return result
+
 # UI.updateMargins() (N2913, UI.java:250-266):
 # descriptor. Safe insets are read first, then
 # the edge padding setting scaled and cast to
