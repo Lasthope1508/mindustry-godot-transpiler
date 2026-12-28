@@ -172270,6 +172270,109 @@
       ],
       "runtime_proof": "/root/C08UIShowSmallProof",
       "rule": "Source-backed UI.showSmall(String, String) state."
+    },
+    "SourceUIState.source_ui_show_confirm_state": {
+      "status": "active",
+      "source_slice": "N2935",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "source_method": "UI.showConfirm(String, String, Boolp, Runnable)",
+      "params": [
+        {
+          "name": "title",
+          "type": "Variant",
+          "schema": "source_ui_show_confirm_state_input.title"
+        },
+        {
+          "name": "text",
+          "type": "Variant",
+          "schema": "source_ui_show_confirm_state_input.text"
+        },
+        {
+          "name": "bundle_texts",
+          "type": "Dictionary",
+          "schema": "source_ui_show_confirm_state_input.bundle_texts"
+        },
+        {
+          "name": "mobile",
+          "type": "bool",
+          "schema": "source_ui_show_confirm_state_input.mobile"
+        },
+        {
+          "name": "hide_present",
+          "type": "bool",
+          "schema": "source_ui_show_confirm_state_input.hide_present"
+        },
+        {
+          "name": "hide_result",
+          "type": "bool",
+          "schema": "source_ui_show_confirm_state_input.hide_result"
+        },
+        {
+          "name": "hide_throws",
+          "type": "bool",
+          "schema": "source_ui_show_confirm_state_input.hide_throws"
+        },
+        {
+          "name": "confirmed_present",
+          "type": "bool",
+          "schema": "source_ui_show_confirm_state_input.confirmed_present"
+        },
+        {
+          "name": "confirmed_throws",
+          "type": "bool",
+          "schema": "source_ui_show_confirm_state_input.confirmed_throws"
+        },
+        {
+          "name": "event",
+          "type": "String",
+          "schema": "source_ui_show_confirm_state_input.event"
+        },
+        {
+          "name": "show_throws",
+          "type": "bool",
+          "schema": "source_ui_show_confirm_state_input.show_throws"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "dialog",
+        "title",
+        "title_display",
+        "text_display",
+        "cancel_display",
+        "ok_display",
+        "cont_width",
+        "label_align",
+        "line_align",
+        "buttons_default_size",
+        "buttons_default_pad",
+        "fill_parent",
+        "fill_parent_ctor",
+        "title_align",
+        "title_image_color",
+        "title_image_height",
+        "title_image_pad",
+        "should_pause",
+        "hidden_listener_registered",
+        "shown_listener_registered",
+        "update_registered",
+        "shown",
+        "hidden",
+        "hide_posted",
+        "confirmed_run",
+        "bundle_lookups",
+        "thrown_error",
+        "thrown_stage"
+      ],
+      "tests": [
+        "test_c08_ui_show_confirm_registration",
+        "test_all_c08_ui_show_confirm_input_evidence_is_exact",
+        "test_ui_show_confirm_state",
+        "test_reference_graph_and_actual_c08_ui_show_confirm"
+      ],
+      "runtime_proof": "/root/C08UIShowConfirmProof",
+      "rule": "Source-backed UI.showConfirm(String, String, Boolp, Runnable) state."
     }
   },
   "policy": {

@@ -1096,6 +1096,118 @@ static func source_ui_show_small_state(title_text: Variant, text: Variant, bundl
 	return result
 
 
+# UI.showConfirm(String, String, Boolp,
+# Runnable) (N2935, UI.java:572-596): the
+# four-argument confirm dialog, not the
+# parked delegates at 564 and 568. A null
+# title throws IllegalArgumentException
+# in the Dialog super constructor before
+# any op. The BaseDialog constructor sets
+# fill-parent true, centers the title and
+# adds an accent title image, and
+# registers hidden and shown listeners
+# with shouldPause false; the body then
+# overwrites fill-parent false. The text
+# label is 400 wide on mobile and 500
+# otherwise, wrapped, pad 4, centered on
+# both axes. Cancel, escape and back
+# hide synchronously with no post, while
+# ok and enter hide before the confirmed
+# runnable runs, so a null or throwing
+# confirmed still leaves the dialog
+# hidden. The update lambda is only
+# registered when hide is non-null.
+# Between showSmall (554) and
+# hasAnnouncement (616) in Java order.
+static func source_ui_show_confirm_state(title: Variant, text: Variant, bundle_texts: Dictionary, mobile: bool, hide_present: bool, hide_result: bool, hide_throws: bool, confirmed_present: bool, confirmed_throws: bool, event: String, show_throws: bool) -> Dictionary:
+	var ops: Array = []
+	var bundle_lookups: Array = []
+	var cont_width: float = 400.0 if mobile else 500.0
+	var dialog := {"title": title, "title_display": "", "text": text, "text_display": "", "cont_width": cont_width, "label_align": 1, "line_align": 1, "buttons_default_size": [200, 54], "buttons_default_pad": 2, "fill_parent": false, "fill_parent_ctor": true, "title_align": 1, "title_image_color": "ffd37f", "title_image_height": 3.0, "title_image_pad": 4.0, "should_pause": false, "cancel_display": "", "ok_display": "", "shown": false}
+	var result := {"ops": ops, "dialog": dialog, "title": title, "title_display": "", "text_display": "", "cancel_display": "", "ok_display": "", "cont_width": cont_width, "label_align": 1, "line_align": 1, "buttons_default_size": [200, 54], "buttons_default_pad": 2, "fill_parent": false, "fill_parent_ctor": true, "title_align": 1, "title_image_color": "ffd37f", "title_image_height": 3.0, "title_image_pad": 4.0, "should_pause": false, "hidden_listener_registered": true, "shown_listener_registered": true, "update_registered": hide_present, "shown": false, "hidden": false, "hide_posted": false, "confirmed_run": false, "bundle_lookups": bundle_lookups, "thrown_error": null, "thrown_stage": null}
+	if title == null:
+		result["thrown_error"] = "illegal_argument"
+		result["thrown_stage"] = "dialog_create"
+		result["hidden_listener_registered"] = false
+		result["shown_listener_registered"] = false
+		result["update_registered"] = false
+		return result
+	var title_display: String = title
+	if title_display.length() > 0 and (title_display.begins_with("@") or title_display.begins_with("$")):
+		var title_key: String = title_display.substr(1)
+		bundle_lookups.append(title_key)
+		title_display = bundle_texts.get(title_key, title)
+	var display: String = ""
+	if text != null:
+		display = text
+		if display.length() > 0 and (display.begins_with("@") or display.begins_with("$")):
+			var key: String = display.substr(1)
+			bundle_lookups.append(key)
+			display = bundle_texts.get(key, text)
+	bundle_lookups.append("cancel")
+	var cancel_display: String = bundle_texts.get("cancel", "@cancel")
+	bundle_lookups.append("ok")
+	var ok_display: String = bundle_texts.get("ok", "@ok")
+	dialog["title_display"] = title_display
+	dialog["text_display"] = display
+	dialog["cancel_display"] = cancel_display
+	dialog["ok_display"] = ok_display
+	result["title_display"] = title_display
+	result["text_display"] = display
+	result["cancel_display"] = cancel_display
+	result["ok_display"] = ok_display
+	ops.append(["base_dialog_create", title, title_display])
+	ops.append(["set_fill_parent", true])
+	ops.append(["title_set_alignment", 1])
+	ops.append(["title_table_row"])
+	ops.append(["title_image", "whiteui", "ffd37f", true, 3.0, 4.0])
+	ops.append(["hidden_listener"])
+	ops.append(["shown_listener"])
+	ops.append(["cont_add_text", cont_width, text, display, true, 4.0])
+	ops.append(["set_alignment", 1, 1])
+	ops.append(["buttons_defaults", 200, 54, 2])
+	ops.append(["set_fill_parent", false])
+	ops.append(["buttons_button", "@cancel", cancel_display, "cancel", "hide"])
+	ops.append(["buttons_button", "@ok", ok_display, "ok", "hide_then_confirmed"])
+	if hide_present:
+		ops.append(["update_registered"])
+	ops.append(["key_down", "enter", "hide_then_confirmed"])
+	ops.append(["key_down", "escape", "hide"])
+	ops.append(["key_down", "back", "hide"])
+	ops.append(["show"])
+	if show_throws:
+		result["thrown_error"] = "callee_throw"
+		result["thrown_stage"] = "show"
+		return result
+	result["shown"] = true
+	dialog["shown"] = true
+	if event == "ok" or event == "enter":
+		ops.append(["hide"])
+		result["hidden"] = true
+		if not confirmed_present:
+			result["thrown_error"] = "null_pointer"
+			result["thrown_stage"] = "confirmed_run"
+			return result
+		ops.append(["confirmed_run"])
+		result["confirmed_run"] = true
+		if confirmed_throws:
+			result["thrown_error"] = "callee_throw"
+			result["thrown_stage"] = "confirmed_run"
+	elif event == "cancel" or event == "escape" or event == "back":
+		ops.append(["hide"])
+		result["hidden"] = true
+	elif event == "update" and hide_present:
+		ops.append(["hide_get"])
+		if hide_throws:
+			result["thrown_error"] = "callee_throw"
+			result["thrown_stage"] = "hide_get"
+			return result
+		if hide_result:
+			ops.append(["hide"])
+			result["hidden"] = true
+	return result
+
+
 # UI.hasAnnouncement() (N2628, UI.java:616-617):
 #     public boolean hasAnnouncement(){
 #         return lastAnnouncement != null && lastAnnouncement.parent != null;

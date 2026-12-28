@@ -427081,6 +427081,424 @@
       },
       "runtime_proof": "/root/C08UIShowSmallProof",
       "rule": "Source-backed UI.showSmall(String, String) state."
+    },
+    "source_ui_show_confirm_state_input": {
+      "status": "active",
+      "owner": "SourceUIState.source_ui_show_confirm_state",
+      "source_slice": "N2935",
+      "keys": {
+        "title": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "    public void showConfirm(String title, String text, Boolp hide, Runnable confirmed){",
+          "rule": "Title String or null; null throws IllegalArgumentException in the Dialog super constructor before any op, a leading at-sign or dollar resolves through the bundle with raw fallback.",
+          "used_by": [
+            "SourceUIState.source_ui_show_confirm_state"
+          ]
+        },
+        "text": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        dialog.cont.add(text).width(mobile ? 400f : 500f).wrap().pad(4f).get().setAlignment(Align.center, Align.center);",
+          "rule": "Text String or null; null shows an empty label without throwing, a leading at-sign or dollar resolves through the bundle with raw fallback.",
+          "used_by": [
+            "SourceUIState.source_ui_show_confirm_state"
+          ]
+        },
+        "bundle_texts": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        dialog.cont.add(text).width(mobile ? 400f : 500f).wrap().pad(4f).get().setAlignment(Align.center, Align.center);",
+          "rule": "Bundle texts by key for the title, text, cancel and ok labels; missing keys fall back to the raw text.",
+          "used_by": [
+            "SourceUIState.source_ui_show_confirm_state"
+          ]
+        },
+        "mobile": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        dialog.cont.add(text).width(mobile ? 400f : 500f).wrap().pad(4f).get().setAlignment(Align.center, Align.center);",
+          "rule": "Vars.mobile flag selecting the text width, 400 when true and 500 otherwise.",
+          "used_by": [
+            "SourceUIState.source_ui_show_confirm_state"
+          ]
+        },
+        "hide_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        if(hide != null){",
+          "rule": "Whether the Boolp hide argument is non-null; the update lambda is registered only then.",
+          "used_by": [
+            "SourceUIState.source_ui_show_confirm_state"
+          ]
+        },
+        "hide_result": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "                if(hide.get()){",
+          "rule": "Result of hide.get() on an update frame; true hides the dialog.",
+          "used_by": [
+            "SourceUIState.source_ui_show_confirm_state"
+          ]
+        },
+        "hide_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "                if(hide.get()){",
+          "rule": "Whether hide.get() throws on an update frame; the dialog stays shown.",
+          "used_by": [
+            "SourceUIState.source_ui_show_confirm_state"
+          ]
+        },
+        "confirmed_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "            confirmed.run();",
+          "rule": "Whether the confirmed Runnable is non-null; null throws after the dialog already hid.",
+          "used_by": [
+            "SourceUIState.source_ui_show_confirm_state"
+          ]
+        },
+        "confirmed_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "            confirmed.run();",
+          "rule": "Whether confirmed.run() throws; the dialog already hid before it ran.",
+          "used_by": [
+            "SourceUIState.source_ui_show_confirm_state"
+          ]
+        },
+        "event": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "    public void showConfirm(String title, String text, Boolp hide, Runnable confirmed){",
+          "rule": "Descriptor event after show: none, ok or enter hide then run confirmed, cancel, escape or back hide synchronously, update runs the hide check when registered.",
+          "used_by": [
+            "SourceUIState.source_ui_show_confirm_state"
+          ]
+        },
+        "show_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        dialog.show();",
+          "rule": "Whether the final show callee throws after the whole initializer ran; the dialog stays unshown.",
+          "used_by": [
+            "SourceUIState.source_ui_show_confirm_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UIShowConfirmProof",
+      "rule": "Source-backed UI.showConfirm(String, String, Boolp, Runnable) state."
+    },
+    "source_ui_show_confirm_state_result": {
+      "status": "active",
+      "owner": "SourceUIState.source_ui_show_confirm_state",
+      "source_slice": "N2935",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "    public void showConfirm(String title, String text, Boolp hide, Runnable confirmed){",
+          "rule": "Ordered descriptor ops: base dialog create, constructor fill-parent, title alignment, title row and image, hidden and shown listeners, content text, alignment, button defaults, fill-parent false, cancel and ok buttons, optional update registration, enter, escape and back key handlers, show, then the event leg; empty when the title is null.",
+          "used_by": [
+            "SourceUIState.source_ui_show_confirm_state"
+          ]
+        },
+        "dialog": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        BaseDialog dialog = new BaseDialog(title);",
+          "rule": "Dialog descriptor with the given title, mobile-selected text width, centered label, button defaults 200 by 54 pad 2, fill-parent false after the constructor true, accent title image, shouldPause false.",
+          "used_by": [
+            "SourceUIState.source_ui_show_confirm_state"
+          ]
+        },
+        "title": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "    public void showConfirm(String title, String text, Boolp hide, Runnable confirmed){",
+          "rule": "Dialog title as given, null included.",
+          "used_by": [
+            "SourceUIState.source_ui_show_confirm_state"
+          ]
+        },
+        "title_display": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        BaseDialog dialog = new BaseDialog(title);",
+          "rule": "Resolved title display: at-sign or dollar bundle resolved with raw fallback, otherwise verbatim; empty when the title is null.",
+          "used_by": [
+            "SourceUIState.source_ui_show_confirm_state"
+          ]
+        },
+        "text_display": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        dialog.cont.add(text).width(mobile ? 400f : 500f).wrap().pad(4f).get().setAlignment(Align.center, Align.center);",
+          "rule": "Text label display: null empty, at-sign or dollar bundle resolved with raw fallback, otherwise verbatim.",
+          "used_by": [
+            "SourceUIState.source_ui_show_confirm_state"
+          ]
+        },
+        "cancel_display": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        dialog.buttons.button(\"@cancel\", Icon.cancel, dialog::hide);",
+          "rule": "Cancel button label display resolved from the bundle with raw fallback; empty when the title is null.",
+          "used_by": [
+            "SourceUIState.source_ui_show_confirm_state"
+          ]
+        },
+        "ok_display": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        dialog.buttons.button(\"@ok\", Icon.ok, () -> {",
+          "rule": "Ok button label display resolved from the bundle with raw fallback; empty when the title is null.",
+          "used_by": [
+            "SourceUIState.source_ui_show_confirm_state"
+          ]
+        },
+        "cont_width": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        dialog.cont.add(text).width(mobile ? 400f : 500f).wrap().pad(4f).get().setAlignment(Align.center, Align.center);",
+          "rule": "Text label width, 400 on mobile and 500 otherwise.",
+          "used_by": [
+            "SourceUIState.source_ui_show_confirm_state"
+          ]
+        },
+        "label_align": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        dialog.cont.add(text).width(mobile ? 400f : 500f).wrap().pad(4f).get().setAlignment(Align.center, Align.center);",
+          "rule": "Text label alignment, Align.center value 1.",
+          "used_by": [
+            "SourceUIState.source_ui_show_confirm_state"
+          ]
+        },
+        "line_align": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        dialog.cont.add(text).width(mobile ? 400f : 500f).wrap().pad(4f).get().setAlignment(Align.center, Align.center);",
+          "rule": "Text line alignment, Align.center value 1.",
+          "used_by": [
+            "SourceUIState.source_ui_show_confirm_state"
+          ]
+        },
+        "buttons_default_size": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        dialog.buttons.defaults().size(200f, 54f).pad(2f);",
+          "rule": "Button default size, 200 by 54.",
+          "used_by": [
+            "SourceUIState.source_ui_show_confirm_state"
+          ]
+        },
+        "buttons_default_pad": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        dialog.buttons.defaults().size(200f, 54f).pad(2f);",
+          "rule": "Button default pad, 2.",
+          "used_by": [
+            "SourceUIState.source_ui_show_confirm_state"
+          ]
+        },
+        "fill_parent": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        dialog.setFillParent(false);",
+          "rule": "Final fill-parent, false, overwriting the BaseDialog constructor true.",
+          "used_by": [
+            "SourceUIState.source_ui_show_confirm_state"
+          ]
+        },
+        "fill_parent_ctor": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        BaseDialog dialog = new BaseDialog(title);",
+          "rule": "Fill-parent set by the BaseDialog constructor, true.",
+          "used_by": [
+            "SourceUIState.source_ui_show_confirm_state"
+          ]
+        },
+        "title_align": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        BaseDialog dialog = new BaseDialog(title);",
+          "rule": "Title alignment set by the BaseDialog constructor, Align.center value 1.",
+          "used_by": [
+            "SourceUIState.source_ui_show_confirm_state"
+          ]
+        },
+        "title_image_color": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        BaseDialog dialog = new BaseDialog(title);",
+          "rule": "Title image color, Pal.accent ffd37f.",
+          "used_by": [
+            "SourceUIState.source_ui_show_confirm_state"
+          ]
+        },
+        "title_image_height": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        BaseDialog dialog = new BaseDialog(title);",
+          "rule": "Title image height, 3.",
+          "used_by": [
+            "SourceUIState.source_ui_show_confirm_state"
+          ]
+        },
+        "title_image_pad": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        BaseDialog dialog = new BaseDialog(title);",
+          "rule": "Title image pad, 4.",
+          "used_by": [
+            "SourceUIState.source_ui_show_confirm_state"
+          ]
+        },
+        "should_pause": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        BaseDialog dialog = new BaseDialog(title);",
+          "rule": "BaseDialog shouldPause default, false.",
+          "used_by": [
+            "SourceUIState.source_ui_show_confirm_state"
+          ]
+        },
+        "hidden_listener_registered": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        BaseDialog dialog = new BaseDialog(title);",
+          "rule": "True once the BaseDialog constructor registers the hidden listener; false when the title is null.",
+          "used_by": [
+            "SourceUIState.source_ui_show_confirm_state"
+          ]
+        },
+        "shown_listener_registered": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        BaseDialog dialog = new BaseDialog(title);",
+          "rule": "True once the BaseDialog constructor registers the shown listener; false when the title is null.",
+          "used_by": [
+            "SourceUIState.source_ui_show_confirm_state"
+          ]
+        },
+        "update_registered": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "            dialog.update(() -> {",
+          "rule": "True only when hide is non-null and the title is non-null.",
+          "used_by": [
+            "SourceUIState.source_ui_show_confirm_state"
+          ]
+        },
+        "shown": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        dialog.show();",
+          "rule": "True once show completes; false when the title is null or show throws.",
+          "used_by": [
+            "SourceUIState.source_ui_show_confirm_state"
+          ]
+        },
+        "hidden": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "            dialog.hide();",
+          "rule": "True when an event hides the dialog synchronously.",
+          "used_by": [
+            "SourceUIState.source_ui_show_confirm_state"
+          ]
+        },
+        "hide_posted": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        dialog.keyDown(KeyCode.escape, dialog::hide);",
+          "rule": "Always false: escape and back hide synchronously through keyDown, never posted.",
+          "used_by": [
+            "SourceUIState.source_ui_show_confirm_state"
+          ]
+        },
+        "confirmed_run": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "            confirmed.run();",
+          "rule": "True when the confirmed runnable ran after the hide on ok or enter.",
+          "used_by": [
+            "SourceUIState.source_ui_show_confirm_state"
+          ]
+        },
+        "bundle_lookups": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        dialog.cont.add(text).width(mobile ? 400f : 500f).wrap().pad(4f).get().setAlignment(Align.center, Align.center);",
+          "rule": "Bundle keys looked up in order: the title key when prefixed, the text key when prefixed, then cancel, then ok; empty when the title is null.",
+          "used_by": [
+            "SourceUIState.source_ui_show_confirm_state"
+          ]
+        },
+        "thrown_error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "    public void showConfirm(String title, String text, Boolp hide, Runnable confirmed){",
+          "rule": "illegal_argument for a null title, null_pointer for a null confirmed after the hide, callee_throw for a throwing show, hide check or confirmed, else null.",
+          "used_by": [
+            "SourceUIState.source_ui_show_confirm_state"
+          ]
+        },
+        "thrown_stage": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "    public void showConfirm(String title, String text, Boolp hide, Runnable confirmed){",
+          "rule": "dialog_create, show, hide_get or confirmed_run, else null.",
+          "used_by": [
+            "SourceUIState.source_ui_show_confirm_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UIShowConfirmProof",
+      "rule": "Source-backed UI.showConfirm(String, String, Boolp, Runnable) state."
     }
   },
   "version": 1
