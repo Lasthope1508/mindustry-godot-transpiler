@@ -914,6 +914,93 @@ static func _weather_particles_packed_color(c: Color, alpha: float) -> Color:
 	return Color(float(int(_liquid_puddle_f32(255.0 * c.r))) / 255.0, float(int(_liquid_puddle_f32(255.0 * c.g))) / 255.0, float(int(_liquid_puddle_f32(255.0 * c.b))) / 255.0, float(_weather_particles_alpha_byte(alpha)) / 255.0)
 
 
+# Weather.drawRain (N2960, Weather.java:156-188):
+# ops-descriptor pure-draw frame; arc Rand seed-0
+# sequence, Rect setCentered/grow/bounds/overlaps,
+# Mathf.mod and Draw/Lines byte packing computed
+# in GD. No final reset or color restore, unlike
+# drawParticles. Descriptor particle list capped
+# at 10000 entries with loop_truncated.
+static func source_weather_draw_rain_state(size_min: float, size_max: float, xspeed: float, yspeed: float, density: float, intensity: float, stroke: float, color_null: bool, color: Color, prior_alpha_byte: int, time: float, camera_null: bool, camera_x: float, camera_y: float, camera_width: float, camera_height: float, graphics_width: int, graphics_height: int, min_scale: float, line_throws: bool, prior_r1: Array, prior_r2: Array) -> Dictionary:
+	var ops: Array = []
+	var particles: Array = []
+	var result: Dictionary = {"ops": ops, "particles": particles, "total": null, "r1": prior_r1, "r2": prior_r2, "drawn_count": 0, "rand_draws": 0, "loop_truncated": false, "seed_applied": true, "alpha": null, "thrown_error": null, "thrown_stage": null}
+	var rand_state: Dictionary = _liquid_puddle_rand_seed(0)
+	var padding: float = _liquid_puddle_f32(size_max * 0.9)
+	if camera_null:
+		result["thrown_error"] = "NullPointerException"
+		result["thrown_stage"] = "camera_position"
+		return result
+	var view_width: float = _liquid_puddle_f32(float(graphics_width) / min_scale)
+	var view_height: float = _liquid_puddle_f32(float(graphics_height) / min_scale)
+	var r1_x: float = _liquid_puddle_f32(camera_x - _liquid_puddle_f32(view_width / 2.0))
+	var r1_y: float = _liquid_puddle_f32(camera_y - _liquid_puddle_f32(view_height / 2.0))
+	r1_x = _liquid_puddle_f32(r1_x - _liquid_puddle_f32(padding / 2.0))
+	r1_y = _liquid_puddle_f32(r1_y - _liquid_puddle_f32(padding / 2.0))
+	var r1_width: float = _liquid_puddle_f32(view_width + padding)
+	var r1_height: float = _liquid_puddle_f32(view_height + padding)
+	result["r1"] = [r1_x, r1_y, r1_width, r1_height]
+	var r2_x: float = _liquid_puddle_f32(camera_x - _liquid_puddle_f32(camera_width / 2.0))
+	var r2_y: float = _liquid_puddle_f32(camera_y - _liquid_puddle_f32(camera_height / 2.0))
+	result["r2"] = [r2_x, r2_y, camera_width, camera_height]
+	var area: float = _liquid_puddle_f32(r1_width * r1_height)
+	var total_float: float = _liquid_puddle_f32(_liquid_puddle_f32(area / density) * intensity)
+	var total: int = 0
+	if is_nan(total_float):
+		total = 0
+	elif total_float >= 2147483647.0:
+		total = 2147483647
+	elif total_float <= -2147483648.0:
+		total = -2147483648
+	else:
+		total = int(total_float)
+	result["total"] = total
+	ops.append(["stroke", stroke])
+	var alpha: float = _liquid_puddle_f32(float(prior_alpha_byte) / 255.0)
+	result["alpha"] = alpha
+	if color_null:
+		result["thrown_error"] = "NullPointerException"
+		result["thrown_stage"] = "draw_color"
+		return result
+	ops.append(["color", _weather_particles_packed_color(color, color.a)])
+	var limit: int = total
+	if limit > 10000:
+		limit = 10000
+		result["loop_truncated"] = true
+	var drawn_count: int = 0
+	var rand_draws: int = 0
+	for i in range(maxi(limit, 0)):
+		var scl: float = _liquid_puddle_rand_random_range(rand_state, 0.5, 1.0)
+		var scl2: float = _liquid_puddle_rand_random_range(rand_state, 0.5, 1.0)
+		var size: float = _liquid_puddle_rand_random_range(rand_state, size_min, size_max)
+		var x: float = _liquid_puddle_f32(_liquid_puddle_rand_random_range(rand_state, 0.0, 80000.0) + _liquid_puddle_f32(_liquid_puddle_f32(time * xspeed) * scl2))
+		var y: float = _liquid_puddle_f32(_liquid_puddle_rand_random_range(rand_state, 0.0, 80000.0) - _liquid_puddle_f32(_liquid_puddle_f32(time * yspeed) * scl))
+		var tint: float = _liquid_puddle_f32(_liquid_puddle_rand_random_range(rand_state, 0.0, 1.0) * alpha)
+		rand_draws += 6
+		x = _liquid_puddle_f32(_weather_particles_mod(_liquid_puddle_f32(x - r1_x), r1_width) + r1_x)
+		y = _liquid_puddle_f32(_weather_particles_mod(_liquid_puddle_f32(y - r1_y), r1_height) + r1_y)
+		var r3_x: float = _liquid_puddle_f32(x - _liquid_puddle_f32(size / 2.0))
+		var r3_y: float = _liquid_puddle_f32(y - _liquid_puddle_f32(size / 2.0))
+		var overlaps: bool = r3_x < _liquid_puddle_f32(r2_x + camera_width) and _liquid_puddle_f32(r3_x + size) > r2_x and r3_y < _liquid_puddle_f32(r2_y + camera_height) and _liquid_puddle_f32(r3_y + size) > r2_y
+		var angle: float = _liquid_puddle_f32(rad_to_deg(atan2(_liquid_puddle_f32(-yspeed * scl), _liquid_puddle_f32(xspeed * scl2))))
+		if angle < 0.0:
+			angle = _liquid_puddle_f32(angle + 360.0)
+		particles.append([scl, scl2, size, x, y, tint, angle, overlaps])
+		if overlaps:
+			ops.append(["alpha", tint, _weather_particles_alpha_byte(tint)])
+			if line_throws:
+				result["drawn_count"] = drawn_count
+				result["rand_draws"] = rand_draws
+				result["thrown_error"] = "RuntimeException"
+				result["thrown_stage"] = "line_angle"
+				return result
+			ops.append(["line_angle", x, y, angle, _liquid_puddle_f32(size / 2.0)])
+			drawn_count += 1
+	result["drawn_count"] = drawn_count
+	result["rand_draws"] = rand_draws
+	return result
+
+
 # Weather.isHidden() (N2583, Weather.java:268-270):
 #     @Override
 #     public boolean isHidden(){

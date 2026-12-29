@@ -178833,6 +178833,147 @@
       ],
       "runtime_proof": "/root/C08WeatherDrawParticlesProof",
       "rule": "Source-backed Weather.drawParticles(TextureRegion,Color,float,float,float,float,float,float,float,float,float,float,float,float,float,boolean) state."
+    },
+    "SourceContentRegistryRuntimeState.source_weather_draw_rain_state": {
+      "status": "active",
+      "source_slice": "N2960",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "source_method": "Weather.drawRain(float,float,float,float,float,float,float,Color)",
+      "params": [
+        {
+          "name": "size_min",
+          "type": "float",
+          "schema": "source_weather_draw_rain_state_input.size_min"
+        },
+        {
+          "name": "size_max",
+          "type": "float",
+          "schema": "source_weather_draw_rain_state_input.size_max"
+        },
+        {
+          "name": "xspeed",
+          "type": "float",
+          "schema": "source_weather_draw_rain_state_input.xspeed"
+        },
+        {
+          "name": "yspeed",
+          "type": "float",
+          "schema": "source_weather_draw_rain_state_input.yspeed"
+        },
+        {
+          "name": "density",
+          "type": "float",
+          "schema": "source_weather_draw_rain_state_input.density"
+        },
+        {
+          "name": "intensity",
+          "type": "float",
+          "schema": "source_weather_draw_rain_state_input.intensity"
+        },
+        {
+          "name": "stroke",
+          "type": "float",
+          "schema": "source_weather_draw_rain_state_input.stroke"
+        },
+        {
+          "name": "color_null",
+          "type": "bool",
+          "schema": "source_weather_draw_rain_state_input.color_null"
+        },
+        {
+          "name": "color",
+          "type": "Color",
+          "schema": "source_weather_draw_rain_state_input.color"
+        },
+        {
+          "name": "prior_alpha_byte",
+          "type": "int",
+          "schema": "source_weather_draw_rain_state_input.prior_alpha_byte"
+        },
+        {
+          "name": "time",
+          "type": "float",
+          "schema": "source_weather_draw_rain_state_input.time"
+        },
+        {
+          "name": "camera_null",
+          "type": "bool",
+          "schema": "source_weather_draw_rain_state_input.camera_null"
+        },
+        {
+          "name": "camera_x",
+          "type": "float",
+          "schema": "source_weather_draw_rain_state_input.camera_x"
+        },
+        {
+          "name": "camera_y",
+          "type": "float",
+          "schema": "source_weather_draw_rain_state_input.camera_y"
+        },
+        {
+          "name": "camera_width",
+          "type": "float",
+          "schema": "source_weather_draw_rain_state_input.camera_width"
+        },
+        {
+          "name": "camera_height",
+          "type": "float",
+          "schema": "source_weather_draw_rain_state_input.camera_height"
+        },
+        {
+          "name": "graphics_width",
+          "type": "int",
+          "schema": "source_weather_draw_rain_state_input.graphics_width"
+        },
+        {
+          "name": "graphics_height",
+          "type": "int",
+          "schema": "source_weather_draw_rain_state_input.graphics_height"
+        },
+        {
+          "name": "min_scale",
+          "type": "float",
+          "schema": "source_weather_draw_rain_state_input.min_scale"
+        },
+        {
+          "name": "line_throws",
+          "type": "bool",
+          "schema": "source_weather_draw_rain_state_input.line_throws"
+        },
+        {
+          "name": "prior_r1",
+          "type": "Array",
+          "schema": "source_weather_draw_rain_state_input.prior_r1"
+        },
+        {
+          "name": "prior_r2",
+          "type": "Array",
+          "schema": "source_weather_draw_rain_state_input.prior_r2"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "particles",
+        "total",
+        "r1",
+        "r2",
+        "drawn_count",
+        "rand_draws",
+        "loop_truncated",
+        "seed_applied",
+        "alpha",
+        "thrown_error",
+        "thrown_stage"
+      ],
+      "tests": [
+        "test_c08_weather_draw_rain_registration",
+        "test_all_c08_weather_draw_rain_input_evidence_is_exact",
+        "test_weather_draw_rain_state",
+        "test_reference_graph_and_actual_c08_weather_draw_rain"
+      ],
+      "runtime_proof": "/root/C08WeatherDrawRainProof",
+      "rule": "Source-backed Weather.drawRain(float,float,float,float,float,float,float,Color) state."
     }
   },
   "policy": {
