@@ -3803,6 +3803,190 @@ static func source_planet_set_plane_state(tile_v: Vector3, outline_rad: float, r
 	var right: Vector3 = _planet_rotate_y(((_planet_rotate_y(face, rotation) + tile_v).rotated(tile_v.normalized(), deg_to_rad(90.0))) - tile_v, neg_rotation).normalized()
 	return {"origin": origin, "face": face, "right": right, "ops": [["set_plane", origin, face, right]], "rotation": neg_rotation}
 
+# Planet.drawArc/drawArcLine (N2958, Planet.java:
+# 641-690): ops-descriptor pure-draw frame,
+# precedent N2923/N2924. Shared preamble: dot
+# is 1 - (nor(a) dot nor(b) + 1) / 2, avg is
+# Tmp.v31 = (b + a) * 0.5 rescaled to radius *
+# (1 + length) + dot * 1.35, and the shared
+# points seq is cleared then filled b, avg, a
+# at scaledOutlineRad (avg aliases points[1])
+# for the quadratic Bezier Tmp.bz3. Each of
+# pointCount + 1 samples lerps Tmp.c1 from-to
+# at (f + globalTime / timeScale) % 1 with the
+# arc Color.lerp clamp, then color/vertex ops
+# in Java order and a final flush, no
+# try-finally. drawArcLine adds the tmpNormal
+# cross product, two stroke-offset vertices
+# per sample with the color set twice, and
+# Gl.disable(cullFace) after the loop around
+# the flush, so a flush throw leaves cullFace
+# disabled. After renderSectors (618), before
+# lookAt (692) in Java order.
+static func _planet_f32(value: float) -> float:
+	return PackedFloat32Array([value])[0]
+
+
+static func _planet_nor(vec: Vector3) -> Vector3:
+	var len2: float = _planet_f32(_planet_f32(_planet_f32(vec.x * vec.x) + _planet_f32(vec.y * vec.y)) + _planet_f32(vec.z * vec.z))
+	if len2 == 0.0 or len2 == 1.0:
+		return vec
+	var scale: float = _planet_f32(1.0 / sqrt(len2))
+	return Vector3(vec.x * scale, vec.y * scale, vec.z * scale)
+
+
+static func _planet_bezier_quadratic(p0: Vector3, p1: Vector3, p2: Vector3, t: float) -> Vector3:
+	var dt: float = _planet_f32(1.0 - t)
+	var w0: float = _planet_f32(dt * dt)
+	var w1: float = _planet_f32(_planet_f32(2.0 * dt) * t)
+	var w2: float = _planet_f32(t * t)
+	return Vector3(p0.x * w0 + p1.x * w1 + p2.x * w2, p0.y * w0 + p1.y * w1 + p2.y * w2, p0.z * w0 + p1.z * w1 + p2.z * w2)
+
+
+static func _planet_color_lerp_clamp(from_color: Color, to_color: Color, t: float) -> Color:
+	var r: float = _planet_f32(from_color.r + _planet_f32(t * _planet_f32(to_color.r - from_color.r)))
+	var g: float = _planet_f32(from_color.g + _planet_f32(t * _planet_f32(to_color.g - from_color.g)))
+	var b: float = _planet_f32(from_color.b + _planet_f32(t * _planet_f32(to_color.b - from_color.b)))
+	var a: float = _planet_f32(from_color.a + _planet_f32(t * _planet_f32(to_color.a - from_color.a)))
+	if r < 0.0:
+		r = 0.0
+	elif r > 1.0:
+		r = 1.0
+	if g < 0.0:
+		g = 0.0
+	elif g > 1.0:
+		g = 1.0
+	if b < 0.0:
+		b = 0.0
+	elif b > 1.0:
+		b = 1.0
+	if a < 0.0:
+		a = 0.0
+	elif a > 1.0:
+		a = 1.0
+	return Color(r, g, b, a)
+
+
+static func _planet_arc_preamble(a_null: bool, a: Vector3, b_null: bool, b: Vector3, length: float, radius: float, outline_rad: float, prior_tmp31: Vector3, prior_tmp32: Vector3, prior_tmp33: Vector3, prior_tmp34: Vector3, prior_points: Array) -> Dictionary:
+	var scaled: float = _planet_f32(outline_rad * radius)
+	if a_null:
+		return {"thrown_stage": "a_set", "scaled_outline_rad": scaled, "dot": null, "avg": null, "points": prior_points, "tmp31": prior_tmp31, "tmp32": prior_tmp32, "tmp33": prior_tmp33, "tmp34": prior_tmp34}
+	var tmp32: Vector3 = _planet_nor(a)
+	if b_null:
+		return {"thrown_stage": "b_set", "scaled_outline_rad": scaled, "dot": null, "avg": null, "points": prior_points, "tmp31": prior_tmp31, "tmp32": tmp32, "tmp33": prior_tmp33, "tmp34": prior_tmp34}
+	var nor_b: Vector3 = _planet_nor(b)
+	var dot_raw: float = _planet_f32(_planet_f32(_planet_f32(tmp32.x * nor_b.x) + _planet_f32(tmp32.y * nor_b.y)) + _planet_f32(tmp32.z * nor_b.z))
+	var dot: float = _planet_f32(1.0 - _planet_f32(_planet_f32(dot_raw + 1.0) / 2.0))
+	var avg: Vector3 = Vector3(_planet_f32(b.x + a.x) * 0.5, _planet_f32(b.y + a.y) * 0.5, _planet_f32(b.z + a.z) * 0.5)
+	avg = _planet_set_length(avg, _planet_f32(_planet_f32(radius * _planet_f32(1.0 + length)) + _planet_f32(dot * 1.35)))
+	var tmp33: Vector3 = _planet_set_length(b, scaled)
+	var tmp34: Vector3 = _planet_set_length(a, scaled)
+	var points: Array = [tmp33, avg, tmp34]
+	return {"thrown_stage": null, "scaled_outline_rad": scaled, "dot": dot, "avg": avg, "points": points, "tmp31": avg, "tmp32": tmp32, "tmp33": tmp33, "tmp34": tmp34}
+
+
+static func source_planet_draw_arc_state(batch_null: bool, a_null: bool, a: Vector3, b_null: bool, b: Vector3, from_null: bool, from_color: Color, to_null: bool, to_color: Color, length: float, time_scale: float, point_count: int, global_time: float, radius: float, outline_rad: float, prior_color: Color, prior_tmp31: Vector3, prior_tmp32: Vector3, prior_tmp33: Vector3, prior_tmp34: Vector3, prior_points: Array, throw_at: String, throw_call: int) -> Dictionary:
+	var ops: Array = []
+	var pre: Dictionary = _planet_arc_preamble(a_null, a, b_null, b, length, radius, outline_rad, prior_tmp31, prior_tmp32, prior_tmp33, prior_tmp34, prior_points)
+	var color: Color = prior_color
+	var tmp32: Vector3 = pre["tmp32"]
+	if pre["thrown_stage"] != null:
+		return {"ops": ops, "scaled_outline_rad": pre["scaled_outline_rad"], "dot": pre["dot"], "avg": pre["avg"], "points": pre["points"], "tmp31": pre["tmp31"], "tmp32": tmp32, "tmp33": pre["tmp33"], "tmp34": pre["tmp34"], "color": color, "thrown_error": "NullPointerException", "thrown_stage": pre["thrown_stage"]}
+	var points: Array = pre["points"]
+	var call_index: int = 0
+	for i in range(point_count + 1):
+		var f: float = _planet_f32(float(i) / float(point_count))
+		if from_null:
+			return {"ops": ops, "scaled_outline_rad": pre["scaled_outline_rad"], "dot": pre["dot"], "avg": pre["avg"], "points": points, "tmp31": pre["tmp31"], "tmp32": tmp32, "tmp33": pre["tmp33"], "tmp34": pre["tmp34"], "color": color, "thrown_error": "NullPointerException", "thrown_stage": "color_set"}
+		color = from_color
+		if to_null:
+			return {"ops": ops, "scaled_outline_rad": pre["scaled_outline_rad"], "dot": pre["dot"], "avg": pre["avg"], "points": points, "tmp31": pre["tmp31"], "tmp32": tmp32, "tmp33": pre["tmp33"], "tmp34": pre["tmp34"], "color": color, "thrown_error": "NullPointerException", "thrown_stage": "color_lerp"}
+		var t: float = fmod(_planet_f32(f + _planet_f32(global_time / time_scale)), 1.0)
+		color = _planet_color_lerp_clamp(from_color, to_color, _planet_f32(t))
+		if batch_null:
+			return {"ops": ops, "scaled_outline_rad": pre["scaled_outline_rad"], "dot": pre["dot"], "avg": pre["avg"], "points": points, "tmp31": pre["tmp31"], "tmp32": tmp32, "tmp33": pre["tmp33"], "tmp34": pre["tmp34"], "color": color, "thrown_error": "NullPointerException", "thrown_stage": "batch_color"}
+		ops.append(["color", color])
+		if throw_at == "color" and throw_call == call_index:
+			return {"ops": ops, "scaled_outline_rad": pre["scaled_outline_rad"], "dot": pre["dot"], "avg": pre["avg"], "points": points, "tmp31": pre["tmp31"], "tmp32": tmp32, "tmp33": pre["tmp33"], "tmp34": pre["tmp34"], "color": color, "thrown_error": "ColorThrow", "thrown_stage": "color"}
+		tmp32 = _planet_bezier_quadratic(points[0], points[1], points[2], f)
+		ops.append(["vertex", tmp32])
+		if throw_at == "vertex" and throw_call == call_index:
+			return {"ops": ops, "scaled_outline_rad": pre["scaled_outline_rad"], "dot": pre["dot"], "avg": pre["avg"], "points": points, "tmp31": pre["tmp31"], "tmp32": tmp32, "tmp33": pre["tmp33"], "tmp34": pre["tmp34"], "color": color, "thrown_error": "VertexThrow", "thrown_stage": "vertex"}
+		call_index += 1
+	if batch_null:
+		return {"ops": ops, "scaled_outline_rad": pre["scaled_outline_rad"], "dot": pre["dot"], "avg": pre["avg"], "points": points, "tmp31": pre["tmp31"], "tmp32": tmp32, "tmp33": pre["tmp33"], "tmp34": pre["tmp34"], "color": color, "thrown_error": "NullPointerException", "thrown_stage": "batch_flush"}
+	ops.append(["flush", 3])
+	if throw_at == "flush":
+		return {"ops": ops, "scaled_outline_rad": pre["scaled_outline_rad"], "dot": pre["dot"], "avg": pre["avg"], "points": points, "tmp31": pre["tmp31"], "tmp32": tmp32, "tmp33": pre["tmp33"], "tmp34": pre["tmp34"], "color": color, "thrown_error": "FlushThrow", "thrown_stage": "flush"}
+	return {"ops": ops, "scaled_outline_rad": pre["scaled_outline_rad"], "dot": pre["dot"], "avg": pre["avg"], "points": points, "tmp31": pre["tmp31"], "tmp32": tmp32, "tmp33": pre["tmp33"], "tmp34": pre["tmp34"], "color": color, "thrown_error": null, "thrown_stage": null}
+
+
+static func source_planet_draw_arc_line_state(batch_null: bool, a_null: bool, a: Vector3, b_null: bool, b: Vector3, from_null: bool, from_color: Color, to_null: bool, to_color: Color, length: float, time_scale: float, point_count: int, global_time: float, radius: float, outline_rad: float, prior_color: Color, prior_tmp31: Vector3, prior_tmp32: Vector3, prior_tmp33: Vector3, prior_tmp34: Vector3, prior_points: Array, throw_at: String, throw_call: int, stroke: float, prior_normal: Vector3, prior_cull_face_enabled: bool) -> Dictionary:
+	var ops: Array = []
+	var pre: Dictionary = _planet_arc_preamble(a_null, a, b_null, b, length, radius, outline_rad, prior_tmp31, prior_tmp32, prior_tmp33, prior_tmp34, prior_points)
+	var color: Color = prior_color
+	var tmp32: Vector3 = pre["tmp32"]
+	var normal: Vector3 = prior_normal
+	var cull_face_enabled: bool = prior_cull_face_enabled
+	if pre["thrown_stage"] != null:
+		return {"ops": ops, "scaled_outline_rad": pre["scaled_outline_rad"], "dot": pre["dot"], "avg": pre["avg"], "points": pre["points"], "tmp31": pre["tmp31"], "tmp32": tmp32, "tmp33": pre["tmp33"], "tmp34": pre["tmp34"], "color": color, "thrown_error": "NullPointerException", "thrown_stage": pre["thrown_stage"], "normal": normal, "cull_face_enabled": cull_face_enabled}
+	var points: Array = pre["points"]
+	var point1: Vector3 = points[0]
+	var point2: Vector3 = points[1]
+	var point3: Vector3 = points[2]
+	var diff: Vector3 = Vector3(_planet_f32(point1.x - point2.x), _planet_f32(point1.y - point2.y), _planet_f32(point1.z - point2.z))
+	var cx: float = _planet_f32(point2.x - point3.x)
+	var cy: float = _planet_f32(point2.y - point3.y)
+	var cz: float = _planet_f32(point2.z - point3.z)
+	normal = _planet_nor(Vector3(_planet_f32(_planet_f32(diff.y * cz) - _planet_f32(diff.z * cy)), _planet_f32(_planet_f32(diff.z * cx) - _planet_f32(diff.x * cz)), _planet_f32(_planet_f32(diff.x * cy) - _planet_f32(diff.y * cx))))
+	var call_index: int = 0
+	for i in range(point_count + 1):
+		var f: float = _planet_f32(float(i) / float(point_count))
+		if from_null:
+			return {"ops": ops, "scaled_outline_rad": pre["scaled_outline_rad"], "dot": pre["dot"], "avg": pre["avg"], "points": points, "tmp31": pre["tmp31"], "tmp32": tmp32, "tmp33": pre["tmp33"], "tmp34": pre["tmp34"], "color": color, "thrown_error": "NullPointerException", "thrown_stage": "color_set", "normal": normal, "cull_face_enabled": cull_face_enabled}
+		color = from_color
+		if to_null:
+			return {"ops": ops, "scaled_outline_rad": pre["scaled_outline_rad"], "dot": pre["dot"], "avg": pre["avg"], "points": points, "tmp31": pre["tmp31"], "tmp32": tmp32, "tmp33": pre["tmp33"], "tmp34": pre["tmp34"], "color": color, "thrown_error": "NullPointerException", "thrown_stage": "color_lerp", "normal": normal, "cull_face_enabled": cull_face_enabled}
+		var t: float = fmod(_planet_f32(f + _planet_f32(global_time / time_scale)), 1.0)
+		color = _planet_color_lerp_clamp(from_color, to_color, _planet_f32(t))
+		if batch_null:
+			return {"ops": ops, "scaled_outline_rad": pre["scaled_outline_rad"], "dot": pre["dot"], "avg": pre["avg"], "points": points, "tmp31": pre["tmp31"], "tmp32": tmp32, "tmp33": pre["tmp33"], "tmp34": pre["tmp34"], "color": color, "thrown_error": "NullPointerException", "thrown_stage": "batch_color", "normal": normal, "cull_face_enabled": cull_face_enabled}
+		ops.append(["color", color])
+		if throw_at == "color" and throw_call == call_index:
+			return {"ops": ops, "scaled_outline_rad": pre["scaled_outline_rad"], "dot": pre["dot"], "avg": pre["avg"], "points": points, "tmp31": pre["tmp31"], "tmp32": tmp32, "tmp33": pre["tmp33"], "tmp34": pre["tmp34"], "color": color, "thrown_error": "ColorThrow", "thrown_stage": "color", "normal": normal, "cull_face_enabled": cull_face_enabled}
+		call_index += 1
+		var base_vertex: Vector3 = _planet_bezier_quadratic(points[0], points[1], points[2], f)
+		tmp32 = Vector3(base_vertex.x + normal.x * stroke, base_vertex.y + normal.y * stroke, base_vertex.z + normal.z * stroke)
+		ops.append(["vertex", tmp32])
+		if throw_at == "vertex" and throw_call == call_index:
+			return {"ops": ops, "scaled_outline_rad": pre["scaled_outline_rad"], "dot": pre["dot"], "avg": pre["avg"], "points": points, "tmp31": pre["tmp31"], "tmp32": tmp32, "tmp33": pre["tmp33"], "tmp34": pre["tmp34"], "color": color, "thrown_error": "VertexThrow", "thrown_stage": "vertex", "normal": normal, "cull_face_enabled": cull_face_enabled}
+		call_index += 1
+		ops.append(["color", color])
+		if throw_at == "color" and throw_call == call_index:
+			return {"ops": ops, "scaled_outline_rad": pre["scaled_outline_rad"], "dot": pre["dot"], "avg": pre["avg"], "points": points, "tmp31": pre["tmp31"], "tmp32": tmp32, "tmp33": pre["tmp33"], "tmp34": pre["tmp34"], "color": color, "thrown_error": "ColorThrow", "thrown_stage": "color", "normal": normal, "cull_face_enabled": cull_face_enabled}
+		call_index += 1
+		base_vertex = _planet_bezier_quadratic(points[0], points[1], points[2], f)
+		tmp32 = Vector3(base_vertex.x + normal.x * -stroke, base_vertex.y + normal.y * -stroke, base_vertex.z + normal.z * -stroke)
+		ops.append(["vertex", tmp32])
+		if throw_at == "vertex" and throw_call == call_index:
+			return {"ops": ops, "scaled_outline_rad": pre["scaled_outline_rad"], "dot": pre["dot"], "avg": pre["avg"], "points": points, "tmp31": pre["tmp31"], "tmp32": tmp32, "tmp33": pre["tmp33"], "tmp34": pre["tmp34"], "color": color, "thrown_error": "VertexThrow", "thrown_stage": "vertex", "normal": normal, "cull_face_enabled": cull_face_enabled}
+		call_index += 1
+	ops.append(["gl_disable", 2884])
+	if throw_at == "gl_disable":
+		return {"ops": ops, "scaled_outline_rad": pre["scaled_outline_rad"], "dot": pre["dot"], "avg": pre["avg"], "points": points, "tmp31": pre["tmp31"], "tmp32": tmp32, "tmp33": pre["tmp33"], "tmp34": pre["tmp34"], "color": color, "thrown_error": "GlDisableThrow", "thrown_stage": "gl_disable", "normal": normal, "cull_face_enabled": cull_face_enabled}
+	cull_face_enabled = false
+	if batch_null:
+		return {"ops": ops, "scaled_outline_rad": pre["scaled_outline_rad"], "dot": pre["dot"], "avg": pre["avg"], "points": points, "tmp31": pre["tmp31"], "tmp32": tmp32, "tmp33": pre["tmp33"], "tmp34": pre["tmp34"], "color": color, "thrown_error": "NullPointerException", "thrown_stage": "batch_flush", "normal": normal, "cull_face_enabled": cull_face_enabled}
+	ops.append(["flush", 5])
+	if throw_at == "flush":
+		return {"ops": ops, "scaled_outline_rad": pre["scaled_outline_rad"], "dot": pre["dot"], "avg": pre["avg"], "points": points, "tmp31": pre["tmp31"], "tmp32": tmp32, "tmp33": pre["tmp33"], "tmp34": pre["tmp34"], "color": color, "thrown_error": "FlushThrow", "thrown_stage": "flush", "normal": normal, "cull_face_enabled": cull_face_enabled}
+	ops.append(["gl_enable", 2884])
+	if throw_at == "gl_enable":
+		return {"ops": ops, "scaled_outline_rad": pre["scaled_outline_rad"], "dot": pre["dot"], "avg": pre["avg"], "points": points, "tmp31": pre["tmp31"], "tmp32": tmp32, "tmp33": pre["tmp33"], "tmp34": pre["tmp34"], "color": color, "thrown_error": "GlEnableThrow", "thrown_stage": "gl_enable", "normal": normal, "cull_face_enabled": cull_face_enabled}
+	cull_face_enabled = true
+	return {"ops": ops, "scaled_outline_rad": pre["scaled_outline_rad"], "dot": pre["dot"], "avg": pre["avg"], "points": points, "tmp31": pre["tmp31"], "tmp32": tmp32, "tmp33": pre["tmp33"], "tmp34": pre["tmp34"], "color": color, "thrown_error": null, "thrown_stage": null, "normal": normal, "cull_face_enabled": cull_face_enabled}
+
+
 # Planet.lookAt(Sector, Vec3) (N2675, Planet.java:692-694):
 #     public Vec3 lookAt(Sector sector, Vec3 out){
 #         return out.set(sector.tile.v).rotate(Vec3.Y, -getRotation());

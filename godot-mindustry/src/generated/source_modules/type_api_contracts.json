@@ -6139,6 +6139,289 @@
       "rule": "Source-backed PayloadSeq.write(Writes); PayloadSeq.read(Reads); MapLocales.write(Json); MapLocales.read(Json,JsonValue); UnlockableContent.setStats(); UnlockableContent.createIcons(MultiPacker) state.",
       "return_type": "Dictionary"
     },
+    "SourceContentRegistryRuntimeState.source_planet_draw_arc_state; SourceContentRegistryRuntimeState.source_planet_draw_arc_line_state": {
+      "canonical_contract": "source_api_contracts.SourceContentRegistryRuntimeState.source_planet_draw_arc_state; SourceContentRegistryRuntimeState.source_planet_draw_arc_line_state",
+      "status": "active",
+      "source_slice": "N2958",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "source_method": "Planet.drawArc(VertexBatch3D,Vec3,Vec3,Color,Color,float,float,int); Planet.drawArcLine(VertexBatch3D,Vec3,Vec3,Color,Color,float,float,int,float)",
+      "params": [
+        {
+          "name": "batch_null",
+          "type": "bool",
+          "schema": "source_planet_draw_arc_state_input.batch_null"
+        },
+        {
+          "name": "a_null",
+          "type": "bool",
+          "schema": "source_planet_draw_arc_state_input.a_null"
+        },
+        {
+          "name": "a",
+          "type": "Vector3",
+          "schema": "source_planet_draw_arc_state_input.a"
+        },
+        {
+          "name": "b_null",
+          "type": "bool",
+          "schema": "source_planet_draw_arc_state_input.b_null"
+        },
+        {
+          "name": "b",
+          "type": "Vector3",
+          "schema": "source_planet_draw_arc_state_input.b"
+        },
+        {
+          "name": "from_null",
+          "type": "bool",
+          "schema": "source_planet_draw_arc_state_input.from_null"
+        },
+        {
+          "name": "from",
+          "type": "Color",
+          "schema": "source_planet_draw_arc_state_input.from"
+        },
+        {
+          "name": "to_null",
+          "type": "bool",
+          "schema": "source_planet_draw_arc_state_input.to_null"
+        },
+        {
+          "name": "to",
+          "type": "Color",
+          "schema": "source_planet_draw_arc_state_input.to"
+        },
+        {
+          "name": "length",
+          "type": "float",
+          "schema": "source_planet_draw_arc_state_input.length"
+        },
+        {
+          "name": "time_scale",
+          "type": "float",
+          "schema": "source_planet_draw_arc_state_input.time_scale"
+        },
+        {
+          "name": "point_count",
+          "type": "int",
+          "schema": "source_planet_draw_arc_state_input.point_count"
+        },
+        {
+          "name": "global_time",
+          "type": "float",
+          "schema": "source_planet_draw_arc_state_input.global_time"
+        },
+        {
+          "name": "radius",
+          "type": "float",
+          "schema": "source_planet_draw_arc_state_input.radius"
+        },
+        {
+          "name": "outline_rad",
+          "type": "float",
+          "schema": "source_planet_draw_arc_state_input.outline_rad"
+        },
+        {
+          "name": "prior_color",
+          "type": "Color",
+          "schema": "source_planet_draw_arc_state_input.prior_color"
+        },
+        {
+          "name": "prior_tmp31",
+          "type": "Vector3",
+          "schema": "source_planet_draw_arc_state_input.prior_tmp31"
+        },
+        {
+          "name": "prior_tmp32",
+          "type": "Vector3",
+          "schema": "source_planet_draw_arc_state_input.prior_tmp32"
+        },
+        {
+          "name": "prior_tmp33",
+          "type": "Vector3",
+          "schema": "source_planet_draw_arc_state_input.prior_tmp33"
+        },
+        {
+          "name": "prior_tmp34",
+          "type": "Vector3",
+          "schema": "source_planet_draw_arc_state_input.prior_tmp34"
+        },
+        {
+          "name": "prior_points",
+          "type": "Array",
+          "schema": "source_planet_draw_arc_state_input.prior_points"
+        },
+        {
+          "name": "throw_at",
+          "type": "String",
+          "schema": "source_planet_draw_arc_state_input.throw_at"
+        },
+        {
+          "name": "throw_call",
+          "type": "int",
+          "schema": "source_planet_draw_arc_state_input.throw_call"
+        },
+        {
+          "name": "batch_null",
+          "type": "bool",
+          "schema": "source_planet_draw_arc_line_state_input.batch_null"
+        },
+        {
+          "name": "a_null",
+          "type": "bool",
+          "schema": "source_planet_draw_arc_line_state_input.a_null"
+        },
+        {
+          "name": "a",
+          "type": "Vector3",
+          "schema": "source_planet_draw_arc_line_state_input.a"
+        },
+        {
+          "name": "b_null",
+          "type": "bool",
+          "schema": "source_planet_draw_arc_line_state_input.b_null"
+        },
+        {
+          "name": "b",
+          "type": "Vector3",
+          "schema": "source_planet_draw_arc_line_state_input.b"
+        },
+        {
+          "name": "from_null",
+          "type": "bool",
+          "schema": "source_planet_draw_arc_line_state_input.from_null"
+        },
+        {
+          "name": "from",
+          "type": "Color",
+          "schema": "source_planet_draw_arc_line_state_input.from"
+        },
+        {
+          "name": "to_null",
+          "type": "bool",
+          "schema": "source_planet_draw_arc_line_state_input.to_null"
+        },
+        {
+          "name": "to",
+          "type": "Color",
+          "schema": "source_planet_draw_arc_line_state_input.to"
+        },
+        {
+          "name": "length",
+          "type": "float",
+          "schema": "source_planet_draw_arc_line_state_input.length"
+        },
+        {
+          "name": "time_scale",
+          "type": "float",
+          "schema": "source_planet_draw_arc_line_state_input.time_scale"
+        },
+        {
+          "name": "point_count",
+          "type": "int",
+          "schema": "source_planet_draw_arc_line_state_input.point_count"
+        },
+        {
+          "name": "global_time",
+          "type": "float",
+          "schema": "source_planet_draw_arc_line_state_input.global_time"
+        },
+        {
+          "name": "radius",
+          "type": "float",
+          "schema": "source_planet_draw_arc_line_state_input.radius"
+        },
+        {
+          "name": "outline_rad",
+          "type": "float",
+          "schema": "source_planet_draw_arc_line_state_input.outline_rad"
+        },
+        {
+          "name": "prior_color",
+          "type": "Color",
+          "schema": "source_planet_draw_arc_line_state_input.prior_color"
+        },
+        {
+          "name": "prior_tmp31",
+          "type": "Vector3",
+          "schema": "source_planet_draw_arc_line_state_input.prior_tmp31"
+        },
+        {
+          "name": "prior_tmp32",
+          "type": "Vector3",
+          "schema": "source_planet_draw_arc_line_state_input.prior_tmp32"
+        },
+        {
+          "name": "prior_tmp33",
+          "type": "Vector3",
+          "schema": "source_planet_draw_arc_line_state_input.prior_tmp33"
+        },
+        {
+          "name": "prior_tmp34",
+          "type": "Vector3",
+          "schema": "source_planet_draw_arc_line_state_input.prior_tmp34"
+        },
+        {
+          "name": "prior_points",
+          "type": "Array",
+          "schema": "source_planet_draw_arc_line_state_input.prior_points"
+        },
+        {
+          "name": "throw_at",
+          "type": "String",
+          "schema": "source_planet_draw_arc_line_state_input.throw_at"
+        },
+        {
+          "name": "throw_call",
+          "type": "int",
+          "schema": "source_planet_draw_arc_line_state_input.throw_call"
+        },
+        {
+          "name": "stroke",
+          "type": "float",
+          "schema": "source_planet_draw_arc_line_state_input.stroke"
+        },
+        {
+          "name": "prior_normal",
+          "type": "Vector3",
+          "schema": "source_planet_draw_arc_line_state_input.prior_normal"
+        },
+        {
+          "name": "prior_cull_face_enabled",
+          "type": "bool",
+          "schema": "source_planet_draw_arc_line_state_input.prior_cull_face_enabled"
+        }
+      ],
+      "return_keys": [
+        "ops",
+        "scaled_outline_rad",
+        "dot",
+        "avg",
+        "points",
+        "tmp31",
+        "tmp32",
+        "tmp33",
+        "tmp34",
+        "color",
+        "thrown_error",
+        "thrown_stage",
+        "normal",
+        "cull_face_enabled"
+      ],
+      "tests": [
+        "test_c08_planet_draw_arc_registration",
+        "test_all_c08_planet_draw_arc_input_evidence_is_exact",
+        "test_planet_draw_arc_state",
+        "test_reference_graph_and_actual_c08_planet_draw_arc",
+        "test_c08_planet_draw_arc_line_registration",
+        "test_all_c08_planet_draw_arc_line_input_evidence_is_exact",
+        "test_planet_draw_arc_line_state",
+        "test_reference_graph_and_actual_c08_planet_draw_arc_line"
+      ],
+      "runtime_proof": "/root/C08PlanetDrawArcProof; /root/C08PlanetDrawArcLineProof",
+      "rule": "Source-backed Planet.drawArc + Planet.drawArcLine state (merged mirror bundle).",
+      "return_type": "Dictionary"
+    },
     "SourceContentRegistryRuntimeState.source_planet_draw_atmosphere_state": {
       "canonical_contract": "source_api_contracts.SourceContentRegistryRuntimeState.source_planet_draw_atmosphere_state",
       "status": "active",

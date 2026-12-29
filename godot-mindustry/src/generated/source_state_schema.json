@@ -438725,6 +438725,792 @@
       },
       "runtime_proof": "/root/C08UnitTypeDrawSoftShadowXyProof",
       "rule": "Source-backed UnitType.drawSoftShadow(float,float,float,float) state."
+    },
+    "source_planet_draw_arc_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_planet_draw_arc_state",
+      "source_slice": "N2958",
+      "keys": {
+        "batch_null": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "    public void drawArc(VertexBatch3D batch, Vec3 a, Vec3 b, Color from, Color to, float length, float timeScale, int pointCount){",
+          "rule": "True when batch is null; explodes at first batch.color after color computed, or at flush when no samples.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_draw_arc_state"
+          ]
+        },
+        "a_null": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        float dot = 1f - (Tmp.v32.set(a).nor().dot(Tmp.v33.set(b).nor()) + 1f)/2f;",
+          "rule": "True when a is null; explodes at Tmp.v32.set(a) before b read.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_draw_arc_state"
+          ]
+        },
+        "a": {
+          "type": "Vector3",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        float dot = 1f - (Tmp.v32.set(a).nor().dot(Tmp.v33.set(b).nor()) + 1f)/2f;",
+          "rule": "Arc start point; normalized into Tmp.v32 for dot, rescaled into points[2].",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_draw_arc_state"
+          ]
+        },
+        "b_null": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        float dot = 1f - (Tmp.v32.set(a).nor().dot(Tmp.v33.set(b).nor()) + 1f)/2f;",
+          "rule": "True when b is null; explodes at Tmp.v33.set(b) after Tmp.v32 written.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_draw_arc_state"
+          ]
+        },
+        "b": {
+          "type": "Vector3",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        float dot = 1f - (Tmp.v32.set(a).nor().dot(Tmp.v33.set(b).nor()) + 1f)/2f;",
+          "rule": "Arc end point; normalized for dot, avg source, rescaled into points[0].",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_draw_arc_state"
+          ]
+        },
+        "from_null": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "            Tmp.c1.set(from).lerp(to, (f + Time.globalTime / timeScale) % 1f);",
+          "rule": "True when from is null; explodes at Tmp.c1.set(from) after points mutated.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_draw_arc_state"
+          ]
+        },
+        "from": {
+          "type": "Color",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "            Tmp.c1.set(from).lerp(to, (f + Time.globalTime / timeScale) % 1f);",
+          "rule": "Gradient start color copied into Tmp.c1 each sample.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_draw_arc_state"
+          ]
+        },
+        "to_null": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "            Tmp.c1.set(from).lerp(to, (f + Time.globalTime / timeScale) % 1f);",
+          "rule": "True when to is null; explodes in lerp after Tmp.c1 set to from.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_draw_arc_state"
+          ]
+        },
+        "to": {
+          "type": "Color",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "            Tmp.c1.set(from).lerp(to, (f + Time.globalTime / timeScale) % 1f);",
+          "rule": "Gradient end color; arc lerp clamps each component.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_draw_arc_state"
+          ]
+        },
+        "length": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        avg.setLength(radius * (1f + length) + dot * 1.35f);",
+          "rule": "Arc height factor in avg setLength radius * (1 + length) + dot * 1.35.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_draw_arc_state"
+          ]
+        },
+        "time_scale": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "            Tmp.c1.set(from).lerp(to, (f + Time.globalTime / timeScale) % 1f);",
+          "rule": "Divisor for globalTime in the gradient phase.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_draw_arc_state"
+          ]
+        },
+        "point_count": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        for(int i = 0; i < pointCount + 1; i++){",
+          "rule": "Samples minus one; loop runs pointCount + 1 times, zero gives NaN f.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_draw_arc_state"
+          ]
+        },
+        "global_time": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "            Tmp.c1.set(from).lerp(to, (f + Time.globalTime / timeScale) % 1f);",
+          "rule": "Time.globalTime gradient phase offset.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_draw_arc_state"
+          ]
+        },
+        "radius": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        avg.setLength(radius * (1f + length) + dot * 1.35f);",
+          "rule": "Planet radius.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_draw_arc_state"
+          ]
+        },
+        "outline_rad": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        float scaledOutlineRad = outlineRad * radius;",
+          "rule": "Outline radius factor for scaledOutlineRad.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_draw_arc_state"
+          ]
+        },
+        "prior_color": {
+          "type": "Color",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "            Tmp.c1.set(from).lerp(to, (f + Time.globalTime / timeScale) % 1f);",
+          "rule": "Prior Tmp.c1 kept when from is null or no samples run.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_draw_arc_state"
+          ]
+        },
+        "prior_tmp31": {
+          "type": "Vector3",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        Vec3 avg = Tmp.v31.set(b).add(a).scl(0.5f);",
+          "rule": "Prior Tmp.v31 kept until avg written.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_draw_arc_state"
+          ]
+        },
+        "prior_tmp32": {
+          "type": "Vector3",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        float dot = 1f - (Tmp.v32.set(a).nor().dot(Tmp.v33.set(b).nor()) + 1f)/2f;",
+          "rule": "Prior Tmp.v32 kept when a is null.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_draw_arc_state"
+          ]
+        },
+        "prior_tmp33": {
+          "type": "Vector3",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        points.addAll(Tmp.v33.set(b).setLength(scaledOutlineRad), Tmp.v31, Tmp.v34.set(a).setLength(scaledOutlineRad));",
+          "rule": "Prior Tmp.v33 kept until points filled.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_draw_arc_state"
+          ]
+        },
+        "prior_tmp34": {
+          "type": "Vector3",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        points.addAll(Tmp.v33.set(b).setLength(scaledOutlineRad), Tmp.v31, Tmp.v34.set(a).setLength(scaledOutlineRad));",
+          "rule": "Prior Tmp.v34 kept until points filled.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_draw_arc_state"
+          ]
+        },
+        "prior_points": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        points.clear();",
+          "rule": "Prior shared points seq kept when a or b is null.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_draw_arc_state"
+          ]
+        },
+        "throw_at": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "            batch.color(Tmp.c1);",
+          "rule": "Descriptor stage that throws after its op: color/vertex/flush (line also gl_disable/gl_enable), empty for none.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_draw_arc_state"
+          ]
+        },
+        "throw_call": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "            batch.vertex(Tmp.bz3.valueAt(Tmp.v32, f));",
+          "rule": "Zero-based color/vertex call index that throws, -1 for none.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_draw_arc_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PlanetDrawArcProof",
+      "rule": "Source-backed Planet.drawArc(VertexBatch3D,Vec3,Vec3,Color,Color,float,float,int) state."
+    },
+    "source_planet_draw_arc_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_planet_draw_arc_state",
+      "source_slice": "N2958",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "            batch.vertex(Tmp.bz3.valueAt(Tmp.v32, f));",
+          "rule": "Color/vertex ops per sample in Java order, then flush (line wraps flush in gl_disable/gl_enable).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_draw_arc_state"
+          ]
+        },
+        "scaled_outline_rad": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        float scaledOutlineRad = outlineRad * radius;",
+          "rule": "outlineRad * radius float32, computed before any explosion.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_draw_arc_state"
+          ]
+        },
+        "dot": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        float dot = 1f - (Tmp.v32.set(a).nor().dot(Tmp.v33.set(b).nor()) + 1f)/2f;",
+          "rule": "1 - (nor(a) dot nor(b) + 1) / 2 float32; null when a or b null.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_draw_arc_state"
+          ]
+        },
+        "avg": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        Vec3 avg = Tmp.v31.set(b).add(a).scl(0.5f);",
+          "rule": "Tmp.v31 midpoint rescaled, aliasing points[1]; null when a or b null.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_draw_arc_state"
+          ]
+        },
+        "points": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        points.addAll(Tmp.v33.set(b).setLength(scaledOutlineRad), Tmp.v31, Tmp.v34.set(a).setLength(scaledOutlineRad));",
+          "rule": "Shared points after clear and addAll b/avg/a; prior when a or b null.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_draw_arc_state"
+          ]
+        },
+        "tmp31": {
+          "type": "Vector3",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        Vec3 avg = Tmp.v31.set(b).add(a).scl(0.5f);",
+          "rule": "Final Tmp.v31 (avg), prior on early explosion.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_draw_arc_state"
+          ]
+        },
+        "tmp32": {
+          "type": "Vector3",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "            batch.vertex(Tmp.bz3.valueAt(Tmp.v32, f));",
+          "rule": "Final Tmp.v32: last Bezier valueAt (line plus stroke offset), partial on explosion.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_draw_arc_state"
+          ]
+        },
+        "tmp33": {
+          "type": "Vector3",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        points.addAll(Tmp.v33.set(b).setLength(scaledOutlineRad), Tmp.v31, Tmp.v34.set(a).setLength(scaledOutlineRad));",
+          "rule": "Final Tmp.v33, b at scaledOutlineRad.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_draw_arc_state"
+          ]
+        },
+        "tmp34": {
+          "type": "Vector3",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        points.addAll(Tmp.v33.set(b).setLength(scaledOutlineRad), Tmp.v31, Tmp.v34.set(a).setLength(scaledOutlineRad));",
+          "rule": "Final Tmp.v34, a at scaledOutlineRad.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_draw_arc_state"
+          ]
+        },
+        "color": {
+          "type": "Color",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "            Tmp.c1.set(from).lerp(to, (f + Time.globalTime / timeScale) % 1f);",
+          "rule": "Final Tmp.c1: last lerped clamped color, from copy on to null, prior on from null.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_draw_arc_state"
+          ]
+        },
+        "thrown_error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "    public void drawArc(VertexBatch3D batch, Vec3 a, Vec3 b, Color from, Color to, float length, float timeScale, int pointCount){",
+          "rule": "NullPointerException or descriptor throw name, else null.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_draw_arc_state"
+          ]
+        },
+        "thrown_stage": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "    public void drawArc(VertexBatch3D batch, Vec3 a, Vec3 b, Color from, Color to, float length, float timeScale, int pointCount){",
+          "rule": "a_set/b_set/color_set/color_lerp/batch_color/color/vertex/batch_flush/flush (line also gl_disable/gl_enable), else null.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_draw_arc_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PlanetDrawArcProof",
+      "rule": "Source-backed Planet.drawArc(VertexBatch3D,Vec3,Vec3,Color,Color,float,float,int) state."
+    },
+    "source_planet_draw_arc_line_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_planet_draw_arc_line_state",
+      "source_slice": "N2958",
+      "keys": {
+        "batch_null": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "    public void drawArcLine(VertexBatch3D batch, Vec3 a, Vec3 b, Color from, Color to, float length, float timeScale, int pointCount, float stroke){",
+          "rule": "True when batch is null; explodes at first batch.color after color computed, or at flush when no samples.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_draw_arc_line_state"
+          ]
+        },
+        "a_null": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        float dot = 1f - (Tmp.v32.set(a).nor().dot(Tmp.v33.set(b).nor()) + 1f)/2f;",
+          "rule": "True when a is null; explodes at Tmp.v32.set(a) before b read.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_draw_arc_line_state"
+          ]
+        },
+        "a": {
+          "type": "Vector3",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        float dot = 1f - (Tmp.v32.set(a).nor().dot(Tmp.v33.set(b).nor()) + 1f)/2f;",
+          "rule": "Arc start point; normalized into Tmp.v32 for dot, rescaled into points[2].",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_draw_arc_line_state"
+          ]
+        },
+        "b_null": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        float dot = 1f - (Tmp.v32.set(a).nor().dot(Tmp.v33.set(b).nor()) + 1f)/2f;",
+          "rule": "True when b is null; explodes at Tmp.v33.set(b) after Tmp.v32 written.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_draw_arc_line_state"
+          ]
+        },
+        "b": {
+          "type": "Vector3",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        float dot = 1f - (Tmp.v32.set(a).nor().dot(Tmp.v33.set(b).nor()) + 1f)/2f;",
+          "rule": "Arc end point; normalized for dot, avg source, rescaled into points[0].",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_draw_arc_line_state"
+          ]
+        },
+        "from_null": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "            Tmp.c1.set(from).lerp(to, (f + Time.globalTime / timeScale) % 1f);",
+          "rule": "True when from is null; explodes at Tmp.c1.set(from) after points mutated.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_draw_arc_line_state"
+          ]
+        },
+        "from": {
+          "type": "Color",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "            Tmp.c1.set(from).lerp(to, (f + Time.globalTime / timeScale) % 1f);",
+          "rule": "Gradient start color copied into Tmp.c1 each sample.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_draw_arc_line_state"
+          ]
+        },
+        "to_null": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "            Tmp.c1.set(from).lerp(to, (f + Time.globalTime / timeScale) % 1f);",
+          "rule": "True when to is null; explodes in lerp after Tmp.c1 set to from.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_draw_arc_line_state"
+          ]
+        },
+        "to": {
+          "type": "Color",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "            Tmp.c1.set(from).lerp(to, (f + Time.globalTime / timeScale) % 1f);",
+          "rule": "Gradient end color; arc lerp clamps each component.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_draw_arc_line_state"
+          ]
+        },
+        "length": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        avg.setLength(radius * (1f + length) + dot * 1.35f);",
+          "rule": "Arc height factor in avg setLength radius * (1 + length) + dot * 1.35.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_draw_arc_line_state"
+          ]
+        },
+        "time_scale": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "            Tmp.c1.set(from).lerp(to, (f + Time.globalTime / timeScale) % 1f);",
+          "rule": "Divisor for globalTime in the gradient phase.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_draw_arc_line_state"
+          ]
+        },
+        "point_count": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        for(int i = 0; i < pointCount + 1; i++){",
+          "rule": "Samples minus one; loop runs pointCount + 1 times, zero gives NaN f.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_draw_arc_line_state"
+          ]
+        },
+        "global_time": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "            Tmp.c1.set(from).lerp(to, (f + Time.globalTime / timeScale) % 1f);",
+          "rule": "Time.globalTime gradient phase offset.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_draw_arc_line_state"
+          ]
+        },
+        "radius": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        avg.setLength(radius * (1f + length) + dot * 1.35f);",
+          "rule": "Planet radius.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_draw_arc_line_state"
+          ]
+        },
+        "outline_rad": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        float scaledOutlineRad = outlineRad * radius;",
+          "rule": "Outline radius factor for scaledOutlineRad.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_draw_arc_line_state"
+          ]
+        },
+        "prior_color": {
+          "type": "Color",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "            Tmp.c1.set(from).lerp(to, (f + Time.globalTime / timeScale) % 1f);",
+          "rule": "Prior Tmp.c1 kept when from is null or no samples run.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_draw_arc_line_state"
+          ]
+        },
+        "prior_tmp31": {
+          "type": "Vector3",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        Vec3 avg = Tmp.v31.set(b).add(a).scl(0.5f);",
+          "rule": "Prior Tmp.v31 kept until avg written.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_draw_arc_line_state"
+          ]
+        },
+        "prior_tmp32": {
+          "type": "Vector3",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        float dot = 1f - (Tmp.v32.set(a).nor().dot(Tmp.v33.set(b).nor()) + 1f)/2f;",
+          "rule": "Prior Tmp.v32 kept when a is null.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_draw_arc_line_state"
+          ]
+        },
+        "prior_tmp33": {
+          "type": "Vector3",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        points.addAll(Tmp.v33.set(b).setLength(scaledOutlineRad), Tmp.v31, Tmp.v34.set(a).setLength(scaledOutlineRad));",
+          "rule": "Prior Tmp.v33 kept until points filled.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_draw_arc_line_state"
+          ]
+        },
+        "prior_tmp34": {
+          "type": "Vector3",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        points.addAll(Tmp.v33.set(b).setLength(scaledOutlineRad), Tmp.v31, Tmp.v34.set(a).setLength(scaledOutlineRad));",
+          "rule": "Prior Tmp.v34 kept until points filled.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_draw_arc_line_state"
+          ]
+        },
+        "prior_points": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        points.clear();",
+          "rule": "Prior shared points seq kept when a or b is null.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_draw_arc_line_state"
+          ]
+        },
+        "throw_at": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "            batch.color(Tmp.c1);",
+          "rule": "Descriptor stage that throws after its op: color/vertex/flush (line also gl_disable/gl_enable), empty for none.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_draw_arc_line_state"
+          ]
+        },
+        "throw_call": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "            batch.vertex(Tmp.bz3.valueAt(Tmp.v32, f));",
+          "rule": "Zero-based color/vertex call index that throws, -1 for none.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_draw_arc_line_state"
+          ]
+        },
+        "stroke": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "            batch.vertex(Tmp.bz3.valueAt(Tmp.v32, f).add(normal, stroke));",
+          "rule": "Half-thickness offset along normal for the vertex pair.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_draw_arc_line_state"
+          ]
+        },
+        "prior_normal": {
+          "type": "Vector3",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        Vec3 normal = tmpNormal;",
+          "rule": "Prior tmpNormal kept when preamble explodes.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_draw_arc_line_state"
+          ]
+        },
+        "prior_cull_face_enabled": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        Gl.disable(Gl.cullFace);",
+          "rule": "Prior Gl cullFace state kept until disable runs.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_draw_arc_line_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PlanetDrawArcLineProof",
+      "rule": "Source-backed Planet.drawArcLine(VertexBatch3D,Vec3,Vec3,Color,Color,float,float,int,float) state."
+    },
+    "source_planet_draw_arc_line_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_planet_draw_arc_line_state",
+      "source_slice": "N2958",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "            batch.vertex(Tmp.bz3.valueAt(Tmp.v32, f).add(normal, stroke));",
+          "rule": "Color/vertex ops per sample in Java order, then flush (line wraps flush in gl_disable/gl_enable).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_draw_arc_line_state"
+          ]
+        },
+        "scaled_outline_rad": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        float scaledOutlineRad = outlineRad * radius;",
+          "rule": "outlineRad * radius float32, computed before any explosion.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_draw_arc_line_state"
+          ]
+        },
+        "dot": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        float dot = 1f - (Tmp.v32.set(a).nor().dot(Tmp.v33.set(b).nor()) + 1f)/2f;",
+          "rule": "1 - (nor(a) dot nor(b) + 1) / 2 float32; null when a or b null.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_draw_arc_line_state"
+          ]
+        },
+        "avg": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        Vec3 avg = Tmp.v31.set(b).add(a).scl(0.5f);",
+          "rule": "Tmp.v31 midpoint rescaled, aliasing points[1]; null when a or b null.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_draw_arc_line_state"
+          ]
+        },
+        "points": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        points.addAll(Tmp.v33.set(b).setLength(scaledOutlineRad), Tmp.v31, Tmp.v34.set(a).setLength(scaledOutlineRad));",
+          "rule": "Shared points after clear and addAll b/avg/a; prior when a or b null.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_draw_arc_line_state"
+          ]
+        },
+        "tmp31": {
+          "type": "Vector3",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        Vec3 avg = Tmp.v31.set(b).add(a).scl(0.5f);",
+          "rule": "Final Tmp.v31 (avg), prior on early explosion.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_draw_arc_line_state"
+          ]
+        },
+        "tmp32": {
+          "type": "Vector3",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "            batch.vertex(Tmp.bz3.valueAt(Tmp.v32, f).add(normal, stroke));",
+          "rule": "Final Tmp.v32: last Bezier valueAt (line plus stroke offset), partial on explosion.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_draw_arc_line_state"
+          ]
+        },
+        "tmp33": {
+          "type": "Vector3",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        points.addAll(Tmp.v33.set(b).setLength(scaledOutlineRad), Tmp.v31, Tmp.v34.set(a).setLength(scaledOutlineRad));",
+          "rule": "Final Tmp.v33, b at scaledOutlineRad.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_draw_arc_line_state"
+          ]
+        },
+        "tmp34": {
+          "type": "Vector3",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        points.addAll(Tmp.v33.set(b).setLength(scaledOutlineRad), Tmp.v31, Tmp.v34.set(a).setLength(scaledOutlineRad));",
+          "rule": "Final Tmp.v34, a at scaledOutlineRad.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_draw_arc_line_state"
+          ]
+        },
+        "color": {
+          "type": "Color",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "            Tmp.c1.set(from).lerp(to, (f + Time.globalTime / timeScale) % 1f);",
+          "rule": "Final Tmp.c1: last lerped clamped color, from copy on to null, prior on from null.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_draw_arc_line_state"
+          ]
+        },
+        "thrown_error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "    public void drawArcLine(VertexBatch3D batch, Vec3 a, Vec3 b, Color from, Color to, float length, float timeScale, int pointCount, float stroke){",
+          "rule": "NullPointerException or descriptor throw name, else null.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_draw_arc_line_state"
+          ]
+        },
+        "thrown_stage": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "    public void drawArcLine(VertexBatch3D batch, Vec3 a, Vec3 b, Color from, Color to, float length, float timeScale, int pointCount, float stroke){",
+          "rule": "a_set/b_set/color_set/color_lerp/batch_color/color/vertex/batch_flush/flush (line also gl_disable/gl_enable), else null.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_draw_arc_line_state"
+          ]
+        },
+        "normal": {
+          "type": "Vector3",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        normal.set(point1).sub(point2).crs(point2.x - point3.x, point2.y - point3.y, point2.z - point3.z).nor();",
+          "rule": "tmpNormal cross product normalized; prior on preamble explosion.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_draw_arc_line_state"
+          ]
+        },
+        "cull_face_enabled": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        Gl.enable(Gl.cullFace);",
+          "rule": "Final cullFace state: false after disable/flush throw, true after enable.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_draw_arc_line_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PlanetDrawArcLineProof",
+      "rule": "Source-backed Planet.drawArcLine(VertexBatch3D,Vec3,Vec3,Color,Color,float,float,int,float) state."
     }
   },
   "version": 1
