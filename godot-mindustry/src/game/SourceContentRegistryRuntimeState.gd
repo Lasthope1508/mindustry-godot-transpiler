@@ -946,6 +946,171 @@ static func source_rain_weather_draw_under_state(splashes: Array, size_max: floa
 	return {"ops": ops, "fields_read": fields_read, "draw_splashes_called": true, "thrown_error": null, "thrown_stage": null}
 
 
+# Weather.drawNoiseLayers(Texture,Color,float,
+# float,float,float,float,float,int,float,float,
+# float,float) (N2956, Weather.java:237-249):
+# ops-descriptor pure-draw frame, precedent
+# N2923/N2924. Tmp.c1 takes the color copy, then
+# each layer forwards the SAME col object to
+# drawNoise with scaled scl/opacity/speed and a
+# growing offset; after each layer the multipliers
+# grow and col.mul(layerColorM) darkens rgb only
+# (alpha kept, components clamped), so the tint
+# accumulates across layers. Zero or negative
+# layers still set col and emit nothing; a null
+# color explodes at the set before the loop and
+# keeps the prior Tmp color; a drawNoise explosion
+# stops the loop before that layer's multipliers
+# and color mul. After RainWeather.drawUnder in
+# this home, before drawNoise (251) in Java order.
+static func source_weather_draw_noise_layers_state(noise_null: bool, noise_width: int, noise_height: int, color_null: bool, color: Color, noisescl: float, opacity: float, base_speed: float, intensity: float, vwindx: float, vwindy: float, layers: int, layer_speed_m: float, layer_alpha_m: float, layer_scl_m: float, layer_color_m: float, time: float, camera_null: bool, camera_x: float, camera_y: float, camera_width: float, camera_height: float, prior_color: Color, prior_u: float, prior_v: float, prior_u2: float, prior_v2: float, prior_width: int, prior_height: int, prior_texture_null: bool) -> Dictionary:
+	var ops: Array = []
+	var sspeed: float = 1.0
+	var sscl: float = 1.0
+	var salpha: float = 1.0
+	var offset: float = 0.0
+	var region_u: float = prior_u
+	var region_v: float = prior_v
+	var region_u2: float = prior_u2
+	var region_v2: float = prior_v2
+	var region_width: int = prior_width
+	var region_height: int = prior_height
+	var texture_null: bool = prior_texture_null
+	var alpha_byte: Variant = null
+	if color_null:
+		return {"ops": ops, "col": prior_color, "sspeed": sspeed, "sscl": sscl, "salpha": salpha, "offset": offset, "layers_done": 0, "region_u": region_u, "region_v": region_v, "region_u2": region_u2, "region_v2": region_v2, "region_width": region_width, "region_height": region_height, "texture_null": texture_null, "alpha_byte": alpha_byte, "thrown_error": "NullPointerException", "thrown_stage": "color_set"}
+	var col: Color = color
+	var layers_done: int = 0
+	for i in range(maxi(layers, 0)):
+		var layer_scl: float = _weather_noise_f32(noisescl * sscl)
+		var layer_opacity: float = _weather_noise_f32(salpha * opacity)
+		var layer_speed: float = _weather_noise_f32(sspeed * base_speed)
+		ops.append(["draw_noise", i, layer_scl, layer_opacity, layer_speed, offset])
+		var sub: Dictionary = source_weather_draw_noise_state(noise_null, noise_width, noise_height, false, col, layer_scl, layer_opacity, layer_speed, intensity, vwindx, vwindy, offset, time, camera_null, camera_x, camera_y, camera_width, camera_height, region_u, region_v, region_u2, region_v2, region_width, region_height, texture_null)
+		ops.append_array(sub["ops"])
+		alpha_byte = sub["alpha_byte"]
+		region_u = sub["region_u"]
+		region_v = sub["region_v"]
+		region_u2 = sub["region_u2"]
+		region_v2 = sub["region_v2"]
+		region_width = sub["region_width"]
+		region_height = sub["region_height"]
+		texture_null = sub["texture_null"]
+		if sub["thrown_error"] != null:
+			return {"ops": ops, "col": col, "sspeed": sspeed, "sscl": sscl, "salpha": salpha, "offset": offset, "layers_done": layers_done, "region_u": region_u, "region_v": region_v, "region_u2": region_u2, "region_v2": region_v2, "region_width": region_width, "region_height": region_height, "texture_null": texture_null, "alpha_byte": alpha_byte, "thrown_error": sub["thrown_error"], "thrown_stage": sub["thrown_stage"]}
+		layers_done += 1
+		sspeed = _weather_noise_f32(sspeed * layer_speed_m)
+		salpha = _weather_noise_f32(salpha * layer_alpha_m)
+		sscl = _weather_noise_f32(sscl * layer_scl_m)
+		offset = _weather_noise_f32(offset + 0.29)
+		col = _weather_noise_mul_color(col, layer_color_m)
+	return {"ops": ops, "col": col, "sspeed": sspeed, "sscl": sscl, "salpha": salpha, "offset": offset, "layers_done": layers_done, "region_u": region_u, "region_v": region_v, "region_u2": region_u2, "region_v2": region_v2, "region_width": region_width, "region_height": region_height, "texture_null": texture_null, "alpha_byte": alpha_byte, "thrown_error": null, "thrown_stage": null}
+
+
+# Weather.drawNoise(Texture,Color,float,float,
+# float,float,float,float,float) (N2956,
+# Weather.java:251-265): ops-descriptor pure-draw
+# frame, precedent N2923/N2924. Alpha is set first
+# as a clamped byte (int)(clamp(opacity) * 255),
+# then tint takes the color rgb with that byte as
+# alpha; neither is reset at the end. A null color
+# explodes at tint after the alpha op. The region
+# texture is assigned before the camera bounds, so
+# a null camera explodes with the texture already
+# swapped; a null noise texture explodes inside
+# the region set reading texture.width, leaving
+# the prior uv and size. Scroll wraps uv by the
+# Java remainder and the rect height is negative.
+# After drawNoiseLayers (237) in Java order.
+static func source_weather_draw_noise_state(noise_null: bool, noise_width: int, noise_height: int, color_null: bool, color: Color, noisescl: float, opacity: float, base_speed: float, intensity: float, vwindx: float, vwindy: float, offset: float, time: float, camera_null: bool, camera_x: float, camera_y: float, camera_width: float, camera_height: float, prior_u: float, prior_v: float, prior_u2: float, prior_v2: float, prior_width: int, prior_height: int, prior_texture_null: bool) -> Dictionary:
+	var ops: Array = []
+	var clamped: float = opacity
+	if clamped < 0.0:
+		clamped = 0.0
+	elif clamped > 1.0:
+		clamped = 1.0
+	var alpha_byte: int = 0
+	if not is_nan(clamped):
+		alpha_byte = int(clamped * 255.0)
+	ops.append(["alpha", opacity, alpha_byte])
+	if color_null:
+		return {"ops": ops, "alpha_byte": alpha_byte, "tint_color": null, "speed": null, "windx": null, "windy": null, "scale": null, "scroll": null, "bounds": null, "region_u": prior_u, "region_v": prior_v, "region_u2": prior_u2, "region_v2": prior_v2, "region_width": prior_width, "region_height": prior_height, "texture_null": prior_texture_null, "thrown_error": "NullPointerException", "thrown_stage": "tint"}
+	var tint_color: Color = Color(color.r, color.g, color.b, _weather_noise_f32(float(alpha_byte) / 255.0))
+	ops.append(["tint", tint_color])
+	var speed: float = _weather_noise_f32(base_speed * intensity)
+	var windx: float = _weather_noise_f32(vwindx * speed)
+	var windy: float = _weather_noise_f32(vwindy * speed)
+	var scale: float = _weather_noise_f32(1.0 / noisescl)
+	var scroll: float = _weather_noise_f32(_weather_noise_f32(time * scale) + offset)
+	var texture_null: bool = noise_null
+	if camera_null:
+		return {"ops": ops, "alpha_byte": alpha_byte, "tint_color": tint_color, "speed": speed, "windx": windx, "windy": windy, "scale": scale, "scroll": scroll, "bounds": null, "region_u": prior_u, "region_v": prior_v, "region_u2": prior_u2, "region_v2": prior_v2, "region_width": prior_width, "region_height": prior_height, "texture_null": texture_null, "thrown_error": "NullPointerException", "thrown_stage": "camera_bounds"}
+	var bounds_x: float = _weather_noise_f32(camera_x - _weather_noise_f32(camera_width / 2.0))
+	var bounds_y: float = _weather_noise_f32(camera_y - _weather_noise_f32(camera_height / 2.0))
+	var bounds: Array = [bounds_x, bounds_y, camera_width, camera_height]
+	if noise_null:
+		return {"ops": ops, "alpha_byte": alpha_byte, "tint_color": tint_color, "speed": speed, "windx": windx, "windy": windy, "scale": scale, "scroll": scroll, "bounds": bounds, "region_u": prior_u, "region_v": prior_v, "region_u2": prior_u2, "region_v2": prior_v2, "region_width": prior_width, "region_height": prior_height, "texture_null": texture_null, "thrown_error": "NullPointerException", "thrown_stage": "region_set"}
+	var region_u: float = _weather_noise_f32(bounds_x * scale)
+	var region_v: float = _weather_noise_f32(bounds_y * scale)
+	var region_u2: float = _weather_noise_f32(_weather_noise_f32(bounds_x + camera_width) * scale)
+	var region_v2: float = _weather_noise_f32(_weather_noise_f32(bounds_y + camera_height) * scale)
+	var region_width: int = _weather_noise_round(_weather_noise_f32(absf(_weather_noise_f32(region_u2 - region_u)) * float(noise_width)))
+	var region_height: int = _weather_noise_round(_weather_noise_f32(absf(_weather_noise_f32(region_v2 - region_v)) * float(noise_height)))
+	if region_width == 1 and region_height == 1:
+		var adjust_x: float = _weather_noise_f32(0.25 / float(noise_width))
+		region_u = _weather_noise_f32(region_u + adjust_x)
+		region_u2 = _weather_noise_f32(region_u2 - adjust_x)
+		var adjust_y: float = _weather_noise_f32(0.25 / float(noise_height))
+		region_v = _weather_noise_f32(region_v + adjust_y)
+		region_v2 = _weather_noise_f32(region_v2 - adjust_y)
+	var scroll_x: float = _weather_noise_f32(-windx * scroll)
+	var scroll_y: float = _weather_noise_f32(-windy * scroll)
+	if scroll_x != 0.0:
+		var width_uv: float = _weather_noise_f32(_weather_noise_f32(region_u2 - region_u) * float(noise_width))
+		region_u = _weather_noise_f32(fmod(_weather_noise_f32(region_u + scroll_x), 1.0))
+		region_u2 = _weather_noise_f32(region_u + _weather_noise_f32(width_uv / float(noise_width)))
+	if scroll_y != 0.0:
+		var height_uv: float = _weather_noise_f32(_weather_noise_f32(region_v2 - region_v) * float(noise_height))
+		region_v = _weather_noise_f32(fmod(_weather_noise_f32(region_v + scroll_y), 1.0))
+		region_v2 = _weather_noise_f32(region_v + _weather_noise_f32(height_uv / float(noise_height)))
+	ops.append(["rect", [region_u, region_v, region_u2, region_v2, region_width, region_height], camera_x, camera_y, camera_width, -camera_height])
+	return {"ops": ops, "alpha_byte": alpha_byte, "tint_color": tint_color, "speed": speed, "windx": windx, "windy": windy, "scale": scale, "scroll": scroll, "bounds": bounds, "region_u": region_u, "region_v": region_v, "region_u2": region_u2, "region_v2": region_v2, "region_width": region_width, "region_height": region_height, "texture_null": texture_null, "thrown_error": null, "thrown_stage": null}
+
+
+static func _weather_noise_f32(value: float) -> float:
+	return PackedFloat32Array([value])[0]
+
+
+static func _weather_noise_round(value: float) -> int:
+	if is_nan(value):
+		return 0
+	var rounded: float = floor(value + 0.5)
+	if rounded > 2147483647.0:
+		return 2147483647
+	if rounded < -2147483648.0:
+		return -2147483648
+	return int(rounded)
+
+
+static func _weather_noise_mul_color(c: Color, value: float) -> Color:
+	var r: float = _weather_noise_f32(c.r * value)
+	var g: float = _weather_noise_f32(c.g * value)
+	var b: float = _weather_noise_f32(c.b * value)
+	if r < 0.0:
+		r = 0.0
+	elif r > 1.0:
+		r = 1.0
+	if g < 0.0:
+		g = 0.0
+	elif g > 1.0:
+		g = 1.0
+	if b < 0.0:
+		b = 0.0
+	elif b > 1.0:
+		b = 1.0
+	return Color(r, g, b, c.a)
+
+
 # SectorPreset.isHidden() (N2583, SectorPreset.java:123-125):
 #     @Override
 #     public boolean isHidden(){

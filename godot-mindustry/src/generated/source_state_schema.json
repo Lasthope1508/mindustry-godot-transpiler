@@ -437075,6 +437075,942 @@
       },
       "runtime_proof": "/root/C08RepairBeamWeaponDrawProof",
       "rule": "Source-backed RepairBeamWeapon.draw(Unit,WeaponMount) state."
+    },
+    "source_weather_draw_noise_layers_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_weather_draw_noise_layers_state",
+      "source_slice": "N2956",
+      "keys": {
+        "noise_null": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "            drawNoise(noise, col, noisescl * sscl, salpha * opacity, sspeed * baseSpeed, intensity, vwindx, vwindy, offset);",
+          "rule": "True when noise texture is null; explodes inside the first drawNoise region set.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_noise_layers_state"
+          ]
+        },
+        "noise_width": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "            drawNoise(noise, col, noisescl * sscl, salpha * opacity, sspeed * baseSpeed, intensity, vwindx, vwindy, offset);",
+          "rule": "Noise texture width forwarded to drawNoise.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_noise_layers_state"
+          ]
+        },
+        "noise_height": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "            drawNoise(noise, col, noisescl * sscl, salpha * opacity, sspeed * baseSpeed, intensity, vwindx, vwindy, offset);",
+          "rule": "Noise texture height forwarded to drawNoise.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_noise_layers_state"
+          ]
+        },
+        "color_null": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "        Color col = Tmp.c1.set(color);",
+          "rule": "True when color is null; explodes at Tmp.c1.set before the loop.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_noise_layers_state"
+          ]
+        },
+        "color": {
+          "type": "Color",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "        Color col = Tmp.c1.set(color);",
+          "rule": "Color copied into Tmp.c1, then mulled per layer.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_noise_layers_state"
+          ]
+        },
+        "noisescl": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "            drawNoise(noise, col, noisescl * sscl, salpha * opacity, sspeed * baseSpeed, intensity, vwindx, vwindy, offset);",
+          "rule": "Base noise scale, multiplied by sscl per layer.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_noise_layers_state"
+          ]
+        },
+        "opacity": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "            drawNoise(noise, col, noisescl * sscl, salpha * opacity, sspeed * baseSpeed, intensity, vwindx, vwindy, offset);",
+          "rule": "Base opacity, multiplied by salpha per layer.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_noise_layers_state"
+          ]
+        },
+        "base_speed": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "            drawNoise(noise, col, noisescl * sscl, salpha * opacity, sspeed * baseSpeed, intensity, vwindx, vwindy, offset);",
+          "rule": "Base speed, multiplied by sspeed per layer.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_noise_layers_state"
+          ]
+        },
+        "intensity": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "            drawNoise(noise, col, noisescl * sscl, salpha * opacity, sspeed * baseSpeed, intensity, vwindx, vwindy, offset);",
+          "rule": "Intensity forwarded unchanged.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_noise_layers_state"
+          ]
+        },
+        "vwindx": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "            drawNoise(noise, col, noisescl * sscl, salpha * opacity, sspeed * baseSpeed, intensity, vwindx, vwindy, offset);",
+          "rule": "Wind x forwarded unchanged.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_noise_layers_state"
+          ]
+        },
+        "vwindy": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "            drawNoise(noise, col, noisescl * sscl, salpha * opacity, sspeed * baseSpeed, intensity, vwindx, vwindy, offset);",
+          "rule": "Wind y forwarded unchanged.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_noise_layers_state"
+          ]
+        },
+        "layers": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "        for(int i = 0; i < layers; i++){",
+          "rule": "Layer count; zero or negative emits nothing but col is set.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_noise_layers_state"
+          ]
+        },
+        "layer_speed_m": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "            sspeed *= layerSpeedM;",
+          "rule": "Speed multiplier after each layer.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_noise_layers_state"
+          ]
+        },
+        "layer_alpha_m": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "            salpha *= layerAlphaM;",
+          "rule": "Alpha multiplier after each layer.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_noise_layers_state"
+          ]
+        },
+        "layer_scl_m": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "            sscl *= layerSclM;",
+          "rule": "Scale multiplier after each layer.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_noise_layers_state"
+          ]
+        },
+        "layer_color_m": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "            col.mul(layerColorM);",
+          "rule": "Color rgb multiplier after each layer, alpha kept, clamped.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_noise_layers_state"
+          ]
+        },
+        "time": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "            drawNoise(noise, col, noisescl * sscl, salpha * opacity, sspeed * baseSpeed, intensity, vwindx, vwindy, offset);",
+          "rule": "Time.time read inside drawNoise.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_noise_layers_state"
+          ]
+        },
+        "camera_null": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "            drawNoise(noise, col, noisescl * sscl, salpha * opacity, sspeed * baseSpeed, intensity, vwindx, vwindy, offset);",
+          "rule": "True when Core.camera is null; explodes at bounds in drawNoise.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_noise_layers_state"
+          ]
+        },
+        "camera_x": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "            drawNoise(noise, col, noisescl * sscl, salpha * opacity, sspeed * baseSpeed, intensity, vwindx, vwindy, offset);",
+          "rule": "Camera position x.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_noise_layers_state"
+          ]
+        },
+        "camera_y": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "            drawNoise(noise, col, noisescl * sscl, salpha * opacity, sspeed * baseSpeed, intensity, vwindx, vwindy, offset);",
+          "rule": "Camera position y.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_noise_layers_state"
+          ]
+        },
+        "camera_width": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "            drawNoise(noise, col, noisescl * sscl, salpha * opacity, sspeed * baseSpeed, intensity, vwindx, vwindy, offset);",
+          "rule": "Camera width.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_noise_layers_state"
+          ]
+        },
+        "camera_height": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "            drawNoise(noise, col, noisescl * sscl, salpha * opacity, sspeed * baseSpeed, intensity, vwindx, vwindy, offset);",
+          "rule": "Camera height.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_noise_layers_state"
+          ]
+        },
+        "prior_color": {
+          "type": "Color",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "        Color col = Tmp.c1.set(color);",
+          "rule": "Prior Tmp.c1 kept when color is null.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_noise_layers_state"
+          ]
+        },
+        "prior_u": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "            drawNoise(noise, col, noisescl * sscl, salpha * opacity, sspeed * baseSpeed, intensity, vwindx, vwindy, offset);",
+          "rule": "Prior Tmp.tr1 u carried into the first layer.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_noise_layers_state"
+          ]
+        },
+        "prior_v": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "            drawNoise(noise, col, noisescl * sscl, salpha * opacity, sspeed * baseSpeed, intensity, vwindx, vwindy, offset);",
+          "rule": "Prior Tmp.tr1 v.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_noise_layers_state"
+          ]
+        },
+        "prior_u2": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "            drawNoise(noise, col, noisescl * sscl, salpha * opacity, sspeed * baseSpeed, intensity, vwindx, vwindy, offset);",
+          "rule": "Prior Tmp.tr1 u2.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_noise_layers_state"
+          ]
+        },
+        "prior_v2": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "            drawNoise(noise, col, noisescl * sscl, salpha * opacity, sspeed * baseSpeed, intensity, vwindx, vwindy, offset);",
+          "rule": "Prior Tmp.tr1 v2.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_noise_layers_state"
+          ]
+        },
+        "prior_width": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "            drawNoise(noise, col, noisescl * sscl, salpha * opacity, sspeed * baseSpeed, intensity, vwindx, vwindy, offset);",
+          "rule": "Prior Tmp.tr1 width.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_noise_layers_state"
+          ]
+        },
+        "prior_height": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "            drawNoise(noise, col, noisescl * sscl, salpha * opacity, sspeed * baseSpeed, intensity, vwindx, vwindy, offset);",
+          "rule": "Prior Tmp.tr1 height.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_noise_layers_state"
+          ]
+        },
+        "prior_texture_null": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "            drawNoise(noise, col, noisescl * sscl, salpha * opacity, sspeed * baseSpeed, intensity, vwindx, vwindy, offset);",
+          "rule": "Prior Tmp.tr1 texture presence.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_noise_layers_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WeatherDrawNoiseLayersProof",
+      "rule": "Source-backed Weather.drawNoiseLayers(Texture,Color,float,float,float,float,float,float,int,float,float,float,float) state."
+    },
+    "source_weather_draw_noise_layers_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_weather_draw_noise_layers_state",
+      "source_slice": "N2956",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "            drawNoise(noise, col, noisescl * sscl, salpha * opacity, sspeed * baseSpeed, intensity, vwindx, vwindy, offset);",
+          "rule": "draw_noise markers plus callee alpha/tint/rect ops per layer.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_noise_layers_state"
+          ]
+        },
+        "col": {
+          "type": "Color",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "            col.mul(layerColorM);",
+          "rule": "Tmp.c1 final after per-layer mul, or prior on color null.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_noise_layers_state"
+          ]
+        },
+        "sspeed": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "            sspeed *= layerSpeedM;",
+          "rule": "Final speed multiplier, partial on explosion.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_noise_layers_state"
+          ]
+        },
+        "sscl": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "            sscl *= layerSclM;",
+          "rule": "Final scale multiplier.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_noise_layers_state"
+          ]
+        },
+        "salpha": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "            salpha *= layerAlphaM;",
+          "rule": "Final alpha multiplier.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_noise_layers_state"
+          ]
+        },
+        "offset": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "            offset += 0.29f;",
+          "rule": "Final offset after completed layers.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_noise_layers_state"
+          ]
+        },
+        "layers_done": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "        for(int i = 0; i < layers; i++){",
+          "rule": "Completed drawNoise calls.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_noise_layers_state"
+          ]
+        },
+        "region_u": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "            drawNoise(noise, col, noisescl * sscl, salpha * opacity, sspeed * baseSpeed, intensity, vwindx, vwindy, offset);",
+          "rule": "Tmp.tr1 u after the last layer.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_noise_layers_state"
+          ]
+        },
+        "region_v": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "            drawNoise(noise, col, noisescl * sscl, salpha * opacity, sspeed * baseSpeed, intensity, vwindx, vwindy, offset);",
+          "rule": "Tmp.tr1 v after the last layer.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_noise_layers_state"
+          ]
+        },
+        "region_u2": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "            drawNoise(noise, col, noisescl * sscl, salpha * opacity, sspeed * baseSpeed, intensity, vwindx, vwindy, offset);",
+          "rule": "Tmp.tr1 u2 after the last layer.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_noise_layers_state"
+          ]
+        },
+        "region_v2": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "            drawNoise(noise, col, noisescl * sscl, salpha * opacity, sspeed * baseSpeed, intensity, vwindx, vwindy, offset);",
+          "rule": "Tmp.tr1 v2 after the last layer.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_noise_layers_state"
+          ]
+        },
+        "region_width": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "            drawNoise(noise, col, noisescl * sscl, salpha * opacity, sspeed * baseSpeed, intensity, vwindx, vwindy, offset);",
+          "rule": "Tmp.tr1 width after the last layer.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_noise_layers_state"
+          ]
+        },
+        "region_height": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "            drawNoise(noise, col, noisescl * sscl, salpha * opacity, sspeed * baseSpeed, intensity, vwindx, vwindy, offset);",
+          "rule": "Tmp.tr1 height after the last layer.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_noise_layers_state"
+          ]
+        },
+        "texture_null": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "            drawNoise(noise, col, noisescl * sscl, salpha * opacity, sspeed * baseSpeed, intensity, vwindx, vwindy, offset);",
+          "rule": "Tmp.tr1 texture presence after the last layer.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_noise_layers_state"
+          ]
+        },
+        "alpha_byte": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "            drawNoise(noise, col, noisescl * sscl, salpha * opacity, sspeed * baseSpeed, intensity, vwindx, vwindy, offset);",
+          "rule": "Last alpha byte set, null when no layer ran.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_noise_layers_state"
+          ]
+        },
+        "thrown_error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "    public static void drawNoiseLayers(Texture noise, Color color, float noisescl, float opacity, float baseSpeed, float intensity, float vwindx, float vwindy,",
+          "rule": "NullPointerException or null.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_noise_layers_state"
+          ]
+        },
+        "thrown_stage": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "    public static void drawNoiseLayers(Texture noise, Color color, float noisescl, float opacity, float baseSpeed, float intensity, float vwindx, float vwindy,",
+          "rule": "color_set/camera_bounds/region_set or null.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_noise_layers_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WeatherDrawNoiseLayersProof",
+      "rule": "Source-backed Weather.drawNoiseLayers(Texture,Color,float,float,float,float,float,float,int,float,float,float,float) state."
+    },
+    "source_weather_draw_noise_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_weather_draw_noise_state",
+      "source_slice": "N2956",
+      "keys": {
+        "noise_null": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "        Tmp.tr1.texture = noise;",
+          "rule": "True when noise texture is null; assigned, then explodes in region set.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_noise_state"
+          ]
+        },
+        "noise_width": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "        Tmp.tr1.set(Tmp.r1.x*scale, Tmp.r1.y*scale, (Tmp.r1.x + Tmp.r1.width)*scale, (Tmp.r1.y + Tmp.r1.height)*scale);",
+          "rule": "Noise texture width for region size and scroll wrap.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_noise_state"
+          ]
+        },
+        "noise_height": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "        Tmp.tr1.set(Tmp.r1.x*scale, Tmp.r1.y*scale, (Tmp.r1.x + Tmp.r1.width)*scale, (Tmp.r1.y + Tmp.r1.height)*scale);",
+          "rule": "Noise texture height.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_noise_state"
+          ]
+        },
+        "color_null": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "        Draw.tint(color);",
+          "rule": "True when color is null; explodes at tint after alpha.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_noise_state"
+          ]
+        },
+        "color": {
+          "type": "Color",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "        Draw.tint(color);",
+          "rule": "Tint rgb; alpha comes from the alpha byte.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_noise_state"
+          ]
+        },
+        "noisescl": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "        float scale = 1f / noisescl;",
+          "rule": "Noise scale; scale = 1/noisescl, zero gives Inf.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_noise_state"
+          ]
+        },
+        "opacity": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "        Draw.alpha(opacity);",
+          "rule": "Opacity clamped to a byte, truncating.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_noise_state"
+          ]
+        },
+        "base_speed": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "        float speed = baseSpeed * intensity;",
+          "rule": "Base speed times intensity.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_noise_state"
+          ]
+        },
+        "intensity": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "        float speed = baseSpeed * intensity;",
+          "rule": "Intensity multiplier.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_noise_state"
+          ]
+        },
+        "vwindx": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "        float windx = vwindx * speed, windy = vwindy * speed;",
+          "rule": "Wind x factor.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_noise_state"
+          ]
+        },
+        "vwindy": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "        float windx = vwindx * speed, windy = vwindy * speed;",
+          "rule": "Wind y factor.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_noise_state"
+          ]
+        },
+        "offset": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "        float scroll = Time.time * scale + offset;",
+          "rule": "Scroll offset added after time*scale.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_noise_state"
+          ]
+        },
+        "time": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "        float scroll = Time.time * scale + offset;",
+          "rule": "Time.time.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_noise_state"
+          ]
+        },
+        "camera_null": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "        Core.camera.bounds(Tmp.r1);",
+          "rule": "True when Core.camera is null; explodes at bounds after texture assign.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_noise_state"
+          ]
+        },
+        "camera_x": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "        Draw.rect(Tmp.tr1, Core.camera.position.x, Core.camera.position.y, Core.camera.width, -Core.camera.height);",
+          "rule": "Camera position x.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_noise_state"
+          ]
+        },
+        "camera_y": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "        Draw.rect(Tmp.tr1, Core.camera.position.x, Core.camera.position.y, Core.camera.width, -Core.camera.height);",
+          "rule": "Camera position y.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_noise_state"
+          ]
+        },
+        "camera_width": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "        Draw.rect(Tmp.tr1, Core.camera.position.x, Core.camera.position.y, Core.camera.width, -Core.camera.height);",
+          "rule": "Camera width.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_noise_state"
+          ]
+        },
+        "camera_height": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "        Draw.rect(Tmp.tr1, Core.camera.position.x, Core.camera.position.y, Core.camera.width, -Core.camera.height);",
+          "rule": "Camera height, rect height negated.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_noise_state"
+          ]
+        },
+        "prior_u": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "        Tmp.tr1.set(Tmp.r1.x*scale, Tmp.r1.y*scale, (Tmp.r1.x + Tmp.r1.width)*scale, (Tmp.r1.y + Tmp.r1.height)*scale);",
+          "rule": "Prior Tmp.tr1 u kept on explosion before set.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_noise_state"
+          ]
+        },
+        "prior_v": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "        Tmp.tr1.set(Tmp.r1.x*scale, Tmp.r1.y*scale, (Tmp.r1.x + Tmp.r1.width)*scale, (Tmp.r1.y + Tmp.r1.height)*scale);",
+          "rule": "Prior Tmp.tr1 v.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_noise_state"
+          ]
+        },
+        "prior_u2": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "        Tmp.tr1.set(Tmp.r1.x*scale, Tmp.r1.y*scale, (Tmp.r1.x + Tmp.r1.width)*scale, (Tmp.r1.y + Tmp.r1.height)*scale);",
+          "rule": "Prior Tmp.tr1 u2.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_noise_state"
+          ]
+        },
+        "prior_v2": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "        Tmp.tr1.set(Tmp.r1.x*scale, Tmp.r1.y*scale, (Tmp.r1.x + Tmp.r1.width)*scale, (Tmp.r1.y + Tmp.r1.height)*scale);",
+          "rule": "Prior Tmp.tr1 v2.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_noise_state"
+          ]
+        },
+        "prior_width": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "        Tmp.tr1.set(Tmp.r1.x*scale, Tmp.r1.y*scale, (Tmp.r1.x + Tmp.r1.width)*scale, (Tmp.r1.y + Tmp.r1.height)*scale);",
+          "rule": "Prior Tmp.tr1 width.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_noise_state"
+          ]
+        },
+        "prior_height": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "        Tmp.tr1.set(Tmp.r1.x*scale, Tmp.r1.y*scale, (Tmp.r1.x + Tmp.r1.width)*scale, (Tmp.r1.y + Tmp.r1.height)*scale);",
+          "rule": "Prior Tmp.tr1 height.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_noise_state"
+          ]
+        },
+        "prior_texture_null": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "        Tmp.tr1.texture = noise;",
+          "rule": "Prior Tmp.tr1 texture presence kept on tint explosion.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_noise_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WeatherDrawNoiseProof",
+      "rule": "Source-backed Weather.drawNoise(Texture,Color,float,float,float,float,float,float,float) state."
+    },
+    "source_weather_draw_noise_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_weather_draw_noise_state",
+      "source_slice": "N2956",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "        Draw.rect(Tmp.tr1, Core.camera.position.x, Core.camera.position.y, Core.camera.width, -Core.camera.height);",
+          "rule": "alpha, tint, rect ops in Java order, no reset.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_noise_state"
+          ]
+        },
+        "alpha_byte": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "        Draw.alpha(opacity);",
+          "rule": "int(clamp(opacity)*255) truncating, NaN gives 0.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_noise_state"
+          ]
+        },
+        "tint_color": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "        Draw.tint(color);",
+          "rule": "Color rgb with alpha byte/255, null on color null.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_noise_state"
+          ]
+        },
+        "speed": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "        float speed = baseSpeed * intensity;",
+          "rule": "baseSpeed*intensity float32, null before tint.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_noise_state"
+          ]
+        },
+        "windx": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "        float windx = vwindx * speed, windy = vwindy * speed;",
+          "rule": "vwindx*speed float32.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_noise_state"
+          ]
+        },
+        "windy": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "        float windx = vwindx * speed, windy = vwindy * speed;",
+          "rule": "vwindy*speed float32.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_noise_state"
+          ]
+        },
+        "scale": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "        float scale = 1f / noisescl;",
+          "rule": "1/noisescl float32, Inf at zero.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_noise_state"
+          ]
+        },
+        "scroll": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "        float scroll = Time.time * scale + offset;",
+          "rule": "time*scale+offset float32 stepwise.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_noise_state"
+          ]
+        },
+        "bounds": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "        Core.camera.bounds(Tmp.r1);",
+          "rule": "Camera bounds rect array, null on camera null or earlier.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_noise_state"
+          ]
+        },
+        "region_u": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "        Tmp.tr1.scroll(-windx * scroll, -windy * scroll);",
+          "rule": "Tmp.tr1 u after set and scroll wrap.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_noise_state"
+          ]
+        },
+        "region_v": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "        Tmp.tr1.scroll(-windx * scroll, -windy * scroll);",
+          "rule": "Tmp.tr1 v after set and scroll wrap.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_noise_state"
+          ]
+        },
+        "region_u2": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "        Tmp.tr1.scroll(-windx * scroll, -windy * scroll);",
+          "rule": "Tmp.tr1 u2 after scroll.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_noise_state"
+          ]
+        },
+        "region_v2": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "        Tmp.tr1.scroll(-windx * scroll, -windy * scroll);",
+          "rule": "Tmp.tr1 v2 after scroll.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_noise_state"
+          ]
+        },
+        "region_width": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "        Tmp.tr1.set(Tmp.r1.x*scale, Tmp.r1.y*scale, (Tmp.r1.x + Tmp.r1.width)*scale, (Tmp.r1.y + Tmp.r1.height)*scale);",
+          "rule": "Region width Math.round, 1x1 adjust applied.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_noise_state"
+          ]
+        },
+        "region_height": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "        Tmp.tr1.set(Tmp.r1.x*scale, Tmp.r1.y*scale, (Tmp.r1.x + Tmp.r1.width)*scale, (Tmp.r1.y + Tmp.r1.height)*scale);",
+          "rule": "Region height Math.round.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_noise_state"
+          ]
+        },
+        "texture_null": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "        Tmp.tr1.texture = noise;",
+          "rule": "Tmp.tr1 texture presence after assign.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_noise_state"
+          ]
+        },
+        "thrown_error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "    public static void drawNoise(Texture noise, Color color, float noisescl, float opacity, float baseSpeed, float intensity, float vwindx, float vwindy, float offset){",
+          "rule": "NullPointerException or null.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_noise_state"
+          ]
+        },
+        "thrown_stage": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "    public static void drawNoise(Texture noise, Color color, float noisescl, float opacity, float baseSpeed, float intensity, float vwindx, float vwindy, float offset){",
+          "rule": "tint/camera_bounds/region_set or null.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_noise_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WeatherDrawNoiseProof",
+      "rule": "Source-backed Weather.drawNoise(Texture,Color,float,float,float,float,float,float,float) state."
     }
   },
   "version": 1

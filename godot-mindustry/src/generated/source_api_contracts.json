@@ -176855,6 +176855,688 @@
       "runtime_proof": "/root/C08BuildWeaponDrawProof; /root/C08MineWeaponDrawProof; /root/C08RepairBeamWeaponDrawProof",
       "canonical_contract": "source_api_contracts.SourceWeaponsCoreState.source_build_weapon_draw_state; SourceWeaponsCoreState.source_mine_weapon_draw_state; SourceWeaponsCoreState.source_repair_beam_weapon_draw_state",
       "rule": "Source-backed BuildWeapon.draw(Unit,WeaponMount); MineWeapon.draw(Unit,WeaponMount); RepairBeamWeapon.draw(Unit,WeaponMount) state."
+    },
+    "SourceContentRegistryRuntimeState.source_weather_draw_noise_layers_state": {
+      "status": "active",
+      "source_slice": "N2956",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "source_method": "Weather.drawNoiseLayers(Texture,Color,float,float,float,float,float,float,int,float,float,float,float)",
+      "params": [
+        {
+          "name": "noise_null",
+          "type": "bool",
+          "schema": "source_weather_draw_noise_layers_state_input.noise_null"
+        },
+        {
+          "name": "noise_width",
+          "type": "int",
+          "schema": "source_weather_draw_noise_layers_state_input.noise_width"
+        },
+        {
+          "name": "noise_height",
+          "type": "int",
+          "schema": "source_weather_draw_noise_layers_state_input.noise_height"
+        },
+        {
+          "name": "color_null",
+          "type": "bool",
+          "schema": "source_weather_draw_noise_layers_state_input.color_null"
+        },
+        {
+          "name": "color",
+          "type": "Color",
+          "schema": "source_weather_draw_noise_layers_state_input.color"
+        },
+        {
+          "name": "noisescl",
+          "type": "float",
+          "schema": "source_weather_draw_noise_layers_state_input.noisescl"
+        },
+        {
+          "name": "opacity",
+          "type": "float",
+          "schema": "source_weather_draw_noise_layers_state_input.opacity"
+        },
+        {
+          "name": "base_speed",
+          "type": "float",
+          "schema": "source_weather_draw_noise_layers_state_input.base_speed"
+        },
+        {
+          "name": "intensity",
+          "type": "float",
+          "schema": "source_weather_draw_noise_layers_state_input.intensity"
+        },
+        {
+          "name": "vwindx",
+          "type": "float",
+          "schema": "source_weather_draw_noise_layers_state_input.vwindx"
+        },
+        {
+          "name": "vwindy",
+          "type": "float",
+          "schema": "source_weather_draw_noise_layers_state_input.vwindy"
+        },
+        {
+          "name": "layers",
+          "type": "int",
+          "schema": "source_weather_draw_noise_layers_state_input.layers"
+        },
+        {
+          "name": "layer_speed_m",
+          "type": "float",
+          "schema": "source_weather_draw_noise_layers_state_input.layer_speed_m"
+        },
+        {
+          "name": "layer_alpha_m",
+          "type": "float",
+          "schema": "source_weather_draw_noise_layers_state_input.layer_alpha_m"
+        },
+        {
+          "name": "layer_scl_m",
+          "type": "float",
+          "schema": "source_weather_draw_noise_layers_state_input.layer_scl_m"
+        },
+        {
+          "name": "layer_color_m",
+          "type": "float",
+          "schema": "source_weather_draw_noise_layers_state_input.layer_color_m"
+        },
+        {
+          "name": "time",
+          "type": "float",
+          "schema": "source_weather_draw_noise_layers_state_input.time"
+        },
+        {
+          "name": "camera_null",
+          "type": "bool",
+          "schema": "source_weather_draw_noise_layers_state_input.camera_null"
+        },
+        {
+          "name": "camera_x",
+          "type": "float",
+          "schema": "source_weather_draw_noise_layers_state_input.camera_x"
+        },
+        {
+          "name": "camera_y",
+          "type": "float",
+          "schema": "source_weather_draw_noise_layers_state_input.camera_y"
+        },
+        {
+          "name": "camera_width",
+          "type": "float",
+          "schema": "source_weather_draw_noise_layers_state_input.camera_width"
+        },
+        {
+          "name": "camera_height",
+          "type": "float",
+          "schema": "source_weather_draw_noise_layers_state_input.camera_height"
+        },
+        {
+          "name": "prior_color",
+          "type": "Color",
+          "schema": "source_weather_draw_noise_layers_state_input.prior_color"
+        },
+        {
+          "name": "prior_u",
+          "type": "float",
+          "schema": "source_weather_draw_noise_layers_state_input.prior_u"
+        },
+        {
+          "name": "prior_v",
+          "type": "float",
+          "schema": "source_weather_draw_noise_layers_state_input.prior_v"
+        },
+        {
+          "name": "prior_u2",
+          "type": "float",
+          "schema": "source_weather_draw_noise_layers_state_input.prior_u2"
+        },
+        {
+          "name": "prior_v2",
+          "type": "float",
+          "schema": "source_weather_draw_noise_layers_state_input.prior_v2"
+        },
+        {
+          "name": "prior_width",
+          "type": "int",
+          "schema": "source_weather_draw_noise_layers_state_input.prior_width"
+        },
+        {
+          "name": "prior_height",
+          "type": "int",
+          "schema": "source_weather_draw_noise_layers_state_input.prior_height"
+        },
+        {
+          "name": "prior_texture_null",
+          "type": "bool",
+          "schema": "source_weather_draw_noise_layers_state_input.prior_texture_null"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "col",
+        "sspeed",
+        "sscl",
+        "salpha",
+        "offset",
+        "layers_done",
+        "region_u",
+        "region_v",
+        "region_u2",
+        "region_v2",
+        "region_width",
+        "region_height",
+        "texture_null",
+        "alpha_byte",
+        "thrown_error",
+        "thrown_stage"
+      ],
+      "tests": [
+        "test_c08_weather_draw_noise_layers_registration",
+        "test_all_c08_weather_draw_noise_layers_input_evidence_is_exact",
+        "test_weather_draw_noise_layers_state",
+        "test_reference_graph_and_actual_c08_weather_draw_noise_layers"
+      ],
+      "runtime_proof": "/root/C08WeatherDrawNoiseLayersProof",
+      "rule": "Source-backed Weather.drawNoiseLayers(Texture,Color,float,float,float,float,float,float,int,float,float,float,float) state."
+    },
+    "SourceContentRegistryRuntimeState.source_weather_draw_noise_state": {
+      "status": "active",
+      "source_slice": "N2956",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "source_method": "Weather.drawNoise(Texture,Color,float,float,float,float,float,float,float)",
+      "params": [
+        {
+          "name": "noise_null",
+          "type": "bool",
+          "schema": "source_weather_draw_noise_state_input.noise_null"
+        },
+        {
+          "name": "noise_width",
+          "type": "int",
+          "schema": "source_weather_draw_noise_state_input.noise_width"
+        },
+        {
+          "name": "noise_height",
+          "type": "int",
+          "schema": "source_weather_draw_noise_state_input.noise_height"
+        },
+        {
+          "name": "color_null",
+          "type": "bool",
+          "schema": "source_weather_draw_noise_state_input.color_null"
+        },
+        {
+          "name": "color",
+          "type": "Color",
+          "schema": "source_weather_draw_noise_state_input.color"
+        },
+        {
+          "name": "noisescl",
+          "type": "float",
+          "schema": "source_weather_draw_noise_state_input.noisescl"
+        },
+        {
+          "name": "opacity",
+          "type": "float",
+          "schema": "source_weather_draw_noise_state_input.opacity"
+        },
+        {
+          "name": "base_speed",
+          "type": "float",
+          "schema": "source_weather_draw_noise_state_input.base_speed"
+        },
+        {
+          "name": "intensity",
+          "type": "float",
+          "schema": "source_weather_draw_noise_state_input.intensity"
+        },
+        {
+          "name": "vwindx",
+          "type": "float",
+          "schema": "source_weather_draw_noise_state_input.vwindx"
+        },
+        {
+          "name": "vwindy",
+          "type": "float",
+          "schema": "source_weather_draw_noise_state_input.vwindy"
+        },
+        {
+          "name": "offset",
+          "type": "float",
+          "schema": "source_weather_draw_noise_state_input.offset"
+        },
+        {
+          "name": "time",
+          "type": "float",
+          "schema": "source_weather_draw_noise_state_input.time"
+        },
+        {
+          "name": "camera_null",
+          "type": "bool",
+          "schema": "source_weather_draw_noise_state_input.camera_null"
+        },
+        {
+          "name": "camera_x",
+          "type": "float",
+          "schema": "source_weather_draw_noise_state_input.camera_x"
+        },
+        {
+          "name": "camera_y",
+          "type": "float",
+          "schema": "source_weather_draw_noise_state_input.camera_y"
+        },
+        {
+          "name": "camera_width",
+          "type": "float",
+          "schema": "source_weather_draw_noise_state_input.camera_width"
+        },
+        {
+          "name": "camera_height",
+          "type": "float",
+          "schema": "source_weather_draw_noise_state_input.camera_height"
+        },
+        {
+          "name": "prior_u",
+          "type": "float",
+          "schema": "source_weather_draw_noise_state_input.prior_u"
+        },
+        {
+          "name": "prior_v",
+          "type": "float",
+          "schema": "source_weather_draw_noise_state_input.prior_v"
+        },
+        {
+          "name": "prior_u2",
+          "type": "float",
+          "schema": "source_weather_draw_noise_state_input.prior_u2"
+        },
+        {
+          "name": "prior_v2",
+          "type": "float",
+          "schema": "source_weather_draw_noise_state_input.prior_v2"
+        },
+        {
+          "name": "prior_width",
+          "type": "int",
+          "schema": "source_weather_draw_noise_state_input.prior_width"
+        },
+        {
+          "name": "prior_height",
+          "type": "int",
+          "schema": "source_weather_draw_noise_state_input.prior_height"
+        },
+        {
+          "name": "prior_texture_null",
+          "type": "bool",
+          "schema": "source_weather_draw_noise_state_input.prior_texture_null"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "alpha_byte",
+        "tint_color",
+        "speed",
+        "windx",
+        "windy",
+        "scale",
+        "scroll",
+        "bounds",
+        "region_u",
+        "region_v",
+        "region_u2",
+        "region_v2",
+        "region_width",
+        "region_height",
+        "texture_null",
+        "thrown_error",
+        "thrown_stage"
+      ],
+      "tests": [
+        "test_c08_weather_draw_noise_registration",
+        "test_all_c08_weather_draw_noise_input_evidence_is_exact",
+        "test_weather_draw_noise_state",
+        "test_reference_graph_and_actual_c08_weather_draw_noise"
+      ],
+      "runtime_proof": "/root/C08WeatherDrawNoiseProof",
+      "rule": "Source-backed Weather.drawNoise(Texture,Color,float,float,float,float,float,float,float) state."
+    },
+    "SourceContentRegistryRuntimeState.source_weather_draw_noise_layers_state; SourceContentRegistryRuntimeState.source_weather_draw_noise_state": {
+      "status": "active",
+      "source_slice": "N2956",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "source_method": "Weather.drawNoiseLayers(Texture,Color,float,float,float,float,float,float,int,float,float,float,float); Weather.drawNoise(Texture,Color,float,float,float,float,float,float,float)",
+      "params": [
+        {
+          "name": "noise_null",
+          "type": "bool",
+          "schema": "source_weather_draw_noise_layers_state_input.noise_null"
+        },
+        {
+          "name": "noise_width",
+          "type": "int",
+          "schema": "source_weather_draw_noise_layers_state_input.noise_width"
+        },
+        {
+          "name": "noise_height",
+          "type": "int",
+          "schema": "source_weather_draw_noise_layers_state_input.noise_height"
+        },
+        {
+          "name": "color_null",
+          "type": "bool",
+          "schema": "source_weather_draw_noise_layers_state_input.color_null"
+        },
+        {
+          "name": "color",
+          "type": "Color",
+          "schema": "source_weather_draw_noise_layers_state_input.color"
+        },
+        {
+          "name": "noisescl",
+          "type": "float",
+          "schema": "source_weather_draw_noise_layers_state_input.noisescl"
+        },
+        {
+          "name": "opacity",
+          "type": "float",
+          "schema": "source_weather_draw_noise_layers_state_input.opacity"
+        },
+        {
+          "name": "base_speed",
+          "type": "float",
+          "schema": "source_weather_draw_noise_layers_state_input.base_speed"
+        },
+        {
+          "name": "intensity",
+          "type": "float",
+          "schema": "source_weather_draw_noise_layers_state_input.intensity"
+        },
+        {
+          "name": "vwindx",
+          "type": "float",
+          "schema": "source_weather_draw_noise_layers_state_input.vwindx"
+        },
+        {
+          "name": "vwindy",
+          "type": "float",
+          "schema": "source_weather_draw_noise_layers_state_input.vwindy"
+        },
+        {
+          "name": "layers",
+          "type": "int",
+          "schema": "source_weather_draw_noise_layers_state_input.layers"
+        },
+        {
+          "name": "layer_speed_m",
+          "type": "float",
+          "schema": "source_weather_draw_noise_layers_state_input.layer_speed_m"
+        },
+        {
+          "name": "layer_alpha_m",
+          "type": "float",
+          "schema": "source_weather_draw_noise_layers_state_input.layer_alpha_m"
+        },
+        {
+          "name": "layer_scl_m",
+          "type": "float",
+          "schema": "source_weather_draw_noise_layers_state_input.layer_scl_m"
+        },
+        {
+          "name": "layer_color_m",
+          "type": "float",
+          "schema": "source_weather_draw_noise_layers_state_input.layer_color_m"
+        },
+        {
+          "name": "time",
+          "type": "float",
+          "schema": "source_weather_draw_noise_layers_state_input.time"
+        },
+        {
+          "name": "camera_null",
+          "type": "bool",
+          "schema": "source_weather_draw_noise_layers_state_input.camera_null"
+        },
+        {
+          "name": "camera_x",
+          "type": "float",
+          "schema": "source_weather_draw_noise_layers_state_input.camera_x"
+        },
+        {
+          "name": "camera_y",
+          "type": "float",
+          "schema": "source_weather_draw_noise_layers_state_input.camera_y"
+        },
+        {
+          "name": "camera_width",
+          "type": "float",
+          "schema": "source_weather_draw_noise_layers_state_input.camera_width"
+        },
+        {
+          "name": "camera_height",
+          "type": "float",
+          "schema": "source_weather_draw_noise_layers_state_input.camera_height"
+        },
+        {
+          "name": "prior_color",
+          "type": "Color",
+          "schema": "source_weather_draw_noise_layers_state_input.prior_color"
+        },
+        {
+          "name": "prior_u",
+          "type": "float",
+          "schema": "source_weather_draw_noise_layers_state_input.prior_u"
+        },
+        {
+          "name": "prior_v",
+          "type": "float",
+          "schema": "source_weather_draw_noise_layers_state_input.prior_v"
+        },
+        {
+          "name": "prior_u2",
+          "type": "float",
+          "schema": "source_weather_draw_noise_layers_state_input.prior_u2"
+        },
+        {
+          "name": "prior_v2",
+          "type": "float",
+          "schema": "source_weather_draw_noise_layers_state_input.prior_v2"
+        },
+        {
+          "name": "prior_width",
+          "type": "int",
+          "schema": "source_weather_draw_noise_layers_state_input.prior_width"
+        },
+        {
+          "name": "prior_height",
+          "type": "int",
+          "schema": "source_weather_draw_noise_layers_state_input.prior_height"
+        },
+        {
+          "name": "prior_texture_null",
+          "type": "bool",
+          "schema": "source_weather_draw_noise_layers_state_input.prior_texture_null"
+        },
+        {
+          "name": "noise_null",
+          "type": "bool",
+          "schema": "source_weather_draw_noise_state_input.noise_null"
+        },
+        {
+          "name": "noise_width",
+          "type": "int",
+          "schema": "source_weather_draw_noise_state_input.noise_width"
+        },
+        {
+          "name": "noise_height",
+          "type": "int",
+          "schema": "source_weather_draw_noise_state_input.noise_height"
+        },
+        {
+          "name": "color_null",
+          "type": "bool",
+          "schema": "source_weather_draw_noise_state_input.color_null"
+        },
+        {
+          "name": "color",
+          "type": "Color",
+          "schema": "source_weather_draw_noise_state_input.color"
+        },
+        {
+          "name": "noisescl",
+          "type": "float",
+          "schema": "source_weather_draw_noise_state_input.noisescl"
+        },
+        {
+          "name": "opacity",
+          "type": "float",
+          "schema": "source_weather_draw_noise_state_input.opacity"
+        },
+        {
+          "name": "base_speed",
+          "type": "float",
+          "schema": "source_weather_draw_noise_state_input.base_speed"
+        },
+        {
+          "name": "intensity",
+          "type": "float",
+          "schema": "source_weather_draw_noise_state_input.intensity"
+        },
+        {
+          "name": "vwindx",
+          "type": "float",
+          "schema": "source_weather_draw_noise_state_input.vwindx"
+        },
+        {
+          "name": "vwindy",
+          "type": "float",
+          "schema": "source_weather_draw_noise_state_input.vwindy"
+        },
+        {
+          "name": "offset",
+          "type": "float",
+          "schema": "source_weather_draw_noise_state_input.offset"
+        },
+        {
+          "name": "time",
+          "type": "float",
+          "schema": "source_weather_draw_noise_state_input.time"
+        },
+        {
+          "name": "camera_null",
+          "type": "bool",
+          "schema": "source_weather_draw_noise_state_input.camera_null"
+        },
+        {
+          "name": "camera_x",
+          "type": "float",
+          "schema": "source_weather_draw_noise_state_input.camera_x"
+        },
+        {
+          "name": "camera_y",
+          "type": "float",
+          "schema": "source_weather_draw_noise_state_input.camera_y"
+        },
+        {
+          "name": "camera_width",
+          "type": "float",
+          "schema": "source_weather_draw_noise_state_input.camera_width"
+        },
+        {
+          "name": "camera_height",
+          "type": "float",
+          "schema": "source_weather_draw_noise_state_input.camera_height"
+        },
+        {
+          "name": "prior_u",
+          "type": "float",
+          "schema": "source_weather_draw_noise_state_input.prior_u"
+        },
+        {
+          "name": "prior_v",
+          "type": "float",
+          "schema": "source_weather_draw_noise_state_input.prior_v"
+        },
+        {
+          "name": "prior_u2",
+          "type": "float",
+          "schema": "source_weather_draw_noise_state_input.prior_u2"
+        },
+        {
+          "name": "prior_v2",
+          "type": "float",
+          "schema": "source_weather_draw_noise_state_input.prior_v2"
+        },
+        {
+          "name": "prior_width",
+          "type": "int",
+          "schema": "source_weather_draw_noise_state_input.prior_width"
+        },
+        {
+          "name": "prior_height",
+          "type": "int",
+          "schema": "source_weather_draw_noise_state_input.prior_height"
+        },
+        {
+          "name": "prior_texture_null",
+          "type": "bool",
+          "schema": "source_weather_draw_noise_state_input.prior_texture_null"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "col",
+        "sspeed",
+        "sscl",
+        "salpha",
+        "offset",
+        "layers_done",
+        "region_u",
+        "region_v",
+        "region_u2",
+        "region_v2",
+        "region_width",
+        "region_height",
+        "texture_null",
+        "alpha_byte",
+        "thrown_error",
+        "thrown_stage",
+        "ops",
+        "alpha_byte",
+        "tint_color",
+        "speed",
+        "windx",
+        "windy",
+        "scale",
+        "scroll",
+        "bounds",
+        "region_u",
+        "region_v",
+        "region_u2",
+        "region_v2",
+        "region_width",
+        "region_height",
+        "texture_null",
+        "thrown_error",
+        "thrown_stage"
+      ],
+      "tests": [
+        "test_c08_weather_draw_noise_layers_registration",
+        "test_all_c08_weather_draw_noise_layers_input_evidence_is_exact",
+        "test_weather_draw_noise_layers_state",
+        "test_reference_graph_and_actual_c08_weather_draw_noise_layers",
+        "test_c08_weather_draw_noise_registration",
+        "test_all_c08_weather_draw_noise_input_evidence_is_exact",
+        "test_weather_draw_noise_state",
+        "test_reference_graph_and_actual_c08_weather_draw_noise"
+      ],
+      "runtime_proof": "/root/C08WeatherDrawNoiseLayersProof; /root/C08WeatherDrawNoiseProof",
+      "rule": "Source-backed Weather.drawNoiseLayers(Texture,Color,float,float,float,float,float,float,int,float,float,float,float); Weather.drawNoise(Texture,Color,float,float,float,float,float,float,float) state.",
+      "canonical_contract": "source_api_contracts.SourceContentRegistryRuntimeState.source_weather_draw_noise_layers_state; SourceContentRegistryRuntimeState.source_weather_draw_noise_state"
     }
   },
   "policy": {

@@ -412761,6 +412761,1446 @@
         "test_reference_graph_and_actual_c08_repair_beam_weapon_draw"
       ],
       "runtime_proof": "/root/C08RepairBeamWeaponDrawProof"
+    },
+    "source_weather_draw_noise_layers_state_input.noise_null": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_draw_noise_layers_state",
+      "godot_symbol": "source_weather_draw_noise_layers_state_input.noise_null",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.drawNoiseLayers(Texture,Color,float,float,float,float,float,float,int,float,float,float,float)",
+      "java_expr": "            drawNoise(noise, col, noisescl * sscl, salpha * opacity, sspeed * baseSpeed, intensity, vwindx, vwindy, offset);",
+      "rule": "True when noise texture is null; explodes inside the first drawNoise region set.",
+      "tests": [
+        "test_c08_weather_draw_noise_layers_registration",
+        "test_all_c08_weather_draw_noise_layers_input_evidence_is_exact",
+        "test_weather_draw_noise_layers_state",
+        "test_reference_graph_and_actual_c08_weather_draw_noise_layers"
+      ],
+      "runtime_proof": "/root/C08WeatherDrawNoiseLayersProof"
+    },
+    "source_weather_draw_noise_layers_state_input.noise_width": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_draw_noise_layers_state",
+      "godot_symbol": "source_weather_draw_noise_layers_state_input.noise_width",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.drawNoiseLayers(Texture,Color,float,float,float,float,float,float,int,float,float,float,float)",
+      "java_expr": "            drawNoise(noise, col, noisescl * sscl, salpha * opacity, sspeed * baseSpeed, intensity, vwindx, vwindy, offset);",
+      "rule": "Noise texture width forwarded to drawNoise.",
+      "tests": [
+        "test_c08_weather_draw_noise_layers_registration",
+        "test_all_c08_weather_draw_noise_layers_input_evidence_is_exact",
+        "test_weather_draw_noise_layers_state",
+        "test_reference_graph_and_actual_c08_weather_draw_noise_layers"
+      ],
+      "runtime_proof": "/root/C08WeatherDrawNoiseLayersProof"
+    },
+    "source_weather_draw_noise_layers_state_input.noise_height": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_draw_noise_layers_state",
+      "godot_symbol": "source_weather_draw_noise_layers_state_input.noise_height",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.drawNoiseLayers(Texture,Color,float,float,float,float,float,float,int,float,float,float,float)",
+      "java_expr": "            drawNoise(noise, col, noisescl * sscl, salpha * opacity, sspeed * baseSpeed, intensity, vwindx, vwindy, offset);",
+      "rule": "Noise texture height forwarded to drawNoise.",
+      "tests": [
+        "test_c08_weather_draw_noise_layers_registration",
+        "test_all_c08_weather_draw_noise_layers_input_evidence_is_exact",
+        "test_weather_draw_noise_layers_state",
+        "test_reference_graph_and_actual_c08_weather_draw_noise_layers"
+      ],
+      "runtime_proof": "/root/C08WeatherDrawNoiseLayersProof"
+    },
+    "source_weather_draw_noise_layers_state_input.color_null": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_draw_noise_layers_state",
+      "godot_symbol": "source_weather_draw_noise_layers_state_input.color_null",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.drawNoiseLayers(Texture,Color,float,float,float,float,float,float,int,float,float,float,float)",
+      "java_expr": "        Color col = Tmp.c1.set(color);",
+      "rule": "True when color is null; explodes at Tmp.c1.set before the loop.",
+      "tests": [
+        "test_c08_weather_draw_noise_layers_registration",
+        "test_all_c08_weather_draw_noise_layers_input_evidence_is_exact",
+        "test_weather_draw_noise_layers_state",
+        "test_reference_graph_and_actual_c08_weather_draw_noise_layers"
+      ],
+      "runtime_proof": "/root/C08WeatherDrawNoiseLayersProof"
+    },
+    "source_weather_draw_noise_layers_state_input.color": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_draw_noise_layers_state",
+      "godot_symbol": "source_weather_draw_noise_layers_state_input.color",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.drawNoiseLayers(Texture,Color,float,float,float,float,float,float,int,float,float,float,float)",
+      "java_expr": "        Color col = Tmp.c1.set(color);",
+      "rule": "Color copied into Tmp.c1, then mulled per layer.",
+      "tests": [
+        "test_c08_weather_draw_noise_layers_registration",
+        "test_all_c08_weather_draw_noise_layers_input_evidence_is_exact",
+        "test_weather_draw_noise_layers_state",
+        "test_reference_graph_and_actual_c08_weather_draw_noise_layers"
+      ],
+      "runtime_proof": "/root/C08WeatherDrawNoiseLayersProof"
+    },
+    "source_weather_draw_noise_layers_state_input.noisescl": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_draw_noise_layers_state",
+      "godot_symbol": "source_weather_draw_noise_layers_state_input.noisescl",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.drawNoiseLayers(Texture,Color,float,float,float,float,float,float,int,float,float,float,float)",
+      "java_expr": "            drawNoise(noise, col, noisescl * sscl, salpha * opacity, sspeed * baseSpeed, intensity, vwindx, vwindy, offset);",
+      "rule": "Base noise scale, multiplied by sscl per layer.",
+      "tests": [
+        "test_c08_weather_draw_noise_layers_registration",
+        "test_all_c08_weather_draw_noise_layers_input_evidence_is_exact",
+        "test_weather_draw_noise_layers_state",
+        "test_reference_graph_and_actual_c08_weather_draw_noise_layers"
+      ],
+      "runtime_proof": "/root/C08WeatherDrawNoiseLayersProof"
+    },
+    "source_weather_draw_noise_layers_state_input.opacity": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_draw_noise_layers_state",
+      "godot_symbol": "source_weather_draw_noise_layers_state_input.opacity",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.drawNoiseLayers(Texture,Color,float,float,float,float,float,float,int,float,float,float,float)",
+      "java_expr": "            drawNoise(noise, col, noisescl * sscl, salpha * opacity, sspeed * baseSpeed, intensity, vwindx, vwindy, offset);",
+      "rule": "Base opacity, multiplied by salpha per layer.",
+      "tests": [
+        "test_c08_weather_draw_noise_layers_registration",
+        "test_all_c08_weather_draw_noise_layers_input_evidence_is_exact",
+        "test_weather_draw_noise_layers_state",
+        "test_reference_graph_and_actual_c08_weather_draw_noise_layers"
+      ],
+      "runtime_proof": "/root/C08WeatherDrawNoiseLayersProof"
+    },
+    "source_weather_draw_noise_layers_state_input.base_speed": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_draw_noise_layers_state",
+      "godot_symbol": "source_weather_draw_noise_layers_state_input.base_speed",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.drawNoiseLayers(Texture,Color,float,float,float,float,float,float,int,float,float,float,float)",
+      "java_expr": "            drawNoise(noise, col, noisescl * sscl, salpha * opacity, sspeed * baseSpeed, intensity, vwindx, vwindy, offset);",
+      "rule": "Base speed, multiplied by sspeed per layer.",
+      "tests": [
+        "test_c08_weather_draw_noise_layers_registration",
+        "test_all_c08_weather_draw_noise_layers_input_evidence_is_exact",
+        "test_weather_draw_noise_layers_state",
+        "test_reference_graph_and_actual_c08_weather_draw_noise_layers"
+      ],
+      "runtime_proof": "/root/C08WeatherDrawNoiseLayersProof"
+    },
+    "source_weather_draw_noise_layers_state_input.intensity": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_draw_noise_layers_state",
+      "godot_symbol": "source_weather_draw_noise_layers_state_input.intensity",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.drawNoiseLayers(Texture,Color,float,float,float,float,float,float,int,float,float,float,float)",
+      "java_expr": "            drawNoise(noise, col, noisescl * sscl, salpha * opacity, sspeed * baseSpeed, intensity, vwindx, vwindy, offset);",
+      "rule": "Intensity forwarded unchanged.",
+      "tests": [
+        "test_c08_weather_draw_noise_layers_registration",
+        "test_all_c08_weather_draw_noise_layers_input_evidence_is_exact",
+        "test_weather_draw_noise_layers_state",
+        "test_reference_graph_and_actual_c08_weather_draw_noise_layers"
+      ],
+      "runtime_proof": "/root/C08WeatherDrawNoiseLayersProof"
+    },
+    "source_weather_draw_noise_layers_state_input.vwindx": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_draw_noise_layers_state",
+      "godot_symbol": "source_weather_draw_noise_layers_state_input.vwindx",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.drawNoiseLayers(Texture,Color,float,float,float,float,float,float,int,float,float,float,float)",
+      "java_expr": "            drawNoise(noise, col, noisescl * sscl, salpha * opacity, sspeed * baseSpeed, intensity, vwindx, vwindy, offset);",
+      "rule": "Wind x forwarded unchanged.",
+      "tests": [
+        "test_c08_weather_draw_noise_layers_registration",
+        "test_all_c08_weather_draw_noise_layers_input_evidence_is_exact",
+        "test_weather_draw_noise_layers_state",
+        "test_reference_graph_and_actual_c08_weather_draw_noise_layers"
+      ],
+      "runtime_proof": "/root/C08WeatherDrawNoiseLayersProof"
+    },
+    "source_weather_draw_noise_layers_state_input.vwindy": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_draw_noise_layers_state",
+      "godot_symbol": "source_weather_draw_noise_layers_state_input.vwindy",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.drawNoiseLayers(Texture,Color,float,float,float,float,float,float,int,float,float,float,float)",
+      "java_expr": "            drawNoise(noise, col, noisescl * sscl, salpha * opacity, sspeed * baseSpeed, intensity, vwindx, vwindy, offset);",
+      "rule": "Wind y forwarded unchanged.",
+      "tests": [
+        "test_c08_weather_draw_noise_layers_registration",
+        "test_all_c08_weather_draw_noise_layers_input_evidence_is_exact",
+        "test_weather_draw_noise_layers_state",
+        "test_reference_graph_and_actual_c08_weather_draw_noise_layers"
+      ],
+      "runtime_proof": "/root/C08WeatherDrawNoiseLayersProof"
+    },
+    "source_weather_draw_noise_layers_state_input.layers": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_draw_noise_layers_state",
+      "godot_symbol": "source_weather_draw_noise_layers_state_input.layers",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.drawNoiseLayers(Texture,Color,float,float,float,float,float,float,int,float,float,float,float)",
+      "java_expr": "        for(int i = 0; i < layers; i++){",
+      "rule": "Layer count; zero or negative emits nothing but col is set.",
+      "tests": [
+        "test_c08_weather_draw_noise_layers_registration",
+        "test_all_c08_weather_draw_noise_layers_input_evidence_is_exact",
+        "test_weather_draw_noise_layers_state",
+        "test_reference_graph_and_actual_c08_weather_draw_noise_layers"
+      ],
+      "runtime_proof": "/root/C08WeatherDrawNoiseLayersProof"
+    },
+    "source_weather_draw_noise_layers_state_input.layer_speed_m": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_draw_noise_layers_state",
+      "godot_symbol": "source_weather_draw_noise_layers_state_input.layer_speed_m",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.drawNoiseLayers(Texture,Color,float,float,float,float,float,float,int,float,float,float,float)",
+      "java_expr": "            sspeed *= layerSpeedM;",
+      "rule": "Speed multiplier after each layer.",
+      "tests": [
+        "test_c08_weather_draw_noise_layers_registration",
+        "test_all_c08_weather_draw_noise_layers_input_evidence_is_exact",
+        "test_weather_draw_noise_layers_state",
+        "test_reference_graph_and_actual_c08_weather_draw_noise_layers"
+      ],
+      "runtime_proof": "/root/C08WeatherDrawNoiseLayersProof"
+    },
+    "source_weather_draw_noise_layers_state_input.layer_alpha_m": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_draw_noise_layers_state",
+      "godot_symbol": "source_weather_draw_noise_layers_state_input.layer_alpha_m",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.drawNoiseLayers(Texture,Color,float,float,float,float,float,float,int,float,float,float,float)",
+      "java_expr": "            salpha *= layerAlphaM;",
+      "rule": "Alpha multiplier after each layer.",
+      "tests": [
+        "test_c08_weather_draw_noise_layers_registration",
+        "test_all_c08_weather_draw_noise_layers_input_evidence_is_exact",
+        "test_weather_draw_noise_layers_state",
+        "test_reference_graph_and_actual_c08_weather_draw_noise_layers"
+      ],
+      "runtime_proof": "/root/C08WeatherDrawNoiseLayersProof"
+    },
+    "source_weather_draw_noise_layers_state_input.layer_scl_m": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_draw_noise_layers_state",
+      "godot_symbol": "source_weather_draw_noise_layers_state_input.layer_scl_m",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.drawNoiseLayers(Texture,Color,float,float,float,float,float,float,int,float,float,float,float)",
+      "java_expr": "            sscl *= layerSclM;",
+      "rule": "Scale multiplier after each layer.",
+      "tests": [
+        "test_c08_weather_draw_noise_layers_registration",
+        "test_all_c08_weather_draw_noise_layers_input_evidence_is_exact",
+        "test_weather_draw_noise_layers_state",
+        "test_reference_graph_and_actual_c08_weather_draw_noise_layers"
+      ],
+      "runtime_proof": "/root/C08WeatherDrawNoiseLayersProof"
+    },
+    "source_weather_draw_noise_layers_state_input.layer_color_m": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_draw_noise_layers_state",
+      "godot_symbol": "source_weather_draw_noise_layers_state_input.layer_color_m",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.drawNoiseLayers(Texture,Color,float,float,float,float,float,float,int,float,float,float,float)",
+      "java_expr": "            col.mul(layerColorM);",
+      "rule": "Color rgb multiplier after each layer, alpha kept, clamped.",
+      "tests": [
+        "test_c08_weather_draw_noise_layers_registration",
+        "test_all_c08_weather_draw_noise_layers_input_evidence_is_exact",
+        "test_weather_draw_noise_layers_state",
+        "test_reference_graph_and_actual_c08_weather_draw_noise_layers"
+      ],
+      "runtime_proof": "/root/C08WeatherDrawNoiseLayersProof"
+    },
+    "source_weather_draw_noise_layers_state_input.time": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_draw_noise_layers_state",
+      "godot_symbol": "source_weather_draw_noise_layers_state_input.time",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.drawNoiseLayers(Texture,Color,float,float,float,float,float,float,int,float,float,float,float)",
+      "java_expr": "            drawNoise(noise, col, noisescl * sscl, salpha * opacity, sspeed * baseSpeed, intensity, vwindx, vwindy, offset);",
+      "rule": "Time.time read inside drawNoise.",
+      "tests": [
+        "test_c08_weather_draw_noise_layers_registration",
+        "test_all_c08_weather_draw_noise_layers_input_evidence_is_exact",
+        "test_weather_draw_noise_layers_state",
+        "test_reference_graph_and_actual_c08_weather_draw_noise_layers"
+      ],
+      "runtime_proof": "/root/C08WeatherDrawNoiseLayersProof"
+    },
+    "source_weather_draw_noise_layers_state_input.camera_null": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_draw_noise_layers_state",
+      "godot_symbol": "source_weather_draw_noise_layers_state_input.camera_null",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.drawNoiseLayers(Texture,Color,float,float,float,float,float,float,int,float,float,float,float)",
+      "java_expr": "            drawNoise(noise, col, noisescl * sscl, salpha * opacity, sspeed * baseSpeed, intensity, vwindx, vwindy, offset);",
+      "rule": "True when Core.camera is null; explodes at bounds in drawNoise.",
+      "tests": [
+        "test_c08_weather_draw_noise_layers_registration",
+        "test_all_c08_weather_draw_noise_layers_input_evidence_is_exact",
+        "test_weather_draw_noise_layers_state",
+        "test_reference_graph_and_actual_c08_weather_draw_noise_layers"
+      ],
+      "runtime_proof": "/root/C08WeatherDrawNoiseLayersProof"
+    },
+    "source_weather_draw_noise_layers_state_input.camera_x": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_draw_noise_layers_state",
+      "godot_symbol": "source_weather_draw_noise_layers_state_input.camera_x",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.drawNoiseLayers(Texture,Color,float,float,float,float,float,float,int,float,float,float,float)",
+      "java_expr": "            drawNoise(noise, col, noisescl * sscl, salpha * opacity, sspeed * baseSpeed, intensity, vwindx, vwindy, offset);",
+      "rule": "Camera position x.",
+      "tests": [
+        "test_c08_weather_draw_noise_layers_registration",
+        "test_all_c08_weather_draw_noise_layers_input_evidence_is_exact",
+        "test_weather_draw_noise_layers_state",
+        "test_reference_graph_and_actual_c08_weather_draw_noise_layers"
+      ],
+      "runtime_proof": "/root/C08WeatherDrawNoiseLayersProof"
+    },
+    "source_weather_draw_noise_layers_state_input.camera_y": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_draw_noise_layers_state",
+      "godot_symbol": "source_weather_draw_noise_layers_state_input.camera_y",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.drawNoiseLayers(Texture,Color,float,float,float,float,float,float,int,float,float,float,float)",
+      "java_expr": "            drawNoise(noise, col, noisescl * sscl, salpha * opacity, sspeed * baseSpeed, intensity, vwindx, vwindy, offset);",
+      "rule": "Camera position y.",
+      "tests": [
+        "test_c08_weather_draw_noise_layers_registration",
+        "test_all_c08_weather_draw_noise_layers_input_evidence_is_exact",
+        "test_weather_draw_noise_layers_state",
+        "test_reference_graph_and_actual_c08_weather_draw_noise_layers"
+      ],
+      "runtime_proof": "/root/C08WeatherDrawNoiseLayersProof"
+    },
+    "source_weather_draw_noise_layers_state_input.camera_width": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_draw_noise_layers_state",
+      "godot_symbol": "source_weather_draw_noise_layers_state_input.camera_width",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.drawNoiseLayers(Texture,Color,float,float,float,float,float,float,int,float,float,float,float)",
+      "java_expr": "            drawNoise(noise, col, noisescl * sscl, salpha * opacity, sspeed * baseSpeed, intensity, vwindx, vwindy, offset);",
+      "rule": "Camera width.",
+      "tests": [
+        "test_c08_weather_draw_noise_layers_registration",
+        "test_all_c08_weather_draw_noise_layers_input_evidence_is_exact",
+        "test_weather_draw_noise_layers_state",
+        "test_reference_graph_and_actual_c08_weather_draw_noise_layers"
+      ],
+      "runtime_proof": "/root/C08WeatherDrawNoiseLayersProof"
+    },
+    "source_weather_draw_noise_layers_state_input.camera_height": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_draw_noise_layers_state",
+      "godot_symbol": "source_weather_draw_noise_layers_state_input.camera_height",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.drawNoiseLayers(Texture,Color,float,float,float,float,float,float,int,float,float,float,float)",
+      "java_expr": "            drawNoise(noise, col, noisescl * sscl, salpha * opacity, sspeed * baseSpeed, intensity, vwindx, vwindy, offset);",
+      "rule": "Camera height.",
+      "tests": [
+        "test_c08_weather_draw_noise_layers_registration",
+        "test_all_c08_weather_draw_noise_layers_input_evidence_is_exact",
+        "test_weather_draw_noise_layers_state",
+        "test_reference_graph_and_actual_c08_weather_draw_noise_layers"
+      ],
+      "runtime_proof": "/root/C08WeatherDrawNoiseLayersProof"
+    },
+    "source_weather_draw_noise_layers_state_input.prior_color": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_draw_noise_layers_state",
+      "godot_symbol": "source_weather_draw_noise_layers_state_input.prior_color",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.drawNoiseLayers(Texture,Color,float,float,float,float,float,float,int,float,float,float,float)",
+      "java_expr": "        Color col = Tmp.c1.set(color);",
+      "rule": "Prior Tmp.c1 kept when color is null.",
+      "tests": [
+        "test_c08_weather_draw_noise_layers_registration",
+        "test_all_c08_weather_draw_noise_layers_input_evidence_is_exact",
+        "test_weather_draw_noise_layers_state",
+        "test_reference_graph_and_actual_c08_weather_draw_noise_layers"
+      ],
+      "runtime_proof": "/root/C08WeatherDrawNoiseLayersProof"
+    },
+    "source_weather_draw_noise_layers_state_input.prior_u": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_draw_noise_layers_state",
+      "godot_symbol": "source_weather_draw_noise_layers_state_input.prior_u",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.drawNoiseLayers(Texture,Color,float,float,float,float,float,float,int,float,float,float,float)",
+      "java_expr": "            drawNoise(noise, col, noisescl * sscl, salpha * opacity, sspeed * baseSpeed, intensity, vwindx, vwindy, offset);",
+      "rule": "Prior Tmp.tr1 u carried into the first layer.",
+      "tests": [
+        "test_c08_weather_draw_noise_layers_registration",
+        "test_all_c08_weather_draw_noise_layers_input_evidence_is_exact",
+        "test_weather_draw_noise_layers_state",
+        "test_reference_graph_and_actual_c08_weather_draw_noise_layers"
+      ],
+      "runtime_proof": "/root/C08WeatherDrawNoiseLayersProof"
+    },
+    "source_weather_draw_noise_layers_state_input.prior_v": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_draw_noise_layers_state",
+      "godot_symbol": "source_weather_draw_noise_layers_state_input.prior_v",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.drawNoiseLayers(Texture,Color,float,float,float,float,float,float,int,float,float,float,float)",
+      "java_expr": "            drawNoise(noise, col, noisescl * sscl, salpha * opacity, sspeed * baseSpeed, intensity, vwindx, vwindy, offset);",
+      "rule": "Prior Tmp.tr1 v.",
+      "tests": [
+        "test_c08_weather_draw_noise_layers_registration",
+        "test_all_c08_weather_draw_noise_layers_input_evidence_is_exact",
+        "test_weather_draw_noise_layers_state",
+        "test_reference_graph_and_actual_c08_weather_draw_noise_layers"
+      ],
+      "runtime_proof": "/root/C08WeatherDrawNoiseLayersProof"
+    },
+    "source_weather_draw_noise_layers_state_input.prior_u2": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_draw_noise_layers_state",
+      "godot_symbol": "source_weather_draw_noise_layers_state_input.prior_u2",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.drawNoiseLayers(Texture,Color,float,float,float,float,float,float,int,float,float,float,float)",
+      "java_expr": "            drawNoise(noise, col, noisescl * sscl, salpha * opacity, sspeed * baseSpeed, intensity, vwindx, vwindy, offset);",
+      "rule": "Prior Tmp.tr1 u2.",
+      "tests": [
+        "test_c08_weather_draw_noise_layers_registration",
+        "test_all_c08_weather_draw_noise_layers_input_evidence_is_exact",
+        "test_weather_draw_noise_layers_state",
+        "test_reference_graph_and_actual_c08_weather_draw_noise_layers"
+      ],
+      "runtime_proof": "/root/C08WeatherDrawNoiseLayersProof"
+    },
+    "source_weather_draw_noise_layers_state_input.prior_v2": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_draw_noise_layers_state",
+      "godot_symbol": "source_weather_draw_noise_layers_state_input.prior_v2",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.drawNoiseLayers(Texture,Color,float,float,float,float,float,float,int,float,float,float,float)",
+      "java_expr": "            drawNoise(noise, col, noisescl * sscl, salpha * opacity, sspeed * baseSpeed, intensity, vwindx, vwindy, offset);",
+      "rule": "Prior Tmp.tr1 v2.",
+      "tests": [
+        "test_c08_weather_draw_noise_layers_registration",
+        "test_all_c08_weather_draw_noise_layers_input_evidence_is_exact",
+        "test_weather_draw_noise_layers_state",
+        "test_reference_graph_and_actual_c08_weather_draw_noise_layers"
+      ],
+      "runtime_proof": "/root/C08WeatherDrawNoiseLayersProof"
+    },
+    "source_weather_draw_noise_layers_state_input.prior_width": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_draw_noise_layers_state",
+      "godot_symbol": "source_weather_draw_noise_layers_state_input.prior_width",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.drawNoiseLayers(Texture,Color,float,float,float,float,float,float,int,float,float,float,float)",
+      "java_expr": "            drawNoise(noise, col, noisescl * sscl, salpha * opacity, sspeed * baseSpeed, intensity, vwindx, vwindy, offset);",
+      "rule": "Prior Tmp.tr1 width.",
+      "tests": [
+        "test_c08_weather_draw_noise_layers_registration",
+        "test_all_c08_weather_draw_noise_layers_input_evidence_is_exact",
+        "test_weather_draw_noise_layers_state",
+        "test_reference_graph_and_actual_c08_weather_draw_noise_layers"
+      ],
+      "runtime_proof": "/root/C08WeatherDrawNoiseLayersProof"
+    },
+    "source_weather_draw_noise_layers_state_input.prior_height": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_draw_noise_layers_state",
+      "godot_symbol": "source_weather_draw_noise_layers_state_input.prior_height",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.drawNoiseLayers(Texture,Color,float,float,float,float,float,float,int,float,float,float,float)",
+      "java_expr": "            drawNoise(noise, col, noisescl * sscl, salpha * opacity, sspeed * baseSpeed, intensity, vwindx, vwindy, offset);",
+      "rule": "Prior Tmp.tr1 height.",
+      "tests": [
+        "test_c08_weather_draw_noise_layers_registration",
+        "test_all_c08_weather_draw_noise_layers_input_evidence_is_exact",
+        "test_weather_draw_noise_layers_state",
+        "test_reference_graph_and_actual_c08_weather_draw_noise_layers"
+      ],
+      "runtime_proof": "/root/C08WeatherDrawNoiseLayersProof"
+    },
+    "source_weather_draw_noise_layers_state_input.prior_texture_null": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_draw_noise_layers_state",
+      "godot_symbol": "source_weather_draw_noise_layers_state_input.prior_texture_null",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.drawNoiseLayers(Texture,Color,float,float,float,float,float,float,int,float,float,float,float)",
+      "java_expr": "            drawNoise(noise, col, noisescl * sscl, salpha * opacity, sspeed * baseSpeed, intensity, vwindx, vwindy, offset);",
+      "rule": "Prior Tmp.tr1 texture presence.",
+      "tests": [
+        "test_c08_weather_draw_noise_layers_registration",
+        "test_all_c08_weather_draw_noise_layers_input_evidence_is_exact",
+        "test_weather_draw_noise_layers_state",
+        "test_reference_graph_and_actual_c08_weather_draw_noise_layers"
+      ],
+      "runtime_proof": "/root/C08WeatherDrawNoiseLayersProof"
+    },
+    "source_weather_draw_noise_layers_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_draw_noise_layers_state",
+      "godot_symbol": "source_weather_draw_noise_layers_state_result.ops",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.drawNoiseLayers(Texture,Color,float,float,float,float,float,float,int,float,float,float,float)",
+      "java_expr": "            drawNoise(noise, col, noisescl * sscl, salpha * opacity, sspeed * baseSpeed, intensity, vwindx, vwindy, offset);",
+      "rule": "draw_noise markers plus callee alpha/tint/rect ops per layer.",
+      "tests": [
+        "test_c08_weather_draw_noise_layers_registration",
+        "test_all_c08_weather_draw_noise_layers_input_evidence_is_exact",
+        "test_weather_draw_noise_layers_state",
+        "test_reference_graph_and_actual_c08_weather_draw_noise_layers"
+      ],
+      "runtime_proof": "/root/C08WeatherDrawNoiseLayersProof"
+    },
+    "source_weather_draw_noise_layers_state_result.col": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_draw_noise_layers_state",
+      "godot_symbol": "source_weather_draw_noise_layers_state_result.col",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.drawNoiseLayers(Texture,Color,float,float,float,float,float,float,int,float,float,float,float)",
+      "java_expr": "            col.mul(layerColorM);",
+      "rule": "Tmp.c1 final after per-layer mul, or prior on color null.",
+      "tests": [
+        "test_c08_weather_draw_noise_layers_registration",
+        "test_all_c08_weather_draw_noise_layers_input_evidence_is_exact",
+        "test_weather_draw_noise_layers_state",
+        "test_reference_graph_and_actual_c08_weather_draw_noise_layers"
+      ],
+      "runtime_proof": "/root/C08WeatherDrawNoiseLayersProof"
+    },
+    "source_weather_draw_noise_layers_state_result.sspeed": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_draw_noise_layers_state",
+      "godot_symbol": "source_weather_draw_noise_layers_state_result.sspeed",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.drawNoiseLayers(Texture,Color,float,float,float,float,float,float,int,float,float,float,float)",
+      "java_expr": "            sspeed *= layerSpeedM;",
+      "rule": "Final speed multiplier, partial on explosion.",
+      "tests": [
+        "test_c08_weather_draw_noise_layers_registration",
+        "test_all_c08_weather_draw_noise_layers_input_evidence_is_exact",
+        "test_weather_draw_noise_layers_state",
+        "test_reference_graph_and_actual_c08_weather_draw_noise_layers"
+      ],
+      "runtime_proof": "/root/C08WeatherDrawNoiseLayersProof"
+    },
+    "source_weather_draw_noise_layers_state_result.sscl": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_draw_noise_layers_state",
+      "godot_symbol": "source_weather_draw_noise_layers_state_result.sscl",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.drawNoiseLayers(Texture,Color,float,float,float,float,float,float,int,float,float,float,float)",
+      "java_expr": "            sscl *= layerSclM;",
+      "rule": "Final scale multiplier.",
+      "tests": [
+        "test_c08_weather_draw_noise_layers_registration",
+        "test_all_c08_weather_draw_noise_layers_input_evidence_is_exact",
+        "test_weather_draw_noise_layers_state",
+        "test_reference_graph_and_actual_c08_weather_draw_noise_layers"
+      ],
+      "runtime_proof": "/root/C08WeatherDrawNoiseLayersProof"
+    },
+    "source_weather_draw_noise_layers_state_result.salpha": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_draw_noise_layers_state",
+      "godot_symbol": "source_weather_draw_noise_layers_state_result.salpha",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.drawNoiseLayers(Texture,Color,float,float,float,float,float,float,int,float,float,float,float)",
+      "java_expr": "            salpha *= layerAlphaM;",
+      "rule": "Final alpha multiplier.",
+      "tests": [
+        "test_c08_weather_draw_noise_layers_registration",
+        "test_all_c08_weather_draw_noise_layers_input_evidence_is_exact",
+        "test_weather_draw_noise_layers_state",
+        "test_reference_graph_and_actual_c08_weather_draw_noise_layers"
+      ],
+      "runtime_proof": "/root/C08WeatherDrawNoiseLayersProof"
+    },
+    "source_weather_draw_noise_layers_state_result.offset": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_draw_noise_layers_state",
+      "godot_symbol": "source_weather_draw_noise_layers_state_result.offset",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.drawNoiseLayers(Texture,Color,float,float,float,float,float,float,int,float,float,float,float)",
+      "java_expr": "            offset += 0.29f;",
+      "rule": "Final offset after completed layers.",
+      "tests": [
+        "test_c08_weather_draw_noise_layers_registration",
+        "test_all_c08_weather_draw_noise_layers_input_evidence_is_exact",
+        "test_weather_draw_noise_layers_state",
+        "test_reference_graph_and_actual_c08_weather_draw_noise_layers"
+      ],
+      "runtime_proof": "/root/C08WeatherDrawNoiseLayersProof"
+    },
+    "source_weather_draw_noise_layers_state_result.layers_done": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_draw_noise_layers_state",
+      "godot_symbol": "source_weather_draw_noise_layers_state_result.layers_done",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.drawNoiseLayers(Texture,Color,float,float,float,float,float,float,int,float,float,float,float)",
+      "java_expr": "        for(int i = 0; i < layers; i++){",
+      "rule": "Completed drawNoise calls.",
+      "tests": [
+        "test_c08_weather_draw_noise_layers_registration",
+        "test_all_c08_weather_draw_noise_layers_input_evidence_is_exact",
+        "test_weather_draw_noise_layers_state",
+        "test_reference_graph_and_actual_c08_weather_draw_noise_layers"
+      ],
+      "runtime_proof": "/root/C08WeatherDrawNoiseLayersProof"
+    },
+    "source_weather_draw_noise_layers_state_result.region_u": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_draw_noise_layers_state",
+      "godot_symbol": "source_weather_draw_noise_layers_state_result.region_u",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.drawNoiseLayers(Texture,Color,float,float,float,float,float,float,int,float,float,float,float)",
+      "java_expr": "            drawNoise(noise, col, noisescl * sscl, salpha * opacity, sspeed * baseSpeed, intensity, vwindx, vwindy, offset);",
+      "rule": "Tmp.tr1 u after the last layer.",
+      "tests": [
+        "test_c08_weather_draw_noise_layers_registration",
+        "test_all_c08_weather_draw_noise_layers_input_evidence_is_exact",
+        "test_weather_draw_noise_layers_state",
+        "test_reference_graph_and_actual_c08_weather_draw_noise_layers"
+      ],
+      "runtime_proof": "/root/C08WeatherDrawNoiseLayersProof"
+    },
+    "source_weather_draw_noise_layers_state_result.region_v": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_draw_noise_layers_state",
+      "godot_symbol": "source_weather_draw_noise_layers_state_result.region_v",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.drawNoiseLayers(Texture,Color,float,float,float,float,float,float,int,float,float,float,float)",
+      "java_expr": "            drawNoise(noise, col, noisescl * sscl, salpha * opacity, sspeed * baseSpeed, intensity, vwindx, vwindy, offset);",
+      "rule": "Tmp.tr1 v after the last layer.",
+      "tests": [
+        "test_c08_weather_draw_noise_layers_registration",
+        "test_all_c08_weather_draw_noise_layers_input_evidence_is_exact",
+        "test_weather_draw_noise_layers_state",
+        "test_reference_graph_and_actual_c08_weather_draw_noise_layers"
+      ],
+      "runtime_proof": "/root/C08WeatherDrawNoiseLayersProof"
+    },
+    "source_weather_draw_noise_layers_state_result.region_u2": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_draw_noise_layers_state",
+      "godot_symbol": "source_weather_draw_noise_layers_state_result.region_u2",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.drawNoiseLayers(Texture,Color,float,float,float,float,float,float,int,float,float,float,float)",
+      "java_expr": "            drawNoise(noise, col, noisescl * sscl, salpha * opacity, sspeed * baseSpeed, intensity, vwindx, vwindy, offset);",
+      "rule": "Tmp.tr1 u2 after the last layer.",
+      "tests": [
+        "test_c08_weather_draw_noise_layers_registration",
+        "test_all_c08_weather_draw_noise_layers_input_evidence_is_exact",
+        "test_weather_draw_noise_layers_state",
+        "test_reference_graph_and_actual_c08_weather_draw_noise_layers"
+      ],
+      "runtime_proof": "/root/C08WeatherDrawNoiseLayersProof"
+    },
+    "source_weather_draw_noise_layers_state_result.region_v2": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_draw_noise_layers_state",
+      "godot_symbol": "source_weather_draw_noise_layers_state_result.region_v2",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.drawNoiseLayers(Texture,Color,float,float,float,float,float,float,int,float,float,float,float)",
+      "java_expr": "            drawNoise(noise, col, noisescl * sscl, salpha * opacity, sspeed * baseSpeed, intensity, vwindx, vwindy, offset);",
+      "rule": "Tmp.tr1 v2 after the last layer.",
+      "tests": [
+        "test_c08_weather_draw_noise_layers_registration",
+        "test_all_c08_weather_draw_noise_layers_input_evidence_is_exact",
+        "test_weather_draw_noise_layers_state",
+        "test_reference_graph_and_actual_c08_weather_draw_noise_layers"
+      ],
+      "runtime_proof": "/root/C08WeatherDrawNoiseLayersProof"
+    },
+    "source_weather_draw_noise_layers_state_result.region_width": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_draw_noise_layers_state",
+      "godot_symbol": "source_weather_draw_noise_layers_state_result.region_width",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.drawNoiseLayers(Texture,Color,float,float,float,float,float,float,int,float,float,float,float)",
+      "java_expr": "            drawNoise(noise, col, noisescl * sscl, salpha * opacity, sspeed * baseSpeed, intensity, vwindx, vwindy, offset);",
+      "rule": "Tmp.tr1 width after the last layer.",
+      "tests": [
+        "test_c08_weather_draw_noise_layers_registration",
+        "test_all_c08_weather_draw_noise_layers_input_evidence_is_exact",
+        "test_weather_draw_noise_layers_state",
+        "test_reference_graph_and_actual_c08_weather_draw_noise_layers"
+      ],
+      "runtime_proof": "/root/C08WeatherDrawNoiseLayersProof"
+    },
+    "source_weather_draw_noise_layers_state_result.region_height": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_draw_noise_layers_state",
+      "godot_symbol": "source_weather_draw_noise_layers_state_result.region_height",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.drawNoiseLayers(Texture,Color,float,float,float,float,float,float,int,float,float,float,float)",
+      "java_expr": "            drawNoise(noise, col, noisescl * sscl, salpha * opacity, sspeed * baseSpeed, intensity, vwindx, vwindy, offset);",
+      "rule": "Tmp.tr1 height after the last layer.",
+      "tests": [
+        "test_c08_weather_draw_noise_layers_registration",
+        "test_all_c08_weather_draw_noise_layers_input_evidence_is_exact",
+        "test_weather_draw_noise_layers_state",
+        "test_reference_graph_and_actual_c08_weather_draw_noise_layers"
+      ],
+      "runtime_proof": "/root/C08WeatherDrawNoiseLayersProof"
+    },
+    "source_weather_draw_noise_layers_state_result.texture_null": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_draw_noise_layers_state",
+      "godot_symbol": "source_weather_draw_noise_layers_state_result.texture_null",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.drawNoiseLayers(Texture,Color,float,float,float,float,float,float,int,float,float,float,float)",
+      "java_expr": "            drawNoise(noise, col, noisescl * sscl, salpha * opacity, sspeed * baseSpeed, intensity, vwindx, vwindy, offset);",
+      "rule": "Tmp.tr1 texture presence after the last layer.",
+      "tests": [
+        "test_c08_weather_draw_noise_layers_registration",
+        "test_all_c08_weather_draw_noise_layers_input_evidence_is_exact",
+        "test_weather_draw_noise_layers_state",
+        "test_reference_graph_and_actual_c08_weather_draw_noise_layers"
+      ],
+      "runtime_proof": "/root/C08WeatherDrawNoiseLayersProof"
+    },
+    "source_weather_draw_noise_layers_state_result.alpha_byte": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_draw_noise_layers_state",
+      "godot_symbol": "source_weather_draw_noise_layers_state_result.alpha_byte",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.drawNoiseLayers(Texture,Color,float,float,float,float,float,float,int,float,float,float,float)",
+      "java_expr": "            drawNoise(noise, col, noisescl * sscl, salpha * opacity, sspeed * baseSpeed, intensity, vwindx, vwindy, offset);",
+      "rule": "Last alpha byte set, null when no layer ran.",
+      "tests": [
+        "test_c08_weather_draw_noise_layers_registration",
+        "test_all_c08_weather_draw_noise_layers_input_evidence_is_exact",
+        "test_weather_draw_noise_layers_state",
+        "test_reference_graph_and_actual_c08_weather_draw_noise_layers"
+      ],
+      "runtime_proof": "/root/C08WeatherDrawNoiseLayersProof"
+    },
+    "source_weather_draw_noise_layers_state_result.thrown_error": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_draw_noise_layers_state",
+      "godot_symbol": "source_weather_draw_noise_layers_state_result.thrown_error",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.drawNoiseLayers(Texture,Color,float,float,float,float,float,float,int,float,float,float,float)",
+      "java_expr": "    public static void drawNoiseLayers(Texture noise, Color color, float noisescl, float opacity, float baseSpeed, float intensity, float vwindx, float vwindy,",
+      "rule": "NullPointerException or null.",
+      "tests": [
+        "test_c08_weather_draw_noise_layers_registration",
+        "test_all_c08_weather_draw_noise_layers_input_evidence_is_exact",
+        "test_weather_draw_noise_layers_state",
+        "test_reference_graph_and_actual_c08_weather_draw_noise_layers"
+      ],
+      "runtime_proof": "/root/C08WeatherDrawNoiseLayersProof"
+    },
+    "source_weather_draw_noise_layers_state_result.thrown_stage": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_draw_noise_layers_state",
+      "godot_symbol": "source_weather_draw_noise_layers_state_result.thrown_stage",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.drawNoiseLayers(Texture,Color,float,float,float,float,float,float,int,float,float,float,float)",
+      "java_expr": "    public static void drawNoiseLayers(Texture noise, Color color, float noisescl, float opacity, float baseSpeed, float intensity, float vwindx, float vwindy,",
+      "rule": "color_set/camera_bounds/region_set or null.",
+      "tests": [
+        "test_c08_weather_draw_noise_layers_registration",
+        "test_all_c08_weather_draw_noise_layers_input_evidence_is_exact",
+        "test_weather_draw_noise_layers_state",
+        "test_reference_graph_and_actual_c08_weather_draw_noise_layers"
+      ],
+      "runtime_proof": "/root/C08WeatherDrawNoiseLayersProof"
+    },
+    "source_weather_draw_noise_state_input.noise_null": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_draw_noise_state",
+      "godot_symbol": "source_weather_draw_noise_state_input.noise_null",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.drawNoise(Texture,Color,float,float,float,float,float,float,float)",
+      "java_expr": "        Tmp.tr1.texture = noise;",
+      "rule": "True when noise texture is null; assigned, then explodes in region set.",
+      "tests": [
+        "test_c08_weather_draw_noise_registration",
+        "test_all_c08_weather_draw_noise_input_evidence_is_exact",
+        "test_weather_draw_noise_state",
+        "test_reference_graph_and_actual_c08_weather_draw_noise"
+      ],
+      "runtime_proof": "/root/C08WeatherDrawNoiseProof"
+    },
+    "source_weather_draw_noise_state_input.noise_width": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_draw_noise_state",
+      "godot_symbol": "source_weather_draw_noise_state_input.noise_width",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.drawNoise(Texture,Color,float,float,float,float,float,float,float)",
+      "java_expr": "        Tmp.tr1.set(Tmp.r1.x*scale, Tmp.r1.y*scale, (Tmp.r1.x + Tmp.r1.width)*scale, (Tmp.r1.y + Tmp.r1.height)*scale);",
+      "rule": "Noise texture width for region size and scroll wrap.",
+      "tests": [
+        "test_c08_weather_draw_noise_registration",
+        "test_all_c08_weather_draw_noise_input_evidence_is_exact",
+        "test_weather_draw_noise_state",
+        "test_reference_graph_and_actual_c08_weather_draw_noise"
+      ],
+      "runtime_proof": "/root/C08WeatherDrawNoiseProof"
+    },
+    "source_weather_draw_noise_state_input.noise_height": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_draw_noise_state",
+      "godot_symbol": "source_weather_draw_noise_state_input.noise_height",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.drawNoise(Texture,Color,float,float,float,float,float,float,float)",
+      "java_expr": "        Tmp.tr1.set(Tmp.r1.x*scale, Tmp.r1.y*scale, (Tmp.r1.x + Tmp.r1.width)*scale, (Tmp.r1.y + Tmp.r1.height)*scale);",
+      "rule": "Noise texture height.",
+      "tests": [
+        "test_c08_weather_draw_noise_registration",
+        "test_all_c08_weather_draw_noise_input_evidence_is_exact",
+        "test_weather_draw_noise_state",
+        "test_reference_graph_and_actual_c08_weather_draw_noise"
+      ],
+      "runtime_proof": "/root/C08WeatherDrawNoiseProof"
+    },
+    "source_weather_draw_noise_state_input.color_null": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_draw_noise_state",
+      "godot_symbol": "source_weather_draw_noise_state_input.color_null",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.drawNoise(Texture,Color,float,float,float,float,float,float,float)",
+      "java_expr": "        Draw.tint(color);",
+      "rule": "True when color is null; explodes at tint after alpha.",
+      "tests": [
+        "test_c08_weather_draw_noise_registration",
+        "test_all_c08_weather_draw_noise_input_evidence_is_exact",
+        "test_weather_draw_noise_state",
+        "test_reference_graph_and_actual_c08_weather_draw_noise"
+      ],
+      "runtime_proof": "/root/C08WeatherDrawNoiseProof"
+    },
+    "source_weather_draw_noise_state_input.color": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_draw_noise_state",
+      "godot_symbol": "source_weather_draw_noise_state_input.color",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.drawNoise(Texture,Color,float,float,float,float,float,float,float)",
+      "java_expr": "        Draw.tint(color);",
+      "rule": "Tint rgb; alpha comes from the alpha byte.",
+      "tests": [
+        "test_c08_weather_draw_noise_registration",
+        "test_all_c08_weather_draw_noise_input_evidence_is_exact",
+        "test_weather_draw_noise_state",
+        "test_reference_graph_and_actual_c08_weather_draw_noise"
+      ],
+      "runtime_proof": "/root/C08WeatherDrawNoiseProof"
+    },
+    "source_weather_draw_noise_state_input.noisescl": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_draw_noise_state",
+      "godot_symbol": "source_weather_draw_noise_state_input.noisescl",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.drawNoise(Texture,Color,float,float,float,float,float,float,float)",
+      "java_expr": "        float scale = 1f / noisescl;",
+      "rule": "Noise scale; scale = 1/noisescl, zero gives Inf.",
+      "tests": [
+        "test_c08_weather_draw_noise_registration",
+        "test_all_c08_weather_draw_noise_input_evidence_is_exact",
+        "test_weather_draw_noise_state",
+        "test_reference_graph_and_actual_c08_weather_draw_noise"
+      ],
+      "runtime_proof": "/root/C08WeatherDrawNoiseProof"
+    },
+    "source_weather_draw_noise_state_input.opacity": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_draw_noise_state",
+      "godot_symbol": "source_weather_draw_noise_state_input.opacity",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.drawNoise(Texture,Color,float,float,float,float,float,float,float)",
+      "java_expr": "        Draw.alpha(opacity);",
+      "rule": "Opacity clamped to a byte, truncating.",
+      "tests": [
+        "test_c08_weather_draw_noise_registration",
+        "test_all_c08_weather_draw_noise_input_evidence_is_exact",
+        "test_weather_draw_noise_state",
+        "test_reference_graph_and_actual_c08_weather_draw_noise"
+      ],
+      "runtime_proof": "/root/C08WeatherDrawNoiseProof"
+    },
+    "source_weather_draw_noise_state_input.base_speed": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_draw_noise_state",
+      "godot_symbol": "source_weather_draw_noise_state_input.base_speed",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.drawNoise(Texture,Color,float,float,float,float,float,float,float)",
+      "java_expr": "        float speed = baseSpeed * intensity;",
+      "rule": "Base speed times intensity.",
+      "tests": [
+        "test_c08_weather_draw_noise_registration",
+        "test_all_c08_weather_draw_noise_input_evidence_is_exact",
+        "test_weather_draw_noise_state",
+        "test_reference_graph_and_actual_c08_weather_draw_noise"
+      ],
+      "runtime_proof": "/root/C08WeatherDrawNoiseProof"
+    },
+    "source_weather_draw_noise_state_input.intensity": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_draw_noise_state",
+      "godot_symbol": "source_weather_draw_noise_state_input.intensity",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.drawNoise(Texture,Color,float,float,float,float,float,float,float)",
+      "java_expr": "        float speed = baseSpeed * intensity;",
+      "rule": "Intensity multiplier.",
+      "tests": [
+        "test_c08_weather_draw_noise_registration",
+        "test_all_c08_weather_draw_noise_input_evidence_is_exact",
+        "test_weather_draw_noise_state",
+        "test_reference_graph_and_actual_c08_weather_draw_noise"
+      ],
+      "runtime_proof": "/root/C08WeatherDrawNoiseProof"
+    },
+    "source_weather_draw_noise_state_input.vwindx": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_draw_noise_state",
+      "godot_symbol": "source_weather_draw_noise_state_input.vwindx",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.drawNoise(Texture,Color,float,float,float,float,float,float,float)",
+      "java_expr": "        float windx = vwindx * speed, windy = vwindy * speed;",
+      "rule": "Wind x factor.",
+      "tests": [
+        "test_c08_weather_draw_noise_registration",
+        "test_all_c08_weather_draw_noise_input_evidence_is_exact",
+        "test_weather_draw_noise_state",
+        "test_reference_graph_and_actual_c08_weather_draw_noise"
+      ],
+      "runtime_proof": "/root/C08WeatherDrawNoiseProof"
+    },
+    "source_weather_draw_noise_state_input.vwindy": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_draw_noise_state",
+      "godot_symbol": "source_weather_draw_noise_state_input.vwindy",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.drawNoise(Texture,Color,float,float,float,float,float,float,float)",
+      "java_expr": "        float windx = vwindx * speed, windy = vwindy * speed;",
+      "rule": "Wind y factor.",
+      "tests": [
+        "test_c08_weather_draw_noise_registration",
+        "test_all_c08_weather_draw_noise_input_evidence_is_exact",
+        "test_weather_draw_noise_state",
+        "test_reference_graph_and_actual_c08_weather_draw_noise"
+      ],
+      "runtime_proof": "/root/C08WeatherDrawNoiseProof"
+    },
+    "source_weather_draw_noise_state_input.offset": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_draw_noise_state",
+      "godot_symbol": "source_weather_draw_noise_state_input.offset",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.drawNoise(Texture,Color,float,float,float,float,float,float,float)",
+      "java_expr": "        float scroll = Time.time * scale + offset;",
+      "rule": "Scroll offset added after time*scale.",
+      "tests": [
+        "test_c08_weather_draw_noise_registration",
+        "test_all_c08_weather_draw_noise_input_evidence_is_exact",
+        "test_weather_draw_noise_state",
+        "test_reference_graph_and_actual_c08_weather_draw_noise"
+      ],
+      "runtime_proof": "/root/C08WeatherDrawNoiseProof"
+    },
+    "source_weather_draw_noise_state_input.time": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_draw_noise_state",
+      "godot_symbol": "source_weather_draw_noise_state_input.time",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.drawNoise(Texture,Color,float,float,float,float,float,float,float)",
+      "java_expr": "        float scroll = Time.time * scale + offset;",
+      "rule": "Time.time.",
+      "tests": [
+        "test_c08_weather_draw_noise_registration",
+        "test_all_c08_weather_draw_noise_input_evidence_is_exact",
+        "test_weather_draw_noise_state",
+        "test_reference_graph_and_actual_c08_weather_draw_noise"
+      ],
+      "runtime_proof": "/root/C08WeatherDrawNoiseProof"
+    },
+    "source_weather_draw_noise_state_input.camera_null": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_draw_noise_state",
+      "godot_symbol": "source_weather_draw_noise_state_input.camera_null",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.drawNoise(Texture,Color,float,float,float,float,float,float,float)",
+      "java_expr": "        Core.camera.bounds(Tmp.r1);",
+      "rule": "True when Core.camera is null; explodes at bounds after texture assign.",
+      "tests": [
+        "test_c08_weather_draw_noise_registration",
+        "test_all_c08_weather_draw_noise_input_evidence_is_exact",
+        "test_weather_draw_noise_state",
+        "test_reference_graph_and_actual_c08_weather_draw_noise"
+      ],
+      "runtime_proof": "/root/C08WeatherDrawNoiseProof"
+    },
+    "source_weather_draw_noise_state_input.camera_x": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_draw_noise_state",
+      "godot_symbol": "source_weather_draw_noise_state_input.camera_x",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.drawNoise(Texture,Color,float,float,float,float,float,float,float)",
+      "java_expr": "        Draw.rect(Tmp.tr1, Core.camera.position.x, Core.camera.position.y, Core.camera.width, -Core.camera.height);",
+      "rule": "Camera position x.",
+      "tests": [
+        "test_c08_weather_draw_noise_registration",
+        "test_all_c08_weather_draw_noise_input_evidence_is_exact",
+        "test_weather_draw_noise_state",
+        "test_reference_graph_and_actual_c08_weather_draw_noise"
+      ],
+      "runtime_proof": "/root/C08WeatherDrawNoiseProof"
+    },
+    "source_weather_draw_noise_state_input.camera_y": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_draw_noise_state",
+      "godot_symbol": "source_weather_draw_noise_state_input.camera_y",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.drawNoise(Texture,Color,float,float,float,float,float,float,float)",
+      "java_expr": "        Draw.rect(Tmp.tr1, Core.camera.position.x, Core.camera.position.y, Core.camera.width, -Core.camera.height);",
+      "rule": "Camera position y.",
+      "tests": [
+        "test_c08_weather_draw_noise_registration",
+        "test_all_c08_weather_draw_noise_input_evidence_is_exact",
+        "test_weather_draw_noise_state",
+        "test_reference_graph_and_actual_c08_weather_draw_noise"
+      ],
+      "runtime_proof": "/root/C08WeatherDrawNoiseProof"
+    },
+    "source_weather_draw_noise_state_input.camera_width": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_draw_noise_state",
+      "godot_symbol": "source_weather_draw_noise_state_input.camera_width",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.drawNoise(Texture,Color,float,float,float,float,float,float,float)",
+      "java_expr": "        Draw.rect(Tmp.tr1, Core.camera.position.x, Core.camera.position.y, Core.camera.width, -Core.camera.height);",
+      "rule": "Camera width.",
+      "tests": [
+        "test_c08_weather_draw_noise_registration",
+        "test_all_c08_weather_draw_noise_input_evidence_is_exact",
+        "test_weather_draw_noise_state",
+        "test_reference_graph_and_actual_c08_weather_draw_noise"
+      ],
+      "runtime_proof": "/root/C08WeatherDrawNoiseProof"
+    },
+    "source_weather_draw_noise_state_input.camera_height": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_draw_noise_state",
+      "godot_symbol": "source_weather_draw_noise_state_input.camera_height",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.drawNoise(Texture,Color,float,float,float,float,float,float,float)",
+      "java_expr": "        Draw.rect(Tmp.tr1, Core.camera.position.x, Core.camera.position.y, Core.camera.width, -Core.camera.height);",
+      "rule": "Camera height, rect height negated.",
+      "tests": [
+        "test_c08_weather_draw_noise_registration",
+        "test_all_c08_weather_draw_noise_input_evidence_is_exact",
+        "test_weather_draw_noise_state",
+        "test_reference_graph_and_actual_c08_weather_draw_noise"
+      ],
+      "runtime_proof": "/root/C08WeatherDrawNoiseProof"
+    },
+    "source_weather_draw_noise_state_input.prior_u": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_draw_noise_state",
+      "godot_symbol": "source_weather_draw_noise_state_input.prior_u",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.drawNoise(Texture,Color,float,float,float,float,float,float,float)",
+      "java_expr": "        Tmp.tr1.set(Tmp.r1.x*scale, Tmp.r1.y*scale, (Tmp.r1.x + Tmp.r1.width)*scale, (Tmp.r1.y + Tmp.r1.height)*scale);",
+      "rule": "Prior Tmp.tr1 u kept on explosion before set.",
+      "tests": [
+        "test_c08_weather_draw_noise_registration",
+        "test_all_c08_weather_draw_noise_input_evidence_is_exact",
+        "test_weather_draw_noise_state",
+        "test_reference_graph_and_actual_c08_weather_draw_noise"
+      ],
+      "runtime_proof": "/root/C08WeatherDrawNoiseProof"
+    },
+    "source_weather_draw_noise_state_input.prior_v": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_draw_noise_state",
+      "godot_symbol": "source_weather_draw_noise_state_input.prior_v",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.drawNoise(Texture,Color,float,float,float,float,float,float,float)",
+      "java_expr": "        Tmp.tr1.set(Tmp.r1.x*scale, Tmp.r1.y*scale, (Tmp.r1.x + Tmp.r1.width)*scale, (Tmp.r1.y + Tmp.r1.height)*scale);",
+      "rule": "Prior Tmp.tr1 v.",
+      "tests": [
+        "test_c08_weather_draw_noise_registration",
+        "test_all_c08_weather_draw_noise_input_evidence_is_exact",
+        "test_weather_draw_noise_state",
+        "test_reference_graph_and_actual_c08_weather_draw_noise"
+      ],
+      "runtime_proof": "/root/C08WeatherDrawNoiseProof"
+    },
+    "source_weather_draw_noise_state_input.prior_u2": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_draw_noise_state",
+      "godot_symbol": "source_weather_draw_noise_state_input.prior_u2",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.drawNoise(Texture,Color,float,float,float,float,float,float,float)",
+      "java_expr": "        Tmp.tr1.set(Tmp.r1.x*scale, Tmp.r1.y*scale, (Tmp.r1.x + Tmp.r1.width)*scale, (Tmp.r1.y + Tmp.r1.height)*scale);",
+      "rule": "Prior Tmp.tr1 u2.",
+      "tests": [
+        "test_c08_weather_draw_noise_registration",
+        "test_all_c08_weather_draw_noise_input_evidence_is_exact",
+        "test_weather_draw_noise_state",
+        "test_reference_graph_and_actual_c08_weather_draw_noise"
+      ],
+      "runtime_proof": "/root/C08WeatherDrawNoiseProof"
+    },
+    "source_weather_draw_noise_state_input.prior_v2": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_draw_noise_state",
+      "godot_symbol": "source_weather_draw_noise_state_input.prior_v2",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.drawNoise(Texture,Color,float,float,float,float,float,float,float)",
+      "java_expr": "        Tmp.tr1.set(Tmp.r1.x*scale, Tmp.r1.y*scale, (Tmp.r1.x + Tmp.r1.width)*scale, (Tmp.r1.y + Tmp.r1.height)*scale);",
+      "rule": "Prior Tmp.tr1 v2.",
+      "tests": [
+        "test_c08_weather_draw_noise_registration",
+        "test_all_c08_weather_draw_noise_input_evidence_is_exact",
+        "test_weather_draw_noise_state",
+        "test_reference_graph_and_actual_c08_weather_draw_noise"
+      ],
+      "runtime_proof": "/root/C08WeatherDrawNoiseProof"
+    },
+    "source_weather_draw_noise_state_input.prior_width": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_draw_noise_state",
+      "godot_symbol": "source_weather_draw_noise_state_input.prior_width",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.drawNoise(Texture,Color,float,float,float,float,float,float,float)",
+      "java_expr": "        Tmp.tr1.set(Tmp.r1.x*scale, Tmp.r1.y*scale, (Tmp.r1.x + Tmp.r1.width)*scale, (Tmp.r1.y + Tmp.r1.height)*scale);",
+      "rule": "Prior Tmp.tr1 width.",
+      "tests": [
+        "test_c08_weather_draw_noise_registration",
+        "test_all_c08_weather_draw_noise_input_evidence_is_exact",
+        "test_weather_draw_noise_state",
+        "test_reference_graph_and_actual_c08_weather_draw_noise"
+      ],
+      "runtime_proof": "/root/C08WeatherDrawNoiseProof"
+    },
+    "source_weather_draw_noise_state_input.prior_height": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_draw_noise_state",
+      "godot_symbol": "source_weather_draw_noise_state_input.prior_height",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.drawNoise(Texture,Color,float,float,float,float,float,float,float)",
+      "java_expr": "        Tmp.tr1.set(Tmp.r1.x*scale, Tmp.r1.y*scale, (Tmp.r1.x + Tmp.r1.width)*scale, (Tmp.r1.y + Tmp.r1.height)*scale);",
+      "rule": "Prior Tmp.tr1 height.",
+      "tests": [
+        "test_c08_weather_draw_noise_registration",
+        "test_all_c08_weather_draw_noise_input_evidence_is_exact",
+        "test_weather_draw_noise_state",
+        "test_reference_graph_and_actual_c08_weather_draw_noise"
+      ],
+      "runtime_proof": "/root/C08WeatherDrawNoiseProof"
+    },
+    "source_weather_draw_noise_state_input.prior_texture_null": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_draw_noise_state",
+      "godot_symbol": "source_weather_draw_noise_state_input.prior_texture_null",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.drawNoise(Texture,Color,float,float,float,float,float,float,float)",
+      "java_expr": "        Tmp.tr1.texture = noise;",
+      "rule": "Prior Tmp.tr1 texture presence kept on tint explosion.",
+      "tests": [
+        "test_c08_weather_draw_noise_registration",
+        "test_all_c08_weather_draw_noise_input_evidence_is_exact",
+        "test_weather_draw_noise_state",
+        "test_reference_graph_and_actual_c08_weather_draw_noise"
+      ],
+      "runtime_proof": "/root/C08WeatherDrawNoiseProof"
+    },
+    "source_weather_draw_noise_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_draw_noise_state",
+      "godot_symbol": "source_weather_draw_noise_state_result.ops",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.drawNoise(Texture,Color,float,float,float,float,float,float,float)",
+      "java_expr": "        Draw.rect(Tmp.tr1, Core.camera.position.x, Core.camera.position.y, Core.camera.width, -Core.camera.height);",
+      "rule": "alpha, tint, rect ops in Java order, no reset.",
+      "tests": [
+        "test_c08_weather_draw_noise_registration",
+        "test_all_c08_weather_draw_noise_input_evidence_is_exact",
+        "test_weather_draw_noise_state",
+        "test_reference_graph_and_actual_c08_weather_draw_noise"
+      ],
+      "runtime_proof": "/root/C08WeatherDrawNoiseProof"
+    },
+    "source_weather_draw_noise_state_result.alpha_byte": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_draw_noise_state",
+      "godot_symbol": "source_weather_draw_noise_state_result.alpha_byte",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.drawNoise(Texture,Color,float,float,float,float,float,float,float)",
+      "java_expr": "        Draw.alpha(opacity);",
+      "rule": "int(clamp(opacity)*255) truncating, NaN gives 0.",
+      "tests": [
+        "test_c08_weather_draw_noise_registration",
+        "test_all_c08_weather_draw_noise_input_evidence_is_exact",
+        "test_weather_draw_noise_state",
+        "test_reference_graph_and_actual_c08_weather_draw_noise"
+      ],
+      "runtime_proof": "/root/C08WeatherDrawNoiseProof"
+    },
+    "source_weather_draw_noise_state_result.tint_color": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_draw_noise_state",
+      "godot_symbol": "source_weather_draw_noise_state_result.tint_color",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.drawNoise(Texture,Color,float,float,float,float,float,float,float)",
+      "java_expr": "        Draw.tint(color);",
+      "rule": "Color rgb with alpha byte/255, null on color null.",
+      "tests": [
+        "test_c08_weather_draw_noise_registration",
+        "test_all_c08_weather_draw_noise_input_evidence_is_exact",
+        "test_weather_draw_noise_state",
+        "test_reference_graph_and_actual_c08_weather_draw_noise"
+      ],
+      "runtime_proof": "/root/C08WeatherDrawNoiseProof"
+    },
+    "source_weather_draw_noise_state_result.speed": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_draw_noise_state",
+      "godot_symbol": "source_weather_draw_noise_state_result.speed",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.drawNoise(Texture,Color,float,float,float,float,float,float,float)",
+      "java_expr": "        float speed = baseSpeed * intensity;",
+      "rule": "baseSpeed*intensity float32, null before tint.",
+      "tests": [
+        "test_c08_weather_draw_noise_registration",
+        "test_all_c08_weather_draw_noise_input_evidence_is_exact",
+        "test_weather_draw_noise_state",
+        "test_reference_graph_and_actual_c08_weather_draw_noise"
+      ],
+      "runtime_proof": "/root/C08WeatherDrawNoiseProof"
+    },
+    "source_weather_draw_noise_state_result.windx": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_draw_noise_state",
+      "godot_symbol": "source_weather_draw_noise_state_result.windx",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.drawNoise(Texture,Color,float,float,float,float,float,float,float)",
+      "java_expr": "        float windx = vwindx * speed, windy = vwindy * speed;",
+      "rule": "vwindx*speed float32.",
+      "tests": [
+        "test_c08_weather_draw_noise_registration",
+        "test_all_c08_weather_draw_noise_input_evidence_is_exact",
+        "test_weather_draw_noise_state",
+        "test_reference_graph_and_actual_c08_weather_draw_noise"
+      ],
+      "runtime_proof": "/root/C08WeatherDrawNoiseProof"
+    },
+    "source_weather_draw_noise_state_result.windy": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_draw_noise_state",
+      "godot_symbol": "source_weather_draw_noise_state_result.windy",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.drawNoise(Texture,Color,float,float,float,float,float,float,float)",
+      "java_expr": "        float windx = vwindx * speed, windy = vwindy * speed;",
+      "rule": "vwindy*speed float32.",
+      "tests": [
+        "test_c08_weather_draw_noise_registration",
+        "test_all_c08_weather_draw_noise_input_evidence_is_exact",
+        "test_weather_draw_noise_state",
+        "test_reference_graph_and_actual_c08_weather_draw_noise"
+      ],
+      "runtime_proof": "/root/C08WeatherDrawNoiseProof"
+    },
+    "source_weather_draw_noise_state_result.scale": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_draw_noise_state",
+      "godot_symbol": "source_weather_draw_noise_state_result.scale",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.drawNoise(Texture,Color,float,float,float,float,float,float,float)",
+      "java_expr": "        float scale = 1f / noisescl;",
+      "rule": "1/noisescl float32, Inf at zero.",
+      "tests": [
+        "test_c08_weather_draw_noise_registration",
+        "test_all_c08_weather_draw_noise_input_evidence_is_exact",
+        "test_weather_draw_noise_state",
+        "test_reference_graph_and_actual_c08_weather_draw_noise"
+      ],
+      "runtime_proof": "/root/C08WeatherDrawNoiseProof"
+    },
+    "source_weather_draw_noise_state_result.scroll": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_draw_noise_state",
+      "godot_symbol": "source_weather_draw_noise_state_result.scroll",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.drawNoise(Texture,Color,float,float,float,float,float,float,float)",
+      "java_expr": "        float scroll = Time.time * scale + offset;",
+      "rule": "time*scale+offset float32 stepwise.",
+      "tests": [
+        "test_c08_weather_draw_noise_registration",
+        "test_all_c08_weather_draw_noise_input_evidence_is_exact",
+        "test_weather_draw_noise_state",
+        "test_reference_graph_and_actual_c08_weather_draw_noise"
+      ],
+      "runtime_proof": "/root/C08WeatherDrawNoiseProof"
+    },
+    "source_weather_draw_noise_state_result.bounds": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_draw_noise_state",
+      "godot_symbol": "source_weather_draw_noise_state_result.bounds",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.drawNoise(Texture,Color,float,float,float,float,float,float,float)",
+      "java_expr": "        Core.camera.bounds(Tmp.r1);",
+      "rule": "Camera bounds rect array, null on camera null or earlier.",
+      "tests": [
+        "test_c08_weather_draw_noise_registration",
+        "test_all_c08_weather_draw_noise_input_evidence_is_exact",
+        "test_weather_draw_noise_state",
+        "test_reference_graph_and_actual_c08_weather_draw_noise"
+      ],
+      "runtime_proof": "/root/C08WeatherDrawNoiseProof"
+    },
+    "source_weather_draw_noise_state_result.region_u": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_draw_noise_state",
+      "godot_symbol": "source_weather_draw_noise_state_result.region_u",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.drawNoise(Texture,Color,float,float,float,float,float,float,float)",
+      "java_expr": "        Tmp.tr1.scroll(-windx * scroll, -windy * scroll);",
+      "rule": "Tmp.tr1 u after set and scroll wrap.",
+      "tests": [
+        "test_c08_weather_draw_noise_registration",
+        "test_all_c08_weather_draw_noise_input_evidence_is_exact",
+        "test_weather_draw_noise_state",
+        "test_reference_graph_and_actual_c08_weather_draw_noise"
+      ],
+      "runtime_proof": "/root/C08WeatherDrawNoiseProof"
+    },
+    "source_weather_draw_noise_state_result.region_v": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_draw_noise_state",
+      "godot_symbol": "source_weather_draw_noise_state_result.region_v",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.drawNoise(Texture,Color,float,float,float,float,float,float,float)",
+      "java_expr": "        Tmp.tr1.scroll(-windx * scroll, -windy * scroll);",
+      "rule": "Tmp.tr1 v after set and scroll wrap.",
+      "tests": [
+        "test_c08_weather_draw_noise_registration",
+        "test_all_c08_weather_draw_noise_input_evidence_is_exact",
+        "test_weather_draw_noise_state",
+        "test_reference_graph_and_actual_c08_weather_draw_noise"
+      ],
+      "runtime_proof": "/root/C08WeatherDrawNoiseProof"
+    },
+    "source_weather_draw_noise_state_result.region_u2": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_draw_noise_state",
+      "godot_symbol": "source_weather_draw_noise_state_result.region_u2",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.drawNoise(Texture,Color,float,float,float,float,float,float,float)",
+      "java_expr": "        Tmp.tr1.scroll(-windx * scroll, -windy * scroll);",
+      "rule": "Tmp.tr1 u2 after scroll.",
+      "tests": [
+        "test_c08_weather_draw_noise_registration",
+        "test_all_c08_weather_draw_noise_input_evidence_is_exact",
+        "test_weather_draw_noise_state",
+        "test_reference_graph_and_actual_c08_weather_draw_noise"
+      ],
+      "runtime_proof": "/root/C08WeatherDrawNoiseProof"
+    },
+    "source_weather_draw_noise_state_result.region_v2": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_draw_noise_state",
+      "godot_symbol": "source_weather_draw_noise_state_result.region_v2",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.drawNoise(Texture,Color,float,float,float,float,float,float,float)",
+      "java_expr": "        Tmp.tr1.scroll(-windx * scroll, -windy * scroll);",
+      "rule": "Tmp.tr1 v2 after scroll.",
+      "tests": [
+        "test_c08_weather_draw_noise_registration",
+        "test_all_c08_weather_draw_noise_input_evidence_is_exact",
+        "test_weather_draw_noise_state",
+        "test_reference_graph_and_actual_c08_weather_draw_noise"
+      ],
+      "runtime_proof": "/root/C08WeatherDrawNoiseProof"
+    },
+    "source_weather_draw_noise_state_result.region_width": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_draw_noise_state",
+      "godot_symbol": "source_weather_draw_noise_state_result.region_width",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.drawNoise(Texture,Color,float,float,float,float,float,float,float)",
+      "java_expr": "        Tmp.tr1.set(Tmp.r1.x*scale, Tmp.r1.y*scale, (Tmp.r1.x + Tmp.r1.width)*scale, (Tmp.r1.y + Tmp.r1.height)*scale);",
+      "rule": "Region width Math.round, 1x1 adjust applied.",
+      "tests": [
+        "test_c08_weather_draw_noise_registration",
+        "test_all_c08_weather_draw_noise_input_evidence_is_exact",
+        "test_weather_draw_noise_state",
+        "test_reference_graph_and_actual_c08_weather_draw_noise"
+      ],
+      "runtime_proof": "/root/C08WeatherDrawNoiseProof"
+    },
+    "source_weather_draw_noise_state_result.region_height": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_draw_noise_state",
+      "godot_symbol": "source_weather_draw_noise_state_result.region_height",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.drawNoise(Texture,Color,float,float,float,float,float,float,float)",
+      "java_expr": "        Tmp.tr1.set(Tmp.r1.x*scale, Tmp.r1.y*scale, (Tmp.r1.x + Tmp.r1.width)*scale, (Tmp.r1.y + Tmp.r1.height)*scale);",
+      "rule": "Region height Math.round.",
+      "tests": [
+        "test_c08_weather_draw_noise_registration",
+        "test_all_c08_weather_draw_noise_input_evidence_is_exact",
+        "test_weather_draw_noise_state",
+        "test_reference_graph_and_actual_c08_weather_draw_noise"
+      ],
+      "runtime_proof": "/root/C08WeatherDrawNoiseProof"
+    },
+    "source_weather_draw_noise_state_result.texture_null": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_draw_noise_state",
+      "godot_symbol": "source_weather_draw_noise_state_result.texture_null",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.drawNoise(Texture,Color,float,float,float,float,float,float,float)",
+      "java_expr": "        Tmp.tr1.texture = noise;",
+      "rule": "Tmp.tr1 texture presence after assign.",
+      "tests": [
+        "test_c08_weather_draw_noise_registration",
+        "test_all_c08_weather_draw_noise_input_evidence_is_exact",
+        "test_weather_draw_noise_state",
+        "test_reference_graph_and_actual_c08_weather_draw_noise"
+      ],
+      "runtime_proof": "/root/C08WeatherDrawNoiseProof"
+    },
+    "source_weather_draw_noise_state_result.thrown_error": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_draw_noise_state",
+      "godot_symbol": "source_weather_draw_noise_state_result.thrown_error",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.drawNoise(Texture,Color,float,float,float,float,float,float,float)",
+      "java_expr": "    public static void drawNoise(Texture noise, Color color, float noisescl, float opacity, float baseSpeed, float intensity, float vwindx, float vwindy, float offset){",
+      "rule": "NullPointerException or null.",
+      "tests": [
+        "test_c08_weather_draw_noise_registration",
+        "test_all_c08_weather_draw_noise_input_evidence_is_exact",
+        "test_weather_draw_noise_state",
+        "test_reference_graph_and_actual_c08_weather_draw_noise"
+      ],
+      "runtime_proof": "/root/C08WeatherDrawNoiseProof"
+    },
+    "source_weather_draw_noise_state_result.thrown_stage": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_draw_noise_state",
+      "godot_symbol": "source_weather_draw_noise_state_result.thrown_stage",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.drawNoise(Texture,Color,float,float,float,float,float,float,float)",
+      "java_expr": "    public static void drawNoise(Texture noise, Color color, float noisescl, float opacity, float baseSpeed, float intensity, float vwindx, float vwindy, float offset){",
+      "rule": "tint/camera_bounds/region_set or null.",
+      "tests": [
+        "test_c08_weather_draw_noise_registration",
+        "test_all_c08_weather_draw_noise_input_evidence_is_exact",
+        "test_weather_draw_noise_state",
+        "test_reference_graph_and_actual_c08_weather_draw_noise"
+      ],
+      "runtime_proof": "/root/C08WeatherDrawNoiseProof"
     }
   },
   "version": 1
