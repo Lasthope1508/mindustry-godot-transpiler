@@ -440287,6 +440287,494 @@
       },
       "runtime_proof": "/root/C08WeatherDrawRainProof",
       "rule": "Source-backed Weather.drawRain(float,float,float,float,float,float,float,Color) state."
+    },
+    "source_weather_draw_splashes_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_weather_draw_splashes_state",
+      "source_slice": "N2961",
+      "keys": {
+        "splashes": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "                    Draw.rect(splashes[(int)(life * (splashes.length - 1))], x, y);",
+          "rule": "Splash region tokens indexed by life.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_splashes_state"
+          ]
+        },
+        "splashes_null": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "                    Draw.rect(splashes[(int)(life * (splashes.length - 1))], x, y);",
+          "rule": "True when splashes is null; explodes reading length after color op.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_splashes_state"
+          ]
+        },
+        "padding": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "        Tmp.r1.grow(padding);",
+          "rule": "r1 grow amount, direct parameter.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_splashes_state"
+          ]
+        },
+        "density": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "        int total = (int)(Tmp.r1.area() / density * intensity) / 2;",
+          "rule": "Total divisor; zero saturates the Java int cast.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_splashes_state"
+          ]
+        },
+        "intensity": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "        int total = (int)(Tmp.r1.area() / density * intensity) / 2;",
+          "rule": "Total multiplier before halving.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_splashes_state"
+          ]
+        },
+        "opacity": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "                    Draw.color(Tmp.c1.set(tile.floor().mapColor).mul(1.5f).a(opacity));",
+          "rule": "Liquid leg alpha assignment; dry leg slope multiplier.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_splashes_state"
+          ]
+        },
+        "time_scale": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "        float t = Time.time / timeScale;",
+          "rule": "t divisor.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_splashes_state"
+          ]
+        },
+        "stroke": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "        Lines.stroke(stroke);",
+          "rule": "Lines.stroke thickness before seed.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_splashes_state"
+          ]
+        },
+        "color_null": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "                    Draw.color(color);",
+          "rule": "True when dry-leg color is null.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_splashes_state"
+          ]
+        },
+        "color": {
+          "type": "Color",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "                    Draw.color(color);",
+          "rule": "Dry leg color packed rgb and own alpha bytes.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_splashes_state"
+          ]
+        },
+        "splasher_null": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "                if(tile != null && tile.floor().liquidDrop == splasher){",
+          "rule": "True when splasher is null; identity match with null liquidDrop.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_splashes_state"
+          ]
+        },
+        "splasher": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "                if(tile != null && tile.floor().liquidDrop == splasher){",
+          "rule": "Splasher liquid identity token.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_splashes_state"
+          ]
+        },
+        "time": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "        float t = Time.time / timeScale;",
+          "rule": "Time.time base.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_splashes_state"
+          ]
+        },
+        "camera_null": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "        Tmp.r1.setCentered(Core.camera.position.x, Core.camera.position.y, Core.graphics.getWidth() / renderer.minScale(), Core.graphics.getHeight() / renderer.minScale());",
+          "rule": "True when Core.camera is null; explodes before seed.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_splashes_state"
+          ]
+        },
+        "camera_x": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "        Tmp.r1.setCentered(Core.camera.position.x, Core.camera.position.y, Core.graphics.getWidth() / renderer.minScale(), Core.graphics.getHeight() / renderer.minScale());",
+          "rule": "Camera position x centering r1 and bounds r2.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_splashes_state"
+          ]
+        },
+        "camera_y": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "        Tmp.r1.setCentered(Core.camera.position.x, Core.camera.position.y, Core.graphics.getWidth() / renderer.minScale(), Core.graphics.getHeight() / renderer.minScale());",
+          "rule": "Camera position y.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_splashes_state"
+          ]
+        },
+        "camera_width": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "        Core.camera.bounds(Tmp.r2);",
+          "rule": "Camera width for bounds r2.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_splashes_state"
+          ]
+        },
+        "camera_height": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "        Core.camera.bounds(Tmp.r2);",
+          "rule": "Camera height for bounds r2.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_splashes_state"
+          ]
+        },
+        "graphics_width": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "        Tmp.r1.setCentered(Core.camera.position.x, Core.camera.position.y, Core.graphics.getWidth() / renderer.minScale(), Core.graphics.getHeight() / renderer.minScale());",
+          "rule": "Core.graphics width divided by minScale.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_splashes_state"
+          ]
+        },
+        "graphics_height": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "        Tmp.r1.setCentered(Core.camera.position.x, Core.camera.position.y, Core.graphics.getWidth() / renderer.minScale(), Core.graphics.getHeight() / renderer.minScale());",
+          "rule": "Core.graphics height divided by minScale.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_splashes_state"
+          ]
+        },
+        "min_scale": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "        Tmp.r1.setCentered(Core.camera.position.x, Core.camera.position.y, Core.graphics.getWidth() / renderer.minScale(), Core.graphics.getHeight() / renderer.minScale());",
+          "rule": "renderer.minScale() callee result; zero gives Inf view size.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_splashes_state"
+          ]
+        },
+        "tile_null": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "                Tile tile = world.tileWorld(x, y);",
+          "rule": "True when tileWorld returns null for every splash.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_splashes_state"
+          ]
+        },
+        "floor_null": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "                if(tile != null && tile.floor().liquidDrop == splasher){",
+          "rule": "True when tile.floor() is null; explodes in first condition.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_splashes_state"
+          ]
+        },
+        "liquid_drop_null": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "                }else if(tile != null && tile.floor().liquidDrop == null && !tile.floor().solid){",
+          "rule": "True when floor.liquidDrop is null.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_splashes_state"
+          ]
+        },
+        "liquid_drop": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "                if(tile != null && tile.floor().liquidDrop == splasher){",
+          "rule": "Floor liquidDrop identity token.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_splashes_state"
+          ]
+        },
+        "floor_solid": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "                }else if(tile != null && tile.floor().liquidDrop == null && !tile.floor().solid){",
+          "rule": "Floor solid flag blocking the dry leg.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_splashes_state"
+          ]
+        },
+        "map_color_null": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "                    Draw.color(Tmp.c1.set(tile.floor().mapColor).mul(1.5f).a(opacity));",
+          "rule": "True when floor.mapColor is null; explodes in Tmp.c1.set.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_splashes_state"
+          ]
+        },
+        "map_color": {
+          "type": "Color",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "                    Draw.color(Tmp.c1.set(tile.floor().mapColor).mul(1.5f).a(opacity));",
+          "rule": "Floor mapColor multiplied by 1.5 rgb clamped.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_splashes_state"
+          ]
+        },
+        "rect_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "                    Draw.rect(splashes[(int)(life * (splashes.length - 1))], x, y);",
+          "rule": "True when Draw.rect throws after color op.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_splashes_state"
+          ]
+        },
+        "line_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "                        Lines.lineAngle(x + Tmp.v1.x, y + Tmp.v1.y, 90f + j*space, 3f * (1f - life));",
+          "rule": "True when Lines.lineAngle throws after color/alpha ops.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_splashes_state"
+          ]
+        },
+        "prior_r1": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "        Tmp.r1.setCentered(Core.camera.position.x, Core.camera.position.y, Core.graphics.getWidth() / renderer.minScale(), Core.graphics.getHeight() / renderer.minScale());",
+          "rule": "Prior Tmp.r1 kept on camera explosion.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_splashes_state"
+          ]
+        },
+        "prior_r2": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "        Core.camera.bounds(Tmp.r2);",
+          "rule": "Prior Tmp.r2 kept on camera explosion.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_splashes_state"
+          ]
+        },
+        "prior_c1": {
+          "type": "Color",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "                    Draw.color(Tmp.c1.set(tile.floor().mapColor).mul(1.5f).a(opacity));",
+          "rule": "Prior Tmp.c1 kept before liquid leg assigns.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_splashes_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WeatherDrawSplashesProof",
+      "rule": "Source-backed Weather.drawSplashes(TextureRegion[],float,float,float,float,float,float,Color,Liquid) state."
+    },
+    "source_weather_draw_splashes_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_weather_draw_splashes_state",
+      "source_slice": "N2961",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "        Lines.stroke(stroke);",
+          "rule": "stroke then liquid color/rect or dry color/alpha/line pairs; no reset op.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_splashes_state"
+          ]
+        },
+        "particles": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "            float offset = rand.random(0f, 1f);",
+          "rule": "Per-splash offset/time/pos/life/x/y/size/overlaps/branch/index descriptors, capped at 10000.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_splashes_state"
+          ]
+        },
+        "total": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "        int total = (int)(Tmp.r1.area() / density * intensity) / 2;",
+          "rule": "Saturating Java int cast halved by int division; null before bounds.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_splashes_state"
+          ]
+        },
+        "r1": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "        Tmp.r1.grow(padding);",
+          "rule": "Tmp.r1 centered view rect grown by padding.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_splashes_state"
+          ]
+        },
+        "r2": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "        Core.camera.bounds(Tmp.r2);",
+          "rule": "Tmp.r2 camera bounds rect.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_splashes_state"
+          ]
+        },
+        "rect_count": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "                    Draw.rect(splashes[(int)(life * (splashes.length - 1))], x, y);",
+          "rule": "Successful liquid rect count.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_splashes_state"
+          ]
+        },
+        "line_count": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "                        Lines.lineAngle(x + Tmp.v1.x, y + Tmp.v1.y, 90f + j*space, 3f * (1f - life));",
+          "rule": "Successful dry lineAngle count, two per dry splash.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_splashes_state"
+          ]
+        },
+        "rand_draws": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "        rand.setSeed(0);",
+          "rule": "Rand draws consumed: 3 per splash.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_splashes_state"
+          ]
+        },
+        "loop_truncated": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "        for(int i = 0; i < total; i++){",
+          "rule": "True when total exceeds the 10000 descriptor cap.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_splashes_state"
+          ]
+        },
+        "seed_applied": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "        rand.setSeed(0);",
+          "rule": "Seed runs after stroke; false on camera explosion.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_splashes_state"
+          ]
+        },
+        "t": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "        float t = Time.time / timeScale;",
+          "rule": "Time.time/timeScale; null before stroke.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_splashes_state"
+          ]
+        },
+        "c1": {
+          "type": "Color",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "                    Draw.color(Tmp.c1.set(tile.floor().mapColor).mul(1.5f).a(opacity));",
+          "rule": "Tmp.c1 after liquid leg set/mul/a, prior otherwise.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_splashes_state"
+          ]
+        },
+        "thrown_error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "    public static void drawSplashes(TextureRegion[] splashes, float padding, float density, float intensity, float opacity, float timeScale, float stroke, Color color, Liquid splasher){",
+          "rule": "NullPointerException/ArrayIndexOutOfBoundsException/RuntimeException or null.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_splashes_state"
+          ]
+        },
+        "thrown_stage": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "    public static void drawSplashes(TextureRegion[] splashes, float padding, float density, float intensity, float opacity, float timeScale, float stroke, Color color, Liquid splasher){",
+          "rule": "camera_position/tile_floor/map_color/splashes_length/splashes_index/draw_color/rect/line_angle or null.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_splashes_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WeatherDrawSplashesProof",
+      "rule": "Source-backed Weather.drawSplashes(TextureRegion[],float,float,float,float,float,float,Color,Liquid) state."
     }
   },
   "version": 1

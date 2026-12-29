@@ -417641,6 +417641,758 @@
         "test_reference_graph_and_actual_c08_weather_draw_rain"
       ],
       "runtime_proof": "/root/C08WeatherDrawRainProof"
+    },
+    "source_weather_draw_splashes_state_input.splashes": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_draw_splashes_state",
+      "godot_symbol": "source_weather_draw_splashes_state_input.splashes",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.drawSplashes(TextureRegion[],float,float,float,float,float,float,Color,Liquid)",
+      "java_expr": "                    Draw.rect(splashes[(int)(life * (splashes.length - 1))], x, y);",
+      "rule": "Splash region tokens indexed by life.",
+      "tests": [
+        "test_c08_weather_draw_splashes_registration",
+        "test_all_c08_weather_draw_splashes_input_evidence_is_exact",
+        "test_weather_draw_splashes_state",
+        "test_reference_graph_and_actual_c08_weather_draw_splashes"
+      ],
+      "runtime_proof": "/root/C08WeatherDrawSplashesProof"
+    },
+    "source_weather_draw_splashes_state_input.splashes_null": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_draw_splashes_state",
+      "godot_symbol": "source_weather_draw_splashes_state_input.splashes_null",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.drawSplashes(TextureRegion[],float,float,float,float,float,float,Color,Liquid)",
+      "java_expr": "                    Draw.rect(splashes[(int)(life * (splashes.length - 1))], x, y);",
+      "rule": "True when splashes is null; explodes reading length after color op.",
+      "tests": [
+        "test_c08_weather_draw_splashes_registration",
+        "test_all_c08_weather_draw_splashes_input_evidence_is_exact",
+        "test_weather_draw_splashes_state",
+        "test_reference_graph_and_actual_c08_weather_draw_splashes"
+      ],
+      "runtime_proof": "/root/C08WeatherDrawSplashesProof"
+    },
+    "source_weather_draw_splashes_state_input.padding": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_draw_splashes_state",
+      "godot_symbol": "source_weather_draw_splashes_state_input.padding",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.drawSplashes(TextureRegion[],float,float,float,float,float,float,Color,Liquid)",
+      "java_expr": "        Tmp.r1.grow(padding);",
+      "rule": "r1 grow amount, direct parameter.",
+      "tests": [
+        "test_c08_weather_draw_splashes_registration",
+        "test_all_c08_weather_draw_splashes_input_evidence_is_exact",
+        "test_weather_draw_splashes_state",
+        "test_reference_graph_and_actual_c08_weather_draw_splashes"
+      ],
+      "runtime_proof": "/root/C08WeatherDrawSplashesProof"
+    },
+    "source_weather_draw_splashes_state_input.density": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_draw_splashes_state",
+      "godot_symbol": "source_weather_draw_splashes_state_input.density",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.drawSplashes(TextureRegion[],float,float,float,float,float,float,Color,Liquid)",
+      "java_expr": "        int total = (int)(Tmp.r1.area() / density * intensity) / 2;",
+      "rule": "Total divisor; zero saturates the Java int cast.",
+      "tests": [
+        "test_c08_weather_draw_splashes_registration",
+        "test_all_c08_weather_draw_splashes_input_evidence_is_exact",
+        "test_weather_draw_splashes_state",
+        "test_reference_graph_and_actual_c08_weather_draw_splashes"
+      ],
+      "runtime_proof": "/root/C08WeatherDrawSplashesProof"
+    },
+    "source_weather_draw_splashes_state_input.intensity": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_draw_splashes_state",
+      "godot_symbol": "source_weather_draw_splashes_state_input.intensity",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.drawSplashes(TextureRegion[],float,float,float,float,float,float,Color,Liquid)",
+      "java_expr": "        int total = (int)(Tmp.r1.area() / density * intensity) / 2;",
+      "rule": "Total multiplier before halving.",
+      "tests": [
+        "test_c08_weather_draw_splashes_registration",
+        "test_all_c08_weather_draw_splashes_input_evidence_is_exact",
+        "test_weather_draw_splashes_state",
+        "test_reference_graph_and_actual_c08_weather_draw_splashes"
+      ],
+      "runtime_proof": "/root/C08WeatherDrawSplashesProof"
+    },
+    "source_weather_draw_splashes_state_input.opacity": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_draw_splashes_state",
+      "godot_symbol": "source_weather_draw_splashes_state_input.opacity",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.drawSplashes(TextureRegion[],float,float,float,float,float,float,Color,Liquid)",
+      "java_expr": "                    Draw.color(Tmp.c1.set(tile.floor().mapColor).mul(1.5f).a(opacity));",
+      "rule": "Liquid leg alpha assignment; dry leg slope multiplier.",
+      "tests": [
+        "test_c08_weather_draw_splashes_registration",
+        "test_all_c08_weather_draw_splashes_input_evidence_is_exact",
+        "test_weather_draw_splashes_state",
+        "test_reference_graph_and_actual_c08_weather_draw_splashes"
+      ],
+      "runtime_proof": "/root/C08WeatherDrawSplashesProof"
+    },
+    "source_weather_draw_splashes_state_input.time_scale": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_draw_splashes_state",
+      "godot_symbol": "source_weather_draw_splashes_state_input.time_scale",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.drawSplashes(TextureRegion[],float,float,float,float,float,float,Color,Liquid)",
+      "java_expr": "        float t = Time.time / timeScale;",
+      "rule": "t divisor.",
+      "tests": [
+        "test_c08_weather_draw_splashes_registration",
+        "test_all_c08_weather_draw_splashes_input_evidence_is_exact",
+        "test_weather_draw_splashes_state",
+        "test_reference_graph_and_actual_c08_weather_draw_splashes"
+      ],
+      "runtime_proof": "/root/C08WeatherDrawSplashesProof"
+    },
+    "source_weather_draw_splashes_state_input.stroke": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_draw_splashes_state",
+      "godot_symbol": "source_weather_draw_splashes_state_input.stroke",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.drawSplashes(TextureRegion[],float,float,float,float,float,float,Color,Liquid)",
+      "java_expr": "        Lines.stroke(stroke);",
+      "rule": "Lines.stroke thickness before seed.",
+      "tests": [
+        "test_c08_weather_draw_splashes_registration",
+        "test_all_c08_weather_draw_splashes_input_evidence_is_exact",
+        "test_weather_draw_splashes_state",
+        "test_reference_graph_and_actual_c08_weather_draw_splashes"
+      ],
+      "runtime_proof": "/root/C08WeatherDrawSplashesProof"
+    },
+    "source_weather_draw_splashes_state_input.color_null": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_draw_splashes_state",
+      "godot_symbol": "source_weather_draw_splashes_state_input.color_null",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.drawSplashes(TextureRegion[],float,float,float,float,float,float,Color,Liquid)",
+      "java_expr": "                    Draw.color(color);",
+      "rule": "True when dry-leg color is null.",
+      "tests": [
+        "test_c08_weather_draw_splashes_registration",
+        "test_all_c08_weather_draw_splashes_input_evidence_is_exact",
+        "test_weather_draw_splashes_state",
+        "test_reference_graph_and_actual_c08_weather_draw_splashes"
+      ],
+      "runtime_proof": "/root/C08WeatherDrawSplashesProof"
+    },
+    "source_weather_draw_splashes_state_input.color": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_draw_splashes_state",
+      "godot_symbol": "source_weather_draw_splashes_state_input.color",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.drawSplashes(TextureRegion[],float,float,float,float,float,float,Color,Liquid)",
+      "java_expr": "                    Draw.color(color);",
+      "rule": "Dry leg color packed rgb and own alpha bytes.",
+      "tests": [
+        "test_c08_weather_draw_splashes_registration",
+        "test_all_c08_weather_draw_splashes_input_evidence_is_exact",
+        "test_weather_draw_splashes_state",
+        "test_reference_graph_and_actual_c08_weather_draw_splashes"
+      ],
+      "runtime_proof": "/root/C08WeatherDrawSplashesProof"
+    },
+    "source_weather_draw_splashes_state_input.splasher_null": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_draw_splashes_state",
+      "godot_symbol": "source_weather_draw_splashes_state_input.splasher_null",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.drawSplashes(TextureRegion[],float,float,float,float,float,float,Color,Liquid)",
+      "java_expr": "                if(tile != null && tile.floor().liquidDrop == splasher){",
+      "rule": "True when splasher is null; identity match with null liquidDrop.",
+      "tests": [
+        "test_c08_weather_draw_splashes_registration",
+        "test_all_c08_weather_draw_splashes_input_evidence_is_exact",
+        "test_weather_draw_splashes_state",
+        "test_reference_graph_and_actual_c08_weather_draw_splashes"
+      ],
+      "runtime_proof": "/root/C08WeatherDrawSplashesProof"
+    },
+    "source_weather_draw_splashes_state_input.splasher": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_draw_splashes_state",
+      "godot_symbol": "source_weather_draw_splashes_state_input.splasher",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.drawSplashes(TextureRegion[],float,float,float,float,float,float,Color,Liquid)",
+      "java_expr": "                if(tile != null && tile.floor().liquidDrop == splasher){",
+      "rule": "Splasher liquid identity token.",
+      "tests": [
+        "test_c08_weather_draw_splashes_registration",
+        "test_all_c08_weather_draw_splashes_input_evidence_is_exact",
+        "test_weather_draw_splashes_state",
+        "test_reference_graph_and_actual_c08_weather_draw_splashes"
+      ],
+      "runtime_proof": "/root/C08WeatherDrawSplashesProof"
+    },
+    "source_weather_draw_splashes_state_input.time": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_draw_splashes_state",
+      "godot_symbol": "source_weather_draw_splashes_state_input.time",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.drawSplashes(TextureRegion[],float,float,float,float,float,float,Color,Liquid)",
+      "java_expr": "        float t = Time.time / timeScale;",
+      "rule": "Time.time base.",
+      "tests": [
+        "test_c08_weather_draw_splashes_registration",
+        "test_all_c08_weather_draw_splashes_input_evidence_is_exact",
+        "test_weather_draw_splashes_state",
+        "test_reference_graph_and_actual_c08_weather_draw_splashes"
+      ],
+      "runtime_proof": "/root/C08WeatherDrawSplashesProof"
+    },
+    "source_weather_draw_splashes_state_input.camera_null": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_draw_splashes_state",
+      "godot_symbol": "source_weather_draw_splashes_state_input.camera_null",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.drawSplashes(TextureRegion[],float,float,float,float,float,float,Color,Liquid)",
+      "java_expr": "        Tmp.r1.setCentered(Core.camera.position.x, Core.camera.position.y, Core.graphics.getWidth() / renderer.minScale(), Core.graphics.getHeight() / renderer.minScale());",
+      "rule": "True when Core.camera is null; explodes before seed.",
+      "tests": [
+        "test_c08_weather_draw_splashes_registration",
+        "test_all_c08_weather_draw_splashes_input_evidence_is_exact",
+        "test_weather_draw_splashes_state",
+        "test_reference_graph_and_actual_c08_weather_draw_splashes"
+      ],
+      "runtime_proof": "/root/C08WeatherDrawSplashesProof"
+    },
+    "source_weather_draw_splashes_state_input.camera_x": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_draw_splashes_state",
+      "godot_symbol": "source_weather_draw_splashes_state_input.camera_x",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.drawSplashes(TextureRegion[],float,float,float,float,float,float,Color,Liquid)",
+      "java_expr": "        Tmp.r1.setCentered(Core.camera.position.x, Core.camera.position.y, Core.graphics.getWidth() / renderer.minScale(), Core.graphics.getHeight() / renderer.minScale());",
+      "rule": "Camera position x centering r1 and bounds r2.",
+      "tests": [
+        "test_c08_weather_draw_splashes_registration",
+        "test_all_c08_weather_draw_splashes_input_evidence_is_exact",
+        "test_weather_draw_splashes_state",
+        "test_reference_graph_and_actual_c08_weather_draw_splashes"
+      ],
+      "runtime_proof": "/root/C08WeatherDrawSplashesProof"
+    },
+    "source_weather_draw_splashes_state_input.camera_y": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_draw_splashes_state",
+      "godot_symbol": "source_weather_draw_splashes_state_input.camera_y",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.drawSplashes(TextureRegion[],float,float,float,float,float,float,Color,Liquid)",
+      "java_expr": "        Tmp.r1.setCentered(Core.camera.position.x, Core.camera.position.y, Core.graphics.getWidth() / renderer.minScale(), Core.graphics.getHeight() / renderer.minScale());",
+      "rule": "Camera position y.",
+      "tests": [
+        "test_c08_weather_draw_splashes_registration",
+        "test_all_c08_weather_draw_splashes_input_evidence_is_exact",
+        "test_weather_draw_splashes_state",
+        "test_reference_graph_and_actual_c08_weather_draw_splashes"
+      ],
+      "runtime_proof": "/root/C08WeatherDrawSplashesProof"
+    },
+    "source_weather_draw_splashes_state_input.camera_width": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_draw_splashes_state",
+      "godot_symbol": "source_weather_draw_splashes_state_input.camera_width",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.drawSplashes(TextureRegion[],float,float,float,float,float,float,Color,Liquid)",
+      "java_expr": "        Core.camera.bounds(Tmp.r2);",
+      "rule": "Camera width for bounds r2.",
+      "tests": [
+        "test_c08_weather_draw_splashes_registration",
+        "test_all_c08_weather_draw_splashes_input_evidence_is_exact",
+        "test_weather_draw_splashes_state",
+        "test_reference_graph_and_actual_c08_weather_draw_splashes"
+      ],
+      "runtime_proof": "/root/C08WeatherDrawSplashesProof"
+    },
+    "source_weather_draw_splashes_state_input.camera_height": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_draw_splashes_state",
+      "godot_symbol": "source_weather_draw_splashes_state_input.camera_height",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.drawSplashes(TextureRegion[],float,float,float,float,float,float,Color,Liquid)",
+      "java_expr": "        Core.camera.bounds(Tmp.r2);",
+      "rule": "Camera height for bounds r2.",
+      "tests": [
+        "test_c08_weather_draw_splashes_registration",
+        "test_all_c08_weather_draw_splashes_input_evidence_is_exact",
+        "test_weather_draw_splashes_state",
+        "test_reference_graph_and_actual_c08_weather_draw_splashes"
+      ],
+      "runtime_proof": "/root/C08WeatherDrawSplashesProof"
+    },
+    "source_weather_draw_splashes_state_input.graphics_width": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_draw_splashes_state",
+      "godot_symbol": "source_weather_draw_splashes_state_input.graphics_width",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.drawSplashes(TextureRegion[],float,float,float,float,float,float,Color,Liquid)",
+      "java_expr": "        Tmp.r1.setCentered(Core.camera.position.x, Core.camera.position.y, Core.graphics.getWidth() / renderer.minScale(), Core.graphics.getHeight() / renderer.minScale());",
+      "rule": "Core.graphics width divided by minScale.",
+      "tests": [
+        "test_c08_weather_draw_splashes_registration",
+        "test_all_c08_weather_draw_splashes_input_evidence_is_exact",
+        "test_weather_draw_splashes_state",
+        "test_reference_graph_and_actual_c08_weather_draw_splashes"
+      ],
+      "runtime_proof": "/root/C08WeatherDrawSplashesProof"
+    },
+    "source_weather_draw_splashes_state_input.graphics_height": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_draw_splashes_state",
+      "godot_symbol": "source_weather_draw_splashes_state_input.graphics_height",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.drawSplashes(TextureRegion[],float,float,float,float,float,float,Color,Liquid)",
+      "java_expr": "        Tmp.r1.setCentered(Core.camera.position.x, Core.camera.position.y, Core.graphics.getWidth() / renderer.minScale(), Core.graphics.getHeight() / renderer.minScale());",
+      "rule": "Core.graphics height divided by minScale.",
+      "tests": [
+        "test_c08_weather_draw_splashes_registration",
+        "test_all_c08_weather_draw_splashes_input_evidence_is_exact",
+        "test_weather_draw_splashes_state",
+        "test_reference_graph_and_actual_c08_weather_draw_splashes"
+      ],
+      "runtime_proof": "/root/C08WeatherDrawSplashesProof"
+    },
+    "source_weather_draw_splashes_state_input.min_scale": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_draw_splashes_state",
+      "godot_symbol": "source_weather_draw_splashes_state_input.min_scale",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.drawSplashes(TextureRegion[],float,float,float,float,float,float,Color,Liquid)",
+      "java_expr": "        Tmp.r1.setCentered(Core.camera.position.x, Core.camera.position.y, Core.graphics.getWidth() / renderer.minScale(), Core.graphics.getHeight() / renderer.minScale());",
+      "rule": "renderer.minScale() callee result; zero gives Inf view size.",
+      "tests": [
+        "test_c08_weather_draw_splashes_registration",
+        "test_all_c08_weather_draw_splashes_input_evidence_is_exact",
+        "test_weather_draw_splashes_state",
+        "test_reference_graph_and_actual_c08_weather_draw_splashes"
+      ],
+      "runtime_proof": "/root/C08WeatherDrawSplashesProof"
+    },
+    "source_weather_draw_splashes_state_input.tile_null": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_draw_splashes_state",
+      "godot_symbol": "source_weather_draw_splashes_state_input.tile_null",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.drawSplashes(TextureRegion[],float,float,float,float,float,float,Color,Liquid)",
+      "java_expr": "                Tile tile = world.tileWorld(x, y);",
+      "rule": "True when tileWorld returns null for every splash.",
+      "tests": [
+        "test_c08_weather_draw_splashes_registration",
+        "test_all_c08_weather_draw_splashes_input_evidence_is_exact",
+        "test_weather_draw_splashes_state",
+        "test_reference_graph_and_actual_c08_weather_draw_splashes"
+      ],
+      "runtime_proof": "/root/C08WeatherDrawSplashesProof"
+    },
+    "source_weather_draw_splashes_state_input.floor_null": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_draw_splashes_state",
+      "godot_symbol": "source_weather_draw_splashes_state_input.floor_null",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.drawSplashes(TextureRegion[],float,float,float,float,float,float,Color,Liquid)",
+      "java_expr": "                if(tile != null && tile.floor().liquidDrop == splasher){",
+      "rule": "True when tile.floor() is null; explodes in first condition.",
+      "tests": [
+        "test_c08_weather_draw_splashes_registration",
+        "test_all_c08_weather_draw_splashes_input_evidence_is_exact",
+        "test_weather_draw_splashes_state",
+        "test_reference_graph_and_actual_c08_weather_draw_splashes"
+      ],
+      "runtime_proof": "/root/C08WeatherDrawSplashesProof"
+    },
+    "source_weather_draw_splashes_state_input.liquid_drop_null": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_draw_splashes_state",
+      "godot_symbol": "source_weather_draw_splashes_state_input.liquid_drop_null",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.drawSplashes(TextureRegion[],float,float,float,float,float,float,Color,Liquid)",
+      "java_expr": "                }else if(tile != null && tile.floor().liquidDrop == null && !tile.floor().solid){",
+      "rule": "True when floor.liquidDrop is null.",
+      "tests": [
+        "test_c08_weather_draw_splashes_registration",
+        "test_all_c08_weather_draw_splashes_input_evidence_is_exact",
+        "test_weather_draw_splashes_state",
+        "test_reference_graph_and_actual_c08_weather_draw_splashes"
+      ],
+      "runtime_proof": "/root/C08WeatherDrawSplashesProof"
+    },
+    "source_weather_draw_splashes_state_input.liquid_drop": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_draw_splashes_state",
+      "godot_symbol": "source_weather_draw_splashes_state_input.liquid_drop",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.drawSplashes(TextureRegion[],float,float,float,float,float,float,Color,Liquid)",
+      "java_expr": "                if(tile != null && tile.floor().liquidDrop == splasher){",
+      "rule": "Floor liquidDrop identity token.",
+      "tests": [
+        "test_c08_weather_draw_splashes_registration",
+        "test_all_c08_weather_draw_splashes_input_evidence_is_exact",
+        "test_weather_draw_splashes_state",
+        "test_reference_graph_and_actual_c08_weather_draw_splashes"
+      ],
+      "runtime_proof": "/root/C08WeatherDrawSplashesProof"
+    },
+    "source_weather_draw_splashes_state_input.floor_solid": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_draw_splashes_state",
+      "godot_symbol": "source_weather_draw_splashes_state_input.floor_solid",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.drawSplashes(TextureRegion[],float,float,float,float,float,float,Color,Liquid)",
+      "java_expr": "                }else if(tile != null && tile.floor().liquidDrop == null && !tile.floor().solid){",
+      "rule": "Floor solid flag blocking the dry leg.",
+      "tests": [
+        "test_c08_weather_draw_splashes_registration",
+        "test_all_c08_weather_draw_splashes_input_evidence_is_exact",
+        "test_weather_draw_splashes_state",
+        "test_reference_graph_and_actual_c08_weather_draw_splashes"
+      ],
+      "runtime_proof": "/root/C08WeatherDrawSplashesProof"
+    },
+    "source_weather_draw_splashes_state_input.map_color_null": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_draw_splashes_state",
+      "godot_symbol": "source_weather_draw_splashes_state_input.map_color_null",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.drawSplashes(TextureRegion[],float,float,float,float,float,float,Color,Liquid)",
+      "java_expr": "                    Draw.color(Tmp.c1.set(tile.floor().mapColor).mul(1.5f).a(opacity));",
+      "rule": "True when floor.mapColor is null; explodes in Tmp.c1.set.",
+      "tests": [
+        "test_c08_weather_draw_splashes_registration",
+        "test_all_c08_weather_draw_splashes_input_evidence_is_exact",
+        "test_weather_draw_splashes_state",
+        "test_reference_graph_and_actual_c08_weather_draw_splashes"
+      ],
+      "runtime_proof": "/root/C08WeatherDrawSplashesProof"
+    },
+    "source_weather_draw_splashes_state_input.map_color": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_draw_splashes_state",
+      "godot_symbol": "source_weather_draw_splashes_state_input.map_color",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.drawSplashes(TextureRegion[],float,float,float,float,float,float,Color,Liquid)",
+      "java_expr": "                    Draw.color(Tmp.c1.set(tile.floor().mapColor).mul(1.5f).a(opacity));",
+      "rule": "Floor mapColor multiplied by 1.5 rgb clamped.",
+      "tests": [
+        "test_c08_weather_draw_splashes_registration",
+        "test_all_c08_weather_draw_splashes_input_evidence_is_exact",
+        "test_weather_draw_splashes_state",
+        "test_reference_graph_and_actual_c08_weather_draw_splashes"
+      ],
+      "runtime_proof": "/root/C08WeatherDrawSplashesProof"
+    },
+    "source_weather_draw_splashes_state_input.rect_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_draw_splashes_state",
+      "godot_symbol": "source_weather_draw_splashes_state_input.rect_throws",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.drawSplashes(TextureRegion[],float,float,float,float,float,float,Color,Liquid)",
+      "java_expr": "                    Draw.rect(splashes[(int)(life * (splashes.length - 1))], x, y);",
+      "rule": "True when Draw.rect throws after color op.",
+      "tests": [
+        "test_c08_weather_draw_splashes_registration",
+        "test_all_c08_weather_draw_splashes_input_evidence_is_exact",
+        "test_weather_draw_splashes_state",
+        "test_reference_graph_and_actual_c08_weather_draw_splashes"
+      ],
+      "runtime_proof": "/root/C08WeatherDrawSplashesProof"
+    },
+    "source_weather_draw_splashes_state_input.line_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_draw_splashes_state",
+      "godot_symbol": "source_weather_draw_splashes_state_input.line_throws",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.drawSplashes(TextureRegion[],float,float,float,float,float,float,Color,Liquid)",
+      "java_expr": "                        Lines.lineAngle(x + Tmp.v1.x, y + Tmp.v1.y, 90f + j*space, 3f * (1f - life));",
+      "rule": "True when Lines.lineAngle throws after color/alpha ops.",
+      "tests": [
+        "test_c08_weather_draw_splashes_registration",
+        "test_all_c08_weather_draw_splashes_input_evidence_is_exact",
+        "test_weather_draw_splashes_state",
+        "test_reference_graph_and_actual_c08_weather_draw_splashes"
+      ],
+      "runtime_proof": "/root/C08WeatherDrawSplashesProof"
+    },
+    "source_weather_draw_splashes_state_input.prior_r1": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_draw_splashes_state",
+      "godot_symbol": "source_weather_draw_splashes_state_input.prior_r1",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.drawSplashes(TextureRegion[],float,float,float,float,float,float,Color,Liquid)",
+      "java_expr": "        Tmp.r1.setCentered(Core.camera.position.x, Core.camera.position.y, Core.graphics.getWidth() / renderer.minScale(), Core.graphics.getHeight() / renderer.minScale());",
+      "rule": "Prior Tmp.r1 kept on camera explosion.",
+      "tests": [
+        "test_c08_weather_draw_splashes_registration",
+        "test_all_c08_weather_draw_splashes_input_evidence_is_exact",
+        "test_weather_draw_splashes_state",
+        "test_reference_graph_and_actual_c08_weather_draw_splashes"
+      ],
+      "runtime_proof": "/root/C08WeatherDrawSplashesProof"
+    },
+    "source_weather_draw_splashes_state_input.prior_r2": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_draw_splashes_state",
+      "godot_symbol": "source_weather_draw_splashes_state_input.prior_r2",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.drawSplashes(TextureRegion[],float,float,float,float,float,float,Color,Liquid)",
+      "java_expr": "        Core.camera.bounds(Tmp.r2);",
+      "rule": "Prior Tmp.r2 kept on camera explosion.",
+      "tests": [
+        "test_c08_weather_draw_splashes_registration",
+        "test_all_c08_weather_draw_splashes_input_evidence_is_exact",
+        "test_weather_draw_splashes_state",
+        "test_reference_graph_and_actual_c08_weather_draw_splashes"
+      ],
+      "runtime_proof": "/root/C08WeatherDrawSplashesProof"
+    },
+    "source_weather_draw_splashes_state_input.prior_c1": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_draw_splashes_state",
+      "godot_symbol": "source_weather_draw_splashes_state_input.prior_c1",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.drawSplashes(TextureRegion[],float,float,float,float,float,float,Color,Liquid)",
+      "java_expr": "                    Draw.color(Tmp.c1.set(tile.floor().mapColor).mul(1.5f).a(opacity));",
+      "rule": "Prior Tmp.c1 kept before liquid leg assigns.",
+      "tests": [
+        "test_c08_weather_draw_splashes_registration",
+        "test_all_c08_weather_draw_splashes_input_evidence_is_exact",
+        "test_weather_draw_splashes_state",
+        "test_reference_graph_and_actual_c08_weather_draw_splashes"
+      ],
+      "runtime_proof": "/root/C08WeatherDrawSplashesProof"
+    },
+    "source_weather_draw_splashes_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_draw_splashes_state",
+      "godot_symbol": "source_weather_draw_splashes_state_result.ops",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.drawSplashes(TextureRegion[],float,float,float,float,float,float,Color,Liquid)",
+      "java_expr": "        Lines.stroke(stroke);",
+      "rule": "stroke then liquid color/rect or dry color/alpha/line pairs; no reset op.",
+      "tests": [
+        "test_c08_weather_draw_splashes_registration",
+        "test_all_c08_weather_draw_splashes_input_evidence_is_exact",
+        "test_weather_draw_splashes_state",
+        "test_reference_graph_and_actual_c08_weather_draw_splashes"
+      ],
+      "runtime_proof": "/root/C08WeatherDrawSplashesProof"
+    },
+    "source_weather_draw_splashes_state_result.particles": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_draw_splashes_state",
+      "godot_symbol": "source_weather_draw_splashes_state_result.particles",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.drawSplashes(TextureRegion[],float,float,float,float,float,float,Color,Liquid)",
+      "java_expr": "            float offset = rand.random(0f, 1f);",
+      "rule": "Per-splash offset/time/pos/life/x/y/size/overlaps/branch/index descriptors, capped at 10000.",
+      "tests": [
+        "test_c08_weather_draw_splashes_registration",
+        "test_all_c08_weather_draw_splashes_input_evidence_is_exact",
+        "test_weather_draw_splashes_state",
+        "test_reference_graph_and_actual_c08_weather_draw_splashes"
+      ],
+      "runtime_proof": "/root/C08WeatherDrawSplashesProof"
+    },
+    "source_weather_draw_splashes_state_result.total": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_draw_splashes_state",
+      "godot_symbol": "source_weather_draw_splashes_state_result.total",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.drawSplashes(TextureRegion[],float,float,float,float,float,float,Color,Liquid)",
+      "java_expr": "        int total = (int)(Tmp.r1.area() / density * intensity) / 2;",
+      "rule": "Saturating Java int cast halved by int division; null before bounds.",
+      "tests": [
+        "test_c08_weather_draw_splashes_registration",
+        "test_all_c08_weather_draw_splashes_input_evidence_is_exact",
+        "test_weather_draw_splashes_state",
+        "test_reference_graph_and_actual_c08_weather_draw_splashes"
+      ],
+      "runtime_proof": "/root/C08WeatherDrawSplashesProof"
+    },
+    "source_weather_draw_splashes_state_result.r1": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_draw_splashes_state",
+      "godot_symbol": "source_weather_draw_splashes_state_result.r1",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.drawSplashes(TextureRegion[],float,float,float,float,float,float,Color,Liquid)",
+      "java_expr": "        Tmp.r1.grow(padding);",
+      "rule": "Tmp.r1 centered view rect grown by padding.",
+      "tests": [
+        "test_c08_weather_draw_splashes_registration",
+        "test_all_c08_weather_draw_splashes_input_evidence_is_exact",
+        "test_weather_draw_splashes_state",
+        "test_reference_graph_and_actual_c08_weather_draw_splashes"
+      ],
+      "runtime_proof": "/root/C08WeatherDrawSplashesProof"
+    },
+    "source_weather_draw_splashes_state_result.r2": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_draw_splashes_state",
+      "godot_symbol": "source_weather_draw_splashes_state_result.r2",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.drawSplashes(TextureRegion[],float,float,float,float,float,float,Color,Liquid)",
+      "java_expr": "        Core.camera.bounds(Tmp.r2);",
+      "rule": "Tmp.r2 camera bounds rect.",
+      "tests": [
+        "test_c08_weather_draw_splashes_registration",
+        "test_all_c08_weather_draw_splashes_input_evidence_is_exact",
+        "test_weather_draw_splashes_state",
+        "test_reference_graph_and_actual_c08_weather_draw_splashes"
+      ],
+      "runtime_proof": "/root/C08WeatherDrawSplashesProof"
+    },
+    "source_weather_draw_splashes_state_result.rect_count": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_draw_splashes_state",
+      "godot_symbol": "source_weather_draw_splashes_state_result.rect_count",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.drawSplashes(TextureRegion[],float,float,float,float,float,float,Color,Liquid)",
+      "java_expr": "                    Draw.rect(splashes[(int)(life * (splashes.length - 1))], x, y);",
+      "rule": "Successful liquid rect count.",
+      "tests": [
+        "test_c08_weather_draw_splashes_registration",
+        "test_all_c08_weather_draw_splashes_input_evidence_is_exact",
+        "test_weather_draw_splashes_state",
+        "test_reference_graph_and_actual_c08_weather_draw_splashes"
+      ],
+      "runtime_proof": "/root/C08WeatherDrawSplashesProof"
+    },
+    "source_weather_draw_splashes_state_result.line_count": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_draw_splashes_state",
+      "godot_symbol": "source_weather_draw_splashes_state_result.line_count",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.drawSplashes(TextureRegion[],float,float,float,float,float,float,Color,Liquid)",
+      "java_expr": "                        Lines.lineAngle(x + Tmp.v1.x, y + Tmp.v1.y, 90f + j*space, 3f * (1f - life));",
+      "rule": "Successful dry lineAngle count, two per dry splash.",
+      "tests": [
+        "test_c08_weather_draw_splashes_registration",
+        "test_all_c08_weather_draw_splashes_input_evidence_is_exact",
+        "test_weather_draw_splashes_state",
+        "test_reference_graph_and_actual_c08_weather_draw_splashes"
+      ],
+      "runtime_proof": "/root/C08WeatherDrawSplashesProof"
+    },
+    "source_weather_draw_splashes_state_result.rand_draws": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_draw_splashes_state",
+      "godot_symbol": "source_weather_draw_splashes_state_result.rand_draws",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.drawSplashes(TextureRegion[],float,float,float,float,float,float,Color,Liquid)",
+      "java_expr": "        rand.setSeed(0);",
+      "rule": "Rand draws consumed: 3 per splash.",
+      "tests": [
+        "test_c08_weather_draw_splashes_registration",
+        "test_all_c08_weather_draw_splashes_input_evidence_is_exact",
+        "test_weather_draw_splashes_state",
+        "test_reference_graph_and_actual_c08_weather_draw_splashes"
+      ],
+      "runtime_proof": "/root/C08WeatherDrawSplashesProof"
+    },
+    "source_weather_draw_splashes_state_result.loop_truncated": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_draw_splashes_state",
+      "godot_symbol": "source_weather_draw_splashes_state_result.loop_truncated",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.drawSplashes(TextureRegion[],float,float,float,float,float,float,Color,Liquid)",
+      "java_expr": "        for(int i = 0; i < total; i++){",
+      "rule": "True when total exceeds the 10000 descriptor cap.",
+      "tests": [
+        "test_c08_weather_draw_splashes_registration",
+        "test_all_c08_weather_draw_splashes_input_evidence_is_exact",
+        "test_weather_draw_splashes_state",
+        "test_reference_graph_and_actual_c08_weather_draw_splashes"
+      ],
+      "runtime_proof": "/root/C08WeatherDrawSplashesProof"
+    },
+    "source_weather_draw_splashes_state_result.seed_applied": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_draw_splashes_state",
+      "godot_symbol": "source_weather_draw_splashes_state_result.seed_applied",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.drawSplashes(TextureRegion[],float,float,float,float,float,float,Color,Liquid)",
+      "java_expr": "        rand.setSeed(0);",
+      "rule": "Seed runs after stroke; false on camera explosion.",
+      "tests": [
+        "test_c08_weather_draw_splashes_registration",
+        "test_all_c08_weather_draw_splashes_input_evidence_is_exact",
+        "test_weather_draw_splashes_state",
+        "test_reference_graph_and_actual_c08_weather_draw_splashes"
+      ],
+      "runtime_proof": "/root/C08WeatherDrawSplashesProof"
+    },
+    "source_weather_draw_splashes_state_result.t": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_draw_splashes_state",
+      "godot_symbol": "source_weather_draw_splashes_state_result.t",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.drawSplashes(TextureRegion[],float,float,float,float,float,float,Color,Liquid)",
+      "java_expr": "        float t = Time.time / timeScale;",
+      "rule": "Time.time/timeScale; null before stroke.",
+      "tests": [
+        "test_c08_weather_draw_splashes_registration",
+        "test_all_c08_weather_draw_splashes_input_evidence_is_exact",
+        "test_weather_draw_splashes_state",
+        "test_reference_graph_and_actual_c08_weather_draw_splashes"
+      ],
+      "runtime_proof": "/root/C08WeatherDrawSplashesProof"
+    },
+    "source_weather_draw_splashes_state_result.c1": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_draw_splashes_state",
+      "godot_symbol": "source_weather_draw_splashes_state_result.c1",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.drawSplashes(TextureRegion[],float,float,float,float,float,float,Color,Liquid)",
+      "java_expr": "                    Draw.color(Tmp.c1.set(tile.floor().mapColor).mul(1.5f).a(opacity));",
+      "rule": "Tmp.c1 after liquid leg set/mul/a, prior otherwise.",
+      "tests": [
+        "test_c08_weather_draw_splashes_registration",
+        "test_all_c08_weather_draw_splashes_input_evidence_is_exact",
+        "test_weather_draw_splashes_state",
+        "test_reference_graph_and_actual_c08_weather_draw_splashes"
+      ],
+      "runtime_proof": "/root/C08WeatherDrawSplashesProof"
+    },
+    "source_weather_draw_splashes_state_result.thrown_error": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_draw_splashes_state",
+      "godot_symbol": "source_weather_draw_splashes_state_result.thrown_error",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.drawSplashes(TextureRegion[],float,float,float,float,float,float,Color,Liquid)",
+      "java_expr": "    public static void drawSplashes(TextureRegion[] splashes, float padding, float density, float intensity, float opacity, float timeScale, float stroke, Color color, Liquid splasher){",
+      "rule": "NullPointerException/ArrayIndexOutOfBoundsException/RuntimeException or null.",
+      "tests": [
+        "test_c08_weather_draw_splashes_registration",
+        "test_all_c08_weather_draw_splashes_input_evidence_is_exact",
+        "test_weather_draw_splashes_state",
+        "test_reference_graph_and_actual_c08_weather_draw_splashes"
+      ],
+      "runtime_proof": "/root/C08WeatherDrawSplashesProof"
+    },
+    "source_weather_draw_splashes_state_result.thrown_stage": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_draw_splashes_state",
+      "godot_symbol": "source_weather_draw_splashes_state_result.thrown_stage",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.drawSplashes(TextureRegion[],float,float,float,float,float,float,Color,Liquid)",
+      "java_expr": "    public static void drawSplashes(TextureRegion[] splashes, float padding, float density, float intensity, float opacity, float timeScale, float stroke, Color color, Liquid splasher){",
+      "rule": "camera_position/tile_floor/map_color/splashes_length/splashes_index/draw_color/rect/line_angle or null.",
+      "tests": [
+        "test_c08_weather_draw_splashes_registration",
+        "test_all_c08_weather_draw_splashes_input_evidence_is_exact",
+        "test_weather_draw_splashes_state",
+        "test_reference_graph_and_actual_c08_weather_draw_splashes"
+      ],
+      "runtime_proof": "/root/C08WeatherDrawSplashesProof"
     }
   },
   "version": 1

@@ -1001,6 +1001,176 @@ static func source_weather_draw_rain_state(size_min: float, size_max: float, xsp
 	return result
 
 
+# Weather.drawSplashes (N2961, Weather.java:190-235):
+# ops-descriptor pure-draw frame; arc Rand seed-0
+# sequence, Rect setCentered/grow/bounds/overlaps,
+# Mathf.mod/slope and Draw byte packing computed
+# in GD. Order differs from drawParticles/drawRain:
+# total halved by int division after the cast,
+# Lines.stroke before rand.setSeed(0), no final
+# reset. Descriptor particle list capped at 10000
+# entries with loop_truncated.
+static func source_weather_draw_splashes_state(splashes: Array, splashes_null: bool, padding: float, density: float, intensity: float, opacity: float, time_scale: float, stroke: float, color_null: bool, color: Color, splasher_null: bool, splasher: String, time: float, camera_null: bool, camera_x: float, camera_y: float, camera_width: float, camera_height: float, graphics_width: int, graphics_height: int, min_scale: float, tile_null: bool, floor_null: bool, liquid_drop_null: bool, liquid_drop: String, floor_solid: bool, map_color_null: bool, map_color: Color, rect_throws: bool, line_throws: bool, prior_r1: Array, prior_r2: Array, prior_c1: Color) -> Dictionary:
+	var ops: Array = []
+	var particles: Array = []
+	var result: Dictionary = {"ops": ops, "particles": particles, "total": null, "r1": prior_r1, "r2": prior_r2, "rect_count": 0, "line_count": 0, "rand_draws": 0, "loop_truncated": false, "seed_applied": false, "t": null, "c1": prior_c1, "thrown_error": null, "thrown_stage": null}
+	if camera_null:
+		result["thrown_error"] = "NullPointerException"
+		result["thrown_stage"] = "camera_position"
+		return result
+	var view_width: float = _liquid_puddle_f32(float(graphics_width) / min_scale)
+	var view_height: float = _liquid_puddle_f32(float(graphics_height) / min_scale)
+	var r1_x: float = _liquid_puddle_f32(camera_x - _liquid_puddle_f32(view_width / 2.0))
+	var r1_y: float = _liquid_puddle_f32(camera_y - _liquid_puddle_f32(view_height / 2.0))
+	r1_x = _liquid_puddle_f32(r1_x - _liquid_puddle_f32(padding / 2.0))
+	r1_y = _liquid_puddle_f32(r1_y - _liquid_puddle_f32(padding / 2.0))
+	var r1_width: float = _liquid_puddle_f32(view_width + padding)
+	var r1_height: float = _liquid_puddle_f32(view_height + padding)
+	result["r1"] = [r1_x, r1_y, r1_width, r1_height]
+	var r2_x: float = _liquid_puddle_f32(camera_x - _liquid_puddle_f32(camera_width / 2.0))
+	var r2_y: float = _liquid_puddle_f32(camera_y - _liquid_puddle_f32(camera_height / 2.0))
+	result["r2"] = [r2_x, r2_y, camera_width, camera_height]
+	var area: float = _liquid_puddle_f32(r1_width * r1_height)
+	var total_float: float = _liquid_puddle_f32(_liquid_puddle_f32(area / density) * intensity)
+	var cast_total: int = 0
+	if is_nan(total_float):
+		cast_total = 0
+	elif total_float >= 2147483647.0:
+		cast_total = 2147483647
+	elif total_float <= -2147483648.0:
+		cast_total = -2147483648
+	else:
+		cast_total = int(total_float)
+	var total: int = cast_total / 2
+	result["total"] = total
+	ops.append(["stroke", stroke])
+	var rand_state: Dictionary = _liquid_puddle_rand_seed(0)
+	result["seed_applied"] = true
+	var t: float = _liquid_puddle_f32(time / time_scale)
+	result["t"] = t
+	var limit: int = total
+	if limit > 10000:
+		limit = 10000
+		result["loop_truncated"] = true
+	var rect_count: int = 0
+	var line_count: int = 0
+	var rand_draws: int = 0
+	for i in range(maxi(limit, 0)):
+		var offset: float = _liquid_puddle_rand_random_range(rand_state, 0.0, 1.0)
+		var splash_time: float = _liquid_puddle_f32(t + offset)
+		var pos: int = 0
+		if is_nan(splash_time):
+			pos = 0
+		elif splash_time >= 2147483647.0:
+			pos = 2147483647
+		elif splash_time <= -2147483648.0:
+			pos = -2147483648
+		else:
+			pos = int(splash_time)
+		var life: float = _liquid_puddle_f32(fmod(splash_time, 1.0))
+		var x: float = _liquid_puddle_f32(_liquid_puddle_rand_random_range(rand_state, 0.0, 80000.0) + float(wrapi(pos * 953, -2147483648, 2147483648)))
+		var y: float = _liquid_puddle_f32(_liquid_puddle_rand_random_range(rand_state, 0.0, 80000.0) - float(wrapi(pos * 453, -2147483648, 2147483648)))
+		rand_draws += 3
+		x = _liquid_puddle_f32(_weather_particles_mod(_liquid_puddle_f32(x - r1_x), r1_width) + r1_x)
+		y = _liquid_puddle_f32(_weather_particles_mod(_liquid_puddle_f32(y - r1_y), r1_height) + r1_y)
+		var size: float = _liquid_puddle_f32(life * 4.0)
+		var r3_x: float = _liquid_puddle_f32(x - _liquid_puddle_f32(size / 2.0))
+		var r3_y: float = _liquid_puddle_f32(y - _liquid_puddle_f32(size / 2.0))
+		var overlaps: bool = r3_x < _liquid_puddle_f32(r2_x + camera_width) and _liquid_puddle_f32(r3_x + size) > r2_x and r3_y < _liquid_puddle_f32(r2_y + camera_height) and _liquid_puddle_f32(r3_y + size) > r2_y
+		var branch: String = "none"
+		var index: Variant = null
+		if overlaps and not tile_null:
+			if floor_null:
+				particles.append([offset, splash_time, pos, life, x, y, size, overlaps, branch, index])
+				result["rect_count"] = rect_count
+				result["line_count"] = line_count
+				result["rand_draws"] = rand_draws
+				result["thrown_error"] = "NullPointerException"
+				result["thrown_stage"] = "tile_floor"
+				return result
+			var drop_matches: bool = (liquid_drop_null and splasher_null) or (not liquid_drop_null and not splasher_null and liquid_drop == splasher)
+			if drop_matches:
+				branch = "liquid"
+				if map_color_null:
+					particles.append([offset, splash_time, pos, life, x, y, size, overlaps, branch, index])
+					result["rect_count"] = rect_count
+					result["line_count"] = line_count
+					result["rand_draws"] = rand_draws
+					result["thrown_error"] = "NullPointerException"
+					result["thrown_stage"] = "map_color"
+					return result
+				var mulled: Color = _liquid_puddle_clamp_color(Color(_liquid_puddle_f32(map_color.r * 1.5), _liquid_puddle_f32(map_color.g * 1.5), _liquid_puddle_f32(map_color.b * 1.5), map_color.a))
+				result["c1"] = Color(mulled.r, mulled.g, mulled.b, opacity)
+				ops.append(["color", _weather_particles_packed_color(mulled, opacity)])
+				if splashes_null:
+					particles.append([offset, splash_time, pos, life, x, y, size, overlaps, branch, index])
+					result["rect_count"] = rect_count
+					result["line_count"] = line_count
+					result["rand_draws"] = rand_draws
+					result["thrown_error"] = "NullPointerException"
+					result["thrown_stage"] = "splashes_length"
+					return result
+				var index_float: float = _liquid_puddle_f32(life * float(splashes.size() - 1))
+				if is_nan(index_float):
+					index = 0
+				elif index_float >= 2147483647.0:
+					index = 2147483647
+				elif index_float <= -2147483648.0:
+					index = -2147483648
+				else:
+					index = int(index_float)
+				if index < 0 or index >= splashes.size():
+					particles.append([offset, splash_time, pos, life, x, y, size, overlaps, branch, index])
+					result["rect_count"] = rect_count
+					result["line_count"] = line_count
+					result["rand_draws"] = rand_draws
+					result["thrown_error"] = "ArrayIndexOutOfBoundsException"
+					result["thrown_stage"] = "splashes_index"
+					return result
+				if rect_throws:
+					particles.append([offset, splash_time, pos, life, x, y, size, overlaps, branch, index])
+					result["rect_count"] = rect_count
+					result["line_count"] = line_count
+					result["rand_draws"] = rand_draws
+					result["thrown_error"] = "RuntimeException"
+					result["thrown_stage"] = "rect"
+					return result
+				ops.append(["rect", splashes[index], x, y])
+				rect_count += 1
+			elif liquid_drop_null and not floor_solid:
+				branch = "dry"
+				if color_null:
+					particles.append([offset, splash_time, pos, life, x, y, size, overlaps, branch, index])
+					result["rect_count"] = rect_count
+					result["line_count"] = line_count
+					result["rand_draws"] = rand_draws
+					result["thrown_error"] = "NullPointerException"
+					result["thrown_stage"] = "draw_color"
+					return result
+				ops.append(["color", _weather_particles_packed_color(color, color.a)])
+				var slope: float = _liquid_puddle_f32(1.0 - _liquid_puddle_f32(absf(_liquid_puddle_f32(life - 0.5)) * 2.0))
+				var alpha: float = _liquid_puddle_f32(slope * opacity)
+				ops.append(["alpha", alpha, _weather_particles_alpha_byte(alpha)])
+				for j in [-1, 1]:
+					var angle: float = _liquid_puddle_f32(90.0 + float(j) * 45.0)
+					var trns: Array = _liquid_puddle_trns(angle, _liquid_puddle_f32(1.0 + _liquid_puddle_f32(5.0 * life)))
+					if line_throws:
+						particles.append([offset, splash_time, pos, life, x, y, size, overlaps, branch, index])
+						result["rect_count"] = rect_count
+						result["line_count"] = line_count
+						result["rand_draws"] = rand_draws
+						result["thrown_error"] = "RuntimeException"
+						result["thrown_stage"] = "line_angle"
+						return result
+					ops.append(["line_angle", _liquid_puddle_f32(x + trns[0]), _liquid_puddle_f32(y + trns[1]), angle, _liquid_puddle_f32(3.0 * _liquid_puddle_f32(1.0 - life))])
+					line_count += 1
+		particles.append([offset, splash_time, pos, life, x, y, size, overlaps, branch, index])
+	result["rect_count"] = rect_count
+	result["line_count"] = line_count
+	result["rand_draws"] = rand_draws
+	return result
+
+
 # Weather.isHidden() (N2583, Weather.java:268-270):
 #     @Override
 #     public boolean isHidden(){
