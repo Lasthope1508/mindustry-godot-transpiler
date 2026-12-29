@@ -439511,6 +439511,424 @@
       },
       "runtime_proof": "/root/C08PlanetDrawArcLineProof",
       "rule": "Source-backed Planet.drawArcLine(VertexBatch3D,Vec3,Vec3,Color,Color,float,float,int,float) state."
+    },
+    "source_weather_draw_particles_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_weather_draw_particles_state",
+      "source_slice": "N2959",
+      "keys": {
+        "region_null": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "                Draw.rect(region, x, y, size, size, rotation);",
+          "rule": "True when region is null; explodes only at the first overlapping rect.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_particles_state"
+          ]
+        },
+        "color_null": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "        Draw.color(color, opacity);",
+          "rule": "True when color is null; explodes at Draw.color after total.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_particles_state"
+          ]
+        },
+        "color": {
+          "type": "Color",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "        Draw.color(color, opacity);",
+          "rule": "Particle color rgb packed to bytes; alpha from opacity.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_particles_state"
+          ]
+        },
+        "size_min": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "            float size = rand.random(sizeMin, sizeMax);",
+          "rule": "Particle size rand lower bound.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_particles_state"
+          ]
+        },
+        "size_max": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "        Tmp.r1.grow(sizeMax * 1.5f);",
+          "rule": "Particle size rand upper bound; also r1 grow sizeMax*1.5.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_particles_state"
+          ]
+        },
+        "density": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "        int total = (int)(Tmp.r1.area() / density * intensity);",
+          "rule": "Total divisor; zero saturates the Java int cast.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_particles_state"
+          ]
+        },
+        "intensity": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "        int total = (int)(Tmp.r1.area() / density * intensity);",
+          "rule": "Total multiplier.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_particles_state"
+          ]
+        },
+        "opacity": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "        Draw.color(color, opacity);",
+          "rule": "Draw.color alpha clamped to a byte; per-particle alpha multiplier.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_particles_state"
+          ]
+        },
+        "windx": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "            float x = (rand.random(0f, boundMax) + Time.time * windx * scl2);",
+          "rule": "Wind x drift times time and scl2.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_particles_state"
+          ]
+        },
+        "windy": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "            float y = (rand.random(0f, boundMax) + Time.time * windy * scl);",
+          "rule": "Wind y drift times time and scl.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_particles_state"
+          ]
+        },
+        "min_alpha": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "            float alpha = rand.random(minAlpha, maxAlpha);",
+          "rule": "Particle alpha rand lower bound.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_particles_state"
+          ]
+        },
+        "max_alpha": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "            float alpha = rand.random(minAlpha, maxAlpha);",
+          "rule": "Particle alpha rand upper bound.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_particles_state"
+          ]
+        },
+        "sin_scl_min": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "            x += Mathf.sin(y, rand.random(sinSclMin, sinSclMax), rand.random(sinMagMin, sinMagMax));",
+          "rule": "Sin scale rand lower bound, drawn after rotation leg.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_particles_state"
+          ]
+        },
+        "sin_scl_max": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "            x += Mathf.sin(y, rand.random(sinSclMin, sinSclMax), rand.random(sinMagMin, sinMagMax));",
+          "rule": "Sin scale rand upper bound.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_particles_state"
+          ]
+        },
+        "sin_mag_min": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "            x += Mathf.sin(y, rand.random(sinSclMin, sinSclMax), rand.random(sinMagMin, sinMagMax));",
+          "rule": "Sin magnitude rand lower bound.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_particles_state"
+          ]
+        },
+        "sin_mag_max": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "            x += Mathf.sin(y, rand.random(sinSclMin, sinSclMax), rand.random(sinMagMin, sinMagMax));",
+          "rule": "Sin magnitude rand upper bound.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_particles_state"
+          ]
+        },
+        "random_particle_rotation": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "            float rotation = randomParticleRotation ? rand.random(0f, 360f) : 0f;",
+          "rule": "True draws rotation rand; false keeps 0 and draws nothing.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_particles_state"
+          ]
+        },
+        "time": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "            float x = (rand.random(0f, boundMax) + Time.time * windx * scl2);",
+          "rule": "Time.time drift base.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_particles_state"
+          ]
+        },
+        "camera_null": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "        Tmp.r1.setCentered(Core.camera.position.x, Core.camera.position.y, Core.graphics.getWidth() / renderer.minScale(), Core.graphics.getHeight() / renderer.minScale());",
+          "rule": "True when Core.camera is null; explodes at position read after seed.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_particles_state"
+          ]
+        },
+        "camera_x": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "        Tmp.r1.setCentered(Core.camera.position.x, Core.camera.position.y, Core.graphics.getWidth() / renderer.minScale(), Core.graphics.getHeight() / renderer.minScale());",
+          "rule": "Camera position x centering r1 and bounds r2.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_particles_state"
+          ]
+        },
+        "camera_y": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "        Tmp.r1.setCentered(Core.camera.position.x, Core.camera.position.y, Core.graphics.getWidth() / renderer.minScale(), Core.graphics.getHeight() / renderer.minScale());",
+          "rule": "Camera position y.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_particles_state"
+          ]
+        },
+        "camera_width": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "        Core.camera.bounds(Tmp.r2);",
+          "rule": "Camera width for bounds r2.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_particles_state"
+          ]
+        },
+        "camera_height": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "        Core.camera.bounds(Tmp.r2);",
+          "rule": "Camera height for bounds r2.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_particles_state"
+          ]
+        },
+        "graphics_width": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "        Tmp.r1.setCentered(Core.camera.position.x, Core.camera.position.y, Core.graphics.getWidth() / renderer.minScale(), Core.graphics.getHeight() / renderer.minScale());",
+          "rule": "Core.graphics width divided by minScale.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_particles_state"
+          ]
+        },
+        "graphics_height": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "        Tmp.r1.setCentered(Core.camera.position.x, Core.camera.position.y, Core.graphics.getWidth() / renderer.minScale(), Core.graphics.getHeight() / renderer.minScale());",
+          "rule": "Core.graphics height divided by minScale.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_particles_state"
+          ]
+        },
+        "min_scale": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "        Tmp.r1.setCentered(Core.camera.position.x, Core.camera.position.y, Core.graphics.getWidth() / renderer.minScale(), Core.graphics.getHeight() / renderer.minScale());",
+          "rule": "renderer.minScale() callee result; zero gives Inf view size.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_particles_state"
+          ]
+        },
+        "rect_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "                Draw.rect(region, x, y, size, size, rotation);",
+          "rule": "True when Draw.rect throws; reset skipped.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_particles_state"
+          ]
+        },
+        "prior_r1": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "        Tmp.r1.setCentered(Core.camera.position.x, Core.camera.position.y, Core.graphics.getWidth() / renderer.minScale(), Core.graphics.getHeight() / renderer.minScale());",
+          "rule": "Prior Tmp.r1 kept on camera explosion.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_particles_state"
+          ]
+        },
+        "prior_r2": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "        Core.camera.bounds(Tmp.r2);",
+          "rule": "Prior Tmp.r2 kept on camera explosion.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_particles_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WeatherDrawParticlesProof",
+      "rule": "Source-backed Weather.drawParticles(TextureRegion,Color,float,float,float,float,float,float,float,float,float,float,float,float,float,boolean) state."
+    },
+    "source_weather_draw_particles_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_weather_draw_particles_state",
+      "source_slice": "N2959",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "        Draw.reset();",
+          "rule": "color, alpha/rect pairs, reset ops in Java order.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_particles_state"
+          ]
+        },
+        "particles": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "            float scl = rand.random(0.5f, 1f);",
+          "rule": "Per-particle scl/scl2/size/x/y/alpha/rotation/overlaps descriptors, capped at 10000.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_particles_state"
+          ]
+        },
+        "total": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "        int total = (int)(Tmp.r1.area() / density * intensity);",
+          "rule": "Java int cast of area/density*intensity, saturating; null before bounds.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_particles_state"
+          ]
+        },
+        "r1": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "        Tmp.r1.grow(sizeMax * 1.5f);",
+          "rule": "Tmp.r1 centered view rect grown by sizeMax*1.5.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_particles_state"
+          ]
+        },
+        "r2": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "        Core.camera.bounds(Tmp.r2);",
+          "rule": "Tmp.r2 camera bounds rect.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_particles_state"
+          ]
+        },
+        "drawn_count": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "                Draw.rect(region, x, y, size, size, rotation);",
+          "rule": "Successful rect count.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_particles_state"
+          ]
+        },
+        "rand_draws": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "        rand.setSeed(0);",
+          "rule": "Rand draws consumed: 8 per particle, 9 with rotation.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_particles_state"
+          ]
+        },
+        "loop_truncated": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "        for(int i = 0; i < total; i++){",
+          "rule": "True when total exceeds the 10000 descriptor cap.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_particles_state"
+          ]
+        },
+        "seed_applied": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "        rand.setSeed(0);",
+          "rule": "rand.setSeed(0) runs first, even on camera explosion.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_particles_state"
+          ]
+        },
+        "thrown_error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "    public static void drawParticles(TextureRegion region, Color color,",
+          "rule": "NullPointerException/RuntimeException or null.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_particles_state"
+          ]
+        },
+        "thrown_stage": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "    public static void drawParticles(TextureRegion region, Color color,",
+          "rule": "camera_position/draw_color/rect or null.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_particles_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WeatherDrawParticlesProof",
+      "rule": "Source-backed Weather.drawParticles(TextureRegion,Color,float,float,float,float,float,float,float,float,float,float,float,float,float,boolean) state."
     }
   },
   "version": 1

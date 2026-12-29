@@ -801,6 +801,119 @@ static func source_weather_update_effect_state(weather: Dictionary, state: Dicti
 		ops.append({"op": "loop_sound", "sound": weather.get("sound"), "volume": volume})
 	return {"state": state, "ops": ops, "visited": visited, "noise": noise, "noise_evaluated": noise_evaluated}
 
+# Weather.drawParticles (N2959, Weather.java:115-154):
+# ops-descriptor pure-draw frame; arc Rand seed-0
+# sequence, Rect setCentered/grow/bounds/overlaps,
+# Mathf.mod/sin table and Draw color/alpha byte
+# packing computed in GD. Descriptor particle list
+# capped at 10000 entries: a larger total (density 0
+# saturates the Java int cast) sets loop_truncated
+# and skips the final reset op instead of looping
+# billions of times.
+static func source_weather_draw_particles_state(region_null: bool, color_null: bool, color: Color, size_min: float, size_max: float, density: float, intensity: float, opacity: float, windx: float, windy: float, min_alpha: float, max_alpha: float, sin_scl_min: float, sin_scl_max: float, sin_mag_min: float, sin_mag_max: float, random_particle_rotation: bool, time: float, camera_null: bool, camera_x: float, camera_y: float, camera_width: float, camera_height: float, graphics_width: int, graphics_height: int, min_scale: float, rect_throws: bool, prior_r1: Array, prior_r2: Array) -> Dictionary:
+	var ops: Array = []
+	var particles: Array = []
+	var result: Dictionary = {"ops": ops, "particles": particles, "total": null, "r1": prior_r1, "r2": prior_r2, "drawn_count": 0, "rand_draws": 0, "loop_truncated": false, "seed_applied": true, "thrown_error": null, "thrown_stage": null}
+	var rand_state: Dictionary = _liquid_puddle_rand_seed(0)
+	if camera_null:
+		result["thrown_error"] = "NullPointerException"
+		result["thrown_stage"] = "camera_position"
+		return result
+	var view_width: float = _liquid_puddle_f32(float(graphics_width) / min_scale)
+	var view_height: float = _liquid_puddle_f32(float(graphics_height) / min_scale)
+	var r1_x: float = _liquid_puddle_f32(camera_x - _liquid_puddle_f32(view_width / 2.0))
+	var r1_y: float = _liquid_puddle_f32(camera_y - _liquid_puddle_f32(view_height / 2.0))
+	var grow: float = _liquid_puddle_f32(size_max * 1.5)
+	r1_x = _liquid_puddle_f32(r1_x - _liquid_puddle_f32(grow / 2.0))
+	r1_y = _liquid_puddle_f32(r1_y - _liquid_puddle_f32(grow / 2.0))
+	var r1_width: float = _liquid_puddle_f32(view_width + grow)
+	var r1_height: float = _liquid_puddle_f32(view_height + grow)
+	result["r1"] = [r1_x, r1_y, r1_width, r1_height]
+	var r2_x: float = _liquid_puddle_f32(camera_x - _liquid_puddle_f32(camera_width / 2.0))
+	var r2_y: float = _liquid_puddle_f32(camera_y - _liquid_puddle_f32(camera_height / 2.0))
+	result["r2"] = [r2_x, r2_y, camera_width, camera_height]
+	var area: float = _liquid_puddle_f32(r1_width * r1_height)
+	var total_float: float = _liquid_puddle_f32(_liquid_puddle_f32(area / density) * intensity)
+	var total: int = 0
+	if is_nan(total_float):
+		total = 0
+	elif total_float >= 2147483647.0:
+		total = 2147483647
+	elif total_float <= -2147483648.0:
+		total = -2147483648
+	else:
+		total = int(total_float)
+	result["total"] = total
+	if color_null:
+		result["thrown_error"] = "NullPointerException"
+		result["thrown_stage"] = "draw_color"
+		return result
+	ops.append(["color", _weather_particles_packed_color(color, opacity)])
+	var limit: int = total
+	if limit > 10000:
+		limit = 10000
+		result["loop_truncated"] = true
+	var drawn_count: int = 0
+	var rand_draws: int = 0
+	for i in range(maxi(limit, 0)):
+		var scl: float = _liquid_puddle_rand_random_range(rand_state, 0.5, 1.0)
+		var scl2: float = _liquid_puddle_rand_random_range(rand_state, 0.5, 1.0)
+		var size: float = _liquid_puddle_rand_random_range(rand_state, size_min, size_max)
+		var x: float = _liquid_puddle_f32(_liquid_puddle_rand_random_range(rand_state, 0.0, 80000.0) + _liquid_puddle_f32(_liquid_puddle_f32(time * windx) * scl2))
+		var y: float = _liquid_puddle_f32(_liquid_puddle_rand_random_range(rand_state, 0.0, 80000.0) + _liquid_puddle_f32(_liquid_puddle_f32(time * windy) * scl))
+		var alpha: float = _liquid_puddle_rand_random_range(rand_state, min_alpha, max_alpha)
+		var rotation: float = 0.0
+		rand_draws += 6
+		if random_particle_rotation:
+			rotation = _liquid_puddle_rand_random_range(rand_state, 0.0, 360.0)
+			rand_draws += 1
+		var sin_scl: float = _liquid_puddle_rand_random_range(rand_state, sin_scl_min, sin_scl_max)
+		var sin_mag: float = _liquid_puddle_rand_random_range(rand_state, sin_mag_min, sin_mag_max)
+		rand_draws += 2
+		x = _liquid_puddle_f32(x + _liquid_puddle_sin_scaled(y, sin_scl, sin_mag))
+		x = _liquid_puddle_f32(_weather_particles_mod(_liquid_puddle_f32(x - r1_x), r1_width) + r1_x)
+		y = _liquid_puddle_f32(_weather_particles_mod(_liquid_puddle_f32(y - r1_y), r1_height) + r1_y)
+		var r3_x: float = _liquid_puddle_f32(x - _liquid_puddle_f32(size / 2.0))
+		var r3_y: float = _liquid_puddle_f32(y - _liquid_puddle_f32(size / 2.0))
+		var overlaps: bool = r3_x < _liquid_puddle_f32(r2_x + camera_width) and _liquid_puddle_f32(r3_x + size) > r2_x and r3_y < _liquid_puddle_f32(r2_y + camera_height) and _liquid_puddle_f32(r3_y + size) > r2_y
+		particles.append([scl, scl2, size, x, y, alpha, rotation, overlaps])
+		if overlaps:
+			var alpha_value: float = _liquid_puddle_f32(alpha * opacity)
+			ops.append(["alpha", alpha_value, _weather_particles_alpha_byte(alpha_value)])
+			if region_null or rect_throws:
+				result["drawn_count"] = drawn_count
+				result["rand_draws"] = rand_draws
+				result["thrown_error"] = "NullPointerException" if region_null else "RuntimeException"
+				result["thrown_stage"] = "rect"
+				return result
+			ops.append(["rect", x, y, size, size, rotation])
+			drawn_count += 1
+	result["drawn_count"] = drawn_count
+	result["rand_draws"] = rand_draws
+	if not result["loop_truncated"]:
+		ops.append(["reset"])
+	return result
+
+
+static func _weather_particles_mod(f: float, n: float) -> float:
+	return _liquid_puddle_f32(fmod(_liquid_puddle_f32(fmod(f, n) + n), n))
+
+
+static func _weather_particles_alpha_byte(alpha: float) -> int:
+	var clamped: float = alpha
+	if is_nan(clamped):
+		return 0
+	if clamped < 0.0:
+		clamped = 0.0
+	elif clamped > 1.0:
+		clamped = 1.0
+	return int(_liquid_puddle_f32(clamped * 255.0))
+
+
+static func _weather_particles_packed_color(c: Color, alpha: float) -> Color:
+	return Color(float(int(_liquid_puddle_f32(255.0 * c.r))) / 255.0, float(int(_liquid_puddle_f32(255.0 * c.g))) / 255.0, float(int(_liquid_puddle_f32(255.0 * c.b))) / 255.0, float(_weather_particles_alpha_byte(alpha)) / 255.0)
+
+
 # Weather.isHidden() (N2583, Weather.java:268-270):
 #     @Override
 #     public boolean isHidden(){

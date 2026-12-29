@@ -11277,6 +11277,182 @@
       "rule": "Source-backed Weather.drawNoiseLayers(Texture,Color,float,float,float,float,float,float,int,float,float,float,float); Weather.drawNoise(Texture,Color,float,float,float,float,float,float,float) state.",
       "return_type": "Dictionary"
     },
+    "SourceContentRegistryRuntimeState.source_weather_draw_particles_state": {
+      "canonical_contract": "source_api_contracts.SourceContentRegistryRuntimeState.source_weather_draw_particles_state",
+      "status": "active",
+      "source_slice": "N2959",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "source_method": "Weather.drawParticles(TextureRegion,Color,float,float,float,float,float,float,float,float,float,float,float,float,float,boolean)",
+      "params": [
+        {
+          "name": "region_null",
+          "type": "bool",
+          "schema": "source_weather_draw_particles_state_input.region_null"
+        },
+        {
+          "name": "color_null",
+          "type": "bool",
+          "schema": "source_weather_draw_particles_state_input.color_null"
+        },
+        {
+          "name": "color",
+          "type": "Color",
+          "schema": "source_weather_draw_particles_state_input.color"
+        },
+        {
+          "name": "size_min",
+          "type": "float",
+          "schema": "source_weather_draw_particles_state_input.size_min"
+        },
+        {
+          "name": "size_max",
+          "type": "float",
+          "schema": "source_weather_draw_particles_state_input.size_max"
+        },
+        {
+          "name": "density",
+          "type": "float",
+          "schema": "source_weather_draw_particles_state_input.density"
+        },
+        {
+          "name": "intensity",
+          "type": "float",
+          "schema": "source_weather_draw_particles_state_input.intensity"
+        },
+        {
+          "name": "opacity",
+          "type": "float",
+          "schema": "source_weather_draw_particles_state_input.opacity"
+        },
+        {
+          "name": "windx",
+          "type": "float",
+          "schema": "source_weather_draw_particles_state_input.windx"
+        },
+        {
+          "name": "windy",
+          "type": "float",
+          "schema": "source_weather_draw_particles_state_input.windy"
+        },
+        {
+          "name": "min_alpha",
+          "type": "float",
+          "schema": "source_weather_draw_particles_state_input.min_alpha"
+        },
+        {
+          "name": "max_alpha",
+          "type": "float",
+          "schema": "source_weather_draw_particles_state_input.max_alpha"
+        },
+        {
+          "name": "sin_scl_min",
+          "type": "float",
+          "schema": "source_weather_draw_particles_state_input.sin_scl_min"
+        },
+        {
+          "name": "sin_scl_max",
+          "type": "float",
+          "schema": "source_weather_draw_particles_state_input.sin_scl_max"
+        },
+        {
+          "name": "sin_mag_min",
+          "type": "float",
+          "schema": "source_weather_draw_particles_state_input.sin_mag_min"
+        },
+        {
+          "name": "sin_mag_max",
+          "type": "float",
+          "schema": "source_weather_draw_particles_state_input.sin_mag_max"
+        },
+        {
+          "name": "random_particle_rotation",
+          "type": "bool",
+          "schema": "source_weather_draw_particles_state_input.random_particle_rotation"
+        },
+        {
+          "name": "time",
+          "type": "float",
+          "schema": "source_weather_draw_particles_state_input.time"
+        },
+        {
+          "name": "camera_null",
+          "type": "bool",
+          "schema": "source_weather_draw_particles_state_input.camera_null"
+        },
+        {
+          "name": "camera_x",
+          "type": "float",
+          "schema": "source_weather_draw_particles_state_input.camera_x"
+        },
+        {
+          "name": "camera_y",
+          "type": "float",
+          "schema": "source_weather_draw_particles_state_input.camera_y"
+        },
+        {
+          "name": "camera_width",
+          "type": "float",
+          "schema": "source_weather_draw_particles_state_input.camera_width"
+        },
+        {
+          "name": "camera_height",
+          "type": "float",
+          "schema": "source_weather_draw_particles_state_input.camera_height"
+        },
+        {
+          "name": "graphics_width",
+          "type": "int",
+          "schema": "source_weather_draw_particles_state_input.graphics_width"
+        },
+        {
+          "name": "graphics_height",
+          "type": "int",
+          "schema": "source_weather_draw_particles_state_input.graphics_height"
+        },
+        {
+          "name": "min_scale",
+          "type": "float",
+          "schema": "source_weather_draw_particles_state_input.min_scale"
+        },
+        {
+          "name": "rect_throws",
+          "type": "bool",
+          "schema": "source_weather_draw_particles_state_input.rect_throws"
+        },
+        {
+          "name": "prior_r1",
+          "type": "Array",
+          "schema": "source_weather_draw_particles_state_input.prior_r1"
+        },
+        {
+          "name": "prior_r2",
+          "type": "Array",
+          "schema": "source_weather_draw_particles_state_input.prior_r2"
+        }
+      ],
+      "return_keys": [
+        "ops",
+        "particles",
+        "total",
+        "r1",
+        "r2",
+        "drawn_count",
+        "rand_draws",
+        "loop_truncated",
+        "seed_applied",
+        "thrown_error",
+        "thrown_stage"
+      ],
+      "tests": [
+        "test_c08_weather_draw_particles_registration",
+        "test_all_c08_weather_draw_particles_input_evidence_is_exact",
+        "test_weather_draw_particles_state",
+        "test_reference_graph_and_actual_c08_weather_draw_particles"
+      ],
+      "runtime_proof": "/root/C08WeatherDrawParticlesProof",
+      "rule": "Source-backed Weather.drawParticles(TextureRegion,Color,float,float,float,float,float,float,float,float,float,float,float,float,float,boolean) state.",
+      "return_type": "Dictionary"
+    },
     "SourceContentRegistryRuntimeState.source_weather_update_effect_state; SourceContentRegistryRuntimeState.source_weather_weather_state_comp_init_state; SourceContentRegistryRuntimeState.source_weather_weather_state_comp_update_state; SourceContentRegistryRuntimeState.source_status_effect_applied_state; SourceContentRegistryRuntimeState.source_status_effect_create_icons_state": {
       "canonical_contract": "source_api_contracts.SourceContentRegistryRuntimeState.source_weather_update_effect_state; SourceContentRegistryRuntimeState.source_weather_weather_state_comp_init_state; SourceContentRegistryRuntimeState.source_weather_weather_state_comp_update_state; SourceContentRegistryRuntimeState.source_status_effect_applied_state; SourceContentRegistryRuntimeState.source_status_effect_create_icons_state",
       "status": "active",
