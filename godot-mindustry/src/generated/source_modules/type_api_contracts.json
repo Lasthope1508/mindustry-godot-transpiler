@@ -12705,6 +12705,256 @@
       "rule": "Source-backed UnitType.create(Team); UnitType.spawn(Team, float, float, float); UnitType.spawn(Team, float, float); UnitType.spawn(float, float); UnitType.spawn(Team, Position); UnitType.spawn(Position) state.",
       "return_type": "Dictionary"
     },
+    "SourceUnitTypeState.source_unit_type_draw_shield_state; SourceUnitTypeState.source_unit_type_draw_shadow_state; SourceUnitTypeState.source_unit_type_draw_soft_shadow_xy_state": {
+      "canonical_contract": "source_api_contracts.SourceUnitTypeState.source_unit_type_draw_shield_state; SourceUnitTypeState.source_unit_type_draw_shadow_state; SourceUnitTypeState.source_unit_type_draw_soft_shadow_xy_state",
+      "status": "active",
+      "source_slice": "N2957",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "source_method": "UnitType.drawShield(Unit); UnitType.drawShadow(Unit); UnitType.drawSoftShadow(float,float,float,float)",
+      "params": [
+        {
+          "name": "unit_null",
+          "type": "bool",
+          "schema": "source_unit_type_draw_shield_state_input.unit_null"
+        },
+        {
+          "name": "shield_alpha",
+          "type": "float",
+          "schema": "source_unit_type_draw_shield_state_input.shield_alpha"
+        },
+        {
+          "name": "hit_size",
+          "type": "float",
+          "schema": "source_unit_type_draw_shield_state_input.hit_size"
+        },
+        {
+          "name": "unit_x",
+          "type": "float",
+          "schema": "source_unit_type_draw_shield_state_input.unit_x"
+        },
+        {
+          "name": "unit_y",
+          "type": "float",
+          "schema": "source_unit_type_draw_shield_state_input.unit_y"
+        },
+        {
+          "name": "type_null",
+          "type": "bool",
+          "schema": "source_unit_type_draw_shield_state_input.type_null"
+        },
+        {
+          "name": "shield_color_null",
+          "type": "bool",
+          "schema": "source_unit_type_draw_shield_state_input.shield_color_null"
+        },
+        {
+          "name": "shield_color",
+          "type": "Color",
+          "schema": "source_unit_type_draw_shield_state_input.shield_color"
+        },
+        {
+          "name": "hit_time",
+          "type": "float",
+          "schema": "source_unit_type_draw_shield_state_input.hit_time"
+        },
+        {
+          "name": "tmp_c2_prior",
+          "type": "Variant",
+          "schema": "source_unit_type_draw_shield_state_input.tmp_c2_prior"
+        },
+        {
+          "name": "fill_light_throws",
+          "type": "bool",
+          "schema": "source_unit_type_draw_shield_state_input.fill_light_throws"
+        },
+        {
+          "name": "unit_null",
+          "type": "bool",
+          "schema": "source_unit_type_draw_shadow_state_input.unit_null"
+        },
+        {
+          "name": "elevation",
+          "type": "float",
+          "schema": "source_unit_type_draw_shadow_state_input.elevation"
+        },
+        {
+          "name": "shadow_elevation",
+          "type": "float",
+          "schema": "source_unit_type_draw_shadow_state_input.shadow_elevation"
+        },
+        {
+          "name": "shadow_elevation_scl",
+          "type": "float",
+          "schema": "source_unit_type_draw_shadow_state_input.shadow_elevation_scl"
+        },
+        {
+          "name": "drown_time",
+          "type": "float",
+          "schema": "source_unit_type_draw_shadow_state_input.drown_time"
+        },
+        {
+          "name": "unit_x",
+          "type": "float",
+          "schema": "source_unit_type_draw_shadow_state_input.unit_x"
+        },
+        {
+          "name": "unit_y",
+          "type": "float",
+          "schema": "source_unit_type_draw_shadow_state_input.unit_y"
+        },
+        {
+          "name": "floor_null",
+          "type": "bool",
+          "schema": "source_unit_type_draw_shadow_state_input.floor_null"
+        },
+        {
+          "name": "floor_can_shadow",
+          "type": "bool",
+          "schema": "source_unit_type_draw_shadow_state_input.floor_can_shadow"
+        },
+        {
+          "name": "shadow_alpha",
+          "type": "float",
+          "schema": "source_unit_type_draw_shadow_state_input.shadow_alpha"
+        },
+        {
+          "name": "time_delta",
+          "type": "float",
+          "schema": "source_unit_type_draw_shadow_state_input.time_delta"
+        },
+        {
+          "name": "shadow_region",
+          "type": "Variant",
+          "schema": "source_unit_type_draw_shadow_state_input.shadow_region"
+        },
+        {
+          "name": "unit_rotation",
+          "type": "float",
+          "schema": "source_unit_type_draw_shadow_state_input.unit_rotation"
+        },
+        {
+          "name": "rect_throws",
+          "type": "bool",
+          "schema": "source_unit_type_draw_shadow_state_input.rect_throws"
+        },
+        {
+          "name": "x",
+          "type": "float",
+          "schema": "source_unit_type_draw_soft_shadow_xy_state_input.x"
+        },
+        {
+          "name": "y",
+          "type": "float",
+          "schema": "source_unit_type_draw_soft_shadow_xy_state_input.y"
+        },
+        {
+          "name": "rotation",
+          "type": "float",
+          "schema": "source_unit_type_draw_soft_shadow_xy_state_input.rotation"
+        },
+        {
+          "name": "alpha",
+          "type": "float",
+          "schema": "source_unit_type_draw_soft_shadow_xy_state_input.alpha"
+        },
+        {
+          "name": "region_null",
+          "type": "bool",
+          "schema": "source_unit_type_draw_soft_shadow_xy_state_input.region_null"
+        },
+        {
+          "name": "region_width",
+          "type": "int",
+          "schema": "source_unit_type_draw_soft_shadow_xy_state_input.region_width"
+        },
+        {
+          "name": "region_height",
+          "type": "int",
+          "schema": "source_unit_type_draw_soft_shadow_xy_state_input.region_height"
+        },
+        {
+          "name": "region_scale",
+          "type": "float",
+          "schema": "source_unit_type_draw_soft_shadow_xy_state_input.region_scale"
+        },
+        {
+          "name": "draw_scl",
+          "type": "float",
+          "schema": "source_unit_type_draw_soft_shadow_xy_state_input.draw_scl"
+        },
+        {
+          "name": "soft_shadow_scl",
+          "type": "float",
+          "schema": "source_unit_type_draw_soft_shadow_xy_state_input.soft_shadow_scl"
+        },
+        {
+          "name": "soft_shadow_region",
+          "type": "Variant",
+          "schema": "source_unit_type_draw_soft_shadow_xy_state_input.soft_shadow_region"
+        },
+        {
+          "name": "draw_xscl",
+          "type": "float",
+          "schema": "source_unit_type_draw_soft_shadow_xy_state_input.draw_xscl"
+        },
+        {
+          "name": "draw_yscl",
+          "type": "float",
+          "schema": "source_unit_type_draw_soft_shadow_xy_state_input.draw_yscl"
+        },
+        {
+          "name": "rect_throws",
+          "type": "bool",
+          "schema": "source_unit_type_draw_soft_shadow_xy_state_input.rect_throws"
+        }
+      ],
+      "return_keys": [
+        "ops",
+        "radius",
+        "vertices",
+        "color",
+        "tmp_c2",
+        "thrown_error",
+        "thrown_stage",
+        "ops",
+        "e",
+        "x",
+        "y",
+        "dest",
+        "shadow_alpha",
+        "color_alpha",
+        "rect_angle",
+        "reset_called",
+        "thrown_error",
+        "thrown_stage",
+        "ops",
+        "color_alpha",
+        "size",
+        "rect_width",
+        "rect_height",
+        "rect_angle",
+        "reset_called",
+        "thrown_error",
+        "thrown_stage"
+      ],
+      "tests": [
+        "test_c08_unit_type_draw_shield_registration",
+        "test_all_c08_unit_type_draw_shield_input_evidence_is_exact",
+        "test_unit_type_draw_shield_state",
+        "test_reference_graph_and_actual_c08_unit_type_draw_shield",
+        "test_c08_unit_type_draw_shadow_registration",
+        "test_all_c08_unit_type_draw_shadow_input_evidence_is_exact",
+        "test_unit_type_draw_shadow_state",
+        "test_reference_graph_and_actual_c08_unit_type_draw_shadow",
+        "test_c08_unit_type_draw_soft_shadow_xy_registration",
+        "test_all_c08_unit_type_draw_soft_shadow_xy_input_evidence_is_exact",
+        "test_unit_type_draw_soft_shadow_xy_state",
+        "test_reference_graph_and_actual_c08_unit_type_draw_soft_shadow_xy"
+      ],
+      "runtime_proof": "/root/C08UnitTypeDrawShieldProof; /root/C08UnitTypeDrawShadowProof; /root/C08UnitTypeDrawSoftShadowXyProof",
+      "rule": "Source-backed UnitType.drawShield(Unit); UnitType.drawShadow(Unit); UnitType.drawSoftShadow(float,float,float,float) state.",
+      "return_type": "Dictionary"
+    },
     "SourceUnitTypeState.source_unit_type_estimate_dps_state": {
       "canonical_contract": "source_api_contracts.SourceUnitTypeState.source_unit_type_estimate_dps_state",
       "status": "active",

@@ -438011,6 +438011,720 @@
       },
       "runtime_proof": "/root/C08WeatherDrawNoiseProof",
       "rule": "Source-backed Weather.drawNoise(Texture,Color,float,float,float,float,float,float,float) state."
+    },
+    "source_unit_type_draw_shield_state_input": {
+      "status": "active",
+      "owner": "SourceUnitTypeState.source_unit_type_draw_shield_state",
+      "source_slice": "N2957",
+      "keys": {
+        "unit_null": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        float alpha = unit.shieldAlpha();",
+          "rule": "True when unit is null; explodes at the shieldAlpha read first.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_draw_shield_state"
+          ]
+        },
+        "shield_alpha": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        float alpha = unit.shieldAlpha();",
+          "rule": "unit.shieldAlpha() callee result, scaled by 0.7 into the color alpha.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_draw_shield_state"
+          ]
+        },
+        "hit_size": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        float radius = unit.hitSize() * 1.3f;",
+          "rule": "unit.hitSize() callee result; radius is hitSize * 1.3 float32.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_draw_shield_state"
+          ]
+        },
+        "unit_x": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        Fill.light(unit.x, unit.y, Lines.circleVertices(radius), radius,",
+          "rule": "Light center x, evaluated before circleVertices.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_draw_shield_state"
+          ]
+        },
+        "unit_y": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        Fill.light(unit.x, unit.y, Lines.circleVertices(radius), radius,",
+          "rule": "Light center y, evaluated before circleVertices.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_draw_shield_state"
+          ]
+        },
+        "type_null": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "            Tmp.c2.set(unit.type.shieldColor(unit)).lerp(Color.white, Mathf.clamp(unit.hitTime() / 2f)).a(0.7f * alpha)",
+          "rule": "True when unit.type is null; explodes after vertices computed.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_draw_shield_state"
+          ]
+        },
+        "shield_color_null": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "            Tmp.c2.set(unit.type.shieldColor(unit)).lerp(Color.white, Mathf.clamp(unit.hitTime() / 2f)).a(0.7f * alpha)",
+          "rule": "True when shieldColor(unit) returns null; Tmp.c2.set(null) explodes, prior kept.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_draw_shield_state"
+          ]
+        },
+        "shield_color": {
+          "type": "Color",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "            Tmp.c2.set(unit.type.shieldColor(unit)).lerp(Color.white, Mathf.clamp(unit.hitTime() / 2f)).a(0.7f * alpha)",
+          "rule": "shieldColor(unit) callee-result color lerped toward white.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_draw_shield_state"
+          ]
+        },
+        "hit_time": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "            Tmp.c2.set(unit.type.shieldColor(unit)).lerp(Color.white, Mathf.clamp(unit.hitTime() / 2f)).a(0.7f * alpha)",
+          "rule": "unit.hitTime() callee result; lerp factor clamp(hitTime / 2).",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_draw_shield_state"
+          ]
+        },
+        "tmp_c2_prior": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "            Tmp.c2.set(unit.type.shieldColor(unit)).lerp(Color.white, Mathf.clamp(unit.hitTime() / 2f)).a(0.7f * alpha)",
+          "rule": "Tmp.c2 value before the call; preserved on explosion legs.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_draw_shield_state"
+          ]
+        },
+        "fill_light_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        Fill.light(unit.x, unit.y, Lines.circleVertices(radius), radius,",
+          "rule": "True when Fill.light itself throws after the call.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_draw_shield_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UnitTypeDrawShieldProof",
+      "rule": "Source-backed UnitType.drawShield(Unit) state."
+    },
+    "source_unit_type_draw_shield_state_result": {
+      "status": "active",
+      "owner": "SourceUnitTypeState.source_unit_type_draw_shield_state",
+      "source_slice": "N2957",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        Fill.light(unit.x, unit.y, Lines.circleVertices(radius), radius,",
+          "rule": "Single fill_light op with center, vertices, radius, clear and final color.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_draw_shield_state"
+          ]
+        },
+        "radius": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        float radius = unit.hitSize() * 1.3f;",
+          "rule": "hitSize * 1.3 float32; null when unit null.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_draw_shield_state"
+          ]
+        },
+        "vertices": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        Fill.light(unit.x, unit.y, Lines.circleVertices(radius), radius,",
+          "rule": "11 + (int)(radius * 0.4f); null when unit null.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_draw_shield_state"
+          ]
+        },
+        "color": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "            Tmp.c2.set(unit.type.shieldColor(unit)).lerp(Color.white, Mathf.clamp(unit.hitTime() / 2f)).a(0.7f * alpha)",
+          "rule": "[r, g, b, a] after lerp to white and a(0.7 * alpha); null when thrown before.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_draw_shield_state"
+          ]
+        },
+        "tmp_c2": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "            Tmp.c2.set(unit.type.shieldColor(unit)).lerp(Color.white, Mathf.clamp(unit.hitTime() / 2f)).a(0.7f * alpha)",
+          "rule": "Tmp.c2 after the call: final color, or prior value on explosion legs.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_draw_shield_state"
+          ]
+        },
+        "thrown_error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        float alpha = unit.shieldAlpha();",
+          "rule": "NullPointerException / FillLightThrow token, else null.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_draw_shield_state"
+          ]
+        },
+        "thrown_stage": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        float alpha = unit.shieldAlpha();",
+          "rule": "shield_alpha, unit_type, tmp_c2_set or fill_light when thrown, else null.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_draw_shield_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UnitTypeDrawShieldProof",
+      "rule": "Source-backed UnitType.drawShield(Unit) state."
+    },
+    "source_unit_type_draw_shadow_state_input": {
+      "status": "active",
+      "owner": "SourceUnitTypeState.source_unit_type_draw_shadow_state",
+      "source_slice": "N2957",
+      "keys": {
+        "unit_null": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        float e = Mathf.clamp(unit.elevation, shadowElevation, 1f) * shadowElevationScl * (1f - unit.drownTime);",
+          "rule": "True when unit is null; explodes at the elevation read.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_draw_shadow_state"
+          ]
+        },
+        "elevation": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        float e = Mathf.clamp(unit.elevation, shadowElevation, 1f) * shadowElevationScl * (1f - unit.drownTime);",
+          "rule": "Unit elevation clamped to [shadowElevation, 1].",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_draw_shadow_state"
+          ]
+        },
+        "shadow_elevation": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        float e = Mathf.clamp(unit.elevation, shadowElevation, 1f) * shadowElevationScl * (1f - unit.drownTime);",
+          "rule": "Lower clamp bound, 0.11 after init default.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_draw_shadow_state"
+          ]
+        },
+        "shadow_elevation_scl": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        float e = Mathf.clamp(unit.elevation, shadowElevation, 1f) * shadowElevationScl * (1f - unit.drownTime);",
+          "rule": "Elevation scale, 1 default.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_draw_shadow_state"
+          ]
+        },
+        "drown_time": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        float e = Mathf.clamp(unit.elevation, shadowElevation, 1f) * shadowElevationScl * (1f - unit.drownTime);",
+          "rule": "Drown time; factor (1 - drownTime).",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_draw_shadow_state"
+          ]
+        },
+        "unit_x": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        float x = unit.x + shadowTX * e, y = unit.y + shadowTY * e;",
+          "rule": "Unit x; shadow x adds shadowTX (-12) * e.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_draw_shadow_state"
+          ]
+        },
+        "unit_y": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        float x = unit.x + shadowTX * e, y = unit.y + shadowTY * e;",
+          "rule": "Unit y; shadow y adds shadowTY (-13) * e.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_draw_shadow_state"
+          ]
+        },
+        "floor_null": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        Floor floor = world.floorWorld(x, y);",
+          "rule": "True when floorWorld returns null; explodes at canShadow, alpha kept.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_draw_shadow_state"
+          ]
+        },
+        "floor_can_shadow": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        float dest = floor.canShadow ? 1f : 0f;",
+          "rule": "Floor canShadow field; dest is 1 or 0.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_draw_shadow_state"
+          ]
+        },
+        "shadow_alpha": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        unit.shadowAlpha = unit.shadowAlpha < 0 ? dest : Mathf.approachDelta(unit.shadowAlpha, dest, 0.11f);",
+          "rule": "Prior unit.shadowAlpha; negative snaps to dest.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_draw_shadow_state"
+          ]
+        },
+        "time_delta": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        unit.shadowAlpha = unit.shadowAlpha < 0 ? dest : Mathf.approachDelta(unit.shadowAlpha, dest, 0.11f);",
+          "rule": "Time.delta scaling the 0.11 approach speed.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_draw_shadow_state"
+          ]
+        },
+        "shadow_region": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        Draw.rect(shadowRegion, unit.x + shadowTX * e, unit.y + shadowTY * e, unit.rotation - 90);",
+          "rule": "Shadow region token drawn in the rect.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_draw_shadow_state"
+          ]
+        },
+        "unit_rotation": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        Draw.rect(shadowRegion, unit.x + shadowTX * e, unit.y + shadowTY * e, unit.rotation - 90);",
+          "rule": "Unit rotation; rect angle is rotation - 90.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_draw_shadow_state"
+          ]
+        },
+        "rect_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        Draw.rect(shadowRegion, unit.x + shadowTX * e, unit.y + shadowTY * e, unit.rotation - 90);",
+          "rule": "True when Draw.rect throws; reset then never runs.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_draw_shadow_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UnitTypeDrawShadowProof",
+      "rule": "Source-backed UnitType.drawShadow(Unit) state."
+    },
+    "source_unit_type_draw_shadow_state_result": {
+      "status": "active",
+      "owner": "SourceUnitTypeState.source_unit_type_draw_shadow_state",
+      "source_slice": "N2957",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        Draw.color(Pal.shadow, Pal.shadow.a * unit.shadowAlpha);",
+          "rule": "draw_color, draw_rect, then draw_reset when reached.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_draw_shadow_state"
+          ]
+        },
+        "e": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        float e = Mathf.clamp(unit.elevation, shadowElevation, 1f) * shadowElevationScl * (1f - unit.drownTime);",
+          "rule": "Clamped scaled elevation factor; null when unit null.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_draw_shadow_state"
+          ]
+        },
+        "x": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        float x = unit.x + shadowTX * e, y = unit.y + shadowTY * e;",
+          "rule": "Shadow x = unit.x - 12 * e; null when unit null.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_draw_shadow_state"
+          ]
+        },
+        "y": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        float x = unit.x + shadowTX * e, y = unit.y + shadowTY * e;",
+          "rule": "Shadow y = unit.y - 13 * e; null when unit null.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_draw_shadow_state"
+          ]
+        },
+        "dest": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        float dest = floor.canShadow ? 1f : 0f;",
+          "rule": "1 when canShadow else 0; null when floor null or unit null.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_draw_shadow_state"
+          ]
+        },
+        "shadow_alpha": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        unit.shadowAlpha = unit.shadowAlpha < 0 ? dest : Mathf.approachDelta(unit.shadowAlpha, dest, 0.11f);",
+          "rule": "New shadowAlpha, or the old value when floor null; null when unit null.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_draw_shadow_state"
+          ]
+        },
+        "color_alpha": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        Draw.color(Pal.shadow, Pal.shadow.a * unit.shadowAlpha);",
+          "rule": "0.22 * new shadowAlpha; null when thrown before.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_draw_shadow_state"
+          ]
+        },
+        "rect_angle": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        Draw.rect(shadowRegion, unit.x + shadowTX * e, unit.y + shadowTY * e, unit.rotation - 90);",
+          "rule": "rotation - 90; null when thrown before.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_draw_shadow_state"
+          ]
+        },
+        "reset_called": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        Draw.color(Pal.shadow, Pal.shadow.a * unit.shadowAlpha);",
+          "rule": "True only when the final reset ran.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_draw_shadow_state"
+          ]
+        },
+        "thrown_error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        float e = Mathf.clamp(unit.elevation, shadowElevation, 1f) * shadowElevationScl * (1f - unit.drownTime);",
+          "rule": "NullPointerException / DrawRectThrow token, else null.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_draw_shadow_state"
+          ]
+        },
+        "thrown_stage": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        float e = Mathf.clamp(unit.elevation, shadowElevation, 1f) * shadowElevationScl * (1f - unit.drownTime);",
+          "rule": "unit_elevation, floor_can_shadow or draw_rect when thrown, else null.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_draw_shadow_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UnitTypeDrawShadowProof",
+      "rule": "Source-backed UnitType.drawShadow(Unit) state."
+    },
+    "source_unit_type_draw_soft_shadow_xy_state_input": {
+      "status": "active",
+      "owner": "SourceUnitTypeState.source_unit_type_draw_soft_shadow_xy_state",
+      "source_slice": "N2957",
+      "keys": {
+        "x": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "    public void drawSoftShadow(float x, float y, float rotation, float alpha){",
+          "rule": "Rect center x forwarded verbatim.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_draw_soft_shadow_xy_state"
+          ]
+        },
+        "y": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "    public void drawSoftShadow(float x, float y, float rotation, float alpha){",
+          "rule": "Rect center y forwarded verbatim.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_draw_soft_shadow_xy_state"
+          ]
+        },
+        "rotation": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        Draw.rect(softShadowRegion, x, y, size * rad * Draw.xscl, size * rad * Draw.yscl, rotation - 90);",
+          "rule": "Rotation; rect angle is rotation - 90.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_draw_soft_shadow_xy_state"
+          ]
+        },
+        "alpha": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        Draw.color(0, 0, 0, 0.4f * alpha);",
+          "rule": "Alpha scaled by 0.4 without clamp, negative included.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_draw_soft_shadow_xy_state"
+          ]
+        },
+        "region_null": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        float size = Math.max(region.width, region.height) * region.scl() * softShadowScl;",
+          "rule": "True when region is null; explodes after the color op.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_draw_soft_shadow_xy_state"
+          ]
+        },
+        "region_width": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        float size = Math.max(region.width, region.height) * region.scl() * softShadowScl;",
+          "rule": "Region width; size uses max of width and height.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_draw_soft_shadow_xy_state"
+          ]
+        },
+        "region_height": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        float size = Math.max(region.width, region.height) * region.scl() * softShadowScl;",
+          "rule": "Region height; size uses max of width and height.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_draw_soft_shadow_xy_state"
+          ]
+        },
+        "region_scale": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        float size = Math.max(region.width, region.height) * region.scl() * softShadowScl;",
+          "rule": "Region scale; region.scl() is scale * Draw.scl.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_draw_soft_shadow_xy_state"
+          ]
+        },
+        "draw_scl": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        float size = Math.max(region.width, region.height) * region.scl() * softShadowScl;",
+          "rule": "Draw.scl factor inside region.scl().",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_draw_soft_shadow_xy_state"
+          ]
+        },
+        "soft_shadow_scl": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        float size = Math.max(region.width, region.height) * region.scl() * softShadowScl;",
+          "rule": "Soft shadow scale, 1 default.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_draw_soft_shadow_xy_state"
+          ]
+        },
+        "soft_shadow_region": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        Draw.rect(softShadowRegion, x, y, size * rad * Draw.xscl, size * rad * Draw.yscl, rotation - 90);",
+          "rule": "Soft shadow region token drawn in the rect.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_draw_soft_shadow_xy_state"
+          ]
+        },
+        "draw_xscl": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        Draw.rect(softShadowRegion, x, y, size * rad * Draw.xscl, size * rad * Draw.yscl, rotation - 90);",
+          "rule": "Draw.xscl scaling the rect width.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_draw_soft_shadow_xy_state"
+          ]
+        },
+        "draw_yscl": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        Draw.rect(softShadowRegion, x, y, size * rad * Draw.xscl, size * rad * Draw.yscl, rotation - 90);",
+          "rule": "Draw.yscl scaling the rect height.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_draw_soft_shadow_xy_state"
+          ]
+        },
+        "rect_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        Draw.rect(softShadowRegion, x, y, size * rad * Draw.xscl, size * rad * Draw.yscl, rotation - 90);",
+          "rule": "True when Draw.rect throws; reset then never runs.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_draw_soft_shadow_xy_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UnitTypeDrawSoftShadowXyProof",
+      "rule": "Source-backed UnitType.drawSoftShadow(float,float,float,float) state."
+    },
+    "source_unit_type_draw_soft_shadow_xy_state_result": {
+      "status": "active",
+      "owner": "SourceUnitTypeState.source_unit_type_draw_soft_shadow_xy_state",
+      "source_slice": "N2957",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        Draw.color(0, 0, 0, 0.4f * alpha);",
+          "rule": "draw_color, draw_rect, then draw_reset when reached.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_draw_soft_shadow_xy_state"
+          ]
+        },
+        "color_alpha": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        Draw.color(0, 0, 0, 0.4f * alpha);",
+          "rule": "0.4 * alpha float32, unclamped.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_draw_soft_shadow_xy_state"
+          ]
+        },
+        "size": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        float size = Math.max(region.width, region.height) * region.scl() * softShadowScl;",
+          "rule": "max(region dims) * region.scl() * softShadowScl; null when region null.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_draw_soft_shadow_xy_state"
+          ]
+        },
+        "rect_width": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        Draw.rect(softShadowRegion, x, y, size * rad * Draw.xscl, size * rad * Draw.yscl, rotation - 90);",
+          "rule": "size * 1.6 * Draw.xscl; null when region null.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_draw_soft_shadow_xy_state"
+          ]
+        },
+        "rect_height": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        Draw.rect(softShadowRegion, x, y, size * rad * Draw.xscl, size * rad * Draw.yscl, rotation - 90);",
+          "rule": "size * 1.6 * Draw.yscl; null when region null.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_draw_soft_shadow_xy_state"
+          ]
+        },
+        "rect_angle": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        Draw.rect(softShadowRegion, x, y, size * rad * Draw.xscl, size * rad * Draw.yscl, rotation - 90);",
+          "rule": "rotation - 90; null when region null.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_draw_soft_shadow_xy_state"
+          ]
+        },
+        "reset_called": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        Draw.color(0, 0, 0, 0.4f * alpha);",
+          "rule": "True only when the final reset ran.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_draw_soft_shadow_xy_state"
+          ]
+        },
+        "thrown_error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        float size = Math.max(region.width, region.height) * region.scl() * softShadowScl;",
+          "rule": "NullPointerException / DrawRectThrow token, else null.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_draw_soft_shadow_xy_state"
+          ]
+        },
+        "thrown_stage": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        float size = Math.max(region.width, region.height) * region.scl() * softShadowScl;",
+          "rule": "region_width or draw_rect when thrown, else null.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_draw_soft_shadow_xy_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UnitTypeDrawSoftShadowXyProof",
+      "rule": "Source-backed UnitType.drawSoftShadow(float,float,float,float) state."
     }
   },
   "version": 1

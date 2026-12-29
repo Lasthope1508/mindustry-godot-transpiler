@@ -414201,6 +414201,1062 @@
         "test_reference_graph_and_actual_c08_weather_draw_noise"
       ],
       "runtime_proof": "/root/C08WeatherDrawNoiseProof"
+    },
+    "source_unit_type_draw_shield_state_input.unit_null": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_draw_shield_state",
+      "godot_symbol": "source_unit_type_draw_shield_state_input.unit_null",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.drawShield(Unit)",
+      "java_expr": "        float alpha = unit.shieldAlpha();",
+      "rule": "True when unit is null; explodes at the shieldAlpha read first.",
+      "tests": [
+        "test_c08_unit_type_draw_shield_registration",
+        "test_all_c08_unit_type_draw_shield_input_evidence_is_exact",
+        "test_unit_type_draw_shield_state",
+        "test_reference_graph_and_actual_c08_unit_type_draw_shield"
+      ],
+      "runtime_proof": "/root/C08UnitTypeDrawShieldProof"
+    },
+    "source_unit_type_draw_shield_state_input.shield_alpha": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_draw_shield_state",
+      "godot_symbol": "source_unit_type_draw_shield_state_input.shield_alpha",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.drawShield(Unit)",
+      "java_expr": "        float alpha = unit.shieldAlpha();",
+      "rule": "unit.shieldAlpha() callee result, scaled by 0.7 into the color alpha.",
+      "tests": [
+        "test_c08_unit_type_draw_shield_registration",
+        "test_all_c08_unit_type_draw_shield_input_evidence_is_exact",
+        "test_unit_type_draw_shield_state",
+        "test_reference_graph_and_actual_c08_unit_type_draw_shield"
+      ],
+      "runtime_proof": "/root/C08UnitTypeDrawShieldProof"
+    },
+    "source_unit_type_draw_shield_state_input.hit_size": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_draw_shield_state",
+      "godot_symbol": "source_unit_type_draw_shield_state_input.hit_size",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.drawShield(Unit)",
+      "java_expr": "        float radius = unit.hitSize() * 1.3f;",
+      "rule": "unit.hitSize() callee result; radius is hitSize * 1.3 float32.",
+      "tests": [
+        "test_c08_unit_type_draw_shield_registration",
+        "test_all_c08_unit_type_draw_shield_input_evidence_is_exact",
+        "test_unit_type_draw_shield_state",
+        "test_reference_graph_and_actual_c08_unit_type_draw_shield"
+      ],
+      "runtime_proof": "/root/C08UnitTypeDrawShieldProof"
+    },
+    "source_unit_type_draw_shield_state_input.unit_x": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_draw_shield_state",
+      "godot_symbol": "source_unit_type_draw_shield_state_input.unit_x",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.drawShield(Unit)",
+      "java_expr": "        Fill.light(unit.x, unit.y, Lines.circleVertices(radius), radius,",
+      "rule": "Light center x, evaluated before circleVertices.",
+      "tests": [
+        "test_c08_unit_type_draw_shield_registration",
+        "test_all_c08_unit_type_draw_shield_input_evidence_is_exact",
+        "test_unit_type_draw_shield_state",
+        "test_reference_graph_and_actual_c08_unit_type_draw_shield"
+      ],
+      "runtime_proof": "/root/C08UnitTypeDrawShieldProof"
+    },
+    "source_unit_type_draw_shield_state_input.unit_y": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_draw_shield_state",
+      "godot_symbol": "source_unit_type_draw_shield_state_input.unit_y",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.drawShield(Unit)",
+      "java_expr": "        Fill.light(unit.x, unit.y, Lines.circleVertices(radius), radius,",
+      "rule": "Light center y, evaluated before circleVertices.",
+      "tests": [
+        "test_c08_unit_type_draw_shield_registration",
+        "test_all_c08_unit_type_draw_shield_input_evidence_is_exact",
+        "test_unit_type_draw_shield_state",
+        "test_reference_graph_and_actual_c08_unit_type_draw_shield"
+      ],
+      "runtime_proof": "/root/C08UnitTypeDrawShieldProof"
+    },
+    "source_unit_type_draw_shield_state_input.type_null": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_draw_shield_state",
+      "godot_symbol": "source_unit_type_draw_shield_state_input.type_null",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.drawShield(Unit)",
+      "java_expr": "            Tmp.c2.set(unit.type.shieldColor(unit)).lerp(Color.white, Mathf.clamp(unit.hitTime() / 2f)).a(0.7f * alpha)",
+      "rule": "True when unit.type is null; explodes after vertices computed.",
+      "tests": [
+        "test_c08_unit_type_draw_shield_registration",
+        "test_all_c08_unit_type_draw_shield_input_evidence_is_exact",
+        "test_unit_type_draw_shield_state",
+        "test_reference_graph_and_actual_c08_unit_type_draw_shield"
+      ],
+      "runtime_proof": "/root/C08UnitTypeDrawShieldProof"
+    },
+    "source_unit_type_draw_shield_state_input.shield_color_null": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_draw_shield_state",
+      "godot_symbol": "source_unit_type_draw_shield_state_input.shield_color_null",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.drawShield(Unit)",
+      "java_expr": "            Tmp.c2.set(unit.type.shieldColor(unit)).lerp(Color.white, Mathf.clamp(unit.hitTime() / 2f)).a(0.7f * alpha)",
+      "rule": "True when shieldColor(unit) returns null; Tmp.c2.set(null) explodes, prior kept.",
+      "tests": [
+        "test_c08_unit_type_draw_shield_registration",
+        "test_all_c08_unit_type_draw_shield_input_evidence_is_exact",
+        "test_unit_type_draw_shield_state",
+        "test_reference_graph_and_actual_c08_unit_type_draw_shield"
+      ],
+      "runtime_proof": "/root/C08UnitTypeDrawShieldProof"
+    },
+    "source_unit_type_draw_shield_state_input.shield_color": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_draw_shield_state",
+      "godot_symbol": "source_unit_type_draw_shield_state_input.shield_color",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.drawShield(Unit)",
+      "java_expr": "            Tmp.c2.set(unit.type.shieldColor(unit)).lerp(Color.white, Mathf.clamp(unit.hitTime() / 2f)).a(0.7f * alpha)",
+      "rule": "shieldColor(unit) callee-result color lerped toward white.",
+      "tests": [
+        "test_c08_unit_type_draw_shield_registration",
+        "test_all_c08_unit_type_draw_shield_input_evidence_is_exact",
+        "test_unit_type_draw_shield_state",
+        "test_reference_graph_and_actual_c08_unit_type_draw_shield"
+      ],
+      "runtime_proof": "/root/C08UnitTypeDrawShieldProof"
+    },
+    "source_unit_type_draw_shield_state_input.hit_time": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_draw_shield_state",
+      "godot_symbol": "source_unit_type_draw_shield_state_input.hit_time",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.drawShield(Unit)",
+      "java_expr": "            Tmp.c2.set(unit.type.shieldColor(unit)).lerp(Color.white, Mathf.clamp(unit.hitTime() / 2f)).a(0.7f * alpha)",
+      "rule": "unit.hitTime() callee result; lerp factor clamp(hitTime / 2).",
+      "tests": [
+        "test_c08_unit_type_draw_shield_registration",
+        "test_all_c08_unit_type_draw_shield_input_evidence_is_exact",
+        "test_unit_type_draw_shield_state",
+        "test_reference_graph_and_actual_c08_unit_type_draw_shield"
+      ],
+      "runtime_proof": "/root/C08UnitTypeDrawShieldProof"
+    },
+    "source_unit_type_draw_shield_state_input.tmp_c2_prior": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_draw_shield_state",
+      "godot_symbol": "source_unit_type_draw_shield_state_input.tmp_c2_prior",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.drawShield(Unit)",
+      "java_expr": "            Tmp.c2.set(unit.type.shieldColor(unit)).lerp(Color.white, Mathf.clamp(unit.hitTime() / 2f)).a(0.7f * alpha)",
+      "rule": "Tmp.c2 value before the call; preserved on explosion legs.",
+      "tests": [
+        "test_c08_unit_type_draw_shield_registration",
+        "test_all_c08_unit_type_draw_shield_input_evidence_is_exact",
+        "test_unit_type_draw_shield_state",
+        "test_reference_graph_and_actual_c08_unit_type_draw_shield"
+      ],
+      "runtime_proof": "/root/C08UnitTypeDrawShieldProof"
+    },
+    "source_unit_type_draw_shield_state_input.fill_light_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_draw_shield_state",
+      "godot_symbol": "source_unit_type_draw_shield_state_input.fill_light_throws",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.drawShield(Unit)",
+      "java_expr": "        Fill.light(unit.x, unit.y, Lines.circleVertices(radius), radius,",
+      "rule": "True when Fill.light itself throws after the call.",
+      "tests": [
+        "test_c08_unit_type_draw_shield_registration",
+        "test_all_c08_unit_type_draw_shield_input_evidence_is_exact",
+        "test_unit_type_draw_shield_state",
+        "test_reference_graph_and_actual_c08_unit_type_draw_shield"
+      ],
+      "runtime_proof": "/root/C08UnitTypeDrawShieldProof"
+    },
+    "source_unit_type_draw_shield_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_draw_shield_state",
+      "godot_symbol": "source_unit_type_draw_shield_state_result.ops",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.drawShield(Unit)",
+      "java_expr": "        Fill.light(unit.x, unit.y, Lines.circleVertices(radius), radius,",
+      "rule": "Single fill_light op with center, vertices, radius, clear and final color.",
+      "tests": [
+        "test_c08_unit_type_draw_shield_registration",
+        "test_all_c08_unit_type_draw_shield_input_evidence_is_exact",
+        "test_unit_type_draw_shield_state",
+        "test_reference_graph_and_actual_c08_unit_type_draw_shield"
+      ],
+      "runtime_proof": "/root/C08UnitTypeDrawShieldProof"
+    },
+    "source_unit_type_draw_shield_state_result.radius": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_draw_shield_state",
+      "godot_symbol": "source_unit_type_draw_shield_state_result.radius",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.drawShield(Unit)",
+      "java_expr": "        float radius = unit.hitSize() * 1.3f;",
+      "rule": "hitSize * 1.3 float32; null when unit null.",
+      "tests": [
+        "test_c08_unit_type_draw_shield_registration",
+        "test_all_c08_unit_type_draw_shield_input_evidence_is_exact",
+        "test_unit_type_draw_shield_state",
+        "test_reference_graph_and_actual_c08_unit_type_draw_shield"
+      ],
+      "runtime_proof": "/root/C08UnitTypeDrawShieldProof"
+    },
+    "source_unit_type_draw_shield_state_result.vertices": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_draw_shield_state",
+      "godot_symbol": "source_unit_type_draw_shield_state_result.vertices",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.drawShield(Unit)",
+      "java_expr": "        Fill.light(unit.x, unit.y, Lines.circleVertices(radius), radius,",
+      "rule": "11 + (int)(radius * 0.4f); null when unit null.",
+      "tests": [
+        "test_c08_unit_type_draw_shield_registration",
+        "test_all_c08_unit_type_draw_shield_input_evidence_is_exact",
+        "test_unit_type_draw_shield_state",
+        "test_reference_graph_and_actual_c08_unit_type_draw_shield"
+      ],
+      "runtime_proof": "/root/C08UnitTypeDrawShieldProof"
+    },
+    "source_unit_type_draw_shield_state_result.color": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_draw_shield_state",
+      "godot_symbol": "source_unit_type_draw_shield_state_result.color",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.drawShield(Unit)",
+      "java_expr": "            Tmp.c2.set(unit.type.shieldColor(unit)).lerp(Color.white, Mathf.clamp(unit.hitTime() / 2f)).a(0.7f * alpha)",
+      "rule": "[r, g, b, a] after lerp to white and a(0.7 * alpha); null when thrown before.",
+      "tests": [
+        "test_c08_unit_type_draw_shield_registration",
+        "test_all_c08_unit_type_draw_shield_input_evidence_is_exact",
+        "test_unit_type_draw_shield_state",
+        "test_reference_graph_and_actual_c08_unit_type_draw_shield"
+      ],
+      "runtime_proof": "/root/C08UnitTypeDrawShieldProof"
+    },
+    "source_unit_type_draw_shield_state_result.tmp_c2": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_draw_shield_state",
+      "godot_symbol": "source_unit_type_draw_shield_state_result.tmp_c2",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.drawShield(Unit)",
+      "java_expr": "            Tmp.c2.set(unit.type.shieldColor(unit)).lerp(Color.white, Mathf.clamp(unit.hitTime() / 2f)).a(0.7f * alpha)",
+      "rule": "Tmp.c2 after the call: final color, or prior value on explosion legs.",
+      "tests": [
+        "test_c08_unit_type_draw_shield_registration",
+        "test_all_c08_unit_type_draw_shield_input_evidence_is_exact",
+        "test_unit_type_draw_shield_state",
+        "test_reference_graph_and_actual_c08_unit_type_draw_shield"
+      ],
+      "runtime_proof": "/root/C08UnitTypeDrawShieldProof"
+    },
+    "source_unit_type_draw_shield_state_result.thrown_error": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_draw_shield_state",
+      "godot_symbol": "source_unit_type_draw_shield_state_result.thrown_error",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.drawShield(Unit)",
+      "java_expr": "        float alpha = unit.shieldAlpha();",
+      "rule": "NullPointerException / FillLightThrow token, else null.",
+      "tests": [
+        "test_c08_unit_type_draw_shield_registration",
+        "test_all_c08_unit_type_draw_shield_input_evidence_is_exact",
+        "test_unit_type_draw_shield_state",
+        "test_reference_graph_and_actual_c08_unit_type_draw_shield"
+      ],
+      "runtime_proof": "/root/C08UnitTypeDrawShieldProof"
+    },
+    "source_unit_type_draw_shield_state_result.thrown_stage": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_draw_shield_state",
+      "godot_symbol": "source_unit_type_draw_shield_state_result.thrown_stage",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.drawShield(Unit)",
+      "java_expr": "        float alpha = unit.shieldAlpha();",
+      "rule": "shield_alpha, unit_type, tmp_c2_set or fill_light when thrown, else null.",
+      "tests": [
+        "test_c08_unit_type_draw_shield_registration",
+        "test_all_c08_unit_type_draw_shield_input_evidence_is_exact",
+        "test_unit_type_draw_shield_state",
+        "test_reference_graph_and_actual_c08_unit_type_draw_shield"
+      ],
+      "runtime_proof": "/root/C08UnitTypeDrawShieldProof"
+    },
+    "source_unit_type_draw_shadow_state_input.unit_null": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_draw_shadow_state",
+      "godot_symbol": "source_unit_type_draw_shadow_state_input.unit_null",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.drawShadow(Unit)",
+      "java_expr": "        float e = Mathf.clamp(unit.elevation, shadowElevation, 1f) * shadowElevationScl * (1f - unit.drownTime);",
+      "rule": "True when unit is null; explodes at the elevation read.",
+      "tests": [
+        "test_c08_unit_type_draw_shadow_registration",
+        "test_all_c08_unit_type_draw_shadow_input_evidence_is_exact",
+        "test_unit_type_draw_shadow_state",
+        "test_reference_graph_and_actual_c08_unit_type_draw_shadow"
+      ],
+      "runtime_proof": "/root/C08UnitTypeDrawShadowProof"
+    },
+    "source_unit_type_draw_shadow_state_input.elevation": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_draw_shadow_state",
+      "godot_symbol": "source_unit_type_draw_shadow_state_input.elevation",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.drawShadow(Unit)",
+      "java_expr": "        float e = Mathf.clamp(unit.elevation, shadowElevation, 1f) * shadowElevationScl * (1f - unit.drownTime);",
+      "rule": "Unit elevation clamped to [shadowElevation, 1].",
+      "tests": [
+        "test_c08_unit_type_draw_shadow_registration",
+        "test_all_c08_unit_type_draw_shadow_input_evidence_is_exact",
+        "test_unit_type_draw_shadow_state",
+        "test_reference_graph_and_actual_c08_unit_type_draw_shadow"
+      ],
+      "runtime_proof": "/root/C08UnitTypeDrawShadowProof"
+    },
+    "source_unit_type_draw_shadow_state_input.shadow_elevation": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_draw_shadow_state",
+      "godot_symbol": "source_unit_type_draw_shadow_state_input.shadow_elevation",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.drawShadow(Unit)",
+      "java_expr": "        float e = Mathf.clamp(unit.elevation, shadowElevation, 1f) * shadowElevationScl * (1f - unit.drownTime);",
+      "rule": "Lower clamp bound, 0.11 after init default.",
+      "tests": [
+        "test_c08_unit_type_draw_shadow_registration",
+        "test_all_c08_unit_type_draw_shadow_input_evidence_is_exact",
+        "test_unit_type_draw_shadow_state",
+        "test_reference_graph_and_actual_c08_unit_type_draw_shadow"
+      ],
+      "runtime_proof": "/root/C08UnitTypeDrawShadowProof"
+    },
+    "source_unit_type_draw_shadow_state_input.shadow_elevation_scl": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_draw_shadow_state",
+      "godot_symbol": "source_unit_type_draw_shadow_state_input.shadow_elevation_scl",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.drawShadow(Unit)",
+      "java_expr": "        float e = Mathf.clamp(unit.elevation, shadowElevation, 1f) * shadowElevationScl * (1f - unit.drownTime);",
+      "rule": "Elevation scale, 1 default.",
+      "tests": [
+        "test_c08_unit_type_draw_shadow_registration",
+        "test_all_c08_unit_type_draw_shadow_input_evidence_is_exact",
+        "test_unit_type_draw_shadow_state",
+        "test_reference_graph_and_actual_c08_unit_type_draw_shadow"
+      ],
+      "runtime_proof": "/root/C08UnitTypeDrawShadowProof"
+    },
+    "source_unit_type_draw_shadow_state_input.drown_time": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_draw_shadow_state",
+      "godot_symbol": "source_unit_type_draw_shadow_state_input.drown_time",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.drawShadow(Unit)",
+      "java_expr": "        float e = Mathf.clamp(unit.elevation, shadowElevation, 1f) * shadowElevationScl * (1f - unit.drownTime);",
+      "rule": "Drown time; factor (1 - drownTime).",
+      "tests": [
+        "test_c08_unit_type_draw_shadow_registration",
+        "test_all_c08_unit_type_draw_shadow_input_evidence_is_exact",
+        "test_unit_type_draw_shadow_state",
+        "test_reference_graph_and_actual_c08_unit_type_draw_shadow"
+      ],
+      "runtime_proof": "/root/C08UnitTypeDrawShadowProof"
+    },
+    "source_unit_type_draw_shadow_state_input.unit_x": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_draw_shadow_state",
+      "godot_symbol": "source_unit_type_draw_shadow_state_input.unit_x",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.drawShadow(Unit)",
+      "java_expr": "        float x = unit.x + shadowTX * e, y = unit.y + shadowTY * e;",
+      "rule": "Unit x; shadow x adds shadowTX (-12) * e.",
+      "tests": [
+        "test_c08_unit_type_draw_shadow_registration",
+        "test_all_c08_unit_type_draw_shadow_input_evidence_is_exact",
+        "test_unit_type_draw_shadow_state",
+        "test_reference_graph_and_actual_c08_unit_type_draw_shadow"
+      ],
+      "runtime_proof": "/root/C08UnitTypeDrawShadowProof"
+    },
+    "source_unit_type_draw_shadow_state_input.unit_y": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_draw_shadow_state",
+      "godot_symbol": "source_unit_type_draw_shadow_state_input.unit_y",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.drawShadow(Unit)",
+      "java_expr": "        float x = unit.x + shadowTX * e, y = unit.y + shadowTY * e;",
+      "rule": "Unit y; shadow y adds shadowTY (-13) * e.",
+      "tests": [
+        "test_c08_unit_type_draw_shadow_registration",
+        "test_all_c08_unit_type_draw_shadow_input_evidence_is_exact",
+        "test_unit_type_draw_shadow_state",
+        "test_reference_graph_and_actual_c08_unit_type_draw_shadow"
+      ],
+      "runtime_proof": "/root/C08UnitTypeDrawShadowProof"
+    },
+    "source_unit_type_draw_shadow_state_input.floor_null": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_draw_shadow_state",
+      "godot_symbol": "source_unit_type_draw_shadow_state_input.floor_null",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.drawShadow(Unit)",
+      "java_expr": "        Floor floor = world.floorWorld(x, y);",
+      "rule": "True when floorWorld returns null; explodes at canShadow, alpha kept.",
+      "tests": [
+        "test_c08_unit_type_draw_shadow_registration",
+        "test_all_c08_unit_type_draw_shadow_input_evidence_is_exact",
+        "test_unit_type_draw_shadow_state",
+        "test_reference_graph_and_actual_c08_unit_type_draw_shadow"
+      ],
+      "runtime_proof": "/root/C08UnitTypeDrawShadowProof"
+    },
+    "source_unit_type_draw_shadow_state_input.floor_can_shadow": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_draw_shadow_state",
+      "godot_symbol": "source_unit_type_draw_shadow_state_input.floor_can_shadow",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.drawShadow(Unit)",
+      "java_expr": "        float dest = floor.canShadow ? 1f : 0f;",
+      "rule": "Floor canShadow field; dest is 1 or 0.",
+      "tests": [
+        "test_c08_unit_type_draw_shadow_registration",
+        "test_all_c08_unit_type_draw_shadow_input_evidence_is_exact",
+        "test_unit_type_draw_shadow_state",
+        "test_reference_graph_and_actual_c08_unit_type_draw_shadow"
+      ],
+      "runtime_proof": "/root/C08UnitTypeDrawShadowProof"
+    },
+    "source_unit_type_draw_shadow_state_input.shadow_alpha": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_draw_shadow_state",
+      "godot_symbol": "source_unit_type_draw_shadow_state_input.shadow_alpha",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.drawShadow(Unit)",
+      "java_expr": "        unit.shadowAlpha = unit.shadowAlpha < 0 ? dest : Mathf.approachDelta(unit.shadowAlpha, dest, 0.11f);",
+      "rule": "Prior unit.shadowAlpha; negative snaps to dest.",
+      "tests": [
+        "test_c08_unit_type_draw_shadow_registration",
+        "test_all_c08_unit_type_draw_shadow_input_evidence_is_exact",
+        "test_unit_type_draw_shadow_state",
+        "test_reference_graph_and_actual_c08_unit_type_draw_shadow"
+      ],
+      "runtime_proof": "/root/C08UnitTypeDrawShadowProof"
+    },
+    "source_unit_type_draw_shadow_state_input.time_delta": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_draw_shadow_state",
+      "godot_symbol": "source_unit_type_draw_shadow_state_input.time_delta",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.drawShadow(Unit)",
+      "java_expr": "        unit.shadowAlpha = unit.shadowAlpha < 0 ? dest : Mathf.approachDelta(unit.shadowAlpha, dest, 0.11f);",
+      "rule": "Time.delta scaling the 0.11 approach speed.",
+      "tests": [
+        "test_c08_unit_type_draw_shadow_registration",
+        "test_all_c08_unit_type_draw_shadow_input_evidence_is_exact",
+        "test_unit_type_draw_shadow_state",
+        "test_reference_graph_and_actual_c08_unit_type_draw_shadow"
+      ],
+      "runtime_proof": "/root/C08UnitTypeDrawShadowProof"
+    },
+    "source_unit_type_draw_shadow_state_input.shadow_region": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_draw_shadow_state",
+      "godot_symbol": "source_unit_type_draw_shadow_state_input.shadow_region",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.drawShadow(Unit)",
+      "java_expr": "        Draw.rect(shadowRegion, unit.x + shadowTX * e, unit.y + shadowTY * e, unit.rotation - 90);",
+      "rule": "Shadow region token drawn in the rect.",
+      "tests": [
+        "test_c08_unit_type_draw_shadow_registration",
+        "test_all_c08_unit_type_draw_shadow_input_evidence_is_exact",
+        "test_unit_type_draw_shadow_state",
+        "test_reference_graph_and_actual_c08_unit_type_draw_shadow"
+      ],
+      "runtime_proof": "/root/C08UnitTypeDrawShadowProof"
+    },
+    "source_unit_type_draw_shadow_state_input.unit_rotation": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_draw_shadow_state",
+      "godot_symbol": "source_unit_type_draw_shadow_state_input.unit_rotation",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.drawShadow(Unit)",
+      "java_expr": "        Draw.rect(shadowRegion, unit.x + shadowTX * e, unit.y + shadowTY * e, unit.rotation - 90);",
+      "rule": "Unit rotation; rect angle is rotation - 90.",
+      "tests": [
+        "test_c08_unit_type_draw_shadow_registration",
+        "test_all_c08_unit_type_draw_shadow_input_evidence_is_exact",
+        "test_unit_type_draw_shadow_state",
+        "test_reference_graph_and_actual_c08_unit_type_draw_shadow"
+      ],
+      "runtime_proof": "/root/C08UnitTypeDrawShadowProof"
+    },
+    "source_unit_type_draw_shadow_state_input.rect_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_draw_shadow_state",
+      "godot_symbol": "source_unit_type_draw_shadow_state_input.rect_throws",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.drawShadow(Unit)",
+      "java_expr": "        Draw.rect(shadowRegion, unit.x + shadowTX * e, unit.y + shadowTY * e, unit.rotation - 90);",
+      "rule": "True when Draw.rect throws; reset then never runs.",
+      "tests": [
+        "test_c08_unit_type_draw_shadow_registration",
+        "test_all_c08_unit_type_draw_shadow_input_evidence_is_exact",
+        "test_unit_type_draw_shadow_state",
+        "test_reference_graph_and_actual_c08_unit_type_draw_shadow"
+      ],
+      "runtime_proof": "/root/C08UnitTypeDrawShadowProof"
+    },
+    "source_unit_type_draw_shadow_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_draw_shadow_state",
+      "godot_symbol": "source_unit_type_draw_shadow_state_result.ops",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.drawShadow(Unit)",
+      "java_expr": "        Draw.color(Pal.shadow, Pal.shadow.a * unit.shadowAlpha);",
+      "rule": "draw_color, draw_rect, then draw_reset when reached.",
+      "tests": [
+        "test_c08_unit_type_draw_shadow_registration",
+        "test_all_c08_unit_type_draw_shadow_input_evidence_is_exact",
+        "test_unit_type_draw_shadow_state",
+        "test_reference_graph_and_actual_c08_unit_type_draw_shadow"
+      ],
+      "runtime_proof": "/root/C08UnitTypeDrawShadowProof"
+    },
+    "source_unit_type_draw_shadow_state_result.e": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_draw_shadow_state",
+      "godot_symbol": "source_unit_type_draw_shadow_state_result.e",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.drawShadow(Unit)",
+      "java_expr": "        float e = Mathf.clamp(unit.elevation, shadowElevation, 1f) * shadowElevationScl * (1f - unit.drownTime);",
+      "rule": "Clamped scaled elevation factor; null when unit null.",
+      "tests": [
+        "test_c08_unit_type_draw_shadow_registration",
+        "test_all_c08_unit_type_draw_shadow_input_evidence_is_exact",
+        "test_unit_type_draw_shadow_state",
+        "test_reference_graph_and_actual_c08_unit_type_draw_shadow"
+      ],
+      "runtime_proof": "/root/C08UnitTypeDrawShadowProof"
+    },
+    "source_unit_type_draw_shadow_state_result.x": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_draw_shadow_state",
+      "godot_symbol": "source_unit_type_draw_shadow_state_result.x",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.drawShadow(Unit)",
+      "java_expr": "        float x = unit.x + shadowTX * e, y = unit.y + shadowTY * e;",
+      "rule": "Shadow x = unit.x - 12 * e; null when unit null.",
+      "tests": [
+        "test_c08_unit_type_draw_shadow_registration",
+        "test_all_c08_unit_type_draw_shadow_input_evidence_is_exact",
+        "test_unit_type_draw_shadow_state",
+        "test_reference_graph_and_actual_c08_unit_type_draw_shadow"
+      ],
+      "runtime_proof": "/root/C08UnitTypeDrawShadowProof"
+    },
+    "source_unit_type_draw_shadow_state_result.y": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_draw_shadow_state",
+      "godot_symbol": "source_unit_type_draw_shadow_state_result.y",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.drawShadow(Unit)",
+      "java_expr": "        float x = unit.x + shadowTX * e, y = unit.y + shadowTY * e;",
+      "rule": "Shadow y = unit.y - 13 * e; null when unit null.",
+      "tests": [
+        "test_c08_unit_type_draw_shadow_registration",
+        "test_all_c08_unit_type_draw_shadow_input_evidence_is_exact",
+        "test_unit_type_draw_shadow_state",
+        "test_reference_graph_and_actual_c08_unit_type_draw_shadow"
+      ],
+      "runtime_proof": "/root/C08UnitTypeDrawShadowProof"
+    },
+    "source_unit_type_draw_shadow_state_result.dest": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_draw_shadow_state",
+      "godot_symbol": "source_unit_type_draw_shadow_state_result.dest",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.drawShadow(Unit)",
+      "java_expr": "        float dest = floor.canShadow ? 1f : 0f;",
+      "rule": "1 when canShadow else 0; null when floor null or unit null.",
+      "tests": [
+        "test_c08_unit_type_draw_shadow_registration",
+        "test_all_c08_unit_type_draw_shadow_input_evidence_is_exact",
+        "test_unit_type_draw_shadow_state",
+        "test_reference_graph_and_actual_c08_unit_type_draw_shadow"
+      ],
+      "runtime_proof": "/root/C08UnitTypeDrawShadowProof"
+    },
+    "source_unit_type_draw_shadow_state_result.shadow_alpha": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_draw_shadow_state",
+      "godot_symbol": "source_unit_type_draw_shadow_state_result.shadow_alpha",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.drawShadow(Unit)",
+      "java_expr": "        unit.shadowAlpha = unit.shadowAlpha < 0 ? dest : Mathf.approachDelta(unit.shadowAlpha, dest, 0.11f);",
+      "rule": "New shadowAlpha, or the old value when floor null; null when unit null.",
+      "tests": [
+        "test_c08_unit_type_draw_shadow_registration",
+        "test_all_c08_unit_type_draw_shadow_input_evidence_is_exact",
+        "test_unit_type_draw_shadow_state",
+        "test_reference_graph_and_actual_c08_unit_type_draw_shadow"
+      ],
+      "runtime_proof": "/root/C08UnitTypeDrawShadowProof"
+    },
+    "source_unit_type_draw_shadow_state_result.color_alpha": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_draw_shadow_state",
+      "godot_symbol": "source_unit_type_draw_shadow_state_result.color_alpha",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.drawShadow(Unit)",
+      "java_expr": "        Draw.color(Pal.shadow, Pal.shadow.a * unit.shadowAlpha);",
+      "rule": "0.22 * new shadowAlpha; null when thrown before.",
+      "tests": [
+        "test_c08_unit_type_draw_shadow_registration",
+        "test_all_c08_unit_type_draw_shadow_input_evidence_is_exact",
+        "test_unit_type_draw_shadow_state",
+        "test_reference_graph_and_actual_c08_unit_type_draw_shadow"
+      ],
+      "runtime_proof": "/root/C08UnitTypeDrawShadowProof"
+    },
+    "source_unit_type_draw_shadow_state_result.rect_angle": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_draw_shadow_state",
+      "godot_symbol": "source_unit_type_draw_shadow_state_result.rect_angle",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.drawShadow(Unit)",
+      "java_expr": "        Draw.rect(shadowRegion, unit.x + shadowTX * e, unit.y + shadowTY * e, unit.rotation - 90);",
+      "rule": "rotation - 90; null when thrown before.",
+      "tests": [
+        "test_c08_unit_type_draw_shadow_registration",
+        "test_all_c08_unit_type_draw_shadow_input_evidence_is_exact",
+        "test_unit_type_draw_shadow_state",
+        "test_reference_graph_and_actual_c08_unit_type_draw_shadow"
+      ],
+      "runtime_proof": "/root/C08UnitTypeDrawShadowProof"
+    },
+    "source_unit_type_draw_shadow_state_result.reset_called": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_draw_shadow_state",
+      "godot_symbol": "source_unit_type_draw_shadow_state_result.reset_called",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.drawShadow(Unit)",
+      "java_expr": "        Draw.color(Pal.shadow, Pal.shadow.a * unit.shadowAlpha);",
+      "rule": "True only when the final reset ran.",
+      "tests": [
+        "test_c08_unit_type_draw_shadow_registration",
+        "test_all_c08_unit_type_draw_shadow_input_evidence_is_exact",
+        "test_unit_type_draw_shadow_state",
+        "test_reference_graph_and_actual_c08_unit_type_draw_shadow"
+      ],
+      "runtime_proof": "/root/C08UnitTypeDrawShadowProof"
+    },
+    "source_unit_type_draw_shadow_state_result.thrown_error": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_draw_shadow_state",
+      "godot_symbol": "source_unit_type_draw_shadow_state_result.thrown_error",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.drawShadow(Unit)",
+      "java_expr": "        float e = Mathf.clamp(unit.elevation, shadowElevation, 1f) * shadowElevationScl * (1f - unit.drownTime);",
+      "rule": "NullPointerException / DrawRectThrow token, else null.",
+      "tests": [
+        "test_c08_unit_type_draw_shadow_registration",
+        "test_all_c08_unit_type_draw_shadow_input_evidence_is_exact",
+        "test_unit_type_draw_shadow_state",
+        "test_reference_graph_and_actual_c08_unit_type_draw_shadow"
+      ],
+      "runtime_proof": "/root/C08UnitTypeDrawShadowProof"
+    },
+    "source_unit_type_draw_shadow_state_result.thrown_stage": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_draw_shadow_state",
+      "godot_symbol": "source_unit_type_draw_shadow_state_result.thrown_stage",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.drawShadow(Unit)",
+      "java_expr": "        float e = Mathf.clamp(unit.elevation, shadowElevation, 1f) * shadowElevationScl * (1f - unit.drownTime);",
+      "rule": "unit_elevation, floor_can_shadow or draw_rect when thrown, else null.",
+      "tests": [
+        "test_c08_unit_type_draw_shadow_registration",
+        "test_all_c08_unit_type_draw_shadow_input_evidence_is_exact",
+        "test_unit_type_draw_shadow_state",
+        "test_reference_graph_and_actual_c08_unit_type_draw_shadow"
+      ],
+      "runtime_proof": "/root/C08UnitTypeDrawShadowProof"
+    },
+    "source_unit_type_draw_soft_shadow_xy_state_input.x": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_draw_soft_shadow_xy_state",
+      "godot_symbol": "source_unit_type_draw_soft_shadow_xy_state_input.x",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.drawSoftShadow(float,float,float,float)",
+      "java_expr": "    public void drawSoftShadow(float x, float y, float rotation, float alpha){",
+      "rule": "Rect center x forwarded verbatim.",
+      "tests": [
+        "test_c08_unit_type_draw_soft_shadow_xy_registration",
+        "test_all_c08_unit_type_draw_soft_shadow_xy_input_evidence_is_exact",
+        "test_unit_type_draw_soft_shadow_xy_state",
+        "test_reference_graph_and_actual_c08_unit_type_draw_soft_shadow_xy"
+      ],
+      "runtime_proof": "/root/C08UnitTypeDrawSoftShadowXyProof"
+    },
+    "source_unit_type_draw_soft_shadow_xy_state_input.y": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_draw_soft_shadow_xy_state",
+      "godot_symbol": "source_unit_type_draw_soft_shadow_xy_state_input.y",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.drawSoftShadow(float,float,float,float)",
+      "java_expr": "    public void drawSoftShadow(float x, float y, float rotation, float alpha){",
+      "rule": "Rect center y forwarded verbatim.",
+      "tests": [
+        "test_c08_unit_type_draw_soft_shadow_xy_registration",
+        "test_all_c08_unit_type_draw_soft_shadow_xy_input_evidence_is_exact",
+        "test_unit_type_draw_soft_shadow_xy_state",
+        "test_reference_graph_and_actual_c08_unit_type_draw_soft_shadow_xy"
+      ],
+      "runtime_proof": "/root/C08UnitTypeDrawSoftShadowXyProof"
+    },
+    "source_unit_type_draw_soft_shadow_xy_state_input.rotation": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_draw_soft_shadow_xy_state",
+      "godot_symbol": "source_unit_type_draw_soft_shadow_xy_state_input.rotation",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.drawSoftShadow(float,float,float,float)",
+      "java_expr": "        Draw.rect(softShadowRegion, x, y, size * rad * Draw.xscl, size * rad * Draw.yscl, rotation - 90);",
+      "rule": "Rotation; rect angle is rotation - 90.",
+      "tests": [
+        "test_c08_unit_type_draw_soft_shadow_xy_registration",
+        "test_all_c08_unit_type_draw_soft_shadow_xy_input_evidence_is_exact",
+        "test_unit_type_draw_soft_shadow_xy_state",
+        "test_reference_graph_and_actual_c08_unit_type_draw_soft_shadow_xy"
+      ],
+      "runtime_proof": "/root/C08UnitTypeDrawSoftShadowXyProof"
+    },
+    "source_unit_type_draw_soft_shadow_xy_state_input.alpha": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_draw_soft_shadow_xy_state",
+      "godot_symbol": "source_unit_type_draw_soft_shadow_xy_state_input.alpha",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.drawSoftShadow(float,float,float,float)",
+      "java_expr": "        Draw.color(0, 0, 0, 0.4f * alpha);",
+      "rule": "Alpha scaled by 0.4 without clamp, negative included.",
+      "tests": [
+        "test_c08_unit_type_draw_soft_shadow_xy_registration",
+        "test_all_c08_unit_type_draw_soft_shadow_xy_input_evidence_is_exact",
+        "test_unit_type_draw_soft_shadow_xy_state",
+        "test_reference_graph_and_actual_c08_unit_type_draw_soft_shadow_xy"
+      ],
+      "runtime_proof": "/root/C08UnitTypeDrawSoftShadowXyProof"
+    },
+    "source_unit_type_draw_soft_shadow_xy_state_input.region_null": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_draw_soft_shadow_xy_state",
+      "godot_symbol": "source_unit_type_draw_soft_shadow_xy_state_input.region_null",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.drawSoftShadow(float,float,float,float)",
+      "java_expr": "        float size = Math.max(region.width, region.height) * region.scl() * softShadowScl;",
+      "rule": "True when region is null; explodes after the color op.",
+      "tests": [
+        "test_c08_unit_type_draw_soft_shadow_xy_registration",
+        "test_all_c08_unit_type_draw_soft_shadow_xy_input_evidence_is_exact",
+        "test_unit_type_draw_soft_shadow_xy_state",
+        "test_reference_graph_and_actual_c08_unit_type_draw_soft_shadow_xy"
+      ],
+      "runtime_proof": "/root/C08UnitTypeDrawSoftShadowXyProof"
+    },
+    "source_unit_type_draw_soft_shadow_xy_state_input.region_width": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_draw_soft_shadow_xy_state",
+      "godot_symbol": "source_unit_type_draw_soft_shadow_xy_state_input.region_width",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.drawSoftShadow(float,float,float,float)",
+      "java_expr": "        float size = Math.max(region.width, region.height) * region.scl() * softShadowScl;",
+      "rule": "Region width; size uses max of width and height.",
+      "tests": [
+        "test_c08_unit_type_draw_soft_shadow_xy_registration",
+        "test_all_c08_unit_type_draw_soft_shadow_xy_input_evidence_is_exact",
+        "test_unit_type_draw_soft_shadow_xy_state",
+        "test_reference_graph_and_actual_c08_unit_type_draw_soft_shadow_xy"
+      ],
+      "runtime_proof": "/root/C08UnitTypeDrawSoftShadowXyProof"
+    },
+    "source_unit_type_draw_soft_shadow_xy_state_input.region_height": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_draw_soft_shadow_xy_state",
+      "godot_symbol": "source_unit_type_draw_soft_shadow_xy_state_input.region_height",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.drawSoftShadow(float,float,float,float)",
+      "java_expr": "        float size = Math.max(region.width, region.height) * region.scl() * softShadowScl;",
+      "rule": "Region height; size uses max of width and height.",
+      "tests": [
+        "test_c08_unit_type_draw_soft_shadow_xy_registration",
+        "test_all_c08_unit_type_draw_soft_shadow_xy_input_evidence_is_exact",
+        "test_unit_type_draw_soft_shadow_xy_state",
+        "test_reference_graph_and_actual_c08_unit_type_draw_soft_shadow_xy"
+      ],
+      "runtime_proof": "/root/C08UnitTypeDrawSoftShadowXyProof"
+    },
+    "source_unit_type_draw_soft_shadow_xy_state_input.region_scale": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_draw_soft_shadow_xy_state",
+      "godot_symbol": "source_unit_type_draw_soft_shadow_xy_state_input.region_scale",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.drawSoftShadow(float,float,float,float)",
+      "java_expr": "        float size = Math.max(region.width, region.height) * region.scl() * softShadowScl;",
+      "rule": "Region scale; region.scl() is scale * Draw.scl.",
+      "tests": [
+        "test_c08_unit_type_draw_soft_shadow_xy_registration",
+        "test_all_c08_unit_type_draw_soft_shadow_xy_input_evidence_is_exact",
+        "test_unit_type_draw_soft_shadow_xy_state",
+        "test_reference_graph_and_actual_c08_unit_type_draw_soft_shadow_xy"
+      ],
+      "runtime_proof": "/root/C08UnitTypeDrawSoftShadowXyProof"
+    },
+    "source_unit_type_draw_soft_shadow_xy_state_input.draw_scl": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_draw_soft_shadow_xy_state",
+      "godot_symbol": "source_unit_type_draw_soft_shadow_xy_state_input.draw_scl",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.drawSoftShadow(float,float,float,float)",
+      "java_expr": "        float size = Math.max(region.width, region.height) * region.scl() * softShadowScl;",
+      "rule": "Draw.scl factor inside region.scl().",
+      "tests": [
+        "test_c08_unit_type_draw_soft_shadow_xy_registration",
+        "test_all_c08_unit_type_draw_soft_shadow_xy_input_evidence_is_exact",
+        "test_unit_type_draw_soft_shadow_xy_state",
+        "test_reference_graph_and_actual_c08_unit_type_draw_soft_shadow_xy"
+      ],
+      "runtime_proof": "/root/C08UnitTypeDrawSoftShadowXyProof"
+    },
+    "source_unit_type_draw_soft_shadow_xy_state_input.soft_shadow_scl": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_draw_soft_shadow_xy_state",
+      "godot_symbol": "source_unit_type_draw_soft_shadow_xy_state_input.soft_shadow_scl",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.drawSoftShadow(float,float,float,float)",
+      "java_expr": "        float size = Math.max(region.width, region.height) * region.scl() * softShadowScl;",
+      "rule": "Soft shadow scale, 1 default.",
+      "tests": [
+        "test_c08_unit_type_draw_soft_shadow_xy_registration",
+        "test_all_c08_unit_type_draw_soft_shadow_xy_input_evidence_is_exact",
+        "test_unit_type_draw_soft_shadow_xy_state",
+        "test_reference_graph_and_actual_c08_unit_type_draw_soft_shadow_xy"
+      ],
+      "runtime_proof": "/root/C08UnitTypeDrawSoftShadowXyProof"
+    },
+    "source_unit_type_draw_soft_shadow_xy_state_input.soft_shadow_region": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_draw_soft_shadow_xy_state",
+      "godot_symbol": "source_unit_type_draw_soft_shadow_xy_state_input.soft_shadow_region",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.drawSoftShadow(float,float,float,float)",
+      "java_expr": "        Draw.rect(softShadowRegion, x, y, size * rad * Draw.xscl, size * rad * Draw.yscl, rotation - 90);",
+      "rule": "Soft shadow region token drawn in the rect.",
+      "tests": [
+        "test_c08_unit_type_draw_soft_shadow_xy_registration",
+        "test_all_c08_unit_type_draw_soft_shadow_xy_input_evidence_is_exact",
+        "test_unit_type_draw_soft_shadow_xy_state",
+        "test_reference_graph_and_actual_c08_unit_type_draw_soft_shadow_xy"
+      ],
+      "runtime_proof": "/root/C08UnitTypeDrawSoftShadowXyProof"
+    },
+    "source_unit_type_draw_soft_shadow_xy_state_input.draw_xscl": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_draw_soft_shadow_xy_state",
+      "godot_symbol": "source_unit_type_draw_soft_shadow_xy_state_input.draw_xscl",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.drawSoftShadow(float,float,float,float)",
+      "java_expr": "        Draw.rect(softShadowRegion, x, y, size * rad * Draw.xscl, size * rad * Draw.yscl, rotation - 90);",
+      "rule": "Draw.xscl scaling the rect width.",
+      "tests": [
+        "test_c08_unit_type_draw_soft_shadow_xy_registration",
+        "test_all_c08_unit_type_draw_soft_shadow_xy_input_evidence_is_exact",
+        "test_unit_type_draw_soft_shadow_xy_state",
+        "test_reference_graph_and_actual_c08_unit_type_draw_soft_shadow_xy"
+      ],
+      "runtime_proof": "/root/C08UnitTypeDrawSoftShadowXyProof"
+    },
+    "source_unit_type_draw_soft_shadow_xy_state_input.draw_yscl": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_draw_soft_shadow_xy_state",
+      "godot_symbol": "source_unit_type_draw_soft_shadow_xy_state_input.draw_yscl",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.drawSoftShadow(float,float,float,float)",
+      "java_expr": "        Draw.rect(softShadowRegion, x, y, size * rad * Draw.xscl, size * rad * Draw.yscl, rotation - 90);",
+      "rule": "Draw.yscl scaling the rect height.",
+      "tests": [
+        "test_c08_unit_type_draw_soft_shadow_xy_registration",
+        "test_all_c08_unit_type_draw_soft_shadow_xy_input_evidence_is_exact",
+        "test_unit_type_draw_soft_shadow_xy_state",
+        "test_reference_graph_and_actual_c08_unit_type_draw_soft_shadow_xy"
+      ],
+      "runtime_proof": "/root/C08UnitTypeDrawSoftShadowXyProof"
+    },
+    "source_unit_type_draw_soft_shadow_xy_state_input.rect_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_draw_soft_shadow_xy_state",
+      "godot_symbol": "source_unit_type_draw_soft_shadow_xy_state_input.rect_throws",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.drawSoftShadow(float,float,float,float)",
+      "java_expr": "        Draw.rect(softShadowRegion, x, y, size * rad * Draw.xscl, size * rad * Draw.yscl, rotation - 90);",
+      "rule": "True when Draw.rect throws; reset then never runs.",
+      "tests": [
+        "test_c08_unit_type_draw_soft_shadow_xy_registration",
+        "test_all_c08_unit_type_draw_soft_shadow_xy_input_evidence_is_exact",
+        "test_unit_type_draw_soft_shadow_xy_state",
+        "test_reference_graph_and_actual_c08_unit_type_draw_soft_shadow_xy"
+      ],
+      "runtime_proof": "/root/C08UnitTypeDrawSoftShadowXyProof"
+    },
+    "source_unit_type_draw_soft_shadow_xy_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_draw_soft_shadow_xy_state",
+      "godot_symbol": "source_unit_type_draw_soft_shadow_xy_state_result.ops",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.drawSoftShadow(float,float,float,float)",
+      "java_expr": "        Draw.color(0, 0, 0, 0.4f * alpha);",
+      "rule": "draw_color, draw_rect, then draw_reset when reached.",
+      "tests": [
+        "test_c08_unit_type_draw_soft_shadow_xy_registration",
+        "test_all_c08_unit_type_draw_soft_shadow_xy_input_evidence_is_exact",
+        "test_unit_type_draw_soft_shadow_xy_state",
+        "test_reference_graph_and_actual_c08_unit_type_draw_soft_shadow_xy"
+      ],
+      "runtime_proof": "/root/C08UnitTypeDrawSoftShadowXyProof"
+    },
+    "source_unit_type_draw_soft_shadow_xy_state_result.color_alpha": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_draw_soft_shadow_xy_state",
+      "godot_symbol": "source_unit_type_draw_soft_shadow_xy_state_result.color_alpha",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.drawSoftShadow(float,float,float,float)",
+      "java_expr": "        Draw.color(0, 0, 0, 0.4f * alpha);",
+      "rule": "0.4 * alpha float32, unclamped.",
+      "tests": [
+        "test_c08_unit_type_draw_soft_shadow_xy_registration",
+        "test_all_c08_unit_type_draw_soft_shadow_xy_input_evidence_is_exact",
+        "test_unit_type_draw_soft_shadow_xy_state",
+        "test_reference_graph_and_actual_c08_unit_type_draw_soft_shadow_xy"
+      ],
+      "runtime_proof": "/root/C08UnitTypeDrawSoftShadowXyProof"
+    },
+    "source_unit_type_draw_soft_shadow_xy_state_result.size": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_draw_soft_shadow_xy_state",
+      "godot_symbol": "source_unit_type_draw_soft_shadow_xy_state_result.size",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.drawSoftShadow(float,float,float,float)",
+      "java_expr": "        float size = Math.max(region.width, region.height) * region.scl() * softShadowScl;",
+      "rule": "max(region dims) * region.scl() * softShadowScl; null when region null.",
+      "tests": [
+        "test_c08_unit_type_draw_soft_shadow_xy_registration",
+        "test_all_c08_unit_type_draw_soft_shadow_xy_input_evidence_is_exact",
+        "test_unit_type_draw_soft_shadow_xy_state",
+        "test_reference_graph_and_actual_c08_unit_type_draw_soft_shadow_xy"
+      ],
+      "runtime_proof": "/root/C08UnitTypeDrawSoftShadowXyProof"
+    },
+    "source_unit_type_draw_soft_shadow_xy_state_result.rect_width": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_draw_soft_shadow_xy_state",
+      "godot_symbol": "source_unit_type_draw_soft_shadow_xy_state_result.rect_width",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.drawSoftShadow(float,float,float,float)",
+      "java_expr": "        Draw.rect(softShadowRegion, x, y, size * rad * Draw.xscl, size * rad * Draw.yscl, rotation - 90);",
+      "rule": "size * 1.6 * Draw.xscl; null when region null.",
+      "tests": [
+        "test_c08_unit_type_draw_soft_shadow_xy_registration",
+        "test_all_c08_unit_type_draw_soft_shadow_xy_input_evidence_is_exact",
+        "test_unit_type_draw_soft_shadow_xy_state",
+        "test_reference_graph_and_actual_c08_unit_type_draw_soft_shadow_xy"
+      ],
+      "runtime_proof": "/root/C08UnitTypeDrawSoftShadowXyProof"
+    },
+    "source_unit_type_draw_soft_shadow_xy_state_result.rect_height": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_draw_soft_shadow_xy_state",
+      "godot_symbol": "source_unit_type_draw_soft_shadow_xy_state_result.rect_height",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.drawSoftShadow(float,float,float,float)",
+      "java_expr": "        Draw.rect(softShadowRegion, x, y, size * rad * Draw.xscl, size * rad * Draw.yscl, rotation - 90);",
+      "rule": "size * 1.6 * Draw.yscl; null when region null.",
+      "tests": [
+        "test_c08_unit_type_draw_soft_shadow_xy_registration",
+        "test_all_c08_unit_type_draw_soft_shadow_xy_input_evidence_is_exact",
+        "test_unit_type_draw_soft_shadow_xy_state",
+        "test_reference_graph_and_actual_c08_unit_type_draw_soft_shadow_xy"
+      ],
+      "runtime_proof": "/root/C08UnitTypeDrawSoftShadowXyProof"
+    },
+    "source_unit_type_draw_soft_shadow_xy_state_result.rect_angle": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_draw_soft_shadow_xy_state",
+      "godot_symbol": "source_unit_type_draw_soft_shadow_xy_state_result.rect_angle",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.drawSoftShadow(float,float,float,float)",
+      "java_expr": "        Draw.rect(softShadowRegion, x, y, size * rad * Draw.xscl, size * rad * Draw.yscl, rotation - 90);",
+      "rule": "rotation - 90; null when region null.",
+      "tests": [
+        "test_c08_unit_type_draw_soft_shadow_xy_registration",
+        "test_all_c08_unit_type_draw_soft_shadow_xy_input_evidence_is_exact",
+        "test_unit_type_draw_soft_shadow_xy_state",
+        "test_reference_graph_and_actual_c08_unit_type_draw_soft_shadow_xy"
+      ],
+      "runtime_proof": "/root/C08UnitTypeDrawSoftShadowXyProof"
+    },
+    "source_unit_type_draw_soft_shadow_xy_state_result.reset_called": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_draw_soft_shadow_xy_state",
+      "godot_symbol": "source_unit_type_draw_soft_shadow_xy_state_result.reset_called",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.drawSoftShadow(float,float,float,float)",
+      "java_expr": "        Draw.color(0, 0, 0, 0.4f * alpha);",
+      "rule": "True only when the final reset ran.",
+      "tests": [
+        "test_c08_unit_type_draw_soft_shadow_xy_registration",
+        "test_all_c08_unit_type_draw_soft_shadow_xy_input_evidence_is_exact",
+        "test_unit_type_draw_soft_shadow_xy_state",
+        "test_reference_graph_and_actual_c08_unit_type_draw_soft_shadow_xy"
+      ],
+      "runtime_proof": "/root/C08UnitTypeDrawSoftShadowXyProof"
+    },
+    "source_unit_type_draw_soft_shadow_xy_state_result.thrown_error": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_draw_soft_shadow_xy_state",
+      "godot_symbol": "source_unit_type_draw_soft_shadow_xy_state_result.thrown_error",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.drawSoftShadow(float,float,float,float)",
+      "java_expr": "        float size = Math.max(region.width, region.height) * region.scl() * softShadowScl;",
+      "rule": "NullPointerException / DrawRectThrow token, else null.",
+      "tests": [
+        "test_c08_unit_type_draw_soft_shadow_xy_registration",
+        "test_all_c08_unit_type_draw_soft_shadow_xy_input_evidence_is_exact",
+        "test_unit_type_draw_soft_shadow_xy_state",
+        "test_reference_graph_and_actual_c08_unit_type_draw_soft_shadow_xy"
+      ],
+      "runtime_proof": "/root/C08UnitTypeDrawSoftShadowXyProof"
+    },
+    "source_unit_type_draw_soft_shadow_xy_state_result.thrown_stage": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_draw_soft_shadow_xy_state",
+      "godot_symbol": "source_unit_type_draw_soft_shadow_xy_state_result.thrown_stage",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.drawSoftShadow(float,float,float,float)",
+      "java_expr": "        float size = Math.max(region.width, region.height) * region.scl() * softShadowScl;",
+      "rule": "region_width or draw_rect when thrown, else null.",
+      "tests": [
+        "test_c08_unit_type_draw_soft_shadow_xy_registration",
+        "test_all_c08_unit_type_draw_soft_shadow_xy_input_evidence_is_exact",
+        "test_unit_type_draw_soft_shadow_xy_state",
+        "test_reference_graph_and_actual_c08_unit_type_draw_soft_shadow_xy"
+      ],
+      "runtime_proof": "/root/C08UnitTypeDrawSoftShadowXyProof"
     }
   },
   "version": 1

@@ -1391,6 +1391,81 @@ static func source_unit_type_get_regions_to_outline_state(weapons: Array, parts:
 	return {"out": out, "weapon_part_count": weapon_part_count, "part_count": part_count}
 
 
+# UnitType.drawShield(Unit) (N2957,
+# UnitType.java:1645-1652): ops-descriptor
+# pure-draw frame (precedent N2923/N2924).
+# alpha = unit.shieldAlpha() first, radius =
+# unit.hitSize() * 1.3; Fill.light args evaluate
+# x, y, Lines.circleVertices(radius) =
+# 11 + (int)(radius * 0.4f), radius, Color.clear,
+# then Tmp.c2.set(unit.type.shieldColor(unit))
+# .lerp(white, clamp(hitTime/2)).a(0.7*alpha):
+# lerp alpha overwritten by a(). A null type or
+# null shield color explodes after vertices are
+# computed, Tmp.c2 keeping its prior value on
+# the set(null) leg. Before drawShadow and the
+# drawSoftShadow delegates (Java order).
+static func source_unit_type_draw_shield_state(unit_null: bool, shield_alpha: float, hit_size: float, unit_x: float, unit_y: float, type_null: bool, shield_color_null: bool, shield_color: Color, hit_time: float, tmp_c2_prior: Variant, fill_light_throws: bool) -> Dictionary:
+	if unit_null:
+		return {"ops": [], "radius": null, "vertices": null, "color": null, "tmp_c2": tmp_c2_prior, "thrown_error": "NullPointerException", "thrown_stage": "shield_alpha"}
+	var f32 := func(v: float) -> float: return PackedFloat32Array([v])[0]
+	var radius: float = f32.call(hit_size * f32.call(1.3))
+	var vertices: int = 11 + int(f32.call(radius * f32.call(0.4)))
+	if type_null:
+		return {"ops": [], "radius": radius, "vertices": vertices, "color": null, "tmp_c2": tmp_c2_prior, "thrown_error": "NullPointerException", "thrown_stage": "unit_type"}
+	if shield_color_null:
+		return {"ops": [], "radius": radius, "vertices": vertices, "color": null, "tmp_c2": tmp_c2_prior, "thrown_error": "NullPointerException", "thrown_stage": "tmp_c2_set"}
+	var t: float = f32.call(hit_time / 2.0)
+	var clamped: float = t if is_nan(t) else clampf(t, 0.0, 1.0)
+	var color: Array = [f32.call(shield_color.r + f32.call((1.0 - shield_color.r) * clamped)), f32.call(shield_color.g + f32.call((1.0 - shield_color.g) * clamped)), f32.call(shield_color.b + f32.call((1.0 - shield_color.b) * clamped)), f32.call(f32.call(0.7) * shield_alpha)]
+	var ops: Array = [["fill_light", unit_x, unit_y, vertices, radius, "clear", color]]
+	if fill_light_throws:
+		return {"ops": ops, "radius": radius, "vertices": vertices, "color": color, "tmp_c2": color, "thrown_error": "FillLightThrow", "thrown_stage": "fill_light"}
+	return {"ops": ops, "radius": radius, "vertices": vertices, "color": color, "tmp_c2": color, "thrown_error": null, "thrown_stage": null}
+
+
+# UnitType.drawShadow(Unit) (N2957,
+# UnitType.java:1654-1666): ops-descriptor.
+# TRAP (mutation in draw): shadowAlpha snaps
+# to dest when negative, else approachDelta
+# 0.11 * Time.delta toward dest; dest follows
+# the floor canShadow field, a null floor
+# exploding before the assignment so the old
+# alpha survives. e = clamp(elevation,
+# shadowElevation, 1) * shadowElevationScl *
+# (1 - drownTime), offset shadowTX/TY = -12/-13
+# recomputed in the rect call. Color alpha is
+# Pal.shadow.a (0.22) * shadowAlpha; reset
+# last, rect throw leaves the color stuck.
+# After drawShield, before drawSoftShadow.
+static func source_unit_type_draw_shadow_state(unit_null: bool, elevation: float, shadow_elevation: float, shadow_elevation_scl: float, drown_time: float, unit_x: float, unit_y: float, floor_null: bool, floor_can_shadow: bool, shadow_alpha: float, time_delta: float, shadow_region: Variant, unit_rotation: float, rect_throws: bool) -> Dictionary:
+	if unit_null:
+		return {"ops": [], "e": null, "x": null, "y": null, "dest": null, "shadow_alpha": null, "color_alpha": null, "rect_angle": null, "reset_called": false, "thrown_error": "NullPointerException", "thrown_stage": "unit_elevation"}
+	var f32 := func(v: float) -> float: return PackedFloat32Array([v])[0]
+	var clamped_e: float = elevation if is_nan(elevation) else clampf(elevation, shadow_elevation, 1.0)
+	var e: float = f32.call(f32.call(clamped_e * shadow_elevation_scl) * f32.call(1.0 - drown_time))
+	var x: float = f32.call(unit_x + f32.call(-12.0 * e))
+	var y: float = f32.call(unit_y + f32.call(-13.0 * e))
+	if floor_null:
+		return {"ops": [], "e": e, "x": x, "y": y, "dest": null, "shadow_alpha": shadow_alpha, "color_alpha": null, "rect_angle": null, "reset_called": false, "thrown_error": "NullPointerException", "thrown_stage": "floor_can_shadow"}
+	var dest: float = 1.0 if floor_can_shadow else 0.0
+	var new_alpha: float
+	if shadow_alpha < 0.0:
+		new_alpha = dest
+	else:
+		var step: float = f32.call(time_delta * f32.call(0.11))
+		var diff: float = f32.call(dest - shadow_alpha)
+		var clamped_diff: float = diff if is_nan(diff) else clampf(diff, -step, step)
+		new_alpha = f32.call(shadow_alpha + clamped_diff)
+	var color_alpha: float = f32.call(f32.call(0.22) * new_alpha)
+	var rect_angle: float = f32.call(unit_rotation - 90.0)
+	var ops: Array = [["draw_color", "shadow", color_alpha], ["draw_rect", shadow_region, x, y, rect_angle]]
+	if rect_throws:
+		return {"ops": ops, "e": e, "x": x, "y": y, "dest": dest, "shadow_alpha": new_alpha, "color_alpha": color_alpha, "rect_angle": rect_angle, "reset_called": false, "thrown_error": "DrawRectThrow", "thrown_stage": "draw_rect"}
+	ops.append(["draw_reset"])
+	return {"ops": ops, "e": e, "x": x, "y": y, "dest": dest, "shadow_alpha": new_alpha, "color_alpha": color_alpha, "rect_angle": rect_angle, "reset_called": true, "thrown_error": null, "thrown_stage": null}
+
+
 # UnitType.drawSoftShadow(Unit) (N2921,
 # UnitType.java:1668-1670): delegate descriptor
 # inserting the default alpha of exactly 1; the
@@ -1425,6 +1500,35 @@ static func source_unit_type_draw_soft_shadow_alpha_state(unit_null: bool, unit_
 	if delegate_throws:
 		return {"ops": ops, "alpha_forwarded": alpha, "rotation_forwarded": unit_rotation, "thrown_error": "DelegateThrow", "thrown_stage": "delegate"}
 	return {"ops": ops, "alpha_forwarded": alpha, "rotation_forwarded": unit_rotation, "thrown_error": null, "thrown_stage": null}
+
+
+# UnitType.drawSoftShadow(float, float, float,
+# float) (N2957, UnitType.java:1676-1682):
+# ops-descriptor; the real body behind the two
+# N2921 delegates. Draw.color(0, 0, 0,
+# 0.4 * alpha) first with alpha unclamped, so
+# a null region explodes at region.width after
+# the color is set. size = max(region.width,
+# region.height) * region.scl() (scale *
+# Draw.scl) * softShadowScl; rect size * 1.6 *
+# Draw.xscl/yscl at rotation - 90; reset last,
+# rect throw leaves the color stuck. After the
+# alpha delegate, before drawTrail.
+static func source_unit_type_draw_soft_shadow_xy_state(x: float, y: float, rotation: float, alpha: float, region_null: bool, region_width: int, region_height: int, region_scale: float, draw_scl: float, soft_shadow_scl: float, soft_shadow_region: Variant, draw_xscl: float, draw_yscl: float, rect_throws: bool) -> Dictionary:
+	var f32 := func(v: float) -> float: return PackedFloat32Array([v])[0]
+	var color_alpha: float = f32.call(f32.call(0.4) * alpha)
+	var ops: Array = [["draw_color", 0.0, 0.0, 0.0, color_alpha]]
+	if region_null:
+		return {"ops": ops, "color_alpha": color_alpha, "size": null, "rect_width": null, "rect_height": null, "rect_angle": null, "reset_called": false, "thrown_error": "NullPointerException", "thrown_stage": "region_width"}
+	var size: float = f32.call(f32.call(float(maxi(region_width, region_height)) * f32.call(region_scale * draw_scl)) * soft_shadow_scl)
+	var rect_width: float = f32.call(f32.call(size * f32.call(1.6)) * draw_xscl)
+	var rect_height: float = f32.call(f32.call(size * f32.call(1.6)) * draw_yscl)
+	var rect_angle: float = f32.call(rotation - 90.0)
+	ops.append(["draw_rect", soft_shadow_region, x, y, rect_width, rect_height, rect_angle])
+	if rect_throws:
+		return {"ops": ops, "color_alpha": color_alpha, "size": size, "rect_width": rect_width, "rect_height": rect_height, "rect_angle": rect_angle, "reset_called": false, "thrown_error": "DrawRectThrow", "thrown_stage": "draw_rect"}
+	ops.append(["draw_reset"])
+	return {"ops": ops, "color_alpha": color_alpha, "size": size, "rect_width": rect_width, "rect_height": rect_height, "rect_angle": rect_angle, "reset_called": true, "thrown_error": null, "thrown_stage": null}
 
 
 # UnitType.drawTrail(Unit) (N2950,
