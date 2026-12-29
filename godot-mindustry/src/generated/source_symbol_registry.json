@@ -418393,6 +418393,1238 @@
         "test_reference_graph_and_actual_c08_weather_draw_splashes"
       ],
       "runtime_proof": "/root/C08WeatherDrawSplashesProof"
+    },
+    "source_particle_weather_draw_over_state_input.use_wind_vector": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_particle_weather_draw_over_state",
+      "godot_symbol": "source_particle_weather_draw_over_state_input.use_wind_vector",
+      "java_source": "core/src/mindustry/type/weather/ParticleWeather.java",
+      "java_method": "ParticleWeather.drawOver(WeatherState)",
+      "java_expr": "        if(useWindVector){",
+      "rule": "Selects windVector leg versus field xspeed/yspeed.",
+      "tests": [
+        "test_c08_particle_weather_draw_over_registration",
+        "test_all_c08_particle_weather_draw_over_input_evidence_is_exact",
+        "test_particle_weather_draw_over_state",
+        "test_reference_graph_and_actual_c08_particle_weather_draw_over"
+      ],
+      "runtime_proof": "/root/C08ParticleWeatherDrawOverProof"
+    },
+    "source_particle_weather_draw_over_state_input.base_speed": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_particle_weather_draw_over_state",
+      "godot_symbol": "source_particle_weather_draw_over_state_input.base_speed",
+      "java_source": "core/src/mindustry/type/weather/ParticleWeather.java",
+      "java_method": "ParticleWeather.drawOver(WeatherState)",
+      "java_expr": "            float speed = baseSpeed * state.intensity;",
+      "rule": "Wind speed scale; also drawNoise speed factor when not wind-vector.",
+      "tests": [
+        "test_c08_particle_weather_draw_over_registration",
+        "test_all_c08_particle_weather_draw_over_input_evidence_is_exact",
+        "test_particle_weather_draw_over_state",
+        "test_reference_graph_and_actual_c08_particle_weather_draw_over"
+      ],
+      "runtime_proof": "/root/C08ParticleWeatherDrawOverProof"
+    },
+    "source_particle_weather_draw_over_state_input.state_null": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_particle_weather_draw_over_state",
+      "godot_symbol": "source_particle_weather_draw_over_state_input.state_null",
+      "java_source": "core/src/mindustry/type/weather/ParticleWeather.java",
+      "java_method": "ParticleWeather.drawOver(WeatherState)",
+      "java_expr": "            float speed = baseSpeed * state.intensity;",
+      "rule": "True when state is null; explodes only where state fields are read.",
+      "tests": [
+        "test_c08_particle_weather_draw_over_registration",
+        "test_all_c08_particle_weather_draw_over_input_evidence_is_exact",
+        "test_particle_weather_draw_over_state",
+        "test_reference_graph_and_actual_c08_particle_weather_draw_over"
+      ],
+      "runtime_proof": "/root/C08ParticleWeatherDrawOverProof"
+    },
+    "source_particle_weather_draw_over_state_input.state_intensity": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_particle_weather_draw_over_state",
+      "godot_symbol": "source_particle_weather_draw_over_state_input.state_intensity",
+      "java_source": "core/src/mindustry/type/weather/ParticleWeather.java",
+      "java_method": "ParticleWeather.drawOver(WeatherState)",
+      "java_expr": "            float speed = baseSpeed * state.intensity;",
+      "rule": "state.intensity for wind speed and both callee calls.",
+      "tests": [
+        "test_c08_particle_weather_draw_over_registration",
+        "test_all_c08_particle_weather_draw_over_input_evidence_is_exact",
+        "test_particle_weather_draw_over_state",
+        "test_reference_graph_and_actual_c08_particle_weather_draw_over"
+      ],
+      "runtime_proof": "/root/C08ParticleWeatherDrawOverProof"
+    },
+    "source_particle_weather_draw_over_state_input.wind_vector_x": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_particle_weather_draw_over_state",
+      "godot_symbol": "source_particle_weather_draw_over_state_input.wind_vector_x",
+      "java_source": "core/src/mindustry/type/weather/ParticleWeather.java",
+      "java_method": "ParticleWeather.drawOver(WeatherState)",
+      "java_expr": "            windx = state.windVector.x * speed;",
+      "rule": "state.windVector.x scaled by speed.",
+      "tests": [
+        "test_c08_particle_weather_draw_over_registration",
+        "test_all_c08_particle_weather_draw_over_input_evidence_is_exact",
+        "test_particle_weather_draw_over_state",
+        "test_reference_graph_and_actual_c08_particle_weather_draw_over"
+      ],
+      "runtime_proof": "/root/C08ParticleWeatherDrawOverProof"
+    },
+    "source_particle_weather_draw_over_state_input.wind_vector_y": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_particle_weather_draw_over_state",
+      "godot_symbol": "source_particle_weather_draw_over_state_input.wind_vector_y",
+      "java_source": "core/src/mindustry/type/weather/ParticleWeather.java",
+      "java_method": "ParticleWeather.drawOver(WeatherState)",
+      "java_expr": "            windy = state.windVector.y * speed;",
+      "rule": "state.windVector.y scaled by speed.",
+      "tests": [
+        "test_c08_particle_weather_draw_over_registration",
+        "test_all_c08_particle_weather_draw_over_input_evidence_is_exact",
+        "test_particle_weather_draw_over_state",
+        "test_reference_graph_and_actual_c08_particle_weather_draw_over"
+      ],
+      "runtime_proof": "/root/C08ParticleWeatherDrawOverProof"
+    },
+    "source_particle_weather_draw_over_state_input.xspeed": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_particle_weather_draw_over_state",
+      "godot_symbol": "source_particle_weather_draw_over_state_input.xspeed",
+      "java_source": "core/src/mindustry/type/weather/ParticleWeather.java",
+      "java_method": "ParticleWeather.drawOver(WeatherState)",
+      "java_expr": "            windx = this.xspeed;",
+      "rule": "Field wind x when not useWindVector.",
+      "tests": [
+        "test_c08_particle_weather_draw_over_registration",
+        "test_all_c08_particle_weather_draw_over_input_evidence_is_exact",
+        "test_particle_weather_draw_over_state",
+        "test_reference_graph_and_actual_c08_particle_weather_draw_over"
+      ],
+      "runtime_proof": "/root/C08ParticleWeatherDrawOverProof"
+    },
+    "source_particle_weather_draw_over_state_input.yspeed": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_particle_weather_draw_over_state",
+      "godot_symbol": "source_particle_weather_draw_over_state_input.yspeed",
+      "java_source": "core/src/mindustry/type/weather/ParticleWeather.java",
+      "java_method": "ParticleWeather.drawOver(WeatherState)",
+      "java_expr": "            windy = this.yspeed;",
+      "rule": "Field wind y when not useWindVector.",
+      "tests": [
+        "test_c08_particle_weather_draw_over_registration",
+        "test_all_c08_particle_weather_draw_over_input_evidence_is_exact",
+        "test_particle_weather_draw_over_state",
+        "test_reference_graph_and_actual_c08_particle_weather_draw_over"
+      ],
+      "runtime_proof": "/root/C08ParticleWeatherDrawOverProof"
+    },
+    "source_particle_weather_draw_over_state_input.draw_noise": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_particle_weather_draw_over_state",
+      "godot_symbol": "source_particle_weather_draw_over_state_input.draw_noise",
+      "java_source": "core/src/mindustry/type/weather/ParticleWeather.java",
+      "java_method": "ParticleWeather.drawOver(WeatherState)",
+      "java_expr": "        if(drawNoise){",
+      "rule": "Enables the noise texture/layer leg.",
+      "tests": [
+        "test_c08_particle_weather_draw_over_registration",
+        "test_all_c08_particle_weather_draw_over_input_evidence_is_exact",
+        "test_particle_weather_draw_over_state",
+        "test_reference_graph_and_actual_c08_particle_weather_draw_over"
+      ],
+      "runtime_proof": "/root/C08ParticleWeatherDrawOverProof"
+    },
+    "source_particle_weather_draw_over_state_input.noise_null": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_particle_weather_draw_over_state",
+      "godot_symbol": "source_particle_weather_draw_over_state_input.noise_null",
+      "java_source": "core/src/mindustry/type/weather/ParticleWeather.java",
+      "java_method": "ParticleWeather.drawOver(WeatherState)",
+      "java_expr": "            if(noise == null){",
+      "rule": "True when noise texture not yet loaded; triggers lazy assets.get.",
+      "tests": [
+        "test_c08_particle_weather_draw_over_registration",
+        "test_all_c08_particle_weather_draw_over_input_evidence_is_exact",
+        "test_particle_weather_draw_over_state",
+        "test_reference_graph_and_actual_c08_particle_weather_draw_over"
+      ],
+      "runtime_proof": "/root/C08ParticleWeatherDrawOverProof"
+    },
+    "source_particle_weather_draw_over_state_input.assets_null": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_particle_weather_draw_over_state",
+      "godot_symbol": "source_particle_weather_draw_over_state_input.assets_null",
+      "java_source": "core/src/mindustry/type/weather/ParticleWeather.java",
+      "java_method": "ParticleWeather.drawOver(WeatherState)",
+      "java_expr": "                noise = Core.assets.get(\"sprites/\" + noisePath + \".png\", Texture.class);",
+      "rule": "True when Core.assets is null; explodes at get before assignment.",
+      "tests": [
+        "test_c08_particle_weather_draw_over_registration",
+        "test_all_c08_particle_weather_draw_over_input_evidence_is_exact",
+        "test_particle_weather_draw_over_state",
+        "test_reference_graph_and_actual_c08_particle_weather_draw_over"
+      ],
+      "runtime_proof": "/root/C08ParticleWeatherDrawOverProof"
+    },
+    "source_particle_weather_draw_over_state_input.noise_path": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_particle_weather_draw_over_state",
+      "godot_symbol": "source_particle_weather_draw_over_state_input.noise_path",
+      "java_source": "core/src/mindustry/type/weather/ParticleWeather.java",
+      "java_method": "ParticleWeather.drawOver(WeatherState)",
+      "java_expr": "                noise = Core.assets.get(\"sprites/\" + noisePath + \".png\", Texture.class);",
+      "rule": "noisePath inside sprites/<path>.png asset key.",
+      "tests": [
+        "test_c08_particle_weather_draw_over_registration",
+        "test_all_c08_particle_weather_draw_over_input_evidence_is_exact",
+        "test_particle_weather_draw_over_state",
+        "test_reference_graph_and_actual_c08_particle_weather_draw_over"
+      ],
+      "runtime_proof": "/root/C08ParticleWeatherDrawOverProof"
+    },
+    "source_particle_weather_draw_over_state_input.noise_token": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_particle_weather_draw_over_state",
+      "godot_symbol": "source_particle_weather_draw_over_state_input.noise_token",
+      "java_source": "core/src/mindustry/type/weather/ParticleWeather.java",
+      "java_method": "ParticleWeather.drawOver(WeatherState)",
+      "java_expr": "                noise = Core.assets.get(\"sprites/\" + noisePath + \".png\", Texture.class);",
+      "rule": "Texture token returned by assets.get, assigned before wrap/filter.",
+      "tests": [
+        "test_c08_particle_weather_draw_over_registration",
+        "test_all_c08_particle_weather_draw_over_input_evidence_is_exact",
+        "test_particle_weather_draw_over_state",
+        "test_reference_graph_and_actual_c08_particle_weather_draw_over"
+      ],
+      "runtime_proof": "/root/C08ParticleWeatherDrawOverProof"
+    },
+    "source_particle_weather_draw_over_state_input.assets_get_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_particle_weather_draw_over_state",
+      "godot_symbol": "source_particle_weather_draw_over_state_input.assets_get_throws",
+      "java_source": "core/src/mindustry/type/weather/ParticleWeather.java",
+      "java_method": "ParticleWeather.drawOver(WeatherState)",
+      "java_expr": "                noise = Core.assets.get(\"sprites/\" + noisePath + \".png\", Texture.class);",
+      "rule": "True when assets.get throws; noise stays null.",
+      "tests": [
+        "test_c08_particle_weather_draw_over_registration",
+        "test_all_c08_particle_weather_draw_over_input_evidence_is_exact",
+        "test_particle_weather_draw_over_state",
+        "test_reference_graph_and_actual_c08_particle_weather_draw_over"
+      ],
+      "runtime_proof": "/root/C08ParticleWeatherDrawOverProof"
+    },
+    "source_particle_weather_draw_over_state_input.set_wrap_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_particle_weather_draw_over_state",
+      "godot_symbol": "source_particle_weather_draw_over_state_input.set_wrap_throws",
+      "java_source": "core/src/mindustry/type/weather/ParticleWeather.java",
+      "java_method": "ParticleWeather.drawOver(WeatherState)",
+      "java_expr": "                noise.setWrap(TextureWrap.repeat);",
+      "rule": "True when setWrap throws after assignment; filter never runs.",
+      "tests": [
+        "test_c08_particle_weather_draw_over_registration",
+        "test_all_c08_particle_weather_draw_over_input_evidence_is_exact",
+        "test_particle_weather_draw_over_state",
+        "test_reference_graph_and_actual_c08_particle_weather_draw_over"
+      ],
+      "runtime_proof": "/root/C08ParticleWeatherDrawOverProof"
+    },
+    "source_particle_weather_draw_over_state_input.set_filter_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_particle_weather_draw_over_state",
+      "godot_symbol": "source_particle_weather_draw_over_state_input.set_filter_throws",
+      "java_source": "core/src/mindustry/type/weather/ParticleWeather.java",
+      "java_method": "ParticleWeather.drawOver(WeatherState)",
+      "java_expr": "                noise.setFilter(TextureFilter.linear);",
+      "rule": "True when setFilter throws after assignment and wrap.",
+      "tests": [
+        "test_c08_particle_weather_draw_over_registration",
+        "test_all_c08_particle_weather_draw_over_input_evidence_is_exact",
+        "test_particle_weather_draw_over_state",
+        "test_reference_graph_and_actual_c08_particle_weather_draw_over"
+      ],
+      "runtime_proof": "/root/C08ParticleWeatherDrawOverProof"
+    },
+    "source_particle_weather_draw_over_state_input.noise_color_null": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_particle_weather_draw_over_state",
+      "godot_symbol": "source_particle_weather_draw_over_state_input.noise_color_null",
+      "java_source": "core/src/mindustry/type/weather/ParticleWeather.java",
+      "java_method": "ParticleWeather.drawOver(WeatherState)",
+      "java_expr": "            Color col = Tmp.c1.set(noiseColor);",
+      "rule": "True when noiseColor is null; explodes at Tmp.c1.set after load ops.",
+      "tests": [
+        "test_c08_particle_weather_draw_over_registration",
+        "test_all_c08_particle_weather_draw_over_input_evidence_is_exact",
+        "test_particle_weather_draw_over_state",
+        "test_reference_graph_and_actual_c08_particle_weather_draw_over"
+      ],
+      "runtime_proof": "/root/C08ParticleWeatherDrawOverProof"
+    },
+    "source_particle_weather_draw_over_state_input.noise_color": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_particle_weather_draw_over_state",
+      "godot_symbol": "source_particle_weather_draw_over_state_input.noise_color",
+      "java_source": "core/src/mindustry/type/weather/ParticleWeather.java",
+      "java_method": "ParticleWeather.drawOver(WeatherState)",
+      "java_expr": "            Color col = Tmp.c1.set(noiseColor);",
+      "rule": "Original noise color passed to every drawNoise layer unchanged.",
+      "tests": [
+        "test_c08_particle_weather_draw_over_registration",
+        "test_all_c08_particle_weather_draw_over_input_evidence_is_exact",
+        "test_particle_weather_draw_over_state",
+        "test_reference_graph_and_actual_c08_particle_weather_draw_over"
+      ],
+      "runtime_proof": "/root/C08ParticleWeatherDrawOverProof"
+    },
+    "source_particle_weather_draw_over_state_input.prior_c1": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_particle_weather_draw_over_state",
+      "godot_symbol": "source_particle_weather_draw_over_state_input.prior_c1",
+      "java_source": "core/src/mindustry/type/weather/ParticleWeather.java",
+      "java_method": "ParticleWeather.drawOver(WeatherState)",
+      "java_expr": "            Color col = Tmp.c1.set(noiseColor);",
+      "rule": "Prior Tmp.c1 kept when noise leg is off or set explodes.",
+      "tests": [
+        "test_c08_particle_weather_draw_over_registration",
+        "test_all_c08_particle_weather_draw_over_input_evidence_is_exact",
+        "test_particle_weather_draw_over_state",
+        "test_reference_graph_and_actual_c08_particle_weather_draw_over"
+      ],
+      "runtime_proof": "/root/C08ParticleWeatherDrawOverProof"
+    },
+    "source_particle_weather_draw_over_state_input.noise_layers": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_particle_weather_draw_over_state",
+      "godot_symbol": "source_particle_weather_draw_over_state_input.noise_layers",
+      "java_source": "core/src/mindustry/type/weather/ParticleWeather.java",
+      "java_method": "ParticleWeather.drawOver(WeatherState)",
+      "java_expr": "            for(int i = 0; i < noiseLayers; i++){",
+      "rule": "Layer loop count; nonpositive still loads texture and sets col.",
+      "tests": [
+        "test_c08_particle_weather_draw_over_registration",
+        "test_all_c08_particle_weather_draw_over_input_evidence_is_exact",
+        "test_particle_weather_draw_over_state",
+        "test_reference_graph_and_actual_c08_particle_weather_draw_over"
+      ],
+      "runtime_proof": "/root/C08ParticleWeatherDrawOverProof"
+    },
+    "source_particle_weather_draw_over_state_input.noise_scale": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_particle_weather_draw_over_state",
+      "godot_symbol": "source_particle_weather_draw_over_state_input.noise_scale",
+      "java_source": "core/src/mindustry/type/weather/ParticleWeather.java",
+      "java_method": "ParticleWeather.drawOver(WeatherState)",
+      "java_expr": "                drawNoise(noise, noiseColor, noiseScale * sscl, state.opacity * salpha * opacityMultiplier, sspeed * (useWindVector ? 1f : baseSpeed), state.intensity, windx, windy, offset);",
+      "rule": "Base noise scale multiplied by progressing sscl.",
+      "tests": [
+        "test_c08_particle_weather_draw_over_registration",
+        "test_all_c08_particle_weather_draw_over_input_evidence_is_exact",
+        "test_particle_weather_draw_over_state",
+        "test_reference_graph_and_actual_c08_particle_weather_draw_over"
+      ],
+      "runtime_proof": "/root/C08ParticleWeatherDrawOverProof"
+    },
+    "source_particle_weather_draw_over_state_input.state_opacity": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_particle_weather_draw_over_state",
+      "godot_symbol": "source_particle_weather_draw_over_state_input.state_opacity",
+      "java_source": "core/src/mindustry/type/weather/ParticleWeather.java",
+      "java_method": "ParticleWeather.drawOver(WeatherState)",
+      "java_expr": "                drawNoise(noise, noiseColor, noiseScale * sscl, state.opacity * salpha * opacityMultiplier, sspeed * (useWindVector ? 1f : baseSpeed), state.intensity, windx, windy, offset);",
+      "rule": "state.opacity in layer alpha.",
+      "tests": [
+        "test_c08_particle_weather_draw_over_registration",
+        "test_all_c08_particle_weather_draw_over_input_evidence_is_exact",
+        "test_particle_weather_draw_over_state",
+        "test_reference_graph_and_actual_c08_particle_weather_draw_over"
+      ],
+      "runtime_proof": "/root/C08ParticleWeatherDrawOverProof"
+    },
+    "source_particle_weather_draw_over_state_input.opacity_multiplier": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_particle_weather_draw_over_state",
+      "godot_symbol": "source_particle_weather_draw_over_state_input.opacity_multiplier",
+      "java_source": "core/src/mindustry/type/weather/ParticleWeather.java",
+      "java_method": "ParticleWeather.drawOver(WeatherState)",
+      "java_expr": "                drawNoise(noise, noiseColor, noiseScale * sscl, state.opacity * salpha * opacityMultiplier, sspeed * (useWindVector ? 1f : baseSpeed), state.intensity, windx, windy, offset);",
+      "rule": "Inherited opacityMultiplier in layer alpha.",
+      "tests": [
+        "test_c08_particle_weather_draw_over_registration",
+        "test_all_c08_particle_weather_draw_over_input_evidence_is_exact",
+        "test_particle_weather_draw_over_state",
+        "test_reference_graph_and_actual_c08_particle_weather_draw_over"
+      ],
+      "runtime_proof": "/root/C08ParticleWeatherDrawOverProof"
+    },
+    "source_particle_weather_draw_over_state_input.noise_layer_speed_m": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_particle_weather_draw_over_state",
+      "godot_symbol": "source_particle_weather_draw_over_state_input.noise_layer_speed_m",
+      "java_source": "core/src/mindustry/type/weather/ParticleWeather.java",
+      "java_method": "ParticleWeather.drawOver(WeatherState)",
+      "java_expr": "                sspeed *= noiseLayerSpeedM;",
+      "rule": "sspeed multiplier after each layer.",
+      "tests": [
+        "test_c08_particle_weather_draw_over_registration",
+        "test_all_c08_particle_weather_draw_over_input_evidence_is_exact",
+        "test_particle_weather_draw_over_state",
+        "test_reference_graph_and_actual_c08_particle_weather_draw_over"
+      ],
+      "runtime_proof": "/root/C08ParticleWeatherDrawOverProof"
+    },
+    "source_particle_weather_draw_over_state_input.noise_layer_alpha_m": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_particle_weather_draw_over_state",
+      "godot_symbol": "source_particle_weather_draw_over_state_input.noise_layer_alpha_m",
+      "java_source": "core/src/mindustry/type/weather/ParticleWeather.java",
+      "java_method": "ParticleWeather.drawOver(WeatherState)",
+      "java_expr": "                salpha *= noiseLayerAlphaM;",
+      "rule": "salpha multiplier after each layer.",
+      "tests": [
+        "test_c08_particle_weather_draw_over_registration",
+        "test_all_c08_particle_weather_draw_over_input_evidence_is_exact",
+        "test_particle_weather_draw_over_state",
+        "test_reference_graph_and_actual_c08_particle_weather_draw_over"
+      ],
+      "runtime_proof": "/root/C08ParticleWeatherDrawOverProof"
+    },
+    "source_particle_weather_draw_over_state_input.noise_layer_scl_m": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_particle_weather_draw_over_state",
+      "godot_symbol": "source_particle_weather_draw_over_state_input.noise_layer_scl_m",
+      "java_source": "core/src/mindustry/type/weather/ParticleWeather.java",
+      "java_method": "ParticleWeather.drawOver(WeatherState)",
+      "java_expr": "                sscl *= noiseLayerSclM;",
+      "rule": "sscl multiplier after each layer.",
+      "tests": [
+        "test_c08_particle_weather_draw_over_registration",
+        "test_all_c08_particle_weather_draw_over_input_evidence_is_exact",
+        "test_particle_weather_draw_over_state",
+        "test_reference_graph_and_actual_c08_particle_weather_draw_over"
+      ],
+      "runtime_proof": "/root/C08ParticleWeatherDrawOverProof"
+    },
+    "source_particle_weather_draw_over_state_input.noise_layer_color_m": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_particle_weather_draw_over_state",
+      "godot_symbol": "source_particle_weather_draw_over_state_input.noise_layer_color_m",
+      "java_source": "core/src/mindustry/type/weather/ParticleWeather.java",
+      "java_method": "ParticleWeather.drawOver(WeatherState)",
+      "java_expr": "                col.mul(noiseLayerColorM);",
+      "rule": "Dead col accumulation multiplier, never passed to drawNoise.",
+      "tests": [
+        "test_c08_particle_weather_draw_over_registration",
+        "test_all_c08_particle_weather_draw_over_input_evidence_is_exact",
+        "test_particle_weather_draw_over_state",
+        "test_reference_graph_and_actual_c08_particle_weather_draw_over"
+      ],
+      "runtime_proof": "/root/C08ParticleWeatherDrawOverProof"
+    },
+    "source_particle_weather_draw_over_state_input.draw_noise_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_particle_weather_draw_over_state",
+      "godot_symbol": "source_particle_weather_draw_over_state_input.draw_noise_throws",
+      "java_source": "core/src/mindustry/type/weather/ParticleWeather.java",
+      "java_method": "ParticleWeather.drawOver(WeatherState)",
+      "java_expr": "                drawNoise(noise, noiseColor, noiseScale * sscl, state.opacity * salpha * opacityMultiplier, sspeed * (useWindVector ? 1f : baseSpeed), state.intensity, windx, windy, offset);",
+      "rule": "True when first drawNoise callee throws; progression after it skipped.",
+      "tests": [
+        "test_c08_particle_weather_draw_over_registration",
+        "test_all_c08_particle_weather_draw_over_input_evidence_is_exact",
+        "test_particle_weather_draw_over_state",
+        "test_reference_graph_and_actual_c08_particle_weather_draw_over"
+      ],
+      "runtime_proof": "/root/C08ParticleWeatherDrawOverProof"
+    },
+    "source_particle_weather_draw_over_state_input.draw_particles": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_particle_weather_draw_over_state",
+      "godot_symbol": "source_particle_weather_draw_over_state_input.draw_particles",
+      "java_source": "core/src/mindustry/type/weather/ParticleWeather.java",
+      "java_method": "ParticleWeather.drawOver(WeatherState)",
+      "java_expr": "        if(drawParticles){",
+      "rule": "Enables the drawParticles forward.",
+      "tests": [
+        "test_c08_particle_weather_draw_over_registration",
+        "test_all_c08_particle_weather_draw_over_input_evidence_is_exact",
+        "test_particle_weather_draw_over_state",
+        "test_reference_graph_and_actual_c08_particle_weather_draw_over"
+      ],
+      "runtime_proof": "/root/C08ParticleWeatherDrawOverProof"
+    },
+    "source_particle_weather_draw_over_state_input.region": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_particle_weather_draw_over_state",
+      "godot_symbol": "source_particle_weather_draw_over_state_input.region",
+      "java_source": "core/src/mindustry/type/weather/ParticleWeather.java",
+      "java_method": "ParticleWeather.drawOver(WeatherState)",
+      "java_expr": "            drawParticles(region, color, sizeMin, sizeMax, density, state.intensity, state.opacity, windx, windy, minAlpha, maxAlpha, sinSclMin, sinSclMax, sinMagMin, sinMagMax, randomParticleRotation);",
+      "rule": "Particle region token forwarded first.",
+      "tests": [
+        "test_c08_particle_weather_draw_over_registration",
+        "test_all_c08_particle_weather_draw_over_input_evidence_is_exact",
+        "test_particle_weather_draw_over_state",
+        "test_reference_graph_and_actual_c08_particle_weather_draw_over"
+      ],
+      "runtime_proof": "/root/C08ParticleWeatherDrawOverProof"
+    },
+    "source_particle_weather_draw_over_state_input.color": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_particle_weather_draw_over_state",
+      "godot_symbol": "source_particle_weather_draw_over_state_input.color",
+      "java_source": "core/src/mindustry/type/weather/ParticleWeather.java",
+      "java_method": "ParticleWeather.drawOver(WeatherState)",
+      "java_expr": "            drawParticles(region, color, sizeMin, sizeMax, density, state.intensity, state.opacity, windx, windy, minAlpha, maxAlpha, sinSclMin, sinSclMax, sinMagMin, sinMagMax, randomParticleRotation);",
+      "rule": "Particle color token forwarded second.",
+      "tests": [
+        "test_c08_particle_weather_draw_over_registration",
+        "test_all_c08_particle_weather_draw_over_input_evidence_is_exact",
+        "test_particle_weather_draw_over_state",
+        "test_reference_graph_and_actual_c08_particle_weather_draw_over"
+      ],
+      "runtime_proof": "/root/C08ParticleWeatherDrawOverProof"
+    },
+    "source_particle_weather_draw_over_state_input.size_min": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_particle_weather_draw_over_state",
+      "godot_symbol": "source_particle_weather_draw_over_state_input.size_min",
+      "java_source": "core/src/mindustry/type/weather/ParticleWeather.java",
+      "java_method": "ParticleWeather.drawOver(WeatherState)",
+      "java_expr": "            drawParticles(region, color, sizeMin, sizeMax, density, state.intensity, state.opacity, windx, windy, minAlpha, maxAlpha, sinSclMin, sinSclMax, sinMagMin, sinMagMax, randomParticleRotation);",
+      "rule": "sizeMin forwarded.",
+      "tests": [
+        "test_c08_particle_weather_draw_over_registration",
+        "test_all_c08_particle_weather_draw_over_input_evidence_is_exact",
+        "test_particle_weather_draw_over_state",
+        "test_reference_graph_and_actual_c08_particle_weather_draw_over"
+      ],
+      "runtime_proof": "/root/C08ParticleWeatherDrawOverProof"
+    },
+    "source_particle_weather_draw_over_state_input.size_max": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_particle_weather_draw_over_state",
+      "godot_symbol": "source_particle_weather_draw_over_state_input.size_max",
+      "java_source": "core/src/mindustry/type/weather/ParticleWeather.java",
+      "java_method": "ParticleWeather.drawOver(WeatherState)",
+      "java_expr": "            drawParticles(region, color, sizeMin, sizeMax, density, state.intensity, state.opacity, windx, windy, minAlpha, maxAlpha, sinSclMin, sinSclMax, sinMagMin, sinMagMax, randomParticleRotation);",
+      "rule": "sizeMax forwarded.",
+      "tests": [
+        "test_c08_particle_weather_draw_over_registration",
+        "test_all_c08_particle_weather_draw_over_input_evidence_is_exact",
+        "test_particle_weather_draw_over_state",
+        "test_reference_graph_and_actual_c08_particle_weather_draw_over"
+      ],
+      "runtime_proof": "/root/C08ParticleWeatherDrawOverProof"
+    },
+    "source_particle_weather_draw_over_state_input.density": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_particle_weather_draw_over_state",
+      "godot_symbol": "source_particle_weather_draw_over_state_input.density",
+      "java_source": "core/src/mindustry/type/weather/ParticleWeather.java",
+      "java_method": "ParticleWeather.drawOver(WeatherState)",
+      "java_expr": "            drawParticles(region, color, sizeMin, sizeMax, density, state.intensity, state.opacity, windx, windy, minAlpha, maxAlpha, sinSclMin, sinSclMax, sinMagMin, sinMagMax, randomParticleRotation);",
+      "rule": "density forwarded.",
+      "tests": [
+        "test_c08_particle_weather_draw_over_registration",
+        "test_all_c08_particle_weather_draw_over_input_evidence_is_exact",
+        "test_particle_weather_draw_over_state",
+        "test_reference_graph_and_actual_c08_particle_weather_draw_over"
+      ],
+      "runtime_proof": "/root/C08ParticleWeatherDrawOverProof"
+    },
+    "source_particle_weather_draw_over_state_input.min_alpha": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_particle_weather_draw_over_state",
+      "godot_symbol": "source_particle_weather_draw_over_state_input.min_alpha",
+      "java_source": "core/src/mindustry/type/weather/ParticleWeather.java",
+      "java_method": "ParticleWeather.drawOver(WeatherState)",
+      "java_expr": "            drawParticles(region, color, sizeMin, sizeMax, density, state.intensity, state.opacity, windx, windy, minAlpha, maxAlpha, sinSclMin, sinSclMax, sinMagMin, sinMagMax, randomParticleRotation);",
+      "rule": "minAlpha forwarded after wind.",
+      "tests": [
+        "test_c08_particle_weather_draw_over_registration",
+        "test_all_c08_particle_weather_draw_over_input_evidence_is_exact",
+        "test_particle_weather_draw_over_state",
+        "test_reference_graph_and_actual_c08_particle_weather_draw_over"
+      ],
+      "runtime_proof": "/root/C08ParticleWeatherDrawOverProof"
+    },
+    "source_particle_weather_draw_over_state_input.max_alpha": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_particle_weather_draw_over_state",
+      "godot_symbol": "source_particle_weather_draw_over_state_input.max_alpha",
+      "java_source": "core/src/mindustry/type/weather/ParticleWeather.java",
+      "java_method": "ParticleWeather.drawOver(WeatherState)",
+      "java_expr": "            drawParticles(region, color, sizeMin, sizeMax, density, state.intensity, state.opacity, windx, windy, minAlpha, maxAlpha, sinSclMin, sinSclMax, sinMagMin, sinMagMax, randomParticleRotation);",
+      "rule": "maxAlpha forwarded.",
+      "tests": [
+        "test_c08_particle_weather_draw_over_registration",
+        "test_all_c08_particle_weather_draw_over_input_evidence_is_exact",
+        "test_particle_weather_draw_over_state",
+        "test_reference_graph_and_actual_c08_particle_weather_draw_over"
+      ],
+      "runtime_proof": "/root/C08ParticleWeatherDrawOverProof"
+    },
+    "source_particle_weather_draw_over_state_input.sin_scl_min": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_particle_weather_draw_over_state",
+      "godot_symbol": "source_particle_weather_draw_over_state_input.sin_scl_min",
+      "java_source": "core/src/mindustry/type/weather/ParticleWeather.java",
+      "java_method": "ParticleWeather.drawOver(WeatherState)",
+      "java_expr": "            drawParticles(region, color, sizeMin, sizeMax, density, state.intensity, state.opacity, windx, windy, minAlpha, maxAlpha, sinSclMin, sinSclMax, sinMagMin, sinMagMax, randomParticleRotation);",
+      "rule": "sinSclMin forwarded.",
+      "tests": [
+        "test_c08_particle_weather_draw_over_registration",
+        "test_all_c08_particle_weather_draw_over_input_evidence_is_exact",
+        "test_particle_weather_draw_over_state",
+        "test_reference_graph_and_actual_c08_particle_weather_draw_over"
+      ],
+      "runtime_proof": "/root/C08ParticleWeatherDrawOverProof"
+    },
+    "source_particle_weather_draw_over_state_input.sin_scl_max": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_particle_weather_draw_over_state",
+      "godot_symbol": "source_particle_weather_draw_over_state_input.sin_scl_max",
+      "java_source": "core/src/mindustry/type/weather/ParticleWeather.java",
+      "java_method": "ParticleWeather.drawOver(WeatherState)",
+      "java_expr": "            drawParticles(region, color, sizeMin, sizeMax, density, state.intensity, state.opacity, windx, windy, minAlpha, maxAlpha, sinSclMin, sinSclMax, sinMagMin, sinMagMax, randomParticleRotation);",
+      "rule": "sinSclMax forwarded.",
+      "tests": [
+        "test_c08_particle_weather_draw_over_registration",
+        "test_all_c08_particle_weather_draw_over_input_evidence_is_exact",
+        "test_particle_weather_draw_over_state",
+        "test_reference_graph_and_actual_c08_particle_weather_draw_over"
+      ],
+      "runtime_proof": "/root/C08ParticleWeatherDrawOverProof"
+    },
+    "source_particle_weather_draw_over_state_input.sin_mag_min": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_particle_weather_draw_over_state",
+      "godot_symbol": "source_particle_weather_draw_over_state_input.sin_mag_min",
+      "java_source": "core/src/mindustry/type/weather/ParticleWeather.java",
+      "java_method": "ParticleWeather.drawOver(WeatherState)",
+      "java_expr": "            drawParticles(region, color, sizeMin, sizeMax, density, state.intensity, state.opacity, windx, windy, minAlpha, maxAlpha, sinSclMin, sinSclMax, sinMagMin, sinMagMax, randomParticleRotation);",
+      "rule": "sinMagMin forwarded.",
+      "tests": [
+        "test_c08_particle_weather_draw_over_registration",
+        "test_all_c08_particle_weather_draw_over_input_evidence_is_exact",
+        "test_particle_weather_draw_over_state",
+        "test_reference_graph_and_actual_c08_particle_weather_draw_over"
+      ],
+      "runtime_proof": "/root/C08ParticleWeatherDrawOverProof"
+    },
+    "source_particle_weather_draw_over_state_input.sin_mag_max": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_particle_weather_draw_over_state",
+      "godot_symbol": "source_particle_weather_draw_over_state_input.sin_mag_max",
+      "java_source": "core/src/mindustry/type/weather/ParticleWeather.java",
+      "java_method": "ParticleWeather.drawOver(WeatherState)",
+      "java_expr": "            drawParticles(region, color, sizeMin, sizeMax, density, state.intensity, state.opacity, windx, windy, minAlpha, maxAlpha, sinSclMin, sinSclMax, sinMagMin, sinMagMax, randomParticleRotation);",
+      "rule": "sinMagMax forwarded.",
+      "tests": [
+        "test_c08_particle_weather_draw_over_registration",
+        "test_all_c08_particle_weather_draw_over_input_evidence_is_exact",
+        "test_particle_weather_draw_over_state",
+        "test_reference_graph_and_actual_c08_particle_weather_draw_over"
+      ],
+      "runtime_proof": "/root/C08ParticleWeatherDrawOverProof"
+    },
+    "source_particle_weather_draw_over_state_input.random_particle_rotation": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_particle_weather_draw_over_state",
+      "godot_symbol": "source_particle_weather_draw_over_state_input.random_particle_rotation",
+      "java_source": "core/src/mindustry/type/weather/ParticleWeather.java",
+      "java_method": "ParticleWeather.drawOver(WeatherState)",
+      "java_expr": "            drawParticles(region, color, sizeMin, sizeMax, density, state.intensity, state.opacity, windx, windy, minAlpha, maxAlpha, sinSclMin, sinSclMax, sinMagMin, sinMagMax, randomParticleRotation);",
+      "rule": "randomParticleRotation forwarded last.",
+      "tests": [
+        "test_c08_particle_weather_draw_over_registration",
+        "test_all_c08_particle_weather_draw_over_input_evidence_is_exact",
+        "test_particle_weather_draw_over_state",
+        "test_reference_graph_and_actual_c08_particle_weather_draw_over"
+      ],
+      "runtime_proof": "/root/C08ParticleWeatherDrawOverProof"
+    },
+    "source_particle_weather_draw_over_state_input.draw_particles_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_particle_weather_draw_over_state",
+      "godot_symbol": "source_particle_weather_draw_over_state_input.draw_particles_throws",
+      "java_source": "core/src/mindustry/type/weather/ParticleWeather.java",
+      "java_method": "ParticleWeather.drawOver(WeatherState)",
+      "java_expr": "            drawParticles(region, color, sizeMin, sizeMax, density, state.intensity, state.opacity, windx, windy, minAlpha, maxAlpha, sinSclMin, sinSclMax, sinMagMin, sinMagMax, randomParticleRotation);",
+      "rule": "True when drawParticles callee throws after noise leg.",
+      "tests": [
+        "test_c08_particle_weather_draw_over_registration",
+        "test_all_c08_particle_weather_draw_over_input_evidence_is_exact",
+        "test_particle_weather_draw_over_state",
+        "test_reference_graph_and_actual_c08_particle_weather_draw_over"
+      ],
+      "runtime_proof": "/root/C08ParticleWeatherDrawOverProof"
+    },
+    "source_particle_weather_draw_over_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_particle_weather_draw_over_state",
+      "godot_symbol": "source_particle_weather_draw_over_state_result.ops",
+      "java_source": "core/src/mindustry/type/weather/ParticleWeather.java",
+      "java_method": "ParticleWeather.drawOver(WeatherState)",
+      "java_expr": "                noise = Core.assets.get(\"sprites/\" + noisePath + \".png\", Texture.class);",
+      "rule": "assets_get/set_wrap/set_filter then draw_noise per layer then draw_particles.",
+      "tests": [
+        "test_c08_particle_weather_draw_over_registration",
+        "test_all_c08_particle_weather_draw_over_input_evidence_is_exact",
+        "test_particle_weather_draw_over_state",
+        "test_reference_graph_and_actual_c08_particle_weather_draw_over"
+      ],
+      "runtime_proof": "/root/C08ParticleWeatherDrawOverProof"
+    },
+    "source_particle_weather_draw_over_state_result.windx": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_particle_weather_draw_over_state",
+      "godot_symbol": "source_particle_weather_draw_over_state_result.windx",
+      "java_source": "core/src/mindustry/type/weather/ParticleWeather.java",
+      "java_method": "ParticleWeather.drawOver(WeatherState)",
+      "java_expr": "            windx = state.windVector.x * speed;",
+      "rule": "Computed wind x; null when wind leg explodes.",
+      "tests": [
+        "test_c08_particle_weather_draw_over_registration",
+        "test_all_c08_particle_weather_draw_over_input_evidence_is_exact",
+        "test_particle_weather_draw_over_state",
+        "test_reference_graph_and_actual_c08_particle_weather_draw_over"
+      ],
+      "runtime_proof": "/root/C08ParticleWeatherDrawOverProof"
+    },
+    "source_particle_weather_draw_over_state_result.windy": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_particle_weather_draw_over_state",
+      "godot_symbol": "source_particle_weather_draw_over_state_result.windy",
+      "java_source": "core/src/mindustry/type/weather/ParticleWeather.java",
+      "java_method": "ParticleWeather.drawOver(WeatherState)",
+      "java_expr": "            windy = state.windVector.y * speed;",
+      "rule": "Computed wind y; null when wind leg explodes.",
+      "tests": [
+        "test_c08_particle_weather_draw_over_registration",
+        "test_all_c08_particle_weather_draw_over_input_evidence_is_exact",
+        "test_particle_weather_draw_over_state",
+        "test_reference_graph_and_actual_c08_particle_weather_draw_over"
+      ],
+      "runtime_proof": "/root/C08ParticleWeatherDrawOverProof"
+    },
+    "source_particle_weather_draw_over_state_result.noise": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_particle_weather_draw_over_state",
+      "godot_symbol": "source_particle_weather_draw_over_state_result.noise",
+      "java_source": "core/src/mindustry/type/weather/ParticleWeather.java",
+      "java_method": "ParticleWeather.drawOver(WeatherState)",
+      "java_expr": "                noise = Core.assets.get(\"sprites/\" + noisePath + \".png\", Texture.class);",
+      "rule": "Noise texture token after call; assignment survives wrap/filter throw.",
+      "tests": [
+        "test_c08_particle_weather_draw_over_registration",
+        "test_all_c08_particle_weather_draw_over_input_evidence_is_exact",
+        "test_particle_weather_draw_over_state",
+        "test_reference_graph_and_actual_c08_particle_weather_draw_over"
+      ],
+      "runtime_proof": "/root/C08ParticleWeatherDrawOverProof"
+    },
+    "source_particle_weather_draw_over_state_result.noise_assigned": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_particle_weather_draw_over_state",
+      "godot_symbol": "source_particle_weather_draw_over_state_result.noise_assigned",
+      "java_source": "core/src/mindustry/type/weather/ParticleWeather.java",
+      "java_method": "ParticleWeather.drawOver(WeatherState)",
+      "java_expr": "                noise = Core.assets.get(\"sprites/\" + noisePath + \".png\", Texture.class);",
+      "rule": "True when this call assigned noise from assets.get.",
+      "tests": [
+        "test_c08_particle_weather_draw_over_registration",
+        "test_all_c08_particle_weather_draw_over_input_evidence_is_exact",
+        "test_particle_weather_draw_over_state",
+        "test_reference_graph_and_actual_c08_particle_weather_draw_over"
+      ],
+      "runtime_proof": "/root/C08ParticleWeatherDrawOverProof"
+    },
+    "source_particle_weather_draw_over_state_result.layers": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_particle_weather_draw_over_state",
+      "godot_symbol": "source_particle_weather_draw_over_state_result.layers",
+      "java_source": "core/src/mindustry/type/weather/ParticleWeather.java",
+      "java_method": "ParticleWeather.drawOver(WeatherState)",
+      "java_expr": "                drawNoise(noise, noiseColor, noiseScale * sscl, state.opacity * salpha * opacityMultiplier, sspeed * (useWindVector ? 1f : baseSpeed), state.intensity, windx, windy, offset);",
+      "rule": "Per-layer drawNoise args plus dead col after mul.",
+      "tests": [
+        "test_c08_particle_weather_draw_over_registration",
+        "test_all_c08_particle_weather_draw_over_input_evidence_is_exact",
+        "test_particle_weather_draw_over_state",
+        "test_reference_graph_and_actual_c08_particle_weather_draw_over"
+      ],
+      "runtime_proof": "/root/C08ParticleWeatherDrawOverProof"
+    },
+    "source_particle_weather_draw_over_state_result.c1": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_particle_weather_draw_over_state",
+      "godot_symbol": "source_particle_weather_draw_over_state_result.c1",
+      "java_source": "core/src/mindustry/type/weather/ParticleWeather.java",
+      "java_method": "ParticleWeather.drawOver(WeatherState)",
+      "java_expr": "            Color col = Tmp.c1.set(noiseColor);",
+      "rule": "Tmp.c1 after dead accumulation; prior when noise leg off.",
+      "tests": [
+        "test_c08_particle_weather_draw_over_registration",
+        "test_all_c08_particle_weather_draw_over_input_evidence_is_exact",
+        "test_particle_weather_draw_over_state",
+        "test_reference_graph_and_actual_c08_particle_weather_draw_over"
+      ],
+      "runtime_proof": "/root/C08ParticleWeatherDrawOverProof"
+    },
+    "source_particle_weather_draw_over_state_result.draw_particles_args": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_particle_weather_draw_over_state",
+      "godot_symbol": "source_particle_weather_draw_over_state_result.draw_particles_args",
+      "java_source": "core/src/mindustry/type/weather/ParticleWeather.java",
+      "java_method": "ParticleWeather.drawOver(WeatherState)",
+      "java_expr": "            drawParticles(region, color, sizeMin, sizeMax, density, state.intensity, state.opacity, windx, windy, minAlpha, maxAlpha, sinSclMin, sinSclMax, sinMagMin, sinMagMax, randomParticleRotation);",
+      "rule": "16 forwarded args or null when leg off/exploded before.",
+      "tests": [
+        "test_c08_particle_weather_draw_over_registration",
+        "test_all_c08_particle_weather_draw_over_input_evidence_is_exact",
+        "test_particle_weather_draw_over_state",
+        "test_reference_graph_and_actual_c08_particle_weather_draw_over"
+      ],
+      "runtime_proof": "/root/C08ParticleWeatherDrawOverProof"
+    },
+    "source_particle_weather_draw_over_state_result.loop_truncated": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_particle_weather_draw_over_state",
+      "godot_symbol": "source_particle_weather_draw_over_state_result.loop_truncated",
+      "java_source": "core/src/mindustry/type/weather/ParticleWeather.java",
+      "java_method": "ParticleWeather.drawOver(WeatherState)",
+      "java_expr": "            for(int i = 0; i < noiseLayers; i++){",
+      "rule": "True when noiseLayers exceeds the 10000 descriptor cap.",
+      "tests": [
+        "test_c08_particle_weather_draw_over_registration",
+        "test_all_c08_particle_weather_draw_over_input_evidence_is_exact",
+        "test_particle_weather_draw_over_state",
+        "test_reference_graph_and_actual_c08_particle_weather_draw_over"
+      ],
+      "runtime_proof": "/root/C08ParticleWeatherDrawOverProof"
+    },
+    "source_particle_weather_draw_over_state_result.thrown_error": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_particle_weather_draw_over_state",
+      "godot_symbol": "source_particle_weather_draw_over_state_result.thrown_error",
+      "java_source": "core/src/mindustry/type/weather/ParticleWeather.java",
+      "java_method": "ParticleWeather.drawOver(WeatherState)",
+      "java_expr": "    public void drawOver(WeatherState state){",
+      "rule": "NullPointerException/RuntimeException or null.",
+      "tests": [
+        "test_c08_particle_weather_draw_over_registration",
+        "test_all_c08_particle_weather_draw_over_input_evidence_is_exact",
+        "test_particle_weather_draw_over_state",
+        "test_reference_graph_and_actual_c08_particle_weather_draw_over"
+      ],
+      "runtime_proof": "/root/C08ParticleWeatherDrawOverProof"
+    },
+    "source_particle_weather_draw_over_state_result.thrown_stage": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_particle_weather_draw_over_state",
+      "godot_symbol": "source_particle_weather_draw_over_state_result.thrown_stage",
+      "java_source": "core/src/mindustry/type/weather/ParticleWeather.java",
+      "java_method": "ParticleWeather.drawOver(WeatherState)",
+      "java_expr": "    public void drawOver(WeatherState state){",
+      "rule": "state_intensity_wind/assets_get/set_wrap/set_filter/noise_color_set/state_opacity/draw_noise/state_intensity_particles/draw_particles or null.",
+      "tests": [
+        "test_c08_particle_weather_draw_over_registration",
+        "test_all_c08_particle_weather_draw_over_input_evidence_is_exact",
+        "test_particle_weather_draw_over_state",
+        "test_reference_graph_and_actual_c08_particle_weather_draw_over"
+      ],
+      "runtime_proof": "/root/C08ParticleWeatherDrawOverProof"
+    },
+    "source_weather_state_comp_draw_state_input.weather_alpha": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_state_comp_draw_state",
+      "godot_symbol": "source_weather_state_comp_draw_state_input.weather_alpha",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.WeatherStateComp.draw()",
+      "java_expr": "            if(renderer.weatherAlpha > 0.0001f && renderer.drawWeather && Core.settings.getBool(\"showweather\")){",
+      "rule": "renderer.weatherAlpha guard and alpha factor.",
+      "tests": [
+        "test_c08_weather_state_comp_draw_registration",
+        "test_all_c08_weather_state_comp_draw_input_evidence_is_exact",
+        "test_weather_state_comp_draw_state",
+        "test_reference_graph_and_actual_c08_weather_state_comp_draw"
+      ],
+      "runtime_proof": "/root/C08WeatherStateCompDrawProof"
+    },
+    "source_weather_state_comp_draw_state_input.draw_weather": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_state_comp_draw_state",
+      "godot_symbol": "source_weather_state_comp_draw_state_input.draw_weather",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.WeatherStateComp.draw()",
+      "java_expr": "            if(renderer.weatherAlpha > 0.0001f && renderer.drawWeather && Core.settings.getBool(\"showweather\")){",
+      "rule": "renderer.drawWeather second guard leg.",
+      "tests": [
+        "test_c08_weather_state_comp_draw_registration",
+        "test_all_c08_weather_state_comp_draw_input_evidence_is_exact",
+        "test_weather_state_comp_draw_state",
+        "test_reference_graph_and_actual_c08_weather_state_comp_draw"
+      ],
+      "runtime_proof": "/root/C08WeatherStateCompDrawProof"
+    },
+    "source_weather_state_comp_draw_state_input.settings_show_weather": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_state_comp_draw_state",
+      "godot_symbol": "source_weather_state_comp_draw_state_input.settings_show_weather",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.WeatherStateComp.draw()",
+      "java_expr": "            if(renderer.weatherAlpha > 0.0001f && renderer.drawWeather && Core.settings.getBool(\"showweather\")){",
+      "rule": "Core.settings showweather third guard leg.",
+      "tests": [
+        "test_c08_weather_state_comp_draw_registration",
+        "test_all_c08_weather_state_comp_draw_input_evidence_is_exact",
+        "test_weather_state_comp_draw_state",
+        "test_reference_graph_and_actual_c08_weather_state_comp_draw"
+      ],
+      "runtime_proof": "/root/C08WeatherStateCompDrawProof"
+    },
+    "source_weather_state_comp_draw_state_input.opacity": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_state_comp_draw_state",
+      "godot_symbol": "source_weather_state_comp_draw_state_input.opacity",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.WeatherStateComp.draw()",
+      "java_expr": "                    Draw.alpha(renderer.weatherAlpha * opacity * weather.opacityMultiplier);",
+      "rule": "Entity opacity in lambda alpha.",
+      "tests": [
+        "test_c08_weather_state_comp_draw_registration",
+        "test_all_c08_weather_state_comp_draw_input_evidence_is_exact",
+        "test_weather_state_comp_draw_state",
+        "test_reference_graph_and_actual_c08_weather_state_comp_draw"
+      ],
+      "runtime_proof": "/root/C08WeatherStateCompDrawProof"
+    },
+    "source_weather_state_comp_draw_state_input.weather_null": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_state_comp_draw_state",
+      "godot_symbol": "source_weather_state_comp_draw_state_input.weather_null",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.WeatherStateComp.draw()",
+      "java_expr": "                    Draw.alpha(renderer.weatherAlpha * opacity * weather.opacityMultiplier);",
+      "rule": "True when weather is null; explodes only inside executed lambda.",
+      "tests": [
+        "test_c08_weather_state_comp_draw_registration",
+        "test_all_c08_weather_state_comp_draw_input_evidence_is_exact",
+        "test_weather_state_comp_draw_state",
+        "test_reference_graph_and_actual_c08_weather_state_comp_draw"
+      ],
+      "runtime_proof": "/root/C08WeatherStateCompDrawProof"
+    },
+    "source_weather_state_comp_draw_state_input.weather_opacity_multiplier": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_state_comp_draw_state",
+      "godot_symbol": "source_weather_state_comp_draw_state_input.weather_opacity_multiplier",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.WeatherStateComp.draw()",
+      "java_expr": "                    Draw.alpha(renderer.weatherAlpha * opacity * weather.opacityMultiplier);",
+      "rule": "weather.opacityMultiplier in lambda alpha.",
+      "tests": [
+        "test_c08_weather_state_comp_draw_registration",
+        "test_all_c08_weather_state_comp_draw_input_evidence_is_exact",
+        "test_weather_state_comp_draw_state",
+        "test_reference_graph_and_actual_c08_weather_state_comp_draw"
+      ],
+      "runtime_proof": "/root/C08WeatherStateCompDrawProof"
+    },
+    "source_weather_state_comp_draw_state_input.execute_layers": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_state_comp_draw_state",
+      "godot_symbol": "source_weather_state_comp_draw_state_input.execute_layers",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.WeatherStateComp.draw()",
+      "java_expr": "                Draw.draw(Layer.weather, () -> {",
+      "rule": "True when queued layer lambdas execute after registration.",
+      "tests": [
+        "test_c08_weather_state_comp_draw_registration",
+        "test_all_c08_weather_state_comp_draw_input_evidence_is_exact",
+        "test_weather_state_comp_draw_state",
+        "test_reference_graph_and_actual_c08_weather_state_comp_draw"
+      ],
+      "runtime_proof": "/root/C08WeatherStateCompDrawProof"
+    },
+    "source_weather_state_comp_draw_state_input.draw_over_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_state_comp_draw_state",
+      "godot_symbol": "source_weather_state_comp_draw_state_input.draw_over_throws",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.WeatherStateComp.draw()",
+      "java_expr": "                    weather.drawOver(self());",
+      "rule": "True when virtual drawOver throws; its reset skipped.",
+      "tests": [
+        "test_c08_weather_state_comp_draw_registration",
+        "test_all_c08_weather_state_comp_draw_input_evidence_is_exact",
+        "test_weather_state_comp_draw_state",
+        "test_reference_graph_and_actual_c08_weather_state_comp_draw"
+      ],
+      "runtime_proof": "/root/C08WeatherStateCompDrawProof"
+    },
+    "source_weather_state_comp_draw_state_input.draw_under_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_state_comp_draw_state",
+      "godot_symbol": "source_weather_state_comp_draw_state_input.draw_under_throws",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.WeatherStateComp.draw()",
+      "java_expr": "                    weather.drawUnder(self());",
+      "rule": "True when virtual drawUnder throws; its reset and weather lambda skipped.",
+      "tests": [
+        "test_c08_weather_state_comp_draw_registration",
+        "test_all_c08_weather_state_comp_draw_input_evidence_is_exact",
+        "test_weather_state_comp_draw_state",
+        "test_reference_graph_and_actual_c08_weather_state_comp_draw"
+      ],
+      "runtime_proof": "/root/C08WeatherStateCompDrawProof"
+    },
+    "source_weather_state_comp_draw_state_result.registered": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_state_comp_draw_state",
+      "godot_symbol": "source_weather_state_comp_draw_state_result.registered",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.WeatherStateComp.draw()",
+      "java_expr": "                Draw.draw(Layer.weather, () -> {",
+      "rule": "Registered [layer, kind] pairs in registration order weather then debris.",
+      "tests": [
+        "test_c08_weather_state_comp_draw_registration",
+        "test_all_c08_weather_state_comp_draw_input_evidence_is_exact",
+        "test_weather_state_comp_draw_state",
+        "test_reference_graph_and_actual_c08_weather_state_comp_draw"
+      ],
+      "runtime_proof": "/root/C08WeatherStateCompDrawProof"
+    },
+    "source_weather_state_comp_draw_state_result.lambda_ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_state_comp_draw_state",
+      "godot_symbol": "source_weather_state_comp_draw_state_result.lambda_ops",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.WeatherStateComp.draw()",
+      "java_expr": "                    Draw.alpha(renderer.weatherAlpha * opacity * weather.opacityMultiplier);",
+      "rule": "Executed lambda ops in layer order debris then weather.",
+      "tests": [
+        "test_c08_weather_state_comp_draw_registration",
+        "test_all_c08_weather_state_comp_draw_input_evidence_is_exact",
+        "test_weather_state_comp_draw_state",
+        "test_reference_graph_and_actual_c08_weather_state_comp_draw"
+      ],
+      "runtime_proof": "/root/C08WeatherStateCompDrawProof"
+    },
+    "source_weather_state_comp_draw_state_result.alpha": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_state_comp_draw_state",
+      "godot_symbol": "source_weather_state_comp_draw_state_result.alpha",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.WeatherStateComp.draw()",
+      "java_expr": "                    Draw.alpha(renderer.weatherAlpha * opacity * weather.opacityMultiplier);",
+      "rule": "Lambda alpha once computed; null before execution/guard pass.",
+      "tests": [
+        "test_c08_weather_state_comp_draw_registration",
+        "test_all_c08_weather_state_comp_draw_input_evidence_is_exact",
+        "test_weather_state_comp_draw_state",
+        "test_reference_graph_and_actual_c08_weather_state_comp_draw"
+      ],
+      "runtime_proof": "/root/C08WeatherStateCompDrawProof"
+    },
+    "source_weather_state_comp_draw_state_result.draw_weather_read": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_state_comp_draw_state",
+      "godot_symbol": "source_weather_state_comp_draw_state_result.draw_weather_read",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.WeatherStateComp.draw()",
+      "java_expr": "            if(renderer.weatherAlpha > 0.0001f && renderer.drawWeather && Core.settings.getBool(\"showweather\")){",
+      "rule": "True when second guard leg evaluated.",
+      "tests": [
+        "test_c08_weather_state_comp_draw_registration",
+        "test_all_c08_weather_state_comp_draw_input_evidence_is_exact",
+        "test_weather_state_comp_draw_state",
+        "test_reference_graph_and_actual_c08_weather_state_comp_draw"
+      ],
+      "runtime_proof": "/root/C08WeatherStateCompDrawProof"
+    },
+    "source_weather_state_comp_draw_state_result.settings_read": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_state_comp_draw_state",
+      "godot_symbol": "source_weather_state_comp_draw_state_result.settings_read",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.WeatherStateComp.draw()",
+      "java_expr": "            if(renderer.weatherAlpha > 0.0001f && renderer.drawWeather && Core.settings.getBool(\"showweather\")){",
+      "rule": "True when settings leg evaluated.",
+      "tests": [
+        "test_c08_weather_state_comp_draw_registration",
+        "test_all_c08_weather_state_comp_draw_input_evidence_is_exact",
+        "test_weather_state_comp_draw_state",
+        "test_reference_graph_and_actual_c08_weather_state_comp_draw"
+      ],
+      "runtime_proof": "/root/C08WeatherStateCompDrawProof"
+    },
+    "source_weather_state_comp_draw_state_result.thrown_error": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_state_comp_draw_state",
+      "godot_symbol": "source_weather_state_comp_draw_state_result.thrown_error",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.WeatherStateComp.draw()",
+      "java_expr": "        public void draw(){",
+      "rule": "NullPointerException/RuntimeException or null.",
+      "tests": [
+        "test_c08_weather_state_comp_draw_registration",
+        "test_all_c08_weather_state_comp_draw_input_evidence_is_exact",
+        "test_weather_state_comp_draw_state",
+        "test_reference_graph_and_actual_c08_weather_state_comp_draw"
+      ],
+      "runtime_proof": "/root/C08WeatherStateCompDrawProof"
+    },
+    "source_weather_state_comp_draw_state_result.thrown_stage": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_state_comp_draw_state",
+      "godot_symbol": "source_weather_state_comp_draw_state_result.thrown_stage",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.WeatherStateComp.draw()",
+      "java_expr": "        public void draw(){",
+      "rule": "weather_opacity_multiplier/draw_over/draw_under or null.",
+      "tests": [
+        "test_c08_weather_state_comp_draw_registration",
+        "test_all_c08_weather_state_comp_draw_input_evidence_is_exact",
+        "test_weather_state_comp_draw_state",
+        "test_reference_graph_and_actual_c08_weather_state_comp_draw"
+      ],
+      "runtime_proof": "/root/C08WeatherStateCompDrawProof"
+    },
+    "source_weather_draw_over_state_input.state": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_draw_over_state",
+      "godot_symbol": "source_weather_draw_over_state_input.state",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.drawOver(WeatherState)",
+      "java_expr": "    public void drawOver(WeatherState state){",
+      "rule": "State token ignored by the empty base body, null included.",
+      "tests": [
+        "test_c08_weather_draw_over_registration",
+        "test_all_c08_weather_draw_over_input_evidence_is_exact",
+        "test_weather_draw_over_state",
+        "test_reference_graph_and_actual_c08_weather_draw_over"
+      ],
+      "runtime_proof": "/root/C08WeatherDrawOverProof"
+    },
+    "source_weather_draw_over_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_draw_over_state",
+      "godot_symbol": "source_weather_draw_over_state_result.ops",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.drawOver(WeatherState)",
+      "java_expr": "    public void drawOver(WeatherState state){",
+      "rule": "Always empty: the base body has no statements.",
+      "tests": [
+        "test_c08_weather_draw_over_registration",
+        "test_all_c08_weather_draw_over_input_evidence_is_exact",
+        "test_weather_draw_over_state",
+        "test_reference_graph_and_actual_c08_weather_draw_over"
+      ],
+      "runtime_proof": "/root/C08WeatherDrawOverProof"
+    },
+    "source_weather_draw_over_state_result.thrown_error": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_draw_over_state",
+      "godot_symbol": "source_weather_draw_over_state_result.thrown_error",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.drawOver(WeatherState)",
+      "java_expr": "    public void drawOver(WeatherState state){",
+      "rule": "Always null; even a null state cannot throw in an empty body.",
+      "tests": [
+        "test_c08_weather_draw_over_registration",
+        "test_all_c08_weather_draw_over_input_evidence_is_exact",
+        "test_weather_draw_over_state",
+        "test_reference_graph_and_actual_c08_weather_draw_over"
+      ],
+      "runtime_proof": "/root/C08WeatherDrawOverProof"
+    },
+    "source_weather_draw_over_state_result.thrown_stage": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_draw_over_state",
+      "godot_symbol": "source_weather_draw_over_state_result.thrown_stage",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.drawOver(WeatherState)",
+      "java_expr": "    public void drawOver(WeatherState state){",
+      "rule": "Always null.",
+      "tests": [
+        "test_c08_weather_draw_over_registration",
+        "test_all_c08_weather_draw_over_input_evidence_is_exact",
+        "test_weather_draw_over_state",
+        "test_reference_graph_and_actual_c08_weather_draw_over"
+      ],
+      "runtime_proof": "/root/C08WeatherDrawOverProof"
+    },
+    "source_weather_draw_under_state_input.state": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_draw_under_state",
+      "godot_symbol": "source_weather_draw_under_state_input.state",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.drawUnder(WeatherState)",
+      "java_expr": "    public void drawUnder(WeatherState state){",
+      "rule": "State token ignored by the empty base body, null included.",
+      "tests": [
+        "test_c08_weather_draw_under_registration",
+        "test_all_c08_weather_draw_under_input_evidence_is_exact",
+        "test_weather_draw_under_state",
+        "test_reference_graph_and_actual_c08_weather_draw_under"
+      ],
+      "runtime_proof": "/root/C08WeatherDrawUnderProof"
+    },
+    "source_weather_draw_under_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_draw_under_state",
+      "godot_symbol": "source_weather_draw_under_state_result.ops",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.drawUnder(WeatherState)",
+      "java_expr": "    public void drawUnder(WeatherState state){",
+      "rule": "Always empty: the base body has no statements.",
+      "tests": [
+        "test_c08_weather_draw_under_registration",
+        "test_all_c08_weather_draw_under_input_evidence_is_exact",
+        "test_weather_draw_under_state",
+        "test_reference_graph_and_actual_c08_weather_draw_under"
+      ],
+      "runtime_proof": "/root/C08WeatherDrawUnderProof"
+    },
+    "source_weather_draw_under_state_result.thrown_error": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_draw_under_state",
+      "godot_symbol": "source_weather_draw_under_state_result.thrown_error",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.drawUnder(WeatherState)",
+      "java_expr": "    public void drawUnder(WeatherState state){",
+      "rule": "Always null; even a null state cannot throw in an empty body.",
+      "tests": [
+        "test_c08_weather_draw_under_registration",
+        "test_all_c08_weather_draw_under_input_evidence_is_exact",
+        "test_weather_draw_under_state",
+        "test_reference_graph_and_actual_c08_weather_draw_under"
+      ],
+      "runtime_proof": "/root/C08WeatherDrawUnderProof"
+    },
+    "source_weather_draw_under_state_result.thrown_stage": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_draw_under_state",
+      "godot_symbol": "source_weather_draw_under_state_result.thrown_stage",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.drawUnder(WeatherState)",
+      "java_expr": "    public void drawUnder(WeatherState state){",
+      "rule": "Always null.",
+      "tests": [
+        "test_c08_weather_draw_under_registration",
+        "test_all_c08_weather_draw_under_input_evidence_is_exact",
+        "test_weather_draw_under_state",
+        "test_reference_graph_and_actual_c08_weather_draw_under"
+      ],
+      "runtime_proof": "/root/C08WeatherDrawUnderProof"
     }
   },
   "version": 1

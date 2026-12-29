@@ -5555,6 +5555,319 @@
       "rule": "Source-backed MapLocales.copy()/MapLocales.getProperty(String)/MapLocales.getProperty(String, String)/MapLocales.getFormatted(String, Object...)/Map.compareTo(Map)/Sector.displayThreat() state from MapLocales.java, Map.java and Sector.java (N2656 bundled).",
       "return_type": "Dictionary"
     },
+    "SourceContentRegistryRuntimeState.source_particle_weather_draw_over_state; SourceContentRegistryRuntimeState.source_weather_state_comp_draw_state; SourceContentRegistryRuntimeState.source_weather_draw_over_state; SourceContentRegistryRuntimeState.source_weather_draw_under_state": {
+      "canonical_contract": "source_api_contracts.SourceContentRegistryRuntimeState.source_particle_weather_draw_over_state; SourceContentRegistryRuntimeState.source_weather_state_comp_draw_state; SourceContentRegistryRuntimeState.source_weather_draw_over_state; SourceContentRegistryRuntimeState.source_weather_draw_under_state",
+      "status": "active",
+      "source_slice": "N2962",
+      "java_source": "core/src/mindustry/type/weather/ParticleWeather.java; core/src/mindustry/type/Weather.java",
+      "source_method": "ParticleWeather.drawOver(WeatherState); Weather.WeatherStateComp.draw(); Weather.drawOver(WeatherState); Weather.drawUnder(WeatherState)",
+      "params": [
+        {
+          "name": "use_wind_vector",
+          "type": "bool",
+          "schema": "source_particle_weather_draw_over_state_input.use_wind_vector"
+        },
+        {
+          "name": "base_speed",
+          "type": "float",
+          "schema": "source_particle_weather_draw_over_state_input.base_speed"
+        },
+        {
+          "name": "state_null",
+          "type": "bool",
+          "schema": "source_particle_weather_draw_over_state_input.state_null"
+        },
+        {
+          "name": "state_intensity",
+          "type": "float",
+          "schema": "source_particle_weather_draw_over_state_input.state_intensity"
+        },
+        {
+          "name": "wind_vector_x",
+          "type": "float",
+          "schema": "source_particle_weather_draw_over_state_input.wind_vector_x"
+        },
+        {
+          "name": "wind_vector_y",
+          "type": "float",
+          "schema": "source_particle_weather_draw_over_state_input.wind_vector_y"
+        },
+        {
+          "name": "xspeed",
+          "type": "float",
+          "schema": "source_particle_weather_draw_over_state_input.xspeed"
+        },
+        {
+          "name": "yspeed",
+          "type": "float",
+          "schema": "source_particle_weather_draw_over_state_input.yspeed"
+        },
+        {
+          "name": "draw_noise",
+          "type": "bool",
+          "schema": "source_particle_weather_draw_over_state_input.draw_noise"
+        },
+        {
+          "name": "noise_null",
+          "type": "bool",
+          "schema": "source_particle_weather_draw_over_state_input.noise_null"
+        },
+        {
+          "name": "assets_null",
+          "type": "bool",
+          "schema": "source_particle_weather_draw_over_state_input.assets_null"
+        },
+        {
+          "name": "noise_path",
+          "type": "String",
+          "schema": "source_particle_weather_draw_over_state_input.noise_path"
+        },
+        {
+          "name": "noise_token",
+          "type": "String",
+          "schema": "source_particle_weather_draw_over_state_input.noise_token"
+        },
+        {
+          "name": "assets_get_throws",
+          "type": "bool",
+          "schema": "source_particle_weather_draw_over_state_input.assets_get_throws"
+        },
+        {
+          "name": "set_wrap_throws",
+          "type": "bool",
+          "schema": "source_particle_weather_draw_over_state_input.set_wrap_throws"
+        },
+        {
+          "name": "set_filter_throws",
+          "type": "bool",
+          "schema": "source_particle_weather_draw_over_state_input.set_filter_throws"
+        },
+        {
+          "name": "noise_color_null",
+          "type": "bool",
+          "schema": "source_particle_weather_draw_over_state_input.noise_color_null"
+        },
+        {
+          "name": "noise_color",
+          "type": "Color",
+          "schema": "source_particle_weather_draw_over_state_input.noise_color"
+        },
+        {
+          "name": "prior_c1",
+          "type": "Color",
+          "schema": "source_particle_weather_draw_over_state_input.prior_c1"
+        },
+        {
+          "name": "noise_layers",
+          "type": "int",
+          "schema": "source_particle_weather_draw_over_state_input.noise_layers"
+        },
+        {
+          "name": "noise_scale",
+          "type": "float",
+          "schema": "source_particle_weather_draw_over_state_input.noise_scale"
+        },
+        {
+          "name": "state_opacity",
+          "type": "float",
+          "schema": "source_particle_weather_draw_over_state_input.state_opacity"
+        },
+        {
+          "name": "opacity_multiplier",
+          "type": "float",
+          "schema": "source_particle_weather_draw_over_state_input.opacity_multiplier"
+        },
+        {
+          "name": "noise_layer_speed_m",
+          "type": "float",
+          "schema": "source_particle_weather_draw_over_state_input.noise_layer_speed_m"
+        },
+        {
+          "name": "noise_layer_alpha_m",
+          "type": "float",
+          "schema": "source_particle_weather_draw_over_state_input.noise_layer_alpha_m"
+        },
+        {
+          "name": "noise_layer_scl_m",
+          "type": "float",
+          "schema": "source_particle_weather_draw_over_state_input.noise_layer_scl_m"
+        },
+        {
+          "name": "noise_layer_color_m",
+          "type": "float",
+          "schema": "source_particle_weather_draw_over_state_input.noise_layer_color_m"
+        },
+        {
+          "name": "draw_noise_throws",
+          "type": "bool",
+          "schema": "source_particle_weather_draw_over_state_input.draw_noise_throws"
+        },
+        {
+          "name": "draw_particles",
+          "type": "bool",
+          "schema": "source_particle_weather_draw_over_state_input.draw_particles"
+        },
+        {
+          "name": "region",
+          "type": "Variant",
+          "schema": "source_particle_weather_draw_over_state_input.region"
+        },
+        {
+          "name": "color",
+          "type": "Variant",
+          "schema": "source_particle_weather_draw_over_state_input.color"
+        },
+        {
+          "name": "size_min",
+          "type": "float",
+          "schema": "source_particle_weather_draw_over_state_input.size_min"
+        },
+        {
+          "name": "size_max",
+          "type": "float",
+          "schema": "source_particle_weather_draw_over_state_input.size_max"
+        },
+        {
+          "name": "density",
+          "type": "float",
+          "schema": "source_particle_weather_draw_over_state_input.density"
+        },
+        {
+          "name": "min_alpha",
+          "type": "float",
+          "schema": "source_particle_weather_draw_over_state_input.min_alpha"
+        },
+        {
+          "name": "max_alpha",
+          "type": "float",
+          "schema": "source_particle_weather_draw_over_state_input.max_alpha"
+        },
+        {
+          "name": "sin_scl_min",
+          "type": "float",
+          "schema": "source_particle_weather_draw_over_state_input.sin_scl_min"
+        },
+        {
+          "name": "sin_scl_max",
+          "type": "float",
+          "schema": "source_particle_weather_draw_over_state_input.sin_scl_max"
+        },
+        {
+          "name": "sin_mag_min",
+          "type": "float",
+          "schema": "source_particle_weather_draw_over_state_input.sin_mag_min"
+        },
+        {
+          "name": "sin_mag_max",
+          "type": "float",
+          "schema": "source_particle_weather_draw_over_state_input.sin_mag_max"
+        },
+        {
+          "name": "random_particle_rotation",
+          "type": "bool",
+          "schema": "source_particle_weather_draw_over_state_input.random_particle_rotation"
+        },
+        {
+          "name": "draw_particles_throws",
+          "type": "bool",
+          "schema": "source_particle_weather_draw_over_state_input.draw_particles_throws"
+        },
+        {
+          "name": "weather_alpha",
+          "type": "float",
+          "schema": "source_weather_state_comp_draw_state_input.weather_alpha"
+        },
+        {
+          "name": "draw_weather",
+          "type": "bool",
+          "schema": "source_weather_state_comp_draw_state_input.draw_weather"
+        },
+        {
+          "name": "settings_show_weather",
+          "type": "bool",
+          "schema": "source_weather_state_comp_draw_state_input.settings_show_weather"
+        },
+        {
+          "name": "opacity",
+          "type": "float",
+          "schema": "source_weather_state_comp_draw_state_input.opacity"
+        },
+        {
+          "name": "weather_null",
+          "type": "bool",
+          "schema": "source_weather_state_comp_draw_state_input.weather_null"
+        },
+        {
+          "name": "weather_opacity_multiplier",
+          "type": "float",
+          "schema": "source_weather_state_comp_draw_state_input.weather_opacity_multiplier"
+        },
+        {
+          "name": "execute_layers",
+          "type": "bool",
+          "schema": "source_weather_state_comp_draw_state_input.execute_layers"
+        },
+        {
+          "name": "draw_over_throws",
+          "type": "bool",
+          "schema": "source_weather_state_comp_draw_state_input.draw_over_throws"
+        },
+        {
+          "name": "draw_under_throws",
+          "type": "bool",
+          "schema": "source_weather_state_comp_draw_state_input.draw_under_throws"
+        },
+        {
+          "name": "state",
+          "type": "Variant",
+          "schema": "source_weather_draw_over_state_input.state"
+        },
+        {
+          "name": "state",
+          "type": "Variant",
+          "schema": "source_weather_draw_under_state_input.state"
+        }
+      ],
+      "return_keys": [
+        "ops",
+        "windx",
+        "windy",
+        "noise",
+        "noise_assigned",
+        "layers",
+        "c1",
+        "draw_particles_args",
+        "loop_truncated",
+        "thrown_error",
+        "thrown_stage",
+        "registered",
+        "lambda_ops",
+        "alpha",
+        "draw_weather_read",
+        "settings_read"
+      ],
+      "tests": [
+        "test_c08_particle_weather_draw_over_registration",
+        "test_all_c08_particle_weather_draw_over_input_evidence_is_exact",
+        "test_particle_weather_draw_over_state",
+        "test_reference_graph_and_actual_c08_particle_weather_draw_over",
+        "test_c08_weather_state_comp_draw_registration",
+        "test_all_c08_weather_state_comp_draw_input_evidence_is_exact",
+        "test_weather_state_comp_draw_state",
+        "test_reference_graph_and_actual_c08_weather_state_comp_draw",
+        "test_c08_weather_draw_over_registration",
+        "test_all_c08_weather_draw_over_input_evidence_is_exact",
+        "test_weather_draw_over_state",
+        "test_reference_graph_and_actual_c08_weather_draw_over",
+        "test_c08_weather_draw_under_registration",
+        "test_all_c08_weather_draw_under_input_evidence_is_exact",
+        "test_weather_draw_under_state",
+        "test_reference_graph_and_actual_c08_weather_draw_under"
+      ],
+      "runtime_proof": "/root/C08ParticleWeatherDrawOverProof; /root/C08WeatherStateCompDrawProof; /root/C08WeatherDrawOverProof; /root/C08WeatherDrawUnderProof",
+      "rule": "Source-backed ParticleWeather.drawOver + Weather.WeatherStateComp.draw + Weather.drawOver + Weather.drawUnder state (merged mirror bundle).",
+      "return_type": "Dictionary"
+    },
     "SourceContentRegistryRuntimeState.source_payload_seq_add_amount_state; SourceUnitTypeState.source_unit_type_get_dependencies_state; SourceUnitTypeState.source_unit_type_init_path_type_state; SourceContentRegistryRuntimeState.source_planet_get_rotation_state; SourceContentRegistryRuntimeState.source_status_effect_affinity_state; SourceContentRegistryRuntimeState.source_status_effect_apply_transition_state": {
       "canonical_contract": "source_api_contracts.SourceContentRegistryRuntimeState.source_payload_seq_add_amount_state; SourceUnitTypeState.source_unit_type_get_dependencies_state; SourceUnitTypeState.source_unit_type_init_path_type_state; SourceContentRegistryRuntimeState.source_planet_get_rotation_state; SourceContentRegistryRuntimeState.source_status_effect_affinity_state; SourceContentRegistryRuntimeState.source_status_effect_apply_transition_state",
       "status": "active",

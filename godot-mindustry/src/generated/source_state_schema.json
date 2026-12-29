@@ -440775,6 +440775,848 @@
       },
       "runtime_proof": "/root/C08WeatherDrawSplashesProof",
       "rule": "Source-backed Weather.drawSplashes(TextureRegion[],float,float,float,float,float,float,Color,Liquid) state."
+    },
+    "source_weather_draw_over_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_weather_draw_over_state",
+      "source_slice": "N2962",
+      "keys": {
+        "state": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "    public void drawOver(WeatherState state){",
+          "rule": "State token ignored by the empty base body, null included.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_over_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WeatherDrawOverProof",
+      "rule": "Source-backed Weather.drawOver(WeatherState) state."
+    },
+    "source_weather_draw_over_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_weather_draw_over_state",
+      "source_slice": "N2962",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "    public void drawOver(WeatherState state){",
+          "rule": "Always empty: the base body has no statements.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_over_state"
+          ]
+        },
+        "thrown_error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "    public void drawOver(WeatherState state){",
+          "rule": "Always null; even a null state cannot throw in an empty body.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_over_state"
+          ]
+        },
+        "thrown_stage": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "    public void drawOver(WeatherState state){",
+          "rule": "Always null.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_over_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WeatherDrawOverProof",
+      "rule": "Source-backed Weather.drawOver(WeatherState) state."
+    },
+    "source_weather_draw_under_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_weather_draw_under_state",
+      "source_slice": "N2962",
+      "keys": {
+        "state": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "    public void drawUnder(WeatherState state){",
+          "rule": "State token ignored by the empty base body, null included.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_under_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WeatherDrawUnderProof",
+      "rule": "Source-backed Weather.drawUnder(WeatherState) state."
+    },
+    "source_weather_draw_under_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_weather_draw_under_state",
+      "source_slice": "N2962",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "    public void drawUnder(WeatherState state){",
+          "rule": "Always empty: the base body has no statements.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_under_state"
+          ]
+        },
+        "thrown_error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "    public void drawUnder(WeatherState state){",
+          "rule": "Always null; even a null state cannot throw in an empty body.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_under_state"
+          ]
+        },
+        "thrown_stage": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "    public void drawUnder(WeatherState state){",
+          "rule": "Always null.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_draw_under_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WeatherDrawUnderProof",
+      "rule": "Source-backed Weather.drawUnder(WeatherState) state."
+    },
+    "source_particle_weather_draw_over_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_particle_weather_draw_over_state",
+      "source_slice": "N2962",
+      "keys": {
+        "use_wind_vector": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weather/ParticleWeather.java",
+          "java_expr": "        if(useWindVector){",
+          "rule": "Selects windVector leg versus field xspeed/yspeed.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_particle_weather_draw_over_state"
+          ]
+        },
+        "base_speed": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weather/ParticleWeather.java",
+          "java_expr": "            float speed = baseSpeed * state.intensity;",
+          "rule": "Wind speed scale; also drawNoise speed factor when not wind-vector.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_particle_weather_draw_over_state"
+          ]
+        },
+        "state_null": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weather/ParticleWeather.java",
+          "java_expr": "            float speed = baseSpeed * state.intensity;",
+          "rule": "True when state is null; explodes only where state fields are read.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_particle_weather_draw_over_state"
+          ]
+        },
+        "state_intensity": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weather/ParticleWeather.java",
+          "java_expr": "            float speed = baseSpeed * state.intensity;",
+          "rule": "state.intensity for wind speed and both callee calls.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_particle_weather_draw_over_state"
+          ]
+        },
+        "wind_vector_x": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weather/ParticleWeather.java",
+          "java_expr": "            windx = state.windVector.x * speed;",
+          "rule": "state.windVector.x scaled by speed.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_particle_weather_draw_over_state"
+          ]
+        },
+        "wind_vector_y": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weather/ParticleWeather.java",
+          "java_expr": "            windy = state.windVector.y * speed;",
+          "rule": "state.windVector.y scaled by speed.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_particle_weather_draw_over_state"
+          ]
+        },
+        "xspeed": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weather/ParticleWeather.java",
+          "java_expr": "            windx = this.xspeed;",
+          "rule": "Field wind x when not useWindVector.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_particle_weather_draw_over_state"
+          ]
+        },
+        "yspeed": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weather/ParticleWeather.java",
+          "java_expr": "            windy = this.yspeed;",
+          "rule": "Field wind y when not useWindVector.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_particle_weather_draw_over_state"
+          ]
+        },
+        "draw_noise": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weather/ParticleWeather.java",
+          "java_expr": "        if(drawNoise){",
+          "rule": "Enables the noise texture/layer leg.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_particle_weather_draw_over_state"
+          ]
+        },
+        "noise_null": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weather/ParticleWeather.java",
+          "java_expr": "            if(noise == null){",
+          "rule": "True when noise texture not yet loaded; triggers lazy assets.get.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_particle_weather_draw_over_state"
+          ]
+        },
+        "assets_null": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weather/ParticleWeather.java",
+          "java_expr": "                noise = Core.assets.get(\"sprites/\" + noisePath + \".png\", Texture.class);",
+          "rule": "True when Core.assets is null; explodes at get before assignment.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_particle_weather_draw_over_state"
+          ]
+        },
+        "noise_path": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weather/ParticleWeather.java",
+          "java_expr": "                noise = Core.assets.get(\"sprites/\" + noisePath + \".png\", Texture.class);",
+          "rule": "noisePath inside sprites/<path>.png asset key.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_particle_weather_draw_over_state"
+          ]
+        },
+        "noise_token": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weather/ParticleWeather.java",
+          "java_expr": "                noise = Core.assets.get(\"sprites/\" + noisePath + \".png\", Texture.class);",
+          "rule": "Texture token returned by assets.get, assigned before wrap/filter.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_particle_weather_draw_over_state"
+          ]
+        },
+        "assets_get_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weather/ParticleWeather.java",
+          "java_expr": "                noise = Core.assets.get(\"sprites/\" + noisePath + \".png\", Texture.class);",
+          "rule": "True when assets.get throws; noise stays null.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_particle_weather_draw_over_state"
+          ]
+        },
+        "set_wrap_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weather/ParticleWeather.java",
+          "java_expr": "                noise.setWrap(TextureWrap.repeat);",
+          "rule": "True when setWrap throws after assignment; filter never runs.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_particle_weather_draw_over_state"
+          ]
+        },
+        "set_filter_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weather/ParticleWeather.java",
+          "java_expr": "                noise.setFilter(TextureFilter.linear);",
+          "rule": "True when setFilter throws after assignment and wrap.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_particle_weather_draw_over_state"
+          ]
+        },
+        "noise_color_null": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weather/ParticleWeather.java",
+          "java_expr": "            Color col = Tmp.c1.set(noiseColor);",
+          "rule": "True when noiseColor is null; explodes at Tmp.c1.set after load ops.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_particle_weather_draw_over_state"
+          ]
+        },
+        "noise_color": {
+          "type": "Color",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weather/ParticleWeather.java",
+          "java_expr": "            Color col = Tmp.c1.set(noiseColor);",
+          "rule": "Original noise color passed to every drawNoise layer unchanged.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_particle_weather_draw_over_state"
+          ]
+        },
+        "prior_c1": {
+          "type": "Color",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weather/ParticleWeather.java",
+          "java_expr": "            Color col = Tmp.c1.set(noiseColor);",
+          "rule": "Prior Tmp.c1 kept when noise leg is off or set explodes.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_particle_weather_draw_over_state"
+          ]
+        },
+        "noise_layers": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weather/ParticleWeather.java",
+          "java_expr": "            for(int i = 0; i < noiseLayers; i++){",
+          "rule": "Layer loop count; nonpositive still loads texture and sets col.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_particle_weather_draw_over_state"
+          ]
+        },
+        "noise_scale": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weather/ParticleWeather.java",
+          "java_expr": "                drawNoise(noise, noiseColor, noiseScale * sscl, state.opacity * salpha * opacityMultiplier, sspeed * (useWindVector ? 1f : baseSpeed), state.intensity, windx, windy, offset);",
+          "rule": "Base noise scale multiplied by progressing sscl.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_particle_weather_draw_over_state"
+          ]
+        },
+        "state_opacity": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weather/ParticleWeather.java",
+          "java_expr": "                drawNoise(noise, noiseColor, noiseScale * sscl, state.opacity * salpha * opacityMultiplier, sspeed * (useWindVector ? 1f : baseSpeed), state.intensity, windx, windy, offset);",
+          "rule": "state.opacity in layer alpha.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_particle_weather_draw_over_state"
+          ]
+        },
+        "opacity_multiplier": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weather/ParticleWeather.java",
+          "java_expr": "                drawNoise(noise, noiseColor, noiseScale * sscl, state.opacity * salpha * opacityMultiplier, sspeed * (useWindVector ? 1f : baseSpeed), state.intensity, windx, windy, offset);",
+          "rule": "Inherited opacityMultiplier in layer alpha.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_particle_weather_draw_over_state"
+          ]
+        },
+        "noise_layer_speed_m": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weather/ParticleWeather.java",
+          "java_expr": "                sspeed *= noiseLayerSpeedM;",
+          "rule": "sspeed multiplier after each layer.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_particle_weather_draw_over_state"
+          ]
+        },
+        "noise_layer_alpha_m": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weather/ParticleWeather.java",
+          "java_expr": "                salpha *= noiseLayerAlphaM;",
+          "rule": "salpha multiplier after each layer.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_particle_weather_draw_over_state"
+          ]
+        },
+        "noise_layer_scl_m": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weather/ParticleWeather.java",
+          "java_expr": "                sscl *= noiseLayerSclM;",
+          "rule": "sscl multiplier after each layer.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_particle_weather_draw_over_state"
+          ]
+        },
+        "noise_layer_color_m": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weather/ParticleWeather.java",
+          "java_expr": "                col.mul(noiseLayerColorM);",
+          "rule": "Dead col accumulation multiplier, never passed to drawNoise.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_particle_weather_draw_over_state"
+          ]
+        },
+        "draw_noise_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weather/ParticleWeather.java",
+          "java_expr": "                drawNoise(noise, noiseColor, noiseScale * sscl, state.opacity * salpha * opacityMultiplier, sspeed * (useWindVector ? 1f : baseSpeed), state.intensity, windx, windy, offset);",
+          "rule": "True when first drawNoise callee throws; progression after it skipped.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_particle_weather_draw_over_state"
+          ]
+        },
+        "draw_particles": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weather/ParticleWeather.java",
+          "java_expr": "        if(drawParticles){",
+          "rule": "Enables the drawParticles forward.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_particle_weather_draw_over_state"
+          ]
+        },
+        "region": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weather/ParticleWeather.java",
+          "java_expr": "            drawParticles(region, color, sizeMin, sizeMax, density, state.intensity, state.opacity, windx, windy, minAlpha, maxAlpha, sinSclMin, sinSclMax, sinMagMin, sinMagMax, randomParticleRotation);",
+          "rule": "Particle region token forwarded first.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_particle_weather_draw_over_state"
+          ]
+        },
+        "color": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weather/ParticleWeather.java",
+          "java_expr": "            drawParticles(region, color, sizeMin, sizeMax, density, state.intensity, state.opacity, windx, windy, minAlpha, maxAlpha, sinSclMin, sinSclMax, sinMagMin, sinMagMax, randomParticleRotation);",
+          "rule": "Particle color token forwarded second.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_particle_weather_draw_over_state"
+          ]
+        },
+        "size_min": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weather/ParticleWeather.java",
+          "java_expr": "            drawParticles(region, color, sizeMin, sizeMax, density, state.intensity, state.opacity, windx, windy, minAlpha, maxAlpha, sinSclMin, sinSclMax, sinMagMin, sinMagMax, randomParticleRotation);",
+          "rule": "sizeMin forwarded.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_particle_weather_draw_over_state"
+          ]
+        },
+        "size_max": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weather/ParticleWeather.java",
+          "java_expr": "            drawParticles(region, color, sizeMin, sizeMax, density, state.intensity, state.opacity, windx, windy, minAlpha, maxAlpha, sinSclMin, sinSclMax, sinMagMin, sinMagMax, randomParticleRotation);",
+          "rule": "sizeMax forwarded.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_particle_weather_draw_over_state"
+          ]
+        },
+        "density": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weather/ParticleWeather.java",
+          "java_expr": "            drawParticles(region, color, sizeMin, sizeMax, density, state.intensity, state.opacity, windx, windy, minAlpha, maxAlpha, sinSclMin, sinSclMax, sinMagMin, sinMagMax, randomParticleRotation);",
+          "rule": "density forwarded.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_particle_weather_draw_over_state"
+          ]
+        },
+        "min_alpha": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weather/ParticleWeather.java",
+          "java_expr": "            drawParticles(region, color, sizeMin, sizeMax, density, state.intensity, state.opacity, windx, windy, minAlpha, maxAlpha, sinSclMin, sinSclMax, sinMagMin, sinMagMax, randomParticleRotation);",
+          "rule": "minAlpha forwarded after wind.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_particle_weather_draw_over_state"
+          ]
+        },
+        "max_alpha": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weather/ParticleWeather.java",
+          "java_expr": "            drawParticles(region, color, sizeMin, sizeMax, density, state.intensity, state.opacity, windx, windy, minAlpha, maxAlpha, sinSclMin, sinSclMax, sinMagMin, sinMagMax, randomParticleRotation);",
+          "rule": "maxAlpha forwarded.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_particle_weather_draw_over_state"
+          ]
+        },
+        "sin_scl_min": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weather/ParticleWeather.java",
+          "java_expr": "            drawParticles(region, color, sizeMin, sizeMax, density, state.intensity, state.opacity, windx, windy, minAlpha, maxAlpha, sinSclMin, sinSclMax, sinMagMin, sinMagMax, randomParticleRotation);",
+          "rule": "sinSclMin forwarded.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_particle_weather_draw_over_state"
+          ]
+        },
+        "sin_scl_max": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weather/ParticleWeather.java",
+          "java_expr": "            drawParticles(region, color, sizeMin, sizeMax, density, state.intensity, state.opacity, windx, windy, minAlpha, maxAlpha, sinSclMin, sinSclMax, sinMagMin, sinMagMax, randomParticleRotation);",
+          "rule": "sinSclMax forwarded.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_particle_weather_draw_over_state"
+          ]
+        },
+        "sin_mag_min": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weather/ParticleWeather.java",
+          "java_expr": "            drawParticles(region, color, sizeMin, sizeMax, density, state.intensity, state.opacity, windx, windy, minAlpha, maxAlpha, sinSclMin, sinSclMax, sinMagMin, sinMagMax, randomParticleRotation);",
+          "rule": "sinMagMin forwarded.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_particle_weather_draw_over_state"
+          ]
+        },
+        "sin_mag_max": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weather/ParticleWeather.java",
+          "java_expr": "            drawParticles(region, color, sizeMin, sizeMax, density, state.intensity, state.opacity, windx, windy, minAlpha, maxAlpha, sinSclMin, sinSclMax, sinMagMin, sinMagMax, randomParticleRotation);",
+          "rule": "sinMagMax forwarded.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_particle_weather_draw_over_state"
+          ]
+        },
+        "random_particle_rotation": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weather/ParticleWeather.java",
+          "java_expr": "            drawParticles(region, color, sizeMin, sizeMax, density, state.intensity, state.opacity, windx, windy, minAlpha, maxAlpha, sinSclMin, sinSclMax, sinMagMin, sinMagMax, randomParticleRotation);",
+          "rule": "randomParticleRotation forwarded last.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_particle_weather_draw_over_state"
+          ]
+        },
+        "draw_particles_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weather/ParticleWeather.java",
+          "java_expr": "            drawParticles(region, color, sizeMin, sizeMax, density, state.intensity, state.opacity, windx, windy, minAlpha, maxAlpha, sinSclMin, sinSclMax, sinMagMin, sinMagMax, randomParticleRotation);",
+          "rule": "True when drawParticles callee throws after noise leg.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_particle_weather_draw_over_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ParticleWeatherDrawOverProof",
+      "rule": "Source-backed ParticleWeather.drawOver(WeatherState) state."
+    },
+    "source_particle_weather_draw_over_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_particle_weather_draw_over_state",
+      "source_slice": "N2962",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weather/ParticleWeather.java",
+          "java_expr": "                noise = Core.assets.get(\"sprites/\" + noisePath + \".png\", Texture.class);",
+          "rule": "assets_get/set_wrap/set_filter then draw_noise per layer then draw_particles.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_particle_weather_draw_over_state"
+          ]
+        },
+        "windx": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weather/ParticleWeather.java",
+          "java_expr": "            windx = state.windVector.x * speed;",
+          "rule": "Computed wind x; null when wind leg explodes.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_particle_weather_draw_over_state"
+          ]
+        },
+        "windy": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weather/ParticleWeather.java",
+          "java_expr": "            windy = state.windVector.y * speed;",
+          "rule": "Computed wind y; null when wind leg explodes.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_particle_weather_draw_over_state"
+          ]
+        },
+        "noise": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weather/ParticleWeather.java",
+          "java_expr": "                noise = Core.assets.get(\"sprites/\" + noisePath + \".png\", Texture.class);",
+          "rule": "Noise texture token after call; assignment survives wrap/filter throw.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_particle_weather_draw_over_state"
+          ]
+        },
+        "noise_assigned": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weather/ParticleWeather.java",
+          "java_expr": "                noise = Core.assets.get(\"sprites/\" + noisePath + \".png\", Texture.class);",
+          "rule": "True when this call assigned noise from assets.get.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_particle_weather_draw_over_state"
+          ]
+        },
+        "layers": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weather/ParticleWeather.java",
+          "java_expr": "                drawNoise(noise, noiseColor, noiseScale * sscl, state.opacity * salpha * opacityMultiplier, sspeed * (useWindVector ? 1f : baseSpeed), state.intensity, windx, windy, offset);",
+          "rule": "Per-layer drawNoise args plus dead col after mul.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_particle_weather_draw_over_state"
+          ]
+        },
+        "c1": {
+          "type": "Color",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weather/ParticleWeather.java",
+          "java_expr": "            Color col = Tmp.c1.set(noiseColor);",
+          "rule": "Tmp.c1 after dead accumulation; prior when noise leg off.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_particle_weather_draw_over_state"
+          ]
+        },
+        "draw_particles_args": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weather/ParticleWeather.java",
+          "java_expr": "            drawParticles(region, color, sizeMin, sizeMax, density, state.intensity, state.opacity, windx, windy, minAlpha, maxAlpha, sinSclMin, sinSclMax, sinMagMin, sinMagMax, randomParticleRotation);",
+          "rule": "16 forwarded args or null when leg off/exploded before.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_particle_weather_draw_over_state"
+          ]
+        },
+        "loop_truncated": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weather/ParticleWeather.java",
+          "java_expr": "            for(int i = 0; i < noiseLayers; i++){",
+          "rule": "True when noiseLayers exceeds the 10000 descriptor cap.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_particle_weather_draw_over_state"
+          ]
+        },
+        "thrown_error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weather/ParticleWeather.java",
+          "java_expr": "    public void drawOver(WeatherState state){",
+          "rule": "NullPointerException/RuntimeException or null.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_particle_weather_draw_over_state"
+          ]
+        },
+        "thrown_stage": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weather/ParticleWeather.java",
+          "java_expr": "    public void drawOver(WeatherState state){",
+          "rule": "state_intensity_wind/assets_get/set_wrap/set_filter/noise_color_set/state_opacity/draw_noise/state_intensity_particles/draw_particles or null.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_particle_weather_draw_over_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ParticleWeatherDrawOverProof",
+      "rule": "Source-backed ParticleWeather.drawOver(WeatherState) state."
+    },
+    "source_weather_state_comp_draw_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_weather_state_comp_draw_state",
+      "source_slice": "N2962",
+      "keys": {
+        "weather_alpha": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "            if(renderer.weatherAlpha > 0.0001f && renderer.drawWeather && Core.settings.getBool(\"showweather\")){",
+          "rule": "renderer.weatherAlpha guard and alpha factor.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_state_comp_draw_state"
+          ]
+        },
+        "draw_weather": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "            if(renderer.weatherAlpha > 0.0001f && renderer.drawWeather && Core.settings.getBool(\"showweather\")){",
+          "rule": "renderer.drawWeather second guard leg.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_state_comp_draw_state"
+          ]
+        },
+        "settings_show_weather": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "            if(renderer.weatherAlpha > 0.0001f && renderer.drawWeather && Core.settings.getBool(\"showweather\")){",
+          "rule": "Core.settings showweather third guard leg.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_state_comp_draw_state"
+          ]
+        },
+        "opacity": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "                    Draw.alpha(renderer.weatherAlpha * opacity * weather.opacityMultiplier);",
+          "rule": "Entity opacity in lambda alpha.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_state_comp_draw_state"
+          ]
+        },
+        "weather_null": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "                    Draw.alpha(renderer.weatherAlpha * opacity * weather.opacityMultiplier);",
+          "rule": "True when weather is null; explodes only inside executed lambda.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_state_comp_draw_state"
+          ]
+        },
+        "weather_opacity_multiplier": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "                    Draw.alpha(renderer.weatherAlpha * opacity * weather.opacityMultiplier);",
+          "rule": "weather.opacityMultiplier in lambda alpha.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_state_comp_draw_state"
+          ]
+        },
+        "execute_layers": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "                Draw.draw(Layer.weather, () -> {",
+          "rule": "True when queued layer lambdas execute after registration.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_state_comp_draw_state"
+          ]
+        },
+        "draw_over_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "                    weather.drawOver(self());",
+          "rule": "True when virtual drawOver throws; its reset skipped.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_state_comp_draw_state"
+          ]
+        },
+        "draw_under_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "                    weather.drawUnder(self());",
+          "rule": "True when virtual drawUnder throws; its reset and weather lambda skipped.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_state_comp_draw_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WeatherStateCompDrawProof",
+      "rule": "Source-backed Weather.WeatherStateComp.draw() state."
+    },
+    "source_weather_state_comp_draw_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_weather_state_comp_draw_state",
+      "source_slice": "N2962",
+      "keys": {
+        "registered": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "                Draw.draw(Layer.weather, () -> {",
+          "rule": "Registered [layer, kind] pairs in registration order weather then debris.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_state_comp_draw_state"
+          ]
+        },
+        "lambda_ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "                    Draw.alpha(renderer.weatherAlpha * opacity * weather.opacityMultiplier);",
+          "rule": "Executed lambda ops in layer order debris then weather.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_state_comp_draw_state"
+          ]
+        },
+        "alpha": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "                    Draw.alpha(renderer.weatherAlpha * opacity * weather.opacityMultiplier);",
+          "rule": "Lambda alpha once computed; null before execution/guard pass.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_state_comp_draw_state"
+          ]
+        },
+        "draw_weather_read": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "            if(renderer.weatherAlpha > 0.0001f && renderer.drawWeather && Core.settings.getBool(\"showweather\")){",
+          "rule": "True when second guard leg evaluated.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_state_comp_draw_state"
+          ]
+        },
+        "settings_read": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "            if(renderer.weatherAlpha > 0.0001f && renderer.drawWeather && Core.settings.getBool(\"showweather\")){",
+          "rule": "True when settings leg evaluated.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_state_comp_draw_state"
+          ]
+        },
+        "thrown_error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "        public void draw(){",
+          "rule": "NullPointerException/RuntimeException or null.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_state_comp_draw_state"
+          ]
+        },
+        "thrown_stage": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "        public void draw(){",
+          "rule": "weather_opacity_multiplier/draw_over/draw_under or null.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_state_comp_draw_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WeatherStateCompDrawProof",
+      "rule": "Source-backed Weather.WeatherStateComp.draw() state."
     }
   },
   "version": 1

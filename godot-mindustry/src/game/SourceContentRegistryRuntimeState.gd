@@ -801,6 +801,20 @@ static func source_weather_update_effect_state(weather: Dictionary, state: Dicti
 		ops.append({"op": "loop_sound", "sound": weather.get("sound"), "volume": volume})
 	return {"state": state, "ops": ops, "visited": visited, "noise": noise, "noise_evaluated": noise_evaluated}
 
+# Weather.drawOver/drawUnder (N2962,
+# Weather.java:107-113): empty base bodies,
+# absolute no-ops for any state including null;
+# asymmetric with the RainWeather and
+# ParticleWeather overrides. Before drawParticles
+# (115) in Java order.
+static func source_weather_draw_over_state(_state: Variant) -> Dictionary:
+	return {"ops": [], "thrown_error": null, "thrown_stage": null}
+
+
+static func source_weather_draw_under_state(_state: Variant) -> Dictionary:
+	return {"ops": [], "thrown_error": null, "thrown_stage": null}
+
+
 # Weather.drawParticles (N2959, Weather.java:115-154):
 # ops-descriptor pure-draw frame; arc Rand seed-0
 # sequence, Rect setCentered/grow/bounds/overlaps,
@@ -1231,6 +1245,44 @@ static func source_weather_weather_state_comp_update_state(entity: Dictionary, t
 		ops.append({"op": "remove"})
 	return {"entity": entity, "ops": ops, "removed": removed, "throws": null}
 
+# Weather.WeatherStateComp.draw (N2962,
+# Weather.java:346-361): ops-descriptor; guard
+# weatherAlpha > 0.0001f strict, then drawWeather,
+# then settings, short-circuit in Java order.
+# Registers the weather-layer lambda before the
+# debris-layer lambda; execution follows layer
+# order. A null weather only explodes inside an
+# executed lambda. After the comp update (331),
+# before ParticleWeather.load in Java order.
+static func source_weather_state_comp_draw_state(weather_alpha: float, draw_weather: bool, settings_show_weather: bool, opacity: float, weather_null: bool, weather_opacity_multiplier: float, execute_layers: bool, draw_over_throws: bool, draw_under_throws: bool) -> Dictionary:
+	var registered: Array = []
+	var lambda_ops: Array = []
+	var alpha: Variant = null
+	var draw_weather_read := false
+	var settings_read := false
+	var guard := false
+	if PackedFloat32Array([weather_alpha])[0] > PackedFloat32Array([0.0001])[0]:
+		draw_weather_read = true
+		if draw_weather:
+			settings_read = true
+			guard = settings_show_weather
+	if not guard:
+		return {"registered": registered, "lambda_ops": lambda_ops, "alpha": alpha, "draw_weather_read": draw_weather_read, "settings_read": settings_read, "thrown_error": null, "thrown_stage": null}
+	registered = [[130.0, "weather"], [20.0, "debris"]]
+	if not execute_layers:
+		return {"registered": registered, "lambda_ops": lambda_ops, "alpha": alpha, "draw_weather_read": draw_weather_read, "settings_read": settings_read, "thrown_error": null, "thrown_stage": null}
+	for kind in ["draw_under", "draw_over"]:
+		if weather_null:
+			return {"registered": registered, "lambda_ops": lambda_ops, "alpha": alpha, "draw_weather_read": draw_weather_read, "settings_read": settings_read, "thrown_error": "NullPointerException", "thrown_stage": "weather_opacity_multiplier"}
+		alpha = PackedFloat32Array([PackedFloat32Array([weather_alpha * opacity])[0] * weather_opacity_multiplier])[0]
+		lambda_ops.append(["alpha", alpha])
+		lambda_ops.append([kind, "self"])
+		if (kind == "draw_under" and draw_under_throws) or (kind == "draw_over" and draw_over_throws):
+			return {"registered": registered, "lambda_ops": lambda_ops, "alpha": alpha, "draw_weather_read": draw_weather_read, "settings_read": settings_read, "thrown_error": "RuntimeException", "thrown_stage": kind}
+		lambda_ops.append(["reset"])
+	return {"registered": registered, "lambda_ops": lambda_ops, "alpha": alpha, "draw_weather_read": draw_weather_read, "settings_read": settings_read, "thrown_error": null, "thrown_stage": null}
+
+
 # ParticleWeather.load/update + RainWeather.load
 # (N2848, ParticleWeather.java:30-51,
 # RainWeather.java:21-27): entity/atlas descriptor
@@ -1259,6 +1311,87 @@ static func source_particle_weather_update_state(force: float, intensity: float,
 		for unit in units:
 			ops.append(["impulse", unit, windx, windy])
 	return {"speed": speed, "windx": windx, "windy": windy, "ops": ops}
+
+
+# ParticleWeather.drawOver (N2962,
+# ParticleWeather.java:54-88): ops-descriptor;
+# wind-vector or field wind, lazy noise texture
+# assigned before wrap/filter, per-layer drawNoise
+# with the original noise color while the tmp
+# color accumulates dead, then the 16-arg
+# drawParticles forward. After update (42),
+# before RainWeather.load in Java order.
+static func source_particle_weather_draw_over_state(use_wind_vector: bool, base_speed: float, state_null: bool, state_intensity: float, wind_vector_x: float, wind_vector_y: float, xspeed: float, yspeed: float, draw_noise: bool, noise_null: bool, assets_null: bool, noise_path: String, noise_token: String, assets_get_throws: bool, set_wrap_throws: bool, set_filter_throws: bool, noise_color_null: bool, noise_color: Color, prior_c1: Color, noise_layers: int, noise_scale: float, state_opacity: float, opacity_multiplier: float, noise_layer_speed_m: float, noise_layer_alpha_m: float, noise_layer_scl_m: float, noise_layer_color_m: float, draw_noise_throws: bool, draw_particles: bool, region: Variant, color: Variant, size_min: float, size_max: float, density: float, min_alpha: float, max_alpha: float, sin_scl_min: float, sin_scl_max: float, sin_mag_min: float, sin_mag_max: float, random_particle_rotation: bool, draw_particles_throws: bool) -> Dictionary:
+	var ops: Array = []
+	var layers: Array = []
+	var windx: Variant = null
+	var windy: Variant = null
+	var noise: Variant = null if noise_null else noise_token
+	var noise_assigned := false
+	var c1: Color = prior_c1
+	var draw_particles_args: Variant = null
+	var loop_truncated := false
+	var f32 := func(v: float) -> float: return PackedFloat32Array([v])[0]
+	var fail := func(err: String, stage: String) -> Dictionary:
+		return {"ops": ops, "windx": windx, "windy": windy, "noise": noise, "noise_assigned": noise_assigned, "layers": layers, "c1": c1, "draw_particles_args": draw_particles_args, "loop_truncated": loop_truncated, "thrown_error": err, "thrown_stage": stage}
+	if use_wind_vector:
+		if state_null:
+			return {"ops": ops, "windx": windx, "windy": windy, "noise": noise, "noise_assigned": noise_assigned, "layers": layers, "c1": c1, "draw_particles_args": draw_particles_args, "loop_truncated": loop_truncated, "thrown_error": "NullPointerException", "thrown_stage": "state_intensity_wind"}
+		var speed: float = f32.call(base_speed * state_intensity)
+		windx = f32.call(wind_vector_x * speed)
+		windy = f32.call(wind_vector_y * speed)
+	else:
+		windx = xspeed
+		windy = yspeed
+	if draw_noise:
+		if noise_null:
+			if assets_null:
+				return {"ops": ops, "windx": windx, "windy": windy, "noise": noise, "noise_assigned": noise_assigned, "layers": layers, "c1": c1, "draw_particles_args": draw_particles_args, "loop_truncated": loop_truncated, "thrown_error": "NullPointerException", "thrown_stage": "assets_get"}
+			ops.append(["assets_get", "sprites/" + noise_path + ".png", "Texture"])
+			if assets_get_throws:
+				return {"ops": ops, "windx": windx, "windy": windy, "noise": noise, "noise_assigned": noise_assigned, "layers": layers, "c1": c1, "draw_particles_args": draw_particles_args, "loop_truncated": loop_truncated, "thrown_error": "RuntimeException", "thrown_stage": "assets_get"}
+			noise = noise_token
+			noise_assigned = true
+			ops.append(["set_wrap", "repeat"])
+			if set_wrap_throws:
+				return {"ops": ops, "windx": windx, "windy": windy, "noise": noise, "noise_assigned": noise_assigned, "layers": layers, "c1": c1, "draw_particles_args": draw_particles_args, "loop_truncated": loop_truncated, "thrown_error": "RuntimeException", "thrown_stage": "set_wrap"}
+			ops.append(["set_filter", "linear"])
+			if set_filter_throws:
+				return {"ops": ops, "windx": windx, "windy": windy, "noise": noise, "noise_assigned": noise_assigned, "layers": layers, "c1": c1, "draw_particles_args": draw_particles_args, "loop_truncated": loop_truncated, "thrown_error": "RuntimeException", "thrown_stage": "set_filter"}
+		if noise_color_null:
+			return {"ops": ops, "windx": windx, "windy": windy, "noise": noise, "noise_assigned": noise_assigned, "layers": layers, "c1": c1, "draw_particles_args": draw_particles_args, "loop_truncated": loop_truncated, "thrown_error": "NullPointerException", "thrown_stage": "noise_color_set"}
+		c1 = noise_color
+		var sspeed := 1.0
+		var sscl := 1.0
+		var salpha := 1.0
+		var offset := 0.0
+		var count: int = noise_layers
+		if count > 10000:
+			count = 10000
+			loop_truncated = true
+		for i in range(count):
+			if state_null:
+				return {"ops": ops, "windx": windx, "windy": windy, "noise": noise, "noise_assigned": noise_assigned, "layers": layers, "c1": c1, "draw_particles_args": draw_particles_args, "loop_truncated": loop_truncated, "thrown_error": "NullPointerException", "thrown_stage": "state_opacity"}
+			var layer_alpha: float = f32.call(f32.call(state_opacity * salpha) * opacity_multiplier)
+			var layer_speed: float = f32.call(sspeed * (1.0 if use_wind_vector else base_speed))
+			var entry: Array = ["draw_noise", noise, noise_color, f32.call(noise_scale * sscl), layer_alpha, layer_speed, state_intensity, windx, windy, offset]
+			ops.append(entry)
+			layers.append(entry)
+			if draw_noise_throws:
+				return {"ops": ops, "windx": windx, "windy": windy, "noise": noise, "noise_assigned": noise_assigned, "layers": layers, "c1": c1, "draw_particles_args": draw_particles_args, "loop_truncated": loop_truncated, "thrown_error": "RuntimeException", "thrown_stage": "draw_noise"}
+			sspeed = f32.call(sspeed * noise_layer_speed_m)
+			salpha = f32.call(salpha * noise_layer_alpha_m)
+			sscl = f32.call(sscl * noise_layer_scl_m)
+			offset = f32.call(offset + 0.29)
+			c1 = Color(clampf(c1.r * noise_layer_color_m, 0.0, 1.0), clampf(c1.g * noise_layer_color_m, 0.0, 1.0), clampf(c1.b * noise_layer_color_m, 0.0, 1.0), c1.a)
+	if draw_particles:
+		if state_null:
+			return {"ops": ops, "windx": windx, "windy": windy, "noise": noise, "noise_assigned": noise_assigned, "layers": layers, "c1": c1, "draw_particles_args": draw_particles_args, "loop_truncated": loop_truncated, "thrown_error": "NullPointerException", "thrown_stage": "state_intensity_particles"}
+		draw_particles_args = [region, color, size_min, size_max, density, state_intensity, state_opacity, windx, windy, min_alpha, max_alpha, sin_scl_min, sin_scl_max, sin_mag_min, sin_mag_max, random_particle_rotation]
+		ops.append(["draw_particles"] + draw_particles_args)
+		if draw_particles_throws:
+			return {"ops": ops, "windx": windx, "windy": windy, "noise": noise, "noise_assigned": noise_assigned, "layers": layers, "c1": c1, "draw_particles_args": draw_particles_args, "loop_truncated": loop_truncated, "thrown_error": "RuntimeException", "thrown_stage": "draw_particles"}
+	return {"ops": ops, "windx": windx, "windy": windy, "noise": noise, "noise_assigned": noise_assigned, "layers": layers, "c1": c1, "draw_particles_args": draw_particles_args, "loop_truncated": loop_truncated, "thrown_error": null, "thrown_stage": null}
 
 
 static func source_rain_weather_load_state(splashes_length: int) -> Dictionary:
